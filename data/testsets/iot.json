@@ -2,7 +2,7 @@
   "lecture_file": "iot lecture for testing.pdf",
   "lecture_name": "Internet-of-Things (IoT) CSCI410: Networking Fundamentals",
   "subject": "stem",
-  "review_status": "DRAFT written by Claude from the slide text on 2026-11-26. Needs human review: check each question, gold_pages and key_points.",
+  "review_status": "Reviewed by a person on 2026-11-29 (review page): all questions checked; software q07 removed.",
   "questions": [
     {"id": "q01", "question": "What is the difference between a WAN, a MAN and a LAN?", "type": "keyword", "gold_pages": [3],
      "reference_answer": "A WAN is world-wide (the Internet), a MAN is city-scale, and a LAN is laboratory/office-scale (Ethernet).",

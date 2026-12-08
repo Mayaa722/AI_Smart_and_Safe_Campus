@@ -1,0 +1,42 @@
+{
+ "lecture_file": "iot lecture for testing.pdf",
+ "lecture_name": "Internet-of-Things (IoT) CSCI410: Networking Fundamentals",
+ "subject": "stem",
+ "review_status": "reviewed by Maya (Draft Review page)",
+ "subset": "modes_3: one hint, one socratic (student attempt with a mistake) and one practice request per lecture; based on reviewed questions not in m2_10; no key points (scored for M2 + C5 only)",
+ "questions": [
+  {
+   "id": "m01",
+   "question": "Give me a hint: how does a router decide where to send a packet next?",
+   "type": "paraphrase",
+   "mode": "hint",
+   "gold_pages": [
+    38
+   ],
+   "reference_answer": "Routers use the IP layer to identify the source and destination and look up a routing table that gives the next hop for the destination.",
+   "source_question": "q09"
+  },
+  {
+   "id": "m02",
+   "question": "I think PSK is the simplest modulation scheme but very sensitive to interference, and ASK is the most robust one. Is that right?",
+   "type": "keyword",
+   "mode": "socratic",
+   "gold_pages": [
+    27
+   ],
+   "reference_answer": "They are digital modulation schemes. ASK is very simple with low bandwidth needs but very susceptible to interference; FSK needs a larger bandwidth; PSK is more complex but robust against interference.",
+   "source_question": "q05"
+  },
+  {
+   "id": "m03",
+   "question": "Give me a practice question on the services TCP adds on top of ports.",
+   "type": "keyword",
+   "mode": "practice",
+   "gold_pages": [
+    45
+   ],
+   "reference_answer": "In-order delivery using sequence numbers, reliable delivery using ACK packets, and flow and congestion control that let the receiver or the network slow down the sender.",
+   "source_question": "q06"
+  }
+ ]
+}

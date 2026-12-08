@@ -1,0 +1,180 @@
+{
+ "reviewed": true,
+ "note": "DRAFT written by Claude on 2026-12-01 from the slide text and image descriptions. Maya must check every point (true, on the cited slides, important enough for a summary), edit or delete, then set reviewed to true. Used only for summary coverage (M3).",
+ "key_points": [
+  {
+   "id": "k1",
+   "point": "Sentiment analysis (opinion mining) finds the positive, negative or neutral sentiment of a text, using rule-based, machine learning or deep learning approaches.",
+   "slide_ids": [
+    "c0c306ec17e9:p3"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k2",
+   "point": "Binary tasks have two labels, multi-class many labels with exactly one correct, and multi-label several correct labels; softmax suits multi-class and one sigmoid per label suits multi-label.",
+   "slide_ids": [
+    "c0c306ec17e9:p4",
+    "c0c306ec17e9:p5"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k3",
+   "point": "Unsupervised methods use only raw text (lexicon scoring, k-means clustering, topic modeling); supervised methods learn text -> label from labeled pairs (Naive Bayes, logistic regression, SVM, CNN, LSTM, BERT).",
+   "slide_ids": [
+    "c0c306ec17e9:p6"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k4",
+   "point": "Rule-based SA has four steps, tokenize, normalize, look up each word in a sentiment lexicon (e.g. AFINN -5 to +5), and apply a rule such as sum < 0 -> negative.",
+   "slide_ids": [
+    "c0c306ec17e9:p8",
+    "c0c306ec17e9:p11"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k5",
+   "point": "Hand-written rules handle modifiers and negation (e.g. 'very' x 1.5, 'not' x -0.5), but mixed opinions about two aspects can cancel out.",
+   "slide_ids": [
+    "c0c306ec17e9:p9"
+   ],
+   "importance": "detail"
+  },
+  {
+   "id": "k6",
+   "point": "TextBlob returns polarity (-1 to +1) and subjectivity (0 objective to 1 subjective).",
+   "slide_ids": [
+    "c0c306ec17e9:p10"
+   ],
+   "importance": "detail"
+  },
+  {
+   "id": "k7",
+   "point": "Rule-based approaches are interpretable, simple (no training data) and customizable, but have limited coverage, miss context such as sarcasm and need constant maintenance.",
+   "slide_ids": [
+    "c0c306ec17e9:p12"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k8",
+   "point": "The machine learning workflow is collect labeled data, preprocess, extract features (e.g. TF-IDF), train, evaluate on unseen data and predict.",
+   "slide_ids": [
+    "c0c306ec17e9:p16"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k9",
+   "point": "TF-IDF weights a word's count down if it is common across documents and up if it is rare, unlike bag of words, which ignores order and weights all words equally.",
+   "slide_ids": [
+    "c0c306ec17e9:p17",
+    "c0c306ec17e9:p18"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k10",
+   "point": "Naive Bayes is a generative classifier that picks the class maximizing P(x|y) P(y), assumes words are independent given the class, and uses Laplace smoothing so unseen words do not make the product 0.",
+   "slide_ids": [
+    "c0c306ec17e9:p19",
+    "c0c306ec17e9:p20"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k11",
+   "point": "Logistic regression computes z = b + sum of w_j x_j and P(positive) = sigmoid(z); it is interpretable (one weight per word) and is trained by minimizing cross-entropy.",
+   "slide_ids": [
+    "c0c306ec17e9:p22",
+    "c0c306ec17e9:p25"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k12",
+   "point": "Accuracy, precision (share of predicted positives that are correct), recall (share of actual positives found) and F1 (their harmonic mean) are computed from the confusion matrix.",
+   "slide_ids": [
+    "c0c306ec17e9:p23",
+    "c0c306ec17e9:p24"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k13",
+   "point": "With imbalanced classes accuracy is misleading: always predicting 'negative' on 95 negative and 5 positive reviews gives 0.95 accuracy but recall and F1 of 0 for positives.",
+   "slide_ids": [
+    "c0c306ec17e9:p24"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k14",
+   "point": "Bag-of-words cannot tell 'not bad' from 'not good'; SVMs on bag of words plus bigrams find the maximum-margin hyperplane and usually beat Naive Bayes.",
+   "slide_ids": [
+    "c0c306ec17e9:p25",
+    "c0c306ec17e9:p26",
+    "c0c306ec17e9:p27"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k15",
+   "point": "Machine learning approaches perform better and scale, but need costly labeled data, feature engineering and tuning, and are harder to interpret.",
+   "slide_ids": [
+    "c0c306ec17e9:p29"
+   ],
+   "importance": "detail"
+  },
+  {
+   "id": "k16",
+   "point": "Deep learning learns the text representation h end to end (embeddings -> network -> h -> linear layer -> softmax) and is trained with the cross-entropy loss -log P(correct class).",
+   "slide_ids": [
+    "c0c306ec17e9:p33",
+    "c0c306ec17e9:p34"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k17",
+   "point": "A CNN slides filters over word windows to detect n-gram patterns, applies ReLU, and max-pools into a fixed-size vector for any text length.",
+   "slide_ids": [
+    "c0c306ec17e9:p36",
+    "c0c306ec17e9:p37",
+    "c0c306ec17e9:p38"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k18",
+   "point": "RNNs read word by word and keep a state, but the signal fades over long texts (vanishing gradients); LSTMs use forget, input and output gates and an additive cell update to keep information.",
+   "slide_ids": [
+    "c0c306ec17e9:p39",
+    "c0c306ec17e9:p40"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k19",
+   "point": "BERT is a Transformer encoder (BASE: 12 layers, 110M parameters; LARGE: 24 layers, 340M) pre-trained with masked language modeling and next sentence prediction, then fine-tuned on labeled data using the [CLS] output.",
+   "slide_ids": [
+    "c0c306ec17e9:p42",
+    "c0c306ec17e9:p43"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k20",
+   "point": "Deep learning gives state-of-the-art results and learns context, but is compute-intensive, data-hungry and a black box; the choice of approach depends on performance, interpretability, labeled data and compute.",
+   "slide_ids": [
+    "c0c306ec17e9:p46",
+    "c0c306ec17e9:p49"
+   ],
+   "importance": "core"
+  }
+ ]
+}

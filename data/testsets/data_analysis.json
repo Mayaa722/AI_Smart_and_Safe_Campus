@@ -2,7 +2,7 @@
   "lecture_file": "data analysis for testing.pdf",
   "lecture_name": "CSCI322 Data Analysis, Lecture 5: Exploratory Data Analysis",
   "subject": "stem",
-  "review_status": "DRAFT written by Claude from the slide text on 2026-11-26. Needs human review: check each question, gold_pages and key_points.",
+  "review_status": "Reviewed by a person on 2026-11-29 (review page): all questions checked; software q07 removed.",
   "questions": [
     {"id": "q01", "question": "What is the difference between EDA and CDA?", "type": "keyword", "gold_pages": [5],
      "reference_answer": "EDA explores the data to understand trends and patterns without formal hypothesis testing and is open-ended; CDA tests a clear hypothesis against the data, often with statistical tests. EDA comes before CDA and informs its hypotheses.",

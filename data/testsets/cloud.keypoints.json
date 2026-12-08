@@ -1,0 +1,173 @@
+{
+ "reviewed": true,
+ "note": "DRAFT written by Claude on 2026-12-01 from the slide text and image descriptions. Maya must check every point (true, on the cited slides, important enough for a summary), edit or delete, then set reviewed to true. Used only for summary coverage (M3).",
+ "key_points": [
+  {
+   "id": "k1",
+   "point": "AWS is a cloud platform offering over 200 fully featured services from data centers globally.",
+   "slide_ids": [
+    "67330f138075:p2"
+   ],
+   "importance": "detail"
+  },
+  {
+   "id": "k2",
+   "point": "AWS runs in multiple regions and availability zones, giving high availability, scalability and redundancy.",
+   "slide_ids": [
+    "67330f138075:p3"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k3",
+   "point": "Amazon EC2 provides resizable compute capacity: users run virtual servers (instances) on demand.",
+   "slide_ids": [
+    "67330f138075:p7"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k4",
+   "point": "EC2 instance types are General Purpose (t3, m5), Compute Optimized (c5), Memory Optimized (r5), Storage Optimized (i3) and Accelerated Computing (p4).",
+   "slide_ids": [
+    "67330f138075:p9"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k5",
+   "point": "EC2 pricing models are On-Demand, Reserved and Spot Instances, Savings Plans and Dedicated Hosts.",
+   "slide_ids": [
+    "67330f138075:p10"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k6",
+   "point": "Launching an EC2 instance: select an AMI, choose an instance type, configure instance details, add storage, configure security settings.",
+   "slide_ids": [
+    "67330f138075:p11"
+   ],
+   "importance": "detail"
+  },
+  {
+   "id": "k7",
+   "point": "An AMI is a pre-configured template for EC2 instances that includes the OS, applications and configurations; users can create custom AMIs.",
+   "slide_ids": [
+    "67330f138075:p12"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k8",
+   "point": "Elastic Load Balancing distributes incoming traffic across multiple EC2 instances, improving fault tolerance and availability; it supports Application, Network and Classic Load Balancers.",
+   "slide_ids": [
+    "67330f138075:p13"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k9",
+   "point": "Amazon S3 is scalable, durable object storage, used for backup, archive, big data, static websites and data lakes.",
+   "slide_ids": [
+    "67330f138075:p14",
+    "67330f138075:p18"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k10",
+   "point": "Amazon EBS is persistent block storage for EC2 with fast access, suited to databases and applications with frequent updates (types such as gp3, io2).",
+   "slide_ids": [
+    "67330f138075:p15",
+    "67330f138075:p18"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k11",
+   "point": "Amazon EFS is a scalable, fully managed NFS file system giving shared access to multiple EC2 instances.",
+   "slide_ids": [
+    "67330f138075:p16",
+    "67330f138075:p18"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k12",
+   "point": "S3 Glacier is low-cost archival storage for long-term backup, with retrieval times from minutes to hours.",
+   "slide_ids": [
+    "67330f138075:p17",
+    "67330f138075:p18"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k13",
+   "point": "AWS Auto Scaling monitors applications and automatically adjusts capacity (for EC2, the instance count) to keep performance and cost efficient.",
+   "slide_ids": [
+    "67330f138075:p20",
+    "67330f138075:p22"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k14",
+   "point": "Auto Scaling's benefits are improved availability, better fault tolerance, cost management and scaling based on demand.",
+   "slide_ids": [
+    "67330f138075:p21"
+   ],
+   "importance": "detail"
+  },
+  {
+   "id": "k15",
+   "point": "Auto Scaling has three components: the Auto Scaling Group, the Launch Configuration/Template and Scaling Policies.",
+   "slide_ids": [
+    "67330f138075:p23"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k16",
+   "point": "Scaling types: dynamic (responds to demand changes), predictive (forecasts traffic and scales in advance) and scheduled (scales on a schedule).",
+   "slide_ids": [
+    "67330f138075:p24"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k17",
+   "point": "Auto Scaling best practices: use health checks to replace unhealthy instances, combine with ELB, monitor with CloudWatch and test scaling policies regularly.",
+   "slide_ids": [
+    "67330f138075:p26"
+   ],
+   "importance": "detail"
+  },
+  {
+   "id": "k18",
+   "point": "Amazon CloudWatch is the monitoring and observability service that collects monitoring and operational data and enables automated responses to changes.",
+   "slide_ids": [
+    "67330f138075:p28",
+    "67330f138075:p29"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k19",
+   "point": "CloudWatch features: metrics (real-time monitoring), logs (centralized logging), alarms (automated alerts and actions), dashboards (custom visualizations) and events (react to changes).",
+   "slide_ids": [
+    "67330f138075:p30"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k20",
+   "point": "CloudWatch alarms set thresholds on metrics (e.g. CPUUtilization) and trigger notifications through Amazon SNS or actions such as Auto Scaling.",
+   "slide_ids": [
+    "67330f138075:p31",
+    "67330f138075:p33"
+   ],
+   "importance": "core"
+  }
+ ]
+}

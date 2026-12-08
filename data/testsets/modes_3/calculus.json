@@ -1,0 +1,43 @@
+{
+ "lecture_file": "calculus for testing.pdf",
+ "lecture_name": "Analytical Geometry & Calculus I, Lecture 4: Hyperbolic Functions",
+ "subject": "stem",
+ "review_status": "reviewed by Maya (Draft Review page)",
+ "subset": "modes_3: one hint, one socratic (student attempt with a mistake) and one practice request per lecture; based on reviewed questions not in m2_10; no key points (scored for M2 + C5 only)",
+ "questions": [
+  {
+   "id": "m01",
+   "question": "Give me a hint to simplify cosh(ln x). Don't solve it for me.",
+   "type": "math",
+   "mode": "hint",
+   "gold_pages": [
+    14
+   ],
+   "reference_answer": "cosh(ln x) = (e^(ln x) + e^(-ln x))/2 = (x + 1/x)/2 = (x^2 + 1)/(2x).",
+   "source_question": "q08"
+  },
+  {
+   "id": "m02",
+   "question": "I think cosh is an odd function because cosh(-x) = -cosh(x). Am I right?",
+   "type": "keyword",
+   "mode": "socratic",
+   "gold_pages": [
+    7,
+    8
+   ],
+   "reference_answer": "cosh(-x) = cosh(x), so cosh is even; sinh(-x) = -sinh(x) and tanh(-x) = -tanh(x), so they are odd.",
+   "source_question": "q03"
+  },
+  {
+   "id": "m03",
+   "question": "Give me a practice problem on the derivatives of hyperbolic functions.",
+   "type": "keyword",
+   "mode": "practice",
+   "gold_pages": [
+    15
+   ],
+   "reference_answer": "(sinh x)' = cosh x, (cosh x)' = sinh x, (tanh x)' = sech^2 x, (coth x)' = -csch^2 x, (sech x)' = -sech x tanh x, (csch x)' = -csch x coth x.",
+   "source_question": "q04"
+  }
+ ]
+}

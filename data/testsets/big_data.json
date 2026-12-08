@@ -2,7 +2,7 @@
   "lecture_file": "big data for testing.pdf",
   "lecture_name": "Module 4: Advanced Analytics, Theory and Methods",
   "subject": "stem",
-  "review_status": "DRAFT written by Claude from the slide text on 2026-11-26. Needs human review: check each question, gold_pages and key_points.",
+  "review_status": "Reviewed by a person on 2026-11-29 (review page): all questions checked; software q07 removed.",
   "questions": [
     {"id": "q01", "question": "Which technique category matches each type of problem covered in the course?", "type": "table", "gold_pages": [4],
      "reference_answer": "Grouping by similarity: clustering (k-means); relationships between items/actions: association rules (Apriori); outcome vs inputs: regression (linear regression); assigning known labels: classification (Naive Bayes, decision trees); text data: text analysis (regular expressions, bag of words, TF-IDF).",

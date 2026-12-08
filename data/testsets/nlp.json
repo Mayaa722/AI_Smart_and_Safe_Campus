@@ -2,7 +2,7 @@
   "lecture_file": "nlp for testing.pdf",
   "lecture_name": "AIS411 NLP, Chapter 6: Sentiment Analysis",
   "subject": "stem",
-  "review_status": "DRAFT written by Claude from the slide text on 2026-11-26. Needs human review: check each question, gold_pages and key_points.",
+  "review_status": "Reviewed by a person on 2026-11-29 (review page): all questions checked; software q07 removed.",
   "questions": [
     {"id": "q01", "question": "What are the three approaches to sentiment analysis covered in the chapter?", "type": "keyword", "gold_pages": [3, 49],
      "reference_answer": "Rule-based (hand-written rules plus sentiment lexicons), machine learning (models learn patterns from labeled data) and deep learning (neural networks such as CNN, LSTM and BERT that learn context).",

@@ -2,7 +2,7 @@
   "lecture_file": "software for testing.pdf",
   "lecture_name": "Chapter 4: Requirements Engineering (Lecture 3)",
   "subject": "stem",
-  "review_status": "DRAFT written by Claude from the slide text on 2026-11-26. Needs human review: check each question, gold_pages and key_points.",
+  "review_status": "Reviewed by a person on 2026-11-29 (review page): all questions checked; software q07 removed.",
   "questions": [
     {"id": "q01", "question": "What is requirements engineering?", "type": "keyword", "gold_pages": [3],
      "reference_answer": "The process of establishing the services that the customer requires from a system and the constraints under which it operates and is developed.",
@@ -22,9 +22,6 @@
     {"id": "q06", "question": "What are the guidelines for writing requirements?", "type": "keyword", "gold_pages": [31],
      "reference_answer": "Invent a standard format and use it for all requirements, use language consistently ('shall' for mandatory, 'should' for desirable), highlight key parts of the requirement, and avoid computer jargon.",
      "key_points": ["standard format for all requirements", "'shall' for mandatory, 'should' for desirable", "text highlighting for key parts", "avoid computer jargon"], "mode": "direct"},
-    {"id": "q07", "question": "Why might a requirement be written vaguely at first and then in great detail later?", "type": "paraphrase", "gold_pages": [4, 5],
-     "reference_answer": "Requirements serve a dual function: for a bid they must be abstract and open to interpretation so several contractors can propose solutions; once the contract is awarded, the contractor writes a detailed system definition that the client can validate.",
-     "key_points": ["dual function of requirements", "abstract so several contractors can bid", "detailed once the contract is awarded"], "mode": "direct"},
     {"id": "q08", "question": "Why can a vague word in a requirement cause the developers to build the wrong thing?", "type": "paraphrase", "gold_pages": [11],
      "reference_answer": "Ambiguous requirements may be interpreted differently by developers and users: e.g. 'search' meant searching all clinics for the user but searching a single chosen clinic for the developer.",
      "key_points": ["ambiguous requirements are interpreted differently", "example: 'search' across all clinics vs in one clinic"], "mode": "direct"},

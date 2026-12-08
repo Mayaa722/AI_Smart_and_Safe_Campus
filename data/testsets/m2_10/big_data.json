@@ -1,0 +1,176 @@
+{
+ "lecture_file": "big data for testing.pdf",
+ "lecture_name": "Module 4: Advanced Analytics, Theory and Methods",
+ "subject": "stem",
+ "review_status": "Reviewed by a person on 2026-11-29 (review page): all questions checked; software q07 removed.",
+ "questions": [
+  {
+   "id": "q01",
+   "question": "Which technique category matches each type of problem covered in the course?",
+   "type": "table",
+   "gold_pages": [
+    4
+   ],
+   "reference_answer": "Grouping by similarity: clustering (k-means); relationships between items/actions: association rules (Apriori); outcome vs inputs: regression (linear regression); assigning known labels: classification (Naive Bayes, decision trees); text data: text analysis (regular expressions, bag of words, TF-IDF).",
+   "key_points": [
+    "clustering: k-means",
+    "association rules: Apriori",
+    "regression: linear regression",
+    "classification: Naive Bayes, decision trees",
+    "text analysis: regex, bag of words, TF-IDF"
+   ],
+   "mode": "direct"
+  },
+  {
+   "id": "q02",
+   "question": "What is the difference between partitional and hierarchical clustering?",
+   "type": "keyword",
+   "gold_pages": [
+    8
+   ],
+   "reference_answer": "Partitional clustering divides objects into non-overlapping subsets so each object is in exactly one cluster; hierarchical clustering produces a set of nested clusters organized as a tree (dendrogram).",
+   "key_points": [
+    "partitional: non-overlapping, each object in exactly one cluster",
+    "hierarchical: nested clusters",
+    "organized as a dendrogram"
+   ],
+   "mode": "direct"
+  },
+  {
+   "id": "q03",
+   "question": "What are the input and output of k-means clustering?",
+   "type": "keyword",
+   "gold_pages": [
+    10
+   ],
+   "reference_answer": "Input: numerical data with a distance metric over the variable space (e.g. Euclidean distance). Output: the centers of each discovered cluster and the assignment of each input datum to a cluster.",
+   "key_points": [
+    "numerical input",
+    "a distance metric such as Euclidean distance",
+    "output: cluster centers",
+    "output: assignment of each point to a cluster"
+   ],
+   "mode": "direct"
+  },
+  {
+   "id": "q08",
+   "question": "In the k-means example with K=2, what were the initial centroids and what are the final clusters?",
+   "type": "math",
+   "gold_pages": [
+    15,
+    18
+   ],
+   "reference_answer": "Initial centroids m1 = (1.0, 1.0) and m2 = (5.0, 7.0); the algorithm stops with clusters {1, 2} and {3, 4, 5, 6, 7}.",
+   "key_points": [
+    "m1 = (1.0, 1.0), m2 = (5.0, 7.0)",
+    "final clusters {1, 2} and {3, 4, 5, 6, 7}",
+    "stops because assignments no longer change"
+   ],
+   "mode": "direct"
+  },
+  {
+   "id": "q09",
+   "question": "For the Play Tennis example x' = (Sunny, Cool, High, Strong), what does Naive Bayes predict and why?",
+   "type": "math",
+   "gold_pages": [
+    53,
+    52
+   ],
+   "reference_answer": "P(Yes|x') is proportional to 0.0053 and P(No|x') to 0.0206; since P(Yes|x') < P(No|x'), the MAP rule labels x' as 'No'.",
+   "key_points": [
+    "P(Yes|x') about 0.0053",
+    "P(No|x') about 0.0206",
+    "MAP rule: predict No"
+   ],
+   "mode": "direct"
+  },
+  {
+   "id": "q11",
+   "question": "Why is adding more clusters not always a sign of a better clustering?",
+   "type": "paraphrase",
+   "gold_pages": [
+    22
+   ],
+   "reference_answer": "Increasing K is an easy way to reduce SSE, but a good clustering with a smaller K can have a lower SSE than a poor clustering with a higher K.",
+   "key_points": [
+    "SSE always drops as K grows",
+    "a good clustering with smaller K can beat a poor one with larger K"
+   ],
+   "mode": "direct"
+  },
+  {
+   "id": "q12",
+   "question": "How do I choose a good number of clusters?",
+   "type": "paraphrase",
+   "gold_pages": [
+    23,
+    27
+   ],
+   "reference_answer": "Use the elbow heuristic on the within-cluster sum of squares (WCSS) plotted against K; also check diagnostics: decrease K if clusters have few points or centroids are too close, increase K if expected splits are missing.",
+   "key_points": [
+    "elbow of the WCSS plot against K",
+    "few points per cluster or close centroids: decrease K",
+    "missing expected splits: increase K"
+   ],
+   "mode": "direct"
+  },
+  {
+   "id": "q17",
+   "question": "In the decision tree structure diagram, what do internal nodes, branches and leaf nodes represent?",
+   "type": "visual",
+   "gold_pages": [
+    58
+   ],
+   "reference_answer": "Internal nodes are decisions on a variable, branches are the outcomes of a test, and leaf nodes are class labels.",
+   "key_points": [
+    "internal node: decision on a variable",
+    "branch: outcome of a test",
+    "leaf node: class label"
+   ],
+   "mode": "direct"
+  },
+  {
+   "id": "q18",
+   "question": "and what is its confidence in the other direction?",
+   "type": "followup",
+   "gold_pages": [
+    86
+   ],
+   "history": [
+    {
+     "role": "student",
+     "content": "What is the confidence of the rule home_owner -> credit_good?"
+    },
+    {
+     "role": "tutor",
+     "content": "713 records are home owners and 527 of them have good credit, so the confidence is 527/713 = 74%."
+    }
+   ],
+   "reference_answer": "credit_good -> home_owner: 700 records have good credit and 527 of them are home owners, so the confidence is 527/700 = 75%.",
+   "key_points": [
+    "credit_good -> home_owner",
+    "527/700",
+    "75%"
+   ],
+   "mode": "direct"
+  },
+  {
+   "id": "q19",
+   "question": "What is an ROC curve, and what is the difference between sensitivity and specificity?",
+   "type": "multi",
+   "gold_pages": [
+    54,
+    55
+   ],
+   "reference_answer": "An ROC curve shows a classification model's performance at all thresholds by plotting the true positive rate against the false positive rate. Sensitivity is the true positive rate (recall); specificity is the true negative rate (262/300 = 0.87 in the credit example).",
+   "key_points": [
+    "ROC: performance at all thresholds",
+    "plots TPR against FPR",
+    "sensitivity = true positive rate (recall)",
+    "specificity = true negative rate"
+   ],
+   "mode": "direct"
+  }
+ ],
+ "subset": "M2/M3 benchmark, 10 per lecture (see _scripts/m2_subset.py)"
+}

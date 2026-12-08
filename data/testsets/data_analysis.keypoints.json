@@ -1,0 +1,185 @@
+{
+ "reviewed": true,
+ "note": "DRAFT written by Claude on 2026-12-01 from the slide text and image descriptions. Maya must check every point (true, on the cited slides, important enough for a summary), edit or delete, then set reviewed to true. Used only for summary coverage (M3).",
+ "key_points": [
+  {
+   "id": "k1",
+   "point": "Stacked (long) data has one observation per row, ideal for repeated measures and time series; unstacked (wide) data has all observations for one entity in a row, easier to read and enter; the choice depends on the analysis.",
+   "slide_ids": [
+    "411548657528:p3",
+    "411548657528:p4"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k2",
+   "point": "Exploratory data analysis explores the data's patterns without formal hypotheses and comes before confirmatory data analysis, which tests hypotheses with statistical tests.",
+   "slide_ids": [
+    "411548657528:p5"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k3",
+   "point": "EDA aims to understand the data's structure, uncover patterns and anomalies, detect outliers, validate assumptions and lay the groundwork for later analyses.",
+   "slide_ids": [
+    "411548657528:p6"
+   ],
+   "importance": "detail"
+  },
+  {
+   "id": "k4",
+   "point": "Categorical data is nominal (categories without order) or ordinal (ordered categories); quantitative data is interval (no true zero) or ratio (true zero).",
+   "slide_ids": [
+    "411548657528:p7",
+    "411548657528:p8"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k5",
+   "point": "Central tendency is described by the mean, median and mode; variability by the variance, standard deviation and standard error.",
+   "slide_ids": [
+    "411548657528:p10",
+    "411548657528:p11"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k6",
+   "point": "A sample variance divides by n - 1 (Bessel's correction) to give an unbiased estimate; a population variance divides by n; the SD is the square root of the variance.",
+   "slide_ids": [
+    "411548657528:p11",
+    "411548657528:p12",
+    "411548657528:p14"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k7",
+   "point": "The normal distribution is symmetric about the mean and is the most common assumption of statistical tests, so variables should be checked for normality.",
+   "slide_ids": [
+    "411548657528:p16",
+    "411548657528:p22"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k8",
+   "point": "The central limit theorem: for sufficiently large random samples, the distribution of sample means is approximately normal, whatever the population's distribution.",
+   "slide_ids": [
+    "411548657528:p16"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k9",
+   "point": "A high SD (relative to the mean) means scores are spread out; a low SD means most scores are near the mean.",
+   "slide_ids": [
+    "411548657528:p18"
+   ],
+   "importance": "detail"
+  },
+  {
+   "id": "k10",
+   "point": "Z-scores, Z = (X - mean)/SD, express a score in SD units from the mean (mean 0, SD 1); e.g. with mean 50 a score of 55 is 0.5 SD away if SD = 10 but 5 SD away (an outlier?) if SD = 1.",
+   "slide_ids": [
+    "411548657528:p19",
+    "411548657528:p20",
+    "411548657528:p21"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k11",
+   "point": "Empirical rule: about 68%, 95% and 99.7% of normal data lie within 1, 2 and 3 SDs of the mean.",
+   "slide_ids": [
+    "411548657528:p19"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k12",
+   "point": "Skewness measures asymmetry (positive skew: tail on the right); |skew| > 1 is highly skewed, 0.5-1 moderately skewed and below 0.5 approximately symmetric.",
+   "slide_ids": [
+    "411548657528:p22",
+    "411548657528:p23",
+    "411548657528:p24"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k13",
+   "point": "Kurtosis measures the height and sharpness of the central peak: leptokurtic is taller, platykurtic flatter, and the normal (mesokurtic) has kurtosis 0.",
+   "slide_ids": [
+    "411548657528:p17",
+    "411548657528:p22",
+    "411548657528:p25"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k14",
+   "point": "Positive skew is reduced with a square root or log transform and negative skew by squaring; outliers can be removed or adjusted.",
+   "slide_ids": [
+    "411548657528:p22",
+    "411548657528:p26"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k15",
+   "point": "Univariate data (one variable) is displayed with histograms (the number of bins matters), stem-and-leaf plots, boxplots and Q-Q plots.",
+   "slide_ids": [
+    "411548657528:p29",
+    "411548657528:p31",
+    "411548657528:p32"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k16",
+   "point": "A boxplot shows the median and the interquartile range (25th-75th percentile); points beyond Q1 - 1.5 IQR or Q3 + 1.5 IQR are outliers.",
+   "slide_ids": [
+    "411548657528:p34"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k17",
+   "point": "A Q-Q plot compares data quantiles with those of a normal distribution: points on the line suggest normality, deviations show skewness or kurtosis.",
+   "slide_ids": [
+    "411548657528:p35"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k18",
+   "point": "Bivariate displays: crosstabs for two categorical variables, box and bar plots for categorical + continuous, scatter plots for two continuous variables.",
+   "slide_ids": [
+    "411548657528:p41",
+    "411548657528:p44"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k19",
+   "point": "Multivariate data can be shown with pairwise scatterplots (less effective for categorical data), parallel coordinates (alpha blending helps) and network graphs.",
+   "slide_ids": [
+    "411548657528:p47",
+    "411548657528:p50",
+    "411548657528:p54",
+    "411548657528:p56"
+   ],
+   "importance": "detail"
+  },
+  {
+   "id": "k20",
+   "point": "Summary advice: examine every variable carefully before analysis, use visual displays and transform variables to deal with mistakes, outliers and distributions.",
+   "slide_ids": [
+    "411548657528:p59"
+   ],
+   "importance": "detail"
+  }
+ ]
+}

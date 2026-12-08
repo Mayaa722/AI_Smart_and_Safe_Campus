@@ -1,0 +1,44 @@
+{
+ "lecture_file": "data analysis for testing.pdf",
+ "lecture_name": "CSCI322 Data Analysis, Lecture 5: Exploratory Data Analysis",
+ "subject": "stem",
+ "review_status": "reviewed by Maya (Draft Review page)",
+ "subset": "modes_3: one hint, one socratic (student attempt with a mistake) and one practice request per lecture; based on reviewed questions not in m2_10; no key points (scored for M2 + C5 only)",
+ "questions": [
+  {
+   "id": "m01",
+   "question": "Can you give me a hint for deciding whether a score of 55 is unusual when the mean is 50 and the SD is 10?",
+   "type": "math",
+   "mode": "hint",
+   "gold_pages": [
+    21,
+    20
+   ],
+   "reference_answer": "z = (55 - 50)/10 = 0.5 SD from the mean (not much); with SD = 1, z = 5 SDs from the mean (a lot, possibly an outlier).",
+   "source_question": "q08"
+  },
+  {
+   "id": "m02",
+   "question": "I think the empirical rule says that about 68% of the data lies within two standard deviations of the mean. Is that right?",
+   "type": "keyword",
+   "mode": "socratic",
+   "gold_pages": [
+    19
+   ],
+   "reference_answer": "For a normal distribution about 68% of the data lies within one SD of the mean, about 95% within two SDs and about 99.7% within three SDs.",
+   "source_question": "q04"
+  },
+  {
+   "id": "m03",
+   "question": "Give me a practice problem on interpreting skewness values.",
+   "type": "keyword",
+   "mode": "practice",
+   "gold_pages": [
+    23,
+    24
+   ],
+   "reference_answer": "Below -1 or above 1: highly skewed; between -1 and -0.5 or between 0.5 and 1: moderately skewed; between -0.5 and 0.5: approximately symmetric.",
+   "source_question": "q05"
+  }
+ ]
+}

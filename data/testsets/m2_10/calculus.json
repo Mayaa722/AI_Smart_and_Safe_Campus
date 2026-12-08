@@ -1,0 +1,181 @@
+{
+ "lecture_file": "calculus for testing.pdf",
+ "lecture_name": "Analytical Geometry & Calculus I, Lecture 4: Hyperbolic Functions",
+ "subject": "stem",
+ "review_status": "Reviewed by a person on 2026-11-29 (review page): all questions checked; software q07 removed.",
+ "questions": [
+  {
+   "id": "q01",
+   "question": "What is the definition of sinh x and cosh x?",
+   "type": "keyword",
+   "gold_pages": [
+    3
+   ],
+   "reference_answer": "sinh x = (e^x - e^-x)/2 and cosh x = (e^x + e^-x)/2.",
+   "key_points": [
+    "sinh x = (e^x - e^-x)/2",
+    "cosh x = (e^x + e^-x)/2"
+   ],
+   "mode": "direct"
+  },
+  {
+   "id": "q02",
+   "question": "How are sech x and csch x defined?",
+   "type": "keyword",
+   "gold_pages": [
+    4
+   ],
+   "reference_answer": "sech x = 1/cosh x = 2/(e^x + e^-x); csch x = 1/sinh x = 2/(e^x - e^-x), for x not equal to 0.",
+   "key_points": [
+    "sech x = 1/cosh x = 2/(e^x + e^-x)",
+    "csch x = 1/sinh x = 2/(e^x - e^-x)",
+    "csch defined for x != 0"
+   ],
+   "mode": "direct"
+  },
+  {
+   "id": "q06",
+   "question": "Why is cosh^2 x - sinh^2 x always equal to 1?",
+   "type": "math",
+   "gold_pages": [
+    9
+   ],
+   "reference_answer": "Substitute the exponential definitions: ((e^x + e^-x)/2)^2 - ((e^x - e^-x)/2)^2 = (e^2x + 2 + e^-2x - e^2x + 2 - e^-2x)/4 = 4/4 = 1.",
+   "key_points": [
+    "use the exponential definitions",
+    "square both and subtract",
+    "the e^2x and e^-2x terms cancel, leaving 4/4 = 1"
+   ],
+   "mode": "direct"
+  },
+  {
+   "id": "q07",
+   "question": "Show that (1 - tanh x)/(1 + tanh x) = e^(-2x).",
+   "type": "math",
+   "gold_pages": [
+    10
+   ],
+   "reference_answer": "Write tanh x = sinh x / cosh x and multiply through by cosh x: (cosh x - sinh x)/(cosh x + sinh x) = e^-x / e^x = e^-2x.",
+   "key_points": [
+    "tanh x = sinh x / cosh x",
+    "becomes (cosh x - sinh x)/(cosh x + sinh x)",
+    "cosh x - sinh x = e^-x and cosh x + sinh x = e^x",
+    "result e^-2x"
+   ],
+   "mode": "direct"
+  },
+  {
+   "id": "q11",
+   "question": "How do you get the derivative of tanh x from sinh and cosh?",
+   "type": "paraphrase",
+   "gold_pages": [
+    17
+   ],
+   "reference_answer": "Use the quotient rule on sinh x / cosh x: (cosh^2 x - sinh^2 x)/cosh^2 x = 1/cosh^2 x = sech^2 x.",
+   "key_points": [
+    "quotient rule on sinh x / cosh x",
+    "numerator cosh^2 x - sinh^2 x = 1",
+    "result sech^2 x"
+   ],
+   "mode": "direct"
+  },
+  {
+   "id": "q12",
+   "question": "What happens to tanh x when x becomes very large or very negative?",
+   "type": "paraphrase",
+   "gold_pages": [
+    25,
+    26
+   ],
+   "reference_answer": "tanh x approaches 1 as x goes to infinity and -1 as x goes to minus infinity; its range is (-1, 1).",
+   "key_points": [
+    "limit 1 as x goes to infinity",
+    "limit -1 as x goes to minus infinity",
+    "range (-1, 1)"
+   ],
+   "mode": "direct"
+  },
+  {
+   "id": "q15",
+   "question": "Looking at the graphs slide, what are the domain and range of csch x?",
+   "type": "visual",
+   "gold_pages": [
+    28,
+    29
+   ],
+   "reference_answer": "Domain: all real numbers except 0. Range: all real numbers except 0. It is an odd function.",
+   "key_points": [
+    "domain R - {0}",
+    "range R - {0}",
+    "odd function"
+   ],
+   "mode": "direct"
+  },
+  {
+   "id": "q16",
+   "question": "and what about sech x?",
+   "type": "followup",
+   "gold_pages": [
+    27,
+    29
+   ],
+   "history": [
+    {
+     "role": "student",
+     "content": "What are the domain and range of cosh x?"
+    },
+    {
+     "role": "tutor",
+     "content": "cosh x has domain all real numbers and range [1, infinity); it is an even function."
+    }
+   ],
+   "reference_answer": "sech x = 1/cosh x has domain all real numbers and range (0, 1]; it is an even function.",
+   "key_points": [
+    "domain R",
+    "range (0, 1]",
+    "even function",
+    "reciprocal of cosh"
+   ],
+   "mode": "direct"
+  },
+  {
+   "id": "q17",
+   "question": "how does that change if the input is a function u(x)?",
+   "type": "followup",
+   "gold_pages": [
+    19
+   ],
+   "history": [
+    {
+     "role": "student",
+     "content": "What is the derivative of sinh x?"
+    },
+    {
+     "role": "tutor",
+     "content": "The derivative of sinh x is cosh x."
+    }
+   ],
+   "reference_answer": "With the chain rule, d/dx sinh u = cosh u · du/dx (and similarly for the other hyperbolic functions).",
+   "key_points": [
+    "chain rule",
+    "d/dx sinh u = cosh u · du/dx"
+   ],
+   "mode": "direct"
+  },
+  {
+   "id": "q18",
+   "question": "What is the double-angle formula for sinh 2x, and how can cosh^2 x be written using cosh 2x?",
+   "type": "multi",
+   "gold_pages": [
+    11
+   ],
+   "reference_answer": "sinh 2x = 2 sinh x cosh x, and cosh^2 x = (cosh 2x + 1)/2.",
+   "key_points": [
+    "sinh 2x = 2 sinh x cosh x",
+    "cosh^2 x = (1/2)(cosh 2x + 1)"
+   ],
+   "mode": "direct"
+  }
+ ],
+ "subset": "M2/M3 benchmark, 10 per lecture (see _scripts/m2_subset.py)"
+}

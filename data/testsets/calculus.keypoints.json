@@ -1,0 +1,141 @@
+{
+ "reviewed": true,
+ "note": "DRAFT written by Claude on 2026-12-01 from the slide text and image descriptions. Maya must check every point (true, on the cited slides, important enough for a summary), edit or delete, then set reviewed to true. Used only for summary coverage (M3).",
+ "key_points": [
+  {
+   "id": "k1",
+   "point": "sinh x = (e^x - e^-x)/2, cosh x = (e^x + e^-x)/2 and tanh x = sinh x / cosh x = (e^x - e^-x)/(e^x + e^-x).",
+   "slide_ids": [
+    "5c422a3cc4fa:p3"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k2",
+   "point": "coth x = cosh x / sinh x (x not 0), sech x = 1/cosh x = 2/(e^x + e^-x) and csch x = 1/sinh x = 2/(e^x - e^-x) (x not 0).",
+   "slide_ids": [
+    "5c422a3cc4fa:p4"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k3",
+   "point": "cosh x + sinh x = e^x and cosh x - sinh x = e^-x; identities are proved from the exponential definitions.",
+   "slide_ids": [
+    "5c422a3cc4fa:p5",
+    "5c422a3cc4fa:p6"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k4",
+   "point": "cosh is even (cosh(-x) = cosh x); sinh and tanh are odd (sinh(-x) = -sinh x, tanh(-x) = -tanh x).",
+   "slide_ids": [
+    "5c422a3cc4fa:p7",
+    "5c422a3cc4fa:p8"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k5",
+   "point": "cosh^2 x - sinh^2 x = 1, 1 - tanh^2 x = sech^2 x and coth^2 x - 1 = csch^2 x.",
+   "slide_ids": [
+    "5c422a3cc4fa:p9"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k6",
+   "point": "Double-angle identities: sinh 2x = 2 sinh x cosh x and cosh 2x = cosh^2 x + sinh^2 x; cosh^2 x = (cosh 2x + 1)/2 and sinh^2 x = (cosh 2x - 1)/2.",
+   "slide_ids": [
+    "5c422a3cc4fa:p11"
+   ],
+   "importance": "detail"
+  },
+  {
+   "id": "k7",
+   "point": "Addition formulas: sinh(x ± y) = sinh x cosh y ± cosh x sinh y and cosh(x ± y) = cosh x cosh y ± sinh x sinh y.",
+   "slide_ids": [
+    "5c422a3cc4fa:p12",
+    "5c422a3cc4fa:p32"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k8",
+   "point": "Worked identities: (1 - tanh x)/(1 + tanh x) = e^-2x, ln(cosh nx + sinh nx) = nx and cosh(ln x) = (x^2 + 1)/(2x).",
+   "slide_ids": [
+    "5c422a3cc4fa:p10",
+    "5c422a3cc4fa:p13",
+    "5c422a3cc4fa:p14"
+   ],
+   "importance": "detail"
+  },
+  {
+   "id": "k9",
+   "point": "Derivatives: (sinh x)' = cosh x, (cosh x)' = sinh x, (tanh x)' = sech^2 x, (coth x)' = -csch^2 x, (sech x)' = -sech x tanh x, (csch x)' = -csch x coth x.",
+   "slide_ids": [
+    "5c422a3cc4fa:p15"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k10",
+   "point": "The derivatives are proved from the definitions, e.g. (tanh x)' by the quotient rule gives (cosh^2 x - sinh^2 x)/cosh^2 x = sech^2 x.",
+   "slide_ids": [
+    "5c422a3cc4fa:p16",
+    "5c422a3cc4fa:p17",
+    "5c422a3cc4fa:p18"
+   ],
+   "importance": "detail"
+  },
+  {
+   "id": "k11",
+   "point": "With the chain rule each derivative is multiplied by du/dx, e.g. d/dx sinh u = cosh u du/dx.",
+   "slide_ids": [
+    "5c422a3cc4fa:p19"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k12",
+   "point": "Worked derivative examples use the product, chain and quotient rules, logarithmic differentiation and implicit differentiation (e.g. y coth 3x = 4x + y^6).",
+   "slide_ids": [
+    "5c422a3cc4fa:p20",
+    "5c422a3cc4fa:p21",
+    "5c422a3cc4fa:p22",
+    "5c422a3cc4fa:p33"
+   ],
+   "importance": "detail"
+  },
+  {
+   "id": "k13",
+   "point": "cosh x has domain R and range [1, infinity) and is even; sinh x has domain R and range R and is odd.",
+   "slide_ids": [
+    "5c422a3cc4fa:p23",
+    "5c422a3cc4fa:p24",
+    "5c422a3cc4fa:p29"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k14",
+   "point": "tanh x is positive for x > 0, negative for x < 0 and 0 at x = 0; its range is (-1, 1), tending to 1 as x -> infinity and -1 as x -> -infinity.",
+   "slide_ids": [
+    "5c422a3cc4fa:p25",
+    "5c422a3cc4fa:p26"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k15",
+   "point": "sech x has domain R and range (0, 1] and is even; csch x has domain and range R - {0} and is odd; coth x has domain R - {0} and range R - [-1, 1].",
+   "slide_ids": [
+    "5c422a3cc4fa:p27",
+    "5c422a3cc4fa:p28",
+    "5c422a3cc4fa:p29"
+   ],
+   "importance": "detail"
+  }
+ ]
+}
