@@ -29,18 +29,29 @@ def citation_findings(output: dict, allowed: set[str], text_fields: tuple[str, .
     return [finding("Unknown slide ids cited", ", ".join(unknown))] if unknown else []
 
 
+def _loose(text: str) -> str:
+    """Letters and digits only, so bullets, punctuation and words split across lines ("request-" + "to-send") still match."""
+    return " ".join(re.sub(r"[^0-9a-z]+", " ", squash(text)).split())
+
+
 def quote_in_slide(quote: str, slide: dict, include_visual: bool = False) -> bool:
-    quote = squash(quote)
-    if not quote:
+    exact = squash(quote)
+    if not exact:
         return False
-    if quote.startswith("image:"):
+    if exact.startswith("image:"):
         return True
     haystack = [slide.get("text", ""), *slide.get("tables", [])]
     if include_visual:
         description = slide.get("description") or {}
         haystack += [description.get("description", ""), description.get("transcription", "")]
         haystack += [t.get("markdown", "") for t in description.get("tables", [])]
-    return any(quote in squash(h) for h in haystack)
+    if any(exact in squash(h) for h in haystack):
+        return True
+    # Checkers often quote several slide lines at once, skipping the lines in between: each line must be on the slide.
+    fragments = [f for f in (_loose(p) for p in re.split(r"\n+|\s*(?:\.\.\.|…)\s*", quote)) if f]
+    loose = [_loose(h) for h in haystack]
+    return (any(len(f) >= 8 for f in fragments)
+            and all(any(f in h for h in loose) for f in fragments))
 
 
 # ---------- explanation ----------

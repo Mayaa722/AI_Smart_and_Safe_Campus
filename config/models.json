@@ -60,7 +60,7 @@
   "openrouter-nemotron-super": {
     "_note": "NVIDIA family (third family next to Gemini and gpt-oss). OpenRouter free models: 50 requests per day without credits.",
     "provider": "openai_compat", "model": "nvidia/nemotron-3.5-super-vl:free", "key_env": "OPENROUTER_API_KEY",
-    "base_url": "https://openrouter.ai/api/v1",
+    "base_url": "https://openrouter.ai/api/v1", "timeout_seconds": 600, "max_output_tokens_limit": 32768, "daily_reset": "utc",
     "vision": true, "schema_mode": "json_schema",
     "_note_extra_body": "Low reasoning: with default reasoning it used up to ~2k hidden tokens and sometimes hit the output limit.",
     "extra_body": {"reasoning": {"effort": "low"}},
@@ -70,9 +70,24 @@
   "openrouter-nemotron-super-key2": {
     "_note": "Same model and settings as openrouter-nemotron-super, second OpenRouter key; used only after the first key's daily limit.",
     "provider": "openai_compat", "model": "nvidia/nemotron-3.5-super-vl:free", "key_env": "NEW_OPENROUTER_API_KEY",
-    "base_url": "https://openrouter.ai/api/v1",
+    "base_url": "https://openrouter.ai/api/v1", "timeout_seconds": 600, "max_output_tokens_limit": 32768, "daily_reset": "utc",
     "vision": true, "schema_mode": "json_schema",
     "extra_body": {"reasoning": {"effort": "low"}},
     "rpm": 15, "rpd": 50, "tpm": 1000000, "max_input_tokens": 100000, "max_output_tokens": 8192
+  },
+
+  "groq-qwen3.8-27b-solver": {
+    "_note": "2026-12-01: evaluation second blind solver for M4 (Qwen family: differs from the generator Gemini and the judge Nemotron). Groq allows this model 1000 output tokens/minute: max output 1000, one request per minute; a C3 answer is short. Temperature 0.3 (repetition loops at 0).",
+    "provider": "openai_compat", "model": "qwen/qwen3.8-27b", "key_env": "GROQ_API_KEY",
+    "base_url": "https://api.groq.com/openai/v1",
+    "vision": false, "schema_mode": "json_schema", "temperature": 0.3,
+    "rpm": 1, "rpd": 1000, "tpm": 8000, "max_input_tokens": 6000, "max_output_tokens": 1000
+  },
+  "groq-qwen3.8-27b-solver-key2": {
+    "_note": "2026-12-01: evaluation second blind solver for M4 (Qwen family: differs from the generator Gemini and the judge Nemotron). Groq allows this model 1000 output tokens/minute: max output 1000, one request per minute; a C3 answer is short. Temperature 0.3 (repetition loops at 0).",
+    "provider": "openai_compat", "model": "qwen/qwen3.8-27b", "key_env": "NEW_GROQ_API_KEY",
+    "base_url": "https://api.groq.com/openai/v1",
+    "vision": false, "schema_mode": "json_schema", "temperature": 0.3,
+    "rpm": 1, "rpd": 1000, "tpm": 8000, "max_input_tokens": 6000, "max_output_tokens": 1000
   }
 }

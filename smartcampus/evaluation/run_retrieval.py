@@ -30,6 +30,15 @@ def queries_for(question: dict, mode: str, lecture: Lecture) -> list[str]:
     return [question["question"]]
 
 
+def app_gate_retry(lecture: Lecture, question: dict, result: dict) -> tuple[str, dict]:
+    """The app's second try when the gate refuses (features/explain.py gate_retry): clearly unrelated -> refuse;
+    otherwise rewrite and search again. Only "refuse" counts as a refusal: when the second search is still below
+    the gate ("unsure"), the app answers with the slides found and lets the tutor decide."""
+    from ..features.explain import gate_retry
+    outcome, _, retrieval, _ = gate_retry(lecture, question["question"], question.get("history", []), result)
+    return outcome, {**retrieval, "abstain": outcome == "refuse"}
+
+
 def run(testset_path: str, configs: list[str] | None = None, query_mode: str = "raw", progress=print) -> dict:
     testset = load_testset(testset_path)
     ablations = load_ablations()
@@ -46,6 +55,9 @@ def run(testset_path: str, configs: list[str] | None = None, query_mode: str = "
         rows = []
         for q in testset["questions"]:
             result = lecture.retriever.search_many(queries_for(q, query_mode, lecture))
+            retry = None
+            if query_mode == "rewrite" and result["abstain"]:  # as the app does: second try before refusing
+                retry, result = app_gate_retry(lecture, q, result)
             per_q = result.get("per_question", [result])
             ranked_ids: list[str] = []
             core = [s["source_id"] for s in result["selected"] if s["reason"] == "retrieved"]
@@ -58,7 +70,7 @@ def run(testset_path: str, configs: list[str] | None = None, query_mode: str = "
             ranked = [page_of[s] for s in ranked_ids]
             evidence = [page_of[s["source_id"]] for s in result["selected"]]
             gold = q.get("gold_pages", [])
-            row = {"id": q["id"], "type": q.get("type", "other"), "gold": gold, "ranked": ranked[:15],
+            row = {"id": q["id"], "type": q.get("type", "other"), "gold": gold, "ranked": ranked[:15], "gate_retry": retry,
                    "evidence": evidence, "abstained": result["abstain"], "seconds": result["seconds"],
                    "mrr": reciprocal_rank(ranked, gold) if gold else None,
                    "evidence_recall": recall_at_k(evidence, gold, len(evidence)) if gold else None,

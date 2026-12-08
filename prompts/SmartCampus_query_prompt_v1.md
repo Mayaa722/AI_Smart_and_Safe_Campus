@@ -12,7 +12,7 @@ Search (step 9) needs complete, self-contained queries. Students write messages 
 
 ## When it runs (decided by code)
 - Explanation chat and quiz follow-ups only (not summary or quiz generation).
-- **Skipped** (the original message is used directly as one query) when ALL of these hold: there is no conversation history and no quiz context, the message has at most one "?", and it does not start with a reference word (it, this, that, they, why, and, also, what about). This saves a request on most first questions.
+- **Skipped** (the original message is used directly as one query) when ALL of these hold: there is no conversation history and no quiz context, the message has at most one "?", and it does not start with a reference word (it, this, that, these, those, they, them, and, also, what about, how about). A question that starts with "why" is complete on its own and is searched as written. This saves a request on most first questions.
 - Model: a small, fast model (for example a Flash-Lite model), the same for every arm. Temperature 0. Structured JSON.
 - **Fallback:** if the request fails or the output fails the code checks, the original message is used as a single query. No repair call is made, so a failure here never blocks the student.
 
@@ -48,7 +48,10 @@ TASK: Turn <student_message> into self-contained search questions.
    - Keep the student's meaning and level of detail. Do not answer, broaden or narrow the question.
    - If a reference cannot be resolved from the history, keep the question as written and set resolved to false.
 
-3. For each question, write a search_query in the lecture's language: the key terms of the question plus the lecture's own words for them (from <section_titles> or the history), 3–20 words, no filler words.
+3. For each question, write a search_query in the lecture's language, 3–20 words, no filler words:
+   - Keep the student's own key terms exactly, including names, numbers, symbols and formulas (for example "cosh^2 x - sinh^2 x = 1").
+   - Add only the words needed to replace a reference (for example "that layer" -> "data link layer").
+   - Do not add section titles, headings or topics the question does not ask about. <section_titles> is only for spelling the lecture's terms correctly.
 
 4. needs_lecture: false when the message needs no lecture content (greetings, thanks, questions about the app itself); otherwise true.
 ```

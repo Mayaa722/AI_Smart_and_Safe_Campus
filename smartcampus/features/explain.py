@@ -15,7 +15,7 @@ from ..evidence import feature_input
 from ..llm import QuotaExceeded
 from ..query import format_history, prepare_queries
 from ..repair import format_repair, repair_explanation
-from ..verify import claim_check, claim_findings, claims_flagged
+from ..verify import claim_check, claim_findings, claims_flagged, claims_unscored
 
 MODES = ("direct", "hint", "socratic", "practice")
 NOT_COVERED = ("I couldn't find this in the lecture slides, so I won't guess. "
@@ -153,7 +153,9 @@ def answer(lecture, session: ExplanationSession, message: str, mode: str = "dire
                 turn["check_error"] = check.get("error")
             else:
                 status = "verified"
-                if claims_flagged(check, vcfg.get("faithfulness_threshold", 0.9)):
+                if claims_unscored(check):
+                    status = "unscored"
+                elif claims_flagged(check, vcfg.get("faithfulness_threshold", 0.9)):
                     repaired, log = repair_explanation(generator, base_user, output, claim_findings(check), mode, version, images)
                     turn["content_repair"] = log
                     status = "unreviewed"
@@ -162,7 +164,7 @@ def answer(lecture, session: ExplanationSession, message: str, mode: str = "dire
                         recheck = claim_check(checker, lecture.name, slides, output["answer"], "explanation")
                         turn["claim_recheck"] = recheck
                         if recheck.get("ok") and not claims_flagged(recheck, vcfg.get("faithfulness_threshold", 0.9)):
-                            status = "verified"
+                            status = "unscored" if claims_unscored(recheck) else "verified"
         except QuotaExceeded as exc:  # keep the answer; say it was not (fully) checked
             turn["check_error"] = str(exc)
             status = "unchecked" if status == "unchecked" else "unreviewed"

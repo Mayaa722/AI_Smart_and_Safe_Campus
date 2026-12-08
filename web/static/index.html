@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartCampus Study Companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-uni">NILE UNIVERSITY</div>
+      <div class="brand-sub">UNIVERSITY CAMPUS PLATFORM</div>
+    </div>
+    <div class="product">
+      <div class="product-name">AI Smart &amp;<br>Safe Campus</div>
+      <div class="product-tag"><span class="dot"></span>STUDENT WORKSPACE</div>
+    </div>
+    <nav class="nav">
+      <button class="nav-item active" data-action="view" data-view="companion"><svg class="ic"><use href="#i-sparkles"/></svg>Study companion</button>
+      <button class="nav-item" data-action="view" data-view="library"><svg class="ic"><use href="#i-folder"/></svg>Study library</button>
+    </nav>
+    <div class="side-card" id="side-lecture"></div>
+    <div class="side-foot">
+      <div class="side-foot-title">Grounded in your slides</div>
+      <div class="side-foot-text">Every answer, summary and quiz is written only from the lecture you choose, with slide numbers you can open.</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-btn" data-action="menu" aria-label="Menu"><svg class="ic"><use href="#i-menu"/></svg></button>
+      <div class="crumbs"><svg class="ic"><use href="#i-home"/></svg><span>Campus</span><span class="sep">/</span><strong id="crumb">Study companion</strong></div>
+      <div class="topbar-right"><span class="pill-status" id="server-status">Connected</span></div>
+    </header>
+
+    <div class="content" id="view-companion">
+      <div class="greeting">
+        <div>
+          <h1>Study companion</h1>
+          <p class="muted">Ask, summarize and practise, using only your lecture slides.</p>
+        </div>
+        <div class="date-block"><div class="date" id="today"></div><div class="muted small" id="lecture-count"></div></div>
+      </div>
+
+      <div class="grid">
+        <div class="col-main">
+          <section class="card course-card" id="course-card"></section>
+
+          <section class="card companion">
+            <div class="card-head">
+              <h2><svg class="ic accent"><use href="#i-sparkles"/></svg>AI study companion</h2>
+              <span class="badge-blue"><svg class="ic"><use href="#i-book"/></svg>Course-grounded</span>
+            </div>
+            <div class="tabs" role="tablist">
+              <button class="tab active" data-action="tab" data-tab="ask">Ask AI</button>
+              <button class="tab" data-action="tab" data-tab="summary">Summarize</button>
+              <button class="tab" data-action="tab" data-tab="quiz">Quiz</button>
+              <button class="tab" data-action="tab" data-tab="slides">Slides</button>
+            </div>
+
+            <div class="panel" id="panel-ask">
+              <div id="thread" class="thread"></div>
+              <form class="composer" id="composer">
+                <div class="modes" id="modes"></div>
+                <div class="input-row">
+                  <textarea id="question" rows="1" placeholder="Ask about your lecture…"></textarea>
+                  <button class="send" type="submit" aria-label="Send"><svg class="ic"><use href="#i-arrow-up"/></svg></button>
+                </div>
+              </form>
+            </div>
+            <div class="panel hidden" id="panel-summary"></div>
+            <div class="panel hidden" id="panel-quiz"></div>
+            <div class="panel hidden" id="panel-slides"></div>
+          </section>
+        </div>
+
+        <div class="col-side">
+          <section class="card">
+            <div class="card-head"><h3><svg class="ic accent"><use href="#i-sliders"/></svg>Answer settings</h3></div>
+            <div class="setting">
+              <div><div class="setting-name">Prompt version</div><div class="setting-help" id="version-help"></div></div>
+              <div class="segmented" id="version-seg">
+                <button data-action="version" data-v="A">A</button><button data-action="version" data-v="B">B</button>
+              </div>
+            </div>
+            <div class="setting">
+              <div><div class="setting-name">Double-check answers</div><div class="setting-help">A second model checks every claim against the slides. Slower; uses extra quota.</div></div>
+              <button class="switch" id="verify-switch" data-action="verify" role="switch" aria-checked="false"><span></span></button>
+            </div>
+            <div class="setting-foot muted small" id="model-line"></div>
+          </section>
+
+          <section class="card outline-card">
+            <div class="card-head"><h3><svg class="ic accent"><use href="#i-list"/></svg>Lecture outline</h3><span class="muted small">Tap to ask</span></div>
+            <div id="outline" class="outline"></div>
+          </section>
+
+          <section class="card upload-card">
+            <div class="card-head"><h3><svg class="ic teal"><use href="#i-upload"/></svg>Add a lecture</h3></div>
+            <div id="upload-box"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <div class="content hidden" id="view-library">
+      <div class="greeting"><div><h1>Study library</h1><p class="muted">Your prepared lectures. Open one to study it, or add a new one.</p></div></div>
+      <div class="library" id="library"></div>
+    </div>
+  </main>
+</div>
+
+<div class="modal hidden" id="modal" data-action="modal-bg">
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <div><div class="eyebrow" id="modal-eyebrow"></div><div class="modal-title" id="modal-title"></div></div>
+      <div class="modal-tools">
+        <button class="icon-btn" data-action="modal-prev" aria-label="Previous slide"><svg class="ic"><use href="#i-left"/></svg></button>
+        <button class="icon-btn" data-action="modal-next" aria-label="Next slide"><svg class="ic"><use href="#i-right"/></svg></button>
+        <button class="icon-btn" data-action="modal-close" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+      </div>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.9 4.6 11 8l3.4 1.1a.6.6 0 0 1 0 1.1L11 11.4 9.9 14.8a.6.6 0 0 1-1.1 0L7.6 11.4 4.2 10.3a.6.6 0 0 1 0-1.1L7.6 8l1.2-3.4a.6.6 0 0 1 1.1 0ZM18 13l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2ZM17 3l.5 1.5L19 5l-1.5.5L17 7l-.5-1.5L15 5l1.5-.5L17 3Z"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5.5C5 4 8 4 12 6c4-2 7-2 9-.5V19c-2-1.5-5-1.5-9 .5-4-2-7-2-9-.5V5.5ZM12 6v13.5"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9.5 12 5l10 4.5L12 14 2 9.5Z"/><path d="M6 11.5V16c2 2 10 2 12 0v-4.5M22 9.5V15"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M8 16 16 8M9 8h7v7"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+    <symbol id="i-quiz" viewBox="0 0 24 24"><path d="m3 6 2 2 3-3M3 13l2 2 3-3M11 7h10M11 14h10M11 20h10"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></symbol>
+  </defs>
+</svg>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

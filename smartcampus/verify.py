@@ -77,13 +77,15 @@ def _check_parts(lecture_name: str, slides: list[dict], candidate: str, kind: st
     return parts
 
 
-def _claims_once(llm, lecture_name: str, slides: list[dict], candidate: str, kind: str) -> dict:
+def _claims_once(llm, lecture_name: str, slides: list[dict], candidate: str, kind: str,
+                 max_output_tokens: int | None = None) -> dict:
     by_id = {s["source_id"]: s for s in slides}
     block = f'<candidate type="{kind}">{candidate}</candidate>'
     result, retried = None, False
     for attempt in range(2):
         task = prompts.get("C1") + ("\nCopy every quote exactly, word for word, from the slide." if attempt else "")
-        response = llm.generate(_system(), _user(lecture_name, slides, [block], task), schema=schemas.C1, task="C1")
+        response = llm.generate(_system(), _user(lecture_name, slides, [block], task), schema=schemas.C1, task="C1",
+                                max_output_tokens=max_output_tokens)
         if not response.ok:
             return {"ok": False, "error": response.error}
         bad = [c for c in response.parsed["claims"]
@@ -102,6 +104,14 @@ def _claims_piece(llm, lecture_name: str, slides: list[dict], candidate: str, ki
     part = _claims_once(llm, lecture_name, slides, candidate, kind)
     if part["ok"] or not str(part.get("error", "")).startswith("Incomplete output") or depth >= 2:
         return part
+    # First try the whole piece again with more room: a reasoning judge (Nemotron) can spend its whole output budget
+    # thinking about maths, and checking halves separately loses context (calculus q06, 2026-12-03). Only for a model
+    # that allows more than its normal output size; otherwise the same request would just fail again.
+    spec = getattr(llm, "spec", None) or {}
+    if depth == 0 and spec.get("max_output_tokens_limit", 0) > spec.get("max_output_tokens", 4096):
+        bigger = _claims_once(llm, lecture_name, slides, candidate, kind, max_output_tokens=spec["max_output_tokens_limit"])
+        if bigger["ok"] or not str(bigger.get("error", "")).startswith("Incomplete output"):
+            return {**bigger, "retried": True} if bigger["ok"] else bigger
     sentences = _sentences(candidate)
     if len(sentences) < 2:
         return _claims_once(llm, lecture_name, slides, candidate, kind)
@@ -136,13 +146,15 @@ def claim_check(llm, lecture_name: str, slides: list[dict], candidate: str, kind
         model = part["model"]
     unverified = [c for c in claims if c["supporting_ids"] and c["quote"]
                   and not any(quote_in_slide(c["quote"], by_id[s], include_visual=True) for s in c["supporting_ids"] if s in by_id)]
-    counted = [c for c in claims if c["label"] != "additional_teaching" and c not in unverified]
+    # extra teaching and "the lecture does not cover X" statements cannot be quoted from a slide: reported, not scored
+    counted = [c for c in claims if c["label"] not in ("additional_teaching", "scope_statement") and c not in unverified]
     count = {label: sum(c["label"] == label for c in counted)
              for label in ("supported", "partially_supported", "not_supported", "contradicted")}
     denominator = sum(count.values())
     cited = [c for c in counted if c["cited_ids"]]
     return {"ok": True, "model": model, "claims": claims, "counts": count, "retried": retried, "parts": len(parts),
             "n_claims": len(claims), "additional_teaching": sum(c["label"] == "additional_teaching" for c in claims),
+            "scope_statements": sum(c["label"] == "scope_statement" for c in claims),
             "unverified_quotes": len(unverified),
             "faithfulness": count["supported"] / denominator if denominator else None,
             "contradiction_rate": count["contradicted"] / denominator if denominator else None,
@@ -159,6 +171,12 @@ def claim_findings(check: dict) -> list[dict]:
                              "details": f"Claim: {c['claim']} | Reason: {c['reason']}",
                              "slide_ids": c["supporting_ids"] or c["cited_ids"]})
     return findings
+
+
+def claims_unscored(check: dict) -> bool:
+    """The check ran but no claim could be counted (all extra teaching, or no quote found on its slide):
+    there is nothing to score, so the output must not count as verified."""
+    return bool(check.get("ok")) and check.get("faithfulness") is None
 
 
 def claims_flagged(check: dict, threshold: float) -> bool:

@@ -9,7 +9,8 @@ from . import prompts, schemas
 from .evidence import attr
 from .text import word_count
 
-REFERENCE_START = re.compile(r"^\s*(it|this|that|these|those|they|them|why|and|also|what about|how about)\b", re.I)
+# "why" is not a reference word: "Why is cosh^2 x - sinh^2 x = 1?" is complete, and rewriting it lost the formula (2026-11-29)
+REFERENCE_START = re.compile(r"^\s*(it|this|that|these|those|they|them|and|also|what about|how about)\b", re.I)
 
 
 def needs_rewrite(message: str, history: list[dict], quiz_context: dict | None) -> bool:
@@ -51,6 +52,10 @@ def prepare_queries(llm, document: dict, message: str, history: list[dict],
     if not response.ok:
         return {**fallback, "error": response.error}
     out = response.parsed
+    # A rewritten question always needs the search; "no lecture needed" is only for messages with no question
+    # ("thanks", "ok"). The model once set it to false for a follow-up whose answer it thought was in the chat
+    # (big data q18), so the tutor got no slides and wrongly said "not covered" (2026-11-30).
+    out["needs_lecture"] = bool(out["needs_lecture"] or out["questions"])
     limit = 3 * word_count(message) + 40
     valid = (len(out["questions"]) <= 4 and (out["questions"] or not out["needs_lecture"])
              and all(3 <= word_count(q["search_query"]) <= 20 and word_count(q["standalone_question"]) <= limit

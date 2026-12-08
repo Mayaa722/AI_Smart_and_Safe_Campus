@@ -68,6 +68,7 @@ STEP 2: For each claim:
   - "not_supported": no slide states or implies it.
   - "contradicted": a slide states the opposite or a different value.
   - "additional_teaching": the candidate explicitly labels it "Additional teaching". For these, only check that they do not contradict any slide; if they do, use "contradicted" instead.
+  - "scope_statement": the claim only says what the lecture does NOT cover (e.g. "the slides do not say which pricing model is cheapest"). Check the slides: if they DO cover it, use "contradicted" instead. Leave supporting_ids and quote empty.
 - supporting_ids: the slide ids that actually support the claim (empty if none).
 - evidence_type: "text", "table", "visual_description" or "none". Use the strongest one that supports it.
 - quote: a short exact quote from the supporting slide (empty if none).
@@ -80,7 +81,7 @@ STEP 2: For each claim:
   "claims": [ {
     "claim": "string",
     "cited_ids": ["..."],
-    "label": "supported | partially_supported | not_supported | contradicted | additional_teaching",
+    "label": "supported | partially_supported | not_supported | contradicted | additional_teaching | scope_statement",
     "supporting_ids": ["..."],
     "evidence_type": "text | table | visual_description | none",
     "quote": "string",
@@ -90,7 +91,7 @@ STEP 2: For each claim:
 ```
 
 **Computed by code**
-- **Faithfulness (M2)** = supported / (supported + partially_supported + not_supported + contradicted). `additional_teaching` claims are excluded and reported separately.
+- **Faithfulness (M2)** = supported / (supported + partially_supported + not_supported + contradicted). `additional_teaching` and `scope_statement` claims are excluded and reported separately.
 - **Contradiction rate** = contradicted / the same denominator (reported separately; the most serious error).
 - **Citation accuracy** = claims whose `cited_ids` overlap `supporting_ids` / claims with any citation.
 - **Quote check:** each `quote` must appear in that slide's text or table (normalised whitespace); otherwise the judgment is discarded and rerun once.

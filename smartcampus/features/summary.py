@@ -13,7 +13,7 @@ from ..checks import summary_findings
 from ..evidence import evidence_block, feature_input
 from ..llm import QuotaExceeded
 from ..repair import format_repair, repair_summary
-from ..verify import claim_check, claim_findings, claims_flagged
+from ..verify import claim_check, claim_findings, claims_flagged, claims_unscored
 
 
 def fit_slides(lecture_name: str, slides: list[dict], budget: int) -> tuple[list[dict], bool]:
@@ -78,7 +78,9 @@ def summarize(lecture, version: str | None = None, verify: bool | None = None) -
                 record["check_error"] = check.get("error")
             else:
                 status = "verified"
-                if claims_flagged(check, vcfg.get("faithfulness_threshold", 0.9)):
+                if claims_unscored(check):
+                    status = "unscored"
+                elif claims_flagged(check, vcfg.get("faithfulness_threshold", 0.9)):
                     repaired, log = repair_summary(generator, base_user, output, claim_findings(check), version)
                     record["content_repair"] = log
                     status = "unreviewed"
@@ -87,7 +89,7 @@ def summarize(lecture, version: str | None = None, verify: bool | None = None) -
                         recheck = claim_check(checker, lecture.name, slides, output["body"], "summary")
                         record["claim_recheck"] = recheck
                         if recheck.get("ok") and not claims_flagged(recheck, vcfg.get("faithfulness_threshold", 0.9)):
-                            status = "verified"
+                            status = "unscored" if claims_unscored(recheck) else "verified"
         except QuotaExceeded as exc:  # keep the summary; say it was not (fully) checked
             record["check_error"] = str(exc)
             status = "unchecked" if status == "unchecked" else "unreviewed"

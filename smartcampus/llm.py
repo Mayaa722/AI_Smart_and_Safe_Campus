@@ -41,6 +41,7 @@ class LLMResponse:
     waited_seconds: float = 0.0
     cached: bool = False
     request_hash: str = ""
+    salvaged: bool = False  # the provider rejected the JSON only for a missing free-text "reason"; filled with ""
 
     @property
     def ok(self) -> bool:
@@ -58,9 +59,30 @@ def parse_json(text: str) -> dict:
     start, end = text.find("{"), text.rfind("}")
     if start > 0 and end > start:
         text = text[start:end + 1]
-    return json.loads(text)
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError as exc:
+        if "Invalid \\escape" not in str(exc) and "Invalid \\uXXXX escape" not in str(exc):
+            raise
+        # A model wrote LaTeX with single backslashes inside a JSON string (\sinh, \cosh, \ln, \pi ...), which strict
+        # JSON rejects: the whole reply was lost (judge on calculus q02, 2026-12-01). Double only the backslashes
+        # that do not start a valid JSON escape, then parse again; restore_latex_in() fixes \frac, \text and \neq.
+        return json.loads(_ESCAPE_PAIR.sub(_keep_or_double, text))
 
 
+# a backslash and what follows it, read left to right so "\\" (an escaped backslash) stays one unit
+_ESCAPE_PAIR = re.compile(r'\\(u[0-9a-fA-F]{4}|.)', re.S)
+
+
+def _keep_or_double(match: re.Match) -> str:
+    rest = match.group(1)
+    return match.group(0) if rest in ('\\', '"', '/', 'b', 'f', 'n', 'r', 't') or rest[0] == 'u' and len(rest) == 5 \
+        else "\\\\" + rest
+
+
+# requests uses the first timeout for connecting AND for sending the body: a request with 4 large slide images
+# (cloud lecture, 9.4 MB) needed 40 s to upload on a slow connection and failed at 15 s (2026-11-30)
+UPLOAD_SECONDS = 120
 OVERLOAD_DELAYS = (30.0, 60.0, 120.0)  # seconds between retries after a 5xx ("model overloaded")
 
 
@@ -72,8 +94,17 @@ class Ledger:
     """Persistent request timestamps per model, so limits survive restarts."""
     _lock = threading.Lock()
 
-    def __init__(self, path: Path, rpm: int, rpd: int, tpm: int):
+    def __init__(self, path: Path, rpm: int, rpd: int, tpm: int, daily_reset: str = "rolling"):
         self.path, self.rpm, self.rpd, self.tpm = path, rpm, rpd, tpm
+        # "rolling": the daily limit counts the last 24 hours. "utc": it counts since 00:00 UTC, for providers whose
+        # daily quota resets at midnight UTC (OpenRouter free models), so a new day's quota is usable at once.
+        self.daily_reset = daily_reset
+
+    def day_count(self, rows: list, now: float) -> int:
+        if self.daily_reset == "utc":
+            day_start = now - (now % 86400)  # 00:00 UTC today (epoch seconds are UTC)
+            return sum(1 for r in rows if r[0] >= day_start)
+        return len(rows)
 
     def _load(self) -> list:
         cutoff = time.time() - 86400
@@ -116,7 +147,7 @@ class Ledger:
         while True:
             with self._lock:
                 rows, now = self._load(), time.time()
-                if len(rows) >= self.rpd:
+                if self.day_count(rows, now) >= self.rpd:
                     raise QuotaExceeded(f"Local daily request limit ({self.rpd}) reached for {self.path.stem}.")
                 minute = [r for r in rows if now - r[0] < 60]
                 used = sum(r[1] for r in minute)
@@ -139,9 +170,12 @@ class LLMClient:
         self.cache = cache
         self.cache_dir = runs_dir / "cache" / "llm"
         self.ledger = Ledger(runs_dir / "ledger" / f"{name}.json",
-                             self.spec.get("rpm", 10), self.spec.get("rpd", 500), self.spec.get("tpm", 10**9))
+                             self.spec.get("rpm", 10), self.spec.get("rpd", 500), self.spec.get("tpm", 10**9),
+                             self.spec.get("daily_reset", "rolling"))
         self.max_retries = max_retries
-        self.timeout = timeout
+        # a model may need longer: Nemotron (a reasoning model, free tier) thinks for 3-4k tokens on maths answers
+        # and timed out at 180 s on 4 of 10 calculus answers (2026-12-03); every retry also used a daily request
+        self.timeout = self.spec.get("timeout_seconds", timeout)
 
     @property
     def vision(self) -> bool:
@@ -154,8 +188,10 @@ class LLMClient:
         images = images or []
         if "temperature" in self.spec:  # model-specific (e.g. Qwen repeats itself at temperature 0)
             temperature = self.spec["temperature"]
-        max_out = min(max_output_tokens or self.spec.get("max_output_tokens", 4096),
-                      self.spec.get("max_output_tokens", 4096))
+        # max_output_tokens is the normal size; a caller may ask for more up to max_output_tokens_limit (only for a
+        # retry after a cut-off reply, so the normal request, and its cache key, stay the same)
+        default_out = self.spec.get("max_output_tokens", 4096)
+        max_out = min(max_output_tokens or default_out, max(default_out, self.spec.get("max_output_tokens_limit", 0)))
         if schema and self.spec.get("schema_mode") == "json_object":
             user = user + "\n\nReturn JSON matching this JSON Schema:\n" + json.dumps(schema)
         image_hashes = [(sid, hashlib.sha256(Path(p).read_bytes()).hexdigest()) for sid, p in images]
@@ -195,6 +231,11 @@ class LLMClient:
                 result.text, result.finish_reason, result.usage, result.error = text, finish, usage, None
                 break
             except _FormatError as exc:  # provider rejected malformed JSON: retry once only
+                salvaged = _salvage_missing_reasons(exc.failed_generation, schema)
+                if salvaged is not None:  # only a free-text "reason" was missing: use the reply (validated below)
+                    result.text, result.finish_reason, result.usage, result.error = salvaged, "stop", {}, None
+                    result.salvaged = True
+                    break
                 result.error = str(exc)
                 if format_retried or attempt == self.max_retries:
                     break
@@ -253,7 +294,7 @@ class LLMClient:
                    "contents": [{"role": "user", "parts": parts}], "generationConfig": config}
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.spec['model']}:generateContent"
         response = requests.post(url, headers={"x-goog-api-key": api_key}, json=payload,
-                                 timeout=(15, self.timeout))
+                                 timeout=(UPLOAD_SECONDS, self.timeout))
         _raise_for_status(response, api_key)
         data = response.json()
         candidate = (data.get("candidates") or [{}])[0]
@@ -276,7 +317,7 @@ class LLMClient:
         payload.update(self.spec.get("extra_body", {}))
         response = requests.post(self.spec["base_url"].rstrip("/") + "/chat/completions",
                                  headers={"Authorization": f"Bearer {api_key}"}, json=payload,
-                                 timeout=(15, self.timeout))
+                                 timeout=(UPLOAD_SECONDS, self.timeout))
         _raise_for_status(response, api_key)
         data = response.json()
         choice = data["choices"][0]
@@ -296,6 +337,43 @@ class _Fatal(RuntimeError):
 
 class _FormatError(RuntimeError):
     """The provider's own JSON-schema check rejected the output (Groq: json_validate_failed)."""
+
+    def __init__(self, message: str, failed_generation: str | None = None):
+        super().__init__(message)
+        self.failed_generation = failed_generation  # the rejected JSON text, when the provider returns it
+
+
+def _salvage_missing_reasons(text: str | None, schema: dict | None) -> str | None:
+    """Groq rejects a whole reply when the model leaves out a free-text "reason" field, e.g. gpt-oss-120b on the
+    claim check (C1) for software q2 on 2026-12-01: every claim was complete except "reason", on both tries.
+    "reason" is an explanation only and no score uses it. Fill ONLY missing "reason" strings with "" and accept
+    the reply if it then passes the full schema; anything else wrong still fails."""
+    if not text or schema is None:
+        return None
+    try:
+        data = parse_json(text)
+    except (json.JSONDecodeError, ValueError):
+        return None
+
+    def fill(node, sch):
+        if isinstance(node, dict) and sch.get("type") == "object":
+            props = sch.get("properties", {})
+            if ("reason" not in node and "reason" in sch.get("required", [])
+                    and props.get("reason", {}).get("type") == "string"):
+                node["reason"] = ""
+            for name, value in node.items():
+                if isinstance(props.get(name), dict):
+                    fill(value, props[name])
+        elif isinstance(node, list) and isinstance(sch.get("items"), dict):
+            for value in node:
+                fill(value, sch["items"])
+
+    fill(data, schema)
+    try:
+        validate(data, schema)
+    except ValidationError:
+        return None
+    return json.dumps(data, ensure_ascii=False)
 
 
 def _raise_for_status(response: requests.Response, api_key: str) -> None:
@@ -319,7 +397,11 @@ def _raise_for_status(response: requests.Response, api_key: str) -> None:
     if response.status_code == 429 and re.search(r"per[ -]day|PerDay|RPD|TPD|daily", response.text, re.I):
         raise QuotaExceeded(f"Provider daily quota reached: {message}")
     if response.status_code == 400 and "json_validate_failed" in response.text:  # message may be truncated
-        raise _FormatError(f"HTTP 400: {message}")
+        try:
+            failed = (response.json().get("error") or {}).get("failed_generation")
+        except (ValueError, AttributeError):
+            failed = None
+        raise _FormatError(f"HTTP 400: {message}", failed if isinstance(failed, str) else None)
     if response.status_code in (429, 500, 502, 503, 504):
         raise _Retryable(f"HTTP {response.status_code}: {message}", retry_after, response.status_code)
     raise _Fatal(f"HTTP {response.status_code}: {message}")

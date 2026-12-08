@@ -43,7 +43,9 @@
     "solver_2": "openrouter-nemotron-super",
     "solver_2_fallback": "openrouter-nemotron-super-key2",
     "judge": "openrouter-nemotron-super",
-    "judge_fallback": "openrouter-nemotron-super-key2"
+    "judge_fallback": "openrouter-nemotron-super-key2",
+    "eval_solver_2": "groq-qwen3.8-27b-solver",
+    "eval_solver_2_fallback": "groq-qwen3.8-27b-solver-key2"
   },
 
   "quiz": {"default_questions": 8, "seed": 42, "replace_withheld": true,

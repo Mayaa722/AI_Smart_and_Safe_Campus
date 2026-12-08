@@ -44,7 +44,11 @@ def run(testset_path: str, arms: list[str], versions: tuple[str, ...] = ("A", "B
     settings = load_settings()
     base = Lecture.from_file(testset["_lecture_path"], settings, testset.get("lecture_name"), progress=progress)
     judge = base.llm("judge")
-    solver2 = base.llm("solver_2")
+    # M4's second blind solver must be a different model from the judge (the app's own solver_2 is the judge's
+    # model, Nemotron): eval_solver_2 in settings, Qwen since 2026-12-01; older settings fall back to solver_2
+    solver2 = base.llm("eval_solver_2" if settings["models"].get("eval_solver_2") else "solver_2")
+    if "quiz" in features and getattr(solver2, "spec", {}).get("model") == judge.spec.get("model"):
+        raise ValueError("M4 needs two different blind solvers: eval_solver_2 uses the judge's model.")
     lecture_points = load_lecture_keypoints(testset_path)
     report = {"testset": testset["_path"], "lecture": base.name, "judge": judge.spec["model"],
               "created_at": datetime.now(timezone.utc).isoformat(), "app_verify": app_verify,
@@ -99,6 +103,8 @@ def _explain(lecture, testset, version, judge, app_verify, progress) -> list[dic
         slides = lecture.pages(turn.get("evidence_slides", []))
         if slides and output["covered_by_lecture"] != "no":
             final = claim_check(judge, lecture.name, slides, output["answer"], "explanation")
+            if not final.get("ok"):
+                row["judge_error"] = str(final.get("error"))[:300]  # a failed judge call, not a low score
             row["faithfulness"] = final.get("faithfulness")
             row["contradiction_rate"] = final.get("contradiction_rate")
             row["citation_accuracy"] = final.get("citation_accuracy")
@@ -118,7 +124,8 @@ def _explain(lecture, testset, version, judge, app_verify, progress) -> list[dic
             row["mode_compliance"] = check.get("compliance")
             row["mode_checks"] = check.get("checks")
         rows.append(row)
-        progress(f"  {q['id']}: faithfulness={row.get('faithfulness')} status={row['status']}")
+        progress(f"  {q['id']}: faithfulness={row.get('faithfulness')} status={row['status']}"
+                 + (f" JUDGE ERROR: {row['judge_error']}" if row.get("judge_error") else ""))
     return rows
 
 

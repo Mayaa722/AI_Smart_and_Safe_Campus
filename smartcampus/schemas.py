@@ -88,7 +88,8 @@ QUERY = obj({
 # ---------- checkers ----------
 C1 = obj({"claims": arr(obj({
     "claim": S, "cited_ids": STRINGS,
-    "label": enum("supported", "partially_supported", "not_supported", "contradicted", "additional_teaching"),
+    "label": enum("supported", "partially_supported", "not_supported", "contradicted", "additional_teaching",
+                  "scope_statement"),
     "supporting_ids": STRINGS, "evidence_type": enum("text", "table", "visual_description", "none"),
     "quote": S, "reason": S}))})
 
