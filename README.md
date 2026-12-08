@@ -38,11 +38,36 @@ pip install -r requirements.txt
 copy .env.example .env      # then add your own API keys
 ```
 
+API keys (all free tiers) go in `.env`; only the first three are needed to use the app:
+
+| Key | Used for |
+|---|---|
+| `GEMINI_API_KEY` | generator, slide descriptions, query rewriting (Gemini 3.5 Flash-Lite) |
+| `GROQ_API_KEY` (+ `NEW_GROQ_API_KEY`, optional second account) | in-app checker (gpt-oss-120b); second quiz solver in the benchmark (Qwen) |
+| `OPENROUTER_API_KEY` (+ `NEW_OPENROUTER_API_KEY`, optional) | second quiz solver in the app; judge in the benchmark (Nemotron) |
+| `MISTRAL_API_KEY`, `GITHUB_TOKEN`, `CEREBRAS_API_KEY` | only for the optional extra models in `config/models.json` |
+
+The second key of each provider is used only after the first one's daily limit.
 - Check the model IDs and limits in `config/models.json` against your own accounts.
 - The first search downloads bge-m3 and bge-reranker-v2-m3 (about 4.5 GB). Set `HF_HOME` in `.env` to choose where.
 - PPTX/DOCX page images need LibreOffice (any OS) or Microsoft Office (Windows). Without them, files are read as text only.
 
-## Use
+## Run the app
+
+**Web app** (recommended):
+
+```powershell
+web\run.bat                     # or: python web\server.py 8000, then open http://localhost:8000
+```
+
+Upload a lecture (PDF, PPTX or DOCX), then use Explanation, Summary or Quiz. Processing a new lecture takes a few
+minutes (slide descriptions + index); after that it is cached in `runs/`.
+
+**Streamlit app** (older, same pipeline): `streamlit run app/streamlit_app.py`
+
+**Tests** (no API keys or model calls needed): `python -m pytest tests` (64 tests).
+
+## Command line
 
 ```powershell
 python -m smartcampus.cli ingest "data/lectures/iot lecture for testing.pdf"              # process a lecture (prints doc_id)
@@ -54,14 +79,19 @@ python -m smartcampus.cli search <doc_id> "frequency bands"          # retrieval
 
 ## Benchmark
 
-**Start here:** [docs/SmartCampus_Evaluation_Guide.pdf](docs/SmartCampus_Evaluation_Guide.pdf) explains the metrics and
-equations, the results so far (provisional), and how to repeat the evaluation with your own model.
+**Start here:** [docs/evaluation_metrics.md](docs/evaluation_metrics.md) (also as
+[PDF](docs/SmartCampus_Evaluation_Metrics.pdf)) gives the final definition and equation of every metric.
+[docs/SmartCampus_Evaluation_Guide.pdf](docs/SmartCampus_Evaluation_Guide.pdf) explains how to repeat the evaluation
+with your own model.
 
 | What | Where |
 |---|---|
 | Add your model | `config/models.json` (generator in `config/settings.json`; keep the checker unchanged) |
 | Search setups (M1) | `config/ablations.json` |
-| Test questions (drafts, under review) | `data/testsets/*.json` |
+| Test questions (reviewed, 7 lectures) | `data/testsets/*.json` |
+| Lecture key points (reviewed; summary coverage) | `data/testsets/*.keypoints.json` |
+| Answer subset (10 per lecture, M2/M3) | `data/testsets/m2_10/` |
+| Teaching-mode questions (hint, socratic, practice) | `data/testsets/modes_3/` |
 | Lecture PDFs (not in git) | copy them into `data/lectures/` with the same file names |
 | Metric code | `smartcampus/evaluation/metrics.py`, `smartcampus/verify.py` |
 | Your results | `runs/eval/` (created when you run a benchmark) |
@@ -80,4 +110,5 @@ Reports (JSON + Markdown tables with n, mean and spread) are written to `runs/ev
 Every model response is cached in `runs/cache/`, so re-running a finished benchmark costs no quota;
 use `--repeats 3` to measure run-to-run variation (the cache is bypassed for the generator).
 
-The Streamlit app (`app/`) and the unit tests (`tests/`) are not in this branch yet.
+The judge (Nemotron, free tier) allows 2 x 50 requests per day, so a full M2-M4 run takes several days: just run the
+same command again after the daily reset (00:00 UTC); finished calls replay from the cache.
