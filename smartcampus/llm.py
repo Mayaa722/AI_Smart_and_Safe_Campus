@@ -226,6 +226,8 @@ class LLMClient:
             try:
                 if self.spec["provider"] == "gemini":
                     text, finish, usage = self._gemini(api_key, system, user, schema, images, temperature, max_out)
+                elif self.spec["provider"] == "anthropic":
+                    text, finish, usage = self._anthropic(api_key, system, user, schema, images, max_out)
                 else:
                     text, finish, usage = self._openai(api_key, system, user, schema, images, temperature, max_out)
                 result.text, result.finish_reason, result.usage, result.error = text, finish, usage, None
@@ -322,6 +324,40 @@ class LLMClient:
         data = response.json()
         choice = data["choices"][0]
         return choice["message"].get("content") or "", choice.get("finish_reason"), data.get("usage", {})
+
+    def _anthropic(self, api_key, system, user, schema, images, max_out):
+        """Claude via the official Anthropic SDK (2026-12-08: second writer for the model comparison).
+        No temperature: Claude Haiku 5.5 rejects non-default sampling values. Thinking is the model's default
+        (adaptive, effort medium). The SDK's own retries are off so this class's retry loop and ledger stay the
+        only ones; errors are mapped to the same _Retryable / _Fatal as the other providers."""
+        import anthropic
+        client = anthropic.Anthropic(api_key=api_key, max_retries=0, timeout=self.timeout)
+        content = []
+        for source_id, path in images:
+            content += [{"type": "text", "text": f"Image for slide [{source_id}]:"},
+                        {"type": "image", "source": {"type": "base64", "media_type": _mime(path), "data": _b64(path)}}]
+        content.append({"type": "text", "text": user})
+        kwargs = {"model": self.spec["model"], "max_tokens": max_out, "system": system,
+                  "messages": [{"role": "user", "content": content}]}
+        if schema is not None:
+            kwargs["output_config"] = {"format": {"type": "json_schema", "schema": schema}}
+        try:
+            response = client.messages.create(**kwargs)
+        except anthropic.RateLimitError as exc:
+            retry_after = exc.response.headers.get("retry-after")
+            raise _Retryable(f"HTTP 429: {str(exc)[:300]}", float(retry_after) if retry_after else None, 429)
+        except anthropic.APIStatusError as exc:
+            if exc.status_code >= 500:  # incl. 529 overloaded
+                raise _Retryable(f"HTTP {exc.status_code}: {str(exc)[:300]}", None, exc.status_code)
+            raise _Fatal(f"HTTP {exc.status_code}: {str(exc)[:300]}")
+        except anthropic.APIConnectionError as exc:
+            raise _Retryable(f"Connection error: {str(exc)[:200]}")
+        if response.stop_reason == "refusal":
+            raise _Fatal(f"Refused ({getattr(response.stop_details, 'category', None)})")
+        text = "".join(block.text for block in response.content if block.type == "text")
+        finish = {"end_turn": "stop", "stop_sequence": "stop", "max_tokens": "MAX_TOKENS"}.get(response.stop_reason,
+                                                                                            response.stop_reason)
+        return text, finish, response.usage.model_dump()
 
 
 class _Retryable(RuntimeError):
