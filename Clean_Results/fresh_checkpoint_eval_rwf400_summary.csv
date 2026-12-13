@@ -1,0 +1,8 @@
+result_category,model_key,display_name,governance,params,tau_raw,acc_pct,acc_ci95_pct,precision,recall_sensitivity,specificity,f1,roc_auc,auc_ci95,pr_auc,tp,tn,fp,fn
+FRESH_CHECKPOINT_EVALUATION_RESULTS,expA_fgn_v2_supervised,Phase 2 Exp A — FGN Scratch,Phase 2 Frozen,274449,0.538,80.0,"[76.00, 84.00]",0.8297,0.755,0.845,0.7906,0.8868,"[0.8500, 0.9198]",0.8751,151,169,31,49
+FRESH_CHECKPOINT_EVALUATION_RESULTS,expB_ssl_rwf_finetune,Phase 2 Exp B — FGN + RWF SSL,Phase 2 Frozen,274449,0.496,79.25,"[75.24, 83.25]",0.7826,0.81,0.775,0.7961,0.8731,"[0.8374, 0.9071]",0.8472,162,155,45,38
+FRESH_CHECKPOINT_EVALUATION_RESULTS,expC_ssl_rucf101_finetune,Phase 2 Exp C — FGN + R-UCF101 SSL (Primary),Phase 2 Frozen,274449,0.492,80.75,"[76.50, 84.50]",0.7887,0.84,0.775,0.8136,0.8889,"[0.8544, 0.9215]",0.8653,168,155,45,32
+FRESH_CHECKPOINT_EVALUATION_RESULTS,expD_ssl_rucf101_crime_finetune,Phase 2 Exp D — FGN + R-UCF101+Crime SSL,Phase 2 Frozen,274449,0.5281,80.5,"[76.00, 84.25]",0.8245,0.775,0.835,0.799,0.8638,"[0.8218, 0.8994]",0.844,155,167,33,45
+FRESH_CHECKPOINT_EVALUATION_RESULTS,modelB_ghost_simam_fgn,Phase 3 Model B — GhostSimAMFGN (23K),Secondary (Post-P2),23305,0.5852,80.5,"[76.00, 84.50]",0.8211,0.78,0.83,0.8,0.8863,"[0.8527, 0.9206]",0.8779,156,166,34,44
+FRESH_CHECKPOINT_EVALUATION_RESULTS,modelC_ghost_simam_msbt,Phase 3 Model C — GhostSimAM-MSBT,Secondary (Post-P2),259563,0.4884,81.75,"[77.50, 85.26]",0.8128,0.825,0.81,0.8189,0.8857,"[0.8509, 0.9172]",0.8758,165,162,38,35
+FRESH_CHECKPOINT_EVALUATION_RESULTS,modelD_ghost_simam_msbt_tempreg,Phase 3 Model D — MSBT + TempReg,Secondary (Post-P2),259563,0.3716,82.25,"[78.00, 85.75]",0.8028,0.855,0.79,0.8281,0.885,"[0.8509, 0.9166]",0.8652,171,158,42,29

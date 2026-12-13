@@ -1,0 +1,5 @@
+Model A,Model B,Acc B - Acc A (% pts),95% Boot CI dAcc (% pts),AUC B - AUC A,95% Boot CI dAUC,A_only_correct (n10),B_only_correct (n01),McNemar Exact p-value,Statistically Significant (alpha=0.05)
+expC_ssl_rucf101_finetune,modelD_ghost_simam_msbt_tempreg,1.5,"[-2.00, 5.25]",-0.0039,"[-0.0283, 0.0209]",24,30,0.4966,False
+expA_fgn_v2_supervised,expC_ssl_rucf101_finetune,0.75,"[-2.50, 4.00]",0.0021,"[-0.0137, 0.0188]",23,26,0.7754,False
+modelB_ghost_simam_fgn,modelD_ghost_simam_msbt_tempreg,1.75,"[-1.75, 5.25]",-0.0013,"[-0.0211, 0.0192]",23,30,0.4101,False
+modelC_ghost_simam_msbt,modelD_ghost_simam_msbt_tempreg,0.5,"[-2.00, 3.00]",-0.0007,"[-0.0148, 0.0134]",13,15,0.8506,False

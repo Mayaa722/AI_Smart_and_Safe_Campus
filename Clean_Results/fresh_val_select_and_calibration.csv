@@ -1,0 +1,8 @@
+model_key,fresh_val_select_auc,frozen_tau_raw,fresh_val_calib_tau_raw,frozen_T,fresh_val_calib_T,frozen_tau_cal,val_calib_ece_raw,val_calib_ece_cal,domain_disagreements
+expA_fgn_v2_supervised,0.9031,0.538,0.538,0.9452,0.9452,0.54019,0.0889,0.0785,0
+expB_ssl_rwf_finetune,0.9097,0.496,0.496,1.0327,1.0328,0.49613,0.0707,0.0728,0
+expC_ssl_rucf101_finetune,0.9105,0.492,0.4919,1.1525,1.1526,0.49306,0.0617,0.0366,0
+expD_ssl_rucf101_crime_finetune,0.8898,0.5281,0.5276,2.8184,2.8189,0.50998,0.1468,0.0647,0
+modelB_ghost_simam_fgn,0.8866,0.5852,0.5848,1.0,0.7625,0.5852,0.0584,0.0584,0
+modelC_ghost_simam_msbt,0.9119,0.4884,0.4884,1.0,1.0176,0.4884,0.0814,0.0814,0
+modelD_ghost_simam_msbt_tempreg,0.9152,0.3716,0.3716,1.0,0.96,0.3716,0.0998,0.0998,0

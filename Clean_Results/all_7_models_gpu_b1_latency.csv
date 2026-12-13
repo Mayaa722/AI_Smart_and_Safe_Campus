@@ -1,0 +1,8 @@
+model_key,params,size_mib,gpu_b1_mean_ms,gpu_b1_p95_ms
+expA_fgn_v2_supervised,274449,1.108,10.1,11.21
+expB_ssl_rwf_finetune,274449,1.108,9.92,10.65
+expC_ssl_rucf101_finetune,274449,1.108,9.45,10.02
+expD_ssl_rucf101_crime_finetune,274449,1.109,9.93,10.62
+modelB_ghost_simam_fgn,23305,0.174,22.76,41.46
+modelC_ghost_simam_msbt,259563,1.093,25.06,36.15
+modelD_ghost_simam_msbt_tempreg,259563,1.095,22.9,23.52
