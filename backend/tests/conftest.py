@@ -7,6 +7,7 @@ os.environ["USE_TEST_DB"] = "1"  # must be set before the app is imported
 os.environ["BACKGROUND_JOBS"] = "false"  # tests call the jobs directly
 os.environ["SAFETY_SERVICE_KEY"] = "test-service-key"
 os.environ["EVIDENCE_DIR"] = tempfile.mkdtemp(prefix="campus-test-evidence-")
+os.environ["UPLOAD_DIR"] = tempfile.mkdtemp(prefix="campus-test-uploads-")
 
 import itertools
 from pathlib import Path

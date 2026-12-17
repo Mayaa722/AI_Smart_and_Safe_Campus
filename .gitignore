@@ -43,3 +43,6 @@ evidence/
 *.sqlite3
 chroma/
 chroma_db/
+
+# Intel GPU driver logs (written when OpenVINO compiles the model)
+kernel.errors.txt

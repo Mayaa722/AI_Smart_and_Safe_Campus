@@ -5,7 +5,7 @@ One FastAPI backend for two websites:
 - **Website 1 (campus):** Student, Professor, Therapist
 - **Website 2 (safety):** Security, Clinic
 
-Step 1 contains the project setup, the `core` database schema (users, roles, audit log, sessions), login and role checks.
+So far: project setup, login and roles (step 1), and the Safety module: incidents, campus alerts, clinic requests (step 2A) and uploaded videos with the fire/smoke model (step 2B).
 
 ## What you need (Windows)
 
@@ -64,6 +64,61 @@ pytest
 ```
 
 The tests use the separate database `campus_test`. They empty it on every run and never touch your demo data in `campus`.
+
+## Safety AI service (uploaded videos)
+
+The fire and smoke model runs in a separate service (`safety_service` folder), so heavy video work never slows the websites. The service never writes to the database: it downloads the uploaded video from the backend, then sends progress and detections back to the backend.
+
+**One-time setup.** The model files are not in git. Copy them from the `fire-smoke/inference-demo` branch into a folder outside the project. The commands below use `.smart_campus\models` in your user folder, which is the default `MODEL_DIR`:
+
+```powershell
+$m = "$env:USERPROFILE\.smart_campus\models"
+New-Item -ItemType Directory -Force "$m\studentA_best_openvino_model" | Out-Null
+$src = "origin/fire-smoke/inference-demo:safety_ai/fire_smoke/Yolo_Fire_inference/models"
+git show "${src}/config.json" > "$m\config.json"
+foreach ($f in "metadata.yaml", "studentA_best.xml") { git show "${src}/studentA_best_openvino_model/$f" > "$m\studentA_best_openvino_model\$f" }
+cmd /c "git show ${src}/studentA_best_openvino_model/studentA_best.bin > `"$m\studentA_best_openvino_model\studentA_best.bin`""
+```
+
+(`cmd /c` copies the `.bin` file byte for byte. PowerShell's `>` would damage it.)
+
+The service has its own Python environment, kept outside OneDrive because the AI packages are large:
+
+```powershell
+$v = "$env:USERPROFILE\.smart_campus\venvs\safety_service"
+py -3.12 -m venv $v
+& "$v\Scripts\python.exe" -m pip install --extra-index-url https://download.pytorch.org/whl/cpu -r safety_service\requirements.txt
+```
+
+**Run it** in a second PowerShell window while the backend is running:
+
+```powershell
+cd safety_service
+& "$env:USERPROFILE\.smart_campus\venvs\safety_service\Scripts\Activate.ps1"
+uvicorn main:app --host 127.0.0.1 --port 8100
+```
+
+It stops with a clear message if `SAFETY_SERVICE_KEY` is empty or the model files are missing. Check it at http://127.0.0.1:8100/health.
+
+**How an upload works:**
+1. Security uploads a video (`POST /safety/uploads`) and enters where it was filmed. The limits are settings: 500 MB, mp4/avi/mov/mkv, 10 minutes.
+2. The service checks 5 frames per second, and sends at most one detection per class (fire, smoke) per second of video, with the best frame as evidence and its time in the video.
+3. Detections become incidents exactly as for cameras, and the upload ends as DONE or FAILED with a reason. If the service was not running, Security can retry (`POST /safety/uploads/{id}/process`).
+4. Videos are deleted 30 days (a setting) after their incident ended.
+
+**Service tests** (fake model, no model files needed):
+
+```powershell
+cd safety_service
+& "$env:USERPROFILE\.smart_campus\venvs\safety_service\Scripts\python.exe" -m pytest
+```
+
+**Check the smoke threshold on your own videos.** The script only reads the videos:
+
+```powershell
+cd safety_service
+& "$env:USERPROFILE\.smart_campus\venvs\safety_service\Scripts\python.exe" scripts\smoke_confidences.py D:\path\to\videos
+```
 
 ## Database commands
 

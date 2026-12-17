@@ -1,13 +1,14 @@
 """HTTP routes of the Safety module.
 
-/internal/detections        Safety AI service (service key, no user)
+/internal/...               Safety AI service (service key, no user): detections, uploaded videos
 /safety/...                 Website 2: Security (incidents) and Clinic (medical requests)
 /campus/alerts...           Website 1: students and professors receive campus alerts
 """
 import secrets
 import uuid
 
-from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException, Query, Request, status
+from fastapi import (APIRouter, Depends, FastAPI, File, Form, Header, HTTPException, Query, Request,
+                     UploadFile, status)
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select
@@ -17,10 +18,10 @@ from app.config import settings
 from app.core.dependencies import AuthContext, require
 from app.core.models import Role, Website
 from app.database import get_db
-from app.safety import deliveries, evidence, service
+from app.safety import deliveries, evidence, service, uploads
 from app.safety.detections import DetectionIn, SourceNotFound, handle_detection, summary
 from app.safety.models import (ActionType, Alert, AlertDelivery, Camera, Incident, IncidentStatus,
-                               MedicalRequest, MedicalStatus, OPEN_STATUSES, Severity)
+                               MedicalRequest, MedicalStatus, OPEN_STATUSES, Severity, VideoUpload)
 from app.safety.states import InvalidTransition
 
 security_only = require(Website.SAFETY, Role.SECURITY)
@@ -41,6 +42,10 @@ def register_error_handlers(app: FastAPI) -> None:
     @app.exception_handler(service.ActionRefused)
     async def refused(_: Request, error: service.ActionRefused):
         return JSONResponse({"detail": str(error)}, status_code=status.HTTP_422_UNPROCESSABLE_CONTENT)
+
+    @app.exception_handler(uploads.UploadRefused)
+    async def upload_refused(_: Request, error: uploads.UploadRefused):
+        return JSONResponse({"detail": str(error)}, status_code=error.status_code)
 
     @app.exception_handler(evidence.BadEvidence)
     async def bad_evidence(_: Request, error: evidence.BadEvidence):
@@ -66,6 +71,30 @@ def report_detection(body: DetectionIn, db: Session = Depends(get_db)):
         return handle_detection(db, body)
     except SourceNotFound:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Unknown camera or upload")
+
+
+def _upload(db: Session, upload_id: uuid.UUID, lock: bool = False) -> VideoUpload:
+    upload = db.get(VideoUpload, upload_id, with_for_update=lock)
+    if upload is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Upload not found")
+    return upload
+
+
+def _video_file(upload: VideoUpload) -> FileResponse:
+    path = uploads.path_of(upload)
+    if path is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "This video is no longer stored")
+    return FileResponse(path, headers={"Cache-Control": "no-store"})
+
+
+@internal_router.get("/uploads/{upload_id}/video", dependencies=[Depends(service_key)])
+def download_video_for_service(upload_id: uuid.UUID, db: Session = Depends(get_db)):
+    return _video_file(_upload(db, upload_id))
+
+
+@internal_router.post("/uploads/{upload_id}/status", dependencies=[Depends(service_key)])
+def report_upload_status(upload_id: uuid.UUID, body: uploads.StatusIn, db: Session = Depends(get_db)):
+    return uploads.summary(uploads.update_status(db, _upload(db, upload_id, lock=True), body))
 
 
 # ---------- Website 2 ----------
@@ -116,6 +145,43 @@ def _incident(db: Session, incident_id: uuid.UUID) -> Incident:
 def list_cameras(auth: AuthContext = Depends(security_only), db: Session = Depends(get_db)):
     return [{"camera_id": c.camera_id, "location": c.location, "status": c.status}
             for c in db.scalars(select(Camera).order_by(Camera.location))]
+
+
+@safety_router.post("/uploads", status_code=status.HTTP_201_CREATED)
+def upload_video(request: Request, file: UploadFile = File(...),
+                 location: str = Form(min_length=1, max_length=200),
+                 auth: AuthContext = Depends(security_only), db: Session = Depends(get_db)):
+    """Security uploads a recorded video and says where it was filmed. Processing starts at once."""
+    declared = request.headers.get("content-length")
+    if declared and declared.isdigit() and int(declared) > (settings.upload_max_mb + 1) * 1024 * 1024:
+        raise HTTPException(status.HTTP_413_CONTENT_TOO_LARGE, f"The video is larger than {settings.upload_max_mb} MB")
+    upload = uploads.save_upload(db, auth.user.user_id, file, location.strip())
+    return uploads.summary(uploads.start_processing(db, upload))
+
+
+@safety_router.get("/uploads")
+def list_uploads(auth: AuthContext = Depends(security_only), db: Session = Depends(get_db)):
+    return [uploads.summary(u) for u in db.scalars(select(VideoUpload).order_by(VideoUpload.uploaded_at.desc()))]
+
+
+@safety_router.get("/uploads/{upload_id}")
+def get_upload(upload_id: uuid.UUID, auth: AuthContext = Depends(security_only), db: Session = Depends(get_db)):
+    upload = _upload(db, upload_id)
+    incidents = db.scalars(select(Incident).where(Incident.upload_id == upload_id)
+                           .order_by(Incident.detected_at))
+    return {**uploads.summary(upload), "incidents": [summary(i) for i in incidents]}
+
+
+@safety_router.get("/uploads/{upload_id}/video")
+def watch_video(upload_id: uuid.UUID, auth: AuthContext = Depends(security_only), db: Session = Depends(get_db)):
+    """The uploaded video, for Security only (supports seeking to video_offset_seconds)."""
+    return _video_file(_upload(db, upload_id))
+
+
+@safety_router.post("/uploads/{upload_id}/process")
+def process_again(upload_id: uuid.UUID, auth: AuthContext = Depends(security_only), db: Session = Depends(get_db)):
+    """Retry after processing failed (for example, the Safety AI service was not running)."""
+    return uploads.summary(uploads.retry(db, _upload(db, upload_id, lock=True), auth.user.user_id))
 
 
 @safety_router.get("/incidents")

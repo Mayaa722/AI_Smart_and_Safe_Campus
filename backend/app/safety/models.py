@@ -6,7 +6,7 @@ import enum
 import uuid
 from datetime import datetime
 
-from sqlalchemy import (Boolean, CheckConstraint, Computed, DateTime, Float, ForeignKey, Index,
+from sqlalchemy import (BigInteger, Boolean, CheckConstraint, Computed, DateTime, Float, ForeignKey, Index,
                         Integer, String, Text, func, text)
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -106,6 +106,13 @@ class Camera(Base):
     status: Mapped[str] = mapped_column(String(20), default="ACTIVE", server_default="ACTIVE")
 
 
+class UploadStatus(str, enum.Enum):
+    UPLOADED = "UPLOADED"
+    PROCESSING = "PROCESSING"
+    DONE = "DONE"
+    FAILED = "FAILED"
+
+
 class VideoUpload(Base):
     """New table (not in the ERD): an uploaded video, with the location Security entered."""
     __tablename__ = "video_upload"
@@ -121,6 +128,13 @@ class VideoUpload(Base):
     location: Mapped[str] = mapped_column(String(200))
     status: Mapped[str] = mapped_column(String(20), default="UPLOADED", server_default="UPLOADED")
     uploaded_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    # Added in step 2B
+    size_bytes: Mapped[int | None] = mapped_column(BigInteger, nullable=True)
+    duration_seconds: Mapped[float | None] = mapped_column(Float, nullable=True)
+    progress_percent: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    failure_reason: Mapped[str | None] = mapped_column(Text, nullable=True)
+    processed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    video_deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
 
 class Incident(Base):
@@ -160,6 +174,8 @@ class Incident(Base):
     last_seen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     detection_count: Mapped[int] = mapped_column(Integer, default=1, server_default="1")
     evidence_uri: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    # Uploads only: where in the video the evidence frame is (not in the ERD).
+    video_offset_seconds: Mapped[float | None] = mapped_column(Float, nullable=True)
     reviewed_by: Mapped[uuid.UUID | None] = mapped_column(
         UUID(as_uuid=True), ForeignKey("core.security_personnel.user_id"), nullable=True)
     reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)

@@ -30,12 +30,15 @@ class DetectionIn(BaseModel):
     event_type: EventType
     confidence: float = Field(ge=0, le=1)
     image_base64: str | None = None  # best frame (JPEG or PNG)
+    video_offset_seconds: float | None = Field(default=None, ge=0)  # uploads: time of that frame
 
     @model_validator(mode="after")
     def one_source(self):
         if (self.source_type == SourceType.CAMERA) != (self.camera_id is not None) or \
                 (self.source_type == SourceType.UPLOAD) != (self.upload_id is not None):
             raise ValueError("Give camera_id for CAMERA or upload_id for UPLOAD")
+        if self.video_offset_seconds is not None and self.source_type != SourceType.UPLOAD:
+            raise ValueError("video_offset_seconds is only for uploaded videos")
         return self
 
 
@@ -70,6 +73,7 @@ def summary(incident: Incident) -> dict:
         "upload_id": str(incident.upload_id) if incident.upload_id else None,
         "detected_at": incident.detected_at, "last_seen_at": incident.last_seen_at,
         "detection_count": incident.detection_count, "has_evidence": incident.evidence_uri is not None,
+        "video_offset_seconds": incident.video_offset_seconds,
         "escalated_at": incident.escalated_at, "reviewed_at": incident.reviewed_at,
         "closed_at": incident.closed_at,
     }
@@ -145,8 +149,7 @@ def _handle(db: Session, d: DetectionIn, location: str, image) -> dict:
         severity=(Severity.LOW if weak_smoke else default_severity(d.event_type)).value,
         location=location, priority=Priority.NORMAL.value, status=S.DETECTED.value,
         detected_at=current, last_seen_at=current, detection_count=1)
-    if image:
-        incident.evidence_uri = evidence.save(incident.incident_id, *image)
+    _set_evidence(incident, image, d)
     db.add(incident)
     audit(db, "INCIDENT_DETECTED", entity_type="incident", entity_id=incident.incident_id,
           details={"event_type": d.event_type.value, "source_type": d.source_type.value,
@@ -174,8 +177,7 @@ def _update_open(db: Session, incident: Incident, d: DetectionIn, image, current
             incident.priority = Priority.URGENT.value  # highlight: confirmed as smoke, now fire
         else:
             incident.confidence_score = d.confidence
-            if image:
-                incident.evidence_uri = evidence.save(incident.incident_id, *image)
+            _set_evidence(incident, image, d)
         audit(db, "INCIDENT_UPGRADED", entity_type="incident", entity_id=incident.incident_id,
               details={"from": "SMOKE", "to": "FIRE", "after_review": frozen})
         extra = {}
@@ -190,6 +192,13 @@ def _update_open(db: Session, incident: Incident, d: DetectionIn, image, current
 
     if not frozen and d.confidence > incident.confidence_score:
         incident.confidence_score = d.confidence
-        if image:
-            incident.evidence_uri = evidence.save(incident.incident_id, *image)
+        _set_evidence(incident, image, d)
     return "updated", None, {}
+
+
+def _set_evidence(incident: Incident, image, d: DetectionIn) -> None:
+    """The best frame so far: its image and, for uploads, its time in the video."""
+    if image:
+        incident.evidence_uri = evidence.save(incident.incident_id, *image)
+    if d.video_offset_seconds is not None:
+        incident.video_offset_seconds = d.video_offset_seconds

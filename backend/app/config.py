@@ -49,6 +49,13 @@ class Settings(BaseSettings):
     # Evidence images: outside the project and outside OneDrive, never committed.
     evidence_dir: Path = Path.home() / ".smart_campus" / "evidence"
     evidence_max_bytes: int = 2_000_000
+    # Uploaded videos (step 2B): outside the project and outside OneDrive, never committed.
+    safety_service_url: str = "http://127.0.0.1:8100"
+    upload_dir: Path = Path.home() / ".smart_campus" / "uploads"
+    upload_max_mb: int = 500
+    upload_formats: str = "mp4,avi,mov,mkv"
+    upload_max_minutes: float = 10
+    upload_retention_days: int = 30
 
     # Demo users (seed script only)
     demo_password_student: str = ""
@@ -56,6 +63,10 @@ class Settings(BaseSettings):
     demo_password_therapist: str = ""
     demo_password_security: str = ""
     demo_password_clinic: str = ""
+
+    @property
+    def upload_extensions(self) -> set[str]:
+        return {"." + f.strip().lower().lstrip(".") for f in self.upload_formats.split(",") if f.strip()}
 
     @property
     def database_name(self) -> str:
