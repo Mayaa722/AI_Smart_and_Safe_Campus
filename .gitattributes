@@ -1,0 +1,6 @@
+# Let git pick line endings for normal text files
+* text=auto
+
+# Shell scripts run inside Linux containers: they must always use LF,
+# because Windows CRLF endings make them fail there.
+*.sh text eol=lf
