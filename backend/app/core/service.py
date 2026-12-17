@@ -111,9 +111,11 @@ def logout(db: Session, session: AuthSession) -> None:
     db.commit()
 
 
-def check_session(db: Session, token: str) -> AuthSession:
+def check_session(db: Session, token: str, touch: bool = True) -> AuthSession:
     """Finds the session for a token and keeps it alive.
-    Ends it after 30 minutes without activity or 12 hours in total (both are settings)."""
+    Ends it after 30 minutes without activity or 12 hours in total (both are settings).
+    touch=False checks the session without counting it as user activity (used by
+    WebSockets: an open socket is not activity)."""
     session = db.scalar(select(AuthSession).where(AuthSession.token_hash == security.hash_token(token)))
     if session is None:
         raise SessionInvalid()
@@ -129,7 +131,8 @@ def check_session(db: Session, token: str) -> AuthSession:
         db.commit()
         raise SessionInvalid()
 
-    session.last_activity_at = current
-    db.commit()
+    if touch:
+        session.last_activity_at = current
+        db.commit()
     return session
 

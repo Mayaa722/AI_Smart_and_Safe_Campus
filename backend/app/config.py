@@ -26,6 +26,30 @@ class Settings(BaseSettings):
     login_max_failures: int = 5
     login_window_minutes: int = 15
 
+    # ---- Safety module ----
+    # Key the Safety AI service sends with each detection. Empty = detections refused.
+    safety_service_key: str = ""
+    # Below the model's own threshold a detection is ignored (studentA preset fa_5).
+    model_min_confidence_fire: float = 0.21
+    model_min_confidence_smoke: float = 0.29
+    model_min_confidence_violence: float = 0.50  # placeholder until step 2D
+    # Smoke below this is LOW severity and only logged.
+    low_confidence_threshold: float = 0.40
+    severity_fire: str = "HIGH"
+    severity_smoke: str = "MEDIUM"
+    severity_violence: str = "HIGH"
+    incident_cooldown_seconds: int = 60
+    review_timeout_seconds: int = 60
+    alert_retry_seconds: int = 10
+    alert_max_attempts: int = 3
+    ws_auth_timeout_seconds: float = 5
+    ws_session_recheck_seconds: float = 60
+    background_jobs: bool = True
+    background_interval_seconds: float = 5
+    # Evidence images: outside the project and outside OneDrive, never committed.
+    evidence_dir: Path = Path.home() / ".smart_campus" / "evidence"
+    evidence_max_bytes: int = 2_000_000
+
     # Demo users (seed script only)
     demo_password_student: str = ""
     demo_password_professor: str = ""

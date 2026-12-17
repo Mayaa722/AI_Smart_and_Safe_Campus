@@ -1,7 +1,12 @@
 """Test setup. Tests always use the separate test database, never the demo data."""
 import os
 
+import tempfile
+
 os.environ["USE_TEST_DB"] = "1"  # must be set before the app is imported
+os.environ["BACKGROUND_JOBS"] = "false"  # tests call the jobs directly
+os.environ["SAFETY_SERVICE_KEY"] = "test-service-key"
+os.environ["EVIDENCE_DIR"] = tempfile.mkdtemp(prefix="campus-test-evidence-")
 
 import itertools
 from pathlib import Path
@@ -59,7 +64,9 @@ def migrated():
 def clean_database(migrated):
     """Every test starts with empty core tables and a fresh failed-login counter."""
     with engine.begin() as connection:
-        connection.execute(text('TRUNCATE core."user", core.audit_log, core.auth_session CASCADE'))
+        connection.execute(text(
+            'TRUNCATE core."user", core.audit_log, core.auth_session, safety.camera, safety.video_upload, '
+            'safety.incident, safety.alert, safety.alert_delivery, safety.medical_request CASCADE'))
     service.limiter.clear_all()
     yield
 
@@ -72,7 +79,9 @@ def db():
 
 @pytest.fixture
 def client():
-    return TestClient(app)
+    # "with" runs the app's startup, which live updates need
+    with TestClient(app) as test_client:
+        yield test_client
 
 
 _numbers = itertools.count(1)
@@ -96,3 +105,55 @@ def login(client, site: str, email: str, password: str = PASSWORD):
 
 def bearer(token: str) -> dict:
     return {"Authorization": f"Bearer {token}"}
+
+
+# ---------- safety helpers ----------
+
+SERVICE_HEADERS = {"X-Service-Key": "test-service-key"}
+# Smallest valid JPEG start; enough for the evidence checks
+JPEG = b"\xff\xd8\xff\xe0" + b"evidence-frame"
+
+
+def wait_until(condition, timeout: float = 3.0) -> bool:
+    """Live updates are sent in the background; wait briefly for their effect."""
+    import time
+    end = time.monotonic() + timeout
+    while time.monotonic() < end:
+        if condition():
+            return True
+        time.sleep(0.05)
+    return condition()
+
+
+@pytest.fixture
+def camera(db):
+    from app.safety.models import Camera
+    cam = Camera(location="Building B, floor 2")
+    db.add(cam)
+    db.commit()
+    return cam
+
+
+@pytest.fixture
+def signed_in(client, make_user):
+    """signed_in(Role.SECURITY) -> (user, token) signed in on the role's own website."""
+    def sign_in(role: Role, **kwargs):
+        user = make_user(role, **kwargs)
+        token = login(client, SITE_OF[role], user.email).json()["access_token"]
+        return user, token
+    return sign_in
+
+
+@pytest.fixture
+def detect(client, camera):
+    """detect("FIRE", 0.8) reports a detection from the test camera."""
+    def report(event_type: str, confidence: float, image: bytes | None = None, **source):
+        import base64
+        body = {"source_type": "CAMERA", "camera_id": str(camera.camera_id), "event_type": event_type,
+                "confidence": confidence, **source}
+        if image is not None:
+            body["image_base64"] = base64.b64encode(image).decode()
+        response = client.post("/internal/detections", json=body, headers=SERVICE_HEADERS)
+        assert response.status_code == 200, response.text
+        return response.json()
+    return report
