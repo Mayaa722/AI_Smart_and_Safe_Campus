@@ -2,6 +2,7 @@
 import os
 from pathlib import Path
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ROOT = Path(__file__).resolve().parents[2]  # project root (where .env lives)
@@ -56,6 +57,11 @@ class Settings(BaseSettings):
     upload_formats: str = "mp4,avi,mov,mkv"
     upload_max_minutes: float = 10
     upload_retention_days: int = 30
+    # Live browser camera (step 2C)
+    live_max_fps: float = Field(default=5, gt=0)
+    live_max_frame_kb: int = 500
+    live_service_timeout_seconds: float = 10
+    dev_test_page: bool = False  # /dev/live-camera, never on in production
 
     # Demo users (seed script only)
     demo_password_student: str = ""

@@ -180,6 +180,18 @@ def test_missing_model_stops_with_a_clear_message(tmp_path):
         fire_smoke.Detector(tmp_path, None, None, "intel:cpu")
 
 
+def test_model_is_warmed_up_before_the_first_real_frame(tmp_path, monkeypatch):
+    (tmp_path / "config.json").write_text(
+        '{"default_model": "studentA", "default_preset": "fa_5", "imgsz": 640, "models": {"studentA": {"pt": "a.pt",'
+        ' "openvino": "a_openvino", "presets": {"fa_5": {"fire": 0.21, "smoke": 0.29}}}}}')
+    (tmp_path / "a.pt").touch()
+    seen = []
+    monkeypatch.setattr(fire_smoke, "load", lambda sel, device: ("model", device))
+    monkeypatch.setattr(fire_smoke, "detect", lambda model, frame, sel, device: (seen.append(frame.shape), ([], 1.0))[1])
+    fire_smoke.Detector(tmp_path, None, None, "intel:cpu")
+    assert seen == [(480, 640, 3)]
+
+
 # ---------- a full job with a fake backend ----------
 
 class FakeBackend:

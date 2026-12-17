@@ -15,6 +15,8 @@ from app.database import SessionLocal
 from app.safety import live
 from app.safety import service as safety_service
 from app.safety import uploads
+from app.safety.dev_page import dev_router
+from app.safety.live_camera import camera_router
 from app.safety.router import (campus_router as campus_alerts_router, internal_router,
                                register_error_handlers, safety_router)
 
@@ -65,6 +67,8 @@ app.include_router(internal_router)
 app.include_router(safety_router)
 app.include_router(campus_alerts_router)
 app.include_router(live.ws_router)
+app.include_router(camera_router)
+app.include_router(dev_router)
 register_error_handlers(app)
 # Later steps add: education and wellbeing routers.
 

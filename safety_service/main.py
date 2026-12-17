@@ -1,18 +1,21 @@
-"""Safety AI service: runs the fire/smoke model on uploaded videos.
+"""Safety AI service: runs the fire/smoke model on uploaded videos and live camera frames.
 
 Run (from the safety_service folder):  uvicorn main:app --host 127.0.0.1 --port 8100
 It only talks to the backend; it never writes to the database.
 """
 import logging
 import secrets
+import threading
 import uuid
 from contextlib import asynccontextmanager
 
-from fastapi import Depends, FastAPI, Header, HTTPException, Request, status
+from fastapi import Depends, FastAPI, Header, HTTPException, Request, WebSocket, WebSocketDisconnect, status
 from pydantic import BaseModel, Field
+from starlette.concurrency import run_in_threadpool
 
 from config import settings
 from jobs import Backend, Worker
+from live import LiveCamera
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 
@@ -30,15 +33,27 @@ async def lifespan(app: FastAPI):
                                 "device": detector.device,
                                 "thresholds": {"fire": detector.sel["thr"][1], "smoke": detector.sel["thr"][0]}}
     backend = getattr(app.state, "backend", None) or Backend(settings.backend_url, settings.safety_service_key)
-    app.state.worker = Worker(app.state.find, backend, settings.sample_fps)
+    # A video job and the live camera share one model: one frame at a time.
+    model_lock, find = threading.Lock(), app.state.find
+
+    def one_at_a_time(frame):
+        with model_lock:
+            return find(frame)
+
+    app.state.live_find, app.state.live_backend = one_at_a_time, backend
+    app.state.worker = Worker(one_at_a_time, backend, settings.sample_fps)
     yield
 
 
 app = FastAPI(title="Safety AI service", version="0.1.0", lifespan=lifespan)
 
 
+def key_is_valid(key: str) -> bool:
+    return bool(settings.safety_service_key) and secrets.compare_digest(key, settings.safety_service_key)
+
+
 def service_key(x_service_key: str = Header(default="")) -> None:
-    if not settings.safety_service_key or not secrets.compare_digest(x_service_key, settings.safety_service_key):
+    if not key_is_valid(x_service_key):
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Invalid service key")
 
 
@@ -52,6 +67,23 @@ def add_job(body: JobIn, request: Request):
     """The backend asks for an uploaded video to be processed. Work happens in the background."""
     request.app.state.worker.add(str(body.upload_id), body.max_seconds)
     return {"queued": True, "waiting": request.app.state.worker.waiting()}
+
+
+@app.websocket("/live/{camera_id}")
+async def live_camera(ws: WebSocket, camera_id: uuid.UUID):
+    """The backend sends one JPEG at a time and waits for its boxes."""
+    if not key_is_valid(ws.headers.get("x-service-key", "")):
+        await ws.close(status.WS_1008_POLICY_VIOLATION)  # refused before the connection opens
+        return
+    await ws.accept()
+    camera = LiveCamera(str(camera_id), ws.app.state.live_find, ws.app.state.live_backend.detection)
+    try:
+        while True:
+            await ws.send_json(await run_in_threadpool(camera.check, await ws.receive_bytes()))
+    except WebSocketDisconnect:
+        pass
+    finally:
+        await run_in_threadpool(camera.close)
 
 
 @app.get("/health")

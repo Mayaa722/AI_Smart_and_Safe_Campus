@@ -6,6 +6,7 @@ alembic==1.20.1
 pydantic-settings==2.16.4
 pwdlib[argon2]==0.4.2
 httpx2==2.18.1
+websockets==17.4
 python-multipart==0.0.36
 
 # tests

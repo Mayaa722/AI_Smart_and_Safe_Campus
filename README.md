@@ -5,7 +5,7 @@ One FastAPI backend for two websites:
 - **Website 1 (campus):** Student, Professor, Therapist
 - **Website 2 (safety):** Security, Clinic
 
-So far: project setup, login and roles (step 1), and the Safety module: incidents, campus alerts, clinic requests (step 2A) and uploaded videos with the fire/smoke model (step 2B).
+So far: project setup, login and roles (step 1), and the Safety module: incidents, campus alerts, clinic requests (step 2A), uploaded videos with the fire/smoke model (step 2B) and the live browser camera (step 2C).
 
 ## What you need (Windows)
 
@@ -119,6 +119,22 @@ cd safety_service
 cd safety_service
 & "$env:USERPROFILE\.smart_campus\venvs\safety_service\Scripts\python.exe" scripts\smoke_confidences.py D:\path\to\videos
 ```
+
+## Live browser camera
+
+Security can use the browser's camera for live fire and smoke detection. The browser sends JPEG frames to `/ws/safety/camera`, the backend passes them to the Safety AI service, and the boxes come back live. Detections become incidents for that camera, with the same rules as every other detection.
+
+- **Rate:** at most 5 frames per second (`LIVE_MAX_FPS`). Only the newest frame waits for the model, and older ones are dropped, so there is no growing delay.
+- **One user at a time** per camera. A second user gets a clear message.
+- **Sessions:** sending frames is not user activity. The camera stops within a minute after the session expires or the user signs out.
+
+**Try it with the DEV TEST PAGE (not the real frontend):**
+
+1. Set `DEV_TEST_PAGE=true` in `.env`, then start the backend and the Safety AI service.
+2. Open http://127.0.0.1:8000/dev/live-camera, sign in as Security and press **Start camera**.
+3. Set it back to `false` when you finish. When it is off, the page answers 404.
+
+Browsers only allow the camera on `127.0.0.1`, `localhost` or HTTPS, so the online version needs HTTPS.
 
 ## Database commands
 

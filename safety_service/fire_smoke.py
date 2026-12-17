@@ -9,6 +9,7 @@ import json
 import time
 from pathlib import Path
 
+import numpy as np
 from ultralytics import YOLO
 
 NAMES = {0: "smoke", 1: "fire"}  # also the keys of each preset in config.json
@@ -75,6 +76,8 @@ class Detector:
             raise SystemExit(f"Model files not found in {model_dir}. See the README (Safety AI service).")
         self.model, self.device = load(self.sel, default_ov_device() if ov_device == "auto" else ov_device)
         self.last_ms = 0.0
+        # The first frame is slow (the model is compiled then), so do it now, not on a live camera.
+        self.find(np.zeros((480, 640, 3), np.uint8))
 
     def find(self, frame):
         boxes, self.last_ms = detect(self.model, frame, self.sel, self.device)
