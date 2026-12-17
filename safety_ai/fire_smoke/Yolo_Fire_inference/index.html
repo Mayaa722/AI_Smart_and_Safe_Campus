@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fire & smoke detection</title>
+<style>
+:root{--bg:#f4f3f0;--card:#fff;--ink:#23211e;--dim:#6d6860;--line:#dedad3;--accent:#c2410c;--fire:#b91c1c;--smoke:#1d6fa5;--ok:#2f7d4f}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,sans-serif;display:grid;grid-template-columns:320px 1fr}
+aside{background:var(--card);border-right:1px solid var(--line);padding:28px 24px;display:flex;flex-direction:column;gap:20px}
+h1{font-size:21px;line-height:1.25;margin:0;font-weight:650}
+main{padding:28px;display:flex;flex-direction:column;gap:16px;min-width:0}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:8px;padding:4px}
+.tabs button{border:0;background:none;padding:8px;border-radius:6px;cursor:pointer;color:var(--dim)}
+.tabs button[aria-pressed=true]{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 2px #0002}
+.drop{display:block;border:1.5px dashed #b9b3a8;border-radius:8px;padding:28px 16px;text-align:center;cursor:pointer;overflow-wrap:anywhere}
+.drop:hover,.drop.over{border-color:var(--accent);background:#fff7f2}
+.drop:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.drop small{display:block;color:var(--dim);margin-top:4px}
+.field{display:grid;gap:6px}
+.field span{display:flex;justify-content:space-between;color:var(--dim);font-size:14px}
+.field input:not([type=range]),select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:7px;background:var(--card)}
+.main{width:100%;padding:11px;border:0;border-radius:8px;background:var(--accent);color:#fff;font-weight:600;cursor:pointer}
+.main:hover{background:#9a3412}
+.main.stop{background:var(--ink)}
+.main:disabled{opacity:.45;cursor:default}
+.settings{border-top:1px solid var(--line);padding-top:20px;display:grid;gap:16px}
+.status{display:flex;align-items:center;gap:20px;min-height:52px;padding:10px 18px;border-radius:8px;background:var(--card);border:1px solid var(--line)}
+.status strong{font-size:17px;font-weight:600}
+.status.clear strong{color:var(--ok)}
+.status.smoke{background:var(--smoke);border-color:var(--smoke);color:#fff}
+.status.fire{background:var(--fire);border-color:var(--fire);color:#fff}
+#nums{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stage{flex:1;min-height:360px;max-height:calc(100vh - 150px);background:#1b1a18;border-radius:8px;overflow:hidden;display:grid;place-items:center;position:relative}
+.stage img,.stage video{position:absolute;width:100%;height:100%;object-fit:contain}
+.stage p{color:#aaa49a;margin:0;padding:20px;text-align:center}
+progress{width:100%;height:6px;border:0;border-radius:3px;overflow:hidden;background:var(--line);accent-color:var(--accent)}
+progress::-webkit-progress-bar{background:var(--line)}
+progress::-webkit-progress-value{background:var(--accent)}
+#save{color:var(--accent);font-weight:600;align-self:flex-start}
+@media(max-width:800px){body{display:block}aside{border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}.stage{height:60vh}}
+</style>
+</head>
+<body>
+<aside>
+  <h1>Fire & smoke detection</h1>
+  <div class="tabs">
+    <button id="tabVideo" aria-pressed="true">Video file</button>
+    <button id="tabLive" aria-pressed="false">Live camera</button>
+  </div>
+  <label class="drop" id="drop">
+    <input type="file" id="file" accept="video/*,.mkv">
+    <b id="fname">Choose a video</b><small id="fsize">or drop it here</small>
+  </label>
+  <label class="field" id="camBox" hidden><span>Camera number or address</span>
+    <input id="src" value="0"><small style="color:var(--dim)">0 is your webcam. IP cameras: rtsp:// or http://</small></label>
+  <button class="main" id="go">Analyse video</button>
+  <div class="settings">
+    <div class="field"><span>Model, preset and thresholds</span><b id="model">Loading...</b>
+      <small style="color:var(--dim)">Set in models/config.json or with --model and --preset</small></div>
+    <label class="field" id="everyBox"><span>Check for fire</span>
+      <select id="every"><option value="1">Every frame, slowest</option><option value="3" selected>Every 3rd frame</option><option value="5">Every 5th frame</option><option value="10">Every 10th frame</option></select></label>
+  </div>
+</aside>
+<main>
+  <div class="status" id="status" role="status"><strong id="msg">Ready</strong><span id="nums"></span></div>
+  <progress id="bar" max="100" value="0" hidden></progress>
+  <div class="stage">
+    <p id="empty">The video will appear here with fire and smoke marked.</p>
+    <img id="view" alt="Detection preview" hidden>
+    <video id="player" controls hidden></video>
+  </div>
+  <a id="save" download="fire_result.mp4" hidden>Download result</a>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let live = false, running = false, timer = null, file = null;
+
+const say = (text, kind = '', nums = '') => { $('msg').textContent = text; $('status').className = 'status ' + kind; $('nums').textContent = nums; };
+const query = () => `every=${$('every').value}&t=${Date.now()}`;
+
+function refresh() {
+  $('tabVideo').setAttribute('aria-pressed', !live); $('tabLive').setAttribute('aria-pressed', live);
+  $('drop').hidden = $('everyBox').hidden = live; $('camBox').hidden = !live;
+  $('tabVideo').disabled = $('tabLive').disabled = running;
+  $('go').textContent = running ? 'Stop' : live ? 'Start camera' : 'Analyse video';
+  $('go').classList.toggle('stop', running);
+  $('go').disabled = !running && !live && !file;
+}
+function pick(f) {
+  if (!f) return;
+  file = f; $('fname').textContent = f.name; $('fsize').textContent = (f.size / 1048576).toFixed(1) + ' MB'; refresh();
+}
+function finish() {
+  clearInterval(timer); timer = null; running = false;
+  $('view').removeAttribute('src'); $('view').hidden = $('bar').hidden = true; $('empty').hidden = false; refresh();
+}
+async function poll(stem) {
+  let s;
+  try { s = await (await fetch('/status')).json(); }
+  catch { if (timer) { finish(); say('Lost connection. Is app.py still running?'); } return; }
+  if (!timer) return;
+  if (s.done) {
+    finish();
+    if (s.error || !stem) return say(s.error || 'Stopped');
+    say('Finished');
+    $('player').src = $('save').href = '/result/' + stem;
+    $('player').hidden = $('save').hidden = false; $('empty').hidden = true;
+  } else if (s.fps != null) {
+    const text = s.fire && s.smoke ? 'Fire and smoke detected' : s.fire ? 'Fire detected' : s.smoke ? 'Smoke detected' : 'No fire or smoke';
+    say(text, s.fire ? 'fire' : s.smoke ? 'smoke' : 'clear', `${s.model} | ${s.fps} frames/s` + (s.progress != null ? `, ${s.progress}% done` : ''));
+    if (s.progress != null) { $('bar').hidden = false; $('bar').value = s.progress; }
+  }
+}
+async function start() {
+  running = true; refresh();
+  $('player').removeAttribute('src'); $('player').load(); $('player').hidden = $('save').hidden = true; $('empty').hidden = false;
+  try {
+    await fetch('/stop', {method: 'POST'});
+    let url, stem;
+    if (live) { say('Opening camera...'); url = `/camera?src=${encodeURIComponent($('src').value)}&`; }
+    else {
+      say('Uploading...');
+      const form = new FormData(); form.append('video', file);
+      const r = await (await fetch('/upload', {method: 'POST', body: form})).json();
+      if (!running) return;
+      if (r.error) { finish(); return say(r.error); }
+      say('Starting...'); url = `/video/${r.name}?`; stem = r.name.split('.')[0];
+    }
+    if (!running) return;
+    $('view').src = url + query(); $('view').hidden = false; $('empty').hidden = true;
+    timer = setInterval(() => poll(stem), 500);
+  } catch { finish(); say('Cannot reach the server. Is app.py running?'); }
+}
+$('go').onclick = async () => {
+  if (!running) return start();
+  finish(); say('Stopped'); await fetch('/stop', {method: 'POST'}).catch(() => {});
+};
+$('tabVideo').onclick = () => { live = false; refresh(); };
+$('tabLive').onclick = () => { live = true; refresh(); };
+$('file').onchange = e => pick(e.target.files[0]);
+fetch('/status').then(r => r.json()).then(s => $('model').textContent = s.model).catch(() => $('model').textContent = 'Server not running');
+for (const t of ['dragover', 'dragleave', 'drop']) $('drop').addEventListener(t, e => { e.preventDefault(); $('drop').classList.toggle('over', t === 'dragover'); });
+$('drop').addEventListener('drop', e => pick(e.dataTransfer.files[0]));
+refresh();
+</script>
+</body>
+</html>

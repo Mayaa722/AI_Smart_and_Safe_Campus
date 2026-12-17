@@ -1,0 +1,24 @@
+{
+  "default_model": "studentA",
+  "default_preset": "fa_5",
+  "imgsz": 640,
+  "models": {
+    "studentA": {
+      "pt": "models/studentA_best.pt",
+      "openvino": "models/studentA_best_openvino_model",
+      "presets": {
+        "fa_3":   {"fire": 0.33, "smoke": 0.31},
+        "fa_5":   {"fire": 0.21, "smoke": 0.29},
+        "fa_8_5": {"fire": 0.21, "smoke": 0.16},
+        "fa_10":  {"fire": 0.16, "smoke": 0.15}
+      }
+    },
+    "aplus": {
+      "pt": "models/aplus_last.pt",
+      "openvino": "models/aplus_last_openvino_model",
+      "presets": {
+        "fa_5": {"fire": 0.31, "smoke": 0.37}
+      }
+    }
+  }
+}
