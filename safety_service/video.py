@@ -4,6 +4,7 @@
 - Big frames are shrunk to 1280 px, as in the Flask demo, before detection.
 - For each class (smoke, fire) at most ONE detection is sent per second of video:
   the frame with the highest confidence in that second, with its boxes drawn, as evidence.
+- Violence is checked in the same pass, one 2-second window at a time (violence.py).
 """
 from dataclasses import dataclass, field
 
@@ -30,6 +31,8 @@ class Result:
     best: dict = field(default_factory=dict)          # "FIRE"/"SMOKE" -> highest confidence
     seconds_with: dict = field(default_factory=dict)  # "FIRE"/"SMOKE" -> seconds of video with it
     smoke_confidences: list = field(default_factory=list)  # best smoke confidence of each second
+    violence_windows: int = 0
+    max_people: int | None = None             # None when people were not counted
 
 
 def shrink(frame):
@@ -62,9 +65,10 @@ def jpeg(frame) -> bytes:
 
 
 def process(path, find, send, progress=lambda percent, duration: None,
-            sample_fps: float = 5, max_seconds: float = 600) -> Result:
+            sample_fps: float = 5, max_seconds: float = 600, start_violence=None) -> Result:
     """find(frame) -> boxes; send(event_type, confidence, jpeg_bytes, offset_seconds);
-    progress(percent, duration_seconds). Raises VideoError for a bad or too long video."""
+    progress(percent, duration_seconds). Raises VideoError for a bad or too long video.
+    start_violence(fps, total_frames, send) -> ViolenceScan, or None to skip violence."""
     cap = cv2.VideoCapture(str(path))
     try:
         if not cap.isOpened():
@@ -94,18 +98,27 @@ def process(path, find, send, progress=lambda percent, duration: None,
                     result.smoke_confidences.append(round(confidence, 3))
             best_in_second.clear()
 
+        def send_violence(confidence, image, offset, people):
+            send("VIOLENCE", confidence, image, offset, people_count=people)
+            result.detections_sent += 1
+            result.best["VIOLENCE"] = max(result.best.get("VIOLENCE", 0), confidence)
+
+        scan = start_violence(fps, int(total), send_violence) if start_violence else None
+
         while True:
             ok, frame = cap.read()
             if not ok:
                 break
             n = result.frames_read
             result.frames_read += 1
+            if n / fps > max_seconds:
+                raise VideoError(too_long)
+            if scan:
+                scan.add(n, frame)
             if n < next_sample:
                 continue
             next_sample += step
             offset = n / fps
-            if offset > max_seconds:
-                raise VideoError(too_long)
             if int(offset) != second:
                 flush()
                 second = int(offset)
@@ -124,6 +137,9 @@ def process(path, find, send, progress=lambda percent, duration: None,
                     last_percent = percent
                     progress(percent, result.duration_seconds)
         flush()
+        if scan:
+            scan.finish()
+            result.violence_windows, result.max_people = scan.scored, scan.max_people
         if result.frames_read == 0:
             raise VideoError("Could not read this video")
         if result.duration_seconds is None:

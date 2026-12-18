@@ -1,6 +1,7 @@
 """What happens when the Safety AI service reports a detection.
 
 1. Below the model's own threshold                        -> ignored
+   Violence with fewer than VIOLENCE_MIN_PERSONS people     -> only the score is logged (audit log)
 2. An open incident exists for this source and hazard      -> update it
    (FIRE and SMOKE share one incident; VIOLENCE is separate)
 3. The last incident here was dismissed/closed within the cooldown -> ignored
@@ -31,6 +32,7 @@ class DetectionIn(BaseModel):
     confidence: float = Field(ge=0, le=1)
     image_base64: str | None = None  # best frame (JPEG or PNG)
     video_offset_seconds: float | None = Field(default=None, ge=0)  # uploads: time of that frame
+    people_count: int | None = Field(default=None, ge=0)  # VIOLENCE: people seen in the scored window
 
     @model_validator(mode="after")
     def one_source(self):
@@ -39,6 +41,8 @@ class DetectionIn(BaseModel):
             raise ValueError("Give camera_id for CAMERA or upload_id for UPLOAD")
         if self.video_offset_seconds is not None and self.source_type != SourceType.UPLOAD:
             raise ValueError("video_offset_seconds is only for uploaded videos")
+        if self.event_type == EventType.VIOLENCE and self.people_count is None:
+            raise ValueError("VIOLENCE needs people_count")
         return self
 
 
@@ -49,10 +53,12 @@ class SourceNotFound(Exception):
 def min_confidence(event_type: EventType) -> float:
     return {EventType.FIRE: settings.model_min_confidence_fire,
             EventType.SMOKE: settings.model_min_confidence_smoke,
-            EventType.VIOLENCE: settings.model_min_confidence_violence}[event_type]
+            EventType.VIOLENCE: settings.violence_threshold - settings.violence_borderline_margin}[event_type]
 
 
-def default_severity(event_type: EventType) -> Severity:
+def default_severity(event_type: EventType, confidence: float = 1.0) -> Severity:
+    if is_borderline(event_type.value, confidence):
+        return Severity(settings.severity_violence_borderline)
     return Severity({EventType.FIRE: settings.severity_fire,
                      EventType.SMOKE: settings.severity_smoke,
                      EventType.VIOLENCE: settings.severity_violence}[event_type])
@@ -62,6 +68,11 @@ def higher(a: str, b: Severity) -> str:
     return max(Severity(a), b, key=SEVERITY_ORDER.index).value
 
 
+def is_borderline(event_type: str, confidence: float) -> bool:
+    """Violence just below its threshold. A stronger detection later removes the mark by itself."""
+    return event_type == EventType.VIOLENCE.value and confidence < settings.violence_threshold
+
+
 def summary(incident: Incident) -> dict:
     """What Security sees about an incident (live and in lists)."""
     return {
@@ -69,6 +80,8 @@ def summary(incident: Incident) -> dict:
         "status": incident.status, "event_type": incident.event_type, "severity": incident.severity,
         "priority": incident.priority, "location": incident.location,
         "confidence_score": incident.confidence_score, "source_type": incident.source_type,
+        "review_note": "Borderline, needs review"
+        if is_borderline(incident.event_type, incident.confidence_score) else None,
         "camera_id": str(incident.camera_id) if incident.camera_id else None,
         "upload_id": str(incident.upload_id) if incident.upload_id else None,
         "detected_at": incident.detected_at, "last_seen_at": incident.last_seen_at,
@@ -97,6 +110,14 @@ def handle_detection(db: Session, d: DetectionIn) -> dict:
     if d.confidence < min_confidence(d.event_type):
         return {"result": "ignored_below_threshold", "incident_id": None}
     location = _location(db, d)
+    if d.event_type == EventType.VIOLENCE and d.people_count < settings.violence_min_persons:
+        # Checked before anything else, so such a score cannot strengthen an open incident either.
+        audit(db, "VIOLENCE_TOO_FEW_PEOPLE", entity_type=d.source_type.value.lower(),
+              entity_id=d.upload_id or d.camera_id,
+              details={"confidence": d.confidence, "people_count": d.people_count,
+                       "video_offset_seconds": d.video_offset_seconds})
+        db.commit()
+        return {"result": "logged_too_few_people", "incident_id": None}
     image = evidence.decode(d.image_base64) if d.image_base64 else None
 
     # Two detections at the same moment could both try to open an incident; the database
@@ -146,7 +167,7 @@ def _handle(db: Session, d: DetectionIn, location: str, image) -> dict:
     incident = Incident(
         incident_id=uuid.uuid4(), source_type=d.source_type.value, camera_id=d.camera_id,
         upload_id=d.upload_id, event_type=d.event_type.value, confidence_score=d.confidence,
-        severity=(Severity.LOW if weak_smoke else default_severity(d.event_type)).value,
+        severity=(Severity.LOW if weak_smoke else default_severity(d.event_type, d.confidence)).value,
         location=location, priority=Priority.NORMAL.value, status=S.DETECTED.value,
         detected_at=current, last_seen_at=current, detection_count=1)
     _set_evidence(incident, image, d)
@@ -191,8 +212,16 @@ def _update_open(db: Session, incident: Incident, d: DetectionIn, image, current
         return "updated", None, {}  # fire already open: smoke only refreshes the times
 
     if not frozen and d.confidence > incident.confidence_score:
+        was_borderline = is_borderline(incident.event_type, incident.confidence_score)
         incident.confidence_score = d.confidence
         _set_evidence(incident, image, d)
+        if was_borderline and not is_borderline(incident.event_type, d.confidence):
+            # No longer borderline. A severity that Security changed by hand is kept.
+            if incident.severity == settings.severity_violence_borderline:
+                incident.severity = higher(incident.severity, default_severity(d.event_type))
+            audit(db, "INCIDENT_UPGRADED", entity_type="incident", entity_id=incident.incident_id,
+                  details={"from": "BORDERLINE", "to": "VIOLENCE", "severity": incident.severity})
+            return "upgraded_from_borderline", "INCIDENT_UPGRADED", {}
     return "updated", None, {}
 
 

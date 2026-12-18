@@ -140,7 +140,7 @@ def test_detections_from_uploaded_videos_work_the_same(client, db, make_user):
                          location="Library entrance")
     db.add(upload)
     db.commit()
-    body = {"source_type": "UPLOAD", "upload_id": str(upload.upload_id), "event_type": "VIOLENCE",
+    body = {"source_type": "UPLOAD", "upload_id": str(upload.upload_id), "event_type": "VIOLENCE", "people_count": 2,
             "confidence": 0.9}
 
     response = client.post("/internal/detections", json=body, headers=SERVICE_HEADERS).json()

@@ -5,7 +5,7 @@ One FastAPI backend for two websites:
 - **Website 1 (campus):** Student, Professor, Therapist
 - **Website 2 (safety):** Security, Clinic
 
-So far: project setup, login and roles (step 1), and the Safety module: incidents, campus alerts, clinic requests (step 2A), uploaded videos with the fire/smoke model (step 2B) and the live browser camera (step 2C).
+So far: project setup, login and roles (step 1), and the Safety module: incidents, campus alerts, clinic requests (step 2A), uploaded videos with the fire/smoke model (step 2B), the live browser camera (step 2C) and EXPERIMENTAL violence detection on uploaded videos (step 2D).
 
 ## What you need (Windows)
 
@@ -98,7 +98,7 @@ cd safety_service
 uvicorn main:app --host 127.0.0.1 --port 8100
 ```
 
-It stops with a clear message if `SAFETY_SERVICE_KEY` is empty or the model files are missing. Check it at http://127.0.0.1:8100/health.
+It also needs the violence model files (see "Violence on uploaded videos" below). It stops with a clear message if `SAFETY_SERVICE_KEY` is empty or model files are missing. Check it at http://127.0.0.1:8100/health.
 
 **How an upload works:**
 1. Security uploads a video (`POST /safety/uploads`) and enters where it was filmed. The limits are settings: 500 MB, mp4/avi/mov/mkv, 10 minutes.
@@ -119,6 +119,74 @@ cd safety_service
 cd safety_service
 & "$env:USERPROFILE\.smart_campus\venvs\safety_service\Scripts\python.exe" scripts\smoke_confidences.py D:\path\to\videos
 ```
+
+## Violence on uploaded videos (EXPERIMENTAL)
+
+> **EXPERIMENTAL: do not rely on it.** Violence detection gives many false alarms, and we have not tested it on real fights yet. Security must check every violence incident. See "Known limit" below.
+
+Every uploaded video is also checked for violence, in the same pass as fire and smoke. The model is Exp C from the `violence-and-crowd` branch, with the YOLOv8n people counter.
+
+**One-time setup.** Copy the two model files into a folder outside the project (the default `VIOLENCE_MODEL_DIR`). Run this from the project folder:
+
+```powershell
+$v = "$env:USERPROFILE\.smart_campus\models\violence"
+New-Item -ItemType Directory -Force $v | Out-Null
+git fetch origin violence-and-crowd
+cmd /c "git show origin/violence-and-crowd:Models/FGN_VICREG_RUCF101/expC_ssl_rucf101_finetune_best.pth > `"$v\expC_ssl_rucf101_finetune_best.pth`""
+cmd /c "git show origin/violence-and-crowd:Models/YOLO_PERSON_DETECTION/yolov8n_spatial_gate_ultralytics2023_104fps.pt > `"$v\yolov8n_spatial_gate_ultralytics2023_104fps.pt`""
+```
+
+**What happens with a score** (calibrated, from 0 to 1):
+
+| Score | Result |
+|---|---|
+| 0.493 or higher | Violence incident with HIGH severity, sent to Security |
+| from 0.413 up to 0.493 | Incident with MEDIUM severity, marked "Borderline, needs review", sent to Security |
+| lower | Nothing |
+
+If a later part of the video scores 0.493 or higher, a borderline incident that is still waiting for review becomes a normal one with HIGH severity. A severity that Security changed by hand is kept.
+
+**At least 2 people.** If fewer than `VIOLENCE_MIN_PERSONS` (default 2) people are seen in the scored window, no violence incident is created and an open one is not changed. The score, people count and time are only saved in the audit log (`VIOLENCE_TOO_FEW_PEOPLE`). The people counter can miss someone, so a real fight can be missed too. 0 turns this rule off.
+
+The highest people count of the video is stored. From 6 people (`CROWD_THRESHOLD`) the video is shown as crowded. A crowd is never an incident.
+
+### Compare the scores with the research notebook
+
+`violence_scores.py` scores a folder of videos and prints the video name, raw score, calibrated score, people count and final state. It only reads the videos and needs no database, backend or `.env`.
+
+1. Get the branch: `git clone -b Backend1_Safety https://github.com/Mayaa722/AI_Smart_and_Safe_Campus.git`, then `cd AI_Smart_and_Safe_Campus`.
+2. Create the service's Python environment (see "Safety AI service" above).
+3. Copy the two violence model files (the commands above).
+4. Run the script:
+
+```powershell
+cd safety_service
+$py = "$env:USERPROFILE\.smart_campus\venvs\safety_service\Scripts\python.exe"
+& $py scripts\violence_scores.py D:\path\to\videos --csv scores.csv
+```
+
+- By default it scores one window from the middle of each video, exactly like the notebook, so these are the numbers to compare.
+- `--windows` shows the highest of all windows, which is what the app uses.
+- `--device cuda` uses the GPU in half precision like the notebook. It needs a CUDA build of torch.
+- Small differences (about 0.01 or less) are expected between CPU and GPU. The notebook's saved evaluation also used a different ROI seed for each clip (guess 2), which can change a score more.
+- "notebook state" is the notebook's own rule (N, F, LPG, LVG, UNKNOWN). "final state" is what the app does with that window.
+
+### Known limit: false alarms on other scenes
+
+Exp C was trained on fight videos. On our 50 fire test videos it gave "Violence" for 30 and "Borderline" for 1, scoring only the middle window. The 3 violence alarms we looked at closely (a burning bus, a bin lorry, a campfire) showed no fight. So expect many false alarms on scenes with strong movement or flames. The rule of at least 2 people would leave 10 of those 30, plus the borderline one. In the full app, which checks every window, 2 of the 3 videos above still gave a violence incident. Security reviews every incident before any alert is sent. No threshold was changed to hide this.
+
+### Guesses to check
+
+The model and preprocessing are copied exactly from `00_SMART_CAMPUS_COMPLETE_RESEARCH_EXECUTED.ipynb` into `safety_service/violence_notebook.py`. These choices are ours, not the notebook's:
+
+1. **Sliding windows.** The notebook scores one window from the middle of a short clip, and its timeline option only looks at an early, a middle and a late one. We score a 16-frame window (about 2 seconds) every 2 seconds, plus a last one that ends on the last frame. More windows mean more chances of a false alarm on a long video.
+2. **ROI seed.** The crop position uses random samples. The notebook's evaluation used seed 42 plus the clip number. We always use 42.
+3. **CPU instead of GPU.** The notebook ran on a GPU in half precision. We run on the CPU in full precision, through OpenVINO for speed. A test checks that OpenVINO and PyTorch agree to 0.0001.
+4. **Two notebooks, two architectures.** The "Clean" notebook defines a different `CorrectedFGN_v2`. We use the research notebook's version. The checkpoint loads with `strict=True` and has exactly 274,449 parameters.
+5. **Borderline.** The notebook calls scores within 0.08 on either side of the threshold UNKNOWN. We mark only the lower side as borderline. From the threshold up it is violence.
+6. **People count.** We store the highest count of 3 frames per window and compare it with 6. The notebook compares the median of the 3 frames with 6, so we show "crowded" a little more easily.
+7. **Length unknown or wrong.** If a video ends inside a window, missing frames repeat the last one, as the notebook does, and the window counts only if at least half of its frames were read.
+8. **At least 2 people.** This rule is ours. It uses the highest count of the window's 3 frames.
 
 ## Live browser camera
 

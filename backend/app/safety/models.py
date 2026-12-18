@@ -135,6 +135,8 @@ class VideoUpload(Base):
     failure_reason: Mapped[str | None] = mapped_column(Text, nullable=True)
     processed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     video_deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # Added in step 2D: the most people seen at once (shown only, never an incident)
+    max_people_count: Mapped[int | None] = mapped_column(Integer, nullable=True)
 
 
 class Incident(Base):

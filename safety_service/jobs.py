@@ -13,7 +13,7 @@ from pathlib import Path
 
 import httpx2
 
-from video import VideoError, process
+from video import VideoError, jpeg, process, shrink
 
 logger = logging.getLogger("safety_service")
 
@@ -44,8 +44,10 @@ class Backend:
         response.raise_for_status()
 
 
-def run_job(upload_id: str, max_seconds: float, find, backend, sample_fps: float = 5) -> dict:
-    """Processes one uploaded video from start to end. Returns a short summary."""
+def run_job(upload_id: str, max_seconds: float, find, backend, sample_fps: float = 5,
+            violence=None, violence_min_score: float = 0.0) -> dict:
+    """Processes one uploaded video from start to end. Returns a short summary.
+    violence is the loaded ViolenceModel, or None to check fire and smoke only."""
     started = time.perf_counter()
     with tempfile.TemporaryDirectory(prefix="safety-job-") as folder:
         path = Path(folder) / "video"
@@ -53,18 +55,35 @@ def run_job(upload_id: str, max_seconds: float, find, backend, sample_fps: float
             backend.download(upload_id, path)
             backend.status(upload_id, status="PROCESSING", progress_percent=0)
 
-            def send(event_type, confidence, image, offset):
+            def send(event_type, confidence, image, offset, **more):
                 backend.detection({
                     "source_type": "UPLOAD", "upload_id": upload_id, "event_type": event_type,
-                    "confidence": round(confidence, 4), "video_offset_seconds": offset,
-                    "image_base64": base64.b64encode(image).decode()})
+                    "confidence": round(confidence, 6), "video_offset_seconds": offset,
+                    "image_base64": base64.b64encode(image).decode(), **more})
+
+            scan = None
+
+            def start_violence(fps, total, send_violence):
+                nonlocal scan
+                from violence import ViolenceScan, draw_people
+
+                def on_window(score, middle_frame):
+                    if score.calibrated >= violence_min_score:
+                        image = jpeg(shrink(draw_people(middle_frame, score.people_boxes)))
+                        send_violence(score.calibrated, image, score.offset, score.people)
+
+                scan = ViolenceScan(violence, fps, total, on_window)
+                return scan
 
             def progress(percent, duration):
+                people = {"people_count": scan.people_now, "max_people_count": scan.max_people} if scan else {}
                 backend.status(upload_id, status="PROCESSING", progress_percent=percent,
-                               duration_seconds=duration)
+                               duration_seconds=duration, **people)
 
-            result = process(path, find, send, progress, sample_fps=sample_fps, max_seconds=max_seconds)
-            backend.status(upload_id, status="DONE", duration_seconds=result.duration_seconds)
+            result = process(path, find, send, progress, sample_fps=sample_fps, max_seconds=max_seconds,
+                             start_violence=start_violence if violence else None)
+            people = {} if result.max_people is None else {"max_people_count": result.max_people}
+            backend.status(upload_id, status="DONE", duration_seconds=result.duration_seconds, **people)
             outcome = {"status": "DONE", "result": result}
         except VideoError as error:
             _report_failure(backend, upload_id, str(error))
@@ -89,8 +108,9 @@ def _report_failure(backend, upload_id: str, reason: str) -> None:
 class Worker:
     """One background thread, one video at a time (the model is not shared between threads)."""
 
-    def __init__(self, find, backend, sample_fps: float):
+    def __init__(self, find, backend, sample_fps: float, violence=None, violence_min_score: float = 0.0):
         self.find, self.backend, self.sample_fps = find, backend, sample_fps
+        self.violence, self.violence_min_score = violence, violence_min_score
         self.queue: queue.Queue = queue.Queue()
         self.busy = False
         self.thread = threading.Thread(target=self._loop, daemon=True)
@@ -107,9 +127,11 @@ class Worker:
             upload_id, max_seconds = self.queue.get()
             self.busy = True
             try:
-                outcome = run_job(upload_id, max_seconds, self.find, self.backend, self.sample_fps)
+                outcome = run_job(upload_id, max_seconds, self.find, self.backend, self.sample_fps,
+                                  self.violence, self.violence_min_score)
                 result = outcome.get("result")
-                details = (f"{result.frames_checked} frames checked, best {result.best or 'none'}, "
+                details = (f"{result.frames_checked} frames checked, {result.violence_windows} violence windows, "
+                           f"most people {result.max_people}, best {result.best or 'none'}, "
                            f"{result.detections_sent} detections sent" if result else outcome.get("reason"))
                 logger.info("Upload %s: %s in %ss (%s)", upload_id, outcome["status"], outcome["seconds"], details)
             finally:

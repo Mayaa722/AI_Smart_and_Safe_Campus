@@ -1,4 +1,5 @@
-"""Safety AI service: runs the fire/smoke model on uploaded videos and live camera frames.
+"""Safety AI service: fire/smoke on uploaded videos and live camera frames, violence on
+uploaded videos.
 
 Run (from the safety_service folder):  uvicorn main:app --host 127.0.0.1 --port 8100
 It only talks to the backend; it never writes to the database.
@@ -31,7 +32,10 @@ async def lifespan(app: FastAPI):
         app.state.find = detector.find
         app.state.model_info = {"model": detector.sel["name"], "preset": detector.sel["preset"],
                                 "device": detector.device,
-                                "thresholds": {"fire": detector.sel["thr"][1], "smoke": detector.sel["thr"][0]}}
+                                "thresholds": {"fire": detector.sel["thr"][1], "smoke": detector.sel["thr"][0]},
+                                "violence_model": "expC", "violence_threshold": settings.violence_threshold}
+        from violence import ViolenceModel
+        app.state.violence = ViolenceModel(settings.violence_model_dir)
     backend = getattr(app.state, "backend", None) or Backend(settings.backend_url, settings.safety_service_key)
     # A video job and the live camera share one model: one frame at a time.
     model_lock, find = threading.Lock(), app.state.find
@@ -41,7 +45,8 @@ async def lifespan(app: FastAPI):
             return find(frame)
 
     app.state.live_find, app.state.live_backend = one_at_a_time, backend
-    app.state.worker = Worker(one_at_a_time, backend, settings.sample_fps)
+    app.state.worker = Worker(one_at_a_time, backend, settings.sample_fps, getattr(app.state, "violence", None),
+                              settings.violence_threshold - settings.violence_borderline_margin)
     yield
 
 

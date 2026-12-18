@@ -40,6 +40,8 @@ class StatusIn(BaseModel):
     progress_percent: int = Field(default=0, ge=0, le=100)
     duration_seconds: float | None = Field(default=None, ge=0)
     failure_reason: str | None = Field(default=None, max_length=500)
+    people_count: int | None = Field(default=None, ge=0)      # now, shown live only
+    max_people_count: int | None = Field(default=None, ge=0)  # the most so far, stored
 
     @model_validator(mode="after")
     def reason_when_failed(self):
@@ -66,6 +68,8 @@ def summary(upload: VideoUpload) -> dict:
         "failure_reason": upload.failure_reason, "size_bytes": upload.size_bytes,
         "duration_seconds": upload.duration_seconds, "uploaded_at": upload.uploaded_at,
         "processed_at": upload.processed_at, "video_available": upload.video_deleted_at is None,
+        "max_people_count": upload.max_people_count,
+        "crowded": upload.max_people_count is not None and upload.max_people_count >= settings.crowd_threshold,
     }
 
 
@@ -147,6 +151,7 @@ def retry(db: Session, upload: VideoUpload, user_id: uuid.UUID) -> VideoUpload:
     upload.status = U.UPLOADED.value
     upload.failure_reason = None
     upload.progress_percent = 0
+    upload.max_people_count = None
     audit(db, "VIDEO_PROCESSING_RETRIED", performed_by=user_id, entity_type="video_upload",
           entity_id=upload.upload_id)
     db.commit()
@@ -159,6 +164,8 @@ def update_status(db: Session, upload: VideoUpload, body: StatusIn) -> VideoUplo
         raise UploadRefused(f"Cannot change an upload from {current.value} to {body.status.value}", 409)
     if body.duration_seconds is not None:
         upload.duration_seconds = body.duration_seconds
+    if body.max_people_count is not None:
+        upload.max_people_count = max(upload.max_people_count or 0, body.max_people_count)
     if body.status == U.PROCESSING:
         upload.progress_percent = max(upload.progress_percent, min(body.progress_percent, 99))
         if current == U.UPLOADED:
@@ -174,7 +181,7 @@ def update_status(db: Session, upload: VideoUpload, body: StatusIn) -> VideoUplo
               details={"reason": body.failure_reason})
     upload.status = body.status.value
     db.commit()
-    live.publish(live.to_security("UPLOAD_PROGRESS", summary(upload)))
+    live.publish(live.to_security("UPLOAD_PROGRESS", {**summary(upload), "people_count": body.people_count}))
     return upload
 
 

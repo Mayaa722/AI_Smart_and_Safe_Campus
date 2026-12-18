@@ -18,6 +18,12 @@ class Settings(BaseSettings):
     model_preset: str = ""   # empty = default_preset of config.json (fa_5)
     ov_device: str = "auto"  # auto = Intel GPU if there is one, else CPU (same as the demo)
     sample_fps: float = 5
+    # Violence model (step 2D). The backend reads the same numbers from .env.
+    violence_model_dir: Path = Path.home() / ".smart_campus" / "models" / "violence"
+    violence_threshold: float = 0.49306
+    violence_borderline_margin: float = 0.08
+    violence_min_persons: int = 2
+    crowd_threshold: int = 6
 
 
 settings = Settings()

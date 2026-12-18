@@ -33,12 +33,20 @@ class Settings(BaseSettings):
     # Below the model's own threshold a detection is ignored (studentA preset fa_5).
     model_min_confidence_fire: float = 0.21
     model_min_confidence_smoke: float = 0.29
-    model_min_confidence_violence: float = 0.50  # placeholder until step 2D
+    # Violence (Exp C, calibrated score). From threshold - margin up to the threshold a detection is
+    # borderline: it also goes to Security, clearly marked. Lower scores are ignored.
+    violence_threshold: float = 0.49306
+    violence_borderline_margin: float = 0.08
+    # Fewer people than this in the scored window: no violence incident, the score is only logged.
+    violence_min_persons: int = Field(default=2, ge=0)
+    # From this many people a video is shown as crowded. A crowd is never an incident.
+    crowd_threshold: int = 6
     # Smoke below this is LOW severity and only logged.
     low_confidence_threshold: float = 0.40
     severity_fire: str = "HIGH"
     severity_smoke: str = "MEDIUM"
     severity_violence: str = "HIGH"
+    severity_violence_borderline: str = "MEDIUM"
     incident_cooldown_seconds: int = 60
     review_timeout_seconds: int = 60
     alert_retry_seconds: int = 10

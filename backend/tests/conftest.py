@@ -150,6 +150,8 @@ def detect(client, camera):
     """detect("FIRE", 0.8) reports a detection from the test camera."""
     def report(event_type: str, confidence: float, image: bytes | None = None, **source):
         import base64
+        if event_type == "VIOLENCE":
+            source.setdefault("people_count", 2)
         body = {"source_type": "CAMERA", "camera_id": str(camera.camera_id), "event_type": event_type,
                 "confidence": confidence, **source}
         if image is not None:
