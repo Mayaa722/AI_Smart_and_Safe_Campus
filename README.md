@@ -243,11 +243,11 @@ uvicorn main:app --host 127.0.0.1 --port 8200
 **How it works:**
 1. `python -m scripts.seed_demo_users` also creates the course DEMO101 with the demo professor and student in it.
 2. Requests that use AI answer at once with a `job_id`. Ask `GET /education/jobs/{job_id}` until its state is DONE or FAILED. One AI request runs at a time.
-3. The professor uploads a file (`POST /education/professor/lectures/{id}/materials`). When it is READY, they ask for a SUMMARY, or an EXPLANATION of a topic they type. A second AI model checks the text against the slides. Text that fails the check is not saved.
+3. The professor uploads a file of at most 50 MB (`POST /education/professor/lectures/{id}/materials`). When it is READY, they ask for a SUMMARY, or an EXPLANATION of a topic they type. A second AI model checks the text against the slides. Text that fails the check is not saved.
 4. `approve`, then `publish`. `reject` also takes published content back.
    Enrolled students can then open the lecture file too (`GET /education/student/files/{id}`), but only the file the published content was made from. They get a copy without speaker notes, hidden slides and comments (PPTX) or comments (DOCX). A PDF is sent as it is. The stored original never changes. The AI does not read speaker notes or hidden slides either, and counts slides as students see them.
 5. The tutor has four modes: DIRECT, HINT, SOCRATIC and PRACTICE. A chat is private to the student, who can delete it.
-6. A practice quiz is sent without its answers. After submitting, the student sees the correct answers and explanations of their own quiz only. Concepts with less than 60% correct answers are shown as weak.
+6. A practice quiz is sent without its answers. After submitting, the student sees the correct answers and explanations of their own quiz only. Concepts with less than 60% correct answers are shown as weak, each with the section of the published summary or explanation to read again, or a note that nothing published covers it.
 
 **Known limits:**
 - The extra AI checks are off for practice quizzes (`PRACTICE_AI_CHECKS`) and the tutor (`TUTOR_AI_CHECKS`), because each check uses free calls. A practice question can therefore be wrong.

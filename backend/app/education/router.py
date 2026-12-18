@@ -231,7 +231,7 @@ def original_file(file_id: uuid.UUID, auth: AuthContext = Depends(student_only),
 @student_router.get("/lectures/{lecture_id}/concepts")
 def practised_concepts(lecture_id: uuid.UUID, auth: AuthContext = Depends(student_only),
                        db: Session = Depends(get_db)):
-    """The student's own weak and strong concepts, from practice quizzes."""
+    """The student's own weak and strong concepts, from practice quizzes. Weak ones say what to read again."""
     return student.concepts_practised(db, auth.user.user_id, lecture_id)
 
 

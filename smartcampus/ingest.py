@@ -26,7 +26,7 @@ if hasattr(fitz, "_layout_enabled"):
     fitz._layout_enabled = False
 from .text import looks_garbled
 
-MAX_BYTES = 100 * 1024 * 1024
+MAX_BYTES = 50 * 1024 * 1024
 MAX_PAGES = 200
 SUPPORTED = {".pdf", ".pptx", ".docx"}
 
@@ -46,7 +46,7 @@ def ingest(path: str | Path, settings: dict, name: str | None = None) -> dict:
         raise ValueError(f"Unsupported file type {suffix}; use PDF, PPTX or DOCX.")
     data = path.read_bytes()
     if not data or len(data) > MAX_BYTES:
-        raise ValueError("The file is empty or larger than 100 MB.")
+        raise ValueError("The file is empty or larger than 50 MB.")
     sha = hashlib.sha256(data).hexdigest()
     doc_id = sha[:12]
     folder = lecture_dir(doc_id)

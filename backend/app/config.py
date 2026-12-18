@@ -74,7 +74,7 @@ class Settings(BaseSettings):
     # ---- Education module ----
     # Uploaded lectures, processed slides, the AI answer cache and the AI call log: outside the project.
     education_dir: Path = Path.home() / ".smart_campus" / "education"
-    lecture_max_mb: int = Field(default=100, gt=0, le=100)
+    lecture_max_mb: int = Field(default=50, gt=0, le=50)
     search_service_url: str = "http://127.0.0.1:8200"
     search_service_key: str = ""
     ai_daily_call_limit: int = Field(default=200, ge=0)  # our own stop, retries included; 0 = no limit

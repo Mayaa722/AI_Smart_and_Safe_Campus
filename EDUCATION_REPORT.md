@@ -52,16 +52,15 @@ All routes start with `/education/student`.
 | 11 | Sees their quizzes, or opens one without answers | `GET /lectures/{lecture_id}/quizzes`, `GET /quizzes/{quiz_id}` |
 | 12 | Starts an attempt, then submits it | `POST /quizzes/{quiz_id}/attempts`, `POST /attempts/{attempt_id}/submit` |
 | 13 | Sees score, correct answers and explanations | `GET /attempts/{attempt_id}` |
-| 14 | Asks the tutor about a question, after submitting | `POST /tutor/{session_id}/messages` with `attempt_id` and `question_id` |
-| 15 | Sees their weak concepts | `GET /lectures/{lecture_id}/concepts` |
+| 14 | Sees which published section to read again for each weak concept | `GET /attempts/{attempt_id}`, part `revision` |
+| 15 | Asks the tutor about a question, after submitting | `POST /tutor/{session_id}/messages` with `attempt_id` and `question_id` |
+| 16 | Sees their weak concepts from all quizzes, with the same advice | `GET /lectures/{lecture_id}/concepts` |
 
 ## 3. Thesis requirements (Chapter 3)
 
 Source: `AI_Smart_Safe_Campus_Thesis_Ch1-5_v8_1_5 2.pdf`, Table 3.3 (functional) and Table 3.6 (non-functional). Files are in `backend/app/education/` unless another folder is given.
 
-"GRAD II" is used only where the thesis (section 1.3 and Chapter 2) plans the feature for GRAD II.
-
-**Needs your decision:** the thesis puts live class quizzes with weak-concept analytics in **GRAD I**. The project brief put them in GRAD II, so they were not built. They are marked "Not done" here.
+"GRAD II" means not built now. The thesis plans these for GRAD II too, except live class quizzes: the thesis says GRAD I, and we decided on GRAD II for now.
 
 ### Functional requirements
 
@@ -79,22 +78,22 @@ Source: `AI_Smart_Safe_Campus_Thesis_Ch1-5_v8_1_5 2.pdf`, Table 3.3 (functional)
 | FR-EDU-10 | Check against the lecture, keep version | Done | `smartcampus/verify.py`, `checks.py`, `lectures.py` | Real AI, fake AI | The check can be wrong, see section 11 |
 | FR-EDU-11 | Approve and publish, or reject | Done | `lectures.py` `review` | Real run and fake AI | To regenerate, the professor asks again |
 | FR-EDU-12 | Students see published content and the lecture file | Done | `student.py`, `sharing.py` | Real run (PDF), fake AI (PPTX, DOCX) | The file is a cleaned copy, not the exact original |
-| FR-EDU-13 | One quiz generator for two modes | Partly done | `smartcampus/features/quiz.py`, `student.py` | Real AI, fake AI | SELF_PRACTICE works. LIVE_CLASS is not built |
+| FR-EDU-13 | One quiz generator for two modes | Partly done | `smartcampus/features/quiz.py`, `student.py` | Real AI, fake AI | SELF_PRACTICE works. LIVE_CLASS is GRAD II for now |
 | FR-EDU-14 | Questions with concepts, explanations, citations, hidden keys | Partly done | `smartcampus/features/quiz.py`, `student.py` | Real AI, fake AI | Count and topic can be chosen. Difficulty cannot |
 | FR-EDU-15 | Check every quiz, show reason, retry | Partly done | `smartcampus/checks.py`, `student.py` | Real AI (code checks), fake AI (AI checks) | Code checks are on. AI checks of the facts are off. A bad question is dropped, so a quiz can be shorter |
-| FR-EDU-16 | Professor reviews a live quiz | Not done | none | Not tested | Thesis: GRAD I. Project brief: GRAD II |
-| FR-EDU-17 | Launch a live quiz | Not done | none | Not tested | Thesis: GRAD I. Project brief: GRAD II |
-| FR-EDU-18 | Close and grade a live quiz | Not done | none | Not tested | Thesis: GRAD I. Project brief: GRAD II |
-| FR-EDU-19 | Live quiz results and weak concepts | Not done | none | Not tested | Thesis: GRAD I. Project brief: GRAD II |
+| FR-EDU-16 | Professor reviews a live quiz | GRAD II | none | Not tested | GRAD II for now, thesis says GRAD I |
+| FR-EDU-17 | Launch a live quiz | GRAD II | none | Not tested | GRAD II for now, thesis says GRAD I |
+| FR-EDU-18 | Close and grade a live quiz | GRAD II | none | Not tested | GRAD II for now, thesis says GRAD I |
+| FR-EDU-19 | Live quiz results and weak concepts | GRAD II | none | Not tested | GRAD II for now, thesis says GRAD I |
 | FR-EDU-20 | Record a teaching intervention | GRAD II | none | Not tested | |
 | FR-EDU-21 | Self-practice quiz, no approval needed | Done | `student.py` `new_quiz` | Real AI (whole lecture), fake AI (topic) | The student types a topic instead of picking concepts from a list |
-| FR-EDU-22 | Private feedback, retake, history | Partly done | `student.py` `submit`, `review`, `concepts_practised` | Real run and fake AI | No revision advice linking to published text. Weak concepts show slide numbers |
+| FR-EDU-22 | Private feedback, revision advice, retake, history | Done | `student.py` `submit`, `review`, `concepts_practised`, `revision.py` | Real run and fake AI. Revision advice: fake AI, and the matching on the real saved texts | Each weak concept links to the published section to read again, or says that nothing covers it |
 | FR-EDU-23 | Practice results private | Done | `student.py` | Fake AI | No professor route reads them |
 | FR-EDU-24 | Attendance | GRAD II | none | Not tested | |
 | FR-EDU-25 | Missed-lecture notification | GRAD II | none | Not tested | Needs attendance |
 | FR-EDU-26 | Notifications for Education | GRAD II | none | Not tested | Nothing is sent yet, also not for new content |
 | FR-EDU-27 | Instructor report | GRAD II | none | Not tested | |
-| FR-EDU-28 | Release live quiz results only after closing, and only if the professor allows it | Not done | none | Not tested | Belongs to live quizzes. Not in the old SRS |
+| FR-EDU-28 | Release live quiz results only after closing, and only if the professor allows it | GRAD II | none | Not tested | GRAD II for now, thesis says GRAD I |
 
 ### Non-functional requirements
 
@@ -103,28 +102,27 @@ Source: `AI_Smart_Safe_Campus_Thesis_Ch1-5_v8_1_5 2.pdf`, Table 3.3 (functional)
 | NFR-EDU-01 | Performance | 50 slides in 5 minutes, no waiting on the page | Partly done | `jobs.py`, `lectures.py` | Real AI with 4 pages only | Runs in the background. 4 pages took almost 5 minutes, so 50 in 5 is not met on this laptop |
 | NFR-EDU-02 | Performance | Generate in 60 seconds | Partly done | `lectures.py`, `student.py` | Real AI | Quiz of 3: 51 s. Explanation: 263 s. Summary: 490 s |
 | NFR-EDU-03 | AI quality | Citations, unchecked content hidden | Partly done | `smartcampus/verify.py`, `checks.py` | Real AI, fake AI | Met for summaries and explanations. Quiz questions have citations but no AI fact check |
-| NFR-EDU-04 | Performance | Live answers in 2 seconds for 200 students | Not done | none | Not tested | Needs live quizzes |
-| NFR-EDU-05 | Security | No live answer keys before closing | Not done | `student.py` | Fake AI (a live quiz cannot be opened) | Live quizzes do not exist yet. Practice keys are hidden until submitting |
-| NFR-EDU-06 | Privacy and consent | Who sees results and attendance | Partly done | `student.py` | Fake AI | Practice results: done. Live results: not built. Attendance: GRAD II |
-| NFR-EDU-07 | Security | Limit type and size, scan files | Partly done | `lectures.py` `save_file` | Fake AI | Type and size checked. **No virus scan.** Limit is 100 MB, the thesis example is 50 MB. Old `.ppt` is refused |
+| NFR-EDU-04 | Performance | Live answers in 2 seconds for 200 students | GRAD II | none | Not tested | GRAD II for now, thesis says GRAD I |
+| NFR-EDU-05 | Security | No live answer keys before closing | GRAD II | `student.py` | Fake AI (a live quiz cannot be opened) | GRAD II for now, thesis says GRAD I. Practice keys are hidden until submitting |
+| NFR-EDU-06 | Privacy and consent | Who sees results and attendance | Partly done | `student.py` | Fake AI | Practice results: done. Live results and attendance: GRAD II |
+| NFR-EDU-07 | Security | Limit type and size, scan files | Partly done | `lectures.py` `save_file` | Fake AI | Type and size checked. **No virus scan.** Limit is 50 MB, as in the thesis example. Old `.ppt` is refused |
 
 ### Count
 
 | | Done | Partly done | Not done | GRAD II |
 |---|---|---|---|---|
-| FR-EDU (28) | 10 | 8 | 5 | 5 |
-| NFR-EDU (7) | 0 | 5 | 2 | 0 |
+| FR-EDU (28) | 11 | 7 | 0 | 10 |
+| NFR-EDU (7) | 0 | 5 | 0 | 2 |
 
 ## 4. Thesis vs code
 
-Only differences are listed. Chapter 3 still misses the detailed use case descriptions. Chapter 4 is mostly empty for Education, so there is little to compare.
+This is a checklist for later. Only differences are listed. Chapter 3 still misses the detailed use case descriptions. Chapter 4 is mostly empty for Education, so there is little to compare.
 
 ### In the thesis, missing in the code
 
 | Thesis | Where in the thesis | Code |
 |---|---|---|
-| Live class quiz, class results, releasing results | 1.3, FR-EDU-16 to 19 and 28, UC-ED-17, SD-05, AD-01a/b, ST-03b | Not built. Thesis says GRAD I |
-| Revision advice linking to the published explanation or summary | FR-EDU-22, SD-06, gap G-EDU4 in Chapter 2 | Missing. Chapter 2 calls this **our contribution** |
+| Live class quiz, class results, releasing results | 1.3, FR-EDU-16 to 19 and 28, UC-ED-17, SD-05, AD-01a/b, ST-03b | Not built. GRAD II for now, thesis says GRAD I |
 | Learning objectives | FR-EDU-06 and 09, SD-02, SD-03, class diagrams | Left out |
 | Explanation of a whole lecture, with teaching order and prerequisites | FR-EDU-08, SD-03 | Explains one topic that the professor types |
 | Formulas and examples as separate items | FR-EDU-05, SD-02 | Kept inside the page text |
@@ -152,13 +150,14 @@ Only differences are listed. Chapter 3 still misses the detailed use case descri
 | One language model for writing (Chapter 4) | The same, plus a second model that checks facts |
 | All features use search first (Chapter 4) | A summary uses all slides. A quiz searches only if a topic is given |
 | A person reviews AI output (Chapter 4) | True for summaries and explanations. Not for tutor answers and practice quizzes |
+| RevisionRecommendation is a stored class (class diagrams) | Calculated when asked, not stored |
 | Class names and tables | See section 9 |
 
 ### In the code, missing in the thesis
 
 | Code | Note |
 |---|---|
-| **AI tutor**: chat with 4 modes, asking about a quiz question, deleting a chat | Not in the requirements, use cases or diagrams. It should be added to the thesis |
+| **AI tutor**: chat with 4 modes, asking about a quiz question, deleting a chat | Not in the requirements, use cases or diagrams. |
 | DOCX lectures | The thesis says PDF and PowerPoint |
 | Images in PDF slides are described by AI | The thesis plans slides that are mainly visual for GRAD II |
 
@@ -179,9 +178,9 @@ Only differences are listed. Chapter 3 still misses the detailed use case descri
 ### Gaps inside the thesis itself
 - Section 3.4.1 says 17 use cases, but the role table (Table 3.2) lists 16. A placeholder still says "UC-ED-01 to UC-ED-16".
 - Table 3.24k, for the attendance flow, is empty.
-- Chapter 4 still has "To be completed by the Educational AI team" for models, chunk size, pipeline figure, evaluation, deployment and testing. Sections 7, 8 and 10 of this report can help fill these.
+- Chapter 4 still has "To be completed by the Educational AI team" for models, chunk size, pipeline figure, evaluation, deployment and testing.
 - The table of contents shows an older Chapter 4 than the chapter itself.
-- Chapter 5 still needs the Educational ERD (Figure 5.2) and the detailed tables. Section 9 can help.
+- Chapter 5 still needs the Educational ERD (Figure 5.2) and the detailed tables.
 
 ### The two thesis files
 The PDF and `Chapter 4 AI Core Engine (3).docx` have the **same Educational text**. Their differences are in the Safety parts (fire and smoke results), which are outside this report.
@@ -210,9 +209,10 @@ All other FR-EDU and NFR-EDU texts are the same.
 | Lecture file | Opens only while something made from it is published. Other uploads stay hidden |
 | Tutor and quiz | Use only the file that published content came from |
 | Answer keys | Kept in their own table. Never sent before submitting. After that, only to the student who owns the quiz |
+| Revision advice | Links only to content that is published now, and only for students who are still enrolled |
 | Privacy | Chats, quizzes and results: only the student. Classmates and professors get 404 or 403 |
 | Logs | The audit log stores actions. It does not store questions, answers or chat text |
-| Limits | 3 to 15 questions (default 8). 100 MB and 200 pages per file. One open AI request per user |
+| Limits | 3 to 15 questions (default 8). 50 MB and 200 pages per file. One open AI request per user |
 
 ## 7. Non-functional
 
@@ -313,13 +313,19 @@ One laptop, very little free memory, a lecture of 4 pages. Not a fair picture of
 | AnswerKey.payload | `correct_option_id` |
 | QuizGenerationRequest | Not stored |
 | LearningObjective | Left out |
-| IndividualPracticeResult, TopicPerformance, RevisionRecommendation | Left out. Weak concepts are calculated when asked. There is no revision advice |
+| IndividualPracticeResult, TopicPerformance, RevisionRecommendation | Left out. Weak concepts and revision advice are calculated when asked |
 | Bloom level, difficulty per question | Not stored. A quiz has one difficulty |
 | Not in any diagram | `tutor_session` and `tutor_message` |
 
 ## 10. Testing
 
 ### Results
+After the 50 MB limit and the revision advice, only the Education and search tests were run:
+```
+backend, Education only:              92 passed in 294.63s (0:04:54)
+search_service + smartcampus:         66 passed in 24.35s
+```
+The last run of everything, just before those two changes:
 ```
 backend (login, Safety, Education):   404 passed in 758.61s (0:12:38)
 search_service + smartcampus:         66 passed in 20.56s
@@ -332,8 +338,8 @@ safety_service:                       68 passed in 27.23s
 |---|---|
 | Real AI | PDF upload, image descriptions, concepts, search with reranker, summary, explanation, fact check, one repair, a 3-question quiz, one tutor question (HINT) |
 | Real run, no AI | Approve, publish, reject, quiz grading, weak concepts, opening the PDF as a student |
-| Fake AI only | PPTX and DOCX lectures, failed processing and retry, the other tutor modes, asking about a quiz question, quiz on a topic, notes and hidden slides never reaching the AI or the search, all access and privacy rules, call limit, retrying only a wrong quote |
-| Real files, no AI | The file cleaner ran on 50 PPTX and DOCX files. In 25 decks, visible slides kept the same shapes and pictures |
+| Fake AI only | PPTX and DOCX lectures, failed processing and retry, the other tutor modes, asking about a quiz question, quiz on a topic, revision advice through the routes, notes and hidden slides never reaching the AI or the search, all access and privacy rules, call limit, retrying only a wrong quote |
+| Real files, no AI | Revision advice: for all 8 real concepts, it found the right section of the real summary. The file cleaner ran on 50 PPTX and DOCX files. In 25 decks, visible slides kept the same shapes and pictures |
 | Not tested | A lecture over 4 pages with real AI, Arabic lectures, many users at once, real AI checks on quizzes, OpenRouter, opening cleaned files in PowerPoint or Word, a website screen, running online |
 
 ## 11. Known problems and risks
@@ -349,7 +355,8 @@ safety_service:                       68 passed in 27.23s
 | **Slow search on low memory** | 63 to 78 s at full size, 147 s at half size | Open |
 | **Normal start ran out of memory** | Full size worked only with a test start that reads the models straight from disk and reranks 2 pieces at a time | Open. The test start is not part of the project |
 | **Camera test failed twice** | Two different Safety live camera tests failed once each with `CancelledError` while the laptop was busy | Cause not proven. They passed in the 4 runs after that |
-| **Quiz questions have no AI check** | A question can be wrong. The 3 real ones were correct, but some wrong options in question 3 were too easy | Decision open |
+| **Quiz questions have no AI check** | A question can be wrong. The 3 real ones were correct, but some wrong options in question 3 were too easy | AI checks stay off for now |
+| **Revision advice compares words** | It finds a section by the words of the concept and its slides. If the published text uses very different words, it can say that nothing covers the concept | Open |
 | **No virus scan** | NFR-EDU-07 asks for one | Open |
 | **Free limits** | A class could use up the daily calls quickly | Open |
 | **Models are on drive D:** | Without it, explanations, the tutor and quizzes on a topic do not work | Plug it in before a demo |
@@ -397,36 +404,39 @@ safety_service:                       68 passed in 27.23s
 25. If a file cannot be cleaned, students get an error and not the original.
 26. Hidden slides are not counted in slide numbers. A deck with only hidden slides fails with a reason.
 
+**Revision advice**
+
+27. It is made by code, without AI calls.
+28. A section counts if its heading names the concept, or if it cites the same slide and has at least two thirds of the concept's words.
+29. At most one link per published text. The overview and key takeaways are linked only if no other section fits.
+
 **Real run on 18 December**
 
-27. The summary and quiz ran before the explanation and tutor, because drive D: was not connected.
-28. The summary was published although the "human review" mistake was known, because the quiz needed published content. It is now rejected.
-29. Full-size search used a test start outside the project.
+30. The summary and quiz ran before the explanation and tutor, because drive D: was not connected.
+31. The summary was published although the "human review" mistake was known, because the quiz needed published content. It is now rejected.
+32. Full-size search used a test start outside the project.
 
 ## 13. What is left
 
 ### GRAD I
-Needs a decision:
-- AI checks for practice quizzes: on or off. They add about 3 calls per question.
-- Live class quizzes: GRAD I as the thesis says, or GRAD II as the project brief says?
-- Keep 100 MB, or use 50 MB as in the thesis example?
-- Add the AI tutor and DOCX to the thesis?
+Decided on 18 December:
+- Live class quizzes: GRAD II for now.
+- AI checks for practice quizzes: off for now.
+- Upload limit: 50 MB.
+- The real test with a normal PowerPoint lecture comes later, before the demo.
 
 Still to build or do:
 - The website screens for professor and student.
 - A way to run search at a usable speed for the demo.
-- Revision advice after a quiz, linking to published text (FR-EDU-22). The thesis calls this our contribution.
 - Learning objectives, and explaining a whole lecture (FR-EDU-06, 08, 09).
 - Choosing quiz difficulty (FR-EDU-14).
 - Virus scan (NFR-EDU-07).
 - Images in PPTX and DOCX. This needs LibreOffice.
-- A real test with a normal, longer lecture.
+- A real test with a normal PowerPoint lecture, before the demo.
 - Raise `AI_DAILY_CALL_LIMIT` before the demo.
 
-### Depends on your decision
-- Live class quizzes, their results and releasing them (FR-EDU-16 to 19 and 28, the LIVE_CLASS part of 13, NFR-EDU-04 and 05).
-
 ### GRAD II
+- Live class quizzes, their results and releasing them (FR-EDU-16 to 19 and 28, the LIVE_CLASS part of 13, NFR-EDU-04 and 05). Thesis says GRAD I.
 - Teaching interventions (FR-EDU-20).
 - Attendance and missed-lecture messages (FR-EDU-24 and 25).
 - Notifications (FR-EDU-26).

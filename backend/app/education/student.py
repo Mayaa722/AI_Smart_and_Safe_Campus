@@ -18,7 +18,7 @@ from sqlalchemy.orm import Session, selectinload
 from app.config import settings
 from app.core.service import now
 from app.database import SessionLocal
-from app.education import ai, jobs
+from app.education import ai, jobs, revision
 from app.education.lectures import Refused, doc_id, lecture_view
 from app.education.models import (AnswerKey, AnswerOption, AssessmentResult, AttemptStatus, ContentStatus,
                                   ContentType, Course, Enrollment, EnrollmentStatus,
@@ -360,10 +360,12 @@ def review(db: Session, student_id: uuid.UUID, attempt_id: uuid.UUID) -> dict:
         select(StudentAnswer, QuestionEvaluation)
         .join(QuestionEvaluation, QuestionEvaluation.answer_id == StudentAnswer.answer_id)
         .where(StudentAnswer.attempt_id == attempt_id))}
-    items = []
+    items, practised = [], {}
     for q in quiz.questions:
         given, evaluation = rows[q.question_id]
         concept = db.get(LectureConcept, q.concept_id) if q.concept_id else None
+        if concept:
+            practised.setdefault(concept.concept_id, (concept, []))[1].append(evaluation.correct)
         items.append({"question_id": str(q.question_id), "position": q.position, "prompt": q.prompt,
                       "options": [{"option_id": str(o.option_id), "text": o.text} for o in q.options],
                       "selected_option_id": str(given.selected_option_id), "correct": evaluation.correct,
@@ -372,13 +374,36 @@ def review(db: Session, student_id: uuid.UUID, attempt_id: uuid.UUID) -> dict:
                       "explanation": ai.readable(evaluation.explanation), "slides": ai.slides_of(q.citations),
                       "concept": concept.name if concept else None})
     return {"attempt_id": str(attempt_id), "quiz_id": str(quiz.quiz_id), "submitted_at": attempt.submitted_at,
-            "score": float(total.score), "max_score": float(total.max_score), "items": items}
+            "score": float(total.score), "max_score": float(total.max_score), "items": items,
+            "revision": [c for c in concept_views(practised, _readable_now(db, student_id, quiz.lecture_id))
+                         if c["weak"]]}
+
+
+def _readable_now(db: Session, student_id: uuid.UUID, lecture_id: uuid.UUID) -> list[Content]:
+    """What the student may read at this moment. A result stays visible after leaving the course or after content
+    is taken back, so the advice must not name content that is closed by then."""
+    try:
+        return open_lecture(db, student_id, lecture_id)[1]
+    except Refused:
+        return []
+
+
+def concept_views(practised: dict[uuid.UUID, tuple[LectureConcept, list[bool]]], content: list[Content]) -> list[dict]:
+    """Weakest first. Weak concepts also get revision advice."""
+    view = []
+    for concept, given in practised.values():
+        share = sum(given) / len(given)
+        weak = share < settings.weak_concept_below
+        view.append({"concept": concept.name, "slides": ai.slides_of(concept.citations), "answered": len(given),
+                     "correct": sum(given), "share_correct": round(share, 2), "weak": weak,
+                     **(revision.advice(concept, content) if weak else {"read_again": [], "message": None})})
+    return sorted(view, key=lambda v: (v["share_correct"], v["concept"]))
 
 
 def concepts_practised(db: Session, student_id: uuid.UUID, lecture_id: uuid.UUID) -> list[dict]:
     """Calculated from the student's submitted practice answers when asked; nothing extra is stored.
     Weakest first. Questions without a concept are left out."""
-    open_lecture(db, student_id, lecture_id)
+    _, content = open_lecture(db, student_id, lecture_id)
     rows = db.execute(select(LectureConcept, QuestionEvaluation.correct)
                       .join(QuizQuestion, QuizQuestion.concept_id == LectureConcept.concept_id)
                       .join(Quiz, Quiz.quiz_id == QuizQuestion.quiz_id)
@@ -390,10 +415,4 @@ def concepts_practised(db: Session, student_id: uuid.UUID, lecture_id: uuid.UUID
     found: dict[uuid.UUID, tuple[LectureConcept, list[bool]]] = {}
     for concept, correct in rows:
         found.setdefault(concept.concept_id, (concept, []))[1].append(correct)
-    view = []
-    for concept, given in found.values():
-        share = sum(given) / len(given)
-        view.append({"concept": concept.name, "slides": ai.slides_of(concept.citations), "answered": len(given),
-                     "correct": sum(given), "share_correct": round(share, 2),
-                     "weak": share < settings.weak_concept_below})
-    return sorted(view, key=lambda v: (v["share_correct"], v["concept"]))
+    return concept_views(found, content)
