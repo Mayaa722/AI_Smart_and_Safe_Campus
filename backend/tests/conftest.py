@@ -10,8 +10,12 @@ os.environ["EVIDENCE_DIR"] = tempfile.mkdtemp(prefix="campus-test-evidence-")
 os.environ["UPLOAD_DIR"] = tempfile.mkdtemp(prefix="campus-test-uploads-")
 os.environ["EDUCATION_DIR"] = tempfile.mkdtemp(prefix="campus-test-education-")
 # Empty keys: even by mistake, a test can never make a real AI call.
-for key in ("GEMINI_API_KEY", "GROQ_API_KEY", "OPENROUTER_API_KEY", "SEARCH_SERVICE_KEY"):
+for key in ("GEMINI_API_KEY", "GROQ_API_KEY", "OPENROUTER_API_KEY", "SEARCH_SERVICE_KEY",
+            "CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN"):
     os.environ[key] = ""
+os.environ["WELLBEING_DIR"] = tempfile.mkdtemp(prefix="campus-test-wellbeing-")
+os.environ["WELLBEING_ENCRYPTION_KEY"] = "dGVzdC1vbmx5LWtleS1ub3QtYS1zZWNyZXQtMTIzNDU="  # made up, tests only
+os.environ["HELP_NUMBER"], os.environ["DEMO_MODE"] = "123456", "true"
 
 import itertools
 from pathlib import Path

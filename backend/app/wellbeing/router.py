@@ -1,0 +1,212 @@
+"""HTTP routes of the Well-being module (Website 1).
+
+/wellbeing/student/...     consent, check-ins and the Bloom chat, only for the student themself
+/wellbeing/therapist/...   alerts of students who share with the therapist
+
+No other role has a route here. What a student types is never written to the server log.
+"""
+import uuid
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, FastAPI, Query, Request, status
+from fastapi.responses import JSONResponse
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StrictBool, StringConstraints
+from sqlalchemy.orm import Session
+
+from app.core.dependencies import AuthContext, require
+from app.core.models import Role, Website
+from app.database import get_db
+from app.wellbeing import alerts, chats, consent, crypto
+from app.wellbeing.bloom import fixed_texts, schedule_tools
+from app.wellbeing.models import AlertStatus, DecisionType
+
+student_only = require(Website.CAMPUS, Role.STUDENT)
+therapist_only = require(Website.CAMPUS, Role.THERAPIST)
+student_router = APIRouter(prefix="/wellbeing/student", tags=["well-being: student"])
+therapist_router = APIRouter(prefix="/wellbeing/therapist", tags=["well-being: therapist"])
+
+
+def _clean(text: str) -> str:
+    text = schedule_tools.strip_control_chars(text).strip()
+    if not text:
+        raise ValueError("The text is empty")
+    return text
+
+
+Text = Annotated[str, StringConstraints(max_length=4000), AfterValidator(_clean)]
+Note = Annotated[str, StringConstraints(max_length=2000), AfterValidator(_clean)]
+
+
+def register_error_handlers(app: FastAPI) -> None:
+    @app.exception_handler(consent.Refused)
+    async def refused(_: Request, error: consent.Refused):
+        return JSONResponse({"detail": str(error)}, status_code=error.status_code)
+
+    @app.exception_handler(crypto.StorageNotReady)
+    async def not_ready(_: Request, error: crypto.StorageNotReady):
+        return JSONResponse({"detail": str(error)}, status_code=status.HTTP_503_SERVICE_UNAVAILABLE)
+
+
+def signed_in_student(auth: AuthContext = Depends(student_only), db: Session = Depends(get_db)) -> chats.Who:
+    """Also gives the database connection back, so it is free while Bloom waits for the AI."""
+    who = chats.Who(auth.user.user_id, auth.session.session_id)
+    db.commit()
+    return who
+
+
+Student = Annotated[chats.Who, Depends(signed_in_student)]
+Therapist = Annotated[AuthContext, Depends(therapist_only)]
+Db = Annotated[Session, Depends(get_db)]
+
+
+# ---------- student: consent and check-ins ----------
+
+class ConsentIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    analysis: StrictBool | None = None
+    trends: StrictBool | None = None
+    chat: StrictBool | None = None
+    therapist: StrictBool | None = None
+    academic: StrictBool | None = None
+
+
+class CheckInIn(BaseModel):
+    mood: int = Field(ge=1, le=5, strict=True, description="1 = very low, 5 = very good")
+    stress: int = Field(ge=1, le=5, strict=True, description="1 = very low, 5 = very high")
+
+
+def _check_in(row) -> dict:
+    return {"check_in_id": str(row.check_in_id), "mood": row.mood, "stress": row.stress,
+            "submitted_at": row.submitted_at}
+
+
+@student_router.get("/consent")
+def my_consent(who: Student, db: Db):
+    return consent.current(db, who.student_id)
+
+
+@student_router.put("/consent")
+def change_consent(body: ConsentIn, who: Student, db: Db):
+    """Send only the switches that change."""
+    return consent.change(db, who.student_id, body.model_dump(exclude_none=True))
+
+
+@student_router.post("/check-ins", status_code=status.HTTP_201_CREATED)
+def add_check_in(body: CheckInIn, who: Student, db: Db):
+    return _check_in(consent.add_check_in(db, who.student_id, body.mood, body.stress))
+
+
+@student_router.get("/check-ins")
+def my_check_ins(who: Student, db: Db, limit: int = Query(default=60, ge=1, le=365)):
+    return [_check_in(row) for row in consent.check_ins(db, who.student_id, limit)]
+
+
+@student_router.delete("/check-ins")
+def delete_check_ins(who: Student, db: Db):
+    return {"deleted": consent.delete_check_ins(db, who.student_id)}
+
+
+@student_router.delete("/check-ins/{check_in_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_check_in(check_in_id: uuid.UUID, who: Student, db: Db):
+    consent.delete_check_in(db, who.student_id, check_in_id)
+
+
+# ---------- student: Bloom ----------
+
+class MessageIn(BaseModel):
+    text: Text
+    client_now: str | None = Field(default=None, max_length=64,
+                                   description="The student's local time, ISO 8601 with offset")
+
+
+class ActivityIn(BaseModel):
+    activity_id: uuid.UUID
+
+
+@student_router.get("/help")
+def help_options(who: Student):
+    return {"help_options": fixed_texts.help_options()}
+
+
+@student_router.get("/activities")
+def activities(who: Student):
+    return [fixed_texts.activity_view(activity_id) for activity_id in fixed_texts.ACTIVITIES]
+
+
+@student_router.post("/chats", status_code=status.HTTP_201_CREATED)
+def start_chat(who: Student, db: Db):
+    return chats.start(db, who)
+
+
+@student_router.get("/chats")
+def my_chats(who: Student, db: Db):
+    return chats.listed(db, who.student_id)
+
+
+@student_router.delete("/chats")
+def delete_chats(who: Student, db: Db):
+    return {"deleted": chats.delete_all(db, who)}
+
+
+@student_router.get("/chats/{conversation_id}")
+def my_chat(conversation_id: uuid.UUID, who: Student, db: Db):
+    return chats.view(chats.load(db, who, conversation_id))
+
+
+@student_router.delete("/chats/{conversation_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_chat(conversation_id: uuid.UUID, who: Student, db: Db):
+    chats.delete_one(db, who, conversation_id)
+
+
+@student_router.post("/chats/{conversation_id}/end", status_code=status.HTTP_204_NO_CONTENT)
+def end_chat(conversation_id: uuid.UUID, who: Student, db: Db):
+    chats.end(db, who, conversation_id)
+
+
+@student_router.post("/chats/{conversation_id}/messages")
+def send_message(conversation_id: uuid.UUID, body: MessageIn, who: Student):
+    """kind: REPLY, HELP (a fixed help reply) or NO_REPLY (Bloom could not answer, send the message again)."""
+    return chats.send(who, conversation_id, body.text, body.client_now)
+
+
+@student_router.post("/chats/{conversation_id}/activity")
+def show_activity(conversation_id: uuid.UUID, body: ActivityIn, who: Student):
+    return chats.show_activity(who, conversation_id, body.activity_id)
+
+
+@student_router.put("/chats/{conversation_id}/schedule")
+def set_schedule(conversation_id: uuid.UUID, body: MessageIn, who: Student):
+    """Classes and deadlines as free text. Used in this chat only and never saved."""
+    return chats.set_schedule(who, conversation_id, body.text, body.client_now)
+
+
+@student_router.delete("/chats/{conversation_id}/schedule", status_code=status.HTTP_204_NO_CONTENT)
+def clear_schedule(conversation_id: uuid.UUID, who: Student):
+    chats.clear_schedule(who, conversation_id)
+
+
+# ---------- therapist ----------
+
+class DecisionIn(BaseModel):
+    type: DecisionType
+    note: Note | None = None
+
+
+@therapist_router.get("/alerts")
+def alert_list(auth: Therapist, db: Db, status: AlertStatus | None = None):
+    return alerts.listed(db, auth.user.user_id, status)
+
+
+@therapist_router.get("/alerts/{alert_id}")
+def open_alert(alert_id: uuid.UUID, auth: Therapist, db: Db):
+    return alerts.opened(db, auth.user.user_id, alert_id)
+
+
+@therapist_router.post("/alerts/{alert_id}/take")
+def take_alert(alert_id: uuid.UUID, auth: Therapist, db: Db):
+    return alerts.take(db, auth.user.user_id, alert_id)
+
+
+@therapist_router.post("/alerts/{alert_id}/decision")
+def decide_alert(alert_id: uuid.UUID, body: DecisionIn, auth: Therapist, db: Db):
+    return alerts.decide(db, auth.user.user_id, alert_id, body.type, body.note)

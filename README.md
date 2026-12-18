@@ -5,7 +5,7 @@ One FastAPI backend for two websites:
 - **Website 1 (campus):** Student, Professor, Therapist
 - **Website 2 (safety):** Security, Clinic
 
-So far: project setup, login and roles (step 1), the Safety module: incidents, campus alerts, clinic requests (step 2A), uploaded videos with the fire/smoke model (step 2B), the live browser camera (step 2C) and EXPERIMENTAL violence detection on uploaded videos (step 2D). The Education module: lectures, AI summaries and explanations, tutor and practice quizzes.
+So far: project setup, login and roles (step 1), the Safety module: incidents, campus alerts, clinic requests (step 2A), uploaded videos with the fire/smoke model (step 2B), the live browser camera (step 2C) and EXPERIMENTAL violence detection on uploaded videos (step 2D). The Education module: lectures, AI summaries and explanations, tutor and practice quizzes. The Well-being module: the Bloom chat, check-ins, consent and therapist alerts.
 
 ## What you need (Windows)
 
@@ -263,6 +263,44 @@ uvicorn main:app --host 127.0.0.1 --port 8200
 cd search_service
 & "$env:USERPROFILE\.smart_campus\venvs\search_service\Scripts\python.exe" -m pytest
 ```
+
+## Well-being module (Website 1)
+
+Bloom (the support chat), mood and stress check-ins, five consent switches, and crisis alerts for the therapist. The code is in `backend/app/wellbeing`. A full overview is in `WELLBEING_REPORT.md`.
+
+**Settings in `.env`:**
+
+| Name | What it is |
+|---|---|
+| `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` | From your Cloudflare account. The token needs the Workers AI permission |
+| `CLOUDFLARE_MODEL` | The chat model. Empty = `@cf/openai/gpt-oss-20b` |
+| `WELLBEING_ENCRYPTION_KEY` | Encrypts chats, journals, alert summaries and therapist notes. The command to create one is in `.env.example` |
+| `HELP_NUMBER` | `123456` is a placeholder, always shown as "DEMO NUMBER, NOT REAL" |
+| `DEMO_MODE` | With the placeholder number, the chat works only if this is `true`. Put `false` online |
+
+> ⚠️ **Keep a safe copy of `WELLBEING_ENCRYPTION_KEY`.** If it is lost or changed, saved chats, journals, alert summaries and therapist notes can never be read again.
+
+**How one message works:**
+1. The risk check runs first, always, whatever the consent switches say.
+2. If it finds possible self-harm or a threat to others, the student gets a fixed help reply at once. The chat AI is not asked.
+3. If the check itself fails, the message is not treated as safe: the student gets a help reply too.
+4. Otherwise Bloom answers as a listener or as a study planner.
+
+**Consent.** `GET` and `PUT /wellbeing/student/consent`. All five switches are off at the start.
+
+| Switch | On |
+|---|---|
+| `chat` | Bloom chats are saved, encrypted. Off: the chat is only in memory and is gone after 30 minutes without a message |
+| `therapist` | The therapist can see alerts. Off: no alert is created, and old ones cannot be opened |
+| `analysis`, `trends`, `academic` | Stored, but nothing uses them yet (GRAD II) |
+
+**Who sees what.** Only the student sees their chats and check-ins. The therapist sees an alert with the type, level, time and a fixed summary, never chat text. Professors, other students, Security and Clinic have no access. A new alert reaches signed-in therapists on `/ws/campus` as `WELLBEING_ALERT`, with only its id.
+
+**Not ready for real students.** The help replies and calming activities in `backend/app/wellbeing/bloom/fixed_texts.py` must first be reviewed by a counselor, and the help number must be a real one.
+
+**Call log.** Each real AI request is logged with its time, model and task in `ai_calls.jsonl` in `WELLBEING_DIR` (default: `.smart_campus/wellbeing` in your user folder), never with a message or a key.
+
+**Tests** use a fake AI and need no keys or internet. They run with the backend tests.
 
 ## Database commands
 

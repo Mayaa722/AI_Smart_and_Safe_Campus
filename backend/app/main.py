@@ -22,6 +22,11 @@ from app.safety.dev_page import dev_router
 from app.safety.live_camera import camera_router
 from app.safety.router import (campus_router as campus_alerts_router, internal_router,
                                register_error_handlers, safety_router)
+from app.wellbeing import chats
+from app.wellbeing.bloom import fixed_texts
+from app.wellbeing.router import register_error_handlers as register_wellbeing_errors
+from app.wellbeing.router import student_router as wellbeing_student_router
+from app.wellbeing.router import therapist_router
 
 logger = logging.getLogger(__name__)
 VIDEO_CLEANUP_EVERY_SECONDS = 3600
@@ -37,10 +42,19 @@ def reset_interrupted_lectures() -> None:
         education.reset_interrupted(db)
 
 
+def copy_wellbeing_texts() -> None:
+    try:
+        with SessionLocal() as db:
+            fixed_texts.copy_to_database(db)
+    except Exception as error:  # the app still starts, and the help replies do not need the copy
+        logger.error("The well-being texts could not be copied to the database: %s", type(error).__name__)
+
+
 async def background_jobs() -> None:
     """Every few seconds: escalate incidents nobody reviewed in time, and retry
-    campus alerts that connected users have not received yet. Every hour: delete
-    uploaded videos older than the retention period."""
+    campus alerts that connected users have not received yet, and forget unsaved
+    chats nobody uses. Every hour: delete uploaded videos older than the retention
+    period."""
     last_cleanup = 0.0
     while True:
         await asyncio.sleep(settings.background_interval_seconds)
@@ -48,6 +62,7 @@ async def background_jobs() -> None:
             for incident in await run_in_threadpool(safety_service.escalate_overdue):
                 await live.to_security("INCIDENT_ESCALATED", incident)
             await live.push_pending()
+            chats.forget_old()
             if time.monotonic() - last_cleanup > VIDEO_CLEANUP_EVERY_SECONDS:
                 last_cleanup = time.monotonic()
                 await run_in_threadpool(delete_old_videos)
@@ -58,6 +73,7 @@ async def background_jobs() -> None:
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     live.set_loop(asyncio.get_running_loop())
+    await run_in_threadpool(copy_wellbeing_texts)
     if settings.background_jobs:
         await run_in_threadpool(reset_interrupted_lectures)
     task = asyncio.create_task(background_jobs()) if settings.background_jobs else None
@@ -69,7 +85,7 @@ async def lifespan(app: FastAPI):
     live.set_loop(None)
 
 
-app = FastAPI(title="AI Smart & Safe Campus API", version="0.4.0", lifespan=lifespan)
+app = FastAPI(title="AI Smart & Safe Campus API", version="0.5.0", lifespan=lifespan)
 
 app.include_router(campus_auth_router)
 app.include_router(safety_auth_router)
@@ -82,9 +98,11 @@ app.include_router(dev_router)
 app.include_router(professor_router)
 app.include_router(student_router)
 app.include_router(jobs_router)
+app.include_router(wellbeing_student_router)
+app.include_router(therapist_router)
 register_error_handlers(app)
 register_education_errors(app)
-# A later step adds the wellbeing routers.
+register_wellbeing_errors(app)
 
 
 @app.get("/health", tags=["health"])

@@ -5,6 +5,7 @@ from pathlib import Path
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+PLACEHOLDER_HELP_NUMBER = "123456"
 ROOT = Path(__file__).resolve().parents[2]  # project root (where .env lives)
 
 
@@ -82,6 +83,26 @@ class Settings(BaseSettings):
     practice_ai_checks: bool = False
     tutor_ai_checks: bool = False
     weak_concept_below: float = Field(default=0.6, ge=0, le=1)  # share of correct practice answers
+
+    # ---- Well-being module ----
+    cloudflare_account_id: str = ""
+    cloudflare_api_token: str = ""
+    cloudflare_model: str = "@cf/openai/gpt-oss-20b"           # writes Bloom's replies
+    cloudflare_risk_model: str = "@cf/google/gemma-4-26b-a4b-it"  # checks every message
+    chat_timeout_seconds: float = Field(default=60, gt=0)
+    risk_check_timeout_seconds: float = Field(default=30, gt=0)  # short: a student may be waiting for help
+    # Our own stop for Bloom's replies in 24 hours (0 = no limit). The risk check is counted but never stopped.
+    chat_daily_call_limit: int = Field(default=500, ge=0)
+    wellbeing_dir: Path = Path.home() / ".smart_campus" / "wellbeing"  # the AI call log only
+    wellbeing_encryption_key: str = ""
+    # The help number is a placeholder until the team has a confirmed one. With the placeholder the chat
+    # runs only in DEMO_MODE, and the number is always labelled "DEMO NUMBER, NOT REAL".
+    help_number: str = PLACEHOLDER_HELP_NUMBER
+    demo_mode: bool = False
+    # Who is told about a crisis: therapists only, and only with the student's consent (may change).
+    crisis_alert_requires_consent: bool = True
+    # The same concern again within this time, while the alert is still unread, makes no second alert.
+    crisis_alert_repeat_minutes: int = Field(default=10, ge=0)
 
     # Demo users (seed script only)
     demo_password_student: str = ""
