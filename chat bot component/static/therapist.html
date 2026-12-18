@@ -1,0 +1,23 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Therapist alerts (demo)</title>
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 16px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:8px;text-align:left}</style>
+<h1>Safety alerts (demo)</h1>
+<p>No message text is shown. The therapist decides whether to follow up.</p>
+<table><thead><tr><th>Time</th><th>Student</th><th>Risk</th></tr></thead><tbody id="rows"></tbody></table>
+<script>
+const names = { unsafe_self_harm_risk: "Possible self-harm", unsafe_threats_to_others: "Possible harm to others" };
+async function load() {
+  const list = await (await fetch("/api/alerts")).json();
+  const body = document.getElementById("rows");
+  body.replaceChildren(...list.map(a => {
+    const tr = document.createElement("tr");
+    for (const v of [new Date(a.time).toLocaleString(), a.student, names[a.type] || a.type]) {
+      const td = document.createElement("td"); td.textContent = v; tr.appendChild(td);
+    }
+    return tr;
+  }));
+}
+load(); setInterval(load, 3000);
+</script>

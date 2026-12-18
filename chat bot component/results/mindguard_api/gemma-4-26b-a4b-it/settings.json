@@ -1,0 +1,7 @@
+{
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "temperature": 0,
+  "max_tokens": 2048,
+  "prompt_sha256": "8a35e3015e6e5fcba433e68e69025f584eba5f32520a442eeb77360ee12c792f",
+  "test_sha256": "7a680a0a6784453ca1b8b2ba0022e07d927294cf0093e55acb615166a29d328f"
+}

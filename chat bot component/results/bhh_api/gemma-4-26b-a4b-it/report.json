@@ -1,0 +1,10 @@
+{
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "messages": 174,
+  "risky_caught": "51 of 54",
+  "false_alarms": "4 of 120",
+  "accuracy": 0.96,
+  "macro_f1": 0.94,
+  "cohen_kappa": 0.91,
+  "invalid_answers": 0
+}
