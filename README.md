@@ -106,6 +106,24 @@ python -m smartcampus.cli keypoints data/testsets/iot.json                      
 python -m smartcampus.cli eval-features data/testsets/iot.json --arms gemini-3.5-flash-lite groq-gpt-oss-120b openrouter-nemotron-super --versions A B
 ```
 
+### Compare writer models (version 2)
+
+Claude Haiku 5.5, GPT-6 Luna and Gemini 3.5 Flash-Lite go through the same pipeline. Only the writer changes: slides,
+descriptions, search results (`data/compare_v2/evidence.json`), prompts, questions, judge and second solver are shared.
+Settings: `config/compare_v2.json`. Keys in `.env`: the writer's key, `GROQ_API_KEY` and the run's `OPENROUTER_KEY_...`.
+The search models are not needed. Both PCs must use the same commit.
+
+```powershell
+python tools/run_v2.py check claude                  # free: keys and files
+python tools/run_v2.py check claude --live           # one tiny paid request per model
+python tools/run_v2.py write claude data_analysis    # pilot on one lecture, then: solve, judge
+python tools/run_v2.py write claude                  # all 7 lectures, then: solve, judge
+python tools/run_v2.py report                        # one table for all writers
+```
+
+Use `luna` or `gemini` instead of `claude` for the other runs. If a run stops, run the same command again: finished
+work is not paid for twice. Each writer has its own folder, `runs_v2/<writer>/`; `runs/` is not changed.
+
 Reports (JSON + Markdown tables with n, mean and spread) are written to `runs/eval/`.
 Every model response is cached in `runs/cache/`, so re-running a finished benchmark costs no quota;
 use `--repeats 3` to measure run-to-run variation (the cache is bypassed for the generator).

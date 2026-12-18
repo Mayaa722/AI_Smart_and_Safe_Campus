@@ -185,12 +185,26 @@ def claims_flagged(check: dict, threshold: float) -> bool:
     return check["counts"]["contradicted"] > 0 or (check["faithfulness"] is not None and check["faithfulness"] < threshold)
 
 
+RETRY_OUTPUT_TOKENS = 24576
+
+
+def _generate(llm, *args, **kwargs):
+    """C2-C5 call. A reply cut off at the normal output limit is asked once more with more room, for a checker that
+    allows it (max_output_tokens_limit: a reasoning judge can spend the whole normal limit thinking)."""
+    response = llm.generate(*args, **kwargs)
+    spec = getattr(llm, "spec", None) or {}
+    limit = spec.get("max_output_tokens_limit", 0)
+    if str(response.error or "").startswith("Incomplete output") and limit > spec.get("max_output_tokens", 4096):
+        response = llm.generate(*args, **{**kwargs, "max_output_tokens": min(limit, RETRY_OUTPUT_TOKENS)})
+    return response
+
+
 # ---------- C2: key-point coverage ----------
 def coverage_check(llm, lecture_name: str, slides: list[dict], key_points: list[dict], candidate: str, kind: str) -> dict:
     blocks = ["<key_points>\n" + json.dumps([{k: p[k] for k in ("id", "point", "slide_ids")} for p in key_points],
                                             ensure_ascii=False) + "\n</key_points>",
               f'<candidate type="{kind}">{candidate}</candidate>']
-    response = llm.generate(_system(), _user(lecture_name, slides, blocks, prompts.get("C2")), schema=schemas.C2, task="C2")
+    response = _generate(llm, _system(), _user(lecture_name, slides, blocks, prompts.get("C2")), schema=schemas.C2, task="C2")
     if not response.ok:
         return {"ok": False, "error": response.error}
     points = response.parsed["points"]
@@ -211,7 +225,7 @@ def blind_solve(llm, lecture_name: str, slides: list[dict], question: dict, seed
     random.Random(seed).shuffle(order)
     item = {"stem": question["stem"], "options": {LETTERS[i]: question["options"][j] for i, j in enumerate(order)}}
     block = "<quiz_item>\n" + json.dumps(item, ensure_ascii=False) + "\n</quiz_item>"
-    response = llm.generate(_system(), _user(lecture_name, slides, [block], prompts.get("C3")), schema=schemas.C3, task="C3")
+    response = _generate(llm, _system(), _user(lecture_name, slides, [block], prompts.get("C3")), schema=schemas.C3, task="C3")
     if not response.ok:
         return {"ok": False, "error": response.error, "model": response.model}
     out = response.parsed
@@ -229,7 +243,7 @@ def review_item(llm, lecture_name: str, slides: list[dict], question: dict) -> d
             "distractor_rationales": question["distractor_rationales"], "bloom_level": question["bloom_level"],
             "citations": question["citations"]}
     block = "<quiz_item>\n" + json.dumps(item, ensure_ascii=False) + "\n</quiz_item>"
-    response = llm.generate(_system(), _user(lecture_name, slides, [block], prompts.get("C4")), schema=schemas.C4, task="C4")
+    response = _generate(llm, _system(), _user(lecture_name, slides, [block], prompts.get("C4")), schema=schemas.C4, task="C4")
     if not response.ok:
         return {"ok": False, "error": response.error}
     return {"ok": True, "model": response.model, **response.parsed}
@@ -245,7 +259,7 @@ def mode_check(llm, lecture_name: str, slides: list[dict], history: str, turn: d
     block = (f"<conversation_history>{history or '(none)'}</conversation_history>\n"
              f'<turn mode="{turn["mode"]}" covered_by_lecture="{turn.get("covered_by_lecture", "")}">\n'
              f"<student_request>{turn['message']}</student_request>\n<tutor_reply>{turn['answer']}</tutor_reply>\n</turn>")
-    response = llm.generate(_system(), _user(lecture_name, slides, [block], prompts.get("C5")), schema=schemas.C5, task="C5")
+    response = _generate(llm, _system(), _user(lecture_name, slides, [block], prompts.get("C5")), schema=schemas.C5, task="C5")
     if not response.ok:
         return {"ok": False, "error": response.error}
     checks = response.parsed["checks"]

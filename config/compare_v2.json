@@ -1,0 +1,21 @@
+{
+  "_note": "Version 2 comparison. Only 'model' differs between writers; everything else is shared. judge_key_env: each run has its own OpenRouter key, so the runs can go in parallel with separate credit limits.",
+  "writers": {
+    "claude": {"model": "claude-haiku-5.5", "judge_key_env": "OPENROUTER_KEY_CLAUDE"},
+    "luna": {"model": "gpt-6-luna", "judge_key_env": "OPENROUTER_KEY_LUNA"},
+    "gemini": {"model": "gemini-3.5-flash-lite", "judge_key_env": "OPENROUTER_KEY_GEMINI"}
+  },
+  "judge": "openrouter-nemotron-super-paid",
+  "solver": "groq-qwen3.8-27b-solver",
+  "_note_solver": "Groq's limits page: 100 requests per day for this model, per organization. Both PCs share one account, so a run may stop earlier on Groq's own limit; it continues the next day.",
+  "solver_rpd": 100,
+  "lectures": {
+    "big_data": "ba6e7acabf11",
+    "calculus": "5c422a3cc4fa",
+    "cloud": "67330f138075",
+    "data_analysis": "411548657528",
+    "iot": "459b7e3bbded",
+    "nlp": "c0c306ec17e9",
+    "software": "acc50e4530db"
+  }
+}

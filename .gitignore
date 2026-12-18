@@ -14,3 +14,7 @@ runs/*
 # Lecture files are course material: keep them local, not in git
 data/lectures/*
 !data/lectures/README.md
+
+# Version 2 comparison: keep caches local; results/ and comparison.md can be shared
+runs_v2/*/*
+!runs_v2/*/results/

@@ -25,7 +25,12 @@ from .text import restore_latex_in
 
 
 class QuotaExceeded(RuntimeError):
-    """Daily limit reached (locally or reported by the provider). Do not retry today."""
+    """Daily limit reached (locally or reported by the provider), or the prepaid credit is used up.
+    Do not retry today."""
+
+
+class NotCached(RuntimeError):
+    """cache_only client: this request has no saved reply, and a new call is not allowed."""
 
 
 @dataclass
@@ -164,8 +169,9 @@ class Ledger:
 
 class LLMClient:
     def __init__(self, name: str, spec: dict | None = None, cache: bool = True,
-                 runs_dir: Path = RUNS_DIR, max_retries: int = 3, timeout: int = 180):
+                 runs_dir: Path = RUNS_DIR, max_retries: int = 3, timeout: int = 180, cache_only: bool = False):
         self.name = name
+        self.cache_only = cache_only  # replay saved replies only; a missing one raises NotCached
         self.spec = spec or load_models()[name]
         self.cache = cache
         self.cache_dir = runs_dir / "cache" / "llm"
@@ -201,12 +207,16 @@ class LLMClient:
             "max_out": max_out, "schema_mode": self.spec.get("schema_mode")}
         if self.spec.get("extra_body"):  # e.g. reasoning effort changes the output
             key_fields["extra_body"] = self.spec["extra_body"]
+        if self.spec.get("effort"):  # Claude's thinking effort, same reason
+            key_fields["effort"] = self.spec["effort"]
         key = hashlib.sha256(json.dumps(key_fields, sort_keys=True).encode()).hexdigest()
         cache_path = self.cache_dir / f"{key}.json"
         if self.cache and cache_path.exists():
             data = json.loads(cache_path.read_text(encoding="utf-8"))
             data["parsed"] = restore_latex_in(data.get("parsed"))  # also fixes replies cached before the fix
             return LLMResponse(**{**data, "cached": True})
+        if self.cache_only:
+            raise NotCached(f"{self.name}: no saved reply for this {task or 'request'}.")
 
         result = LLMResponse(model=self.spec["model"], provider=self.spec["provider"], request_hash=key)
         api_key = os.environ.get(self.spec["key_env"], "")
@@ -309,9 +319,12 @@ class LLMClient:
         for source_id, path in images:
             content += [{"type": "text", "text": f"Image for slide [{source_id}]:"},
                         {"type": "image_url", "image_url": {"url": f"data:{_mime(path)};base64,{_b64(path)}"}}]
-        payload = {"model": self.spec["model"], "temperature": temperature, "max_tokens": max_out,
+        # OpenAI's own reasoning models take "max_completion_tokens" and no temperature (set in config/models.json)
+        payload = {"model": self.spec["model"], self.spec.get("output_limit_field", "max_tokens"): max_out,
                    "messages": [{"role": "system", "content": system},
                                 {"role": "user", "content": content if images else user}]}
+        if not self.spec.get("omit_temperature"):
+            payload["temperature"] = temperature
         if schema is not None:
             payload["response_format"] = (
                 {"type": "json_schema", "json_schema": {"name": "output", "strict": True, "schema": schema}}
@@ -323,12 +336,15 @@ class LLMClient:
         _raise_for_status(response, api_key)
         data = response.json()
         choice = data["choices"][0]
-        return choice["message"].get("content") or "", choice.get("finish_reason"), data.get("usage", {})
+        usage = data.get("usage") or {}
+        if data.get("provider"):  # OpenRouter: the host that answered, to confirm the judge stayed on one host
+            usage = {**usage, "host": data["provider"]}
+        return choice["message"].get("content") or "", choice.get("finish_reason"), usage
 
     def _anthropic(self, api_key, system, user, schema, images, max_out):
         """Claude via the official Anthropic SDK (2026-12-08: second writer for the model comparison).
-        No temperature: Claude Haiku 5.5 rejects non-default sampling values. Thinking is the model's default
-        (adaptive, effort medium). The SDK's own retries are off so this class's retry loop and ledger stay the
+        No temperature: Claude Haiku 5.5 rejects non-default sampling values. Thinking is adaptive;
+        its effort is the model's "effort" in config/models.json (the API default, medium, if absent). The SDK's own retries are off so this class's retry loop and ledger stay the
         only ones; errors are mapped to the same _Retryable / _Fatal as the other providers."""
         import anthropic
         client = anthropic.Anthropic(api_key=api_key, max_retries=0, timeout=self.timeout)
@@ -339,8 +355,11 @@ class LLMClient:
         content.append({"type": "text", "text": user})
         kwargs = {"model": self.spec["model"], "max_tokens": max_out, "system": system,
                   "messages": [{"role": "user", "content": content}]}
+        output_config = {"effort": self.spec["effort"]} if self.spec.get("effort") else {}
         if schema is not None:
-            kwargs["output_config"] = {"format": {"type": "json_schema", "schema": schema}}
+            output_config["format"] = {"type": "json_schema", "schema": schema}
+        if output_config:
+            kwargs["output_config"] = output_config
         try:
             response = client.messages.create(**kwargs)
         except anthropic.RateLimitError as exc:
@@ -349,6 +368,8 @@ class LLMClient:
         except anthropic.APIStatusError as exc:
             if exc.status_code >= 500:  # incl. 529 overloaded
                 raise _Retryable(f"HTTP {exc.status_code}: {str(exc)[:300]}", None, exc.status_code)
+            if exc.status_code == 402 or "credit balance" in str(exc).lower():
+                raise QuotaExceeded(f"Anthropic credit used up: {str(exc)[:300]}")
             raise _Fatal(f"HTTP {exc.status_code}: {str(exc)[:300]}")
         except anthropic.APIConnectionError as exc:
             raise _Retryable(f"Connection error: {str(exc)[:200]}")
@@ -429,6 +450,8 @@ def _raise_for_status(response: requests.Response, api_key: str) -> None:
         retry_after = float(response.headers.get("Retry-After", ""))
     except ValueError:
         pass
+    if response.status_code == 402 or (response.status_code == 429 and "insufficient_quota" in response.text):
+        raise QuotaExceeded(f"Provider credit used up: {message}")
     # search the full body: Gemini names its daily quota ("...PerDay...") after the first 400 characters
     if response.status_code == 429 and re.search(r"per[ -]day|PerDay|RPD|TPD|daily", response.text, re.I):
         raise QuotaExceeded(f"Provider daily quota reached: {message}")

@@ -34,8 +34,20 @@ def lecture_dir(doc_id: str) -> Path:
     return RUNS_DIR / "lectures" / doc_id
 
 
-def load_document(doc_id: str) -> dict:
-    return json.loads((lecture_dir(doc_id) / "document.json").read_text(encoding="utf-8"))
+def load_document(doc_id: str, folder: Path | None = None) -> dict:
+    folder = folder or lecture_dir(doc_id)
+    return _local_images(json.loads((folder / "document.json").read_text(encoding="utf-8")), folder)
+
+
+def _local_images(document: dict, folder: Path) -> dict:
+    """document.json stores the image paths of the PC that processed the lecture. Point them at this copy, so a
+    processed lecture also works after it is pulled or copied to another PC."""
+    for page in document["pages"]:
+        if page.get("image"):
+            local = folder / "pages" / page["image"].replace("\\", "/").rsplit("/", 1)[-1]
+            if local.exists():
+                page["image"] = str(local)
+    return document
 
 
 def ingest(path: str | Path, settings: dict, name: str | None = None) -> dict:
@@ -51,7 +63,7 @@ def ingest(path: str | Path, settings: dict, name: str | None = None) -> dict:
     folder = lecture_dir(doc_id)
     manifest = folder / "document.json"
     if manifest.exists():
-        return json.loads(manifest.read_text(encoding="utf-8"))
+        return load_document(doc_id)
     (folder / "pages").mkdir(parents=True, exist_ok=True)
     source = folder / f"source{suffix}"
     source.write_bytes(data)

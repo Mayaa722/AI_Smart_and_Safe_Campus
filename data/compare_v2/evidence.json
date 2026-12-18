@@ -1,0 +1,4677 @@
+{
+ "_note": "Built from the version 1 records and proven against its saved replies (2026-12-18). selected = the slides version 1 gave the writer. top_dense 1.0 only means 'high enough for the second try'; it is not a measured score.",
+ "rewrites": {
+  "7331e341acf9da5ff46c99fc": {
+   "needs_lecture": false,
+   "questions": [
+    {
+     "standalone_question": "What is the confidence of the rule credit_good -> home_owner?",
+     "search_query": "confidence of the rule credit_good to home_owner",
+     "is_followup": true,
+     "resolved": true
+    }
+   ]
+  },
+  "4c5340a96fd1354e688cea51": {
+   "needs_lecture": true,
+   "questions": [
+    {
+     "standalone_question": "What are the domain and range of sech x?",
+     "search_query": "domain and range of sech x",
+     "is_followup": true,
+     "resolved": true
+    }
+   ]
+  },
+  "c574ffe9329fee7d8238db7d": {
+   "needs_lecture": true,
+   "questions": [
+    {
+     "standalone_question": "How does the derivative of sinh u(x) change when the input is a function u(x)?",
+     "search_query": "derivative of sinh u(x)",
+     "is_followup": true,
+     "resolved": true
+    }
+   ]
+  },
+  "e5ee498ff7f2ee8d4b4efe80": {
+   "needs_lecture": false,
+   "questions": [
+    {
+     "standalone_question": "How do I find the area between two curves using integration?",
+     "search_query": "area between two curves using integration",
+     "is_followup": false,
+     "resolved": true
+    }
+   ]
+  },
+  "33dfdf68b2ea097fd4b502cf": {
+   "needs_lecture": true,
+   "questions": [
+    {
+     "standalone_question": "Where should I keep old records that I must store for years but almost never need to open?",
+     "search_query": "old records store for years storage service Amazon Glacier S3 Glacier",
+     "is_followup": false,
+     "resolved": false
+    }
+   ]
+  },
+  "272ebc9848602a0b0202edc5": {
+   "needs_lecture": true,
+   "questions": [
+    {
+     "standalone_question": "Which types does Elastic Load Balancing support?",
+     "search_query": "Elastic Load Balancing types",
+     "is_followup": true,
+     "resolved": true
+    }
+   ]
+  },
+  "59570147b6fd2f6a55b91490": {
+   "needs_lecture": true,
+   "questions": [
+    {
+     "standalone_question": "What examples of CloudWatch metrics does the lecture give?",
+     "search_query": "CloudWatch metrics examples",
+     "is_followup": true,
+     "resolved": true
+    }
+   ]
+  },
+  "a89942a7a521ea473d1df31f": {
+   "needs_lecture": false,
+   "questions": [
+    {
+     "standalone_question": "How do I set up a VPC peering connection between two AWS accounts?",
+     "search_query": "VPC peering connection between two AWS accounts",
+     "is_followup": false,
+     "resolved": true
+    }
+   ]
+  },
+  "492bf86f1ef0fec906dbb9ea": {
+   "needs_lecture": false,
+   "questions": []
+  },
+  "99114d2874453e1ca87cdaa8": {
+   "needs_lecture": false,
+   "questions": [
+    {
+     "standalone_question": "What is the difference between Docker containers and Kubernetes pods?",
+     "search_query": "Docker containers Kubernetes pods",
+     "is_followup": false,
+     "resolved": true
+    }
+   ]
+  },
+  "ee5e51cdef1e4fb74cea0a72": {
+   "needs_lecture": true,
+   "questions": [
+    {
+     "standalone_question": "How do you decide which points are outliers in a boxplot?",
+     "search_query": "how do you decide which points are outliers boxplot",
+     "is_followup": true,
+     "resolved": true
+    }
+   ]
+  },
+  "90370178d51a0aacfd29f734": {
+   "needs_lecture": true,
+   "questions": [
+    {
+     "standalone_question": "Is a scatter plot still useful for examining the relationship between two continuous variables when there are many variables?",
+     "search_query": "scatter plot relationship two continuous variables multivariate data",
+     "is_followup": true,
+     "resolved": true
+    }
+   ]
+  },
+  "dfcd8a2be5a97ffa33e0a9cb": {
+   "needs_lecture": true,
+   "questions": [
+    {
+     "standalone_question": "How do I run a two-sample t-test in Python and interpret the p-value?",
+     "search_query": "two-sample t-test Python interpret p-value",
+     "is_followup": false,
+     "resolved": true
+    }
+   ]
+  },
+  "e2201faf5995d6c0223dec5e": {
+   "needs_lecture": true,
+   "questions": [
+    {
+     "standalone_question": "What do the RTS and CTS messages do in Wi-Fi CSMA/CA?",
+     "search_query": "RTS CTS messages Wi-Fi CSMA/CA collision avoidance",
+     "is_followup": true,
+     "resolved": true
+    }
+   ]
+  },
+  "68c97c8ff474200b658f2a2a": {
+   "needs_lecture": true,
+   "questions": [
+    {
+     "standalone_question": "What does the Data Link Layer actually put into each frame header?",
+     "search_query": "Data Link Layer frame header",
+     "is_followup": true,
+     "resolved": true
+    }
+   ]
+  },
+  "5932eb79ea81557f0ce18583": {
+   "needs_lecture": false,
+   "questions": []
+  },
+  "80dc22fed0ecbddfc2f8acc2": {
+   "needs_lecture": true,
+   "questions": [
+    {
+     "standalone_question": "How does TextBlob's output compare to AFINN's?",
+     "search_query": "TextBlob output compare AFINN",
+     "is_followup": true,
+     "resolved": true
+    }
+   ]
+  },
+  "9a5ad68ea817b515e3aca2e5": {
+   "needs_lecture": true,
+   "questions": [
+    {
+     "standalone_question": "how many parameters does the new classification head add to BERT?",
+     "search_query": "parameters classification head BERT",
+     "is_followup": true,
+     "resolved": true
+    }
+   ]
+  },
+  "17f296073f763e20d40f620c": {
+   "needs_lecture": true,
+   "questions": [
+    {
+     "standalone_question": "What are the problems with domain requirements?",
+     "search_query": "Domain requirements problems understandability implicitness",
+     "is_followup": true,
+     "resolved": true
+    }
+   ]
+  },
+  "e062f8ab285eaaa0fce4a62f": {
+   "needs_lecture": true,
+   "questions": [
+    {
+     "standalone_question": "Which notations does the lecture list for writing a system requirements specification?",
+     "search_query": "notations for writing a system requirements specification",
+     "is_followup": true,
+     "resolved": true
+    }
+   ]
+  },
+  "5834820d21e19d7a7aa6f1fe": {
+   "needs_lecture": false,
+   "questions": []
+  },
+  "9ccd4f5daa0a275b65912f8a": {
+   "needs_lecture": false,
+   "questions": []
+  }
+ },
+ "searches": {
+  "4933138293ed50e8729e3fa4": {
+   "query": [
+    "Which technique category matches each type of problem covered in the course?"
+   ],
+   "selected": [
+    {
+     "source_id": "ba6e7acabf11:p2",
+     "page": 2
+    },
+    {
+     "source_id": "ba6e7acabf11:p35",
+     "page": 35
+    },
+    {
+     "source_id": "ba6e7acabf11:p4",
+     "page": 4
+    },
+    {
+     "source_id": "ba6e7acabf11:p45",
+     "page": 45
+    },
+    {
+     "source_id": "ba6e7acabf11:p62",
+     "page": 62
+    },
+    {
+     "source_id": "ba6e7acabf11:p63",
+     "page": 63
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "0c4313a99498985efba8f0cb": {
+   "query": [
+    "What is the difference between partitional and hierarchical clustering?"
+   ],
+   "selected": [
+    {
+     "source_id": "ba6e7acabf11:p24",
+     "page": 24
+    },
+    {
+     "source_id": "ba6e7acabf11:p25",
+     "page": 25
+    },
+    {
+     "source_id": "ba6e7acabf11:p26",
+     "page": 26
+    },
+    {
+     "source_id": "ba6e7acabf11:p7",
+     "page": 7
+    },
+    {
+     "source_id": "ba6e7acabf11:p8",
+     "page": 8
+    },
+    {
+     "source_id": "ba6e7acabf11:p9",
+     "page": 9
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "fb93945266e93ca29bc3dced": {
+   "query": [
+    "What are the input and output of k-means clustering?"
+   ],
+   "selected": [
+    {
+     "source_id": "ba6e7acabf11:p10",
+     "page": 10
+    },
+    {
+     "source_id": "ba6e7acabf11:p12",
+     "page": 12
+    },
+    {
+     "source_id": "ba6e7acabf11:p13",
+     "page": 13
+    },
+    {
+     "source_id": "ba6e7acabf11:p14",
+     "page": 14
+    },
+    {
+     "source_id": "ba6e7acabf11:p22",
+     "page": 22
+    },
+    {
+     "source_id": "ba6e7acabf11:p9",
+     "page": 9
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "3dbad19f916d7a4205d41b8b": {
+   "query": [
+    "In the k-means example with K=2, what were the initial centroids and what are the final clusters?"
+   ],
+   "selected": [
+    {
+     "source_id": "ba6e7acabf11:p12",
+     "page": 12
+    },
+    {
+     "source_id": "ba6e7acabf11:p13",
+     "page": 13
+    },
+    {
+     "source_id": "ba6e7acabf11:p14",
+     "page": 14
+    },
+    {
+     "source_id": "ba6e7acabf11:p15",
+     "page": 15
+    },
+    {
+     "source_id": "ba6e7acabf11:p20",
+     "page": 20
+    },
+    {
+     "source_id": "ba6e7acabf11:p23",
+     "page": 23
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "66433195cb206ea24474e770": {
+   "query": [
+    "For the Play Tennis example x' = (Sunny, Cool, High, Strong), what does Naive Bayes predict and why?"
+   ],
+   "selected": [
+    {
+     "source_id": "ba6e7acabf11:p50",
+     "page": 50
+    },
+    {
+     "source_id": "ba6e7acabf11:p51",
+     "page": 51
+    },
+    {
+     "source_id": "ba6e7acabf11:p52",
+     "page": 52
+    },
+    {
+     "source_id": "ba6e7acabf11:p53",
+     "page": 53
+    },
+    {
+     "source_id": "ba6e7acabf11:p59",
+     "page": 59
+    },
+    {
+     "source_id": "ba6e7acabf11:p60",
+     "page": 60
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "797a47ef299ef256629837ce": {
+   "query": [
+    "Why is adding more clusters not always a sign of a better clustering?"
+   ],
+   "selected": [
+    {
+     "source_id": "ba6e7acabf11:p18",
+     "page": 18
+    },
+    {
+     "source_id": "ba6e7acabf11:p22",
+     "page": 22
+    },
+    {
+     "source_id": "ba6e7acabf11:p24",
+     "page": 24
+    },
+    {
+     "source_id": "ba6e7acabf11:p27",
+     "page": 27
+    },
+    {
+     "source_id": "ba6e7acabf11:p7",
+     "page": 7
+    },
+    {
+     "source_id": "ba6e7acabf11:p9",
+     "page": 9
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "7feff826274da671d9c77b97": {
+   "query": [
+    "How do I choose a good number of clusters?"
+   ],
+   "selected": [
+    {
+     "source_id": "ba6e7acabf11:p15",
+     "page": 15
+    },
+    {
+     "source_id": "ba6e7acabf11:p16",
+     "page": 16
+    },
+    {
+     "source_id": "ba6e7acabf11:p22",
+     "page": 22
+    },
+    {
+     "source_id": "ba6e7acabf11:p24",
+     "page": 24
+    },
+    {
+     "source_id": "ba6e7acabf11:p27",
+     "page": 27
+    },
+    {
+     "source_id": "ba6e7acabf11:p9",
+     "page": 9
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "5a0ace166d5009e06d06dde2": {
+   "query": [
+    "In the decision tree structure diagram, what do internal nodes, branches and leaf nodes represent?"
+   ],
+   "selected": [
+    {
+     "source_id": "ba6e7acabf11:p57",
+     "page": 57
+    },
+    {
+     "source_id": "ba6e7acabf11:p58",
+     "page": 58
+    },
+    {
+     "source_id": "ba6e7acabf11:p60",
+     "page": 60
+    },
+    {
+     "source_id": "ba6e7acabf11:p62",
+     "page": 62
+    },
+    {
+     "source_id": "ba6e7acabf11:p63",
+     "page": 63
+    },
+    {
+     "source_id": "ba6e7acabf11:p64",
+     "page": 64
+    },
+    {
+     "source_id": "ba6e7acabf11:p8",
+     "page": 8
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "c3151f79135c5ff19445233a": {
+   "query": [
+    "confidence of the rule credit_good to home_owner"
+   ],
+   "selected": [
+    {
+     "source_id": "ba6e7acabf11:p48",
+     "page": 48
+    },
+    {
+     "source_id": "ba6e7acabf11:p50",
+     "page": 50
+    },
+    {
+     "source_id": "ba6e7acabf11:p66",
+     "page": 66
+    },
+    {
+     "source_id": "ba6e7acabf11:p67",
+     "page": 67
+    },
+    {
+     "source_id": "ba6e7acabf11:p85",
+     "page": 85
+    },
+    {
+     "source_id": "ba6e7acabf11:p86",
+     "page": 86
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "eade8b7f44790175cab85d98": {
+   "query": [
+    "What is an ROC curve, and what is the difference between sensitivity and specificity?"
+   ],
+   "selected": [
+    {
+     "source_id": "ba6e7acabf11:p29",
+     "page": 29
+    },
+    {
+     "source_id": "ba6e7acabf11:p31",
+     "page": 31
+    },
+    {
+     "source_id": "ba6e7acabf11:p33",
+     "page": 33
+    },
+    {
+     "source_id": "ba6e7acabf11:p34",
+     "page": 34
+    },
+    {
+     "source_id": "ba6e7acabf11:p40",
+     "page": 40
+    },
+    {
+     "source_id": "ba6e7acabf11:p54",
+     "page": 54
+    },
+    {
+     "source_id": "ba6e7acabf11:p55",
+     "page": 55
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "eba576fc236b4ee9a681d79a": {
+   "query": [
+    "Can you give me a hint for computing the precision from the credit confusion matrix? Don't give me the answer yet."
+   ],
+   "selected": [
+    {
+     "source_id": "ba6e7acabf11:p55",
+     "page": 55
+    },
+    {
+     "source_id": "ba6e7acabf11:p56",
+     "page": 56
+    },
+    {
+     "source_id": "ba6e7acabf11:p62",
+     "page": 62
+    },
+    {
+     "source_id": "ba6e7acabf11:p63",
+     "page": 63
+    },
+    {
+     "source_id": "ba6e7acabf11:p66",
+     "page": 66
+    },
+    {
+     "source_id": "ba6e7acabf11:p70",
+     "page": 70
+    },
+    {
+     "source_id": "ba6e7acabf11:p86",
+     "page": 86
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "334df5d33dbbb0cbd872ff34": {
+   "query": [
+    "I think the Apriori property says that if an itemset is frequent, then every bigger itemset that contains it is also frequent. Is that right?"
+   ],
+   "selected": [
+    {
+     "source_id": "ba6e7acabf11:p77",
+     "page": 77
+    },
+    {
+     "source_id": "ba6e7acabf11:p78",
+     "page": 78
+    },
+    {
+     "source_id": "ba6e7acabf11:p79",
+     "page": 79
+    },
+    {
+     "source_id": "ba6e7acabf11:p80",
+     "page": 80
+    },
+    {
+     "source_id": "ba6e7acabf11:p81",
+     "page": 81
+    },
+    {
+     "source_id": "ba6e7acabf11:p85",
+     "page": 85
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "7ef50a8d464eceb2ce87997a": {
+   "query": [
+    "Give me a practice problem on support and confidence in association rules."
+   ],
+   "selected": [
+    {
+     "source_id": "ba6e7acabf11:p73",
+     "page": 73
+    },
+    {
+     "source_id": "ba6e7acabf11:p74",
+     "page": 74
+    },
+    {
+     "source_id": "ba6e7acabf11:p77",
+     "page": 77
+    },
+    {
+     "source_id": "ba6e7acabf11:p78",
+     "page": 78
+    },
+    {
+     "source_id": "ba6e7acabf11:p82",
+     "page": 82
+    },
+    {
+     "source_id": "ba6e7acabf11:p85",
+     "page": 85
+    },
+    {
+     "source_id": "ba6e7acabf11:p86",
+     "page": 86
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "04e260c03650e3ba797e23d3": {
+   "query": [
+    "How does the Random Forest algorithm reduce overfitting compared with a single decision tree?"
+   ],
+   "selected": [
+    {
+     "source_id": "ba6e7acabf11:p11",
+     "page": 11
+    },
+    {
+     "source_id": "ba6e7acabf11:p15",
+     "page": 15
+    },
+    {
+     "source_id": "ba6e7acabf11:p57",
+     "page": 57
+    },
+    {
+     "source_id": "ba6e7acabf11:p62",
+     "page": 62
+    },
+    {
+     "source_id": "ba6e7acabf11:p63",
+     "page": 63
+    },
+    {
+     "source_id": "ba6e7acabf11:p64",
+     "page": 64
+    },
+    {
+     "source_id": "ba6e7acabf11:p71",
+     "page": 71
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "7573b635d3357d0f33674d00": {
+   "query": [
+    "What is the definition of sinh x and cosh x?"
+   ],
+   "selected": [
+    {
+     "source_id": "5c422a3cc4fa:p12",
+     "page": 12
+    },
+    {
+     "source_id": "5c422a3cc4fa:p16",
+     "page": 16
+    },
+    {
+     "source_id": "5c422a3cc4fa:p32",
+     "page": 32
+    },
+    {
+     "source_id": "5c422a3cc4fa:p5",
+     "page": 5
+    },
+    {
+     "source_id": "5c422a3cc4fa:p6",
+     "page": 6
+    },
+    {
+     "source_id": "5c422a3cc4fa:p7",
+     "page": 7
+    },
+    {
+     "source_id": "5c422a3cc4fa:p8",
+     "page": 8
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "31f984432902b1622f6da93b": {
+   "query": [
+    "How are sech x and csch x defined?"
+   ],
+   "selected": [
+    {
+     "source_id": "5c422a3cc4fa:p15",
+     "page": 15
+    },
+    {
+     "source_id": "5c422a3cc4fa:p27",
+     "page": 27
+    },
+    {
+     "source_id": "5c422a3cc4fa:p28",
+     "page": 28
+    },
+    {
+     "source_id": "5c422a3cc4fa:p29",
+     "page": 29
+    },
+    {
+     "source_id": "5c422a3cc4fa:p3",
+     "page": 3
+    },
+    {
+     "source_id": "5c422a3cc4fa:p4",
+     "page": 4
+    },
+    {
+     "source_id": "5c422a3cc4fa:p9",
+     "page": 9
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "c78569670b20f0a634cca661": {
+   "query": [
+    "Why is cosh^2 x - sinh^2 x always equal to 1?"
+   ],
+   "selected": [
+    {
+     "source_id": "5c422a3cc4fa:p11",
+     "page": 11
+    },
+    {
+     "source_id": "5c422a3cc4fa:p17",
+     "page": 17
+    },
+    {
+     "source_id": "5c422a3cc4fa:p18",
+     "page": 18
+    },
+    {
+     "source_id": "5c422a3cc4fa:p25",
+     "page": 25
+    },
+    {
+     "source_id": "5c422a3cc4fa:p29",
+     "page": 29
+    },
+    {
+     "source_id": "5c422a3cc4fa:p9",
+     "page": 9
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "9991581c9d5234b18f0ad13a": {
+   "query": [
+    "Show that (1 - tanh x)/(1 + tanh x) = e^(-2x)."
+   ],
+   "selected": [
+    {
+     "source_id": "5c422a3cc4fa:p10",
+     "page": 10
+    },
+    {
+     "source_id": "5c422a3cc4fa:p17",
+     "page": 17
+    },
+    {
+     "source_id": "5c422a3cc4fa:p25",
+     "page": 25
+    },
+    {
+     "source_id": "5c422a3cc4fa:p26",
+     "page": 26
+    },
+    {
+     "source_id": "5c422a3cc4fa:p7",
+     "page": 7
+    },
+    {
+     "source_id": "5c422a3cc4fa:p8",
+     "page": 8
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "d3428b4e4f0dcb72edfd1f2a": {
+   "query": [
+    "How do you get the derivative of tanh x from sinh and cosh?"
+   ],
+   "selected": [
+    {
+     "source_id": "5c422a3cc4fa:p15",
+     "page": 15
+    },
+    {
+     "source_id": "5c422a3cc4fa:p17",
+     "page": 17
+    },
+    {
+     "source_id": "5c422a3cc4fa:p18",
+     "page": 18
+    },
+    {
+     "source_id": "5c422a3cc4fa:p19",
+     "page": 19
+    },
+    {
+     "source_id": "5c422a3cc4fa:p7",
+     "page": 7
+    },
+    {
+     "source_id": "5c422a3cc4fa:p8",
+     "page": 8
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "9d03730255e67483334afd3e": {
+   "query": [
+    "What happens to tanh x when x becomes very large or very negative?"
+   ],
+   "selected": [
+    {
+     "source_id": "5c422a3cc4fa:p10",
+     "page": 10
+    },
+    {
+     "source_id": "5c422a3cc4fa:p17",
+     "page": 17
+    },
+    {
+     "source_id": "5c422a3cc4fa:p25",
+     "page": 25
+    },
+    {
+     "source_id": "5c422a3cc4fa:p26",
+     "page": 26
+    },
+    {
+     "source_id": "5c422a3cc4fa:p7",
+     "page": 7
+    },
+    {
+     "source_id": "5c422a3cc4fa:p8",
+     "page": 8
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "ccf0f691573ad0486c49736c": {
+   "query": [
+    "Looking at the graphs slide, what are the domain and range of csch x?"
+   ],
+   "selected": [
+    {
+     "source_id": "5c422a3cc4fa:p23",
+     "page": 23
+    },
+    {
+     "source_id": "5c422a3cc4fa:p24",
+     "page": 24
+    },
+    {
+     "source_id": "5c422a3cc4fa:p26",
+     "page": 26
+    },
+    {
+     "source_id": "5c422a3cc4fa:p27",
+     "page": 27
+    },
+    {
+     "source_id": "5c422a3cc4fa:p28",
+     "page": 28
+    },
+    {
+     "source_id": "5c422a3cc4fa:p29",
+     "page": 29
+    },
+    {
+     "source_id": "5c422a3cc4fa:p3",
+     "page": 3
+    },
+    {
+     "source_id": "5c422a3cc4fa:p4",
+     "page": 4
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "d2e0347234ce587213836e30": {
+   "query": [
+    "domain and range of sech x"
+   ],
+   "selected": [
+    {
+     "source_id": "5c422a3cc4fa:p18",
+     "page": 18
+    },
+    {
+     "source_id": "5c422a3cc4fa:p23",
+     "page": 23
+    },
+    {
+     "source_id": "5c422a3cc4fa:p24",
+     "page": 24
+    },
+    {
+     "source_id": "5c422a3cc4fa:p27",
+     "page": 27
+    },
+    {
+     "source_id": "5c422a3cc4fa:p28",
+     "page": 28
+    },
+    {
+     "source_id": "5c422a3cc4fa:p29",
+     "page": 29
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "1b80bd7f6b6c484282cb4449": {
+   "query": [
+    "derivative of sinh u(x)"
+   ],
+   "selected": [
+    {
+     "source_id": "5c422a3cc4fa:p12",
+     "page": 12
+    },
+    {
+     "source_id": "5c422a3cc4fa:p15",
+     "page": 15
+    },
+    {
+     "source_id": "5c422a3cc4fa:p16",
+     "page": 16
+    },
+    {
+     "source_id": "5c422a3cc4fa:p17",
+     "page": 17
+    },
+    {
+     "source_id": "5c422a3cc4fa:p19",
+     "page": 19
+    },
+    {
+     "source_id": "5c422a3cc4fa:p21",
+     "page": 21
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "fde6f77f49230aee444b2956": {
+   "query": [
+    "What is the double-angle formula for sinh 2x, and how can cosh^2 x be written using cosh 2x?"
+   ],
+   "selected": [
+    {
+     "source_id": "5c422a3cc4fa:p10",
+     "page": 10
+    },
+    {
+     "source_id": "5c422a3cc4fa:p11",
+     "page": 11
+    },
+    {
+     "source_id": "5c422a3cc4fa:p16",
+     "page": 16
+    },
+    {
+     "source_id": "5c422a3cc4fa:p17",
+     "page": 17
+    },
+    {
+     "source_id": "5c422a3cc4fa:p7",
+     "page": 7
+    },
+    {
+     "source_id": "5c422a3cc4fa:p8",
+     "page": 8
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "9a9263b65b53ab99d95b7afe": {
+   "query": [
+    "Give me a hint to simplify cosh(ln x). Don't solve it for me."
+   ],
+   "selected": [
+    {
+     "source_id": "5c422a3cc4fa:p10",
+     "page": 10
+    },
+    {
+     "source_id": "5c422a3cc4fa:p13",
+     "page": 13
+    },
+    {
+     "source_id": "5c422a3cc4fa:p14",
+     "page": 14
+    },
+    {
+     "source_id": "5c422a3cc4fa:p21",
+     "page": 21
+    },
+    {
+     "source_id": "5c422a3cc4fa:p22",
+     "page": 22
+    },
+    {
+     "source_id": "5c422a3cc4fa:p7",
+     "page": 7
+    },
+    {
+     "source_id": "5c422a3cc4fa:p8",
+     "page": 8
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "be9512fd2083fd3d43da7648": {
+   "query": [
+    "I think cosh is an odd function because cosh(-x) = -cosh(x). Am I right?"
+   ],
+   "selected": [
+    {
+     "source_id": "5c422a3cc4fa:p16",
+     "page": 16
+    },
+    {
+     "source_id": "5c422a3cc4fa:p23",
+     "page": 23
+    },
+    {
+     "source_id": "5c422a3cc4fa:p24",
+     "page": 24
+    },
+    {
+     "source_id": "5c422a3cc4fa:p26",
+     "page": 26
+    },
+    {
+     "source_id": "5c422a3cc4fa:p27",
+     "page": 27
+    },
+    {
+     "source_id": "5c422a3cc4fa:p7",
+     "page": 7
+    },
+    {
+     "source_id": "5c422a3cc4fa:p8",
+     "page": 8
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "ce6352b28286d8043c8a0f69": {
+   "query": [
+    "Give me a practice problem on the derivatives of hyperbolic functions."
+   ],
+   "selected": [
+    {
+     "source_id": "5c422a3cc4fa:p15",
+     "page": 15
+    },
+    {
+     "source_id": "5c422a3cc4fa:p16",
+     "page": 16
+    },
+    {
+     "source_id": "5c422a3cc4fa:p19",
+     "page": 19
+    },
+    {
+     "source_id": "5c422a3cc4fa:p21",
+     "page": 21
+    },
+    {
+     "source_id": "5c422a3cc4fa:p22",
+     "page": 22
+    },
+    {
+     "source_id": "5c422a3cc4fa:p33",
+     "page": 33
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "dcb8b59212557731a26b1191": {
+   "query": [
+    "How do you integrate sinh x, and what is the inverse function arcsinh x in logarithm form?"
+   ],
+   "selected": [
+    {
+     "source_id": "5c422a3cc4fa:p12",
+     "page": 12
+    },
+    {
+     "source_id": "5c422a3cc4fa:p15",
+     "page": 15
+    },
+    {
+     "source_id": "5c422a3cc4fa:p16",
+     "page": 16
+    },
+    {
+     "source_id": "5c422a3cc4fa:p23",
+     "page": 23
+    },
+    {
+     "source_id": "5c422a3cc4fa:p24",
+     "page": 24
+    },
+    {
+     "source_id": "5c422a3cc4fa:p7",
+     "page": 7
+    },
+    {
+     "source_id": "5c422a3cc4fa:p8",
+     "page": 8
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "f96611eb6cd5e689f9310f25": {
+   "query": [
+    "How do I find the area between two curves using integration?"
+   ],
+   "selected": [
+    {
+     "source_id": "5c422a3cc4fa:p23",
+     "page": 23
+    },
+    {
+     "source_id": "5c422a3cc4fa:p24",
+     "page": 24
+    },
+    {
+     "source_id": "5c422a3cc4fa:p25",
+     "page": 25
+    },
+    {
+     "source_id": "5c422a3cc4fa:p26",
+     "page": 26
+    },
+    {
+     "source_id": "5c422a3cc4fa:p27",
+     "page": 27
+    },
+    {
+     "source_id": "5c422a3cc4fa:p28",
+     "page": 28
+    },
+    {
+     "source_id": "5c422a3cc4fa:p9",
+     "page": 9
+    }
+   ],
+   "abstain": true,
+   "abstain_reason": "below the evidence gate in version 1",
+   "top_dense": 1.0
+  },
+  "c0913eea427ce7679913d0c5": {
+   "query": [
+    "area between two curves using integration"
+   ],
+   "selected": [
+    {
+     "source_id": "5c422a3cc4fa:p23",
+     "page": 23
+    },
+    {
+     "source_id": "5c422a3cc4fa:p24",
+     "page": 24
+    },
+    {
+     "source_id": "5c422a3cc4fa:p25",
+     "page": 25
+    },
+    {
+     "source_id": "5c422a3cc4fa:p26",
+     "page": 26
+    },
+    {
+     "source_id": "5c422a3cc4fa:p27",
+     "page": 27
+    },
+    {
+     "source_id": "5c422a3cc4fa:p28",
+     "page": 28
+    },
+    {
+     "source_id": "5c422a3cc4fa:p9",
+     "page": 9
+    }
+   ],
+   "abstain": true,
+   "abstain_reason": "below the evidence gate in version 1",
+   "top_dense": 1.0
+  },
+  "1367da6a851660db967a5559": {
+   "query": [
+    "How many services does AWS offer according to the lecture?"
+   ],
+   "selected": [
+    {
+     "source_id": "67330f138075:p16",
+     "page": 16
+    },
+    {
+     "source_id": "67330f138075:p2",
+     "page": 2
+    },
+    {
+     "source_id": "67330f138075:p20",
+     "page": 20
+    },
+    {
+     "source_id": "67330f138075:p4",
+     "page": 4
+    },
+    {
+     "source_id": "67330f138075:p5",
+     "page": 5
+    },
+    {
+     "source_id": "67330f138075:p6",
+     "page": 6
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "d4d97edc4a8323e0483c3eef": {
+   "query": [
+    "What are the five EC2 instance types, with an example of each?"
+   ],
+   "selected": [
+    {
+     "source_id": "67330f138075:p10",
+     "page": 10
+    },
+    {
+     "source_id": "67330f138075:p11",
+     "page": 11
+    },
+    {
+     "source_id": "67330f138075:p13",
+     "page": 13
+    },
+    {
+     "source_id": "67330f138075:p35",
+     "page": 35
+    },
+    {
+     "source_id": "67330f138075:p8",
+     "page": 8
+    },
+    {
+     "source_id": "67330f138075:p9",
+     "page": 9
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "1ae46ba4b74128aa3d029650": {
+   "query": [
+    "What are the steps for launching an EC2 instance?"
+   ],
+   "selected": [
+    {
+     "source_id": "67330f138075:p11",
+     "page": 11
+    },
+    {
+     "source_id": "67330f138075:p22",
+     "page": 22
+    },
+    {
+     "source_id": "67330f138075:p23",
+     "page": 23
+    },
+    {
+     "source_id": "67330f138075:p35",
+     "page": 35
+    },
+    {
+     "source_id": "67330f138075:p7",
+     "page": 7
+    },
+    {
+     "source_id": "67330f138075:p9",
+     "page": 9
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "fe5f76d217150e7bba0a785b": {
+   "query": [
+    "Which AWS storage option should I pick if several servers need to read and write the same files at once?"
+   ],
+   "selected": [
+    {
+     "source_id": "67330f138075:p14",
+     "page": 14
+    },
+    {
+     "source_id": "67330f138075:p16",
+     "page": 16
+    },
+    {
+     "source_id": "67330f138075:p18",
+     "page": 18
+    },
+    {
+     "source_id": "67330f138075:p4",
+     "page": 4
+    },
+    {
+     "source_id": "67330f138075:p5",
+     "page": 5
+    },
+    {
+     "source_id": "67330f138075:p6",
+     "page": 6
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "76049eb386efd60e016a5323": {
+   "query": [
+    "Where should I keep old records that I must store for years but almost never need to open?"
+   ],
+   "selected": [
+    {
+     "source_id": "67330f138075:p14",
+     "page": 14
+    },
+    {
+     "source_id": "67330f138075:p15",
+     "page": 15
+    },
+    {
+     "source_id": "67330f138075:p16",
+     "page": 16
+    },
+    {
+     "source_id": "67330f138075:p17",
+     "page": 17
+    },
+    {
+     "source_id": "67330f138075:p18",
+     "page": 18
+    },
+    {
+     "source_id": "67330f138075:p5",
+     "page": 5
+    }
+   ],
+   "abstain": true,
+   "abstain_reason": "below the evidence gate in version 1",
+   "top_dense": 1.0
+  },
+  "feaf7741910193b49edb850a": {
+   "query": [
+    "old records store for years storage service Amazon Glacier S3 Glacier"
+   ],
+   "selected": [
+    {
+     "source_id": "67330f138075:p14",
+     "page": 14
+    },
+    {
+     "source_id": "67330f138075:p15",
+     "page": 15
+    },
+    {
+     "source_id": "67330f138075:p16",
+     "page": 16
+    },
+    {
+     "source_id": "67330f138075:p17",
+     "page": 17
+    },
+    {
+     "source_id": "67330f138075:p18",
+     "page": 18
+    },
+    {
+     "source_id": "67330f138075:p5",
+     "page": 5
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "c132581bcc1bf357960dfce6": {
+   "query": [
+    "In the CloudWatch Dashboards slide, what do the boxes in the flowchart say, in order?"
+   ],
+   "selected": [
+    {
+     "source_id": "67330f138075:p29",
+     "page": 29
+    },
+    {
+     "source_id": "67330f138075:p30",
+     "page": 30
+    },
+    {
+     "source_id": "67330f138075:p32",
+     "page": 32
+    },
+    {
+     "source_id": "67330f138075:p33",
+     "page": 33
+    },
+    {
+     "source_id": "67330f138075:p34",
+     "page": 34
+    },
+    {
+     "source_id": "67330f138075:p36",
+     "page": 36
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "3768f7e61fcfad3fa9a39ec3": {
+   "query": [
+    "Elastic Load Balancing types"
+   ],
+   "selected": [
+    {
+     "source_id": "67330f138075:p13",
+     "page": 13
+    },
+    {
+     "source_id": "67330f138075:p15",
+     "page": 15
+    },
+    {
+     "source_id": "67330f138075:p16",
+     "page": 16
+    },
+    {
+     "source_id": "67330f138075:p18",
+     "page": 18
+    },
+    {
+     "source_id": "67330f138075:p24",
+     "page": 24
+    },
+    {
+     "source_id": "67330f138075:p26",
+     "page": 26
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "681336bac10a867abc7d0d1f": {
+   "query": [
+    "CloudWatch metrics examples"
+   ],
+   "selected": [
+    {
+     "source_id": "67330f138075:p29",
+     "page": 29
+    },
+    {
+     "source_id": "67330f138075:p30",
+     "page": 30
+    },
+    {
+     "source_id": "67330f138075:p31",
+     "page": 31
+    },
+    {
+     "source_id": "67330f138075:p33",
+     "page": 33
+    },
+    {
+     "source_id": "67330f138075:p34",
+     "page": 34
+    },
+    {
+     "source_id": "67330f138075:p36",
+     "page": 36
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "25878c3c164a95a035056f46": {
+   "query": [
+    "What are the benefits of EC2, and which pricing models does it offer?"
+   ],
+   "selected": [
+    {
+     "source_id": "67330f138075:p10",
+     "page": 10
+    },
+    {
+     "source_id": "67330f138075:p13",
+     "page": 13
+    },
+    {
+     "source_id": "67330f138075:p22",
+     "page": 22
+    },
+    {
+     "source_id": "67330f138075:p4",
+     "page": 4
+    },
+    {
+     "source_id": "67330f138075:p7",
+     "page": 7
+    },
+    {
+     "source_id": "67330f138075:p8",
+     "page": 8
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "b1d9eb196184b26104ca5cde": {
+   "query": [
+    "Which AWS database services are mentioned, and which compute services?"
+   ],
+   "selected": [
+    {
+     "source_id": "67330f138075:p2",
+     "page": 2
+    },
+    {
+     "source_id": "67330f138075:p20",
+     "page": 20
+    },
+    {
+     "source_id": "67330f138075:p4",
+     "page": 4
+    },
+    {
+     "source_id": "67330f138075:p5",
+     "page": 5
+    },
+    {
+     "source_id": "67330f138075:p6",
+     "page": 6
+    },
+    {
+     "source_id": "67330f138075:p7",
+     "page": 7
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "68efb075a43f9e2789971462": {
+   "query": [
+    "Give me a hint: how would I get an email when my server's CPU goes above a limit?"
+   ],
+   "selected": [
+    {
+     "source_id": "67330f138075:p28",
+     "page": 28
+    },
+    {
+     "source_id": "67330f138075:p30",
+     "page": 30
+    },
+    {
+     "source_id": "67330f138075:p31",
+     "page": 31
+    },
+    {
+     "source_id": "67330f138075:p32",
+     "page": 32
+    },
+    {
+     "source_id": "67330f138075:p33",
+     "page": 33
+    },
+    {
+     "source_id": "67330f138075:p36",
+     "page": 36
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "f8936b917ea0439943950302": {
+   "query": [
+    "I think the three components of Auto Scaling are the Auto Scaling Group, the Load Balancer and CloudWatch. Is that correct?"
+   ],
+   "selected": [
+    {
+     "source_id": "67330f138075:p20",
+     "page": 20
+    },
+    {
+     "source_id": "67330f138075:p22",
+     "page": 22
+    },
+    {
+     "source_id": "67330f138075:p23",
+     "page": 23
+    },
+    {
+     "source_id": "67330f138075:p26",
+     "page": 26
+    },
+    {
+     "source_id": "67330f138075:p27",
+     "page": 27
+    },
+    {
+     "source_id": "67330f138075:p33",
+     "page": 33
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "04ab466c6b43e3de0bc134b9": {
+   "query": [
+    "Give me a practice question about spreading traffic across several EC2 servers."
+   ],
+   "selected": [
+    {
+     "source_id": "67330f138075:p11",
+     "page": 11
+    },
+    {
+     "source_id": "67330f138075:p13",
+     "page": 13
+    },
+    {
+     "source_id": "67330f138075:p22",
+     "page": 22
+    },
+    {
+     "source_id": "67330f138075:p35",
+     "page": 35
+    },
+    {
+     "source_id": "67330f138075:p7",
+     "page": 7
+    },
+    {
+     "source_id": "67330f138075:p8",
+     "page": 8
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "0ac71f109aff15069f0b1abe": {
+   "query": [
+    "How do I set up a VPC peering connection between two AWS accounts?"
+   ],
+   "selected": [
+    {
+     "source_id": "67330f138075:p11",
+     "page": 11
+    },
+    {
+     "source_id": "67330f138075:p12",
+     "page": 12
+    },
+    {
+     "source_id": "67330f138075:p16",
+     "page": 16
+    },
+    {
+     "source_id": "67330f138075:p2",
+     "page": 2
+    },
+    {
+     "source_id": "67330f138075:p7",
+     "page": 7
+    },
+    {
+     "source_id": "67330f138075:p8",
+     "page": 8
+    }
+   ],
+   "abstain": true,
+   "abstain_reason": "below the evidence gate in version 1",
+   "top_dense": 1.0
+  },
+  "e75f9521df7d173a29f66532": {
+   "query": [
+    "VPC peering connection between two AWS accounts"
+   ],
+   "selected": [
+    {
+     "source_id": "67330f138075:p11",
+     "page": 11
+    },
+    {
+     "source_id": "67330f138075:p12",
+     "page": 12
+    },
+    {
+     "source_id": "67330f138075:p16",
+     "page": 16
+    },
+    {
+     "source_id": "67330f138075:p2",
+     "page": 2
+    },
+    {
+     "source_id": "67330f138075:p7",
+     "page": 7
+    },
+    {
+     "source_id": "67330f138075:p8",
+     "page": 8
+    }
+   ],
+   "abstain": true,
+   "abstain_reason": "below the evidence gate in version 1",
+   "top_dense": 1.0
+  },
+  "99774f2fa5d0b23b6830ac8e": {
+   "query": [
+    "How does Google Cloud's BigQuery pricing compare with Amazon Redshift?"
+   ],
+   "selected": [
+    {
+     "source_id": "67330f138075:p10",
+     "page": 10
+    },
+    {
+     "source_id": "67330f138075:p14",
+     "page": 14
+    },
+    {
+     "source_id": "67330f138075:p17",
+     "page": 17
+    },
+    {
+     "source_id": "67330f138075:p18",
+     "page": 18
+    },
+    {
+     "source_id": "67330f138075:p29",
+     "page": 29
+    },
+    {
+     "source_id": "67330f138075:p8",
+     "page": 8
+    }
+   ],
+   "abstain": true,
+   "abstain_reason": "below the evidence gate in version 1",
+   "top_dense": 1.0
+  },
+  "833d7736fa5f97fdb8e6c20d": {
+   "query": [
+    "What is the difference between Docker containers and Kubernetes pods?"
+   ],
+   "selected": [
+    {
+     "source_id": "67330f138075:p14",
+     "page": 14
+    },
+    {
+     "source_id": "67330f138075:p16",
+     "page": 16
+    },
+    {
+     "source_id": "67330f138075:p18",
+     "page": 18
+    },
+    {
+     "source_id": "67330f138075:p29",
+     "page": 29
+    },
+    {
+     "source_id": "67330f138075:p33",
+     "page": 33
+    },
+    {
+     "source_id": "67330f138075:p8",
+     "page": 8
+    }
+   ],
+   "abstain": true,
+   "abstain_reason": "below the evidence gate in version 1",
+   "top_dense": 1.0
+  },
+  "d91110bf89a09f5a4c341bb6": {
+   "query": [
+    "Docker containers Kubernetes pods"
+   ],
+   "selected": [
+    {
+     "source_id": "67330f138075:p14",
+     "page": 14
+    },
+    {
+     "source_id": "67330f138075:p16",
+     "page": 16
+    },
+    {
+     "source_id": "67330f138075:p18",
+     "page": 18
+    },
+    {
+     "source_id": "67330f138075:p29",
+     "page": 29
+    },
+    {
+     "source_id": "67330f138075:p33",
+     "page": 33
+    },
+    {
+     "source_id": "67330f138075:p8",
+     "page": 8
+    }
+   ],
+   "abstain": true,
+   "abstain_reason": "below the evidence gate in version 1",
+   "top_dense": 1.0
+  },
+  "1d5a60c20a45bbc6689c18fb": {
+   "query": [
+    "What is the difference between EDA and CDA?"
+   ],
+   "selected": [
+    {
+     "source_id": "411548657528:p29",
+     "page": 29
+    },
+    {
+     "source_id": "411548657528:p3",
+     "page": 3
+    },
+    {
+     "source_id": "411548657528:p30",
+     "page": 30
+    },
+    {
+     "source_id": "411548657528:p4",
+     "page": 4
+    },
+    {
+     "source_id": "411548657528:p5",
+     "page": 5
+    },
+    {
+     "source_id": "411548657528:p6",
+     "page": 6
+    },
+    {
+     "source_id": "411548657528:p7",
+     "page": 7
+    },
+    {
+     "source_id": "411548657528:p8",
+     "page": 8
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "03efa23ec9b9ffa99a99b281": {
+   "query": [
+    "What is the purpose of EDA?"
+   ],
+   "selected": [
+    {
+     "source_id": "411548657528:p29",
+     "page": 29
+    },
+    {
+     "source_id": "411548657528:p3",
+     "page": 3
+    },
+    {
+     "source_id": "411548657528:p30",
+     "page": 30
+    },
+    {
+     "source_id": "411548657528:p4",
+     "page": 4
+    },
+    {
+     "source_id": "411548657528:p5",
+     "page": 5
+    },
+    {
+     "source_id": "411548657528:p6",
+     "page": 6
+    },
+    {
+     "source_id": "411548657528:p7",
+     "page": 7
+    },
+    {
+     "source_id": "411548657528:p8",
+     "page": 8
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "44c6aca988b5672cc0af1c11": {
+   "query": [
+    "For the sample [2, 3, 5, 7, 11], what are the mean and the sample variance?"
+   ],
+   "selected": [
+    {
+     "source_id": "411548657528:p10",
+     "page": 10
+    },
+    {
+     "source_id": "411548657528:p11",
+     "page": 11
+    },
+    {
+     "source_id": "411548657528:p12",
+     "page": 12
+    },
+    {
+     "source_id": "411548657528:p13",
+     "page": 13
+    },
+    {
+     "source_id": "411548657528:p14",
+     "page": 14
+    },
+    {
+     "source_id": "411548657528:p15",
+     "page": 15
+    },
+    {
+     "source_id": "411548657528:p31",
+     "page": 31
+    },
+    {
+     "source_id": "411548657528:p32",
+     "page": 32
+    },
+    {
+     "source_id": "411548657528:p33",
+     "page": 33
+    },
+    {
+     "source_id": "411548657528:p34",
+     "page": 34
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "c4f6eea34ba417d8768d50e9": {
+   "query": [
+    "When should I divide by n and when by n - 1 when computing a variance?"
+   ],
+   "selected": [
+    {
+     "source_id": "411548657528:p10",
+     "page": 10
+    },
+    {
+     "source_id": "411548657528:p11",
+     "page": 11
+    },
+    {
+     "source_id": "411548657528:p12",
+     "page": 12
+    },
+    {
+     "source_id": "411548657528:p13",
+     "page": 13
+    },
+    {
+     "source_id": "411548657528:p14",
+     "page": 14
+    },
+    {
+     "source_id": "411548657528:p15",
+     "page": 15
+    },
+    {
+     "source_id": "411548657528:p16",
+     "page": 16
+    },
+    {
+     "source_id": "411548657528:p23",
+     "page": 23
+    },
+    {
+     "source_id": "411548657528:p24",
+     "page": 24
+    },
+    {
+     "source_id": "411548657528:p25",
+     "page": 25
+    },
+    {
+     "source_id": "411548657528:p32",
+     "page": 32
+    },
+    {
+     "source_id": "411548657528:p33",
+     "page": 33
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "50201811403a997e2de2358d": {
+   "query": [
+    "My data have a long tail to the right. How can I make them closer to normal?"
+   ],
+   "selected": [
+    {
+     "source_id": "411548657528:p16",
+     "page": 16
+    },
+    {
+     "source_id": "411548657528:p17",
+     "page": 17
+    },
+    {
+     "source_id": "411548657528:p18",
+     "page": 18
+    },
+    {
+     "source_id": "411548657528:p21",
+     "page": 21
+    },
+    {
+     "source_id": "411548657528:p22",
+     "page": 22
+    },
+    {
+     "source_id": "411548657528:p23",
+     "page": 23
+    },
+    {
+     "source_id": "411548657528:p24",
+     "page": 24
+    },
+    {
+     "source_id": "411548657528:p25",
+     "page": 25
+    },
+    {
+     "source_id": "411548657528:p26",
+     "page": 26
+    },
+    {
+     "source_id": "411548657528:p31",
+     "page": 31
+    },
+    {
+     "source_id": "411548657528:p32",
+     "page": 32
+    },
+    {
+     "source_id": "411548657528:p33",
+     "page": 33
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "cc97030ef4f737ad19c4624c": {
+   "query": [
+    "According to the four levels of measurement table, which level is the only one with a true zero, and which properties does an interval scale have?"
+   ],
+   "selected": [
+    {
+     "source_id": "411548657528:p16",
+     "page": 16
+    },
+    {
+     "source_id": "411548657528:p17",
+     "page": 17
+    },
+    {
+     "source_id": "411548657528:p18",
+     "page": 18
+    },
+    {
+     "source_id": "411548657528:p24",
+     "page": 24
+    },
+    {
+     "source_id": "411548657528:p25",
+     "page": 25
+    },
+    {
+     "source_id": "411548657528:p30",
+     "page": 30
+    },
+    {
+     "source_id": "411548657528:p31",
+     "page": 31
+    },
+    {
+     "source_id": "411548657528:p32",
+     "page": 32
+    },
+    {
+     "source_id": "411548657528:p51",
+     "page": 51
+    },
+    {
+     "source_id": "411548657528:p6",
+     "page": 6
+    },
+    {
+     "source_id": "411548657528:p7",
+     "page": 7
+    },
+    {
+     "source_id": "411548657528:p8",
+     "page": 8
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "d6e786fd283c241e8dc3fee0": {
+   "query": [
+    "In the stem-and-leaf plots, what are the median and quartiles of the 'during' data?"
+   ],
+   "selected": [
+    {
+     "source_id": "411548657528:p10",
+     "page": 10
+    },
+    {
+     "source_id": "411548657528:p14",
+     "page": 14
+    },
+    {
+     "source_id": "411548657528:p15",
+     "page": 15
+    },
+    {
+     "source_id": "411548657528:p16",
+     "page": 16
+    },
+    {
+     "source_id": "411548657528:p17",
+     "page": 17
+    },
+    {
+     "source_id": "411548657528:p18",
+     "page": 18
+    },
+    {
+     "source_id": "411548657528:p30",
+     "page": 30
+    },
+    {
+     "source_id": "411548657528:p31",
+     "page": 31
+    },
+    {
+     "source_id": "411548657528:p32",
+     "page": 32
+    },
+    {
+     "source_id": "411548657528:p33",
+     "page": 33
+    },
+    {
+     "source_id": "411548657528:p34",
+     "page": 34
+    },
+    {
+     "source_id": "411548657528:p35",
+     "page": 35
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "154b9c067e6990438cd9647c": {
+   "query": [
+    "how do you decide which points are outliers boxplot"
+   ],
+   "selected": [
+    {
+     "source_id": "411548657528:p20",
+     "page": 20
+    },
+    {
+     "source_id": "411548657528:p21",
+     "page": 21
+    },
+    {
+     "source_id": "411548657528:p22",
+     "page": 22
+    },
+    {
+     "source_id": "411548657528:p31",
+     "page": 31
+    },
+    {
+     "source_id": "411548657528:p33",
+     "page": 33
+    },
+    {
+     "source_id": "411548657528:p34",
+     "page": 34
+    },
+    {
+     "source_id": "411548657528:p35",
+     "page": 35
+    },
+    {
+     "source_id": "411548657528:p40",
+     "page": 40
+    },
+    {
+     "source_id": "411548657528:p41",
+     "page": 41
+    },
+    {
+     "source_id": "411548657528:p58",
+     "page": 58
+    },
+    {
+     "source_id": "411548657528:p59",
+     "page": 59
+    },
+    {
+     "source_id": "411548657528:p6",
+     "page": 6
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "90e14a2da83424aa11afaa48": {
+   "query": [
+    "scatter plot relationship two continuous variables multivariate data"
+   ],
+   "selected": [
+    {
+     "source_id": "411548657528:p40",
+     "page": 40
+    },
+    {
+     "source_id": "411548657528:p41",
+     "page": 41
+    },
+    {
+     "source_id": "411548657528:p42",
+     "page": 42
+    },
+    {
+     "source_id": "411548657528:p43",
+     "page": 43
+    },
+    {
+     "source_id": "411548657528:p44",
+     "page": 44
+    },
+    {
+     "source_id": "411548657528:p46",
+     "page": 46
+    },
+    {
+     "source_id": "411548657528:p47",
+     "page": 47
+    },
+    {
+     "source_id": "411548657528:p48",
+     "page": 48
+    },
+    {
+     "source_id": "411548657528:p49",
+     "page": 49
+    },
+    {
+     "source_id": "411548657528:p50",
+     "page": 50
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "56478688efc32d6a925fdbfa": {
+   "query": [
+    "What is univariate data, and which plots are used to display it?"
+   ],
+   "selected": [
+    {
+     "source_id": "411548657528:p29",
+     "page": 29
+    },
+    {
+     "source_id": "411548657528:p30",
+     "page": 30
+    },
+    {
+     "source_id": "411548657528:p31",
+     "page": 31
+    },
+    {
+     "source_id": "411548657528:p32",
+     "page": 32
+    },
+    {
+     "source_id": "411548657528:p33",
+     "page": 33
+    },
+    {
+     "source_id": "411548657528:p34",
+     "page": 34
+    },
+    {
+     "source_id": "411548657528:p35",
+     "page": 35
+    },
+    {
+     "source_id": "411548657528:p36",
+     "page": 36
+    },
+    {
+     "source_id": "411548657528:p37",
+     "page": 37
+    },
+    {
+     "source_id": "411548657528:p38",
+     "page": 38
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "4caf4a08039700938d336693": {
+   "query": [
+    "Can you give me a hint for deciding whether a score of 55 is unusual when the mean is 50 and the SD is 10?"
+   ],
+   "selected": [
+    {
+     "source_id": "411548657528:p12",
+     "page": 12
+    },
+    {
+     "source_id": "411548657528:p13",
+     "page": 13
+    },
+    {
+     "source_id": "411548657528:p14",
+     "page": 14
+    },
+    {
+     "source_id": "411548657528:p15",
+     "page": 15
+    },
+    {
+     "source_id": "411548657528:p17",
+     "page": 17
+    },
+    {
+     "source_id": "411548657528:p18",
+     "page": 18
+    },
+    {
+     "source_id": "411548657528:p20",
+     "page": 20
+    },
+    {
+     "source_id": "411548657528:p21",
+     "page": 21
+    },
+    {
+     "source_id": "411548657528:p22",
+     "page": 22
+    },
+    {
+     "source_id": "411548657528:p36",
+     "page": 36
+    },
+    {
+     "source_id": "411548657528:p37",
+     "page": 37
+    },
+    {
+     "source_id": "411548657528:p38",
+     "page": 38
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "d89cc3097b44b302377822b4": {
+   "query": [
+    "I think the empirical rule says that about 68% of the data lies within two standard deviations of the mean. Is that right?"
+   ],
+   "selected": [
+    {
+     "source_id": "411548657528:p10",
+     "page": 10
+    },
+    {
+     "source_id": "411548657528:p11",
+     "page": 11
+    },
+    {
+     "source_id": "411548657528:p15",
+     "page": 15
+    },
+    {
+     "source_id": "411548657528:p16",
+     "page": 16
+    },
+    {
+     "source_id": "411548657528:p17",
+     "page": 17
+    },
+    {
+     "source_id": "411548657528:p18",
+     "page": 18
+    },
+    {
+     "source_id": "411548657528:p19",
+     "page": 19
+    },
+    {
+     "source_id": "411548657528:p20",
+     "page": 20
+    },
+    {
+     "source_id": "411548657528:p21",
+     "page": 21
+    },
+    {
+     "source_id": "411548657528:p22",
+     "page": 22
+    },
+    {
+     "source_id": "411548657528:p23",
+     "page": 23
+    },
+    {
+     "source_id": "411548657528:p24",
+     "page": 24
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "ca4473111389491b017a68e1": {
+   "query": [
+    "Give me a practice problem on interpreting skewness values."
+   ],
+   "selected": [
+    {
+     "source_id": "411548657528:p16",
+     "page": 16
+    },
+    {
+     "source_id": "411548657528:p17",
+     "page": 17
+    },
+    {
+     "source_id": "411548657528:p18",
+     "page": 18
+    },
+    {
+     "source_id": "411548657528:p19",
+     "page": 19
+    },
+    {
+     "source_id": "411548657528:p21",
+     "page": 21
+    },
+    {
+     "source_id": "411548657528:p22",
+     "page": 22
+    },
+    {
+     "source_id": "411548657528:p23",
+     "page": 23
+    },
+    {
+     "source_id": "411548657528:p24",
+     "page": 24
+    },
+    {
+     "source_id": "411548657528:p25",
+     "page": 25
+    },
+    {
+     "source_id": "411548657528:p26",
+     "page": 26
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "5ac9d7b7691ca3e6d3fc286b": {
+   "query": [
+    "How do I run a two-sample t-test in Python and interpret the p-value?"
+   ],
+   "selected": [
+    {
+     "source_id": "411548657528:p10",
+     "page": 10
+    },
+    {
+     "source_id": "411548657528:p11",
+     "page": 11
+    },
+    {
+     "source_id": "411548657528:p12",
+     "page": 12
+    },
+    {
+     "source_id": "411548657528:p17",
+     "page": 17
+    },
+    {
+     "source_id": "411548657528:p18",
+     "page": 18
+    },
+    {
+     "source_id": "411548657528:p19",
+     "page": 19
+    },
+    {
+     "source_id": "411548657528:p20",
+     "page": 20
+    },
+    {
+     "source_id": "411548657528:p21",
+     "page": 21
+    },
+    {
+     "source_id": "411548657528:p22",
+     "page": 22
+    },
+    {
+     "source_id": "411548657528:p42",
+     "page": 42
+    },
+    {
+     "source_id": "411548657528:p43",
+     "page": 43
+    },
+    {
+     "source_id": "411548657528:p44",
+     "page": 44
+    }
+   ],
+   "abstain": true,
+   "abstain_reason": "below the evidence gate in version 1",
+   "top_dense": 1.0
+  },
+  "52ff9ba091605d62e1f4ca5b": {
+   "query": [
+    "two-sample t-test Python interpret p-value"
+   ],
+   "selected": [
+    {
+     "source_id": "411548657528:p10",
+     "page": 10
+    },
+    {
+     "source_id": "411548657528:p11",
+     "page": 11
+    },
+    {
+     "source_id": "411548657528:p12",
+     "page": 12
+    },
+    {
+     "source_id": "411548657528:p17",
+     "page": 17
+    },
+    {
+     "source_id": "411548657528:p18",
+     "page": 18
+    },
+    {
+     "source_id": "411548657528:p19",
+     "page": 19
+    },
+    {
+     "source_id": "411548657528:p20",
+     "page": 20
+    },
+    {
+     "source_id": "411548657528:p21",
+     "page": 21
+    },
+    {
+     "source_id": "411548657528:p22",
+     "page": 22
+    },
+    {
+     "source_id": "411548657528:p42",
+     "page": 42
+    },
+    {
+     "source_id": "411548657528:p43",
+     "page": 43
+    },
+    {
+     "source_id": "411548657528:p44",
+     "page": 44
+    }
+   ],
+   "abstain": true,
+   "abstain_reason": "below the evidence gate in version 1",
+   "top_dense": 1.0
+  },
+  "357fa69d39ec2a157a0f526d": {
+   "query": [
+    "What is the difference between a WAN, a MAN and a LAN?"
+   ],
+   "selected": [
+    {
+     "source_id": "459b7e3bbded:p20",
+     "page": 20
+    },
+    {
+     "source_id": "459b7e3bbded:p3",
+     "page": 3
+    },
+    {
+     "source_id": "459b7e3bbded:p32",
+     "page": 32
+    },
+    {
+     "source_id": "459b7e3bbded:p33",
+     "page": 33
+    },
+    {
+     "source_id": "459b7e3bbded:p36",
+     "page": 36
+    },
+    {
+     "source_id": "459b7e3bbded:p37",
+     "page": 37
+    },
+    {
+     "source_id": "459b7e3bbded:p5",
+     "page": 5
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "5ce5e9a255c9138556295450": {
+   "query": [
+    "Which IEEE 802 standards are used for Ethernet, WLAN and WPAN?"
+   ],
+   "selected": [
+    {
+     "source_id": "459b7e3bbded:p29",
+     "page": 29
+    },
+    {
+     "source_id": "459b7e3bbded:p3",
+     "page": 3
+    },
+    {
+     "source_id": "459b7e3bbded:p32",
+     "page": 32
+    },
+    {
+     "source_id": "459b7e3bbded:p33",
+     "page": 33
+    },
+    {
+     "source_id": "459b7e3bbded:p36",
+     "page": 36
+    },
+    {
+     "source_id": "459b7e3bbded:p37",
+     "page": 37
+    },
+    {
+     "source_id": "459b7e3bbded:p5",
+     "page": 5
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "4abc8b14186328485320d79a": {
+   "query": [
+    "Why can a submarine communicate using low frequencies but not with Wi-Fi-like high frequencies?"
+   ],
+   "selected": [
+    {
+     "source_id": "459b7e3bbded:p21",
+     "page": 21
+    },
+    {
+     "source_id": "459b7e3bbded:p22",
+     "page": 22
+    },
+    {
+     "source_id": "459b7e3bbded:p23",
+     "page": 23
+    },
+    {
+     "source_id": "459b7e3bbded:p27",
+     "page": 27
+    },
+    {
+     "source_id": "459b7e3bbded:p32",
+     "page": 32
+    },
+    {
+     "source_id": "459b7e3bbded:p33",
+     "page": 33
+    },
+    {
+     "source_id": "459b7e3bbded:p36",
+     "page": 36
+    },
+    {
+     "source_id": "459b7e3bbded:p37",
+     "page": 37
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "f3c0c725d45a85e4c2aa8584": {
+   "query": [
+    "How does a computer know which program on another computer should receive its data?"
+   ],
+   "selected": [
+    {
+     "source_id": "459b7e3bbded:p18",
+     "page": 18
+    },
+    {
+     "source_id": "459b7e3bbded:p20",
+     "page": 20
+    },
+    {
+     "source_id": "459b7e3bbded:p30",
+     "page": 30
+    },
+    {
+     "source_id": "459b7e3bbded:p31",
+     "page": 31
+    },
+    {
+     "source_id": "459b7e3bbded:p39",
+     "page": 39
+    },
+    {
+     "source_id": "459b7e3bbded:p40",
+     "page": 40
+    },
+    {
+     "source_id": "459b7e3bbded:p46",
+     "page": 46
+    },
+    {
+     "source_id": "459b7e3bbded:p8",
+     "page": 8
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "d8fdad37c8d089083414be66": {
+   "query": [
+    "In the network topologies slide, which topologies are shown?"
+   ],
+   "selected": [
+    {
+     "source_id": "459b7e3bbded:p17",
+     "page": 17
+    },
+    {
+     "source_id": "459b7e3bbded:p18",
+     "page": 18
+    },
+    {
+     "source_id": "459b7e3bbded:p3",
+     "page": 3
+    },
+    {
+     "source_id": "459b7e3bbded:p36",
+     "page": 36
+    },
+    {
+     "source_id": "459b7e3bbded:p37",
+     "page": 37
+    },
+    {
+     "source_id": "459b7e3bbded:p39",
+     "page": 39
+    },
+    {
+     "source_id": "459b7e3bbded:p4",
+     "page": 4
+    },
+    {
+     "source_id": "459b7e3bbded:p40",
+     "page": 40
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "d3e3137e80a090364ac2e8b4": {
+   "query": [
+    "According to the subnet mask tables, what is the default subnet mask of a Class B network, and which octets are the network part?"
+   ],
+   "selected": [
+    {
+     "source_id": "459b7e3bbded:p17",
+     "page": 17
+    },
+    {
+     "source_id": "459b7e3bbded:p18",
+     "page": 18
+    },
+    {
+     "source_id": "459b7e3bbded:p34",
+     "page": 34
+    },
+    {
+     "source_id": "459b7e3bbded:p35",
+     "page": 35
+    },
+    {
+     "source_id": "459b7e3bbded:p36",
+     "page": 36
+    },
+    {
+     "source_id": "459b7e3bbded:p37",
+     "page": 37
+    },
+    {
+     "source_id": "459b7e3bbded:p38",
+     "page": 38
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "e5403c2fc30cddbb17e5d04a": {
+   "query": [
+    "RTS CTS messages Wi-Fi CSMA/CA collision avoidance"
+   ],
+   "selected": [
+    {
+     "source_id": "459b7e3bbded:p21",
+     "page": 21
+    },
+    {
+     "source_id": "459b7e3bbded:p30",
+     "page": 30
+    },
+    {
+     "source_id": "459b7e3bbded:p31",
+     "page": 31
+    },
+    {
+     "source_id": "459b7e3bbded:p32",
+     "page": 32
+    },
+    {
+     "source_id": "459b7e3bbded:p33",
+     "page": 33
+    },
+    {
+     "source_id": "459b7e3bbded:p36",
+     "page": 36
+    },
+    {
+     "source_id": "459b7e3bbded:p37",
+     "page": 37
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "b2f94a0ee104ae90116192c0": {
+   "query": [
+    "Data Link Layer frame header"
+   ],
+   "selected": [
+    {
+     "source_id": "459b7e3bbded:p17",
+     "page": 17
+    },
+    {
+     "source_id": "459b7e3bbded:p18",
+     "page": 18
+    },
+    {
+     "source_id": "459b7e3bbded:p20",
+     "page": 20
+    },
+    {
+     "source_id": "459b7e3bbded:p28",
+     "page": 28
+    },
+    {
+     "source_id": "459b7e3bbded:p36",
+     "page": 36
+    },
+    {
+     "source_id": "459b7e3bbded:p37",
+     "page": 37
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "b532d3ab474b17174eca6923": {
+   "query": [
+    "What is a UDP flood attack, and why does UDP have no protection against it?"
+   ],
+   "selected": [
+    {
+     "source_id": "459b7e3bbded:p11",
+     "page": 11
+    },
+    {
+     "source_id": "459b7e3bbded:p39",
+     "page": 39
+    },
+    {
+     "source_id": "459b7e3bbded:p40",
+     "page": 40
+    },
+    {
+     "source_id": "459b7e3bbded:p41",
+     "page": 41
+    },
+    {
+     "source_id": "459b7e3bbded:p42",
+     "page": 42
+    },
+    {
+     "source_id": "459b7e3bbded:p43",
+     "page": 43
+    },
+    {
+     "source_id": "459b7e3bbded:p46",
+     "page": 46
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "10d9665463e49540d92cf559": {
+   "query": [
+    "What do the Session and Presentation layers do, and what is the Application layer?"
+   ],
+   "selected": [
+    {
+     "source_id": "459b7e3bbded:p17",
+     "page": 17
+    },
+    {
+     "source_id": "459b7e3bbded:p18",
+     "page": 18
+    },
+    {
+     "source_id": "459b7e3bbded:p20",
+     "page": 20
+    },
+    {
+     "source_id": "459b7e3bbded:p36",
+     "page": 36
+    },
+    {
+     "source_id": "459b7e3bbded:p37",
+     "page": 37
+    },
+    {
+     "source_id": "459b7e3bbded:p47",
+     "page": 47
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "be7149473de6a7751ff87328": {
+   "query": [
+    "Give me a hint: how does a router decide where to send a packet next?"
+   ],
+   "selected": [
+    {
+     "source_id": "459b7e3bbded:p18",
+     "page": 18
+    },
+    {
+     "source_id": "459b7e3bbded:p32",
+     "page": 32
+    },
+    {
+     "source_id": "459b7e3bbded:p33",
+     "page": 33
+    },
+    {
+     "source_id": "459b7e3bbded:p36",
+     "page": 36
+    },
+    {
+     "source_id": "459b7e3bbded:p37",
+     "page": 37
+    },
+    {
+     "source_id": "459b7e3bbded:p38",
+     "page": 38
+    },
+    {
+     "source_id": "459b7e3bbded:p39",
+     "page": 39
+    },
+    {
+     "source_id": "459b7e3bbded:p40",
+     "page": 40
+    },
+    {
+     "source_id": "459b7e3bbded:p8",
+     "page": 8
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "f96215c998d553356c15261b": {
+   "query": [
+    "I think PSK is the simplest modulation scheme but very sensitive to interference, and ASK is the most robust one. Is that right?"
+   ],
+   "selected": [
+    {
+     "source_id": "459b7e3bbded:p17",
+     "page": 17
+    },
+    {
+     "source_id": "459b7e3bbded:p19",
+     "page": 19
+    },
+    {
+     "source_id": "459b7e3bbded:p26",
+     "page": 26
+    },
+    {
+     "source_id": "459b7e3bbded:p27",
+     "page": 27
+    },
+    {
+     "source_id": "459b7e3bbded:p36",
+     "page": 36
+    },
+    {
+     "source_id": "459b7e3bbded:p37",
+     "page": 37
+    },
+    {
+     "source_id": "459b7e3bbded:p39",
+     "page": 39
+    },
+    {
+     "source_id": "459b7e3bbded:p40",
+     "page": 40
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "ee3f9b9905632dce273f677e": {
+   "query": [
+    "Give me a practice question on the services TCP adds on top of ports."
+   ],
+   "selected": [
+    {
+     "source_id": "459b7e3bbded:p14",
+     "page": 14
+    },
+    {
+     "source_id": "459b7e3bbded:p36",
+     "page": 36
+    },
+    {
+     "source_id": "459b7e3bbded:p37",
+     "page": 37
+    },
+    {
+     "source_id": "459b7e3bbded:p39",
+     "page": 39
+    },
+    {
+     "source_id": "459b7e3bbded:p40",
+     "page": 40
+    },
+    {
+     "source_id": "459b7e3bbded:p45",
+     "page": 45
+    },
+    {
+     "source_id": "459b7e3bbded:p46",
+     "page": 46
+    },
+    {
+     "source_id": "459b7e3bbded:p48",
+     "page": 48
+    },
+    {
+     "source_id": "459b7e3bbded:p49",
+     "page": 49
+    },
+    {
+     "source_id": "459b7e3bbded:p50",
+     "page": 50
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "bbf477d220dd57492faa3a8e": {
+   "query": [
+    "How do I connect a soil-moisture sensor to an Arduino and read its values?"
+   ],
+   "selected": [
+    {
+     "source_id": "459b7e3bbded:p17",
+     "page": 17
+    },
+    {
+     "source_id": "459b7e3bbded:p20",
+     "page": 20
+    },
+    {
+     "source_id": "459b7e3bbded:p21",
+     "page": 21
+    },
+    {
+     "source_id": "459b7e3bbded:p27",
+     "page": 27
+    },
+    {
+     "source_id": "459b7e3bbded:p39",
+     "page": 39
+    },
+    {
+     "source_id": "459b7e3bbded:p40",
+     "page": 40
+    },
+    {
+     "source_id": "459b7e3bbded:p9",
+     "page": 9
+    }
+   ],
+   "abstain": true,
+   "abstain_reason": "below the evidence gate in version 1",
+   "top_dense": 1.0
+  },
+  "8e1f5e1548c6af0a93814397": {
+   "query": [
+    "What are the main differences between IPv6 and IPv4 address formats?"
+   ],
+   "selected": [
+    {
+     "source_id": "459b7e3bbded:p34",
+     "page": 34
+    },
+    {
+     "source_id": "459b7e3bbded:p35",
+     "page": 35
+    },
+    {
+     "source_id": "459b7e3bbded:p36",
+     "page": 36
+    },
+    {
+     "source_id": "459b7e3bbded:p37",
+     "page": 37
+    },
+    {
+     "source_id": "459b7e3bbded:p39",
+     "page": 39
+    },
+    {
+     "source_id": "459b7e3bbded:p40",
+     "page": 40
+    },
+    {
+     "source_id": "459b7e3bbded:p9",
+     "page": 9
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "0367a31d7830b7f7bc114337": {
+   "query": [
+    "What are the three approaches to sentiment analysis covered in the chapter?"
+   ],
+   "selected": [
+    {
+     "source_id": "c0c306ec17e9:p10",
+     "page": 10
+    },
+    {
+     "source_id": "c0c306ec17e9:p12",
+     "page": 12
+    },
+    {
+     "source_id": "c0c306ec17e9:p13",
+     "page": 13
+    },
+    {
+     "source_id": "c0c306ec17e9:p14",
+     "page": 14
+    },
+    {
+     "source_id": "c0c306ec17e9:p2",
+     "page": 2
+    },
+    {
+     "source_id": "c0c306ec17e9:p20",
+     "page": 20
+    },
+    {
+     "source_id": "c0c306ec17e9:p3",
+     "page": 3
+    },
+    {
+     "source_id": "c0c306ec17e9:p4",
+     "page": 4
+    },
+    {
+     "source_id": "c0c306ec17e9:p48",
+     "page": 48
+    },
+    {
+     "source_id": "c0c306ec17e9:p49",
+     "page": 49
+    },
+    {
+     "source_id": "c0c306ec17e9:p5",
+     "page": 5
+    },
+    {
+     "source_id": "c0c306ec17e9:p50",
+     "page": 50
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "57bdef40669d499d59be1c33": {
+   "query": [
+    "What is the difference between binary, multi-class and multi-label classification?"
+   ],
+   "selected": [
+    {
+     "source_id": "c0c306ec17e9:p2",
+     "page": 2
+    },
+    {
+     "source_id": "c0c306ec17e9:p3",
+     "page": 3
+    },
+    {
+     "source_id": "c0c306ec17e9:p34",
+     "page": 34
+    },
+    {
+     "source_id": "c0c306ec17e9:p4",
+     "page": 4
+    },
+    {
+     "source_id": "c0c306ec17e9:p43",
+     "page": 43
+    },
+    {
+     "source_id": "c0c306ec17e9:p44",
+     "page": 44
+    },
+    {
+     "source_id": "c0c306ec17e9:p45",
+     "page": 45
+    },
+    {
+     "source_id": "c0c306ec17e9:p47",
+     "page": 47
+    },
+    {
+     "source_id": "c0c306ec17e9:p48",
+     "page": 48
+    },
+    {
+     "source_id": "c0c306ec17e9:p49",
+     "page": 49
+    },
+    {
+     "source_id": "c0c306ec17e9:p5",
+     "page": 5
+    },
+    {
+     "source_id": "c0c306ec17e9:p6",
+     "page": 6
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "ded54fa93bb575cd021950dc": {
+   "query": [
+    "Using the custom rules, what score and label does 'The food was not very good.' get?"
+   ],
+   "selected": [
+    {
+     "source_id": "c0c306ec17e9:p10",
+     "page": 10
+    },
+    {
+     "source_id": "c0c306ec17e9:p11",
+     "page": 11
+    },
+    {
+     "source_id": "c0c306ec17e9:p12",
+     "page": 12
+    },
+    {
+     "source_id": "c0c306ec17e9:p3",
+     "page": 3
+    },
+    {
+     "source_id": "c0c306ec17e9:p30",
+     "page": 30
+    },
+    {
+     "source_id": "c0c306ec17e9:p36",
+     "page": 36
+    },
+    {
+     "source_id": "c0c306ec17e9:p37",
+     "page": 37
+    },
+    {
+     "source_id": "c0c306ec17e9:p38",
+     "page": 38
+    },
+    {
+     "source_id": "c0c306ec17e9:p4",
+     "page": 4
+    },
+    {
+     "source_id": "c0c306ec17e9:p5",
+     "page": 5
+    },
+    {
+     "source_id": "c0c306ec17e9:p8",
+     "page": 8
+    },
+    {
+     "source_id": "c0c306ec17e9:p9",
+     "page": 9
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "4bac5fb3372c22167ac0287d": {
+   "query": [
+    "From the confusion matrix with TP=40, FN=20, FP=10, TN=30, compute accuracy, precision, recall and F1."
+   ],
+   "selected": [
+    {
+     "source_id": "c0c306ec17e9:p2",
+     "page": 2
+    },
+    {
+     "source_id": "c0c306ec17e9:p22",
+     "page": 22
+    },
+    {
+     "source_id": "c0c306ec17e9:p23",
+     "page": 23
+    },
+    {
+     "source_id": "c0c306ec17e9:p24",
+     "page": 24
+    },
+    {
+     "source_id": "c0c306ec17e9:p25",
+     "page": 25
+    },
+    {
+     "source_id": "c0c306ec17e9:p29",
+     "page": 29
+    },
+    {
+     "source_id": "c0c306ec17e9:p3",
+     "page": 3
+    },
+    {
+     "source_id": "c0c306ec17e9:p30",
+     "page": 30
+    },
+    {
+     "source_id": "c0c306ec17e9:p31",
+     "page": 31
+    },
+    {
+     "source_id": "c0c306ec17e9:p40",
+     "page": 40
+    },
+    {
+     "source_id": "c0c306ec17e9:p41",
+     "page": 41
+    },
+    {
+     "source_id": "c0c306ec17e9:p42",
+     "page": 42
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "c241d7c5eeb477ec0c307330": {
+   "query": [
+    "Why does a sarcastic review like 'I just love being stuck in traffic' fool a lexicon-based system?"
+   ],
+   "selected": [
+    {
+     "source_id": "c0c306ec17e9:p10",
+     "page": 10
+    },
+    {
+     "source_id": "c0c306ec17e9:p11",
+     "page": 11
+    },
+    {
+     "source_id": "c0c306ec17e9:p12",
+     "page": 12
+    },
+    {
+     "source_id": "c0c306ec17e9:p13",
+     "page": 13
+    },
+    {
+     "source_id": "c0c306ec17e9:p14",
+     "page": 14
+    },
+    {
+     "source_id": "c0c306ec17e9:p5",
+     "page": 5
+    },
+    {
+     "source_id": "c0c306ec17e9:p6",
+     "page": 6
+    },
+    {
+     "source_id": "c0c306ec17e9:p8",
+     "page": 8
+    },
+    {
+     "source_id": "c0c306ec17e9:p9",
+     "page": 9
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "a4fc9cf84db8a2fc76622898": {
+   "query": [
+    "Why can 'not bad at all' and 'not good at all' look identical to a simple model, and how can that be fixed?"
+   ],
+   "selected": [
+    {
+     "source_id": "c0c306ec17e9:p24",
+     "page": 24
+    },
+    {
+     "source_id": "c0c306ec17e9:p25",
+     "page": 25
+    },
+    {
+     "source_id": "c0c306ec17e9:p26",
+     "page": 26
+    },
+    {
+     "source_id": "c0c306ec17e9:p27",
+     "page": 27
+    },
+    {
+     "source_id": "c0c306ec17e9:p29",
+     "page": 29
+    },
+    {
+     "source_id": "c0c306ec17e9:p36",
+     "page": 36
+    },
+    {
+     "source_id": "c0c306ec17e9:p37",
+     "page": 37
+    },
+    {
+     "source_id": "c0c306ec17e9:p38",
+     "page": 38
+    },
+    {
+     "source_id": "c0c306ec17e9:p42",
+     "page": 42
+    },
+    {
+     "source_id": "c0c306ec17e9:p43",
+     "page": 43
+    },
+    {
+     "source_id": "c0c306ec17e9:p44",
+     "page": 44
+    },
+    {
+     "source_id": "c0c306ec17e9:p9",
+     "page": 9
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "625afe9ab2157b401d9dda84": {
+   "query": [
+    "In the SVM toy example, which reviews are the support vectors, and what is the margin?"
+   ],
+   "selected": [
+    {
+     "source_id": "c0c306ec17e9:p16",
+     "page": 16
+    },
+    {
+     "source_id": "c0c306ec17e9:p17",
+     "page": 17
+    },
+    {
+     "source_id": "c0c306ec17e9:p25",
+     "page": 25
+    },
+    {
+     "source_id": "c0c306ec17e9:p26",
+     "page": 26
+    },
+    {
+     "source_id": "c0c306ec17e9:p27",
+     "page": 27
+    },
+    {
+     "source_id": "c0c306ec17e9:p28",
+     "page": 28
+    },
+    {
+     "source_id": "c0c306ec17e9:p29",
+     "page": 29
+    },
+    {
+     "source_id": "c0c306ec17e9:p38",
+     "page": 38
+    },
+    {
+     "source_id": "c0c306ec17e9:p39",
+     "page": 39
+    },
+    {
+     "source_id": "c0c306ec17e9:p40",
+     "page": 40
+    },
+    {
+     "source_id": "c0c306ec17e9:p5",
+     "page": 5
+    },
+    {
+     "source_id": "c0c306ec17e9:p6",
+     "page": 6
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "fc81ebaf403cfe22615d4cff": {
+   "query": [
+    "TextBlob output compare AFINN"
+   ],
+   "selected": [
+    {
+     "source_id": "c0c306ec17e9:p10",
+     "page": 10
+    },
+    {
+     "source_id": "c0c306ec17e9:p11",
+     "page": 11
+    },
+    {
+     "source_id": "c0c306ec17e9:p12",
+     "page": 12
+    },
+    {
+     "source_id": "c0c306ec17e9:p13",
+     "page": 13
+    },
+    {
+     "source_id": "c0c306ec17e9:p14",
+     "page": 14
+    },
+    {
+     "source_id": "c0c306ec17e9:p2",
+     "page": 2
+    },
+    {
+     "source_id": "c0c306ec17e9:p3",
+     "page": 3
+    },
+    {
+     "source_id": "c0c306ec17e9:p5",
+     "page": 5
+    },
+    {
+     "source_id": "c0c306ec17e9:p6",
+     "page": 6
+    },
+    {
+     "source_id": "c0c306ec17e9:p8",
+     "page": 8
+    },
+    {
+     "source_id": "c0c306ec17e9:p9",
+     "page": 9
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "942e2cc99b248226b6907fd3": {
+   "query": [
+    "parameters classification head BERT"
+   ],
+   "selected": [
+    {
+     "source_id": "c0c306ec17e9:p33",
+     "page": 33
+    },
+    {
+     "source_id": "c0c306ec17e9:p34",
+     "page": 34
+    },
+    {
+     "source_id": "c0c306ec17e9:p35",
+     "page": 35
+    },
+    {
+     "source_id": "c0c306ec17e9:p41",
+     "page": 41
+    },
+    {
+     "source_id": "c0c306ec17e9:p42",
+     "page": 42
+    },
+    {
+     "source_id": "c0c306ec17e9:p43",
+     "page": 43
+    },
+    {
+     "source_id": "c0c306ec17e9:p44",
+     "page": 44
+    },
+    {
+     "source_id": "c0c306ec17e9:p45",
+     "page": 45
+    },
+    {
+     "source_id": "c0c306ec17e9:p46",
+     "page": 46
+    },
+    {
+     "source_id": "c0c306ec17e9:p47",
+     "page": 47
+    },
+    {
+     "source_id": "c0c306ec17e9:p48",
+     "page": 48
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "35148098f611628a82606a2d": {
+   "query": [
+    "What is the difference between generative and discriminative classifiers, and which type is Naive Bayes?"
+   ],
+   "selected": [
+    {
+     "source_id": "c0c306ec17e9:p18",
+     "page": 18
+    },
+    {
+     "source_id": "c0c306ec17e9:p19",
+     "page": 19
+    },
+    {
+     "source_id": "c0c306ec17e9:p2",
+     "page": 2
+    },
+    {
+     "source_id": "c0c306ec17e9:p20",
+     "page": 20
+    },
+    {
+     "source_id": "c0c306ec17e9:p21",
+     "page": 21
+    },
+    {
+     "source_id": "c0c306ec17e9:p22",
+     "page": 22
+    },
+    {
+     "source_id": "c0c306ec17e9:p25",
+     "page": 25
+    },
+    {
+     "source_id": "c0c306ec17e9:p26",
+     "page": 26
+    },
+    {
+     "source_id": "c0c306ec17e9:p27",
+     "page": 27
+    },
+    {
+     "source_id": "c0c306ec17e9:p29",
+     "page": 29
+    },
+    {
+     "source_id": "c0c306ec17e9:p30",
+     "page": 30
+    },
+    {
+     "source_id": "c0c306ec17e9:p31",
+     "page": 31
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "1f804d19f7d62fd318f9bb9a": {
+   "query": [
+    "Give me a hint for working out P(positive) for 'Worst service, I am disappointed.' with the logistic regression weights from the lecture. Don't give me the final answer."
+   ],
+   "selected": [
+    {
+     "source_id": "c0c306ec17e9:p16",
+     "page": 16
+    },
+    {
+     "source_id": "c0c306ec17e9:p17",
+     "page": 17
+    },
+    {
+     "source_id": "c0c306ec17e9:p18",
+     "page": 18
+    },
+    {
+     "source_id": "c0c306ec17e9:p2",
+     "page": 2
+    },
+    {
+     "source_id": "c0c306ec17e9:p21",
+     "page": 21
+    },
+    {
+     "source_id": "c0c306ec17e9:p22",
+     "page": 22
+    },
+    {
+     "source_id": "c0c306ec17e9:p23",
+     "page": 23
+    },
+    {
+     "source_id": "c0c306ec17e9:p25",
+     "page": 25
+    },
+    {
+     "source_id": "c0c306ec17e9:p3",
+     "page": 3
+    },
+    {
+     "source_id": "c0c306ec17e9:p4",
+     "page": 4
+    },
+    {
+     "source_id": "c0c306ec17e9:p5",
+     "page": 5
+    },
+    {
+     "source_id": "c0c306ec17e9:p6",
+     "page": 6
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "8c465b339e5f11f44d05b116": {
+   "query": [
+    "A model that always predicts 'negative' on 95 negative and 5 positive reviews gets 95% accuracy, so I think it is a good model. Am I right?"
+   ],
+   "selected": [
+    {
+     "source_id": "c0c306ec17e9:p16",
+     "page": 16
+    },
+    {
+     "source_id": "c0c306ec17e9:p22",
+     "page": 22
+    },
+    {
+     "source_id": "c0c306ec17e9:p23",
+     "page": 23
+    },
+    {
+     "source_id": "c0c306ec17e9:p24",
+     "page": 24
+    },
+    {
+     "source_id": "c0c306ec17e9:p25",
+     "page": 25
+    },
+    {
+     "source_id": "c0c306ec17e9:p27",
+     "page": 27
+    },
+    {
+     "source_id": "c0c306ec17e9:p28",
+     "page": 28
+    },
+    {
+     "source_id": "c0c306ec17e9:p29",
+     "page": 29
+    },
+    {
+     "source_id": "c0c306ec17e9:p30",
+     "page": 30
+    },
+    {
+     "source_id": "c0c306ec17e9:p33",
+     "page": 33
+    },
+    {
+     "source_id": "c0c306ec17e9:p34",
+     "page": 34
+    },
+    {
+     "source_id": "c0c306ec17e9:p35",
+     "page": 35
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "3b814f61ebd2dc248603bc34": {
+   "query": [
+    "Give me a practice exercise on rule-based sentiment analysis."
+   ],
+   "selected": [
+    {
+     "source_id": "c0c306ec17e9:p10",
+     "page": 10
+    },
+    {
+     "source_id": "c0c306ec17e9:p11",
+     "page": 11
+    },
+    {
+     "source_id": "c0c306ec17e9:p12",
+     "page": 12
+    },
+    {
+     "source_id": "c0c306ec17e9:p13",
+     "page": 13
+    },
+    {
+     "source_id": "c0c306ec17e9:p14",
+     "page": 14
+    },
+    {
+     "source_id": "c0c306ec17e9:p2",
+     "page": 2
+    },
+    {
+     "source_id": "c0c306ec17e9:p3",
+     "page": 3
+    },
+    {
+     "source_id": "c0c306ec17e9:p48",
+     "page": 48
+    },
+    {
+     "source_id": "c0c306ec17e9:p49",
+     "page": 49
+    },
+    {
+     "source_id": "c0c306ec17e9:p50",
+     "page": 50
+    },
+    {
+     "source_id": "c0c306ec17e9:p8",
+     "page": 8
+    },
+    {
+     "source_id": "c0c306ec17e9:p9",
+     "page": 9
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "5272623015b9ed8053138125": {
+   "query": [
+    "How does GPT-4 perform on sentiment benchmarks compared to BERT?"
+   ],
+   "selected": [
+    {
+     "source_id": "c0c306ec17e9:p3",
+     "page": 3
+    },
+    {
+     "source_id": "c0c306ec17e9:p4",
+     "page": 4
+    },
+    {
+     "source_id": "c0c306ec17e9:p41",
+     "page": 41
+    },
+    {
+     "source_id": "c0c306ec17e9:p42",
+     "page": 42
+    },
+    {
+     "source_id": "c0c306ec17e9:p43",
+     "page": 43
+    },
+    {
+     "source_id": "c0c306ec17e9:p44",
+     "page": 44
+    },
+    {
+     "source_id": "c0c306ec17e9:p45",
+     "page": 45
+    },
+    {
+     "source_id": "c0c306ec17e9:p48",
+     "page": 48
+    },
+    {
+     "source_id": "c0c306ec17e9:p49",
+     "page": 49
+    },
+    {
+     "source_id": "c0c306ec17e9:p5",
+     "page": 5
+    },
+    {
+     "source_id": "c0c306ec17e9:p50",
+     "page": 50
+    },
+    {
+     "source_id": "c0c306ec17e9:p6",
+     "page": 6
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "d2da9f8873633882ce999f37": {
+   "query": [
+    "What is requirements engineering?"
+   ],
+   "selected": [
+    {
+     "source_id": "acc50e4530db:p3",
+     "page": 3
+    },
+    {
+     "source_id": "acc50e4530db:p4",
+     "page": 4
+    },
+    {
+     "source_id": "acc50e4530db:p40",
+     "page": 40
+    },
+    {
+     "source_id": "acc50e4530db:p41",
+     "page": 41
+    },
+    {
+     "source_id": "acc50e4530db:p6",
+     "page": 6
+    },
+    {
+     "source_id": "acc50e4530db:p9",
+     "page": 9
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "f790a6190770a70be1758532": {
+   "query": [
+    "What is the difference between user requirements and system requirements?"
+   ],
+   "selected": [
+    {
+     "source_id": "acc50e4530db:p19",
+     "page": 19
+    },
+    {
+     "source_id": "acc50e4530db:p25",
+     "page": 25
+    },
+    {
+     "source_id": "acc50e4530db:p28",
+     "page": 28
+    },
+    {
+     "source_id": "acc50e4530db:p29",
+     "page": 29
+    },
+    {
+     "source_id": "acc50e4530db:p6",
+     "page": 6
+    },
+    {
+     "source_id": "acc50e4530db:p7",
+     "page": 7
+    },
+    {
+     "source_id": "acc50e4530db:p9",
+     "page": 9
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "6ddb6d17582fe6ee5de87c55": {
+   "query": [
+    "Why can a vague word in a requirement cause the developers to build the wrong thing?"
+   ],
+   "selected": [
+    {
+     "source_id": "acc50e4530db:p11",
+     "page": 11
+    },
+    {
+     "source_id": "acc50e4530db:p18",
+     "page": 18
+    },
+    {
+     "source_id": "acc50e4530db:p23",
+     "page": 23
+    },
+    {
+     "source_id": "acc50e4530db:p4",
+     "page": 4
+    },
+    {
+     "source_id": "acc50e4530db:p43",
+     "page": 43
+    },
+    {
+     "source_id": "acc50e4530db:p44",
+     "page": 44
+    },
+    {
+     "source_id": "acc50e4530db:p5",
+     "page": 5
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "301b5de98c9af771af9f59b4": {
+   "query": [
+    "Why can failing a non-functional requirement make a whole system useless?"
+   ],
+   "selected": [
+    {
+     "source_id": "acc50e4530db:p13",
+     "page": 13
+    },
+    {
+     "source_id": "acc50e4530db:p15",
+     "page": 15
+    },
+    {
+     "source_id": "acc50e4530db:p18",
+     "page": 18
+    },
+    {
+     "source_id": "acc50e4530db:p19",
+     "page": 19
+    },
+    {
+     "source_id": "acc50e4530db:p20",
+     "page": 20
+    },
+    {
+     "source_id": "acc50e4530db:p8",
+     "page": 8
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "6949fd0fd3051fe6a1463da0": {
+   "query": [
+    "Which measures can be used to specify reliability and robustness?"
+   ],
+   "selected": [
+    {
+     "source_id": "acc50e4530db:p13",
+     "page": 13
+    },
+    {
+     "source_id": "acc50e4530db:p14",
+     "page": 14
+    },
+    {
+     "source_id": "acc50e4530db:p16",
+     "page": 16
+    },
+    {
+     "source_id": "acc50e4530db:p20",
+     "page": 20
+    },
+    {
+     "source_id": "acc50e4530db:p27",
+     "page": 27
+    },
+    {
+     "source_id": "acc50e4530db:p30",
+     "page": 30
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "341335b3e326dc61446827c1": {
+   "query": [
+    "In the insulin pump table, what dose is computed when the sugar level is increasing and the rate of increase is stable or increasing?"
+   ],
+   "selected": [
+    {
+     "source_id": "acc50e4530db:p33",
+     "page": 33
+    },
+    {
+     "source_id": "acc50e4530db:p36",
+     "page": 36
+    },
+    {
+     "source_id": "acc50e4530db:p37",
+     "page": 37
+    },
+    {
+     "source_id": "acc50e4530db:p38",
+     "page": 38
+    },
+    {
+     "source_id": "acc50e4530db:p39",
+     "page": 39
+    },
+    {
+     "source_id": "acc50e4530db:p7",
+     "page": 7
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "0d58b26d6edcdd7f110f5e39": {
+   "query": [
+    "In the MHC-PMS use case diagram, which use cases is the Doctor connected to?"
+   ],
+   "selected": [
+    {
+     "source_id": "acc50e4530db:p10",
+     "page": 10
+    },
+    {
+     "source_id": "acc50e4530db:p17",
+     "page": 17
+    },
+    {
+     "source_id": "acc50e4530db:p43",
+     "page": 43
+    },
+    {
+     "source_id": "acc50e4530db:p44",
+     "page": 44
+    },
+    {
+     "source_id": "acc50e4530db:p45",
+     "page": 45
+    },
+    {
+     "source_id": "acc50e4530db:p46",
+     "page": 46
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "fc8dc867061c75e8b1b89f6b": {
+   "query": [
+    "Domain requirements problems understandability implicitness"
+   ],
+   "selected": [
+    {
+     "source_id": "acc50e4530db:p11",
+     "page": 11
+    },
+    {
+     "source_id": "acc50e4530db:p21",
+     "page": 21
+    },
+    {
+     "source_id": "acc50e4530db:p22",
+     "page": 22
+    },
+    {
+     "source_id": "acc50e4530db:p23",
+     "page": 23
+    },
+    {
+     "source_id": "acc50e4530db:p41",
+     "page": 41
+    },
+    {
+     "source_id": "acc50e4530db:p8",
+     "page": 8
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "7c9883098213171464b4ded9": {
+   "query": [
+    "notations for writing a system requirements specification"
+   ],
+   "selected": [
+    {
+     "source_id": "acc50e4530db:p28",
+     "page": 28
+    },
+    {
+     "source_id": "acc50e4530db:p29",
+     "page": 29
+    },
+    {
+     "source_id": "acc50e4530db:p30",
+     "page": 30
+    },
+    {
+     "source_id": "acc50e4530db:p31",
+     "page": 31
+    },
+    {
+     "source_id": "acc50e4530db:p34",
+     "page": 34
+    },
+    {
+     "source_id": "acc50e4530db:p7",
+     "page": 7
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "21e4c9a9c7b52a304fce9368": {
+   "query": [
+    "What are the problems with writing requirements in natural language, and what is a structured specification?"
+   ],
+   "selected": [
+    {
+     "source_id": "acc50e4530db:p28",
+     "page": 28
+    },
+    {
+     "source_id": "acc50e4530db:p29",
+     "page": 29
+    },
+    {
+     "source_id": "acc50e4530db:p30",
+     "page": 30
+    },
+    {
+     "source_id": "acc50e4530db:p32",
+     "page": 32
+    },
+    {
+     "source_id": "acc50e4530db:p34",
+     "page": 34
+    },
+    {
+     "source_id": "acc50e4530db:p36",
+     "page": 36
+    },
+    {
+     "source_id": "acc50e4530db:p37",
+     "page": 37
+    },
+    {
+     "source_id": "acc50e4530db:p6",
+     "page": 6
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "7871528ac66142bb5d6f8b5d": {
+   "query": [
+    "Give me a hint: how can I turn 'the system should be easy to use' into a requirement that can be tested?"
+   ],
+   "selected": [
+    {
+     "source_id": "acc50e4530db:p18",
+     "page": 18
+    },
+    {
+     "source_id": "acc50e4530db:p19",
+     "page": 19
+    },
+    {
+     "source_id": "acc50e4530db:p33",
+     "page": 33
+    },
+    {
+     "source_id": "acc50e4530db:p4",
+     "page": 4
+    },
+    {
+     "source_id": "acc50e4530db:p6",
+     "page": 6
+    },
+    {
+     "source_id": "acc50e4530db:p9",
+     "page": 9
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "a45f1099da1f65f8bd9d6ecd": {
+   "query": [
+    "I think the three classes of non-functional requirements are product, process and user requirements. Is that right?"
+   ],
+   "selected": [
+    {
+     "source_id": "acc50e4530db:p13",
+     "page": 13
+    },
+    {
+     "source_id": "acc50e4530db:p14",
+     "page": 14
+    },
+    {
+     "source_id": "acc50e4530db:p16",
+     "page": 16
+    },
+    {
+     "source_id": "acc50e4530db:p17",
+     "page": 17
+    },
+    {
+     "source_id": "acc50e4530db:p18",
+     "page": 18
+    },
+    {
+     "source_id": "acc50e4530db:p8",
+     "page": 8
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "92f948e91d2be2126c1c18ee": {
+   "query": [
+    "Give me a practice problem on writing a scenario."
+   ],
+   "selected": [
+    {
+     "source_id": "acc50e4530db:p28",
+     "page": 28
+    },
+    {
+     "source_id": "acc50e4530db:p29",
+     "page": 29
+    },
+    {
+     "source_id": "acc50e4530db:p30",
+     "page": 30
+    },
+    {
+     "source_id": "acc50e4530db:p38",
+     "page": 38
+    },
+    {
+     "source_id": "acc50e4530db:p42",
+     "page": 42
+    },
+    {
+     "source_id": "acc50e4530db:p43",
+     "page": 43
+    },
+    {
+     "source_id": "acc50e4530db:p44",
+     "page": 44
+    },
+    {
+     "source_id": "acc50e4530db:p45",
+     "page": 45
+    }
+   ],
+   "abstain": false,
+   "abstain_reason": "",
+   "top_dense": 1.0
+  },
+  "10b5c1c4a3e8000955a79185": {
+   "query": [
+    "How do you estimate a software project's cost using COCOMO?"
+   ],
+   "selected": [
+    {
+     "source_id": "acc50e4530db:p15",
+     "page": 15
+    },
+    {
+     "source_id": "acc50e4530db:p21",
+     "page": 21
+    },
+    {
+     "source_id": "acc50e4530db:p26",
+     "page": 26
+    },
+    {
+     "source_id": "acc50e4530db:p30",
+     "page": 30
+    },
+    {
+     "source_id": "acc50e4530db:p5",
+     "page": 5
+    },
+    {
+     "source_id": "acc50e4530db:p9",
+     "page": 9
+    }
+   ],
+   "abstain": true,
+   "abstain_reason": "below the evidence gate in version 1",
+   "top_dense": 1.0
+  },
+  "acb0d2c77220dc934825e1f4": {
+   "query": [
+    "What is the difference between black-box and white-box testing?"
+   ],
+   "selected": [
+    {
+     "source_id": "acc50e4530db:p13",
+     "page": 13
+    },
+    {
+     "source_id": "acc50e4530db:p16",
+     "page": 16
+    },
+    {
+     "source_id": "acc50e4530db:p17",
+     "page": 17
+    },
+    {
+     "source_id": "acc50e4530db:p27",
+     "page": 27
+    },
+    {
+     "source_id": "acc50e4530db:p36",
+     "page": 36
+    },
+    {
+     "source_id": "acc50e4530db:p37",
+     "page": 37
+    },
+    {
+     "source_id": "acc50e4530db:p8",
+     "page": 8
+    }
+   ],
+   "abstain": true,
+   "abstain_reason": "below the evidence gate in version 1",
+   "top_dense": 1.0
+  }
+ }
+}

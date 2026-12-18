@@ -80,7 +80,28 @@
     "_note": "2026-12-08: second writer for the model comparison (Anthropic family: differs from the first writer Gemini and the judge Nemotron). Same output limit as Gemini Flash-Lite (4096, thinking included) for a fair comparison; no temperature (the model rejects non-default sampling). Paid API, about $0.10 / $0.50 per 1M tokens.",
     "provider": "anthropic", "model": "claude-haiku-5-5", "key_env": "ANTHROPIC_API_KEY",
     "vision": true, "schema_mode": "json_schema",
+    "_note_effort": "Set explicitly (it is also the API default) so Claude and GPT-6 Luna think at the same named level.",
+    "effort": "medium", "usd_per_million": [0.10, 0.50],
     "rpm": 50, "rpd": 100000, "tpm": 400000, "max_input_tokens": 200000, "max_output_tokens": 4096
+  },
+  "gpt-6-luna": {
+    "_note": "2026-12-18: third writer for the version 2 comparison (OpenAI). Same output limit as the other writers (4096, reasoning included). Paid API, about $0.10 / $0.50 per 1M tokens.",
+    "provider": "openai_compat", "model": "gpt-6-luna", "key_env": "OPENAI_API_KEY",
+    "base_url": "https://api.openai.com/v1",
+    "vision": true, "schema_mode": "json_schema",
+    "output_limit_field": "max_completion_tokens", "omit_temperature": true,
+    "extra_body": {"reasoning_effort": "medium"}, "usd_per_million": [0.10, 0.50],
+    "rpm": 50, "rpd": 100000, "tpm": 400000, "max_input_tokens": 200000, "max_output_tokens": 4096
+  },
+  "openrouter-nemotron-super-paid": {
+    "_note": "2026-12-18: judge of the version 2 comparison: the same model and settings as openrouter-nemotron-super, paid (no 50/day limit). Pinned to one full-precision (bf16) host with fallbacks off, so every answer of every writer is judged by the same deployment.",
+    "provider": "openai_compat", "model": "nvidia/nemotron-3.5-super-vl", "key_env": "OPENROUTER_API_KEY",
+    "base_url": "https://openrouter.ai/api/v1", "timeout_seconds": 600, "max_output_tokens_limit": 32768,
+    "vision": true, "schema_mode": "json_schema",
+    "extra_body": {"reasoning": {"effort": "low"},
+                   "provider": {"order": ["crusoe/bf16"], "allow_fallbacks": false, "require_parameters": true}},
+    "usd_per_million": [0.10, 0.40],
+    "rpm": 60, "rpd": 100000, "tpm": 4000000, "max_input_tokens": 100000, "max_output_tokens": 8192
   },
 
   "groq-qwen3.8-27b-solver": {

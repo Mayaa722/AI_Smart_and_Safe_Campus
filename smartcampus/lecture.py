@@ -38,6 +38,12 @@ class Lecture:
     def load(cls, doc_id: str, settings: dict | None = None, llms: dict | None = None) -> "Lecture":
         return cls(load_document(doc_id), settings, llms)
 
+    def with_llms(self, **llms) -> "Lecture":
+        """The same lecture, settings and search with other models for some roles (benchmark arms)."""
+        other = Lecture(self.document, self.settings, {**self._llms, **llms})
+        other._retriever = self._retriever
+        return other
+
     def describe(self, progress=None) -> dict:
         return describe_document(self.document, self.llm("describer"), progress)
 

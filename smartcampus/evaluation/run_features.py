@@ -39,10 +39,14 @@ def load_lecture_keypoints(testset_path: str) -> list[dict] | None:
 
 def run(testset_path: str, arms: list[str], versions: tuple[str, ...] = ("A", "B"),
         features: tuple[str, ...] = ("explain", "summary", "quiz"), repeats: int = 1,
-        app_verify: bool = True, quiz_questions: int | None = None, progress=print) -> dict:
+        app_verify: bool = True, quiz_questions: int | None = None, progress=print,
+        lecture: Lecture | None = None, generators: dict | None = None) -> dict:
+    """lecture: an already loaded lecture (with its own settings, models and search) instead of the test set's file;
+    generators: ready clients per arm. Both are used by the writer comparison (compare.py)."""
     testset = load_testset(testset_path)
-    settings = load_settings()
-    base = Lecture.from_file(testset["_lecture_path"], settings, testset.get("lecture_name"), progress=progress)
+    base = lecture or Lecture.from_file(testset["_lecture_path"], load_settings(), testset.get("lecture_name"),
+                                        progress=progress)
+    settings = base.settings
     judge = base.llm("judge")
     # M4's second blind solver must be a different model from the judge (the app's own solver_2 is the judge's
     # model, Nemotron): eval_solver_2 in settings, Qwen since 2026-12-01; older settings fall back to solver_2
@@ -57,8 +61,8 @@ def run(testset_path: str, arms: list[str], versions: tuple[str, ...] = ("A", "B
     for arm in arms:
         for version in versions:
             for repeat in range(repeats):
-                generator = LLMClient(arm, cache=(repeats == 1))
-                lecture = Lecture(base.document, settings, llms={"generator": generator})
+                generator = (generators or {}).get(arm) or LLMClient(arm, cache=(repeats == 1))
+                lecture = base.with_llms(generator=generator)
                 tag = {"arm": arm, "version": version, "repeat": repeat}
                 progress(f"== {arm} · prompts {version} · run {repeat + 1}/{repeats}")
                 try:
@@ -116,13 +120,18 @@ def _explain(lecture, testset, version, judge, app_verify, progress) -> list[dic
             if q.get("key_points"):
                 points = [{"id": f"k{i}", "point": p, "slide_ids": [s["source_id"] for s in slides]}
                           for i, p in enumerate(q["key_points"], 1)] if isinstance(q["key_points"][0], str) else q["key_points"]
-                row["coverage"] = coverage_check(judge, lecture.name, slides, points, output["answer"], "explanation").get("coverage")
+                covered = coverage_check(judge, lecture.name, slides, points, output["answer"], "explanation")
+                row["coverage"] = covered.get("coverage")
+                if not covered.get("ok"):
+                    row["coverage_error"] = str(covered.get("error"))[:300]
         if mode != "direct" or q.get("type") in ("out_of_scope", "followup", "multi"):
             check = mode_check(judge, lecture.name, slides, history_text,
                                {"mode": mode, "message": q["question"], "answer": output["answer"],
                                 "covered_by_lecture": output["covered_by_lecture"]})
             row["mode_compliance"] = check.get("compliance")
             row["mode_checks"] = check.get("checks")
+            if not check.get("ok"):
+                row["mode_error"] = str(check.get("error"))[:300]
         rows.append(row)
         progress(f"  {q['id']}: faithfulness={row.get('faithfulness')} status={row['status']}"
                  + (f" JUDGE ERROR: {row['judge_error']}" if row.get("judge_error") else ""))
@@ -137,30 +146,37 @@ def _summary(lecture, version, judge, lecture_points, app_verify) -> dict:
         final = claim_check(judge, lecture.name, slides, record["output"]["body"], "summary")
         row.update(faithfulness=final.get("faithfulness"), contradiction_rate=final.get("contradiction_rate"),
                    citation_accuracy=final.get("citation_accuracy"))
+        if not final.get("ok"):
+            row["judge_error"] = str(final.get("error"))[:300]
         if record.get("raw_output") and record["raw_output"]["body"] != record["output"]["body"]:
             row["faithfulness_before_repair"] = claim_check(judge, lecture.name, slides, record["raw_output"]["body"], "summary").get("faithfulness")
         else:
             row["faithfulness_before_repair"] = row["faithfulness"]
         if lecture_points:
-            row["coverage"] = coverage_check(judge, lecture.name, lecture.content_pages(), lecture_points,
-                                             record["output"]["body"], "summary").get("coverage")
+            covered = coverage_check(judge, lecture.name, lecture.content_pages(), lecture_points,
+                                     record["output"]["body"], "summary")
+            row["coverage"] = covered.get("coverage")
+            if not covered.get("ok"):
+                row["coverage_error"] = str(covered.get("error"))[:300]
     return row
 
 
 def _quiz(lecture, version, judge, solver2, app_verify, n) -> dict:
     quiz = quiz_feature.generate(lecture, n, version, verify=app_verify)
     requested = quiz["requested"]
-    valid, bloom = 0, []
+    valid, bloom, failed_checks = 0, [], []
     for q in quiz["questions"]:
         slides = lecture.pages(q["citations"])
         solves = [blind_solve(judge, lecture.name, slides, q, seed=11), blind_solve(solver2, lecture.name, slides, q, seed=12)]
         review = review_item(judge, lecture.name, slides, q)
         valid += quiz_item_valid(solves, review)
         bloom.append(q["bloom_level"])
+        # a failed call makes the item "not valid" although nothing is known about it: report it, never hide it
+        failed_checks += [str(c.get("error"))[:200] for c in solves + [review] if not c.get("ok")]
     return {"requested": requested, "released": len(quiz["questions"]), "withheld": len(quiz["withheld"]),
             "valid": valid, "quiz_validity": valid / requested if requested else None,
             "quiz_validity_of_released": valid / len(quiz["questions"]) if quiz["questions"] else None,
-            "bloom_levels": bloom, "quiz_id": quiz["quiz_id"]}
+            "failed_checks": failed_checks, "bloom_levels": bloom, "quiz_id": quiz["quiz_id"]}
 
 
 METRICS = ("faithfulness", "faithfulness_before_repair", "contradiction_rate", "citation_accuracy", "coverage",
