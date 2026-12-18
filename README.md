@@ -232,7 +232,7 @@ py -3.12 -m venv $v
 & "$v\Scripts\python.exe" -m pip install --extra-index-url https://download.pytorch.org/whl/cpu -r search_service\requirements.txt
 ```
 
-**Run it** in its own PowerShell window while the backend is running. It needs about 5 GB of free memory, or about half with `SEARCH_LOW_MEMORY=true`, which loads the same models in half precision. That is much slower on a laptop: one search took over 2 minutes in our test, so close other programs and use full precision when you can:
+**Run it** in its own PowerShell window while the backend is running. It needs about 5 GB of free memory, or about half with `SEARCH_LOW_MEMORY=true`, which loads the same models in half precision. Both are slow on a laptop with little free memory: in our test one search of a 4-page lecture took 147 seconds in half precision, and 63 to 78 seconds at full precision with a special test start that reads the models straight from disk. The normal start at full precision ran out of memory there. Close other programs first:
 
 ```powershell
 cd search_service
@@ -245,13 +245,16 @@ uvicorn main:app --host 127.0.0.1 --port 8200
 2. Requests that use AI answer at once with a `job_id`. Ask `GET /education/jobs/{job_id}` until its state is DONE or FAILED. One AI request runs at a time.
 3. The professor uploads a file (`POST /education/professor/lectures/{id}/materials`). When it is READY, they ask for a SUMMARY, or an EXPLANATION of a topic they type. A second AI model checks the text against the slides. Text that fails the check is not saved.
 4. `approve`, then `publish`. `reject` also takes published content back.
+   Enrolled students can then open the lecture file too (`GET /education/student/files/{id}`), but only the file the published content was made from. They get a copy without speaker notes, hidden slides and comments (PPTX) or comments (DOCX). A PDF is sent as it is. The stored original never changes. The AI does not read speaker notes or hidden slides either, and counts slides as students see them.
 5. The tutor has four modes: DIRECT, HINT, SOCRATIC and PRACTICE. A chat is private to the student, who can delete it.
 6. A practice quiz is sent without its answers. After submitting, the student sees the correct answers and explanations of their own quiz only. Concepts with less than 60% correct answers are shown as weak.
 
 **Known limits:**
 - The extra AI checks are off for practice quizzes (`PRACTICE_AI_CHECKS`) and the tutor (`TUTOR_AI_CHECKS`), because each check uses free calls. A practice question can therefore be wrong.
 - PPTX and DOCX files are read as text only. Images in them are not described yet. PDF images are.
-- Checking facts is slow and uses many calls: Groq's free tier takes small requests only, so a text is checked in pieces, about one per minute. In our test one explanation needed more than 8 checks, and a summary of 4 dense pages needs 12.
+- Checking facts is slow: Groq's free tier takes small requests only, so a text is checked in pieces, about one per minute. Sentences about the same slides share one request. A summary of 4 dense pages needs 6 requests, plus one more for each request where a quote was not word for word. In our test that made 10 requests in 8 minutes.
+- The fact check can miss a mistake, so the professor must read the text before publishing. In our test it accepted "human review" where the slide describes an AI reviewer.
+- Not removed from the students' copy: tracked changes and hidden text in DOCX, data behind charts, embedded files, and comments in PDF.
 - AI requests are kept in memory. After a backend restart an unfinished request must be started again.
 
 **Tests** use a fake AI and a fake search, so they need no keys, models or internet. The Education tests run with the backend tests. The search service and lecture AI tests run with:

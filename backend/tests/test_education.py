@@ -11,7 +11,7 @@ from sqlalchemy import func, select
 
 from app.config import Settings, settings
 from app.core.models import AuditLog, Role
-from app.education import ai, jobs, lectures
+from app.education import ai, jobs, lectures, sharing
 from app.education.models import (AnswerKey, Course, CourseAssignment, Enrollment, GeneratedEducationalContent,
                                   LectureConcept, LectureMaterial, Quiz, QuizAttempt, QuizQuestion, TutorMessage)
 from smartcampus import calls
@@ -367,6 +367,131 @@ def test_the_tutor_never_uses_a_newer_unpublished_file(published, fake_ai):
     published.professor.done(upload(published.professor, published.lecture_id, pdf_bytes(slides), "exam.pdf"))
     ask(published, "What about TCP ordered delivery?")
     assert "secret exam" not in next(user for kind, user in fake_ai.calls if kind == "explain")
+
+
+def open_file(caller, file_id, code=200):
+    response = caller.client.get(f"{STUD}/files/{file_id}", headers=caller.headers)
+    assert response.status_code == code, response.text
+    return response
+
+
+def test_the_student_opens_the_original_file(campus):
+    data = pdf_bytes()
+    campus.professor.done(upload(campus.professor, campus.lecture_id, data, "محاضرة 3.pdf"))
+    publish(campus.professor, campus.professor.done(make_content(campus.professor, campus.lecture_id))["content_id"])
+    body = campus.student.get(f"{STUD}/lectures/{campus.lecture_id}")
+    [file] = body["files"]
+    assert set(file) == {"file_id", "file_name", "media_type"}  # not where it is stored
+    assert file["file_name"] == "محاضرة 3.pdf" and body["content"][0]["file_id"] == file["file_id"]
+    response = open_file(campus.student, file["file_id"])
+    assert response.content == data and response.headers["content-type"] == "application/pdf"
+    assert response.headers["content-disposition"].startswith("inline")
+    assert "no-store" in response.headers["cache-control"] and response.headers["x-content-type-options"] == "nosniff"
+
+
+def test_a_powerpoint_is_downloaded(campus):
+    deck = pptx.Presentation()
+    for title, text in SLIDES:
+        slide = deck.slides.add_slide(deck.slide_layouts[1])
+        slide.shapes.title.text, slide.placeholders[1].text = title, text
+    data = io.BytesIO()
+    deck.save(data)
+    campus.professor.done(upload(campus.professor, campus.lecture_id, data.getvalue(), "networks.pptx"))
+    publish(campus.professor, campus.professor.done(make_content(campus.professor, campus.lecture_id))["content_id"])
+    [file] = campus.student.get(f"{STUD}/lectures/{campus.lecture_id}")["files"]
+    response = open_file(campus.student, file["file_id"])
+    assert len(pptx.Presentation(io.BytesIO(response.content)).slides) == len(SLIDES)
+    assert response.headers["content-disposition"] == "attachment; filename*=UTF-8''networks.pptx"
+
+
+def test_the_file_is_closed_until_something_is_published(ready):
+    content_id = ready.professor.done(make_content(ready.professor, ready.lecture_id))["content_id"]
+    open_file(ready.student, ready.material_id, 404)
+    ready.professor.post(f"{PROF}/content/{content_id}/approve")
+    open_file(ready.student, ready.material_id, 404)
+    ready.professor.post(f"{PROF}/content/{content_id}/publish")
+    open_file(ready.student, ready.material_id)
+    ready.professor.post(f"{PROF}/content/{content_id}/reject")  # taken back
+    open_file(ready.student, ready.material_id, 404)
+
+
+def test_only_enrolled_students_open_the_file(published, db):
+    open_file(published.other_student, published.material_id, 404)
+    open_file(published.student, uuid.uuid4(), 404)
+    open_file(published.professor, published.material_id, 403)
+    assert published.student.client.get(f"{STUD}/files/{published.material_id}").status_code == 401
+    db.scalar(select(Enrollment)).status = "DROPPED"
+    db.commit()
+    open_file(published.student, published.material_id, 404)
+
+
+def test_a_newer_unpublished_file_stays_hidden(published):
+    slides = [*SLIDES[:1], ("Exam", "The secret exam question is about TCP ordered delivery. " * 5)]
+    exam = published.professor.done(upload(published.professor, published.lecture_id, pdf_bytes(slides), "exam.pdf"))
+    open_file(published.student, exam["material_id"], 404)
+    assert "exam.pdf" not in json.dumps(published.student.get(f"{STUD}/lectures/{published.lecture_id}"))
+
+
+def test_the_student_copy_has_no_notes_and_the_original_is_unchanged(campus, db):
+    deck = pptx.Presentation()
+    for title, text in SLIDES:
+        slide = deck.slides.add_slide(deck.slide_layouts[1])
+        slide.shapes.title.text, slide.placeholders[1].text = title, text
+        slide.notes_slide.notes_text_frame.text = "PRIVATE-NOTE"
+    data = io.BytesIO()
+    deck.save(data)
+    made = campus.professor.done(upload(campus.professor, campus.lecture_id, data.getvalue(), "networks.pptx"))
+    publish(campus.professor, campus.professor.done(make_content(campus.professor, campus.lecture_id))["content_id"])
+    response = open_file(campus.student, made["material_id"])
+    copy = pptx.Presentation(io.BytesIO(response.content))
+    assert len(copy.slides) == len(SLIDES) and not any(s.has_notes_slide for s in copy.slides)
+    stored = lectures.file_path(db.get(LectureMaterial, uuid.UUID(made["material_id"])))
+    assert stored.read_bytes() == data.getvalue()
+
+
+def test_the_ai_and_the_search_never_get_notes_or_hidden_slides(campus, fake_ai, search):
+    deck = pptx.Presentation()
+    for title, text in [SLIDES[0], ("HIDDEN-SLIDE", "The hidden exam answer is about TCP. " * 5), *SLIDES[1:]]:
+        slide = deck.slides.add_slide(deck.slide_layouts[1])
+        slide.shapes.title.text, slide.placeholders[1].text = title, text
+        slide.notes_slide.notes_text_frame.text = "PRIVATE-NOTE about TCP ordered delivery"
+        if title == "HIDDEN-SLIDE":
+            slide._element.set("show", "0")
+    data = io.BytesIO()
+    deck.save(data)
+    made = campus.professor.done(upload(campus.professor, campus.lecture_id, data.getvalue(), "networks.pptx"))
+    publish(campus.professor, campus.professor.done(make_content(campus.professor, campus.lecture_id))["content_id"])
+    ask(campus, "What does TCP guarantee?")
+    campus.student.done(campus.student.post(f"{STUD}/lectures/{campus.lecture_id}/quizzes", {"questions": 3}))
+    assert {"concepts", "summary", "check", "explain", "quiz"} <= {kind for kind, _ in fake_ai.calls}
+    sent = json.dumps([user for _, user in fake_ai.calls]) + json.dumps(search.sent)
+    assert SLIDES[-1][1][:20] in sent  # the visible slides are there
+    for private in ("PRIVATE-NOTE", "HIDDEN-SLIDE", "hidden exam answer", "speaker_notes"):
+        assert private not in sent
+    # slide 2 for the AI is slide 2 in the file the student opens
+    pages = next(s["pages"] for s in search.sent if "pages" in s)
+    copy = pptx.Presentation(io.BytesIO(open_file(campus.student, made["material_id"]).content))
+    assert [p["title"] for p in pages] == [s.shapes.title.text for s in copy.slides] == [t for t, _ in SLIDES]
+
+
+def test_a_deck_with_only_hidden_slides_fails_with_a_reason(campus):
+    deck = pptx.Presentation()
+    deck.slides.add_slide(deck.slide_layouts[1])._element.set("show", "0")
+    data = io.BytesIO()
+    deck.save(data)
+    assert "hidden" in campus.professor.failed(upload(campus.professor, campus.lecture_id, data.getvalue(), "x.pptx"))
+
+
+def test_a_file_that_cannot_be_cleaned_is_not_sent(published, monkeypatch):
+    def refuse(path):
+        raise sharing.NotShareable("notes left")
+    monkeypatch.setattr(sharing, "student_copy", refuse)
+    assert "cannot be shared safely" in open_file(published.student, published.material_id, 409).json()["detail"]
+
+
+def test_a_file_missing_on_disk_is_a_404(published, db):
+    lectures.file_path(db.get(LectureMaterial, uuid.UUID(published.material_id))).unlink()
+    open_file(published.student, published.material_id, 404)
 
 
 # ---------- tutor ----------

@@ -25,15 +25,32 @@ def _system() -> str:
 SAFETY = 0.75  # estimate_tokens() reads about 15% low, and Groq counts the reserved output in its per-minute limit
 
 
-def input_budget(llm) -> int | None:
+MAX_SENTENCES = 12  # per request, so the checker never has to judge a very long list at once
+
+
+def _specs(llm) -> list[dict]:
+    models = (getattr(llm, "primary", llm), getattr(llm, "backup", None))
+    return [m.spec for m in models if getattr(m, "spec", None)]
+
+
+def reply_room(llm, sentences: int) -> int | None:
+    """Output tokens to reserve for a claim check, or None for the model's normal size. Where a per-minute limit counts
+    the reserved output (Groq), reserving only what this many sentences need leaves more room for slides and sentences.
+    One sentence used 220-560 tokens, hidden reasoning included (2026-12-18). A cut-off reply is checked in halves."""
+    for spec in _specs(llm):
+        normal = spec.get("max_output_tokens", 4096)
+        if "tpm" in spec and spec["tpm"] - normal < spec.get("max_input_tokens", 100_000):
+            return min(normal, 1200 + 250 * sentences)
+    return None
+
+
+def input_budget(llm, room: int | None = None) -> int | None:
     """Largest input (estimated tokens) every model behind `llm` accepts in one request, or None if unlimited."""
     budgets = []
-    for spec in (getattr(m, "spec", None) for m in (getattr(llm, "primary", llm), getattr(llm, "backup", None))):
-        if not spec:
-            continue
+    for spec in _specs(llm):
         limit = spec.get("max_input_tokens", 10**9)
         if "tpm" in spec:
-            limit = min(limit, spec["tpm"] - spec.get("max_output_tokens", 4096))
+            limit = min(limit, spec["tpm"] - (room or spec.get("max_output_tokens", 4096)))
         budgets.append(limit)
     return int(min(budgets) * SAFETY) if budgets and min(budgets) < 10**8 else None
 
@@ -43,11 +60,24 @@ def _sentences(text: str) -> list[str]:
     return [p for p in (x.strip() for x in parts) if p]
 
 
-def _check_parts(lecture_name: str, slides: list[dict], candidate: str, kind: str, budget: int) -> list[tuple[list[dict], str]]:
-    """Split a long candidate into consecutive sentence groups, each sent with only the slides it cites
-    (uncited sentences borrow the slides of their neighbours), so every request fits `budget`."""
+def _units(candidate: str) -> list[str]:
+    """Sentences, with a heading kept in front of the sentence it introduces (a heading alone holds no claim)."""
+    units, heading = [], ""
+    for sentence in _sentences(candidate):
+        if re.match(r"#{1,6}\s", sentence):
+            heading += sentence + "\n"
+        else:
+            units.append(heading + sentence)
+            heading = ""
+    return units + ([heading.strip()] if heading else [])
+
+
+def _check_parts(llm, lecture_name: str, slides: list[dict], candidate: str, kind: str) -> list[tuple[list[dict], str]]:
+    """Split a long candidate into groups of sentences, each sent with every slide its sentences cite (uncited
+    sentences borrow the slides of their neighbours), so every request fits. Sentences about the same slides go into
+    the same request, so a slide is not sent again for each of them. Their order in the text is kept."""
     by_id = {s["source_id"]: s for s in slides}
-    sentences = _sentences(candidate)
+    sentences = _units(candidate)
     cited = [[c for c in inline_citations(s) if c in by_id] for s in sentences]
     for i, ids in enumerate(cited):  # uncited sentence: use the nearest cited neighbour's slides
         if not ids:
@@ -62,46 +92,68 @@ def _check_parts(lecture_name: str, slides: list[dict], candidate: str, kind: st
         return overhead + estimate_tokens(evidence_block(lecture_name, [by_id[c] for c in ids]),
                                           *(sentences[i] for i in group))
 
-    groups, current = [], []
-    for i in range(len(sentences)):
-        if current and cost(current + [i]) > budget:
-            groups.append(current)
-            current = []
-        current.append(i)
-    if current:
-        groups.append(current)
+    def fits(group: list[int]) -> bool:
+        return len(group) <= MAX_SENTENCES and cost(group) <= input_budget(llm, reply_room(llm, len(group)))
+
+    groups: list[list[int]] = []
+    # sentences that cite the most slides first: the others then join a request that already holds their slide
+    for i in sorted(range(len(sentences)), key=lambda i: (-len(set(cited[i])), i)):
+        open_groups = [g for g in groups if fits(g + [i])]
+        if open_groups:  # the one that grows least
+            min(open_groups, key=lambda g: cost(g + [i]) - cost(g)).append(i)
+        else:
+            groups.append([i])
     parts = []
-    for group in groups:
+    for group in sorted(sorted(g) for g in groups):
         ids = list(dict.fromkeys(c for i in group for c in cited[i]))
-        parts.append(([by_id[c] for c in ids] or slides[:1], " ".join(sentences[i] for i in group)))
+        parts.append(([by_id[c] for c in ids] or slides[:1], "\n".join(sentences[i] for i in group)))
     return parts
+
+
+def _unquoted(claims: list[dict], by_id: dict) -> list[dict]:
+    """Claims whose quote is not on any slide they name."""
+    return [c for c in claims if c["supporting_ids"] and c["quote"]
+            and not any(quote_in_slide(c["quote"], by_id[s], include_visual=True) for s in c["supporting_ids"] if s in by_id)]
+
+
+def _unit_of(claim: dict, units: list[str]) -> int:
+    """The sentence a claim was taken from: the one sharing the most words with it."""
+    words = lambda text: set(re.findall(r"\w+", re.sub(r"\[[^\]]*:p\d+[^\]]*\]", " ", text).lower()))
+    wanted = words(claim["claim"])
+    return max(range(len(units)), key=lambda i: len(wanted & words(units[i])) / (len(words(units[i])) or 1) ** 0.5)
 
 
 def _claims_once(llm, lecture_name: str, slides: list[dict], candidate: str, kind: str,
                  max_output_tokens: int | None = None) -> dict:
+    """One request, and one more when a quote is not word for word on its slide. The second request repeats only the
+    sentences with such a quote: repeating a whole group lost quotes that were right the first time (2026-12-18)."""
     by_id = {s["source_id"]: s for s in slides}
-    block = f'<candidate type="{kind}">{candidate}</candidate>'
-    result, retried = None, False
-    for attempt in range(2):
-        task = prompts.get("C1") + ("\nCopy every quote exactly, word for word, from the slide." if attempt else "")
-        response = llm.generate(_system(), _user(lecture_name, slides, [block], task), schema=schemas.C1, task="C1",
-                                max_output_tokens=max_output_tokens)
+
+    def ask(text: str, note: str = ""):
+        return llm.generate(_system(), _user(lecture_name, slides, [f'<candidate type="{kind}">{text}</candidate>'],
+                                             prompts.get("C1") + note), schema=schemas.C1, task="C1",
+                            max_output_tokens=max_output_tokens)
+
+    response = ask(candidate)
+    if not response.ok:
+        return {"ok": False, "error": response.error}
+    claims = response.parsed["claims"]
+    bad = _unquoted(claims, by_id)
+    if bad:
+        units = _units(candidate)
+        again = {_unit_of(c, units) for c in bad}
+        response = ask("\n".join(units[i] for i in sorted(again)) if len(again) < len(units) else candidate,
+                       "\nCopy every quote exactly, word for word, from the slide.")
         if not response.ok:
             return {"ok": False, "error": response.error}
-        bad = [c for c in response.parsed["claims"]
-               if c["supporting_ids"] and c["quote"]
-               and not any(quote_in_slide(c["quote"], by_id[s], include_visual=True) for s in c["supporting_ids"] if s in by_id)]
-        result = response.parsed
-        if not bad:
-            break
-        retried = True
-    return {"ok": True, "claims": result["claims"], "retried": retried, "model": response.model}
+        claims = [c for c in claims if c not in bad and _unit_of(c, units) not in again] + response.parsed["claims"]
+    return {"ok": True, "claims": claims, "retried": bool(bad), "model": response.model}
 
 
 def _claims_piece(llm, lecture_name: str, slides: list[dict], candidate: str, kind: str, depth: int = 0) -> dict:
     """One piece; if the checker's reply is cut off (its hidden reasoning sometimes runs long),
     check the two halves separately, or retry a single sentence once."""
-    part = _claims_once(llm, lecture_name, slides, candidate, kind)
+    part = _claims_once(llm, lecture_name, slides, candidate, kind, reply_room(llm, len(_units(candidate))))
     if str(part.get("error", "")).startswith("Input too large") and len(slides) > 1:
         # one sentence that cites several full slides cannot be split further: send their text without the image
         # descriptions, and reserve less room for the reply. A claim taken from an image then counts as not supported.
@@ -117,12 +169,12 @@ def _claims_piece(llm, lecture_name: str, slides: list[dict], candidate: str, ki
         bigger = _claims_once(llm, lecture_name, slides, candidate, kind, max_output_tokens=spec["max_output_tokens_limit"])
         if bigger["ok"] or not str(bigger.get("error", "")).startswith("Incomplete output"):
             return {**bigger, "retried": True} if bigger["ok"] else bigger
-    sentences = _sentences(candidate)
+    sentences = _units(candidate)
     if len(sentences) < 2:
         return _claims_once(llm, lecture_name, slides, candidate, kind)
     half = len(sentences) // 2
     merged = {"ok": True, "claims": [], "retried": True, "model": None}
-    for text in (" ".join(sentences[:half]), " ".join(sentences[half:])):
+    for text in ("\n".join(sentences[:half]), "\n".join(sentences[half:])):
         piece = _claims_piece(llm, lecture_name, slides, text, kind, depth + 1)
         if not piece["ok"]:
             return piece
@@ -134,13 +186,13 @@ def _claims_piece(llm, lecture_name: str, slides: list[dict], candidate: str, ki
 # ---------- C1: claims -> faithfulness ----------
 def claim_check(llm, lecture_name: str, slides: list[dict], candidate: str, kind: str) -> dict:
     by_id = {s["source_id"]: s for s in slides}
-    budget = input_budget(llm)
+    budget = input_budget(llm, reply_room(llm, len(_units(candidate))))
     whole = estimate_tokens(_system(), _user(lecture_name, slides,
                                              [f'<candidate type="{kind}">{candidate}</candidate>'], prompts.get("C1")))
     if budget is None or whole <= budget:
         parts = [(slides, candidate)]
     else:  # too large for the checker's per-request limit: check it in pieces
-        parts = _check_parts(lecture_name, slides, candidate, kind, budget)
+        parts = _check_parts(llm, lecture_name, slides, candidate, kind)
     claims, retried, model = [], False, None
     for part_slides, part_text in parts:
         part = _claims_piece(llm, lecture_name, part_slides, part_text, kind)
@@ -149,8 +201,7 @@ def claim_check(llm, lecture_name: str, slides: list[dict], candidate: str, kind
         claims += part["claims"]
         retried = retried or part["retried"]
         model = part["model"]
-    unverified = [c for c in claims if c["supporting_ids"] and c["quote"]
-                  and not any(quote_in_slide(c["quote"], by_id[s], include_visual=True) for s in c["supporting_ids"] if s in by_id)]
+    unverified = _unquoted(claims, by_id)
     # extra teaching and "the lecture does not cover X" statements cannot be quoted from a slide: reported, not scored
     counted = [c for c in claims if c["label"] not in ("additional_teaching", "scope_statement") and c not in unverified]
     count = {label: sum(c["label"] == label for c in counted)

@@ -35,6 +35,66 @@ def test_long_candidate_is_split_and_every_request_fits():
     assert all(estimate_tokens(c["system"], c["user"]) <= budget for c in fake.calls)
 
 
+GROQ = {"max_input_tokens": 6000, "tpm": 8000, "max_output_tokens": 4096}
+
+
+def test_sentences_about_the_same_slide_share_one_request():
+    """Before 2026-12-18 only neighbouring sentences were grouped, so going back and forth between
+    slides sent the same slide again and again."""
+    slides = _slides(4)
+    candidate = "\n".join(f"Point {n} [abcdef123456:p{n % 4 + 1}]." for n in range(16))
+    fake = FakeLLM(_respond, name="small-checker")
+    fake.spec.update(GROQ)
+    check = verify.claim_check(fake, "Lecture", slides, candidate, "summary")
+    assert check["ok"] and check["n_claims"] == 16 and check["faithfulness"] == 1.0
+    assert len(fake.calls) <= 4
+    for call in fake.calls:  # every sentence is checked with every slide it cites, in its original order
+        sent = call["user"].split('<candidate type="summary">')[1].split("</candidate>")[0]
+        assert all(f'<slide id="{c}"' in call["user"] for c in inline_citations(sent))
+        numbers = [int(s.split()[1]) for s in sent.split("\n")]
+        assert numbers == sorted(numbers)
+
+
+def test_a_heading_stays_with_the_sentence_it_introduces():
+    text = "## Overview\nFirst [abcdef123456:p1].\n## Details\nSecond [abcdef123456:p2]. Third."
+    assert verify._units(text) == ["## Overview\nFirst [abcdef123456:p1].", "## Details\nSecond [abcdef123456:p2].",
+                                   "Third."]
+
+
+def test_input_and_reserved_reply_fit_the_limit_per_minute():
+    fake = FakeLLM(_respond, name="small-checker")
+    fake.spec.update(GROQ)
+    for n in range(1, verify.MAX_SENTENCES + 1):
+        room = verify.reply_room(fake, n)
+        assert 1200 < room <= 4096
+        # the real token count is up to 18% above the estimate
+        assert verify.input_budget(fake, room) * 1.18 + room <= 8000
+    fake.spec.update({"tpm": 200000})
+    assert verify.reply_room(fake, 3) is None  # no tight limit: the model's normal size
+
+
+def test_only_the_sentence_with_a_wrong_quote_is_asked_again():
+    slides = [{"source_id": "abcdef123456:p1", "page": 1, "text": "Cats sleep a lot. Dogs bark loudly. Fish swim.",
+               "description": "", "visual": ""}]
+    sentences = {"Cats sleep": "Cats sleep a lot", "Dogs bark": "Dogs bark loudly", "Fish swim": "Fish swim"}
+
+    def respond(system, user, schema, images):
+        sent = user.split('<candidate type="summary">')[1].split("</candidate>")[0]
+        first = "word for word, from the slide." not in user
+        return {"claims": [{"claim": name, "cited_ids": ["abcdef123456:p1"], "supporting_ids": ["abcdef123456:p1"],
+                            "label": "supported" if first or name != "Dogs bark" else "partially_supported",
+                            "evidence_type": "text", "quote": "not there" if first and name == "Dogs bark" else quote,
+                            "reason": ""} for name, quote in sentences.items() if name in sent]}
+
+    fake = FakeLLM(respond)
+    candidate = " ".join(f"{name} [abcdef123456:p1]." for name in sentences)
+    check = verify.claim_check(fake, "Lecture", slides, candidate, "summary")
+    again = fake.calls[1]["user"].split('<candidate type="summary">')[1].split("</candidate>")[0]
+    assert len(fake.calls) == 2 and again == "Dogs bark [abcdef123456:p1]."
+    assert check["n_claims"] == 3 and check["unverified_quotes"] == 0 and check["retried"]
+    assert check["counts"]["partially_supported"] == 1  # the second judgement counts, also when it is stricter
+
+
 class RefusesLargeInput(FakeLLM):
     """Like the real client: a request over the input limit is refused before it is sent."""
     def generate(self, system, user, schema=None, max_output_tokens=None, **kwargs):

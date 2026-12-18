@@ -6,11 +6,13 @@
 
 Routes that use AI answer 202 with a job; ask the job route until its state is DONE or FAILED.
 """
+import logging
 import uuid
 from typing import Annotated, Literal
+from urllib.parse import quote
 
 from fastapi import APIRouter, Depends, FastAPI, File, HTTPException, Request, UploadFile, status
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel, Field, StringConstraints, model_validator
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -18,10 +20,11 @@ from sqlalchemy.orm import Session
 from app.core.dependencies import AuthContext, require
 from app.core.models import Role, Website
 from app.database import get_db
-from app.education import ai, jobs, lectures, student
+from app.education import ai, jobs, lectures, sharing, student
 from app.education.models import (ContentType, GeneratedEducationalContent, Lecture, LectureConcept, LectureMaterial,
                                   TutorMode)
 
+logger = logging.getLogger(__name__)
 professor_only = require(Website.CAMPUS, Role.PROFESSOR)
 student_only = require(Website.CAMPUS, Role.STUDENT)
 professor_or_student = require(Website.CAMPUS, Role.PROFESSOR, Role.STUDENT)
@@ -202,7 +205,27 @@ def student_lectures(course_id: uuid.UUID, auth: AuthContext = Depends(student_o
 @student_router.get("/lectures/{lecture_id}")
 def student_lecture(lecture_id: uuid.UUID, auth: AuthContext = Depends(student_only), db: Session = Depends(get_db)):
     lecture, content = student.open_lecture(db, auth.user.user_id, lecture_id)
-    return {**lectures.lecture_view(lecture), "content": [student.published_view(c) for c in content]}
+    return {**lectures.lecture_view(lecture), "files": [student.file_view(m) for m in student.files(db, content)],
+            "content": [student.published_view(c) for c in content]}
+
+
+@student_router.get("/files/{file_id}", response_class=Response)
+def original_file(file_id: uuid.UUID, auth: AuthContext = Depends(student_only), db: Session = Depends(get_db)):
+    """The lecture file, without speaker notes, hidden slides and comments (see sharing.py).
+    A PDF opens in the browser, PPTX and DOCX are downloaded."""
+    material = student.open_file(db, auth.user.user_id, file_id)
+    path = lectures.file_path(material)
+    if not path.is_file():
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "This file is no longer stored")
+    try:
+        data = sharing.student_copy(path)
+    except sharing.NotShareable as error:
+        logger.warning("Lecture file %s cannot be shared: %s", file_id, error)
+        raise HTTPException(status.HTTP_409_CONFLICT, "This file cannot be shared safely. Ask your professor for a PDF.")
+    show = "inline" if material.media_type == "application/pdf" else "attachment"
+    return Response(data, media_type=material.media_type, headers={
+        "Content-Disposition": f"{show}; filename*=UTF-8''{quote(material.file_name, safe='')}",
+        "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff"})
 
 
 @student_router.get("/lectures/{lecture_id}/concepts")

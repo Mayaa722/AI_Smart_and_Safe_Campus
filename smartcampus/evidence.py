@@ -14,8 +14,6 @@ def slide_block(slide: dict, include_description: bool = True) -> str:
              f"<text>{slide.get('text') or '(no extractable text)'}</text>"]
     for table in slide.get("tables", []):
         lines.append(f"<table>\n{table}\n</table>")
-    if slide.get("notes"):
-        lines.append(f"<speaker_notes>{slide['notes']}</speaker_notes>")
     description = slide.get("description") if include_description else None
     if description:
         for table in description.get("tables", []):

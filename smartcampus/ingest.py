@@ -1,8 +1,9 @@
-"""Step 1: PDF / PPTX / DOCX -> one record per page: text, title, tables (Markdown), notes, image.
+"""Step 1: PDF / PPTX / DOCX -> one record per page: text, title, tables (Markdown), image.
 
 PPTX/DOCX are rendered to PDF for page images with LibreOffice (any OS) or, on Windows, with
 installed PowerPoint/Word. Without a converter they are still ingested as text (no images).
-For PPTX, text, tables and notes always come from python-pptx, which is more faithful than PDF text.
+For PPTX, text and tables always come from python-pptx, which is more faithful than PDF text. Speaker notes and
+hidden slides are never read: students cannot see them, so nothing the AI writes may come from them.
 """
 from __future__ import annotations
 
@@ -90,7 +91,7 @@ def _pdf_pages(pdf: Path, doc_id: str, folder: Path, settings: dict) -> list[dic
             pages.append({
                 "page": number, "source_id": f"{doc_id}:p{number}", "doc_id": doc_id,
                 "title": _pdf_title(page), "text": page.get_text("text").strip(),
-                "tables": _pdf_tables(page), "notes": "", "image": str(image),
+                "tables": _pdf_tables(page), "image": str(image),
                 "has_images": bool(page.get_images(full=True)),
                 "n_drawings": _count_drawings(page)})
     return pages
@@ -169,7 +170,10 @@ def _find_soffice() -> str | None:
 def _merge_pptx(source: Path, rendered: list[dict], doc_id: str) -> list[dict]:
     from pptx import Presentation
 
-    slides = Presentation(str(source)).slides
+    # Numbered without the hidden slides, like the copy students open (and like LibreOffice's PDF of the deck).
+    slides = [s for s in Presentation(str(source)).slides if s._element.get("show") not in ("0", "false")]
+    if not slides:
+        raise ValueError("Every slide of this file is hidden.")
     pages = []
     for number, slide in enumerate(slides, 1):
         texts, tables, pictures = [], [], 0
@@ -181,12 +185,11 @@ def _merge_pptx(source: Path, rendered: list[dict], doc_id: str) -> list[dict]:
             if shape.shape_type == 13:  # MSO_SHAPE_TYPE.PICTURE
                 pictures += 1
         title = slide.shapes.title.text_frame.text.strip() if slide.shapes.title is not None else ""
-        notes = slide.notes_slide.notes_text_frame.text.strip() if slide.has_notes_slide else ""
         base = rendered[number - 1] if number - 1 < len(rendered) else {}
         pages.append({
             "page": number, "source_id": f"{doc_id}:p{number}", "doc_id": doc_id,
             "title": title or base.get("title", ""), "text": "\n".join(texts), "tables": tables,
-            "notes": notes, "image": base.get("image"),
+            "image": base.get("image"),
             "has_images": pictures > 0 or base.get("has_images", False),
             "n_drawings": base.get("n_drawings", 0)})
     return pages
@@ -213,7 +216,7 @@ def _docx_pages(source: Path, doc_id: str, max_chars: int = 1500) -> list[dict]:
         if buffer or tables:
             number = len(pages) + 1
             pages.append({"page": number, "source_id": f"{doc_id}:p{number}", "doc_id": doc_id,
-                          "title": title, "text": "\n".join(buffer), "tables": list(tables), "notes": "",
+                          "title": title, "text": "\n".join(buffer), "tables": list(tables),
                           "image": None, "has_images": False, "n_drawings": 0})
             buffer.clear()
             tables.clear()

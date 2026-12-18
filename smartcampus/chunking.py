@@ -79,7 +79,7 @@ def build_chunks(document: dict, settings: dict) -> list[dict]:
                        "embed_text": prefix + embed_text, "bm25_text": prefix + (bm25_text or embed_text)})
 
     for page in document["pages"]:
-        body = "\n".join(t for t in [page.get("text", ""), page.get("notes", "")] if t)
+        body = page.get("text", "")
         visual = description_text(page) if use_desc else ""
         tables = [(t, "") for t in page.get("tables", [])]
         if use_desc:

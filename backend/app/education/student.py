@@ -1,6 +1,7 @@
 """Student side: published content, the tutor and practice quizzes.
 
 - A student reaches only lectures of courses they are enrolled in, and sees only PUBLISHED content.
+- They can open a cleaned copy (sharing.py) of the file that published content was made from, and no other upload.
 - The tutor and practice quizzes open when the lecture has at least one published item, and use the file it
   was made from, never a newer file the professor has not published from.
 - Chats, quizzes and results are private: every query here filters on the student's own id, and no route for
@@ -68,6 +69,25 @@ def open_lecture(db: Session, student_id: uuid.UUID, lecture_id: uuid.UUID) -> t
     return lecture, content
 
 
+def files(db: Session, content: list[Content]) -> list[LectureMaterial]:
+    """The original files the published content was made from. Other uploads of the lecture stay hidden."""
+    return [db.get(LectureMaterial, material_id) for material_id in dict.fromkeys(c.material_id for c in content)]
+
+
+def open_file(db: Session, student_id: uuid.UUID, file_id: uuid.UUID) -> LectureMaterial:
+    material = db.get(LectureMaterial, file_id)
+    if material is None:
+        raise Refused("Unknown file", 404)
+    _, content = open_lecture(db, student_id, material.lecture_id)
+    if material not in files(db, content):
+        raise Refused("Unknown file", 404)
+    return material
+
+
+def file_view(m: LectureMaterial) -> dict:
+    return {"file_id": str(m.material_id), "file_name": m.file_name, "media_type": m.media_type}
+
+
 def lectures(db: Session, student_id: uuid.UUID, course_id: uuid.UUID) -> list[dict]:
     if not _enrolled(db, student_id, course_id):
         raise Refused("Unknown course", 404)
@@ -77,7 +97,7 @@ def lectures(db: Session, student_id: uuid.UUID, course_id: uuid.UUID) -> list[d
 
 def published_view(c: Content) -> dict:
     return {"content_id": str(c.content_id), "content_type": c.content_type, "title": c.body.get("title"),
-            "text": ai.readable(c.body.get("text")), "slides": ai.slides_of(c.citations),
+            "text": ai.readable(c.body.get("text")), "slides": ai.slides_of(c.citations), "file_id": str(c.material_id),
             "uncertainties": [ai.readable(u) for u in c.body.get("uncertainties", [])], "published_at": c.published_at}
 
 
