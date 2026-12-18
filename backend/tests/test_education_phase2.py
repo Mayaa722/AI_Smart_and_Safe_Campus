@@ -142,4 +142,3 @@ def test_student_gets_clean_docx(campus):
     publish(c, c.done(make_content(c, campus.lecture_id))["content_id"])
     text = all_text(open_file(campus.student, mid).content)
     assert "SECRET-" not in text and "النتيجة" in text
-

@@ -71,4 +71,3 @@ def test_pdf_annotation(tmp_path):
         assert "public x+y" in copy[0].get_text()
     data = str(ing.ingest(path, load_settings())["pages"])
     assert "SECRET" not in data and "public x+y" in data
-
