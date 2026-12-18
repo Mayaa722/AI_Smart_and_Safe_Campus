@@ -8,6 +8,10 @@ os.environ["BACKGROUND_JOBS"] = "false"  # tests call the jobs directly
 os.environ["SAFETY_SERVICE_KEY"] = "test-service-key"
 os.environ["EVIDENCE_DIR"] = tempfile.mkdtemp(prefix="campus-test-evidence-")
 os.environ["UPLOAD_DIR"] = tempfile.mkdtemp(prefix="campus-test-uploads-")
+os.environ["EDUCATION_DIR"] = tempfile.mkdtemp(prefix="campus-test-education-")
+# Empty keys: even by mistake, a test can never make a real AI call.
+for key in ("GEMINI_API_KEY", "GROQ_API_KEY", "OPENROUTER_API_KEY", "SEARCH_SERVICE_KEY"):
+    os.environ[key] = ""
 
 import itertools
 from pathlib import Path
@@ -67,7 +71,8 @@ def clean_database(migrated):
     with engine.begin() as connection:
         connection.execute(text(
             'TRUNCATE core."user", core.audit_log, core.auth_session, safety.camera, safety.video_upload, '
-            'safety.incident, safety.alert, safety.alert_delivery, safety.medical_request CASCADE'))
+            'safety.incident, safety.alert, safety.alert_delivery, safety.medical_request, '
+            'education.course CASCADE'))
     service.limiter.clear_all()
     yield
 

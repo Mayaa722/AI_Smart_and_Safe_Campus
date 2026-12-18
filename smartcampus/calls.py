@@ -1,0 +1,44 @@
+"""Counts every real AI request, retries included, and stops at our own daily limit.
+
+The log holds time, provider, model and task only: never a key, a question or an answer.
+"""
+from __future__ import annotations
+
+import json
+import threading
+from datetime import datetime, timedelta, timezone
+
+from .config import RUNS_DIR
+
+LOG = RUNS_DIR / "ai_calls.jsonl"
+_lock = threading.Lock()
+_limit = 0  # 0 = no limit of our own
+
+
+class CallLimitReached(RuntimeError):
+    pass
+
+
+def set_limit(limit: int) -> None:
+    global _limit
+    _limit = limit
+
+
+def recent() -> list[dict]:
+    """Calls of the last 24 hours."""
+    if not LOG.exists():
+        return []
+    start = (datetime.now(timezone.utc) - timedelta(hours=24)).isoformat()
+    rows = [json.loads(line) for line in LOG.read_text(encoding="utf-8").splitlines() if line.strip()]
+    return [r for r in rows if r["time"] >= start]
+
+
+def record(provider: str, model: str, task: str) -> None:
+    """Called just before a request leaves this computer."""
+    with _lock:
+        if _limit and len(recent()) >= _limit:
+            raise CallLimitReached(f"Our own limit of {_limit} AI calls in 24 hours is reached.")
+        LOG.parent.mkdir(parents=True, exist_ok=True)
+        with LOG.open("a", encoding="utf-8") as log:
+            log.write(json.dumps({"time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                                  "provider": provider, "model": model, "task": task}) + "\n")

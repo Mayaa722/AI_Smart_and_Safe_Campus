@@ -5,7 +5,7 @@ One FastAPI backend for two websites:
 - **Website 1 (campus):** Student, Professor, Therapist
 - **Website 2 (safety):** Security, Clinic
 
-So far: project setup, login and roles (step 1), and the Safety module: incidents, campus alerts, clinic requests (step 2A), uploaded videos with the fire/smoke model (step 2B), the live browser camera (step 2C) and EXPERIMENTAL violence detection on uploaded videos (step 2D).
+So far: project setup, login and roles (step 1), the Safety module: incidents, campus alerts, clinic requests (step 2A), uploaded videos with the fire/smoke model (step 2B), the live browser camera (step 2C) and EXPERIMENTAL violence detection on uploaded videos (step 2D). The Education module: lectures, AI summaries and explanations, tutor and practice quizzes.
 
 ## What you need (Windows)
 
@@ -203,6 +203,63 @@ Security can use the browser's camera for live fire and smoke detection. The bro
 3. Set it back to `false` when you finish. When it is off, the page answers 404.
 
 Browsers only allow the camera on `127.0.0.1`, `localhost` or HTTPS, so the online version needs HTTPS.
+
+## Education module (Website 1)
+
+Professors upload a lecture (PDF, PPTX or DOCX), and the AI writes a summary or explains a topic from it. Nothing reaches students until the professor approves and publishes it. Students read published content, ask the tutor and make practice quizzes.
+
+Three parts work together:
+
+| Part | Folder | What it does |
+|---|---|---|
+| Backend | `backend/app/education` | access rules, database, review and publishing, grading |
+| Lecture AI | `smartcampus` | reads slides, writes summaries, explanations, tutor answers and quizzes, checks them |
+| Search service | `search_service` | finds the slides that match a question: bge-m3 + keyword search, then a reranker |
+
+**Settings in `.env`:** `GEMINI_API_KEY`, `GROQ_API_KEY`, `OPENROUTER_API_KEY` (free keys) and `SEARCH_SERVICE_KEY` (any long random text). `AI_DAILY_CALL_LIMIT` is our own stop for real AI calls in 24 hours, retries included. Every real call is logged with its time, provider, model and task in `ai_calls.jsonl` in the `runs` folder of `EDUCATION_DIR`, never with a key or a question.
+
+| Job | Model | Provider |
+|---|---|---|
+| Write, describe slide images, find concepts | gemini-3.5-flash-lite | Gemini |
+| Check facts against the slides | openai/gpt-oss-120b | Groq |
+| Solve quiz questions a second time | nvidia/nemotron-3.5-super-vl:free | OpenRouter |
+
+**One-time setup of the search service.** It has its own Python environment. The two search models (about 4.5 GB) download by themselves the first time it starts. Set `SEARCH_MODELS_DIR` first if they should go to another disk:
+
+```powershell
+$v = "$env:USERPROFILE\.smart_campus\venvs\search_service"
+py -3.12 -m venv $v
+& "$v\Scripts\python.exe" -m pip install --extra-index-url https://download.pytorch.org/whl/cpu -r search_service\requirements.txt
+```
+
+**Run it** in its own PowerShell window while the backend is running. It needs about 5 GB of free memory, or about half with `SEARCH_LOW_MEMORY=true`, which loads the same models in half precision. That is much slower on a laptop: one search took over 2 minutes in our test, so close other programs and use full precision when you can:
+
+```powershell
+cd search_service
+& "$env:USERPROFILE\.smart_campus\venvs\search_service\Scripts\Activate.ps1"
+uvicorn main:app --host 127.0.0.1 --port 8200
+```
+
+**How it works:**
+1. `python -m scripts.seed_demo_users` also creates the course DEMO101 with the demo professor and student in it.
+2. Requests that use AI answer at once with a `job_id`. Ask `GET /education/jobs/{job_id}` until its state is DONE or FAILED. One AI request runs at a time.
+3. The professor uploads a file (`POST /education/professor/lectures/{id}/materials`). When it is READY, they ask for a SUMMARY, or an EXPLANATION of a topic they type. A second AI model checks the text against the slides. Text that fails the check is not saved.
+4. `approve`, then `publish`. `reject` also takes published content back.
+5. The tutor has four modes: DIRECT, HINT, SOCRATIC and PRACTICE. A chat is private to the student, who can delete it.
+6. A practice quiz is sent without its answers. After submitting, the student sees the correct answers and explanations of their own quiz only. Concepts with less than 60% correct answers are shown as weak.
+
+**Known limits:**
+- The extra AI checks are off for practice quizzes (`PRACTICE_AI_CHECKS`) and the tutor (`TUTOR_AI_CHECKS`), because each check uses free calls. A practice question can therefore be wrong.
+- PPTX and DOCX files are read as text only. Images in them are not described yet. PDF images are.
+- Checking facts is slow and uses many calls: Groq's free tier takes small requests only, so a text is checked in pieces, about one per minute. In our test one explanation needed more than 8 checks, and a summary of 4 dense pages needs 12.
+- AI requests are kept in memory. After a backend restart an unfinished request must be started again.
+
+**Tests** use a fake AI and a fake search, so they need no keys, models or internet. The Education tests run with the backend tests. The search service and lecture AI tests run with:
+
+```powershell
+cd search_service
+& "$env:USERPROFILE\.smart_campus\venvs\search_service\Scripts\python.exe" -m pytest
+```
 
 ## Database commands
 

@@ -12,6 +12,9 @@ from app.config import settings
 from app.core.router import campus_router as campus_auth_router
 from app.core.router import safety_router as safety_auth_router
 from app.database import SessionLocal
+from app.education import lectures as education
+from app.education.router import jobs_router, professor_router, student_router
+from app.education.router import register_error_handlers as register_education_errors
 from app.safety import live
 from app.safety import service as safety_service
 from app.safety import uploads
@@ -27,6 +30,11 @@ VIDEO_CLEANUP_EVERY_SECONDS = 3600
 def delete_old_videos() -> None:
     with SessionLocal() as db:
         uploads.delete_old_videos(db)
+
+
+def reset_interrupted_lectures() -> None:
+    with SessionLocal() as db:
+        education.reset_interrupted(db)
 
 
 async def background_jobs() -> None:
@@ -50,6 +58,8 @@ async def background_jobs() -> None:
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     live.set_loop(asyncio.get_running_loop())
+    if settings.background_jobs:
+        await run_in_threadpool(reset_interrupted_lectures)
     task = asyncio.create_task(background_jobs()) if settings.background_jobs else None
     yield
     if task:
@@ -59,7 +69,7 @@ async def lifespan(app: FastAPI):
     live.set_loop(None)
 
 
-app = FastAPI(title="AI Smart & Safe Campus API", version="0.3.0", lifespan=lifespan)
+app = FastAPI(title="AI Smart & Safe Campus API", version="0.4.0", lifespan=lifespan)
 
 app.include_router(campus_auth_router)
 app.include_router(safety_auth_router)
@@ -69,8 +79,12 @@ app.include_router(campus_alerts_router)
 app.include_router(live.ws_router)
 app.include_router(camera_router)
 app.include_router(dev_router)
+app.include_router(professor_router)
+app.include_router(student_router)
+app.include_router(jobs_router)
 register_error_handlers(app)
-# Later steps add: education and wellbeing routers.
+register_education_errors(app)
+# A later step adds the wellbeing routers.
 
 
 @app.get("/health", tags=["health"])

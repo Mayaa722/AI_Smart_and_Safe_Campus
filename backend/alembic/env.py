@@ -5,6 +5,7 @@ from alembic import context
 from sqlalchemy import create_engine
 
 import app.core.models  # noqa: F401  (registers the core tables)
+import app.education.models  # noqa: F401  (registers the education tables)
 import app.safety.models  # noqa: F401  (registers the safety tables)
 from app.config import settings
 from app.database import Base
@@ -13,8 +14,8 @@ config = context.config
 if config.config_file_name:
     fileConfig(config.config_file_name, disable_existing_loggers=False)
 
-# Our tables live in schemas: core and safety now; education and wellbeing later.
-MANAGED_SCHEMAS = {"core", "safety"}
+# Our tables live in schemas: core, safety and education now; wellbeing later.
+MANAGED_SCHEMAS = {"core", "safety", "education"}
 
 
 def include_object(obj, name, type_, reflected, compare_to):

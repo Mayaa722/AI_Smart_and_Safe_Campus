@@ -71,6 +71,18 @@ class Settings(BaseSettings):
     live_service_timeout_seconds: float = 10
     dev_test_page: bool = False  # /dev/live-camera, never on in production
 
+    # ---- Education module ----
+    # Uploaded lectures, processed slides, the AI answer cache and the AI call log: outside the project.
+    education_dir: Path = Path.home() / ".smart_campus" / "education"
+    lecture_max_mb: int = Field(default=100, gt=0, le=100)
+    search_service_url: str = "http://127.0.0.1:8200"
+    search_service_key: str = ""
+    ai_daily_call_limit: int = Field(default=200, ge=0)  # our own stop, retries included; 0 = no limit
+    # Extra AI checks. Always on for content a professor publishes. About 3 more calls per quiz question.
+    practice_ai_checks: bool = False
+    tutor_ai_checks: bool = False
+    weak_concept_below: float = Field(default=0.6, ge=0, le=1)  # share of correct practice answers
+
     # Demo users (seed script only)
     demo_password_student: str = ""
     demo_password_professor: str = ""
