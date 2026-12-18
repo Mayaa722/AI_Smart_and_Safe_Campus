@@ -49,8 +49,16 @@ class HashEmbedder:
         return vectors / np.where(norms == 0, 1, norms)
 
 
-def _options() -> dict:
+def _options(role: str) -> dict:
     """SMARTCAMPUS_LOW_MEMORY=1: the same models in half precision, which needs about half the memory."""
+    device = os.getenv("SMARTCAMPUS_" + role, "cpu")
+    if device in ("cuda16", "cuda32"):
+        import torch
+        if not torch.cuda.is_available():
+            raise RuntimeError("CUDA unavailable. Select cpu for this model.")
+        return {"device": "cuda", "model_kwargs": {"dtype": "float16" if device == "cuda16" else "float32"}}
+    if device != "cpu":
+        raise ValueError("Unknown model device")
     low = os.environ.get("SMARTCAMPUS_LOW_MEMORY") == "1"
     return {"device": "cpu", "model_kwargs": {"dtype": "bfloat16"}} if low else {"device": "cpu"}
 
@@ -59,7 +67,7 @@ class STEmbedder:
     def __init__(self, model_name: str):
         from sentence_transformers import SentenceTransformer
         self.name = model_name
-        self.model = SentenceTransformer(model_name, **_options())
+        self.model = SentenceTransformer(model_name, **_options("EMBED"))
 
     def encode(self, texts: list[str]) -> np.ndarray:
         return np.asarray(self.model.encode(texts, batch_size=16, normalize_embeddings=True, show_progress_bar=False))
@@ -73,12 +81,12 @@ def embedder(model_name: str):
 @lru_cache(maxsize=2)
 def reranker(model_name: str):
     from sentence_transformers import CrossEncoder
-    return CrossEncoder(model_name, **_options())
+    return CrossEncoder(model_name, **_options("RANK"))
 
 
 def index_key(document: dict, settings: dict) -> str:
     r = settings["retrieval"]
-    relevant = {"format": 2, "name": document.get("name"),
+    relevant = {"format": 2, "device": os.getenv("SMARTCAMPUS_EMBED", "cpu"), "name": document.get("name"),
                 "revision": settings.get("embedding_revision"),
                 "precision": os.getenv("SMARTCAMPUS_LOW_MEMORY", "0"), "embedding": settings["embedding_model"], "chunk_chars": settings["chunk_chars"],
                 "profile": settings.get("subject_profile"), "overlap": settings.get("chunk_overlap"),
@@ -107,6 +115,14 @@ class LectureIndex:
         self.bm25 = BM25([c["bm25_text"] for c in self.chunks])
         self._collection = None
 
+        self._client = None
+
+    def close(self):
+        self._collection = None
+        if self._client is not None:
+            self._client.close()
+            self._client = None
+
     @property
     def collection(self):
         if self._collection is None:
@@ -114,6 +130,7 @@ class LectureIndex:
             from chromadb.config import Settings
             client = chromadb.PersistentClient(path=str(self.folder / "chroma"),
                                                settings=Settings(anonymized_telemetry=False))
+            self._client = client
             collection = client.get_or_create_collection("chunks", metadata={"hnsw:space": "cosine"})
             if collection.count() != len(self.chunks):
                 if collection.count():

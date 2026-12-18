@@ -1,4 +1,5 @@
 """Settings of the search service, read from the .env file in the project root."""
+from typing import Literal
 from pathlib import Path
 from pydantic import Field
 
@@ -20,6 +21,10 @@ class Settings(BaseSettings):
     # Loads the same models in half precision: about 2.5 GB of memory instead of 5, but much slower.
     search_low_memory: bool = False
     search_assets_dir: Path | None = None
+    search_embed: Literal["cpu", "cuda16", "cuda32"] = "cpu"
+    search_rank: Literal["cpu", "cuda16", "cuda32"] = "cpu"
+    search_documents: int = Field(3, ge=1, le=32)
+    search_depth: int = Field(30, ge=1, le=100)
     search_threads: int = Field(0, ge=0, le=128)
     search_rerank_batch: int = Field(0, ge=0, le=64)
     search_result_cache_size: int = Field(0, ge=0, le=128)

@@ -36,7 +36,10 @@ def lecture_dir(doc_id: str) -> Path:
 
 
 def load_document(doc_id: str) -> dict:
-    return json.loads((lecture_dir(doc_id) / "document.json").read_text(encoding="utf-8"))
+    doc = json.loads((lecture_dir(doc_id) / "document.json").read_text(encoding="utf-8"))
+    if doc.get("render_policy") != 3:
+        raise FileNotFoundError("Reprocess lecture to use the current visibility policy")
+    return doc
 
 
 def ingest(path: str | Path, settings: dict, name: str | None = None) -> dict:
@@ -55,11 +58,16 @@ def ingest(path: str | Path, settings: dict, name: str | None = None) -> dict:
         previous = json.loads(manifest.read_text(encoding="utf-8"))
         if previous.get("sha256") != sha:
             raise ValueError("Document fingerprint conflict")
-        if previous.get("render_policy") == 2:
+        if previous.get("render_policy") == 3:
             return previous
     (folder / "pages").mkdir(parents=True, exist_ok=True)
-    source = folder / f"source{suffix}"
-    source.write_bytes(data)
+    from .visible import student_copy, NotShareable
+    try:
+        safe = student_copy(path)
+    except NotShareable as error:
+        raise ValueError("Upload a clean document without hidden data, revisions or embedded objects.") from error
+    source = folder / f"visible-v3{suffix}"
+    source.write_bytes(safe)
 
     warnings: list[str] = []
     pdf = source if suffix == ".pdf" else _convert_to_pdf(source, folder, warnings)
@@ -75,7 +83,7 @@ def ingest(path: str | Path, settings: dict, name: str | None = None) -> dict:
     for page in pages:
         page["garbled"] = looks_garbled(page["text"])
 
-    document = {"render_policy": 2, "doc_id": doc_id, "sha256": sha, "name": name or path.name, "type": suffix[1:],
+    document = {"render_policy": 3, "doc_id": doc_id, "sha256": sha, "name": name or path.name, "type": suffix[1:],
                 "page_count": len(pages), "has_images": any(p["image"] for p in pages),
                 "warnings": warnings, "pages": pages}
     manifest.write_text(json.dumps(document, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -132,7 +140,7 @@ def _count_drawings(page) -> int:
 
 # ---------- Office conversion ----------
 def _convert_to_pdf(source: Path, folder: Path, warnings: list[str]) -> Path | None:
-    target = folder / "rendered.pdf"
+    target = folder / "rendered-v3.pdf"
     if target.exists():
         return target
     office = _find_soffice()
@@ -178,6 +186,8 @@ def _merge_pptx(source: Path, rendered: list[dict], doc_id: str) -> list[dict]:
     slides = [s for s in Presentation(str(source)).slides if s._element.get("show") not in ("0", "false")]
     if not slides:
         raise ValueError("Every slide of this file is hidden.")
+    if rendered and len(rendered) != len(slides):
+        raise ValueError("Rendered page count does not match visible slides")
     pages = []
     for number, slide in enumerate(slides, 1):
         texts, tables, pictures = [], [], 0

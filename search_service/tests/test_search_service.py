@@ -109,3 +109,36 @@ def test_does_not_start_without_a_key(monkeypatch):
     monkeypatch.setattr(main.settings, "search_service_key", "")
     with pytest.raises(SystemExit, match="SEARCH_SERVICE_KEY"):
         asyncio.run(main.lifespan(main.app).__aenter__())
+
+def test_bounded_retention_and_restore(client,monkeypatch):
+    monkeypatch.setattr(main.settings, "search_documents", 2)
+    engine = client.app.state.engine
+    names = [f"{n:012x}" for n in range(7)]
+    for n, name in enumerate(names):
+        assert index(client, name).status_code == 200
+        if not n:
+            original = engine.retrievers[name]
+        assert len(engine.retrievers) == min(n+1, 2)
+        assert find(client, "UDP connectionless", doc_id=name).json()["selected"][0]["source_id"] == name + ":p3"
+    assert original.index._client is None and original.index._collection is None
+    assert find(client, "TCP guarantees", doc_id=names[0]).json()["selected"][0]["source_id"] == names[0] + ":p2"
+    assert list(engine.retrievers) == [names[-1],names[0]]
+
+
+
+
+def test_failed_reindex_keeps_readable_manifest(client, monkeypatch):
+    index(client)
+    folder = main.lecture_dir(DOC)
+    target = folder / "document.json"
+    original = target.read_bytes()
+    old = client.app.state.engine.retrievers[DOC]
+    def broken(*args, **kwargs):
+        raise OSError("test")
+    monkeypatch.setattr(type(target), "replace", broken)
+    with pytest.raises(OSError):
+        index(client)
+    assert target.read_bytes() == original
+    assert client.app.state.engine.retrievers[DOC] is old
+    assert not (folder / "document.json.tmp").exists()
+    assert find(client, "TCP guarantees").json()["selected"][0]["source_id"] == DOC + ":p2"

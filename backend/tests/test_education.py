@@ -384,7 +384,10 @@ def test_the_student_opens_the_original_file(campus):
     assert set(file) == {"file_id", "file_name", "media_type"}  # not where it is stored
     assert file["file_name"] == "محاضرة 3.pdf" and body["content"][0]["file_id"] == file["file_id"]
     response = open_file(campus.student, file["file_id"])
-    assert response.content == data and response.headers["content-type"] == "application/pdf"
+    import pymupdf
+    with pymupdf.open(stream=response.content, filetype="pdf") as received, pymupdf.open(stream=data, filetype="pdf") as source:
+        assert [p.get_text() for p in received] == [p.get_text() for p in source]
+    assert response.headers["content-type"] == "application/pdf"
     assert response.headers["content-disposition"].startswith("inline")
     assert "no-store" in response.headers["cache-control"] and response.headers["x-content-type-options"] == "nosniff"
 
