@@ -1,3 +1,9 @@
+# Current educational benchmark (Version 2)
+
+Start with [BenchmarkV2](BenchmarkV2/README.md) for the current three-writer comparison. The instructions below describe the earlier project only.
+
+---
+
 # SmartCampus educational AI - team handoff
 
 This handoff is on the **Abdullah** branch. To download the correct version:
