@@ -760,3 +760,12 @@ def test_attempts_are_stored_with_the_quiz_version(quiz, db):
     assert (attempt.status, attempt.quiz_version) == ("SUBMITTED", 1)
     stored = db.get(Quiz, uuid.UUID(quiz.quiz_id))
     assert (stored.mode, stored.status, stored.frozen) == ("SELF_PRACTICE", "READY", True)
+
+
+def test_new_upload_blocks_stale_publication(ready):
+    prof = ready.professor
+    cid = prof.done(make_content(prof, ready.lecture_id))["content_id"]
+    prof.post(f"{PROF}/content/{cid}/approve")
+    prof.done(upload(prof, ready.lecture_id, pdf_bytes(SLIDES), "new.pdf"))
+    prof.post(f"{PROF}/content/{cid}/publish", code=409)
+    assert prof.get(f"{PROF}/content/{cid}")["status"] == "APPROVED"

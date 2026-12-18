@@ -110,3 +110,17 @@ def test_a_pdf_is_sent_as_it_is(tmp_path):
     path = tmp_path / "a.pdf"
     path.write_bytes(b"%PDF-1.7 test")
     assert student_copy(path) == b"%PDF-1.7 test"
+
+
+@pytest.mark.parametrize("ext", [".pptx", ".docx"])
+def test_remove_office_metadata(tmp_path, ext):
+    path = tmp_path / ("demo"+ext)
+    if ext == ".pptx":
+        doc = pptx.Presentation()
+        doc.slides.add_slide(doc.slide_layouts[1])
+    else:
+        doc = docx.Document()
+    doc.core_properties.author = "PRIVATE-AUTHOR"
+    doc.save(path)
+    assert "PRIVATE-AUTHOR" in all_text(path.read_bytes())
+    assert "PRIVATE-AUTHOR" not in all_text(student_copy(path))

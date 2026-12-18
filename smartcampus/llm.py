@@ -196,6 +196,7 @@ class LLMClient:
             user = user + "\n\nReturn JSON matching this JSON Schema:\n" + json.dumps(schema)
         image_hashes = [(sid, hashlib.sha256(Path(p).read_bytes()).hexdigest()) for sid, p in images]
         key_fields = {
+            "endpoint": self.spec.get("base_url"), "revision": self.spec.get("revision"),
             "model": self.spec["model"], "provider": self.spec["provider"], "system": system,
             "user": user, "schema": schema, "images": image_hashes, "temperature": temperature,
             "max_out": max_out, "schema_mode": self.spec.get("schema_mode")}
@@ -233,6 +234,7 @@ class LLMClient:
                     text, finish, usage = self._gemini(api_key, system, user, schema, images, temperature, max_out)
                 else:
                     text, finish, usage = self._openai(api_key, system, user, schema, images, temperature, max_out)
+                calls.record_usage(self.spec, usage, task)
                 result.text, result.finish_reason, result.usage, result.error = text, finish, usage, None
                 break
             except _FormatError as exc:  # provider rejected malformed JSON: retry once only

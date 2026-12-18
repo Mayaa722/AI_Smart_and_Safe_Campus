@@ -156,12 +156,23 @@ def ask(db: Session, student_id: uuid.UUID, session_id: uuid.UUID, text: str, at
                       lambda progress: _ask(session_id, material_id, text, attempt_id, question_id, progress))
 
 
+def _current_access(db, student_id, material):
+    _, published_items = open_lecture(db, student_id, material.lecture_id)
+    if not any(c.material_id == material.material_id for c in published_items):
+        raise Refused("This file is no longer published", 404)
+
+
 def _ask(session_id, material_id, text, attempt_id, question_id, progress) -> dict:
     asked_at = now()
     with SessionLocal() as db:
         session = db.get(TutorSession, session_id)
+        if session is None:
+            raise Refused("Unknown chat", 404)
         material = db.get(LectureMaterial, material_id)
+        _current_access(db, session.student_id, material)
         lecture = ai.open_lecture(doc_id(material), material.file_name)
+        lecture.private_request = True
+        lecture.feature = "tutor"
         mode = session.mode.lower()
         chat = _question_context(db, attempt_id, question_id) if question_id else ExplanationSession()
         chat.history = [{"role": m.sender.lower(), "content": m.text, "mode": mode} for m in messages(db, session_id)]
@@ -204,17 +215,34 @@ def new_quiz(db: Session, student_id: uuid.UUID, lecture_id: uuid.UUID, question
                       lambda progress: _new_quiz(student_id, material_id, questions, topic, progress))
 
 
+def _quiz_concepts(concepts, document_id):
+    # Definitions are stored only once, from the first file to introduce the concept.
+    prefix = document_id + ":p"
+    result = []
+    for concept in concepts:
+        citations = [s for s in concept.citations if s.startswith(prefix)]
+        if citations:
+            result.append({"id": f"c{len(result)+1}", "name": concept.name,
+                           "definition": concept.definition if concept.citations[0].startswith(prefix) else "",
+                           "slide_ids": citations})
+    return result
+
+
 def _new_quiz(student_id, material_id, count: int, topic: str | None, progress) -> dict:
     with SessionLocal() as db:
         material = db.get(LectureMaterial, material_id)
         lecture = ai.open_lecture(doc_id(material), material.file_name)
+        lecture.private_request = True
+        lecture.feature = "practice"
+        _current_access(db, student_id, material)
         concepts = list(db.scalars(select(LectureConcept).where(LectureConcept.lecture_id == material.lecture_id)
                                    .order_by(LectureConcept.name)))
-        lecture.concepts = [{"id": f"c{n}", "name": c.name, "definition": c.definition, "slide_ids": c.citations}
-                            for n, c in enumerate(concepts, 1)]
+        lecture.concepts = _quiz_concepts(concepts, lecture.doc_id)
+        included = {c["name"] for c in lecture.concepts}
+        concepts = [c for c in concepts if c.name in included]
         lecture.avoid_questions = list(db.scalars(
             select(QuizQuestion.prompt).join(Quiz).where(
-                Quiz.created_by == student_id, Quiz.lecture_id == material.lecture_id,
+                Quiz.created_by == student_id, Quiz.material_id == material_id,
                 Quiz.mode == QuizMode.SELF_PRACTICE.value)
             .order_by(Quiz.created_at.desc(), QuizQuestion.position).limit(AVOID_LAST)))
         progress("Writing questions from the slides")
@@ -302,6 +330,7 @@ def my_quizzes(db: Session, student_id: uuid.UUID, lecture_id: uuid.UUID) -> lis
 
 def start_attempt(db: Session, student_id: uuid.UUID, quiz_id: uuid.UUID) -> QuizAttempt:
     quiz = my_quiz(db, student_id, quiz_id)
+    db.get(Quiz, quiz_id, with_for_update=True)
     attempt = db.scalar(select(QuizAttempt).where(
         QuizAttempt.quiz_id == quiz_id, QuizAttempt.student_id == student_id,
         QuizAttempt.status == AttemptStatus.IN_PROGRESS.value).limit(1))

@@ -69,7 +69,14 @@ class Lecture:
     def llm(self, role: str):
         if role in self._llms:
             return self._llms[role]
-        models = self.settings["models"]
+        overrides = self.settings.get("feature_models", {}).get(getattr(self, "feature", ""), {})
+        models = {**self.settings["models"], **overrides}
+        if getattr(self, "private_request", False):
+            from .llm import LLMClient
+            private = LLMClient(models[role], cache=False)
+            fallback = models.get(f"{role}_fallback")
+            self._llms[role] = FallbackLLM(private, LLMClient(fallback, cache=False)) if fallback else private
+            return self._llms[role]
         if models.get(f"{role}_fallback"):  # used only when the main model's daily limit is reached
             return FallbackLLM(client(models[role]), client(models[f"{role}_fallback"]))
         return client(models[role])

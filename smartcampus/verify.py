@@ -230,9 +230,9 @@ def claim_findings(check: dict) -> list[dict]:
 
 
 def claims_unscored(check: dict) -> bool:
-    """The check ran but no claim could be counted (all extra teaching, or no quote found on its slide):
-    there is nothing to score, so the output must not count as verified."""
-    return bool(check.get("ok")) and check.get("faithfulness") is None
+    """Block verification when evidence is missing or any quote is still unresolved."""
+    return bool(check.get("ok")) and (
+        check.get("faithfulness") is None or bool(check.get("unverified_quotes")))
 
 
 def claims_flagged(check: dict, threshold: float) -> bool:

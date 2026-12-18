@@ -32,6 +32,7 @@
   "max_images": 4,
   "prompt_version": "A",
   "temperature": 0.0,
+  "feature_models": {"summary": {}, "explanation": {}, "practice": {}, "tutor": {}},
   "models": {
     "generator": "gemini-3.5-flash-lite",
     "describer": "gemini-3.5-flash-lite",

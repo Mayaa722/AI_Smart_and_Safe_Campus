@@ -52,7 +52,11 @@ def ingest(path: str | Path, settings: dict, name: str | None = None) -> dict:
     folder = lecture_dir(doc_id)
     manifest = folder / "document.json"
     if manifest.exists():
-        return json.loads(manifest.read_text(encoding="utf-8"))
+        previous = json.loads(manifest.read_text(encoding="utf-8"))
+        if previous.get("sha256") != sha:
+            raise ValueError("Document fingerprint conflict")
+        if previous.get("render_policy") == 2:
+            return previous
     (folder / "pages").mkdir(parents=True, exist_ok=True)
     source = folder / f"source{suffix}"
     source.write_bytes(data)
@@ -71,7 +75,7 @@ def ingest(path: str | Path, settings: dict, name: str | None = None) -> dict:
     for page in pages:
         page["garbled"] = looks_garbled(page["text"])
 
-    document = {"doc_id": doc_id, "sha256": sha, "name": name or path.name, "type": suffix[1:],
+    document = {"render_policy": 2, "doc_id": doc_id, "sha256": sha, "name": name or path.name, "type": suffix[1:],
                 "page_count": len(pages), "has_images": any(p["image"] for p in pages),
                 "warnings": warnings, "pages": pages}
     manifest.write_text(json.dumps(document, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -87,7 +91,7 @@ def _pdf_pages(pdf: Path, doc_id: str, folder: Path, settings: dict) -> list[dic
         for number, page in enumerate(doc, 1):
             scale = min(settings["render_dpi"] / 72, settings["render_max_px"] / max(page.rect.width, page.rect.height))
             image = folder / "pages" / f"p{number:04}.png"
-            page.get_pixmap(matrix=fitz.Matrix(scale, scale), alpha=False).save(image)
+            page.get_pixmap(matrix=fitz.Matrix(scale, scale), alpha=False, annots=False).save(image)
             pages.append({
                 "page": number, "source_id": f"{doc_id}:p{number}", "doc_id": doc_id,
                 "title": _pdf_title(page), "text": page.get_text("text").strip(),

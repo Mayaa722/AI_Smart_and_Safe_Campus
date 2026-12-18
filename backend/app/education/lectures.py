@@ -153,6 +153,8 @@ def save_file(db: Session, professor_id: uuid.UUID, lecture_id: uuid.UUID, file:
     material = LectureMaterial(material_id=material_id, lecture_id=lecture_id, uploaded_by=professor_id,
                                file_name=original[-255:], media_type=media_type, size_bytes=size, storage_uri=stored,
                                status=M.UPLOADED.value)
+    db.get(Lecture, lecture_id, with_for_update=True)
+    material.uploaded_at = now()
     db.add(material)
     audit(db, "MATERIAL_UPLOADED", professor_id, "lecture_material", material_id, {"size_bytes": size})
     db.commit()
@@ -229,9 +231,9 @@ def reset_interrupted(db: Session) -> None:
 # ---------- AI content ----------
 
 def newest_ready(db: Session, lecture_id: uuid.UUID) -> LectureMaterial | None:
-    return db.scalar(select(LectureMaterial).where(
-        LectureMaterial.lecture_id == lecture_id, LectureMaterial.status == M.READY.value)
-        .order_by(LectureMaterial.uploaded_at.desc()).limit(1))
+    latest = db.scalar(select(LectureMaterial).where(LectureMaterial.lecture_id == lecture_id)
+        .order_by(LectureMaterial.uploaded_at.desc(), LectureMaterial.material_id.desc()).limit(1))
+    return latest if latest is not None and latest.status == M.READY.value else None
 
 
 def generate(db: Session, professor_id: uuid.UUID, lecture_id: uuid.UUID, content_type: ContentType,
@@ -263,7 +265,11 @@ def _write(lecture, content_type: ContentType, topic: str | None) -> tuple[dict,
 def _generate(professor_id, material_id, content_type: ContentType, topic: str | None, progress) -> dict:
     with SessionLocal() as db:
         material = db.get(LectureMaterial, material_id)
+        my_lecture(db, professor_id, material.lecture_id)
+        if newest_ready(db, material.lecture_id) is not material:
+            raise Refused("The upload changed while waiting. Please select the latest ready file.")
         lecture = ai.open_lecture(doc_id(material), material.file_name)
+        lecture.feature = content_type.value.lower()
         progress("Writing and checking")
         record, output, body, error = _write(lecture, content_type, topic)
         if output is None:
@@ -305,6 +311,11 @@ def review(db: Session, professor_id: uuid.UUID, content_id: uuid.UUID, action: 
     allowed, new = REVIEW[action]
     if C(content.status) not in allowed:
         raise Refused(f"Cannot {action} content that is {content.status}")
+    if new in (C.APPROVED, C.PUBLISHED):
+        db.get(Lecture, content.lecture_id, with_for_update=True)
+        latest = newest_ready(db, content.lecture_id)
+        if latest is None or latest.material_id != content.material_id:
+            raise Refused("A newer upload exists or this file is not ready. Review the latest file first.")
     old, content.status = content.status, new.value
     content.reviewed_by, content.reviewed_at = professor_id, now()
     if new == C.PUBLISHED:

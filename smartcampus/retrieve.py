@@ -2,6 +2,10 @@
 -> admin filter -> evidence gate. Every switch is in settings.retrieval so ablations are config-only."""
 from __future__ import annotations
 
+from collections import OrderedDict
+from copy import deepcopy
+import hashlib
+import json
 import math
 import re
 import time
@@ -24,10 +28,28 @@ class Retriever:
     def __init__(self, document: dict, settings: dict, index: LectureIndex | None = None):
         self.document, self.settings = document, settings
         self.r = settings["retrieval"]
+        self._hits = OrderedDict()
         self.index = index or LectureIndex(document, settings)
         self.pages = {p["source_id"]: p for p in document["pages"]}
 
     def search(self, query: str, top_k: int | None = None) -> dict:
+        # The service serializes queries and replaces this retriever on reindex.
+        limit = self.r.get("result_cache_size", 0)
+        if not limit:
+            return self._search(query, top_k)
+        start = time.perf_counter()
+        key = hashlib.sha256(json.dumps([query, top_k, self.settings, self.index.key],
+                                        sort_keys=True).encode()).digest()
+        if key in self._hits:
+            self._hits.move_to_end(key)
+            return dict(deepcopy(self._hits[key]), query=query, seconds=round(time.perf_counter()-start, 6))
+        result = self._search(query, top_k)
+        self._hits[key] = deepcopy({k: v for k, v in result.items() if k != "query"})
+        while len(self._hits) > limit:
+            self._hits.popitem(last=False)
+        return result
+
+    def _search(self, query: str, top_k: int | None = None) -> dict:
         start = time.perf_counter()
         r, top_k = self.r, top_k or self.r["top_k"]
         n = r.get("candidates", 30)
@@ -40,7 +62,9 @@ class Retriever:
         rerank_score: dict[str, float] = {}
         if r.get("use_reranker", True) and candidates:
             model = reranker(self.settings["reranker_model"])
-            raw = model.predict([(query, self.index.by_id[c]["embed_text"]) for c in candidates])
+            pairs = [(query, self.index.by_id[c]["embed_text"]) for c in candidates]
+            batch = r.get("rerank_batch_size")
+            raw = model.predict(pairs, batch_size=batch) if batch else model.predict(pairs)
             rerank_score = {c: _prob(float(s)) for c, s in zip(candidates, raw)}
             candidates = sorted(candidates, key=lambda c: -rerank_score[c])
 

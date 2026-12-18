@@ -42,3 +42,28 @@ def record(provider: str, model: str, task: str) -> None:
         with LOG.open("a", encoding="utf-8") as log:
             log.write(json.dumps({"time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                                   "provider": provider, "model": model, "task": task}) + "\n")
+
+
+def usage_row(spec, usage, task):
+    """USD estimate for standard uncached billing. Unknown prices stay null."""
+    inp = usage.get("promptTokenCount", usage.get("prompt_tokens"))
+    out = usage.get("completion_tokens")
+    if "candidatesTokenCount" in usage:
+        out = usage["candidatesTokenCount"] + (usage.get("thoughtsTokenCount") or 0)
+    rates = spec.get("usd_per_million")
+    cost = None
+    if rates and type(inp) is int and type(out) is int:
+        cost = round((rates[0]*inp + rates[1]*out)/1_000_000, 10)
+    return {"time": datetime.now(timezone.utc).isoformat(), "model": spec["model"],
+            "provider": spec["provider"], "task": task, "input": inp, "output": out, "usd_estimate": cost}
+
+
+def record_usage(spec, usage, task):
+    # Accounting errors must not trigger another billable request.
+    import warnings
+    try:
+        row = usage_row(spec, usage or {}, task)
+        with _lock, LOG.with_name("ai_usage.jsonl").open("a", encoding="utf8") as log:
+            log.write(json.dumps(row) + "\n")
+    except (OSError, KeyError, ValueError, TypeError, IndexError, AttributeError):
+        warnings.warn("AI usage unavailable for this call", RuntimeWarning)

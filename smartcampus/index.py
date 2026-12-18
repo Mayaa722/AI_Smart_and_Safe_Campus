@@ -78,12 +78,15 @@ def reranker(model_name: str):
 
 def index_key(document: dict, settings: dict) -> str:
     r = settings["retrieval"]
-    relevant = {"embedding": settings["embedding_model"], "chunk_chars": settings["chunk_chars"],
+    relevant = {"format": 2, "name": document.get("name"),
+                "revision": settings.get("embedding_revision"),
+                "precision": os.getenv("SMARTCAMPUS_LOW_MEMORY", "0"), "embedding": settings["embedding_model"], "chunk_chars": settings["chunk_chars"],
                 "profile": settings.get("subject_profile"), "overlap": settings.get("chunk_overlap"),
                 "chunking": r.get("chunking"), "descriptions": r.get("use_descriptions"),
                 "header": r.get("use_context_header"),
                 "pages": hashlib.sha256(json.dumps([[p.get("text"), p.get("description"), p.get("section"),
-                                                     p.get("tables")] for p in document["pages"]],
+                                                     p.get("tables"), p.get("title"), p.get("source_id"),
+                                                     p.get("page"), p.get("slide_type")] for p in document["pages"]],
                                                    sort_keys=True).encode()).hexdigest()}
     return hashlib.sha256(json.dumps(relevant, sort_keys=True).encode()).hexdigest()[:16]
 

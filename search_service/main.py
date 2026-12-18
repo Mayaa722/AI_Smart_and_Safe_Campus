@@ -40,6 +40,20 @@ class Engine:
 
     def __init__(self, search_settings: dict | None = None):
         self.settings = search_settings or load_settings()
+        if search_settings is None:
+            if settings.search_assets_dir:
+                for role in ("embedding", "reranker"):
+                    folder = (settings.search_assets_dir / role).resolve(strict=True)
+                    self.settings[role + "_model"] = str(folder)
+                    revision = folder / "revision.txt"
+                    if revision.exists():
+                        self.settings[role + "_revision"] = revision.read_text().strip()
+            self.settings["retrieval"].update(
+                result_cache_size=settings.search_result_cache_size,
+                rerank_batch_size=settings.search_rerank_batch)
+            if settings.search_threads:
+                import torch
+                torch.set_num_threads(settings.search_threads)
         self.retrievers: dict[str, Retriever] = {}
         self.lock = threading.Lock()
 

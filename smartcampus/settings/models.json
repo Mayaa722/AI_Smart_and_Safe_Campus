@@ -1,6 +1,7 @@
 {
   "_note": "Model IDs and free-tier limits change often. Check each provider's limits page for YOUR account and edit rpm/rpd/tpm before running. Limits here are deliberately conservative.",
   "gemini-3.5-flash-lite": {
+    "usd_per_million": [0.30, 2.50],
     "provider": "gemini",
     "model": "gemini-3.5-flash-lite",
     "key_env": "GEMINI_API_KEY",
@@ -13,6 +14,7 @@
     "max_output_tokens": 4096
   },
   "groq-gpt-oss-120b": {
+    "usd_per_million": [0.15, 0.60],
     "provider": "openai_compat",
     "model": "openai/gpt-oss-120b",
     "key_env": "GROQ_API_KEY",

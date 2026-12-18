@@ -16,8 +16,8 @@ import pptx
 
 R = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
 # Parts that hold notes, comments, or traces of them: old versions of slides, slide titles, a picture of slide 1.
-PRIVATE = re.compile(r"(notesSlide|comment|people|persons?|changesInfo|revisionInfo|extended-properties|thumbnail)", re.I)
-PRIVATE_FILE = re.compile(r"(notesSlides/|comment|people\.xml|persons?/|changesInfo|revisionInfo|docProps/app|thumbnail)", re.I)
+PRIVATE = re.compile(r"(notesSlide|comment|people|persons?|changesInfo|revisionInfo|extended-properties|core-properties|custom-properties|thumbnail)", re.I)
+PRIVATE_FILE = re.compile(r"(notesSlides/|comment|people\.xml|persons?/|changesInfo|revisionInfo|docProps/(app|core|custom)\.xml|thumbnail)", re.I)
 COMMENT_MARKS = ("commentRangeStart", "commentRangeEnd", "commentReference")
 
 
