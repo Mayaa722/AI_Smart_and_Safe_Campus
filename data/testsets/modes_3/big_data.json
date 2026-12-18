@@ -1,0 +1,45 @@
+{
+ "lecture_file": "big data for testing.pdf",
+ "lecture_name": "Module 4: Advanced Analytics, Theory and Methods",
+ "subject": "stem",
+ "review_status": "reviewed by Maya (Draft Review page)",
+ "subset": "modes_3: one hint, one socratic (student attempt with a mistake) and one practice request per lecture; based on reviewed questions not in m2_10; no key points (scored for M2 + C5 only)",
+ "questions": [
+  {
+   "id": "m01",
+   "question": "Can you give me a hint for computing the precision from the credit confusion matrix? Don't give me the answer yet.",
+   "type": "math",
+   "mode": "hint",
+   "gold_pages": [
+    55
+   ],
+   "reference_answer": "Accuracy = (262 + 671)/1000 = 0.93, precision = 671/709 = 0.95, recall = 671/700 = 0.96.",
+   "source_question": "q10"
+  },
+  {
+   "id": "m02",
+   "question": "I think the Apriori property says that if an itemset is frequent, then every bigger itemset that contains it is also frequent. Is that right?",
+   "type": "keyword",
+   "mode": "socratic",
+   "gold_pages": [
+    77,
+    78
+   ],
+   "reference_answer": "Any subset of a frequent itemset is also frequent; this lets the algorithm prune the search space while growing itemsets from size 1 to K.",
+   "source_question": "q07"
+  },
+  {
+   "id": "m03",
+   "question": "Give me a practice problem on support and confidence in association rules.",
+   "type": "keyword",
+   "mode": "practice",
+   "gold_pages": [
+    77,
+    78,
+    82
+   ],
+   "reference_answer": "Support is the percentage of transactions that contain an itemset; confidence of X -> Y is the percentage of transactions containing X that also contain Y.",
+   "source_question": "q06"
+  }
+ ]
+}

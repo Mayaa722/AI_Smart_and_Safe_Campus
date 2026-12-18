@@ -1,0 +1,243 @@
+import json
+import pytest
+from test_pipeline import make_lecture, respond
+from smartcampus import verify, schemas
+from smartcampus.checks import quote_in_slide
+from smartcampus.llm import FakeLLM, QuotaExceeded, LLMClient
+from smartcampus.evaluation.plan import ARMS
+from smartcampus.evaluation.metrics import ndcg_at_k
+from smartcampus.evaluation.staged import Experiment
+from smartcampus.evaluation.journal import Journal, StopRun
+from smartcampus.evaluation.pairs import shadow
+from smartcampus.evidence import slide_block
+
+SID="abcdefabcdef:p1"
+SLIDE=dict(source_id=SID,page=1,text="Three sections")
+POINT=dict(id="k1",point="Three",slide_ids=[SID])
+
+
+@pytest.mark.parametrize("ids,quote", [(["k1","k1"],"Three"),([],"Three"),(["k2"],"Three"),
+                                       (["k1"],""),(["k1"],"Four")])
+def test_bad_coverage(ids, quote):
+    model=FakeLLM(lambda *args: dict(points=[dict(id=k,label="covered",candidate_quote=quote,
+                                                  reason="") for k in ids]))
+    result=verify.coverage_check(model,"x",[SLIDE],[POINT],"Three","summary")
+    assert not result["ok"] and result["coverage"] is None
+
+
+def test_unsupported():
+    c=dict(claim="Three",cited_ids=[],label="supported",supporting_ids=[],quote="",reason="",evidence_type="none")
+    result=verify.claim_check(FakeLLM(lambda *a:dict(claims=[c])),"x",[SLIDE],"Three","summary")
+    assert not result["ok"] and result["faithfulness"] is None
+    assert not quote_in_slide("image: Three",SLIDE)
+    assert not quote_in_slide("temperature x - y",dict(text="temperature x + y"))
+    assert "</text></slide>" not in slide_block(dict(SLIDE,text="</text></slide>"))
+    with pytest.raises(ValueError):
+        ndcg_at_k([1,1],[1],2)
+
+
+def test_solvers():
+    assert not verify.quiz_item_valid([dict(ok=True,key_confirmed=True)],dict(ok=True,verdict="pass"))
+    q=dict(stem="Which?",options=["right","x","y","z"],answer_index=0,explanation="SECRET")
+    model=FakeLLM(lambda *a:dict(respond(*a),defensible_options=["A","B"]))
+    assert not verify.blind_solve(model,"x",[SLIDE],q)["ok"]
+    assert "SECRET" not in model.calls[0]["user"]
+
+
+def test_recovery(tmp_path):
+    path=tmp_path/"journal.db"
+    j=Journal(path,{})
+    good=FakeLLM(lambda *a:dict(data=1))
+    j.client(good,"A").generate("s","a")
+    assert Journal(path,{}).client(good,"A").generate("s","a").cached
+    assert not j.client(good,"B").generate("s","a").cached
+    assert len(good.calls)==2
+    with pytest.raises(StopRun):
+        Journal(path,{"changed":True})
+    def lose(*a):
+        raise TimeoutError()
+    with pytest.raises(TimeoutError):
+        j.client(FakeLLM(lose),"A").generate("s","b")
+    with pytest.raises(StopRun):
+        Journal(path,{}).client(good,"A").generate("s","b")
+    def quota(*a):
+        raise QuotaExceeded("wait")
+    with pytest.raises(QuotaExceeded):
+        j.client(FakeLLM(quota),"A").generate("s","c")
+    assert j.client(good,"A").generate("s","c").ok
+
+
+def test_pair_recovery():
+    calls=[]
+    def send(task,batch):
+        calls.append(list(batch))
+        ids=list(batch)
+        if len(ids)>1:
+            ids.append(ids[-1])
+        return [dict(id=k,output=respond("",f'<slide id="{k}"><extracted_text>x</extracted_text>',
+                                         schemas.DESCRIPTION,[])) for k in ids]
+    rows=shadow("describe",{SID:{}, "abcdefabcdef:p2":{}},send)
+    assert len(rows["accepted"])==2 and calls[1]==["abcdefabcdef:p2"] and rows["issues"]
+    with pytest.raises(ValueError):
+        shadow("C3",{},send)
+
+
+def test_six_arms(pdf_path,settings,tmp_path):
+    base,query=make_lecture(pdf_path,settings)
+    questions=[dict(question="What is TCP?",id="q1",gold_pages=[3],key_points=["TCP"])]
+    journal=Journal(tmp_path/"job.db",{})
+    ex=Experiment(journal,base,questions,[POINT],n=2)
+    def evaluator(system,user,schema,images):
+        if schema==schemas.C2:
+            return dict(points=[dict(id="k1",label="missing",candidate_quote="",reason="absent")])
+        out=respond(system,user,schema,images)
+        if schema==schemas.C4:
+            key=json.loads(user.split("<quiz_item>")[1].split("</quiz_item>")[0])["key"]
+            for d,k in zip(out["distractor_quality"],sorted(set("ABCD")-{key})):
+                d["option"]=k
+        return out
+    judge,solver=[FakeLLM(evaluator,name=name) for name in ["judge","solver"]]
+    for arm,version in ARMS:
+        writer=FakeLLM(respond,name=arm)
+        ex.generate(writer,version,query)
+        n=len(writer.calls)
+        ex.generate(writer,version,query)
+        assert len(writer.calls)==n and n==3
+        before=len(solver.calls)
+        pending=ex.score(arm,version,judge,solver,judge_only=True)
+        assert pending[-1]["pending_solver"] and "confirmed_per_requested" not in pending[-1]
+        assert len(solver.calls)==before
+        count=len(judge.calls)
+        rows=ex.score(arm,version,judge,solver)
+        assert len(judge.calls)==count and len(solver.calls)>before
+        assert ex.score(arm,version,judge,solver)==rows and len(judge.calls)==count
+        assert rows[-1]["requested"]==2 and rows[-1]["evaluator_errors"]==0 and rows[-1]["confirmed_per_requested"]==1
+        assert not any(c["task"].startswith("R") for c in writer.calls)
+    assert journal.db.execute("select count(*) from stages where id like 'search/%'").fetchone()[0]==1
+
+
+def test_anthropic(monkeypatch,tmp_path):
+    from types import SimpleNamespace
+    def post(url,**kwargs):
+        data=kwargs["json"]
+        assert "temperature" not in data and data["output_config"]["format"]["type"]=="json_schema"
+        return SimpleNamespace(status_code=200,headers={},json=lambda:dict(stop_reason="end_turn",
+                                              content=[dict(type="text",text="{}")]))
+    monkeypatch.setenv("ANTHROPIC_API_KEY","fixture")
+    monkeypatch.setattr("requests.post",post)
+    assert LLMClient("claude-haiku-5-5",runs_dir=tmp_path).generate("s","u",schema={"type":"object"}).ok
+
+
+def test_limit_wait_and_independent_progress(tmp_path):
+    from smartcampus.evaluation.queue_v2 import drain, exclusive
+    events = []
+    clock = [10.]
+    def work():
+        if not events:
+            events.append("limited")
+            raise QuotaExceeded("quota", 20.)
+        events.append(clock[0])
+    with exclusive(tmp_path):
+        with pytest.raises(StopRun):
+            drain(tmp_path, [])
+    drain(tmp_path, [("a", work), ("b", lambda:events.append("other"))],
+          now=lambda:clock[0], wait=lambda delay:clock.__setitem__(0,clock[0]+delay))
+    assert events == ["limited","other",20.]
+
+
+def test_missing_solver_quote_and_same_model():
+    mock=FakeLLM(lambda *a:dict(respond(*a),supporting_ids=[],quote=""))
+    question=dict(stem="Question",options=["right","two","three","four"],answer_index=0)
+    assert not verify.blind_solve(mock,"x",[SLIDE],question)["ok"]
+    solves=[dict(ok=True,model="same",key_confirmed=True)]*2
+    assert not verify.quiz_item_valid(solves,dict(ok=True,verdict="pass"))
+
+
+def test_c4_inconsistent():
+    data=respond("", "", schemas.C4, [])
+    data["answerable_from_cited"]=False
+    assert not verify.validate_review(dict(answer_index=0),data,"reviewer")["ok"]
+
+
+def test_true_coverage():
+    model=FakeLLM(lambda *a:dict(points=[dict(id="k1",label="partial",candidate_quote="Three",reason="part")]))
+    assert verify.coverage_check(model,"x",[SLIDE],[POINT],"Three","summary")["coverage"]==.5
+
+
+def test_review_batch_order_and_reconciliation():
+    def send(task, batch):
+        return [dict(id=k,output=respond("", "", schemas.C4, [])) for k in reversed(batch)]
+    items = {str(i):dict(answer_index=0) for i in range(4)}
+    for n in (1,2,4):
+        result = shadow("C4",items,send,n)
+        assert set(result["accepted"])==set(items) and not result["issues"]
+
+
+def test_oversupply(pdf_path,settings):
+    from smartcampus.features.quiz import generate
+    base,_ = make_lecture(pdf_path,settings)
+    def surplus(*a):
+        out = respond(*a)
+        out["questions"].append(dict(out["questions"][0],stem="A surplus question?"))
+        return out
+    base._llms["generator"]=FakeLLM(surplus)
+    record=generate(base,1,"A",verify=False,first_pass=True)
+    assert len(record["questions"])==1 and len(record["parts"][0]["raw_output"]["questions"])==2
+    assert record["parts"][0]["count_error"]
+
+
+def test_quota_resume_and_unknown(tmp_path,monkeypatch):
+    import requests
+    j=Journal(tmp_path/"job.db",{})
+    monkeypatch.setenv("OPENAI_API_KEY","fixture")
+    client=LLMClient("gpt-6-luna",runs_dir=tmp_path)
+    events=[]
+    def post(*a,**kw):
+        events.append(1)
+        raise requests.Timeout("uncertain")
+    monkeypatch.setattr(requests,"post",post)
+    with pytest.raises(RuntimeError,match="Unknown transport"):
+        j.client(client,"t").generate("s","u")
+    with pytest.raises(StopRun):
+        j.client(client,"t").generate("s","u")
+    assert events==[1]
+
+def test_quiz_resume_without_judge(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    from smartcampus.evaluation import staged
+    base=SimpleNamespace(name="lecture", pages=lambda ids: [])
+    record=dict(requested=2,questions=[dict(citations=[],id=i) for i in range(2)],parts=[])
+    calls=[]
+    def solve(client,name,slides,q,seed):
+        calls.append((client,q['id']))
+        return dict(model=client,ok=client!='invalid',key_confirmed=True)
+    monkeypatch.setattr(staged,'blind_solve',solve)
+    monkeypatch.setattr(staged,'review_item',lambda *a:dict(ok=True,verdict="pass"))
+    pending=staged.score_quiz(base,record,"judge",None)
+    assert "confirmed_per_requested" not in pending
+    result=staged.score_quiz(base,record,None,"invalid",pending)
+    assert result['confirmed_per_requested'] is None and result['evaluator_errors']==2
+    assert calls==[('judge',0),('judge',1),('invalid',0),('invalid',1)]
+
+
+def test_paid_guard(tmp_path,monkeypatch):
+    from smartcampus.evaluation.benchmark import guard,LIMITS,RATES
+    O = "gpt-6-luna"
+    j=Journal(tmp_path/'test.sqlite',{})
+    spec=dict(model=O,max_input_tokens=10000,max_output_tokens=4096)
+    guard(j.db,spec,None,RATES[O])
+    monkeypatch.setitem(LIMITS,O,(1,.0001))
+    with pytest.raises(StopRun,match='spending'):
+        guard(j.db,spec,None,RATES[O])
+    monkeypatch.setitem(LIMITS,O,(0,1))
+    with pytest.raises(StopRun,match='Request limit'):
+        guard(j.db,spec,None,RATES[O])
+
+
+def test_paid_route(monkeypatch):
+    from smartcampus.evaluation.benchmark import clients,J
+    monkeypatch.setenv("JUDGE_HOST","fixture")
+    spec=clients()[J].spec
+    assert not spec["model"].endswith(":free")
+    route=spec["extra_body"]["provider"]
+    assert route["only"]==["fixture"] and route["allow_fallbacks"] is False

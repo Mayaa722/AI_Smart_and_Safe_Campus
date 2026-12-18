@@ -1,0 +1,81 @@
+{
+  "writers": [
+    "gemini-3.5-flash-lite",
+    "gpt-6-luna",
+    "claude-haiku-5-5"
+  ],
+  "query": "gemini-3.5-flash-lite",
+  "judge": {
+    "provider": "openai_compat",
+    "model": "nvidia/nemotron-3.5-super-vl",
+    "key_env": "BENCHMARK_JUDGE_KEY",
+    "base_url": "https://openrouter.ai/api/v1",
+    "timeout_seconds": 600,
+    "max_output_tokens_limit": 32768,
+    "daily_reset": "utc",
+    "vision": true,
+    "schema_mode": "json_schema",
+    "extra_body": {
+      "reasoning": {
+        "effort": "low"
+      }
+    },
+    "rpm": 15,
+    "rpd": 3000,
+    "tpm": 1000000,
+    "max_input_tokens": 100000,
+    "max_output_tokens": 8192,
+    "record_host": true
+  },
+  "second_solver": {
+    "provider": "openai_compat",
+    "model": "qwen/qwen3.8-27b",
+    "key_env": "GROQ_API_KEY",
+    "base_url": "https://api.groq.com/openai/v1",
+    "vision": false,
+    "schema_mode": "json_schema",
+    "temperature": 0.3,
+    "rpm": 1,
+    "rpd": 100,
+    "tpm": 8000,
+    "max_input_tokens": 6000,
+    "max_output_tokens": 1000
+  },
+  "judge_host": "darkbloom",
+  "usd_per_million_input_output": {
+    "nvidia/nemotron-3.5-super-vl": [
+      0.06,
+      0.35
+    ],
+    "gpt-6-luna": [
+      0.1,
+      0.5
+    ],
+    "claude-haiku-5-5": [
+      0.1,
+      0.5
+    ]
+  },
+  "request_and_usd_caps": {
+    "nvidia/nemotron-3.5-super-vl": [
+      3000,
+      5
+    ],
+    "gpt-6-luna": [
+      400,
+      1
+    ],
+    "claude-haiku-5-5": [
+      400,
+      1
+    ],
+    "gemini-3.5-flash-lite": [
+      400,
+      0
+    ],
+    "qwen/qwen3.8-27b": [
+      450,
+      0
+    ]
+  }
+}

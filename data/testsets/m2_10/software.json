@@ -1,0 +1,183 @@
+{
+ "lecture_file": "software for testing.pdf",
+ "lecture_name": "Chapter 4: Requirements Engineering (Lecture 3)",
+ "subject": "stem",
+ "review_status": "Reviewed by a person on 2026-11-29 (review page): all questions checked; software q07 removed.",
+ "questions": [
+  {
+   "id": "q01",
+   "question": "What is requirements engineering?",
+   "type": "keyword",
+   "gold_pages": [
+    3
+   ],
+   "reference_answer": "The process of establishing the services that the customer requires from a system and the constraints under which it operates and is developed.",
+   "key_points": [
+    "establishing the services the customer requires",
+    "and the constraints under which the system operates and is developed"
+   ],
+   "mode": "direct"
+  },
+  {
+   "id": "q02",
+   "question": "What is the difference between user requirements and system requirements?",
+   "type": "keyword",
+   "gold_pages": [
+    6
+   ],
+   "reference_answer": "User requirements are natural-language statements plus diagrams of the services and constraints, written for customers. System requirements are a structured document with detailed descriptions of functions, services and constraints, defining what should be implemented; they may be part of the contract.",
+   "key_points": [
+    "user requirements: natural language plus diagrams, written for customers",
+    "system requirements: structured, detailed descriptions",
+    "system requirements may be part of a contract"
+   ],
+   "mode": "direct"
+  },
+  {
+   "id": "q08",
+   "question": "Why can a vague word in a requirement cause the developers to build the wrong thing?",
+   "type": "paraphrase",
+   "gold_pages": [
+    11
+   ],
+   "reference_answer": "Ambiguous requirements may be interpreted differently by developers and users: e.g. 'search' meant searching all clinics for the user but searching a single chosen clinic for the developer.",
+   "key_points": [
+    "ambiguous requirements are interpreted differently",
+    "example: 'search' across all clinics vs in one clinic"
+   ],
+   "mode": "direct"
+  },
+  {
+   "id": "q09",
+   "question": "Why can failing a non-functional requirement make a whole system useless?",
+   "type": "paraphrase",
+   "gold_pages": [
+    13,
+    15
+   ],
+   "reference_answer": "Non-functional requirements define system-wide properties and constraints such as reliability and response time; they may be more critical than functional requirements and can affect the overall architecture, so if they are not met the system may be useless.",
+   "key_points": [
+    "define properties like reliability and response time",
+    "may be more critical than functional requirements",
+    "apply to the system as a whole / affect the architecture"
+   ],
+   "mode": "direct"
+  },
+  {
+   "id": "q12",
+   "question": "Which measures can be used to specify reliability and robustness?",
+   "type": "table",
+   "gold_pages": [
+    20
+   ],
+   "reference_answer": "Reliability: mean time to failure, probability of unavailability, rate of failure occurrence, availability. Robustness: time to restart after failure, percentage of events causing failure, probability of data corruption on failure.",
+   "key_points": [
+    "mean time to failure",
+    "probability of unavailability / rate of failure occurrence / availability",
+    "time to restart after failure",
+    "probability of data corruption on failure"
+   ],
+   "mode": "direct"
+  },
+  {
+   "id": "q13",
+   "question": "In the insulin pump table, what dose is computed when the sugar level is increasing and the rate of increase is stable or increasing?",
+   "type": "table",
+   "gold_pages": [
+    39
+   ],
+   "reference_answer": "CompDose = round((r2 - r1)/4); if the rounded result is 0, CompDose = MinimumDose.",
+   "key_points": [
+    "CompDose = round((r2 - r1)/4)",
+    "if the result is 0, use MinimumDose"
+   ],
+   "mode": "direct"
+  },
+  {
+   "id": "q15",
+   "question": "In the MHC-PMS use case diagram, which use cases is the Doctor connected to?",
+   "type": "visual",
+   "gold_pages": [
+    46
+   ],
+   "reference_answer": "View record, Edit record, Generate report and Setup consultation.",
+   "key_points": [
+    "View record",
+    "Edit record",
+    "Generate report",
+    "Setup consultation"
+   ],
+   "mode": "direct"
+  },
+  {
+   "id": "q16",
+   "question": "and what are the problems with that kind of requirement?",
+   "type": "followup",
+   "gold_pages": [
+    23
+   ],
+   "history": [
+    {
+     "role": "student",
+     "content": "What are domain requirements?"
+    },
+    {
+     "role": "tutor",
+     "content": "Domain requirements come from the system's operational domain, for example a train control system has to take braking characteristics in different weather into account."
+    }
+   ],
+   "reference_answer": "Understandability: they are written in the domain's language, which software engineers often do not understand. Implicitness: domain specialists know the area so well that they do not make the requirements explicit.",
+   "key_points": [
+    "understandability: domain language not understood by engineers",
+    "implicitness: specialists do not state them explicitly"
+   ],
+   "mode": "direct"
+  },
+  {
+   "id": "q17",
+   "question": "which notations does the lecture list for that?",
+   "type": "followup",
+   "gold_pages": [
+    30
+   ],
+   "history": [
+    {
+     "role": "student",
+     "content": "What is a system requirements specification?"
+    },
+    {
+     "role": "tutor",
+     "content": "It describes the functional and non-functional requirements of the system in more detail than the user requirements."
+    }
+   ],
+   "reference_answer": "Natural language, structured natural language, design description languages, graphical notations (e.g. UML use case and sequence diagrams) and mathematical specifications.",
+   "key_points": [
+    "natural language",
+    "structured natural language",
+    "design description languages",
+    "graphical notations (UML)",
+    "mathematical specifications"
+   ],
+   "mode": "direct"
+  },
+  {
+   "id": "q18",
+   "question": "What are the problems with writing requirements in natural language, and what is a structured specification?",
+   "type": "multi",
+   "gold_pages": [
+    32,
+    34
+   ],
+   "reference_answer": "Problems: lack of clarity, requirements confusion (functional and non-functional mixed up) and amalgamation (several requirements expressed together). A structured specification limits the writer's freedom so requirements are written in a standard way; it suits embedded control systems but can be too rigid for business systems.",
+   "key_points": [
+    "lack of clarity",
+    "requirements confusion",
+    "requirements amalgamation",
+    "structured specification: standard way, limited freedom",
+    "good for embedded control, too rigid for business systems"
+   ],
+   "mode": "direct"
+  }
+ ],
+ "subset": "M2/M3 benchmark, 10 per lecture (see _scripts/m2_subset.py)"
+}

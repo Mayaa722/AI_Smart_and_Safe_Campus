@@ -1,0 +1,188 @@
+{
+ "lecture_file": "data analysis for testing.pdf",
+ "lecture_name": "CSCI322 Data Analysis, Lecture 5: Exploratory Data Analysis",
+ "subject": "stem",
+ "review_status": "Reviewed by a person on 2026-11-29 (review page): all questions checked; software q07 removed.",
+ "questions": [
+  {
+   "id": "q01",
+   "question": "What is the difference between EDA and CDA?",
+   "type": "keyword",
+   "gold_pages": [
+    5
+   ],
+   "reference_answer": "EDA explores the data to understand trends and patterns without formal hypothesis testing and is open-ended; CDA tests a clear hypothesis against the data, often with statistical tests. EDA comes before CDA and informs its hypotheses.",
+   "key_points": [
+    "EDA: open-ended exploration, no formal hypothesis testing",
+    "CDA: tests clear hypotheses with statistical tests",
+    "EDA precedes and informs CDA"
+   ],
+   "mode": "direct"
+  },
+  {
+   "id": "q02",
+   "question": "What is the purpose of EDA?",
+   "type": "keyword",
+   "gold_pages": [
+    6
+   ],
+   "reference_answer": "To understand the data's structure and extract key variables, gain insights by uncovering patterns and anomalies, detect outliers and validate assumptions, and lay the groundwork for later analyses.",
+   "key_points": [
+    "understand structure, extract key variables",
+    "uncover patterns and anomalies",
+    "detect outliers, validate assumptions",
+    "groundwork for later analyses"
+   ],
+   "mode": "direct"
+  },
+  {
+   "id": "q07",
+   "question": "For the sample [2, 3, 5, 7, 11], what are the mean and the sample variance?",
+   "type": "math",
+   "gold_pages": [
+    12
+   ],
+   "reference_answer": "Mean = 28/5 = 5.6. Squared deviations: 12.96, 6.76, 0.36, 1.96, 29.16, summing to 51.2; sample variance = 51.2/(5 - 1) = 12.8.",
+   "key_points": [
+    "mean 5.6",
+    "sum of squared deviations 51.2",
+    "divide by n - 1 = 4",
+    "variance 12.8"
+   ],
+   "mode": "direct"
+  },
+  {
+   "id": "q09",
+   "question": "When should I divide by n and when by n - 1 when computing a variance?",
+   "type": "paraphrase",
+   "gold_pages": [
+    11,
+    14
+   ],
+   "reference_answer": "Divide by n when the data set is the entire population; divide by n - 1 (the degrees of freedom) when it is a sample.",
+   "key_points": [
+    "population: divide by n",
+    "sample: divide by n - 1",
+    "n - 1 is the degrees of freedom"
+   ],
+   "mode": "direct"
+  },
+  {
+   "id": "q10",
+   "question": "My data have a long tail to the right. How can I make them closer to normal?",
+   "type": "paraphrase",
+   "gold_pages": [
+    26,
+    22
+   ],
+   "reference_answer": "A long right tail is positive skew; reduce it with a square-root or log transformation (negative skew is reduced by squaring).",
+   "key_points": [
+    "right tail = positive skew",
+    "use square root or log",
+    "negative skew: square the values"
+   ],
+   "mode": "direct"
+  },
+  {
+   "id": "q14",
+   "question": "According to the four levels of measurement table, which level is the only one with a true zero, and which properties does an interval scale have?",
+   "type": "table",
+   "gold_pages": [
+    8
+   ],
+   "reference_answer": "Only the ratio scale has a true or meaningful zero. An interval scale categorizes and labels, ranks categories in order and has known, equal intervals, but no true zero.",
+   "key_points": [
+    "only ratio has a true zero",
+    "interval: categorizes, ranks, equal intervals",
+    "interval has no true zero"
+   ],
+   "mode": "direct"
+  },
+  {
+   "id": "q16",
+   "question": "In the stem-and-leaf plots, what are the median and quartiles of the 'during' data?",
+   "type": "visual",
+   "gold_pages": [
+    33
+   ],
+   "reference_answer": "N = 10, median = 5.2, quartiles = 2.3 and 8.8.",
+   "key_points": [
+    "median 5.2",
+    "quartiles 2.3 and 8.8"
+   ],
+   "mode": "direct"
+  },
+  {
+   "id": "q17",
+   "question": "and how do you decide which points are outliers?",
+   "type": "followup",
+   "gold_pages": [
+    34
+   ],
+   "history": [
+    {
+     "role": "student",
+     "content": "What does the box in a boxplot show?"
+    },
+    {
+     "role": "tutor",
+     "content": "The box runs from the 25th to the 75th percentile (the interquartile range), and the line inside it is the median."
+    }
+   ],
+   "reference_answer": "A point is an outlier if it lies more than 1.5 times the IQR beyond the box: below Q1 - 1.5 IQR or above Q3 + 1.5 IQR. Outliers are plotted individually beyond the whiskers.",
+   "key_points": [
+    "1.5 x IQR rule",
+    "below Q1 - 1.5 IQR or above Q3 + 1.5 IQR",
+    "plotted individually beyond the whiskers"
+   ],
+   "mode": "direct"
+  },
+  {
+   "id": "q18",
+   "question": "is it still useful when there are many variables?",
+   "type": "followup",
+   "gold_pages": [
+    47,
+    50,
+    54
+   ],
+   "history": [
+    {
+     "role": "student",
+     "content": "How do I look at the relationship between two continuous variables?"
+    },
+    {
+     "role": "tutor",
+     "content": "Use a scatter plot of one variable against the other."
+    }
+   ],
+   "reference_answer": "For more than two variables you can use pairwise scatterplots (a scatterplot matrix), which can be somewhat ineffective for categorical data, or parallel coordinates, where alpha blending helps with many lines.",
+   "key_points": [
+    "pairwise scatterplots / scatterplot matrix",
+    "less effective for categorical data",
+    "parallel coordinates",
+    "alpha blending helps"
+   ],
+   "mode": "direct"
+  },
+  {
+   "id": "q19",
+   "question": "What is univariate data, and which plots are used to display it?",
+   "type": "multi",
+   "gold_pages": [
+    29,
+    31
+   ],
+   "reference_answer": "Univariate data are observations on a single variable; they can be displayed with histograms, stem-and-leaf plots, boxplots and Q-Q plots.",
+   "key_points": [
+    "observations on one variable",
+    "histograms",
+    "stem-and-leaf plots",
+    "boxplots",
+    "Q-Q plots"
+   ],
+   "mode": "direct"
+  }
+ ],
+ "subset": "M2/M3 benchmark, 10 per lecture (see _scripts/m2_subset.py)"
+}

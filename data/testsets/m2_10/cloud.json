@@ -1,0 +1,189 @@
+{
+ "lecture_file": "cloud for testing.pdf",
+ "lecture_name": "AWS Public Cloud Overview",
+ "subject": "stem",
+ "review_status": "Reviewed by a person on 2026-11-29 (review page): all questions checked; software q07 removed.",
+ "questions": [
+  {
+   "id": "q01",
+   "question": "How many services does AWS offer according to the lecture?",
+   "type": "keyword",
+   "gold_pages": [
+    2
+   ],
+   "reference_answer": "AWS offers over 200 fully featured services from data centers globally.",
+   "key_points": [
+    "over 200 fully featured services",
+    "from data centers globally"
+   ],
+   "mode": "direct"
+  },
+  {
+   "id": "q02",
+   "question": "What are the five EC2 instance types, with an example of each?",
+   "type": "keyword",
+   "gold_pages": [
+    9
+   ],
+   "reference_answer": "General Purpose (t3, m5), Compute Optimized (c5), Memory Optimized (r5), Storage Optimized (i3) and Accelerated Computing (p4).",
+   "key_points": [
+    "General Purpose (t3, m5)",
+    "Compute Optimized (c5)",
+    "Memory Optimized (r5)",
+    "Storage Optimized (i3)",
+    "Accelerated Computing (p4)"
+   ],
+   "mode": "direct"
+  },
+  {
+   "id": "q03",
+   "question": "What are the steps for launching an EC2 instance?",
+   "type": "keyword",
+   "gold_pages": [
+    11
+   ],
+   "reference_answer": "Select an AMI, choose an instance type, configure instance details, add storage, configure security settings.",
+   "key_points": [
+    "select an Amazon Machine Image (AMI)",
+    "choose an instance type",
+    "configure instance details",
+    "add storage",
+    "configure security settings"
+   ],
+   "mode": "direct"
+  },
+  {
+   "id": "q07",
+   "question": "Which AWS storage option should I pick if several servers need to read and write the same files at once?",
+   "type": "paraphrase",
+   "gold_pages": [
+    16,
+    18
+   ],
+   "reference_answer": "Amazon EFS: a scalable, fully managed NFS file system with shared access for multiple EC2 instances.",
+   "key_points": [
+    "Amazon EFS",
+    "shared access for multiple EC2 instances",
+    "managed NFS file system"
+   ],
+   "mode": "direct"
+  },
+  {
+   "id": "q08",
+   "question": "Where should I keep old records that I must store for years but almost never need to open?",
+   "type": "paraphrase",
+   "gold_pages": [
+    17,
+    18
+   ],
+   "reference_answer": "Amazon S3 Glacier: low-cost archival storage for long-term backup and archiving, with retrieval times from minutes to hours.",
+   "key_points": [
+    "S3 Glacier",
+    "low-cost archival storage",
+    "long-term backup and archiving",
+    "retrieval takes minutes to hours"
+   ],
+   "mode": "direct"
+  },
+  {
+   "id": "q12",
+   "question": "In the CloudWatch Dashboards slide, what do the boxes in the flowchart say, in order?",
+   "type": "visual",
+   "gold_pages": [
+    34
+   ],
+   "reference_answer": "Create customized views of metrics, then visualize application and infrastructure health, then share dashboards across teams.",
+   "key_points": [
+    "create customized views of metrics",
+    "visualize application and infrastructure health",
+    "share dashboards across teams"
+   ],
+   "mode": "direct"
+  },
+  {
+   "id": "q13",
+   "question": "and which types does it support?",
+   "type": "followup",
+   "gold_pages": [
+    13
+   ],
+   "history": [
+    {
+     "role": "student",
+     "content": "What is Elastic Load Balancing?"
+    },
+    {
+     "role": "tutor",
+     "content": "Elastic Load Balancing (ELB) distributes incoming traffic across multiple EC2 instances, which improves fault tolerance and availability."
+    }
+   ],
+   "reference_answer": "Application, Network and Classic Load Balancers.",
+   "key_points": [
+    "Application Load Balancer",
+    "Network Load Balancer",
+    "Classic Load Balancer"
+   ],
+   "mode": "direct"
+  },
+  {
+   "id": "q14",
+   "question": "what examples of those does the lecture give?",
+   "type": "followup",
+   "gold_pages": [
+    31
+   ],
+   "history": [
+    {
+     "role": "student",
+     "content": "What are CloudWatch metrics?"
+    },
+    {
+     "role": "tutor",
+     "content": "CloudWatch supports standard and custom metrics that track resource utilization and performance."
+    }
+   ],
+   "reference_answer": "CPUUtilization, NetworkIn/Out and DiskReadOps.",
+   "key_points": [
+    "CPUUtilization",
+    "NetworkIn/Out",
+    "DiskReadOps"
+   ],
+   "mode": "direct"
+  },
+  {
+   "id": "q15",
+   "question": "What are the benefits of EC2, and which pricing models does it offer?",
+   "type": "multi",
+   "gold_pages": [
+    8,
+    10
+   ],
+   "reference_answer": "Benefits: scalability and flexibility, cost-effective pricing models, secure and reliable, various instance types. Pricing models: On-Demand, Reserved, Spot Instances, Savings Plans, Dedicated Hosts.",
+   "key_points": [
+    "scalability and flexibility",
+    "cost-effective pricing",
+    "secure and reliable",
+    "On-Demand, Reserved, Spot, Savings Plans, Dedicated Hosts"
+   ],
+   "mode": "direct"
+  },
+  {
+   "id": "q16",
+   "question": "Which AWS database services are mentioned, and which compute services?",
+   "type": "multi",
+   "gold_pages": [
+    6,
+    4
+   ],
+   "reference_answer": "Database: Amazon RDS and DynamoDB. Compute: Amazon EC2 and AWS Lambda.",
+   "key_points": [
+    "Amazon RDS",
+    "DynamoDB",
+    "Amazon EC2",
+    "AWS Lambda"
+   ],
+   "mode": "direct"
+  }
+ ],
+ "subset": "M2/M3 benchmark, 10 per lecture (see _scripts/m2_subset.py)"
+}

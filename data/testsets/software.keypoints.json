@@ -1,0 +1,177 @@
+{
+ "reviewed": true,
+ "note": "DRAFT written by Claude on 2026-12-01 from the slide text and image descriptions. Maya must check every point (true, on the cited slides, important enough for a summary), edit or delete, then set reviewed to true. Used only for summary coverage (M3).",
+ "key_points": [
+  {
+   "id": "k1",
+   "point": "Requirements engineering is the process of establishing the services a customer requires from a system and the constraints under which it operates and is developed.",
+   "slide_ids": [
+    "acc50e4530db:p3"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k2",
+   "point": "A requirement can range from a high-level abstract statement to a detailed mathematical specification, because it may serve as the basis for a contract bid (open to interpretation) or for the contract itself (defined in detail).",
+   "slide_ids": [
+    "acc50e4530db:p4",
+    "acc50e4530db:p5"
+   ],
+   "importance": "detail"
+  },
+  {
+   "id": "k3",
+   "point": "User requirements are natural-language statements plus diagrams written for customers; system requirements are a structured, detailed description of functions, services and constraints that may be part of the contract.",
+   "slide_ids": [
+    "acc50e4530db:p6"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k4",
+   "point": "Functional requirements state the services the system should provide and how it should react to inputs and behave in situations (and may state what it should not do).",
+   "slide_ids": [
+    "acc50e4530db:p8",
+    "acc50e4530db:p9"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k5",
+   "point": "Non-functional requirements are constraints on the system's services such as timing, development-process constraints and standards, and often apply to the whole system.",
+   "slide_ids": [
+    "acc50e4530db:p8",
+    "acc50e4530db:p13"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k6",
+   "point": "Imprecise requirements cause problems because they can be interpreted differently by developers and users, as with 'search' in the MHC-PMS example.",
+   "slide_ids": [
+    "acc50e4530db:p11"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k7",
+   "point": "Requirements should in principle be complete and consistent, but in practice that is impossible to achieve.",
+   "slide_ids": [
+    "acc50e4530db:p12"
+   ],
+   "importance": "detail"
+  },
+  {
+   "id": "k8",
+   "point": "Non-functional requirements may be more critical than functional ones (the system may be useless if they are not met) and may affect the overall architecture.",
+   "slide_ids": [
+    "acc50e4530db:p13",
+    "acc50e4530db:p15"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k9",
+   "point": "Non-functional requirements are classified as product, organisational and external requirements.",
+   "slide_ids": [
+    "acc50e4530db:p14",
+    "acc50e4530db:p16",
+    "acc50e4530db:p17"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k10",
+   "point": "A goal (e.g. ease of use) should be turned into a verifiable non-functional requirement that uses a measure that can be objectively tested.",
+   "slide_ids": [
+    "acc50e4530db:p18",
+    "acc50e4530db:p19"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k11",
+   "point": "Metrics for non-functional requirements include speed, size, ease of use, reliability, robustness and portability, each with measures such as transactions per second or mean time to failure.",
+   "slide_ids": [
+    "acc50e4530db:p20"
+   ],
+   "importance": "detail"
+  },
+  {
+   "id": "k12",
+   "point": "Domain requirements come from the system's operational domain; they can be hard to understand and are often left implicit by domain experts, and if not met the system may be unworkable.",
+   "slide_ids": [
+    "acc50e4530db:p21",
+    "acc50e4530db:p23"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k13",
+   "point": "The software requirements document is the official statement of what is required; it states WHAT the system should do, not HOW, and contains user and system requirements.",
+   "slide_ids": [
+    "acc50e4530db:p25"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k14",
+   "point": "Agile methods often skip a full requirements document and use incremental RE with user stories, which is problematic for critical systems or systems built by several teams.",
+   "slide_ids": [
+    "acc50e4530db:p26"
+   ],
+   "importance": "detail"
+  },
+  {
+   "id": "k15",
+   "point": "System requirements can be written in natural language, structured natural language, design description languages, graphical notations (e.g. UML) or mathematical specifications.",
+   "slide_ids": [
+    "acc50e4530db:p30"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k16",
+   "point": "Writing guidelines: use a standard format, use 'shall' for mandatory and 'should' for desirable requirements, highlight key parts and avoid computer jargon.",
+   "slide_ids": [
+    "acc50e4530db:p31"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k17",
+   "point": "Problems with natural language are lack of clarity, requirements confusion and requirements amalgamation.",
+   "slide_ids": [
+    "acc50e4530db:p32"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k18",
+   "point": "Structured and form-based specifications limit the writer's freedom and record inputs, outputs, action, pre- and post-conditions and side effects; tabular specifications define alternative courses of action.",
+   "slide_ids": [
+    "acc50e4530db:p34",
+    "acc50e4530db:p35",
+    "acc50e4530db:p38"
+   ],
+   "importance": "detail"
+  },
+  {
+   "id": "k19",
+   "point": "The RE process has four generic activities, elicitation, analysis, validation and management, interleaved iteratively.",
+   "slide_ids": [
+    "acc50e4530db:p40"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k20",
+   "point": "Scenarios are real-life examples of use, and use cases are a UML scenario-based technique that identifies actors and describes their interactions.",
+   "slide_ids": [
+    "acc50e4530db:p42",
+    "acc50e4530db:p45"
+   ],
+   "importance": "core"
+  }
+ ]
+}

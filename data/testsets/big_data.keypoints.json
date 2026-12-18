@@ -1,0 +1,243 @@
+{
+ "reviewed": true,
+ "note": "DRAFT written by Claude on 2026-12-01 from the slide text and image descriptions. Maya must check every point (true, on the cited slides, important enough for a summary), edit or delete, then set reviewed to true. Used only for summary coverage (M3).",
+ "key_points": [
+  {
+   "id": "k1",
+   "point": "Model planning (phase 3 of the data analytics lifecycle) comes after discovery and data preparation and decides which model and method to use.",
+   "slide_ids": [
+    "ba6e7acabf11:p2",
+    "ba6e7acabf11:p3"
+   ],
+   "importance": "detail"
+  },
+  {
+   "id": "k2",
+   "point": "Problems map to technique categories: grouping by similarity -> clustering (k-means); relationships between items -> association rules (Apriori); outcome vs inputs -> regression; assigning known labels -> classification (Naive Bayes, decision trees); text -> text analysis.",
+   "slide_ids": [
+    "ba6e7acabf11:p4"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k3",
+   "point": "Clustering is an unsupervised method that partitions data into clusters by similarity; partitional clustering gives non-overlapping clusters, hierarchical clustering gives nested clusters in a dendrogram.",
+   "slide_ids": [
+    "ba6e7acabf11:p6",
+    "ba6e7acabf11:p7",
+    "ba6e7acabf11:p8"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k4",
+   "point": "K-means needs numerical data, a distance metric (e.g. Euclidean) and a chosen K; it outputs the cluster centers and each point's cluster assignment.",
+   "slide_ids": [
+    "ba6e7acabf11:p9",
+    "ba6e7acabf11:p10"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k5",
+   "point": "The k-means algorithm chooses K random centroids, assigns each record to the closest centroid, recalculates each centroid as the mean of its records, and repeats until assignments no longer change.",
+   "slide_ids": [
+    "ba6e7acabf11:p11",
+    "ba6e7acabf11:p12",
+    "ba6e7acabf11:p13"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k6",
+   "point": "In the worked example with K = 2, k-means converges to the clusters {1,2} and {3,4,5,6,7}.",
+   "slide_ids": [
+    "ba6e7acabf11:p15",
+    "ba6e7acabf11:p16",
+    "ba6e7acabf11:p17",
+    "ba6e7acabf11:p18"
+   ],
+   "importance": "detail"
+  },
+  {
+   "id": "k7",
+   "point": "Clusters are evaluated with the sum of squared errors (SSE); increasing K lowers SSE, and K is picked at the 'elbow' of the within-cluster sum of squares plot.",
+   "slide_ids": [
+    "ba6e7acabf11:p22",
+    "ba6e7acabf11:p23"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k8",
+   "point": "Agglomerative hierarchical clustering starts with single points and merges the closest clusters; divisive clustering starts with one cluster and splits it.",
+   "slide_ids": [
+    "ba6e7acabf11:p24"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k9",
+   "point": "Diagnostics: decrease K if clusters have few points or centroids are too close; increase K if expected splits do not appear.",
+   "slide_ids": [
+    "ba6e7acabf11:p27"
+   ],
+   "importance": "detail"
+  },
+  {
+   "id": "k10",
+   "point": "Regression models the relationship between an outcome and its input variables; linear regression estimates a continuous value as a linear function of the inputs and outputs coefficients for each driver.",
+   "slide_ids": [
+    "ba6e7acabf11:p29",
+    "ba6e7acabf11:p30"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k11",
+   "point": "The simple linear regression model is y = A + Bx + epsilon, estimated from sample data as y-hat = a + bx; the residual e = y - y-hat is the vertical distance to the line.",
+   "slide_ids": [
+    "ba6e7acabf11:p31",
+    "ba6e7acabf11:p33",
+    "ba6e7acabf11:p34"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k12",
+   "point": "Least squares chooses a and b to minimize the sum of squared errors (SSE); the residuals sum to zero.",
+   "slide_ids": [
+    "ba6e7acabf11:p34"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k13",
+   "point": "Linear regression is the first method to try for a continuous outcome (customer lifetime value, home value, loss given default).",
+   "slide_ids": [
+    "ba6e7acabf11:p35"
+   ],
+   "importance": "detail"
+  },
+  {
+   "id": "k14",
+   "point": "Multiple regression considers several explanatory variables at once to see each one's independent effect while adjusting out confounders; with two predictors it fits a plane in 3-D.",
+   "slide_ids": [
+    "ba6e7acabf11:p36",
+    "ba6e7acabf11:p37"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k15",
+   "point": "Classification assigns labels to objects and is usually supervised, learning from pre-classified training examples.",
+   "slide_ids": [
+    "ba6e7acabf11:p42"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k16",
+   "point": "The Naive Bayes classifier uses discrete inputs, returns class-membership probabilities and is the preferred first method for text classification (spam filtering) and fraud detection.",
+   "slide_ids": [
+    "ba6e7acabf11:p43",
+    "ba6e7acabf11:p44"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k17",
+   "point": "Bayes' law gives P(B|A) = P(A|B) P(B) / P(A); the naive assumption of conditional independence makes P(A|b_j) the product of P(a_i|b_j), and the label that maximizes the product times P(b_j) is assigned.",
+   "slide_ids": [
+    "ba6e7acabf11:p46",
+    "ba6e7acabf11:p47",
+    "ba6e7acabf11:p49"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k18",
+   "point": "To build Naive Bayes, collect P(b_j) for each class and P(a_i|b_j) for each attribute value from the training data (e.g. P(good) = 0.7, P(own|good) = 0.75).",
+   "slide_ids": [
+    "ba6e7acabf11:p48",
+    "ba6e7acabf11:p50"
+   ],
+   "importance": "detail"
+  },
+  {
+   "id": "k19",
+   "point": "Classifiers are diagnosed with hold-out data, cross-validation and the ROC curve (true positive rate against false positive rate at all thresholds) with its AUC.",
+   "slide_ids": [
+    "ba6e7acabf11:p54"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k20",
+   "point": "From the credit confusion matrix: accuracy = (262 + 671)/1000 = 0.93, precision = 671/709 = 0.95, recall = 671/700 = 0.96 and FPR = 38/300 = 0.13.",
+   "slide_ids": [
+    "ba6e7acabf11:p55"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k21",
+   "point": "A decision tree has internal nodes that test a variable, branches for test outcomes and leaf nodes with class labels or probabilities; trees can be turned into if-then decision rules.",
+   "slide_ids": [
+    "ba6e7acabf11:p57",
+    "ba6e7acabf11:p58",
+    "ba6e7acabf11:p60"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k22",
+   "point": "Trees are built recursively by splitting on the most informative attribute until nodes are pure enough (algorithms CART, ID3, C4.5).",
+   "slide_ids": [
+    "ba6e7acabf11:p64",
+    "ba6e7acabf11:p71"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k23",
+   "point": "Entropy H = -sum p(c) log2 p(c) is 0 for a pure node and 1 for a 50/50 binary split; information gain = H - H_attr (conditional entropy), and the attribute with the highest gain is chosen (savings_status, 0.028, in the credit example).",
+   "slide_ids": [
+    "ba6e7acabf11:p65",
+    "ba6e7acabf11:p67",
+    "ba6e7acabf11:p69",
+    "ba6e7acabf11:p70"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k24",
+   "point": "Association rules find 'when X is observed, Y is also observed' relationships in transactions (market basket analysis); they are not a predictive method.",
+   "slide_ids": [
+    "ba6e7acabf11:p73",
+    "ba6e7acabf11:p75",
+    "ba6e7acabf11:p76"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k25",
+   "point": "Apriori grows frequent itemsets from size 1 upward; support is the % of transactions containing an itemset, and the Apriori property (any subset of a frequent itemset is frequent) prunes the search.",
+   "slide_ids": [
+    "ba6e7acabf11:p77",
+    "ba6e7acabf11:p78"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k26",
+   "point": "Rules X -> Y need minimum confidence (the % of transactions with X that also contain Y); lift = confidence / support(Y) measures a rule's importance (e.g. home_owner -> credit_good: confidence 74%, lift 1.055).",
+   "slide_ids": [
+    "ba6e7acabf11:p78",
+    "ba6e7acabf11:p82",
+    "ba6e7acabf11:p86"
+   ],
+   "importance": "core"
+  }
+ ]
+}

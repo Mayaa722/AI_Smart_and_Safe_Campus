@@ -1,0 +1,42 @@
+{
+ "lecture_file": "nlp for testing.pdf",
+ "lecture_name": "AIS411 NLP, Chapter 6: Sentiment Analysis",
+ "subject": "stem",
+ "review_status": "reviewed by Maya (Draft Review page)",
+ "subset": "modes_3: one hint, one socratic (student attempt with a mistake) and one practice request per lecture; based on reviewed questions not in m2_10; no key points (scored for M2 + C5 only)",
+ "questions": [
+  {
+   "id": "m01",
+   "question": "Give me a hint for working out P(positive) for 'Worst service, I am disappointed.' with the logistic regression weights from the lecture. Don't give me the final answer.",
+   "type": "math",
+   "mode": "hint",
+   "gold_pages": [
+    22
+   ],
+   "reference_answer": "z = -2.0 + (-1.8) = -3.8, sigma(-3.8) = 0.02, so it is Negative.",
+   "source_question": "q09"
+  },
+  {
+   "id": "m02",
+   "question": "A model that always predicts 'negative' on 95 negative and 5 positive reviews gets 95% accuracy, so I think it is a good model. Am I right?",
+   "type": "paraphrase",
+   "mode": "socratic",
+   "gold_pages": [
+    24
+   ],
+   "reference_answer": "Its accuracy is 95/100 = 0.95, but recall for positives is 0/5 = 0 and F1 is 0; with imbalanced classes you should report precision, recall and F1.",
+   "source_question": "q13"
+  },
+  {
+   "id": "m03",
+   "question": "Give me a practice exercise on rule-based sentiment analysis.",
+   "type": "keyword",
+   "mode": "practice",
+   "gold_pages": [
+    8
+   ],
+   "reference_answer": "Tokenize, normalize (lowercase, drop punctuation), look up each word in a sentiment lexicon, and apply a rule (e.g. sum < 0 means negative).",
+   "source_question": "q03"
+  }
+ ]
+}

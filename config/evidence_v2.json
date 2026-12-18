@@ -1,0 +1,101 @@
+{
+  "ba6e7acabf11": {
+    "evidence": "7edb888768d3f70a8de907663ff9a9a264cecbfc61e7f8700e988f8c0b2b5f7e",
+    "chunks": "af889a4a3ca7744f90b096d179526e22af932345ac25202a7e2f313b8e98d439",
+    "index": "6ecc9dfd48ff7a7a",
+    "warnings": {
+      "ba6e7acabf11:p18": [
+        "A search term is longer than 6 words"
+      ],
+      "ba6e7acabf11:p50": [
+        "Table rows have different numbers of columns"
+      ],
+      "ba6e7acabf11:p55": [
+        "search_terms must have 3-10 entries"
+      ],
+      "ba6e7acabf11:p68": [
+        "Table rows have different numbers of columns"
+      ]
+    },
+    "vectors": "9defc9317b29d3635546aa6e89e221a25622b014d9740258d34762cafb5b3fd3"
+  },
+  "5c422a3cc4fa": {
+    "evidence": "56a2a1b10f5b88bdee681b10b9f08b20febdde951546c63ecbe8aec3dcf0fd0f",
+    "chunks": "82519f4ee05081fe20a223bd357eb957649a158646305b2efb7eb35bce1086da",
+    "index": "c4816110b351b8f6",
+    "warnings": {
+      "5c422a3cc4fa:p11": [
+        "search_terms must have 3-10 entries"
+      ],
+      "5c422a3cc4fa:p21": [
+        "search_terms must have 3-10 entries"
+      ]
+    },
+    "vectors": "5cc54a1a32566ca4489c5f8de66a063ab4c15d13de135ba15fcb523042e78d9f"
+  },
+  "67330f138075": {
+    "evidence": "2a9b33c6366e9a70d6c2f663b8c7f3869fda82b2df30c653e9c1352b0b251861",
+    "chunks": "e6cb12744aa6c07287ea1cc9015b212f34f0f021a0ea4bf24e1ba3267666c7d1",
+    "index": "bbb3f03e726712db",
+    "warnings": {},
+    "vectors": "632c2a60371e4ad3f8e73eebb0d081b18ef88f693fb54b447ffb730460a4bbae"
+  },
+  "411548657528": {
+    "evidence": "04d54547980733eebd8c55dc07ba1f11faa2b56e8e3157026764e35de3e0bc91",
+    "chunks": "4b1ec75600d0dc79d26abd1dd5c1fab053a74587e8460b11b72ffa2f09d17162",
+    "index": "2acc1b7ce0f67bf8",
+    "warnings": {
+      "411548657528:p42": [
+        "A search term is longer than 6 words"
+      ],
+      "411548657528:p59": [
+        "A search term is longer than 6 words"
+      ]
+    },
+    "vectors": "402c7e7f275ef4b24c34a23cf5150915e30d3340c7452420ea61da9428a9581e"
+  },
+  "459b7e3bbded": {
+    "evidence": "98628b0f164a0b11913eef024bf4c8e04b221b29e43c8255e84778449a13f764",
+    "chunks": "8b75ecab306f181a2067e3dc670acada2873d591fa32bc27d8a3d7a0eeeda067",
+    "index": "48d04e3bd7ef5748",
+    "warnings": {
+      "459b7e3bbded:p1": [
+        "A search term is longer than 6 words"
+      ],
+      "459b7e3bbded:p22": [
+        "search_terms must have 3-10 entries"
+      ],
+      "459b7e3bbded:p36": [
+        "search_terms must have 3-10 entries"
+      ]
+    },
+    "vectors": "bc38cbc18fad99806472d4c29b8f455dc0036ffca35d8ad290ebf09925aee091"
+  },
+  "c0c306ec17e9": {
+    "evidence": "3d661a9aa2b80832c6a1f8f872846f8aa96a67b2f60e316b49772c590a2db0bf",
+    "chunks": "f3336809f56686cb35b0f256bfa7029601491e5ef8e4cd19d8764edf8dc75fb4",
+    "index": "0324fdcdd084456f",
+    "warnings": {},
+    "vectors": "5c35f52608218166805f9f7b452172427e57572d796ee66e77df581af6904123"
+  },
+  "acc50e4530db": {
+    "evidence": "74530f43372e8c4d29fb49785b9f214a5cd44126b0d8caa08081741210fbd340",
+    "chunks": "46fad74ba5ae2f2786d51f860dae205548ff5ce6f72a71f9b2eba9612b087dff",
+    "index": "3987f1a0f8d0b646",
+    "warnings": {
+      "acc50e4530db:p4": [
+        "A search term is longer than 6 words"
+      ],
+      "acc50e4530db:p13": [
+        "Description length outside 40-150 words"
+      ],
+      "acc50e4530db:p20": [
+        "Description length outside 40-150 words"
+      ],
+      "acc50e4530db:p28": [
+        "Description length outside 40-150 words"
+      ]
+    },
+    "vectors": "30638081295ad3d953289833e2abd62662f7b4296e9ffc2c4db511d7a3a16e96"
+  }
+}

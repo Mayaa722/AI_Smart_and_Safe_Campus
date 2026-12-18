@@ -1,0 +1,46 @@
+{
+ "lecture_file": "software for testing.pdf",
+ "lecture_name": "Chapter 4: Requirements Engineering (Lecture 3)",
+ "subject": "stem",
+ "review_status": "reviewed by Maya (Draft Review page)",
+ "subset": "modes_3: one hint, one socratic (student attempt with a mistake) and one practice request per lecture; based on reviewed questions not in m2_10; no key points (scored for M2 + C5 only)",
+ "questions": [
+  {
+   "id": "m01",
+   "question": "Give me a hint: how can I turn 'the system should be easy to use' into a requirement that can be tested?",
+   "type": "paraphrase",
+   "mode": "hint",
+   "gold_pages": [
+    18,
+    19
+   ],
+   "reference_answer": "Replace the goal with a verifiable requirement using a measure, e.g. medical staff can use all functions after four hours of training and make on average no more than two errors per hour afterwards.",
+   "source_question": "q10"
+  },
+  {
+   "id": "m02",
+   "question": "I think the three classes of non-functional requirements are product, process and user requirements. Is that right?",
+   "type": "keyword",
+   "mode": "socratic",
+   "gold_pages": [
+    16,
+    14
+   ],
+   "reference_answer": "Product requirements (how the delivered product must behave, e.g. speed, reliability), organisational requirements (from organisational policies and procedures) and external requirements (from factors external to the system, e.g. interoperability, legislation).",
+   "source_question": "q03"
+  },
+  {
+   "id": "m03",
+   "question": "Give me a practice problem on writing a scenario.",
+   "type": "keyword",
+   "mode": "practice",
+   "gold_pages": [
+    42,
+    43,
+    44
+   ],
+   "reference_answer": "A description of the starting situation, the normal flow of events, what can go wrong, other concurrent activities, and the state when the scenario finishes.",
+   "source_question": "q05"
+  }
+ ]
+}

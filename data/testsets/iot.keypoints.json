@@ -1,0 +1,194 @@
+{
+ "reviewed": true,
+ "note": "DRAFT written by Claude on 2026-12-01 from the slide text and image descriptions. Maya must check every point (true, on the cited slides, important enough for a summary), edit or delete, then set reviewed to true. Used only for summary coverage (M3).",
+ "key_points": [
+  {
+   "id": "k1",
+   "point": "Networks are classified by scale: WAN (world-wide, the Internet), MAN (city), LAN (office, Ethernet), plus WLAN (Wi-Fi), WPAN (Bluetooth) and WBAN.",
+   "slide_ids": [
+    "459b7e3bbded:p3"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k2",
+   "point": "Network topologies include fully connected, common bus, mesh, star and ring.",
+   "slide_ids": [
+    "459b7e3bbded:p4"
+   ],
+   "importance": "detail"
+  },
+  {
+   "id": "k3",
+   "point": "Protocols are formal standards that enable communication; IEEE Project 802 defines 802.3 Ethernet, 802.11 WLAN and 802.15 WPAN.",
+   "slide_ids": [
+    "459b7e3bbded:p5"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k4",
+   "point": "In the client/server model the client is active (initiates communication) and the server is passive (listens and responds); examples are HTTP, SMTP, SSH, DNS and NFS/AFS.",
+   "slide_ids": [
+    "459b7e3bbded:p15",
+    "459b7e3bbded:p16"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k5",
+   "point": "The OSI model has seven layers: physical, data link, network, transport, session, presentation and application; each layer adds its own header as data moves down the stack.",
+   "slide_ids": [
+    "459b7e3bbded:p17",
+    "459b7e3bbded:p18",
+    "459b7e3bbded:p20"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k6",
+   "point": "A layered design gives an explicit structure for a complex system, simplifies design, eases maintenance through modularity and accommodates incremental changes.",
+   "slide_ids": [
+    "459b7e3bbded:p19"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k7",
+   "point": "The physical layer defines physical and electrical characteristics (cable, connectors, voltages, signal durations), carries bits as electrical or optical signals, and uses frequencies for wireless.",
+   "slide_ids": [
+    "459b7e3bbded:p21"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k8",
+   "point": "Wavelength and frequency are related by lambda = c/f, with c = 3 x 10^8 m/s.",
+   "slide_ids": [
+    "459b7e3bbded:p22"
+   ],
+   "importance": "detail"
+  },
+  {
+   "id": "k9",
+   "point": "Low frequencies give low data rates but travel long distances and penetrate objects; high frequencies give high data rates over short line-of-sight distances.",
+   "slide_ids": [
+    "459b7e3bbded:p23"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k10",
+   "point": "Propagation effects include shadowing, reflection, refraction, scattering and diffraction, which cause multipath propagation and delay spread.",
+   "slide_ids": [
+    "459b7e3bbded:p24",
+    "459b7e3bbded:p26"
+   ],
+   "importance": "detail"
+  },
+  {
+   "id": "k11",
+   "point": "Digital modulation: ASK is very simple with low bandwidth but very susceptible to interference; FSK needs a larger bandwidth; PSK is more complex but robust against interference.",
+   "slide_ids": [
+    "459b7e3bbded:p27"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k12",
+   "point": "The data link layer defines when and how the medium is accessed, works with frames and error detection/correction, and includes the MAC sublayer (MAC addresses); FDMA, TDMA and CDMA are multiple access techniques.",
+   "slide_ids": [
+    "459b7e3bbded:p28"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k13",
+   "point": "Ethernet (802.3) uses CSMA/CD: sense the carrier, transmit if idle, keep listening while transmitting and retry later if a collision is detected.",
+   "slide_ids": [
+    "459b7e3bbded:p29",
+    "459b7e3bbded:p30",
+    "459b7e3bbded:p31"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k14",
+   "point": "Wi-Fi (802.11) uses CSMA/CA with RTS/CTS channel reservation, so nodes that hear RTS or CTS keep quiet and only the small RTS/CTS packets are lost in a collision.",
+   "slide_ids": [
+    "459b7e3bbded:p32",
+    "459b7e3bbded:p33"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k15",
+   "point": "The network layer uses IP for addressing and routing; an IPv4 address is 32 bits with a network ID and host ID, written in dotted decimal or with CIDR notation (e.g. /24).",
+   "slide_ids": [
+    "459b7e3bbded:p34",
+    "459b7e3bbded:p35"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k16",
+   "point": "Routers form the Internet backbone, use the IP layer to identify source and destination and look up routing tables for the next hop.",
+   "slide_ids": [
+    "459b7e3bbded:p38"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k17",
+   "point": "UDP adds ports (which application on a computer) but is unreliable: packets can be lost or arrive out of order.",
+   "slide_ids": [
+    "459b7e3bbded:p39"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k18",
+   "point": "UDP's lack of a handshake enables attacks such as UDP floods, DNS amplification and UDP port scans.",
+   "slide_ids": [
+    "459b7e3bbded:p41",
+    "459b7e3bbded:p42",
+    "459b7e3bbded:p43"
+   ],
+   "importance": "detail"
+  },
+  {
+   "id": "k19",
+   "point": "TCP adds in-order delivery (sequence numbers), reliable delivery (ACKs) and flow and congestion control; connections start with a SYN, SYN-ACK, ACK handshake.",
+   "slide_ids": [
+    "459b7e3bbded:p44",
+    "459b7e3bbded:p45"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k20",
+   "point": "TCP is the usual choice when data loss is unacceptable (email, web, financial transactions); UDP can be faster and suits real-time traffic where some loss is acceptable.",
+   "slide_ids": [
+    "459b7e3bbded:p46"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k21",
+   "point": "The upper layers are session (session management), presentation (translation, formatting, encryption, compression) and application (interface to user applications).",
+   "slide_ids": [
+    "459b7e3bbded:p47"
+   ],
+   "importance": "core"
+  },
+  {
+   "id": "k22",
+   "point": "In the web server example, the HTTP server uses port 80 and the client an ephemeral port; TCP, IP and Ethernet headers carry ports, IP addresses and physical addresses.",
+   "slide_ids": [
+    "459b7e3bbded:p49",
+    "459b7e3bbded:p50"
+   ],
+   "importance": "detail"
+  }
+ ]
+}
