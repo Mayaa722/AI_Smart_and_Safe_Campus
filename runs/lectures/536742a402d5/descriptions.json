@@ -1,0 +1,233 @@
+{
+ "536742a402d5:p1|52aaec1dff362c866f29a66012675052d9ba3738e1588628bdde4499d51d0d85|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "536742a402d5:p1",
+  "slide_type": "title",
+  "visual_elements": [
+   {
+    "type": "icon",
+    "informative": false
+   },
+   {
+    "type": "diagram",
+    "informative": false
+   }
+  ],
+  "description": "Title slide for lecture 1 of AIS201 Artificial Intelligence, featuring a decorative graphical network illustration on the left with various circular icons overlaid on the nodes.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "AIS201",
+   "Artificial Intelligence",
+   "Lecture 1",
+   "Introduction"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "536742a402d5:p2|191a87abb73e8fb05ff01920c61e37d78c1891199d362f56a5a83e17423b0735|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "536742a402d5:p2",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "icon",
+    "informative": false
+   }
+  ],
+  "description": "The slide features a decorative icon graphic at the top left corner consisting of connected nodes, laptop and settings icons. The main title reads Course Description in blue. Below the title, a paragraph details the AI course topics including uninformed and informed search strategies, heuristic functions, knowledge representation, agent architecture, reasoning under uncertainty, random search, genetic algorithms, production rule systems, propositional logic, expert systems, and learning methodologies. At the bottom, a prerequisite note specifies CSCI204 Data Structures.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Course Description",
+   "AI searching strategies",
+   "uninformed search",
+   "informed search",
+   "Agent Architecture",
+   "Expert Systems",
+   "Prerequisite CSCI204 Data Structures"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "536742a402d5:p3|f92d228974ffbb7be6ccf11723c7c53bc45c474e44e652f41adea4c78944438d|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "536742a402d5:p3",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "photo",
+    "informative": false
+   }
+  ],
+  "description": "The slide features the title 'Course Aim' in blue text at the upper right, accompanied by a decorative network icon graphic at the top left. Below the title and graphic are two bullet points detailing the objectives of the course, including the introduction of artificial intelligence concepts, knowledge representation techniques, search and control strategies, building autonomous agents, and machine learning algorithms.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Course Aim",
+   "Artificial Intelligence",
+   "knowledge representation",
+   "search and control strategies",
+   "autonomous agents",
+   "machine learning algorithms"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "536742a402d5:p4|94e8ddacbd889a51dc8dd1c23a4eb42db0a29c449c68ad17cb65cdb78ee25b65|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "536742a402d5:p4",
+  "slide_type": "administrative",
+  "visual_elements": [
+   {
+    "type": "photo",
+    "informative": false
+   }
+  ],
+  "description": "This administrative slide outlines the grading policy for the course AIS201– Artificial Intelligence. It lists six components with their respective percentage weights: Labs (10%), Assignments (10%), Project (20%), Quizzes (10%), Midterm (20%), and Final (30%). Additional notes specify that students must achieve at least 30% on the final exam to pass the course, and maintain a 75% attendance rate in lectures and labs to be eligible to take the final exam.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Grading Policy",
+   "AIS201 Artificial Intelligence",
+   "Course Assessment",
+   "Labs 10%",
+   "Assignments 10%",
+   "Project 20%",
+   "Quizzes 10%",
+   "Midterm 20%",
+   "Final 30%",
+   "Attendance Requirements"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "536742a402d5:p5|8df66e753c1c7a9081c0fdcd6951829f951a25b45949767dd93ee9665760f59e|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "536742a402d5:p5",
+  "slide_type": "administrative",
+  "visual_elements": [
+   {
+    "type": "photo",
+    "informative": true
+   },
+   {
+    "type": "icon",
+    "informative": false
+   }
+  ],
+  "description": "This administrative slide lists course materials for AIS201 Artificial Intelligence. It includes handouts for lectures and labs, and specifies the required textbook: Stuart Russell, Peter Norvig, Artificial Intelligence: A Modern Approach, Fourth Edition, 2022, accompanied by an image of the book cover.",
+  "transcription": "AIS201– Artificial Intelligence\n\nHandouts:\n- Lectures\n- Labs\n\nTextbook\n- Stuart Russell, Peter Norvig - Artificial Intelligence_ A Modern Approach, Fourth Edition, 2022.",
+  "tables": [],
+  "search_terms": [
+   "AIS201",
+   "Artificial Intelligence",
+   "Handouts",
+   "Lectures",
+   "Labs",
+   "Textbook",
+   "Stuart Russell",
+   "Peter Norvig"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "536742a402d5:p6|30a2a4d7c8bc73f9eedb290420c007aaf64d88f142d4395e55a7d75eda42c20d|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "536742a402d5:p6",
+  "slide_type": "agenda",
+  "visual_elements": [
+   {
+    "type": "icon",
+    "informative": false
+   }
+  ],
+  "description": "The slide presents the course contents in a numbered list with five main topics: Introduction to AI, Intelligent Agents, Problem solving by searching (with subtopics for uninformed search, informed search, search with other agents, and local search), Knowledgebase agents, and Machine learning (with subtopics for supervised versus unsupervised learning, decision trees, Naive Bayes, and neural networks). A decorative network graphic with icons appears at the top left, and the slide number 6 is at the bottom right.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Course Contents",
+   "Introduction to AI",
+   "Intelligent Agents",
+   "Problem solving by searching",
+   "Knowledgebase agents",
+   "Machine learning",
+   "Supervised learning versus Unsupervised learning",
+   "Decision trees",
+   "Naïve Bayes",
+   "Neural networks"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "536742a402d5:p7|03433cfd69a13ebf1d69d9ab49feb960af390c0a656ef0a139d1028ee86e938f|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "536742a402d5:p7",
+  "slide_type": "title",
+  "visual_elements": [
+   {
+    "type": "diagram",
+    "informative": false
+   },
+   {
+    "type": "icon",
+    "informative": false
+   }
+  ],
+  "description": "This is a title slide for Lecture 1, featuring the title 'Lecture 1' in blue and 'Introduction to AI' below it in dark text. On the left side, there is a decorative abstract spherical network diagram with connected nodes, glowing lines, and various icons representing chat bubbles, analytics, a globe, currency, a laptop, percentage, and settings.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Lecture 1",
+   "Introduction to AI",
+   "Title Slide"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "536742a402d5:p8|d9bd37e3c5f0788647f45c415b3fad8150cce6bdb326e4354b29dc8fcf05933d|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "536742a402d5:p8",
+  "slide_type": "agenda",
+  "visual_elements": [
+   {
+    "type": "other",
+    "informative": false
+   }
+  ],
+  "description": "An agenda slide titled Contents with a list of seven bullet points outlining the lecture topics: What is Intelligence?, What is Artificial Intelligence?, AI approaches, Turing test, Chinese Room Argument, AI stages, and Related disciplines. A decorative network graphic with geometric lines, nodes, and circular icons is displayed on the left side.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Contents",
+   "What is Intelligence?",
+   "What is Artificial Intelligence?",
+   "AI approaches",
+   "Turing test",
+   "Chinese Room Argument",
+   "AI stages",
+   "Related disciplines"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "536742a402d5:p9|be4fdac3a3c6ba24cc6d3f13dcf8f565578942c826820bf827818a0f4a4cb32d|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "536742a402d5:p9",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "photo",
+    "informative": true
+   },
+   {
+    "type": "other",
+    "informative": false
+   }
+  ],
+  "description": "The slide presents a definition of Artificial Intelligence by John McCarthy from Stanford University. It includes a portrait photograph of John McCarthy on the upper right. Below his name and affiliation, two bullet points define AI as the science and engineering of making intelligent machines and computer programs, and state that the goal of AI is to develop machines that behave as though they were intelligent.",
+  "transcription": "What is Artificial Intelligence?\nJohn McCarthy*, Stanford University\n- It is the science and engineering of making intelligent machines, especially intelligent computer programs. It is related to the similar task of using computers to understand human intelligence, but AI does not have to confine itself to methods that are biologically observable;\n- \".. The goal of AI is to develop machines that behave as though they were intelligent. ..\"",
+  "tables": [],
+  "search_terms": [
+   "Artificial Intelligence",
+   "John McCarthy",
+   "Stanford University",
+   "intelligent machines",
+   "intelligent computer programs",
+   "human intelligence"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ }
+}

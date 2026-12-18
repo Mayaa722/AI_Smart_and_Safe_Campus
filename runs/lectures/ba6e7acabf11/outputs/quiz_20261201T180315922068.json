@@ -1,0 +1,863 @@
+{
+ "quiz_id": "93781ca44f35",
+ "feature": "quiz",
+ "version": "B",
+ "model": "gemini-3.5-flash-lite",
+ "topic": null,
+ "requested": 8,
+ "questions": [
+  {
+   "stem": "What is a primary input requirement when applying the K-means clustering algorithm to a dataset?",
+   "options": [
+    "The data must contain text documents represented solely through bag-of-words vectors.",
+    "The data must be strictly categorical with pre-assigned class labels.",
+    "The data must be organized into hierarchical trees before distance computation.",
+    "The data must consist of numerical values with a defined distance metric."
+   ],
+   "answer_index": 3,
+   "bloom_level": "understand",
+   "difficulty": "easy",
+   "explanation": "K-means clustering requires numerical input and a defined distance metric over the variable space, such as Euclidean distance [ba6e7acabf11:p10].",
+   "distractor_rationales": [
+    "Text analysis uses bag-of-words representations [ba6e7acabf11:p4], but K-means specifically requires numerical input measurements [ba6e7acabf11:p10].",
+    "Classification handles pre-assigned known labels [ba6e7acabf11:p4], whereas K-means is an unsupervised method [ba6e7acabf11:p6] for numerical data [ba6e7acabf11:p10].",
+    "Hierarchical clustering organizes data into a dendrogram tree [ba6e7acabf11:p8], whereas K-means is a partitional approach [ba6e7acabf11:p9]."
+   ],
+   "citations": [
+    "ba6e7acabf11:p10"
+   ]
+  },
+  {
+   "stem": "During the execution of the K-means clustering algorithm, how is a new cluster centroid determined after records have been assigned?",
+   "options": [
+    "By calculating the mean value of all the records currently assigned to that cluster.",
+    "By identifying the maximum value across all variables for records in the cluster.",
+    "By selecting the median coordinate value among all records within the cluster.",
+    "By keeping the original randomly selected centroid fixed until the algorithm terminates."
+   ],
+   "answer_index": 0,
+   "bloom_level": "apply",
+   "difficulty": "medium",
+   "explanation": "Step 3 of the K-means algorithm recalculates the resulting centroids by finding the mean value of all the records in the cluster [ba6e7acabf11:p12].",
+   "distractor_rationales": [
+    "Centroids are based on the mean value of the records, not the maximum value [ba6e7acabf11:p12].",
+    "Centroids are computed using the mean value, not the median [ba6e7acabf11:p12].",
+    "Centroids are recalculated iteratively rather than remaining fixed at their initial random values [ba6e7acabf11:p12]."
+   ],
+   "citations": [
+    "ba6e7acabf11:p12"
+   ]
+  },
+  {
+   "stem": "Which of the following describes how the Sum of Squared Error (SSE) is computed for K-means clustering?",
+   "options": [
+    "By summing the absolute distances from each data point to its nearest cluster representative",
+    "By calculating the average squared distance between all pairs of cluster centroids",
+    "By squaring the distances from each point to its nearest cluster and summing them",
+    "By multiplying the number of clusters K by the average distance of points in each cluster"
+   ],
+   "answer_index": 2,
+   "bloom_level": "understand",
+   "difficulty": "medium",
+   "explanation": "The Sum of Squared Error (SSE) is calculated by finding the distance from each point to its nearest cluster, squaring those errors, and summing them up [ba6e7acabf11:p22].",
+   "distractor_rationales": [
+    "This option describes absolute distances rather than squared errors.",
+    "This incorrectly suggests that increasing K always increases SSE.",
+    "SSE measures distances from points to their nearest cluster representative, not distances between centroids."
+   ],
+   "citations": [
+    "ba6e7acabf11:p22"
+   ]
+  },
+  {
+   "stem": "What is the primary objective of the least squares method when determining the parameters for an estimated linear regression model?",
+   "options": [
+    "To eliminate the random error term entirely by forcing all horizontal distances to zero",
+    "To compute exact population parameters without relying on sample data estimators",
+    "To maximize the sum of the raw residuals so that positive and negative errors cancel out completely",
+    "To minimize the sum of squared errors (SSE) derived from the vertical distances between actual and predicted values"
+   ],
+   "answer_index": 3,
+   "bloom_level": "apply",
+   "difficulty": "medium",
+   "explanation": "The least squares method determines the values of $a$ and $b$ for the estimated regression model such that the sum of squared errors (SSE) is minimized [ba6e7acabf11:p34].",
+   "distractor_rationales": [
+    "Residuals are measured vertically, not horizontally.",
+    "The sample error $e$ serves as an estimator, but the method minimizes squared errors rather than eliminating error terms.",
+    "The sum of raw errors is always zero, but the least squares method specifically minimizes the sum of squared errors, not maximizes raw errors."
+   ],
+   "citations": [
+    "ba6e7acabf11:p33",
+    "ba6e7acabf11:p34"
+   ]
+  },
+  {
+   "stem": "What is the primary intent of using a multiple regression model when analyzing a response variable?",
+   "options": [
+    "To establish a purely deterministic mathematical relationship between predictors and the response variable",
+    "To combine all explanatory variables into a single aggregated predictor before fitting a model",
+    "To simultaneously examine the independent effect of each explanatory variable while adjusting out potential confounders",
+    "To fit a single straight line through a 2-dimensional scatter plot for each predictor variable independently"
+   ],
+   "answer_index": 2,
+   "bloom_level": "understand",
+   "difficulty": "medium",
+   "explanation": "Multiple regression simultaneously considers the influence of multiple explanatory variables on a response variable with the intent of looking at the independent effect of each variable while adjusting out the influence of potential confounders [ba6e7acabf11:p36].",
+   "distractor_rationales": [
+    "In practice, a probabilistic model adding a random deviation is more realistic because y is rarely deterministically related to the predictors [ba6e7acabf11:p38].",
+    "Multiple regression evaluates the simultaneous and independent influence of individual explanatory variables rather than aggregating them beforehand [ba6e7acabf11:p36].",
+    "A simple regression model fits a line in 2-dimensional space, whereas multiple regression with two explanatory variables fits a regression plane in 3-dimensional space [ba6e7acabf11:p37]."
+   ],
+   "citations": [
+    "ba6e7acabf11:p36"
+   ]
+  },
+  {
+   "stem": "When classifying a new instance using a Naïve Bayesian classifier, how is the final class label chosen?",
+   "options": [
+    "By selecting the class label that has the highest individual class prior probability regardless of input variables",
+    "By selecting the class label that maximizes the product of the conditional probabilities multiplied by the class prior probability",
+    "By selecting the class label that maximizes the arithmetic sum of the conditional probabilities for each input feature",
+    "By selecting the class label that minimizes the total residual sum of squares for the given input assignments"
+   ],
+   "answer_index": 1,
+   "bloom_level": "apply",
+   "difficulty": "medium",
+   "explanation": "To make a decision with a Naïve Bayesian classifier, you assign the label that maximizes the value of the product of the conditional probabilities $\\prod_{i}^{m} P(a_i|b_j)$ and the class prior probability $P(b_j)$ [ba6e7acabf11:p48, ba6e7acabf11:p49].",
+   "distractor_rationales": [
+    "Classification depends on both the class prior probabilities and the specific assignment of input variables through likelihoods [ba6e7acabf11:p46].",
+    "The naïve assumption uses the product of individual conditional probabilities under conditional independence rather than their arithmetic sum [ba6e7acabf11:p47, ba6e7acabf11:p49].",
+    "Residual sum of squares is used to measure the fit of regression lines rather than classification assignment rules [ba6e7acabf11:p40]."
+   ],
+   "citations": [
+    "ba6e7acabf11:p48",
+    "ba6e7acabf11:p49"
+   ]
+  },
+  {
+   "stem": "When constructing a decision tree using entropy-based methods for binary classification, under which condition does the entropy H reach its maximum value?",
+   "options": [
+    "When all classes are equally probable",
+    "When the information gain of the attribute is negative",
+    "When all instances belong to a single pure class",
+    "When the conditional entropy of the attribute is zero"
+   ],
+   "answer_index": 0,
+   "bloom_level": "understand",
+   "difficulty": "medium",
+   "explanation": "Entropy $H$ is maximum when all classes are equally probable, which equates to $H=1$ when binary classes are split 50/50 [ba6e7acabf11:p65].",
+   "distractor_rationales": [
+    "Information gain is calculated by subtracting conditional entropy from base entropy, not by adding them or determining negativity [ba6e7acabf11:p69].",
+    "An entropy of H=0 represents a pure node where all instances belong to a single class [ba6e7acabf11:p65].",
+    "Conditional entropy being zero indicates complete predictability from the attribute, not maximum overall entropy [ba6e7acabf11:p65, ba6e7acabf11:p67]."
+   ],
+   "citations": [
+    "ba6e7acabf11:p65"
+   ]
+  },
+  {
+   "stem": "In market basket analysis and association rule mining, how is support defined for an itemset or rule?",
+   "options": [
+    "The frequency of consequent items given antecedent items",
+    "The percentage of transactions that contain the itemset",
+    "The ratio of rule confidence to expected confidence",
+    "The proportion of antecedent items in all database records"
+   ],
+   "answer_index": 1,
+   "bloom_level": "remember",
+   "difficulty": "easy",
+   "explanation": "Support is formally defined as the percentage or proportion of transactions in the database that contain the itemset $L$ [ba6e7acabf11:p77, ba6e7acabf11:p82].",
+   "distractor_rationales": [
+    "The percentage of transactions containing $X$ that also contain $Y$ defines confidence, not support [ba6e7acabf11:p78].",
+    "The ratio of rule confidence to expected confidence defines lift rather than support [ba6e7acabf11:p82].",
+    "Support evaluates the entire itemset or combination, not solely the standalone antecedent proportion [ba6e7acabf11:p82]."
+   ],
+   "citations": [
+    "ba6e7acabf11:p77",
+    "ba6e7acabf11:p82"
+   ]
+  }
+ ],
+ "item_status": [
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked"
+ ],
+ "withheld": [],
+ "items": [
+  {
+   "question": {
+    "stem": "What is a primary input requirement when applying the K-means clustering algorithm to a dataset?",
+    "options": [
+     "The data must contain text documents represented solely through bag-of-words vectors.",
+     "The data must be strictly categorical with pre-assigned class labels.",
+     "The data must be organized into hierarchical trees before distance computation.",
+     "The data must consist of numerical values with a defined distance metric."
+    ],
+    "answer_index": 3,
+    "bloom_level": "understand",
+    "difficulty": "easy",
+    "explanation": "K-means clustering requires numerical input and a defined distance metric over the variable space, such as Euclidean distance [ba6e7acabf11:p10].",
+    "distractor_rationales": [
+     "Text analysis uses bag-of-words representations [ba6e7acabf11:p4], but K-means specifically requires numerical input measurements [ba6e7acabf11:p10].",
+     "Classification handles pre-assigned known labels [ba6e7acabf11:p4], whereas K-means is an unsupervised method [ba6e7acabf11:p6] for numerical data [ba6e7acabf11:p10].",
+     "Hierarchical clustering organizes data into a dendrogram tree [ba6e7acabf11:p8], whereas K-means is a partitional approach [ba6e7acabf11:p9]."
+    ],
+    "citations": [
+     "ba6e7acabf11:p10"
+    ]
+   },
+   "blueprint_item": {
+    "concept": "K-means Clustering Definition and Input Requirements",
+    "slide_ids": [
+     "ba6e7acabf11:p10"
+    ],
+    "bloom_level": "understand",
+    "key_fact_quote": "Input: numerical. There must be a distance metric defined over the variable space.",
+    "misconceptions": [
+     "K-means clustering can be performed directly on categorical text labels without any transformation into numerical values.",
+     "K-means clustering requires non-numerical data types as input to properly calculate centroids.",
+     "A distance metric is optional because K-means relies entirely on categorical frequency counts."
+    ]
+   },
+   "group_slides": [
+    "ba6e7acabf11:p2",
+    "ba6e7acabf11:p3",
+    "ba6e7acabf11:p4",
+    "ba6e7acabf11:p5",
+    "ba6e7acabf11:p6",
+    "ba6e7acabf11:p7",
+    "ba6e7acabf11:p8",
+    "ba6e7acabf11:p9",
+    "ba6e7acabf11:p10",
+    "ba6e7acabf11:p11",
+    "ba6e7acabf11:p12",
+    "ba6e7acabf11:p13",
+    "ba6e7acabf11:p14",
+    "ba6e7acabf11:p15",
+    "ba6e7acabf11:p16",
+    "ba6e7acabf11:p17"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "During the execution of the K-means clustering algorithm, how is a new cluster centroid determined after records have been assigned?",
+    "options": [
+     "By calculating the mean value of all the records currently assigned to that cluster.",
+     "By identifying the maximum value across all variables for records in the cluster.",
+     "By selecting the median coordinate value among all records within the cluster.",
+     "By keeping the original randomly selected centroid fixed until the algorithm terminates."
+    ],
+    "answer_index": 0,
+    "bloom_level": "apply",
+    "difficulty": "medium",
+    "explanation": "Step 3 of the K-means algorithm recalculates the resulting centroids by finding the mean value of all the records in the cluster [ba6e7acabf11:p12].",
+    "distractor_rationales": [
+     "Centroids are based on the mean value of the records, not the maximum value [ba6e7acabf11:p12].",
+     "Centroids are computed using the mean value, not the median [ba6e7acabf11:p12].",
+     "Centroids are recalculated iteratively rather than remaining fixed at their initial random values [ba6e7acabf11:p12]."
+    ],
+    "citations": [
+     "ba6e7acabf11:p12"
+    ]
+   },
+   "blueprint_item": {
+    "concept": "K-means Clustering Algorithm Step 3 Centroid Calculation",
+    "slide_ids": [
+     "ba6e7acabf11:p12"
+    ],
+    "bloom_level": "apply",
+    "key_fact_quote": "Centroid: the mean value of all the records in the cluster",
+    "misconceptions": [
+     "The centroid is updated by selecting the median value of all records in the cluster.",
+     "The centroid is calculated by taking the maximum value among all records in the cluster.",
+     "The centroid remains fixed at the initially chosen random data point throughout all iterations."
+    ]
+   },
+   "group_slides": [
+    "ba6e7acabf11:p2",
+    "ba6e7acabf11:p3",
+    "ba6e7acabf11:p4",
+    "ba6e7acabf11:p5",
+    "ba6e7acabf11:p6",
+    "ba6e7acabf11:p7",
+    "ba6e7acabf11:p8",
+    "ba6e7acabf11:p9",
+    "ba6e7acabf11:p10",
+    "ba6e7acabf11:p11",
+    "ba6e7acabf11:p12",
+    "ba6e7acabf11:p13",
+    "ba6e7acabf11:p14",
+    "ba6e7acabf11:p15",
+    "ba6e7acabf11:p16",
+    "ba6e7acabf11:p17"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "Which of the following describes how the Sum of Squared Error (SSE) is computed for K-means clustering?",
+    "options": [
+     "By summing the absolute distances from each data point to its nearest cluster representative",
+     "By calculating the average squared distance between all pairs of cluster centroids",
+     "By squaring the distances from each point to its nearest cluster and summing them",
+     "By multiplying the number of clusters K by the average distance of points in each cluster"
+    ],
+    "answer_index": 2,
+    "bloom_level": "understand",
+    "difficulty": "medium",
+    "explanation": "The Sum of Squared Error (SSE) is calculated by finding the distance from each point to its nearest cluster, squaring those errors, and summing them up [ba6e7acabf11:p22].",
+    "distractor_rationales": [
+     "This option describes absolute distances rather than squared errors.",
+     "This incorrectly suggests that increasing K always increases SSE.",
+     "SSE measures distances from points to their nearest cluster representative, not distances between centroids."
+    ],
+    "citations": [
+     "ba6e7acabf11:p22"
+    ]
+   },
+   "blueprint_item": {
+    "concept": "Evaluation of K-means Clusters using Sum of Squared Error (SSE)",
+    "slide_ids": [
+     "ba6e7acabf11:p22"
+    ],
+    "bloom_level": "understand",
+    "key_fact_quote": "Most common measure is Sum of Squared Error (SSE) [...] For each point, the error is the distance to the nearest cluster, To get SSE, we square these errors and sum them.",
+    "misconceptions": [
+     "SSE is calculated by taking the absolute differences between points and centroids without squaring.",
+     "Increasing the number of clusters K always increases the overall SSE.",
+     "SSE measures the distance between cluster centroids rather than points to their nearest cluster representative."
+    ]
+   },
+   "group_slides": [
+    "ba6e7acabf11:p18",
+    "ba6e7acabf11:p19",
+    "ba6e7acabf11:p20",
+    "ba6e7acabf11:p21",
+    "ba6e7acabf11:p22",
+    "ba6e7acabf11:p23",
+    "ba6e7acabf11:p24",
+    "ba6e7acabf11:p25",
+    "ba6e7acabf11:p26",
+    "ba6e7acabf11:p27",
+    "ba6e7acabf11:p29",
+    "ba6e7acabf11:p30",
+    "ba6e7acabf11:p31",
+    "ba6e7acabf11:p32",
+    "ba6e7acabf11:p33",
+    "ba6e7acabf11:p34"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "What is the primary objective of the least squares method when determining the parameters for an estimated linear regression model?",
+    "options": [
+     "To eliminate the random error term entirely by forcing all horizontal distances to zero",
+     "To compute exact population parameters without relying on sample data estimators",
+     "To maximize the sum of the raw residuals so that positive and negative errors cancel out completely",
+     "To minimize the sum of squared errors (SSE) derived from the vertical distances between actual and predicted values"
+    ],
+    "answer_index": 3,
+    "bloom_level": "apply",
+    "difficulty": "medium",
+    "explanation": "The least squares method determines the values of $a$ and $b$ for the estimated regression model such that the sum of squared errors (SSE) is minimized [ba6e7acabf11:p34].",
+    "distractor_rationales": [
+     "Residuals are measured vertically, not horizontally.",
+     "The sample error $e$ serves as an estimator, but the method minimizes squared errors rather than eliminating error terms.",
+     "The sum of raw errors is always zero, but the least squares method specifically minimizes the sum of squared errors, not maximizes raw errors."
+    ],
+    "citations": [
+     "ba6e7acabf11:p33",
+     "ba6e7acabf11:p34"
+    ]
+   },
+   "blueprint_item": {
+    "concept": "Least Squares Regression Line and Residuals",
+    "slide_ids": [
+     "ba6e7acabf11:p33",
+     "ba6e7acabf11:p34"
+    ],
+    "bloom_level": "apply",
+    "key_fact_quote": "The least squares method gives the values of a and b for estimated regression model such that the sum of squared errors (SSE) is minimum.",
+    "misconceptions": [
+     "The sum of the unsquared errors (Sigma e) along the regression line is always maximized.",
+     "The residual e represents the horizontal distance between the regression line and the actual data point.",
+     "The sample random error e is an exact population parameter rather than an estimator of epsilon."
+    ]
+   },
+   "group_slides": [
+    "ba6e7acabf11:p18",
+    "ba6e7acabf11:p19",
+    "ba6e7acabf11:p20",
+    "ba6e7acabf11:p21",
+    "ba6e7acabf11:p22",
+    "ba6e7acabf11:p23",
+    "ba6e7acabf11:p24",
+    "ba6e7acabf11:p25",
+    "ba6e7acabf11:p26",
+    "ba6e7acabf11:p27",
+    "ba6e7acabf11:p29",
+    "ba6e7acabf11:p30",
+    "ba6e7acabf11:p31",
+    "ba6e7acabf11:p32",
+    "ba6e7acabf11:p33",
+    "ba6e7acabf11:p34"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "What is the primary intent of using a multiple regression model when analyzing a response variable?",
+    "options": [
+     "To establish a purely deterministic mathematical relationship between predictors and the response variable",
+     "To combine all explanatory variables into a single aggregated predictor before fitting a model",
+     "To simultaneously examine the independent effect of each explanatory variable while adjusting out potential confounders",
+     "To fit a single straight line through a 2-dimensional scatter plot for each predictor variable independently"
+    ],
+    "answer_index": 2,
+    "bloom_level": "understand",
+    "difficulty": "medium",
+    "explanation": "Multiple regression simultaneously considers the influence of multiple explanatory variables on a response variable with the intent of looking at the independent effect of each variable while adjusting out the influence of potential confounders [ba6e7acabf11:p36].",
+    "distractor_rationales": [
+     "In practice, a probabilistic model adding a random deviation is more realistic because y is rarely deterministically related to the predictors [ba6e7acabf11:p38].",
+     "Multiple regression evaluates the simultaneous and independent influence of individual explanatory variables rather than aggregating them beforehand [ba6e7acabf11:p36].",
+     "A simple regression model fits a line in 2-dimensional space, whereas multiple regression with two explanatory variables fits a regression plane in 3-dimensional space [ba6e7acabf11:p37]."
+    ],
+    "citations": [
+     "ba6e7acabf11:p36"
+    ]
+   },
+   "blueprint_item": {
+    "concept": "Multiple regression model structure and purpose",
+    "slide_ids": [
+     "ba6e7acabf11:p36",
+     "ba6e7acabf11:p37"
+    ],
+    "bloom_level": "understand",
+    "key_fact_quote": "Multiple regression simultaneously considers the influence of multiple explanatory variable",
+    "misconceptions": [
+     "Multiple regression models are restricted to fitting a regression line strictly in 2-dimensional space.",
+     "Multiple regression is used to combine independent variables without considering potential confounders.",
+     "Multiple regression assumes that the response variable is deterministically related to the predictors without any random error."
+    ]
+   },
+   "group_slides": [
+    "ba6e7acabf11:p35",
+    "ba6e7acabf11:p36",
+    "ba6e7acabf11:p37",
+    "ba6e7acabf11:p38",
+    "ba6e7acabf11:p39",
+    "ba6e7acabf11:p40",
+    "ba6e7acabf11:p42",
+    "ba6e7acabf11:p43",
+    "ba6e7acabf11:p44",
+    "ba6e7acabf11:p45",
+    "ba6e7acabf11:p46",
+    "ba6e7acabf11:p47",
+    "ba6e7acabf11:p48",
+    "ba6e7acabf11:p49",
+    "ba6e7acabf11:p50",
+    "ba6e7acabf11:p51",
+    "ba6e7acabf11:p52",
+    "ba6e7acabf11:p53"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "When classifying a new instance using a Naïve Bayesian classifier, how is the final class label chosen?",
+    "options": [
+     "By selecting the class label that has the highest individual class prior probability regardless of input variables",
+     "By selecting the class label that maximizes the product of the conditional probabilities multiplied by the class prior probability",
+     "By selecting the class label that maximizes the arithmetic sum of the conditional probabilities for each input feature",
+     "By selecting the class label that minimizes the total residual sum of squares for the given input assignments"
+    ],
+    "answer_index": 1,
+    "bloom_level": "apply",
+    "difficulty": "medium",
+    "explanation": "To make a decision with a Naïve Bayesian classifier, you assign the label that maximizes the value of the product of the conditional probabilities $\\prod_{i}^{m} P(a_i|b_j)$ and the class prior probability $P(b_j)$ [ba6e7acabf11:p48, ba6e7acabf11:p49].",
+    "distractor_rationales": [
+     "Classification depends on both the class prior probabilities and the specific assignment of input variables through likelihoods [ba6e7acabf11:p46].",
+     "The naïve assumption uses the product of individual conditional probabilities under conditional independence rather than their arithmetic sum [ba6e7acabf11:p47, ba6e7acabf11:p49].",
+     "Residual sum of squares is used to measure the fit of regression lines rather than classification assignment rules [ba6e7acabf11:p40]."
+    ],
+    "citations": [
+     "ba6e7acabf11:p48",
+     "ba6e7acabf11:p49"
+    ]
+   },
+   "blueprint_item": {
+    "concept": "Naïve Bayesian classifier decision rule and conditional independence assumption",
+    "slide_ids": [
+     "ba6e7acabf11:p47",
+     "ba6e7acabf11:p49"
+    ],
+    "bloom_level": "apply",
+    "key_fact_quote": "Assign the label that maximizes the value",
+    "misconceptions": [
+     "Assign the label that minimizes the residual sum of squares across all input variables.",
+     "Assign the label based solely on the class prior probabilities while ignoring the conditional likelihoods.",
+     "Assign the label that maximizes the sum of the individual conditional probabilities instead of their product."
+    ]
+   },
+   "group_slides": [
+    "ba6e7acabf11:p35",
+    "ba6e7acabf11:p36",
+    "ba6e7acabf11:p37",
+    "ba6e7acabf11:p38",
+    "ba6e7acabf11:p39",
+    "ba6e7acabf11:p40",
+    "ba6e7acabf11:p42",
+    "ba6e7acabf11:p43",
+    "ba6e7acabf11:p44",
+    "ba6e7acabf11:p45",
+    "ba6e7acabf11:p46",
+    "ba6e7acabf11:p47",
+    "ba6e7acabf11:p48",
+    "ba6e7acabf11:p49",
+    "ba6e7acabf11:p50",
+    "ba6e7acabf11:p51",
+    "ba6e7acabf11:p52",
+    "ba6e7acabf11:p53"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "When constructing a decision tree using entropy-based methods for binary classification, under which condition does the entropy H reach its maximum value?",
+    "options": [
+     "When all classes are equally probable",
+     "When the information gain of the attribute is negative",
+     "When all instances belong to a single pure class",
+     "When the conditional entropy of the attribute is zero"
+    ],
+    "answer_index": 0,
+    "bloom_level": "understand",
+    "difficulty": "medium",
+    "explanation": "Entropy $H$ is maximum when all classes are equally probable, which equates to $H=1$ when binary classes are split 50/50 [ba6e7acabf11:p65].",
+    "distractor_rationales": [
+     "Information gain is calculated by subtracting conditional entropy from base entropy, not by adding them or determining negativity [ba6e7acabf11:p69].",
+     "An entropy of H=0 represents a pure node where all instances belong to a single class [ba6e7acabf11:p65].",
+     "Conditional entropy being zero indicates complete predictability from the attribute, not maximum overall entropy [ba6e7acabf11:p65, ba6e7acabf11:p67]."
+    ],
+    "citations": [
+     "ba6e7acabf11:p65"
+    ]
+   },
+   "blueprint_item": {
+    "concept": "Decision Tree Entropy and Information Gain",
+    "slide_ids": [
+     "ba6e7acabf11:p65",
+     "ba6e7acabf11:p69"
+    ],
+    "bloom_level": "apply",
+    "key_fact_quote": "H is maximum when all classes are equally probable",
+    "misconceptions": [
+     "Entropy is at its maximum when all instances belong to a single class, making the node completely pure.",
+     "Information gain is calculated by adding the base entropy and the conditional entropy of the attribute.",
+     "An attribute with the lowest information gain is selected as the most informative attribute."
+    ]
+   },
+   "group_slides": [
+    "ba6e7acabf11:p54",
+    "ba6e7acabf11:p55",
+    "ba6e7acabf11:p57",
+    "ba6e7acabf11:p58",
+    "ba6e7acabf11:p59",
+    "ba6e7acabf11:p60",
+    "ba6e7acabf11:p61",
+    "ba6e7acabf11:p62",
+    "ba6e7acabf11:p63",
+    "ba6e7acabf11:p64",
+    "ba6e7acabf11:p65",
+    "ba6e7acabf11:p66",
+    "ba6e7acabf11:p67",
+    "ba6e7acabf11:p68",
+    "ba6e7acabf11:p69",
+    "ba6e7acabf11:p70",
+    "ba6e7acabf11:p71",
+    "ba6e7acabf11:p73",
+    "ba6e7acabf11:p74",
+    "ba6e7acabf11:p75",
+    "ba6e7acabf11:p76",
+    "ba6e7acabf11:p77",
+    "ba6e7acabf11:p78",
+    "ba6e7acabf11:p79",
+    "ba6e7acabf11:p80",
+    "ba6e7acabf11:p81",
+    "ba6e7acabf11:p82",
+    "ba6e7acabf11:p83",
+    "ba6e7acabf11:p84",
+    "ba6e7acabf11:p85",
+    "ba6e7acabf11:p86"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "In market basket analysis and association rule mining, how is support defined for an itemset or rule?",
+    "options": [
+     "The frequency of consequent items given antecedent items",
+     "The percentage of transactions that contain the itemset",
+     "The ratio of rule confidence to expected confidence",
+     "The proportion of antecedent items in all database records"
+    ],
+    "answer_index": 1,
+    "bloom_level": "remember",
+    "difficulty": "easy",
+    "explanation": "Support is formally defined as the percentage or proportion of transactions in the database that contain the itemset $L$ [ba6e7acabf11:p77, ba6e7acabf11:p82].",
+    "distractor_rationales": [
+     "The percentage of transactions containing $X$ that also contain $Y$ defines confidence, not support [ba6e7acabf11:p78].",
+     "The ratio of rule confidence to expected confidence defines lift rather than support [ba6e7acabf11:p82].",
+     "Support evaluates the entire itemset or combination, not solely the standalone antecedent proportion [ba6e7acabf11:p82]."
+    ],
+    "citations": [
+     "ba6e7acabf11:p77",
+     "ba6e7acabf11:p82"
+    ]
+   },
+   "blueprint_item": {
+    "concept": "Association Rules Metrics: Support, Confidence, and Lift",
+    "slide_ids": [
+     "ba6e7acabf11:p77",
+     "ba6e7acabf11:p82"
+    ],
+    "bloom_level": "understand",
+    "key_fact_quote": "Support: the % of transactions that contain L",
+    "misconceptions": [
+     "Support measures how frequently items in C appear specifically in a transaction that contains A, similar to confidence.",
+     "Confidence is defined as the ratio of the confidence of the rule to the expected confidence of the rule.",
+     "The lift value measures the exact proportion of all database transactions that contain both items simultaneously."
+    ]
+   },
+   "group_slides": [
+    "ba6e7acabf11:p54",
+    "ba6e7acabf11:p55",
+    "ba6e7acabf11:p57",
+    "ba6e7acabf11:p58",
+    "ba6e7acabf11:p59",
+    "ba6e7acabf11:p60",
+    "ba6e7acabf11:p61",
+    "ba6e7acabf11:p62",
+    "ba6e7acabf11:p63",
+    "ba6e7acabf11:p64",
+    "ba6e7acabf11:p65",
+    "ba6e7acabf11:p66",
+    "ba6e7acabf11:p67",
+    "ba6e7acabf11:p68",
+    "ba6e7acabf11:p69",
+    "ba6e7acabf11:p70",
+    "ba6e7acabf11:p71",
+    "ba6e7acabf11:p73",
+    "ba6e7acabf11:p74",
+    "ba6e7acabf11:p75",
+    "ba6e7acabf11:p76",
+    "ba6e7acabf11:p77",
+    "ba6e7acabf11:p78",
+    "ba6e7acabf11:p79",
+    "ba6e7acabf11:p80",
+    "ba6e7acabf11:p81",
+    "ba6e7acabf11:p82",
+    "ba6e7acabf11:p83",
+    "ba6e7acabf11:p84",
+    "ba6e7acabf11:p85",
+    "ba6e7acabf11:p86"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  }
+ ],
+ "parts": [
+  {
+   "slides": [
+    "ba6e7acabf11:p2",
+    "ba6e7acabf11:p3",
+    "ba6e7acabf11:p4",
+    "ba6e7acabf11:p5",
+    "ba6e7acabf11:p6",
+    "ba6e7acabf11:p7",
+    "ba6e7acabf11:p8",
+    "ba6e7acabf11:p9",
+    "ba6e7acabf11:p10",
+    "ba6e7acabf11:p11",
+    "ba6e7acabf11:p12",
+    "ba6e7acabf11:p13",
+    "ba6e7acabf11:p14",
+    "ba6e7acabf11:p15",
+    "ba6e7acabf11:p16",
+    "ba6e7acabf11:p17"
+   ],
+   "requested": 2,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 3.8909339000001637,
+    "usage": {
+     "promptTokenCount": 6445,
+     "candidatesTokenCount": 1060,
+     "totalTokenCount": 7505,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 6445
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": true
+   },
+   "notes": "Generated two questions successfully spanning K-means input requirements and the iterative centroid calculation step."
+  },
+  {
+   "slides": [
+    "ba6e7acabf11:p18",
+    "ba6e7acabf11:p19",
+    "ba6e7acabf11:p20",
+    "ba6e7acabf11:p21",
+    "ba6e7acabf11:p22",
+    "ba6e7acabf11:p23",
+    "ba6e7acabf11:p24",
+    "ba6e7acabf11:p25",
+    "ba6e7acabf11:p26",
+    "ba6e7acabf11:p27",
+    "ba6e7acabf11:p29",
+    "ba6e7acabf11:p30",
+    "ba6e7acabf11:p31",
+    "ba6e7acabf11:p32",
+    "ba6e7acabf11:p33",
+    "ba6e7acabf11:p34"
+   ],
+   "requested": 2,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 3.494476500000019,
+    "usage": {
+     "promptTokenCount": 6508,
+     "candidatesTokenCount": 1026,
+     "totalTokenCount": 7534,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 6508
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": true
+   },
+   "notes": "The blueprint covers two core topics from the lecture evidence: K-means cluster evaluation via SSE and least squares regression properties. Exactly two items were successfully planned and generated."
+  },
+  {
+   "slides": [
+    "ba6e7acabf11:p35",
+    "ba6e7acabf11:p36",
+    "ba6e7acabf11:p37",
+    "ba6e7acabf11:p38",
+    "ba6e7acabf11:p39",
+    "ba6e7acabf11:p40",
+    "ba6e7acabf11:p42",
+    "ba6e7acabf11:p43",
+    "ba6e7acabf11:p44",
+    "ba6e7acabf11:p45",
+    "ba6e7acabf11:p46",
+    "ba6e7acabf11:p47",
+    "ba6e7acabf11:p48",
+    "ba6e7acabf11:p49",
+    "ba6e7acabf11:p50",
+    "ba6e7acabf11:p51",
+    "ba6e7acabf11:p52",
+    "ba6e7acabf11:p53"
+   ],
+   "requested": 2,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 3.7930959000004805,
+    "usage": {
+     "promptTokenCount": 9674,
+     "candidatesTokenCount": 1180,
+     "totalTokenCount": 10854,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 9674
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": true
+   },
+   "notes": "Generated two questions spanning regression models and Naïve Bayesian classifiers according to the requested bloom level distribution and evidence constraints."
+  },
+  {
+   "slides": [
+    "ba6e7acabf11:p54",
+    "ba6e7acabf11:p55",
+    "ba6e7acabf11:p57",
+    "ba6e7acabf11:p58",
+    "ba6e7acabf11:p59",
+    "ba6e7acabf11:p60",
+    "ba6e7acabf11:p61",
+    "ba6e7acabf11:p62",
+    "ba6e7acabf11:p63",
+    "ba6e7acabf11:p64",
+    "ba6e7acabf11:p65",
+    "ba6e7acabf11:p66",
+    "ba6e7acabf11:p67",
+    "ba6e7acabf11:p68",
+    "ba6e7acabf11:p69",
+    "ba6e7acabf11:p70",
+    "ba6e7acabf11:p71",
+    "ba6e7acabf11:p73",
+    "ba6e7acabf11:p74",
+    "ba6e7acabf11:p75",
+    "ba6e7acabf11:p76",
+    "ba6e7acabf11:p77",
+    "ba6e7acabf11:p78",
+    "ba6e7acabf11:p79",
+    "ba6e7acabf11:p80",
+    "ba6e7acabf11:p81",
+    "ba6e7acabf11:p82",
+    "ba6e7acabf11:p83",
+    "ba6e7acabf11:p84",
+    "ba6e7acabf11:p85",
+    "ba6e7acabf11:p86"
+   ],
+   "requested": 2,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 3.6358791000002384,
+    "usage": {
+     "promptTokenCount": 16805,
+     "candidatesTokenCount": 1063,
+     "totalTokenCount": 17868,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 16805
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": true
+   },
+   "notes": "The two questions successfully span diagnostics, decision trees, and association rules as evidenced across the lecture slides."
+  }
+ ]
+}

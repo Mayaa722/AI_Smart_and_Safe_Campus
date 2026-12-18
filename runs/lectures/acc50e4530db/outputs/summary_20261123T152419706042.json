@@ -1,0 +1,19 @@
+{
+ "feature": "summary",
+ "version": "A",
+ "model": "gemini-3.5-flash-lite",
+ "trimmed_evidence": false,
+ "skipped_non_content": [
+  "acc50e4530db:p1",
+  "acc50e4530db:p2"
+ ],
+ "generation": {
+  "ok": false,
+  "error": "HTTP 503: {\"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\", \"status\": \"UNAVAILABLE\"}",
+  "seconds": 47.09202279999954,
+  "usage": {},
+  "cached": false
+ },
+ "status": "error",
+ "output": null
+}

@@ -1,0 +1,276 @@
+{
+ "feature": "summary",
+ "version": "B",
+ "model": "gemini-3.5-flash-lite",
+ "trimmed_evidence": false,
+ "skipped_non_content": [
+  "5c422a3cc4fa:p1",
+  "5c422a3cc4fa:p2",
+  "5c422a3cc4fa:p30",
+  "5c422a3cc4fa:p31"
+ ],
+ "generation": {
+  "ok": true,
+  "error": null,
+  "seconds": 8.007296899999346,
+  "usage": {
+   "promptTokenCount": 12557,
+   "candidatesTokenCount": 3160,
+   "totalTokenCount": 15717,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 12557
+    }
+   ],
+   "serviceTier": "standard"
+  },
+  "cached": true
+ },
+ "raw_output": {
+  "outline": [
+   {
+    "heading": "Definition and Exponential Form of Hyperbolic Functions",
+    "slide_ids": [
+     "5c422a3cc4fa:p3",
+     "5c422a3cc4fa:p4"
+    ],
+    "key_points": [
+     "Hyperbolic sine is defined as $\\sinh(x) = \\frac{e^x - e^{-x}}{2}$.",
+     "Hyperbolic cosine is defined as $\\cosh(x) = \\frac{e^x + e^{-x}}{2}$.",
+     "Hyperbolic tangent is defined as $\\tanh(x) = \\frac{\\sinh(x)}{\\cosh(x)} = \\frac{e^x - e^{-x}}{e^x + e^{-x}}$.",
+     "Remaining functions include cotangent $\\text{coth}(x) = \\frac{\\cosh(x)}{\\sinh(x)}$ for $x \\neq 0$, secant $\\text{sech}(x) = \\frac{1}{\\cosh(x)}$, and cosecant $\\text{csch}(x) = \\frac{1}{\\sinh(x)}$ for $x \\neq 0$."
+    ]
+   },
+   {
+    "heading": "Fundamental Identities and Symmetry Properties",
+    "slide_ids": [
+     "5c422a3cc4fa:p5",
+     "5c422a3cc4fa:p6",
+     "5c422a3cc4fa:p7",
+     "5c422a3cc4fa:p8",
+     "5c422a3cc4fa:p9",
+     "5c422a3cc4fa:p10",
+     "5c422a3cc4fa:p11",
+     "5c422a3cc4fa:p12",
+     "5c422a3cc4fa:p13",
+     "5c422a3cc4fa:p14"
+    ],
+    "key_points": [
+     "Sum and difference identities show $\\cosh x + \\sinh x = e^x$ and $\\cosh x - \\sinh x = e^{-x}$.",
+     "Hyperbolic cosine is an even function with $\\cosh(-x) = \\cosh(x)$, whereas hyperbolic sine and tangent are odd functions.",
+     "The primary Pythagorean identity is $\\cosh^2 x - \\sinh^2 x = 1$, along with $1 - \\tanh^2 x = \\text{sech}^2 x$ and $\\text{coth}^2 x - 1 = \\text{csch}^2 x$.",
+     "Sum/difference angle formulas exist for $\\sinh(x \\pm y)$, $\\cosh(x \\pm y)$, and $\\tanh(x \\pm y)$."
+    ]
+   },
+   {
+    "heading": "Derivatives of Hyperbolic Functions",
+    "slide_ids": [
+     "5c422a3cc4fa:p15",
+     "5c422a3cc4fa:p16",
+     "5c422a3cc4fa:p17",
+     "5c422a3cc4fa:p18",
+     "5c422a3cc4fa:p19",
+     "5c422a3cc4fa:p20",
+     "5c422a3cc4fa:p21",
+     "5c422a3cc4fa:p22",
+     "5c422a3cc4fa:p33"
+    ],
+    "key_points": [
+     "The derivative of $\\sinh x$ is $\\cosh x$, and the derivative of $\\cosh x$ is $\\sinh x$.",
+     "Derivatives of $\\tanh x$, $\\text{coth} x$, $\\text{sech} x$, and $\\text{csch} x$ follow standard quotient rule derivations resulting in squared or product terms.",
+     "Chain rule formulations apply when differentiating with respect to an inner function $u$, such as $\\frac{d}{dx}\\sinh u = \\cosh u \\frac{du}{dx}$.",
+     "Implicit differentiation and logarithmic differentiation are used for complex expressions involving hyperbolic terms."
+    ]
+   },
+   {
+    "heading": "Graphs and Domains/Ranges of Hyperbolic Functions",
+    "slide_ids": [
+     "5c422a3cc4fa:p23",
+     "5c422a3cc4fa:p24",
+     "5c422a3cc4fa:p25",
+     "5c422a3cc4fa:p26",
+     "5c422a3cc4fa:p27",
+     "5c422a3cc4fa:p28",
+     "5c422a3cc4fa:p29",
+     "5c422a3cc4fa:p32"
+    ],
+    "key_points": [
+     "Hyperbolic cosine has domain $\\mathbb{R}$ and range $[1, \\infty)$.",
+     "Hyperbolic sine has domain $\\mathbb{R}$ and range $\\mathbb{R}$.",
+     "Hyperbolic tangent has domain $\\mathbb{R}$, range $(-1, 1)$, and limiting values of $1$ and $-1$ at positive and negative infinity.",
+     "Secant, cosecant, and cotangent functions have specific domain exclusions at $x = 0$ and distinct ranges."
+    ]
+   }
+  ],
+  "skipped_slides": [],
+  "title": "Revision Summary: Calculus of Hyperbolic Functions",
+  "body": "## Overview\nThis lecture covers the definitions, algebraic identities, derivatives, and graphical properties of hyperbolic functions. It details their exponential formulations, symmetry rules, differentiation techniques using chain and product rules, and domain-range characteristics.\n\n## Definition and Exponential Form of Hyperbolic Functions\n- Hyperbolic sine is defined by $\\sinh(x) = \\frac{e^x - e^{-x}}{2}$ [5c422a3cc4fa:p3].\n- Hyperbolic cosine is defined by $\\cosh(x) = \\frac{e^x + e^{-x}}{2}$ [5c422a3cc4fa:p3].\n- Hyperbolic tangent is defined as the ratio $\\tanh(x) = \\frac{\\sinh(x)}{\\cosh(x)} = \\frac{e^x - e^{-x}}{e^x + e^{-x}}$ [5c422a3cc4fa:p3].\n- Additional reciprocal functions include hyperbolic cotangent $\\text{coth}(x) = \\frac{\\cosh(x)}{\\sinh(x)}$ for $x \\neq 0$, secant $\\text{sech}(x) = \\frac{1}{\\cosh(x)}$, and cosecant $\\text{csch}(x) = \\frac{1}{\\sinh(x)}$ for $x \\neq 0$ [5c422a3cc4fa:p4].\n\n## Fundamental Identities and Symmetry Properties\n- Adding and subtracting the exponential definitions yields the fundamental relations $\\cosh x + \\sinh x = e^x$ and $\\cosh x - \\sinh x = e^{-x}$ [5c422a3cc4fa:p5, 5c422a3cc4fa:p6].\n- Symmetry rules show that $\\cosh(-x) = \\cosh(x)$ making it an even function, while $\\sinh(-x) = -\\sinh(x)$ and $\\tanh(-x) = -\\tanh(x)$ are odd functions [5c422a3cc4fa:p7, 5c422a3cc4fa:p8].\n- The principal Pythagorean identity is $\\cosh^2 x - \\sinh^2 x = 1$, alongside $1 - \\tanh^2 x = \\text{sech}^2 x$ and $\\text{coth}^2 x - 1 = \\text{csch}^2 x$ [5c422a3cc4fa:p9].\n- Sum and difference formulas are established for hyperbolic functions of composite arguments such as $\\sinh(x \\pm y)$ [5c422a3cc4fa:p12].\n\n## Derivatives of Hyperbolic Functions\n- The derivative of $\\sinh x$ is $\\cosh x$, and the derivative of $\\cosh x$ is $\\sinh x$ [5c422a3cc4fa:p15, 5c422a3cc4fa:p16].\n- The derivative of $\\tanh x$ is $\\text{sech}^2 x$, and the derivative of $\\text{sech } x$ is $-\\text{sech } x \\tanh x$ [5c422a3cc4fa:p15, 5c422a3cc4fa:p17, 5c422a3cc4fa:p18].\n- When differentiating composite functions, the chain rule introduces an inner term derivative $\\frac{du}{dx}$, such that $\\frac{d}{dx}\\sinh u = \\cosh u \\frac{du}{dx}$ [5c422a3cc4fa:p19].\n- Complex equations involving products or implicit functions are differentiated using the product rule, quotient rule, and logarithmic differentiation [5c422a3cc4fa:p20, 5c422a3cc4fa:p22, 5c422a3cc4fa:p33].\n\n## Graphs and Domains/Ranges of Hyperbolic Functions\n- Hyperbolic cosine has a domain of $\\mathbb{R}$ and a range of $[1, \\infty)$ [5c422a3cc4fa:p23].\n- Hyperbolic sine has a domain of $\\mathbb{R}$ and a range of $\\mathbb{R}$ [5c422a3cc4fa:p24].\n- Hyperbolic tangent has a domain of $\\mathbb{R}$, a range of $(-1, 1)$, and horizontal asymptotes at $y = 1$ and $y = -1$ as $x$ approaches positive and negative infinity [5c422a3cc4fa:p26].\n- Reciprocal hyperbolic functions such as $\\text{csch}(x)$ and $\\text{coth}(x)$ have domain restrictions at $x = 0$ [5c422a3cc4fa:p28, 5c422a3cc4fa:p29].\n\n## Key takeaways\n- Hyperbolic functions are defined using exponential expressions involving $e^x$ and $e^{-x}$ [5c422a3cc4fa:p3, 5c422a3cc4fa:p4].\n- The fundamental identity $\\cosh^2 x - \\sinh^2 x = 1$ anchors trigonometric-like transformations [5c422a3cc4fa:p9].\n- Differentiation rules closely mirror standard trigonometric derivatives with adjusted signs [5c422a3cc4fa:p15].\n- Chain and logarithmic rules allow differentiation of complex hyperbolic expressions [5c422a3cc4fa:p19, 5c422a3cc4fa:p22].\n- Graphs display distinct asymptotic behaviors and range bounds, particularly for tangent and reciprocal functions [5c422a3cc4fa:p25, 5c422a3cc4fa:p26].",
+  "citations": [
+   "5c422a3cc4fa:p3",
+   "5c422a3cc4fa:p4",
+   "5c422a3cc4fa:p5",
+   "5c422a3cc4fa:p6",
+   "5c422a3cc4fa:p7",
+   "5c422a3cc4fa:p8",
+   "5c422a3cc4fa:p9",
+   "5c422a3cc4fa:p12",
+   "5c422a3cc4fa:p15",
+   "5c422a3cc4fa:p16",
+   "5c422a3cc4fa:p17",
+   "5c422a3cc4fa:p18",
+   "5c422a3cc4fa:p19",
+   "5c422a3cc4fa:p20",
+   "5c422a3cc4fa:p22",
+   "5c422a3cc4fa:p23",
+   "5c422a3cc4fa:p24",
+   "5c422a3cc4fa:p25",
+   "5c422a3cc4fa:p26",
+   "5c422a3cc4fa:p28",
+   "5c422a3cc4fa:p29",
+   "5c422a3cc4fa:p33"
+  ],
+  "uncertainties": [
+   "Slide 13 has a blank or unreadable number inside 'Example ()'."
+  ]
+ },
+ "status": "unchecked",
+ "output": {
+  "outline": [
+   {
+    "heading": "Definition and Exponential Form of Hyperbolic Functions",
+    "slide_ids": [
+     "5c422a3cc4fa:p3",
+     "5c422a3cc4fa:p4"
+    ],
+    "key_points": [
+     "Hyperbolic sine is defined as $\\sinh(x) = \\frac{e^x - e^{-x}}{2}$.",
+     "Hyperbolic cosine is defined as $\\cosh(x) = \\frac{e^x + e^{-x}}{2}$.",
+     "Hyperbolic tangent is defined as $\\tanh(x) = \\frac{\\sinh(x)}{\\cosh(x)} = \\frac{e^x - e^{-x}}{e^x + e^{-x}}$.",
+     "Remaining functions include cotangent $\\text{coth}(x) = \\frac{\\cosh(x)}{\\sinh(x)}$ for $x \\neq 0$, secant $\\text{sech}(x) = \\frac{1}{\\cosh(x)}$, and cosecant $\\text{csch}(x) = \\frac{1}{\\sinh(x)}$ for $x \\neq 0$."
+    ]
+   },
+   {
+    "heading": "Fundamental Identities and Symmetry Properties",
+    "slide_ids": [
+     "5c422a3cc4fa:p5",
+     "5c422a3cc4fa:p6",
+     "5c422a3cc4fa:p7",
+     "5c422a3cc4fa:p8",
+     "5c422a3cc4fa:p9",
+     "5c422a3cc4fa:p10",
+     "5c422a3cc4fa:p11",
+     "5c422a3cc4fa:p12",
+     "5c422a3cc4fa:p13",
+     "5c422a3cc4fa:p14"
+    ],
+    "key_points": [
+     "Sum and difference identities show $\\cosh x + \\sinh x = e^x$ and $\\cosh x - \\sinh x = e^{-x}$.",
+     "Hyperbolic cosine is an even function with $\\cosh(-x) = \\cosh(x)$, whereas hyperbolic sine and tangent are odd functions.",
+     "The primary Pythagorean identity is $\\cosh^2 x - \\sinh^2 x = 1$, along with $1 - \\tanh^2 x = \\text{sech}^2 x$ and $\\text{coth}^2 x - 1 = \\text{csch}^2 x$.",
+     "Sum/difference angle formulas exist for $\\sinh(x \\pm y)$, $\\cosh(x \\pm y)$, and $\\tanh(x \\pm y)$."
+    ]
+   },
+   {
+    "heading": "Derivatives of Hyperbolic Functions",
+    "slide_ids": [
+     "5c422a3cc4fa:p15",
+     "5c422a3cc4fa:p16",
+     "5c422a3cc4fa:p17",
+     "5c422a3cc4fa:p18",
+     "5c422a3cc4fa:p19",
+     "5c422a3cc4fa:p20",
+     "5c422a3cc4fa:p21",
+     "5c422a3cc4fa:p22",
+     "5c422a3cc4fa:p33"
+    ],
+    "key_points": [
+     "The derivative of $\\sinh x$ is $\\cosh x$, and the derivative of $\\cosh x$ is $\\sinh x$.",
+     "Derivatives of $\\tanh x$, $\\text{coth} x$, $\\text{sech} x$, and $\\text{csch} x$ follow standard quotient rule derivations resulting in squared or product terms.",
+     "Chain rule formulations apply when differentiating with respect to an inner function $u$, such as $\\frac{d}{dx}\\sinh u = \\cosh u \\frac{du}{dx}$.",
+     "Implicit differentiation and logarithmic differentiation are used for complex expressions involving hyperbolic terms."
+    ]
+   },
+   {
+    "heading": "Graphs and Domains/Ranges of Hyperbolic Functions",
+    "slide_ids": [
+     "5c422a3cc4fa:p23",
+     "5c422a3cc4fa:p24",
+     "5c422a3cc4fa:p25",
+     "5c422a3cc4fa:p26",
+     "5c422a3cc4fa:p27",
+     "5c422a3cc4fa:p28",
+     "5c422a3cc4fa:p29",
+     "5c422a3cc4fa:p32"
+    ],
+    "key_points": [
+     "Hyperbolic cosine has domain $\\mathbb{R}$ and range $[1, \\infty)$.",
+     "Hyperbolic sine has domain $\\mathbb{R}$ and range $\\mathbb{R}$.",
+     "Hyperbolic tangent has domain $\\mathbb{R}$, range $(-1, 1)$, and limiting values of $1$ and $-1$ at positive and negative infinity.",
+     "Secant, cosecant, and cotangent functions have specific domain exclusions at $x = 0$ and distinct ranges."
+    ]
+   }
+  ],
+  "skipped_slides": [],
+  "title": "Revision Summary: Calculus of Hyperbolic Functions",
+  "body": "## Overview\nThis lecture covers the definitions, algebraic identities, derivatives, and graphical properties of hyperbolic functions. It details their exponential formulations, symmetry rules, differentiation techniques using chain and product rules, and domain-range characteristics.\n\n## Definition and Exponential Form of Hyperbolic Functions\n- Hyperbolic sine is defined by $\\sinh(x) = \\frac{e^x - e^{-x}}{2}$ [5c422a3cc4fa:p3].\n- Hyperbolic cosine is defined by $\\cosh(x) = \\frac{e^x + e^{-x}}{2}$ [5c422a3cc4fa:p3].\n- Hyperbolic tangent is defined as the ratio $\\tanh(x) = \\frac{\\sinh(x)}{\\cosh(x)} = \\frac{e^x - e^{-x}}{e^x + e^{-x}}$ [5c422a3cc4fa:p3].\n- Additional reciprocal functions include hyperbolic cotangent $\\text{coth}(x) = \\frac{\\cosh(x)}{\\sinh(x)}$ for $x \\neq 0$, secant $\\text{sech}(x) = \\frac{1}{\\cosh(x)}$, and cosecant $\\text{csch}(x) = \\frac{1}{\\sinh(x)}$ for $x \\neq 0$ [5c422a3cc4fa:p4].\n\n## Fundamental Identities and Symmetry Properties\n- Adding and subtracting the exponential definitions yields the fundamental relations $\\cosh x + \\sinh x = e^x$ and $\\cosh x - \\sinh x = e^{-x}$ [5c422a3cc4fa:p5, 5c422a3cc4fa:p6].\n- Symmetry rules show that $\\cosh(-x) = \\cosh(x)$ making it an even function, while $\\sinh(-x) = -\\sinh(x)$ and $\\tanh(-x) = -\\tanh(x)$ are odd functions [5c422a3cc4fa:p7, 5c422a3cc4fa:p8].\n- The principal Pythagorean identity is $\\cosh^2 x - \\sinh^2 x = 1$, alongside $1 - \\tanh^2 x = \\text{sech}^2 x$ and $\\text{coth}^2 x - 1 = \\text{csch}^2 x$ [5c422a3cc4fa:p9].\n- Sum and difference formulas are established for hyperbolic functions of composite arguments such as $\\sinh(x \\pm y)$ [5c422a3cc4fa:p12].\n\n## Derivatives of Hyperbolic Functions\n- The derivative of $\\sinh x$ is $\\cosh x$, and the derivative of $\\cosh x$ is $\\sinh x$ [5c422a3cc4fa:p15, 5c422a3cc4fa:p16].\n- The derivative of $\\tanh x$ is $\\text{sech}^2 x$, and the derivative of $\\text{sech } x$ is $-\\text{sech } x \\tanh x$ [5c422a3cc4fa:p15, 5c422a3cc4fa:p17, 5c422a3cc4fa:p18].\n- When differentiating composite functions, the chain rule introduces an inner term derivative $\\frac{du}{dx}$, such that $\\frac{d}{dx}\\sinh u = \\cosh u \\frac{du}{dx}$ [5c422a3cc4fa:p19].\n- Complex equations involving products or implicit functions are differentiated using the product rule, quotient rule, and logarithmic differentiation [5c422a3cc4fa:p20, 5c422a3cc4fa:p22, 5c422a3cc4fa:p33].\n\n## Graphs and Domains/Ranges of Hyperbolic Functions\n- Hyperbolic cosine has a domain of $\\mathbb{R}$ and a range of $[1, \\infty)$ [5c422a3cc4fa:p23].\n- Hyperbolic sine has a domain of $\\mathbb{R}$ and a range of $\\mathbb{R}$ [5c422a3cc4fa:p24].\n- Hyperbolic tangent has a domain of $\\mathbb{R}$, a range of $(-1, 1)$, and horizontal asymptotes at $y = 1$ and $y = -1$ as $x$ approaches positive and negative infinity [5c422a3cc4fa:p26].\n- Reciprocal hyperbolic functions such as $\\text{csch}(x)$ and $\\text{coth}(x)$ have domain restrictions at $x = 0$ [5c422a3cc4fa:p28, 5c422a3cc4fa:p29].\n\n## Key takeaways\n- Hyperbolic functions are defined using exponential expressions involving $e^x$ and $e^{-x}$ [5c422a3cc4fa:p3, 5c422a3cc4fa:p4].\n- The fundamental identity $\\cosh^2 x - \\sinh^2 x = 1$ anchors trigonometric-like transformations [5c422a3cc4fa:p9].\n- Differentiation rules closely mirror standard trigonometric derivatives with adjusted signs [5c422a3cc4fa:p15].\n- Chain and logarithmic rules allow differentiation of complex hyperbolic expressions [5c422a3cc4fa:p19, 5c422a3cc4fa:p22].\n- Graphs display distinct asymptotic behaviors and range bounds, particularly for tangent and reciprocal functions [5c422a3cc4fa:p25, 5c422a3cc4fa:p26].",
+  "citations": [
+   "5c422a3cc4fa:p3",
+   "5c422a3cc4fa:p4",
+   "5c422a3cc4fa:p5",
+   "5c422a3cc4fa:p6",
+   "5c422a3cc4fa:p7",
+   "5c422a3cc4fa:p8",
+   "5c422a3cc4fa:p9",
+   "5c422a3cc4fa:p12",
+   "5c422a3cc4fa:p15",
+   "5c422a3cc4fa:p16",
+   "5c422a3cc4fa:p17",
+   "5c422a3cc4fa:p18",
+   "5c422a3cc4fa:p19",
+   "5c422a3cc4fa:p20",
+   "5c422a3cc4fa:p22",
+   "5c422a3cc4fa:p23",
+   "5c422a3cc4fa:p24",
+   "5c422a3cc4fa:p25",
+   "5c422a3cc4fa:p26",
+   "5c422a3cc4fa:p28",
+   "5c422a3cc4fa:p29",
+   "5c422a3cc4fa:p33"
+  ],
+  "uncertainties": [
+   "Slide 13 has a blank or unreadable number inside 'Example ()'."
+  ]
+ },
+ "evidence_slides": [
+  "5c422a3cc4fa:p3",
+  "5c422a3cc4fa:p4",
+  "5c422a3cc4fa:p5",
+  "5c422a3cc4fa:p6",
+  "5c422a3cc4fa:p7",
+  "5c422a3cc4fa:p8",
+  "5c422a3cc4fa:p9",
+  "5c422a3cc4fa:p10",
+  "5c422a3cc4fa:p11",
+  "5c422a3cc4fa:p12",
+  "5c422a3cc4fa:p13",
+  "5c422a3cc4fa:p14",
+  "5c422a3cc4fa:p15",
+  "5c422a3cc4fa:p16",
+  "5c422a3cc4fa:p17",
+  "5c422a3cc4fa:p18",
+  "5c422a3cc4fa:p19",
+  "5c422a3cc4fa:p20",
+  "5c422a3cc4fa:p21",
+  "5c422a3cc4fa:p22",
+  "5c422a3cc4fa:p23",
+  "5c422a3cc4fa:p24",
+  "5c422a3cc4fa:p25",
+  "5c422a3cc4fa:p26",
+  "5c422a3cc4fa:p27",
+  "5c422a3cc4fa:p28",
+  "5c422a3cc4fa:p29",
+  "5c422a3cc4fa:p32",
+  "5c422a3cc4fa:p33"
+ ]
+}

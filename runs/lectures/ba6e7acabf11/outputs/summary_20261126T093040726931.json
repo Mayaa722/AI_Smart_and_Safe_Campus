@@ -1,0 +1,186 @@
+{
+ "feature": "summary",
+ "version": "A",
+ "model": "gemini-3.5-flash-lite",
+ "trimmed_evidence": true,
+ "skipped_non_content": [
+  "ba6e7acabf11:p1",
+  "ba6e7acabf11:p28",
+  "ba6e7acabf11:p41",
+  "ba6e7acabf11:p56",
+  "ba6e7acabf11:p72"
+ ],
+ "generation": {
+  "ok": true,
+  "error": null,
+  "seconds": 3.7190544000004593,
+  "usage": {
+   "promptTokenCount": 23051,
+   "candidatesTokenCount": 719,
+   "totalTokenCount": 23770,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23051
+    }
+   ],
+   "serviceTier": "standard"
+  },
+  "cached": true
+ },
+ "raw_output": {
+  "title": "Revision Summary: Advanced Analytics – Theory and Methods",
+  "body": "## Overview\nThis lecture covers the third and fourth phases of the Data Analytics Lifecycle: Model Planning and Model Building [ba6e7acabf11:p2, ba6e7acabf11:p3]. It introduces core supervised and unsupervised machine learning techniques—including clustering, regression, classification, and association rules—to help data scientists solve practical prediction and pattern-discovery problems.\n\n## Model Planning: Matching Problems to Techniques\n* Model planning involves selecting an appropriate category of techniques based on the specific problem to solve [ba6e7acabf11:p4].\n* Core technique categories covered include Clustering for similarity grouping, Association Rules for action relationships, Regression for input-outcome relationships, Classification for label assignment, and Text Analysis for text data [ba6e7acabf11:p4].\n* These specific techniques provide a fundamental, easy-to-understand foundation for new data scientists across a broad range of applications [ba6e7acabf11:p5].\n\n## K-means Clustering\n* K-means is a partitional, unsupervised clustering method that divides data into non-overlapping subsets where each cluster has a centroid [ba6e7acabf11:p8, ba6e7acabf11:p9].\n* The algorithm steps are: (1) choose $K$ and select $K$ random centroids, (2) assign records to the closest centroid using a distance metric, (3) recalculate the centroid as the mean value of records in the cluster, and (4) repeat until assignments no longer change [ba6e7acabf11:p11, ba6e7acabf11:p12].\n* Clusters are evaluated using the Sum of Squared Error (SSE), defined as $\\text{SSE} = \\sum_{i=1}^{K} \\sum_{x \\in C_i} \\text{dist}^2(m_i, x)$, where $K$ is the number of clusters, $C_i$ is the $i$-th cluster, $x$ is a data point, and $m_i$ is the centroid [ba6e7acabf11:p22].\n* The ",
+  "citations": [
+   "ba6e7acabf11:p2",
+   "ba6e7acabf11:p3",
+   "ba6e7acabf11:p4",
+   "ba6e7acabf11:p5",
+   "ba6e7acabf11:p8",
+   "ba6e7acabf11:p9",
+   "ba6e7acabf11:p11",
+   "ba6e7acabf11:p12",
+   "ba6e7acabf11:p22"
+  ],
+  "uncertainties": [
+   "Bottom-left grey box text partially obscured on slide 3.",
+   "Extracted text scrambled terms in the SSE formula on slide 22.",
+   "Extracted text replaced epsilon symbols with spaces or missing characters on slide 33.",
+   "Extracted text used incorrect summation symbol and missing hat symbols in the RSS formula on slide 40."
+  ]
+ },
+ "format_repair": {
+  "task": "R0",
+  "ok": true,
+  "error": null,
+  "seconds": 8.372096799999781,
+  "usage": {
+   "promptTokenCount": 23655,
+   "candidatesTokenCount": 955,
+   "totalTokenCount": 24610,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23655
+    }
+   ],
+   "serviceTier": "standard"
+  },
+  "repair_notes": [
+   {
+    "finding": "Missing required section: ## Key takeaways",
+    "action": "fixed",
+    "reason": "Added the missing Key takeaways section to satisfy structural requirements."
+   }
+  ]
+ },
+ "code_findings": [],
+ "check_error": "Provider daily quota reached: {\"message\": \"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m0n98vb0e0j8439pg534mz85` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197650, Requested 6056. Please try again in 26m40.992s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", \"type\": \"tokens\", \"code\": \"rate_limit_exceeded\"}",
+ "status": "unchecked",
+ "output": {
+  "title": "Revision Summary: Advanced Analytics – Theory and Methods",
+  "body": "## Overview\nThis lecture covers the third and fourth phases of the Data Analytics Lifecycle: Model Planning and Model Building [ba6e7acabf11:p2, ba6e7acabf11:p3]. It introduces core supervised and unsupervised machine learning techniques—including clustering, regression, classification, and association rules—to help data scientists solve practical prediction and pattern-discovery problems.\n\n## Model Planning: Matching Problems to Techniques\n* Model planning involves selecting an appropriate category of techniques based on the specific problem to solve [ba6e7acabf11:p4].\n* Core technique categories covered include Clustering for similarity grouping, Association Rules for action relationships, Regression for input-outcome relationships, Classification for label assignment, and Text Analysis for text data [ba6e7acabf11:p4].\n* These specific techniques provide a fundamental, easy-to-understand foundation for new data scientists across a broad range of applications [ba6e7acabf11:p5].\n\n## K-means Clustering\n* K-means is a partitional, unsupervised clustering method that divides data into non-overlapping subsets where each cluster has a centroid [ba6e7acabf11:p8, ba6e7acabf11:p9].\n* The algorithm steps are: (1) choose $K$ and select $K$ random centroids, (2) assign records to the closest centroid using a distance metric, (3) recalculate the centroid as the mean value of records in the cluster, and (4) repeat until assignments no longer change [ba6e7acabf11:p11, ba6e7acabf11:p12].\n* Clusters are evaluated using the Sum of Squared Error (SSE), defined as $\\text{SSE} = \\sum_{i=1}^{K} \\sum_{x \\in C_i} \\text{dist}^2(m_i, x)$, where $K$ is the number of clusters, $C_i$ is the $i$-th cluster, $x$ is a data point, and $m_i$ is the centroid [ba6e7acabf11:p22].\n\n## Key takeaways\n* Select the appropriate analytics technique based on the specific problem category, such as clustering for grouping or regression for continuous outcomes [ba6e7acabf11:p4, ba6e7acabf11:p30].\n* Use distance metrics and iterative centroid updates in K-means clustering until cluster assignments stabilize [ba6e7acabf11:p10, ba6e7acabf11:p12].",
+  "citations": [
+   "ba6e7acabf11:p2",
+   "ba6e7acabf11:p3",
+   "ba6e7acabf11:p4",
+   "ba6e7acabf11:p5",
+   "ba6e7acabf11:p8",
+   "ba6e7acabf11:p9",
+   "ba6e7acabf11:p10",
+   "ba6e7acabf11:p11",
+   "ba6e7acabf11:p12",
+   "ba6e7acabf11:p22",
+   "ba6e7acabf11:p30"
+  ],
+  "uncertainties": [
+   "Bottom-left grey box text partially obscured on slide 3.",
+   "Extracted text scrambled terms in the SSE formula on slide 22.",
+   "Extracted text replaced epsilon symbols with spaces or missing characters on slide 33.",
+   "Extracted text used incorrect summation symbol and missing hat symbols in the RSS formula on slide 40."
+  ]
+ },
+ "evidence_slides": [
+  "ba6e7acabf11:p2",
+  "ba6e7acabf11:p3",
+  "ba6e7acabf11:p4",
+  "ba6e7acabf11:p5",
+  "ba6e7acabf11:p6",
+  "ba6e7acabf11:p7",
+  "ba6e7acabf11:p8",
+  "ba6e7acabf11:p9",
+  "ba6e7acabf11:p10",
+  "ba6e7acabf11:p11",
+  "ba6e7acabf11:p12",
+  "ba6e7acabf11:p13",
+  "ba6e7acabf11:p14",
+  "ba6e7acabf11:p15",
+  "ba6e7acabf11:p16",
+  "ba6e7acabf11:p17",
+  "ba6e7acabf11:p18",
+  "ba6e7acabf11:p19",
+  "ba6e7acabf11:p20",
+  "ba6e7acabf11:p21",
+  "ba6e7acabf11:p22",
+  "ba6e7acabf11:p23",
+  "ba6e7acabf11:p24",
+  "ba6e7acabf11:p25",
+  "ba6e7acabf11:p26",
+  "ba6e7acabf11:p27",
+  "ba6e7acabf11:p29",
+  "ba6e7acabf11:p30",
+  "ba6e7acabf11:p31",
+  "ba6e7acabf11:p32",
+  "ba6e7acabf11:p33",
+  "ba6e7acabf11:p34",
+  "ba6e7acabf11:p35",
+  "ba6e7acabf11:p36",
+  "ba6e7acabf11:p37",
+  "ba6e7acabf11:p38",
+  "ba6e7acabf11:p39",
+  "ba6e7acabf11:p40",
+  "ba6e7acabf11:p42",
+  "ba6e7acabf11:p43",
+  "ba6e7acabf11:p44",
+  "ba6e7acabf11:p45",
+  "ba6e7acabf11:p46",
+  "ba6e7acabf11:p47",
+  "ba6e7acabf11:p48",
+  "ba6e7acabf11:p49",
+  "ba6e7acabf11:p50",
+  "ba6e7acabf11:p51",
+  "ba6e7acabf11:p52",
+  "ba6e7acabf11:p53",
+  "ba6e7acabf11:p54",
+  "ba6e7acabf11:p55",
+  "ba6e7acabf11:p57",
+  "ba6e7acabf11:p58",
+  "ba6e7acabf11:p59",
+  "ba6e7acabf11:p60",
+  "ba6e7acabf11:p61",
+  "ba6e7acabf11:p62",
+  "ba6e7acabf11:p63",
+  "ba6e7acabf11:p64",
+  "ba6e7acabf11:p65",
+  "ba6e7acabf11:p66",
+  "ba6e7acabf11:p67",
+  "ba6e7acabf11:p68",
+  "ba6e7acabf11:p69",
+  "ba6e7acabf11:p70",
+  "ba6e7acabf11:p71",
+  "ba6e7acabf11:p73",
+  "ba6e7acabf11:p74",
+  "ba6e7acabf11:p75",
+  "ba6e7acabf11:p76",
+  "ba6e7acabf11:p77",
+  "ba6e7acabf11:p78",
+  "ba6e7acabf11:p79",
+  "ba6e7acabf11:p80",
+  "ba6e7acabf11:p81",
+  "ba6e7acabf11:p82",
+  "ba6e7acabf11:p83",
+  "ba6e7acabf11:p84",
+  "ba6e7acabf11:p85",
+  "ba6e7acabf11:p86"
+ ]
+}

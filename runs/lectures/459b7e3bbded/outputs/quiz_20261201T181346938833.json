@@ -1,0 +1,775 @@
+{
+ "quiz_id": "1d835fd40e5a",
+ "feature": "quiz",
+ "version": "B",
+ "model": "gemini-3.5-flash-lite",
+ "topic": null,
+ "requested": 8,
+ "questions": [
+  {
+   "stem": "Which scale of computer network is designed to cover an entire city?",
+   "options": [
+    "Wide Area Network",
+    "Local Area Network",
+    "Wireless Body Area Network",
+    "Metropolitan Area Network"
+   ],
+   "answer_index": 3,
+   "bloom_level": "understand",
+   "difficulty": "easy",
+   "explanation": "A Metropolitan Area Network (MAN) is defined in the lecture as being city-scale [459b7e3bbded:p3].",
+   "distractor_rationales": [
+    "A Wide Area Network is world-wide, such as the Internet, rather than city-scale [459b7e3bbded:p3].",
+    "A Local Area Network is used at a laboratory or office scale, not a city scale [459b7e3bbded:p3].",
+    "A Wireless Body Area Network is designed for body-scale applications, not city-scale [459b7e3bbded:p3]."
+   ],
+   "citations": [
+    "459b7e3bbded:p3"
+   ]
+  },
+  {
+   "stem": "In the client-server communication model, how is the client characterized regarding its role in connection?",
+   "options": [
+    "It is active and initiates communication.",
+    "It remains inactive until a server contacts it.",
+    "It is passive and only listens for incoming requests.",
+    "It functions strictly as a data storage repository."
+   ],
+   "answer_index": 0,
+   "bloom_level": "understand",
+   "difficulty": "medium",
+   "explanation": "The client is described as active because it initiates communication, while the server is passive [459b7e3bbded:p15].",
+   "distractor_rationales": [
+    "The client is active and initiates the interaction rather than waiting to be contacted [459b7e3bbded:p15].",
+    "Being passive and listening for requests is the characteristic of the server, not the client [459b7e3bbded:p15].",
+    "The slides define the client by its active communication initiation rather than a storage role [459b7e3bbded:p15]."
+   ],
+   "citations": [
+    "459b7e3bbded:p15"
+   ]
+  },
+  {
+   "stem": "Which characteristic is specifically associated with high frequencies in mobile communication?",
+   "options": [
+    "They follow the Earth's surface to travel long distances.",
+    "They penetrate dense objects and water effectively.",
+    "They achieve high data rates over short distances using Line of Sight.",
+    "They support submarine communication through physical barriers."
+   ],
+   "answer_index": 2,
+   "bloom_level": "understand",
+   "difficulty": "medium",
+   "explanation": "High frequencies in mobile communication provide high data rates, operate over short distances, travel in straight lines, and cannot penetrate objects, requiring Line of Sight [459b7e3bbded:p23].",
+   "distractor_rationales": [
+    "High frequencies travel short distances rather than following the Earth's surface.",
+    "High frequencies cannot penetrate objects and water.",
+    "Submarine communication relies on low frequencies that can penetrate water."
+   ],
+   "citations": [
+    "459b7e3bbded:p23"
+   ]
+  },
+  {
+   "stem": "An engineer needs a digital modulation scheme that is more complex but offers strong resistance to interference. Which technique should be selected?",
+   "options": [
+    "Frequency Shift Keying",
+    "Line of Sight Modulation",
+    "Amplitude Shift Keying",
+    "Phase Shift Keying"
+   ],
+   "answer_index": 3,
+   "bloom_level": "apply",
+   "difficulty": "hard",
+   "explanation": "Phase Shift Keying is characterized as being more complex and robust against interference [459b7e3bbded:p27].",
+   "distractor_rationales": [
+    "Frequency Shift Keying is listed with larger bandwidth needs rather than robustness characteristics in this context.",
+    "Line of Sight is a propagation characteristic, not a digital modulation scheme.",
+    "Amplitude Shift Keying is very simple and very susceptible to interference."
+   ],
+   "citations": [
+    "459b7e3bbded:p27"
+   ]
+  },
+  {
+   "stem": "An administrator configures an IPv4 address with a CIDR notation of 192.168.1.10/24. What does the /24 portion signify?",
+   "options": [
+    "The total number of bytes reserved for routing",
+    "The exact number of available IP addresses on the subnet",
+    "The number of bits allocated for the network portion",
+    "The number of host bits in the address structure"
+   ],
+   "answer_index": 2,
+   "bloom_level": "apply",
+   "difficulty": "medium",
+   "explanation": "CIDR notation specifies the number of bits allocated to the network portion of the address, as seen with /24 indicating 24 bits for the network [459b7e3bbded:p35].",
+   "distractor_rationales": [
+    "CIDR notation counts bits rather than bytes.",
+    "The prefix length defines the network mask boundary, not the exact count of assignable host addresses.",
+    "This incorrectly confuses the network portion with the remaining bits used for the host portion."
+   ],
+   "citations": [
+    "459b7e3bbded:p35"
+   ]
+  },
+  {
+   "stem": "During channel reservations in the Wi-Fi protocol, which sequence of control packets is used between the communication endpoints?",
+   "options": [
+    "Both the transmitter and receiver exchange collision detection (CD) tokens.",
+    "The transmitter sends a request-to-send (RTS) and the receiver sends a clear-to-send (CTS).",
+    "The transmitter broadcasts a clear-to-send (CTS) signal to claim the channel.",
+    "The receiver sends a request-to-send (RTS) message to initiate communication."
+   ],
+   "answer_index": 1,
+   "bloom_level": "understand",
+   "difficulty": "easy",
+   "explanation": "In wireless channel reservations, the transmitter sends a request-to-send (RTS) and the receiver replies with a clear-to-send (CTS) [459b7e3bbded:p33].",
+   "distractor_rationales": [
+    "Wi-Fi uses collision avoidance (CA) rather than collision detection (CD) tokens.",
+    "The receiver, not the transmitter, sends the clear-to-send (CTS) response.",
+    "It is the transmitter, not the receiver, that initiates the exchange with an RTS packet."
+   ],
+   "citations": [
+    "459b7e3bbded:p33"
+   ]
+  },
+  {
+   "stem": "What is the primary function of port numbers in transport layer protocols like UDP?",
+   "options": [
+    "To identify the specific application running on a computer",
+    "To guarantee that data packets arrive in sequential order",
+    "To specify the physical MAC address of the network interface card",
+    "To establish a secure handshake before data transmission begins"
+   ],
+   "answer_index": 0,
+   "bloom_level": "understand",
+   "difficulty": "easy",
+   "explanation": "Ports add additional addressing where the IP address identifies the computer and the port specifies which application on that computer is targeted [459b7e3bbded:p39].",
+   "distractor_rationales": [
+    "UDP is unreliable and does not guarantee in-order packet delivery [459b7e3bbded:p39].",
+    "Physical hardware addresses are handled by lower layers, not transport layer ports [459b7e3bbded:p39].",
+    "UDP does not perform a handshake process before communication [459b7e3bbded:p41]."
+   ],
+   "citations": [
+    "459b7e3bbded:p39"
+   ]
+  },
+  {
+   "stem": "An application developer is building a high-speed real-time video streaming service where occasional dropped frames are acceptable, but low latency is critical. Which transport layer protocol characteristic best matches this use case?",
+   "options": [
+    "TCP, because it uses sequence numbers for reliable in-order delivery",
+    "UDP, because it lacks flow or congestion control and retransmissions",
+    "TCP, because it slows down traffic to prevent network congestion",
+    "UDP, because it requires an acknowledgment packet for every frame"
+   ],
+   "answer_index": 1,
+   "bloom_level": "apply",
+   "difficulty": "medium",
+   "explanation": "UDP is faster because it has no flow or congestion control slowing down traffic and no retransmissions, making it good for real-time traffic where loss of data is acceptable [459b7e3bbded:p46].",
+   "distractor_rationales": [
+    "TCP is typically chosen for web traffic and email where data loss cannot be tolerated, not high-speed real-time streaming [459b7e3bbded:p46].",
+    "Slowing down traffic via flow and congestion control introduces delays that are undesirable for real-time streaming [459b7e3bbded:p46].",
+    "UDP does not use acknowledgment packets; acknowledgments are a feature of TCP [459b7e3bbded:p45]."
+   ],
+   "citations": [
+    "459b7e3bbded:p45",
+    "459b7e3bbded:p46"
+   ]
+  }
+ ],
+ "item_status": [
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked"
+ ],
+ "withheld": [],
+ "items": [
+  {
+   "question": {
+    "stem": "Which scale of computer network is designed to cover an entire city?",
+    "options": [
+     "Wide Area Network",
+     "Local Area Network",
+     "Wireless Body Area Network",
+     "Metropolitan Area Network"
+    ],
+    "answer_index": 3,
+    "bloom_level": "understand",
+    "difficulty": "easy",
+    "explanation": "A Metropolitan Area Network (MAN) is defined in the lecture as being city-scale [459b7e3bbded:p3].",
+    "distractor_rationales": [
+     "A Wide Area Network is world-wide, such as the Internet, rather than city-scale [459b7e3bbded:p3].",
+     "A Local Area Network is used at a laboratory or office scale, not a city scale [459b7e3bbded:p3].",
+     "A Wireless Body Area Network is designed for body-scale applications, not city-scale [459b7e3bbded:p3]."
+    ],
+    "citations": [
+     "459b7e3bbded:p3"
+    ]
+   },
+   "blueprint_item": {
+    "concept": "Network Topologies and Classification",
+    "slide_ids": [
+     "459b7e3bbded:p3"
+    ],
+    "bloom_level": "understand",
+    "key_fact_quote": "Metropolitan Area Network (MAN): city-scale",
+    "misconceptions": [
+     "Confusing a Metropolitan Area Network with a Local Area Network restricted to a single room.",
+     "Believing a Metropolitan Area Network spans globally across continents.",
+     "Thinking a Metropolitan Area Network exclusively connects wireless body sensors."
+    ]
+   },
+   "group_slides": [
+    "459b7e3bbded:p3",
+    "459b7e3bbded:p4",
+    "459b7e3bbded:p5",
+    "459b7e3bbded:p6",
+    "459b7e3bbded:p7",
+    "459b7e3bbded:p8",
+    "459b7e3bbded:p9",
+    "459b7e3bbded:p10",
+    "459b7e3bbded:p11",
+    "459b7e3bbded:p13",
+    "459b7e3bbded:p14",
+    "459b7e3bbded:p15",
+    "459b7e3bbded:p16",
+    "459b7e3bbded:p17",
+    "459b7e3bbded:p18",
+    "459b7e3bbded:p19"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "In the client-server communication model, how is the client characterized regarding its role in connection?",
+    "options": [
+     "It is active and initiates communication.",
+     "It remains inactive until a server contacts it.",
+     "It is passive and only listens for incoming requests.",
+     "It functions strictly as a data storage repository."
+    ],
+    "answer_index": 0,
+    "bloom_level": "understand",
+    "difficulty": "medium",
+    "explanation": "The client is described as active because it initiates communication, while the server is passive [459b7e3bbded:p15].",
+    "distractor_rationales": [
+     "The client is active and initiates the interaction rather than waiting to be contacted [459b7e3bbded:p15].",
+     "Being passive and listening for requests is the characteristic of the server, not the client [459b7e3bbded:p15].",
+     "The slides define the client by its active communication initiation rather than a storage role [459b7e3bbded:p15]."
+    ],
+    "citations": [
+     "459b7e3bbded:p15"
+    ]
+   },
+   "blueprint_item": {
+    "concept": "Client/Server Model Roles",
+    "slide_ids": [
+     "459b7e3bbded:p15"
+    ],
+    "bloom_level": "understand",
+    "key_fact_quote": "Client: “active” (initiates communication)",
+    "misconceptions": [
+     "Assuming the client acts passively by waiting for incoming connections.",
+     "Believing that only servers are capable of initiating requests.",
+     "Thinking both client and server maintain an exclusively passive state."
+    ]
+   },
+   "group_slides": [
+    "459b7e3bbded:p3",
+    "459b7e3bbded:p4",
+    "459b7e3bbded:p5",
+    "459b7e3bbded:p6",
+    "459b7e3bbded:p7",
+    "459b7e3bbded:p8",
+    "459b7e3bbded:p9",
+    "459b7e3bbded:p10",
+    "459b7e3bbded:p11",
+    "459b7e3bbded:p13",
+    "459b7e3bbded:p14",
+    "459b7e3bbded:p15",
+    "459b7e3bbded:p16",
+    "459b7e3bbded:p17",
+    "459b7e3bbded:p18",
+    "459b7e3bbded:p19"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "Which characteristic is specifically associated with high frequencies in mobile communication?",
+    "options": [
+     "They follow the Earth's surface to travel long distances.",
+     "They penetrate dense objects and water effectively.",
+     "They achieve high data rates over short distances using Line of Sight.",
+     "They support submarine communication through physical barriers."
+    ],
+    "answer_index": 2,
+    "bloom_level": "understand",
+    "difficulty": "medium",
+    "explanation": "High frequencies in mobile communication provide high data rates, operate over short distances, travel in straight lines, and cannot penetrate objects, requiring Line of Sight [459b7e3bbded:p23].",
+    "distractor_rationales": [
+     "High frequencies travel short distances rather than following the Earth's surface.",
+     "High frequencies cannot penetrate objects and water.",
+     "Submarine communication relies on low frequencies that can penetrate water."
+    ],
+    "citations": [
+     "459b7e3bbded:p23"
+    ]
+   },
+   "blueprint_item": {
+    "concept": "Wireless Communication Frequencies",
+    "slide_ids": [
+     "459b7e3bbded:p23"
+    ],
+    "bloom_level": "understand",
+    "key_fact_quote": "cannot penetrate objects (“Line of Sight” or LOS)",
+    "misconceptions": [
+     "High frequencies can travel long distances by following the Earth's surface.",
+     "High frequencies provide low data rates compared to low frequencies.",
+     "High frequencies easily penetrate objects and water for submarine communication."
+    ]
+   },
+   "group_slides": [
+    "459b7e3bbded:p20",
+    "459b7e3bbded:p21",
+    "459b7e3bbded:p22",
+    "459b7e3bbded:p23",
+    "459b7e3bbded:p24",
+    "459b7e3bbded:p26",
+    "459b7e3bbded:p27",
+    "459b7e3bbded:p28",
+    "459b7e3bbded:p29"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "An engineer needs a digital modulation scheme that is more complex but offers strong resistance to interference. Which technique should be selected?",
+    "options": [
+     "Frequency Shift Keying",
+     "Line of Sight Modulation",
+     "Amplitude Shift Keying",
+     "Phase Shift Keying"
+    ],
+    "answer_index": 3,
+    "bloom_level": "apply",
+    "difficulty": "hard",
+    "explanation": "Phase Shift Keying is characterized as being more complex and robust against interference [459b7e3bbded:p27].",
+    "distractor_rationales": [
+     "Frequency Shift Keying is listed with larger bandwidth needs rather than robustness characteristics in this context.",
+     "Line of Sight is a propagation characteristic, not a digital modulation scheme.",
+     "Amplitude Shift Keying is very simple and very susceptible to interference."
+    ],
+    "citations": [
+     "459b7e3bbded:p27"
+    ]
+   },
+   "blueprint_item": {
+    "concept": "Digital Modulation Techniques",
+    "slide_ids": [
+     "459b7e3bbded:p27"
+    ],
+    "bloom_level": "apply",
+    "key_fact_quote": "Phase Shift Keying (PSK): • more complex • robust against interference",
+    "misconceptions": [
+     "Amplitude Shift Keying is the most robust modulation against interference.",
+     "Phase Shift Keying has very low bandwidth requirements and is very simple.",
+     "Frequency Shift Keying requires no bandwidth at all."
+    ]
+   },
+   "group_slides": [
+    "459b7e3bbded:p20",
+    "459b7e3bbded:p21",
+    "459b7e3bbded:p22",
+    "459b7e3bbded:p23",
+    "459b7e3bbded:p24",
+    "459b7e3bbded:p26",
+    "459b7e3bbded:p27",
+    "459b7e3bbded:p28",
+    "459b7e3bbded:p29"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "An administrator configures an IPv4 address with a CIDR notation of 192.168.1.10/24. What does the /24 portion signify?",
+    "options": [
+     "The total number of bytes reserved for routing",
+     "The exact number of available IP addresses on the subnet",
+     "The number of bits allocated for the network portion",
+     "The number of host bits in the address structure"
+    ],
+    "answer_index": 2,
+    "bloom_level": "apply",
+    "difficulty": "medium",
+    "explanation": "CIDR notation specifies the number of bits allocated to the network portion of the address, as seen with /24 indicating 24 bits for the network [459b7e3bbded:p35].",
+    "distractor_rationales": [
+     "CIDR notation counts bits rather than bytes.",
+     "The prefix length defines the network mask boundary, not the exact count of assignable host addresses.",
+     "This incorrectly confuses the network portion with the remaining bits used for the host portion."
+    ],
+    "citations": [
+     "459b7e3bbded:p35"
+    ]
+   },
+   "blueprint_item": {
+    "concept": "IPv4 CIDR Notation",
+    "slide_ids": [
+     "459b7e3bbded:p35"
+    ],
+    "bloom_level": "apply",
+    "key_fact_quote": "192.168.1.10/24 (24 bits for network portion).",
+    "misconceptions": [
+     "The suffix represents the number of host bits instead of network bits.",
+     "The suffix indicates the total number of bytes reserved for routing.",
+     "The prefix length specifies the exact number of available IP addresses."
+    ]
+   },
+   "group_slides": [
+    "459b7e3bbded:p30",
+    "459b7e3bbded:p31",
+    "459b7e3bbded:p32",
+    "459b7e3bbded:p33",
+    "459b7e3bbded:p34",
+    "459b7e3bbded:p35",
+    "459b7e3bbded:p36",
+    "459b7e3bbded:p37",
+    "459b7e3bbded:p38"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "During channel reservations in the Wi-Fi protocol, which sequence of control packets is used between the communication endpoints?",
+    "options": [
+     "Both the transmitter and receiver exchange collision detection (CD) tokens.",
+     "The transmitter sends a request-to-send (RTS) and the receiver sends a clear-to-send (CTS).",
+     "The transmitter broadcasts a clear-to-send (CTS) signal to claim the channel.",
+     "The receiver sends a request-to-send (RTS) message to initiate communication."
+    ],
+    "answer_index": 1,
+    "bloom_level": "understand",
+    "difficulty": "easy",
+    "explanation": "In wireless channel reservations, the transmitter sends a request-to-send (RTS) and the receiver replies with a clear-to-send (CTS) [459b7e3bbded:p33].",
+    "distractor_rationales": [
+     "Wi-Fi uses collision avoidance (CA) rather than collision detection (CD) tokens.",
+     "The receiver, not the transmitter, sends the clear-to-send (CTS) response.",
+     "It is the transmitter, not the receiver, that initiates the exchange with an RTS packet."
+    ],
+    "citations": [
+     "459b7e3bbded:p33"
+    ]
+   },
+   "blueprint_item": {
+    "concept": "Wi-Fi CSMA/CA Channel Reservations",
+    "slide_ids": [
+     "459b7e3bbded:p33"
+    ],
+    "bloom_level": "understand",
+    "key_fact_quote": "Transmitter sends request-to-send (RTS) \nReceiver sends clear-to-send (CTS)",
+    "misconceptions": [
+     "The receiver sends a request-to-send (RTS) message to initiate communication.",
+     "Both the transmitter and receiver exchange collision detection (CD) tokens.",
+     "The transmitter broadcasts a clear-to-send (CTS) signal to claim the channel."
+    ]
+   },
+   "group_slides": [
+    "459b7e3bbded:p30",
+    "459b7e3bbded:p31",
+    "459b7e3bbded:p32",
+    "459b7e3bbded:p33",
+    "459b7e3bbded:p34",
+    "459b7e3bbded:p35",
+    "459b7e3bbded:p36",
+    "459b7e3bbded:p37",
+    "459b7e3bbded:p38"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "What is the primary function of port numbers in transport layer protocols like UDP?",
+    "options": [
+     "To identify the specific application running on a computer",
+     "To guarantee that data packets arrive in sequential order",
+     "To specify the physical MAC address of the network interface card",
+     "To establish a secure handshake before data transmission begins"
+    ],
+    "answer_index": 0,
+    "bloom_level": "understand",
+    "difficulty": "easy",
+    "explanation": "Ports add additional addressing where the IP address identifies the computer and the port specifies which application on that computer is targeted [459b7e3bbded:p39].",
+    "distractor_rationales": [
+     "UDP is unreliable and does not guarantee in-order packet delivery [459b7e3bbded:p39].",
+     "Physical hardware addresses are handled by lower layers, not transport layer ports [459b7e3bbded:p39].",
+     "UDP does not perform a handshake process before communication [459b7e3bbded:p41]."
+    ],
+    "citations": [
+     "459b7e3bbded:p39"
+    ]
+   },
+   "blueprint_item": {
+    "concept": "UDP Protocol Characteristics and Port Addressing",
+    "slide_ids": [
+     "459b7e3bbded:p39"
+    ],
+    "bloom_level": "understand",
+    "key_fact_quote": "IP address tell you which computer \n• Ports tell you which application on that computer",
+    "misconceptions": [
+     "Ports are used to specify the physical hardware address of a device.",
+     "UDP ensures reliable in-order delivery of packets without packet loss.",
+     "Port numbers are mandatory components of every URL string."
+    ]
+   },
+   "group_slides": [
+    "459b7e3bbded:p39",
+    "459b7e3bbded:p40",
+    "459b7e3bbded:p41",
+    "459b7e3bbded:p42",
+    "459b7e3bbded:p43",
+    "459b7e3bbded:p44",
+    "459b7e3bbded:p45",
+    "459b7e3bbded:p46",
+    "459b7e3bbded:p47",
+    "459b7e3bbded:p48",
+    "459b7e3bbded:p49",
+    "459b7e3bbded:p50"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "An application developer is building a high-speed real-time video streaming service where occasional dropped frames are acceptable, but low latency is critical. Which transport layer protocol characteristic best matches this use case?",
+    "options": [
+     "TCP, because it uses sequence numbers for reliable in-order delivery",
+     "UDP, because it lacks flow or congestion control and retransmissions",
+     "TCP, because it slows down traffic to prevent network congestion",
+     "UDP, because it requires an acknowledgment packet for every frame"
+    ],
+    "answer_index": 1,
+    "bloom_level": "apply",
+    "difficulty": "medium",
+    "explanation": "UDP is faster because it has no flow or congestion control slowing down traffic and no retransmissions, making it good for real-time traffic where loss of data is acceptable [459b7e3bbded:p46].",
+    "distractor_rationales": [
+     "TCP is typically chosen for web traffic and email where data loss cannot be tolerated, not high-speed real-time streaming [459b7e3bbded:p46].",
+     "Slowing down traffic via flow and congestion control introduces delays that are undesirable for real-time streaming [459b7e3bbded:p46].",
+     "UDP does not use acknowledgment packets; acknowledgments are a feature of TCP [459b7e3bbded:p45]."
+    ],
+    "citations": [
+     "459b7e3bbded:p45",
+     "459b7e3bbded:p46"
+    ]
+   },
+   "blueprint_item": {
+    "concept": "Comparison of TCP and UDP Features",
+    "slide_ids": [
+     "459b7e3bbded:p45",
+     "459b7e3bbded:p46"
+    ],
+    "bloom_level": "apply",
+    "key_fact_quote": "TCP (Transmission Control Protocol) \n• Reliable protocol!",
+    "misconceptions": [
+     "UDP uses acknowledgment packets to ensure reliable delivery.",
+     "TCP avoids flow control and congestion control to maximize streaming speed.",
+     "UDP is the preferred protocol for financial transactions and emails."
+    ]
+   },
+   "group_slides": [
+    "459b7e3bbded:p39",
+    "459b7e3bbded:p40",
+    "459b7e3bbded:p41",
+    "459b7e3bbded:p42",
+    "459b7e3bbded:p43",
+    "459b7e3bbded:p44",
+    "459b7e3bbded:p45",
+    "459b7e3bbded:p46",
+    "459b7e3bbded:p47",
+    "459b7e3bbded:p48",
+    "459b7e3bbded:p49",
+    "459b7e3bbded:p50"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  }
+ ],
+ "parts": [
+  {
+   "slides": [
+    "459b7e3bbded:p3",
+    "459b7e3bbded:p4",
+    "459b7e3bbded:p5",
+    "459b7e3bbded:p6",
+    "459b7e3bbded:p7",
+    "459b7e3bbded:p8",
+    "459b7e3bbded:p9",
+    "459b7e3bbded:p10",
+    "459b7e3bbded:p11",
+    "459b7e3bbded:p13",
+    "459b7e3bbded:p14",
+    "459b7e3bbded:p15",
+    "459b7e3bbded:p16",
+    "459b7e3bbded:p17",
+    "459b7e3bbded:p18",
+    "459b7e3bbded:p19"
+   ],
+   "requested": 2,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 5.8703058999999485,
+    "usage": {
+     "promptTokenCount": 4175,
+     "candidatesTokenCount": 880,
+     "totalTokenCount": 5055,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 4175
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": true
+   },
+   "notes": "The provided lecture slides fully support these two multiple-choice questions covering network classifications and the client-server model."
+  },
+  {
+   "slides": [
+    "459b7e3bbded:p20",
+    "459b7e3bbded:p21",
+    "459b7e3bbded:p22",
+    "459b7e3bbded:p23",
+    "459b7e3bbded:p24",
+    "459b7e3bbded:p26",
+    "459b7e3bbded:p27",
+    "459b7e3bbded:p28",
+    "459b7e3bbded:p29"
+   ],
+   "requested": 2,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 5.178679799999372,
+    "usage": {
+     "promptTokenCount": 3366,
+     "candidatesTokenCount": 788,
+     "totalTokenCount": 4154,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 3366
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": true
+   },
+   "notes": "All requested items were successfully generated based on the provided lecture slides."
+  },
+  {
+   "slides": [
+    "459b7e3bbded:p30",
+    "459b7e3bbded:p31",
+    "459b7e3bbded:p32",
+    "459b7e3bbded:p33",
+    "459b7e3bbded:p34",
+    "459b7e3bbded:p35",
+    "459b7e3bbded:p36",
+    "459b7e3bbded:p37",
+    "459b7e3bbded:p38"
+   ],
+   "requested": 2,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 3.442784099999699,
+    "usage": {
+     "promptTokenCount": 3726,
+     "candidatesTokenCount": 958,
+     "totalTokenCount": 4684,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 3726
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": true
+   },
+   "notes": "Two complete and balanced questions have been generated covering CIDR notation and Wi-Fi channel reservations."
+  },
+  {
+   "slides": [
+    "459b7e3bbded:p39",
+    "459b7e3bbded:p40",
+    "459b7e3bbded:p41",
+    "459b7e3bbded:p42",
+    "459b7e3bbded:p43",
+    "459b7e3bbded:p44",
+    "459b7e3bbded:p45",
+    "459b7e3bbded:p46",
+    "459b7e3bbded:p47",
+    "459b7e3bbded:p48",
+    "459b7e3bbded:p49",
+    "459b7e3bbded:p50"
+   ],
+   "requested": 2,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 3.679399300001023,
+    "usage": {
+     "promptTokenCount": 3701,
+     "candidatesTokenCount": 1034,
+     "totalTokenCount": 4735,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 3701
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": true
+   },
+   "format_repair": {
+    "task": "R0",
+    "ok": true,
+    "error": null,
+    "seconds": 3.0876195000000735,
+    "usage": {
+     "promptTokenCount": 4426,
+     "candidatesTokenCount": 1083,
+     "totalTokenCount": 5509,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 4426
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "repair_notes": [
+     {
+      "finding": "Question 1: Needs one distractor rationale per wrong option",
+      "action": "fixed",
+      "reason": "Reduced the distractor rationales array from 4 elements to 3 elements to match the number of incorrect options for Question 1."
+     }
+    ]
+   },
+   "notes": "The blueprint covers two core concepts spanning UDP operation and the comparison between TCP and UDP based on the provided slides."
+  }
+ ]
+}

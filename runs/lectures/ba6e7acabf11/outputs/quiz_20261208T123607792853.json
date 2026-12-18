@@ -1,0 +1,758 @@
+{
+ "quiz_id": "bcdcea6be6e3",
+ "feature": "quiz",
+ "version": "A",
+ "model": "gemini-3.5-flash-lite",
+ "topic": null,
+ "requested": 8,
+ "questions": [
+  {
+   "stem": "Which machine learning problem category and algorithm are best suited when you want to assign known labels to objects?",
+   "options": [
+    "Association Rules using the Apriori algorithm",
+    "Clustering using K-means clustering",
+    "Regression using Linear Regression",
+    "Classification using Naive Bayes and Decision Trees"
+   ],
+   "answer_index": 3,
+   "bloom_level": "understand",
+   "difficulty": "easy",
+   "explanation": "According to the techniques overview table, assigning known labels to objects corresponds to the Classification category, which includes Naïve Bayes and Decision Trees [ba6e7acabf11:p4].",
+   "distractor_rationales": [
+    "Association Rules are used to discover relationships between actions or items, such as using Apriori [ba6e7acabf11:p4].",
+    "Clustering is used to group items by similarity and find structure in unlabelled data [ba6e7acabf11:p4].",
+    "Regression is used to determine the relationship between an outcome and input variables, such as Linear Regression [ba6e7acabf11:p4]."
+   ],
+   "citations": [
+    "ba6e7acabf11:p4"
+   ]
+  },
+  {
+   "stem": "During the execution of the K-means clustering algorithm, how are the new centroids determined after data records have been assigned to clusters?",
+   "options": [
+    "By calculating the mean value of all the records in the cluster",
+    "By selecting the single data point that lies furthest from all other records in the cluster",
+    "By taking the median value of all records contained within the cluster",
+    "By choosing a random coordinate within the bounding box of the cluster"
+   ],
+   "answer_index": 0,
+   "bloom_level": "understand",
+   "difficulty": "medium",
+   "explanation": "Step 3 of the K-means algorithm specifies that centroids are recalculated as the mean value of all the records in the cluster [ba6e7acabf11:p12].",
+   "distractor_rationales": [
+    "Centroids represent the center of the cluster rather than the furthest data point [ba6e7acabf11:p9, ba6e7acabf11:p12].",
+    "The median is not used; centroids are defined using the mean value of the records [ba6e7acabf11:p12].",
+    "Centroids are computed mathematically from the cluster data rather than being chosen randomly after initialization [ba6e7acabf11:p11, ba6e7acabf11:p12]."
+   ],
+   "citations": [
+    "ba6e7acabf11:p12"
+   ]
+  },
+  {
+   "stem": "What does the Sum of Squared Error (SSE) measure in the evaluation of K-means clusters?",
+   "options": [
+    "The absolute difference between the largest cluster and the smallest cluster",
+    "The total count of data points assigned to the primary centroid",
+    "The squared distance from each data point to its nearest cluster representative",
+    "The average distance between all pairs of centroids in the dataset"
+   ],
+   "answer_index": 2,
+   "bloom_level": "understand",
+   "difficulty": "easy",
+   "explanation": "SSE is computed by squaring the errors (distances from each point to its nearest cluster representative) and summing them up [ba6e7acabf11:p22].",
+   "distractor_rationales": [
+    "This option describes measuring differences in cluster sizes rather than distances to representatives.",
+    "This option incorrectly focuses on point counts rather than distance errors.",
+    "This option measures distances between centroids rather than distances from points to their assigned cluster representative."
+   ],
+   "citations": [
+    "ba6e7acabf11:p22"
+   ]
+  },
+  {
+   "stem": "In the context of the simple linear regression model, what does the random error term (residual) represent for population data?",
+   "options": [
+    "The y-intercept of the population regression line",
+    "The sum of all squared independent variables",
+    "The exact slope of the estimated regression model",
+    "The difference between the actual value of y and the predicted value of y"
+   ],
+   "answer_index": 3,
+   "bloom_level": "understand",
+   "difficulty": "easy",
+   "explanation": "The random error (residual) denotes the difference between the actual value of y and the predicted value of y for population data [ba6e7acabf11:p33].",
+   "distractor_rationales": [
+    "The y-intercept represents the constant term A, not the residual error.",
+    "The sum of squared independent variables is not the definition of the random error term.",
+    "The slope represents the rate of change parameter B, not the residual error."
+   ],
+   "citations": [
+    "ba6e7acabf11:p33"
+   ]
+  },
+  {
+   "stem": "When building a multiple regression model to relate a dependent variable to multiple independent variables, why is a probabilistic model preferred over a deterministic model in practice?",
+   "options": [
+    "Because probabilistic models completely eliminate population regression coefficients and avoid the need for matrix notation.",
+    "Because a deterministic model assumes that the residual sum of squares is always equal to zero for every single data point.",
+    "Because variables are rarely deterministically related to predictors, necessitating a random deviation term to account for reality.",
+    "Because deterministic models can only fit regression lines in 2-dimensional space without handling any explanatory variables."
+   ],
+   "answer_index": 2,
+   "bloom_level": "understand",
+   "difficulty": "medium",
+   "explanation": "In practice, the response variable $y$ is rarely deterministically related to predictors $x_i$'s, making a probabilistic model more realistic by adding a random deviation term $e$ to a deterministic function [ba6e7acabf11:p38].",
+   "distractor_rationales": [
+    "Incorrect because probabilistic models still rely on population regression coefficients ($\\beta_i$) and matrix formulations.",
+    "Incorrect because deterministic relationships imply zero error, whereas probabilistic models explicitly incorporate random deviations rather than setting the residual sum of squares to zero.",
+    "Incorrect because simple regression models fit lines in 2-dimensional space, whereas multiple models fit planes in 3D, and the choice of probabilistic model depends on real-world variability rather than spatial limitations."
+   ],
+   "citations": [
+    "ba6e7acabf11:p38"
+   ]
+  },
+  {
+   "stem": "In the Naïve Bayesian classifier test phase, how is the final class label determined for a new instance given its specific assignment of input variables?",
+   "options": [
+    "By directly utilizing the residual sum of squares to minimize the distance between the training dataset and the test instance.",
+    "By computing and assigning the class label that maximizes the product of the conditional probabilities and the class prior probability.",
+    "By selecting the class label that has the highest individual class prior probability regardless of the input variables.",
+    "By averaging all continuous input values and checking whether they exceed the predictor prior probability."
+   ],
+   "answer_index": 1,
+   "bloom_level": "apply",
+   "difficulty": "medium",
+   "explanation": "To classify a new instance, the Naïve Bayesian classifier assigns the label that maximizes the value of the product of the conditional probabilities $\\prod_{i}^{m} P(a_i|b_j)$ multiplied by the class prior probability $P(b_j)$ [ba6e7acabf11:p49, ba6e7acabf11:p53].",
+   "distractor_rationales": [
+    "Incorrect because the residual sum of squares is a measure of fit used in regression models rather than Naïve Bayesian classification.",
+    "Incorrect because classification considers both the conditional likelihoods of the input variables and the class priors via the MAP rule, not just the prior probability alone.",
+    "Incorrect because Naïve Bayesian classifiers handle discrete input variables rather than averaging continuous input values."
+   ],
+   "citations": [
+    "ba6e7acabf11:p49",
+    "ba6e7acabf11:p53"
+   ]
+  },
+  {
+   "stem": "In the context of the Apriori algorithm, what does the Apriori property state about frequent itemsets?",
+   "options": [
+    "Any subset of a frequent itemset is also frequent.",
+    "Any subset of an infrequent itemset must be frequent.",
+    "Any superset of an infrequent itemset is always frequent.",
+    "Any superset of a frequent itemset is always infrequent."
+   ],
+   "answer_index": 0,
+   "bloom_level": "remember",
+   "difficulty": "easy",
+   "explanation": "The Apriori property states that any subset of a frequent itemset must also be frequent [ba6e7acabf11:p77].",
+   "distractor_rationales": [
+    "Subsets of infrequent itemsets are not required to be frequent.",
+    "This reverses the direction of the property; supersets of infrequent itemsets are pruned, not made frequent.",
+    "Supersets of frequent itemsets are not necessarily infrequent; they are candidates that require support checking."
+   ],
+   "citations": [
+    "ba6e7acabf11:p77"
+   ]
+  },
+  {
+   "stem": "Using the confusion matrix provided in the lecture, what is the computed accuracy of the classification model?",
+   "options": [
+    "0.87",
+    "0.93",
+    "0.95",
+    "0.96"
+   ],
+   "answer_index": 1,
+   "bloom_level": "apply",
+   "difficulty": "medium",
+   "explanation": "Accuracy is calculated as the sum of correct predictions (diagonals) divided by the sum of the entire table, which is $(262 + 671) / 1000 = 0.93$ [ba6e7acabf11:p55].",
+   "distractor_rationales": [
+    "0.87 is the specificity (true negative rate), calculated as 262/300 [ba6e7acabf11:p55].",
+    "0.95 is the precision, calculated as true positives divided by the sum of the second column (671/709) [ba6e7acabf11:p55].",
+    "0.96 is the recall, calculated as true positives divided by the sum of the second row (671/700) [ba6e7acabf11:p55]."
+   ],
+   "citations": [
+    "ba6e7acabf11:p55"
+   ]
+  }
+ ],
+ "item_status": [
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked"
+ ],
+ "withheld": [],
+ "items": [
+  {
+   "question": {
+    "stem": "Which machine learning problem category and algorithm are best suited when you want to assign known labels to objects?",
+    "options": [
+     "Association Rules using the Apriori algorithm",
+     "Clustering using K-means clustering",
+     "Regression using Linear Regression",
+     "Classification using Naive Bayes and Decision Trees"
+    ],
+    "answer_index": 3,
+    "bloom_level": "understand",
+    "difficulty": "easy",
+    "explanation": "According to the techniques overview table, assigning known labels to objects corresponds to the Classification category, which includes Naïve Bayes and Decision Trees [ba6e7acabf11:p4].",
+    "distractor_rationales": [
+     "Association Rules are used to discover relationships between actions or items, such as using Apriori [ba6e7acabf11:p4].",
+     "Clustering is used to group items by similarity and find structure in unlabelled data [ba6e7acabf11:p4].",
+     "Regression is used to determine the relationship between an outcome and input variables, such as Linear Regression [ba6e7acabf11:p4]."
+    ],
+    "citations": [
+     "ba6e7acabf11:p4"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "ba6e7acabf11:p2",
+    "ba6e7acabf11:p3",
+    "ba6e7acabf11:p4",
+    "ba6e7acabf11:p5",
+    "ba6e7acabf11:p6",
+    "ba6e7acabf11:p7",
+    "ba6e7acabf11:p8",
+    "ba6e7acabf11:p9",
+    "ba6e7acabf11:p10",
+    "ba6e7acabf11:p11",
+    "ba6e7acabf11:p12",
+    "ba6e7acabf11:p13",
+    "ba6e7acabf11:p14",
+    "ba6e7acabf11:p15",
+    "ba6e7acabf11:p16",
+    "ba6e7acabf11:p17"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "During the execution of the K-means clustering algorithm, how are the new centroids determined after data records have been assigned to clusters?",
+    "options": [
+     "By calculating the mean value of all the records in the cluster",
+     "By selecting the single data point that lies furthest from all other records in the cluster",
+     "By taking the median value of all records contained within the cluster",
+     "By choosing a random coordinate within the bounding box of the cluster"
+    ],
+    "answer_index": 0,
+    "bloom_level": "understand",
+    "difficulty": "medium",
+    "explanation": "Step 3 of the K-means algorithm specifies that centroids are recalculated as the mean value of all the records in the cluster [ba6e7acabf11:p12].",
+    "distractor_rationales": [
+     "Centroids represent the center of the cluster rather than the furthest data point [ba6e7acabf11:p9, ba6e7acabf11:p12].",
+     "The median is not used; centroids are defined using the mean value of the records [ba6e7acabf11:p12].",
+     "Centroids are computed mathematically from the cluster data rather than being chosen randomly after initialization [ba6e7acabf11:p11, ba6e7acabf11:p12]."
+    ],
+    "citations": [
+     "ba6e7acabf11:p12"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "ba6e7acabf11:p2",
+    "ba6e7acabf11:p3",
+    "ba6e7acabf11:p4",
+    "ba6e7acabf11:p5",
+    "ba6e7acabf11:p6",
+    "ba6e7acabf11:p7",
+    "ba6e7acabf11:p8",
+    "ba6e7acabf11:p9",
+    "ba6e7acabf11:p10",
+    "ba6e7acabf11:p11",
+    "ba6e7acabf11:p12",
+    "ba6e7acabf11:p13",
+    "ba6e7acabf11:p14",
+    "ba6e7acabf11:p15",
+    "ba6e7acabf11:p16",
+    "ba6e7acabf11:p17"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "What does the Sum of Squared Error (SSE) measure in the evaluation of K-means clusters?",
+    "options": [
+     "The absolute difference between the largest cluster and the smallest cluster",
+     "The total count of data points assigned to the primary centroid",
+     "The squared distance from each data point to its nearest cluster representative",
+     "The average distance between all pairs of centroids in the dataset"
+    ],
+    "answer_index": 2,
+    "bloom_level": "understand",
+    "difficulty": "easy",
+    "explanation": "SSE is computed by squaring the errors (distances from each point to its nearest cluster representative) and summing them up [ba6e7acabf11:p22].",
+    "distractor_rationales": [
+     "This option describes measuring differences in cluster sizes rather than distances to representatives.",
+     "This option incorrectly focuses on point counts rather than distance errors.",
+     "This option measures distances between centroids rather than distances from points to their assigned cluster representative."
+    ],
+    "citations": [
+     "ba6e7acabf11:p22"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "ba6e7acabf11:p18",
+    "ba6e7acabf11:p19",
+    "ba6e7acabf11:p20",
+    "ba6e7acabf11:p21",
+    "ba6e7acabf11:p22",
+    "ba6e7acabf11:p23",
+    "ba6e7acabf11:p24",
+    "ba6e7acabf11:p25",
+    "ba6e7acabf11:p26",
+    "ba6e7acabf11:p27",
+    "ba6e7acabf11:p29",
+    "ba6e7acabf11:p30",
+    "ba6e7acabf11:p31",
+    "ba6e7acabf11:p32",
+    "ba6e7acabf11:p33",
+    "ba6e7acabf11:p34"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "In the context of the simple linear regression model, what does the random error term (residual) represent for population data?",
+    "options": [
+     "The y-intercept of the population regression line",
+     "The sum of all squared independent variables",
+     "The exact slope of the estimated regression model",
+     "The difference between the actual value of y and the predicted value of y"
+    ],
+    "answer_index": 3,
+    "bloom_level": "understand",
+    "difficulty": "easy",
+    "explanation": "The random error (residual) denotes the difference between the actual value of y and the predicted value of y for population data [ba6e7acabf11:p33].",
+    "distractor_rationales": [
+     "The y-intercept represents the constant term A, not the residual error.",
+     "The sum of squared independent variables is not the definition of the random error term.",
+     "The slope represents the rate of change parameter B, not the residual error."
+    ],
+    "citations": [
+     "ba6e7acabf11:p33"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "ba6e7acabf11:p18",
+    "ba6e7acabf11:p19",
+    "ba6e7acabf11:p20",
+    "ba6e7acabf11:p21",
+    "ba6e7acabf11:p22",
+    "ba6e7acabf11:p23",
+    "ba6e7acabf11:p24",
+    "ba6e7acabf11:p25",
+    "ba6e7acabf11:p26",
+    "ba6e7acabf11:p27",
+    "ba6e7acabf11:p29",
+    "ba6e7acabf11:p30",
+    "ba6e7acabf11:p31",
+    "ba6e7acabf11:p32",
+    "ba6e7acabf11:p33",
+    "ba6e7acabf11:p34"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "When building a multiple regression model to relate a dependent variable to multiple independent variables, why is a probabilistic model preferred over a deterministic model in practice?",
+    "options": [
+     "Because probabilistic models completely eliminate population regression coefficients and avoid the need for matrix notation.",
+     "Because a deterministic model assumes that the residual sum of squares is always equal to zero for every single data point.",
+     "Because variables are rarely deterministically related to predictors, necessitating a random deviation term to account for reality.",
+     "Because deterministic models can only fit regression lines in 2-dimensional space without handling any explanatory variables."
+    ],
+    "answer_index": 2,
+    "bloom_level": "understand",
+    "difficulty": "medium",
+    "explanation": "In practice, the response variable $y$ is rarely deterministically related to predictors $x_i$'s, making a probabilistic model more realistic by adding a random deviation term $e$ to a deterministic function [ba6e7acabf11:p38].",
+    "distractor_rationales": [
+     "Incorrect because probabilistic models still rely on population regression coefficients ($\\beta_i$) and matrix formulations.",
+     "Incorrect because deterministic relationships imply zero error, whereas probabilistic models explicitly incorporate random deviations rather than setting the residual sum of squares to zero.",
+     "Incorrect because simple regression models fit lines in 2-dimensional space, whereas multiple models fit planes in 3D, and the choice of probabilistic model depends on real-world variability rather than spatial limitations."
+    ],
+    "citations": [
+     "ba6e7acabf11:p38"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "ba6e7acabf11:p35",
+    "ba6e7acabf11:p36",
+    "ba6e7acabf11:p37",
+    "ba6e7acabf11:p38",
+    "ba6e7acabf11:p39",
+    "ba6e7acabf11:p40",
+    "ba6e7acabf11:p42",
+    "ba6e7acabf11:p43",
+    "ba6e7acabf11:p44",
+    "ba6e7acabf11:p45",
+    "ba6e7acabf11:p46",
+    "ba6e7acabf11:p47",
+    "ba6e7acabf11:p48",
+    "ba6e7acabf11:p49",
+    "ba6e7acabf11:p50",
+    "ba6e7acabf11:p51",
+    "ba6e7acabf11:p52",
+    "ba6e7acabf11:p53"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "In the Naïve Bayesian classifier test phase, how is the final class label determined for a new instance given its specific assignment of input variables?",
+    "options": [
+     "By directly utilizing the residual sum of squares to minimize the distance between the training dataset and the test instance.",
+     "By computing and assigning the class label that maximizes the product of the conditional probabilities and the class prior probability.",
+     "By selecting the class label that has the highest individual class prior probability regardless of the input variables.",
+     "By averaging all continuous input values and checking whether they exceed the predictor prior probability."
+    ],
+    "answer_index": 1,
+    "bloom_level": "apply",
+    "difficulty": "medium",
+    "explanation": "To classify a new instance, the Naïve Bayesian classifier assigns the label that maximizes the value of the product of the conditional probabilities $\\prod_{i}^{m} P(a_i|b_j)$ multiplied by the class prior probability $P(b_j)$ [ba6e7acabf11:p49, ba6e7acabf11:p53].",
+    "distractor_rationales": [
+     "Incorrect because the residual sum of squares is a measure of fit used in regression models rather than Naïve Bayesian classification.",
+     "Incorrect because classification considers both the conditional likelihoods of the input variables and the class priors via the MAP rule, not just the prior probability alone.",
+     "Incorrect because Naïve Bayesian classifiers handle discrete input variables rather than averaging continuous input values."
+    ],
+    "citations": [
+     "ba6e7acabf11:p49",
+     "ba6e7acabf11:p53"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "ba6e7acabf11:p35",
+    "ba6e7acabf11:p36",
+    "ba6e7acabf11:p37",
+    "ba6e7acabf11:p38",
+    "ba6e7acabf11:p39",
+    "ba6e7acabf11:p40",
+    "ba6e7acabf11:p42",
+    "ba6e7acabf11:p43",
+    "ba6e7acabf11:p44",
+    "ba6e7acabf11:p45",
+    "ba6e7acabf11:p46",
+    "ba6e7acabf11:p47",
+    "ba6e7acabf11:p48",
+    "ba6e7acabf11:p49",
+    "ba6e7acabf11:p50",
+    "ba6e7acabf11:p51",
+    "ba6e7acabf11:p52",
+    "ba6e7acabf11:p53"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "In the context of the Apriori algorithm, what does the Apriori property state about frequent itemsets?",
+    "options": [
+     "Any subset of a frequent itemset is also frequent.",
+     "Any subset of an infrequent itemset must be frequent.",
+     "Any superset of an infrequent itemset is always frequent.",
+     "Any superset of a frequent itemset is always infrequent."
+    ],
+    "answer_index": 0,
+    "bloom_level": "remember",
+    "difficulty": "easy",
+    "explanation": "The Apriori property states that any subset of a frequent itemset must also be frequent [ba6e7acabf11:p77].",
+    "distractor_rationales": [
+     "Subsets of infrequent itemsets are not required to be frequent.",
+     "This reverses the direction of the property; supersets of infrequent itemsets are pruned, not made frequent.",
+     "Supersets of frequent itemsets are not necessarily infrequent; they are candidates that require support checking."
+    ],
+    "citations": [
+     "ba6e7acabf11:p77"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "ba6e7acabf11:p54",
+    "ba6e7acabf11:p55",
+    "ba6e7acabf11:p57",
+    "ba6e7acabf11:p58",
+    "ba6e7acabf11:p59",
+    "ba6e7acabf11:p60",
+    "ba6e7acabf11:p61",
+    "ba6e7acabf11:p62",
+    "ba6e7acabf11:p63",
+    "ba6e7acabf11:p64",
+    "ba6e7acabf11:p65",
+    "ba6e7acabf11:p66",
+    "ba6e7acabf11:p67",
+    "ba6e7acabf11:p68",
+    "ba6e7acabf11:p69",
+    "ba6e7acabf11:p70",
+    "ba6e7acabf11:p71",
+    "ba6e7acabf11:p73",
+    "ba6e7acabf11:p74",
+    "ba6e7acabf11:p75",
+    "ba6e7acabf11:p76",
+    "ba6e7acabf11:p77",
+    "ba6e7acabf11:p78",
+    "ba6e7acabf11:p79",
+    "ba6e7acabf11:p80",
+    "ba6e7acabf11:p81",
+    "ba6e7acabf11:p82",
+    "ba6e7acabf11:p83",
+    "ba6e7acabf11:p84",
+    "ba6e7acabf11:p85",
+    "ba6e7acabf11:p86"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "Using the confusion matrix provided in the lecture, what is the computed accuracy of the classification model?",
+    "options": [
+     "0.87",
+     "0.93",
+     "0.95",
+     "0.96"
+    ],
+    "answer_index": 1,
+    "bloom_level": "apply",
+    "difficulty": "medium",
+    "explanation": "Accuracy is calculated as the sum of correct predictions (diagonals) divided by the sum of the entire table, which is $(262 + 671) / 1000 = 0.93$ [ba6e7acabf11:p55].",
+    "distractor_rationales": [
+     "0.87 is the specificity (true negative rate), calculated as 262/300 [ba6e7acabf11:p55].",
+     "0.95 is the precision, calculated as true positives divided by the sum of the second column (671/709) [ba6e7acabf11:p55].",
+     "0.96 is the recall, calculated as true positives divided by the sum of the second row (671/700) [ba6e7acabf11:p55]."
+    ],
+    "citations": [
+     "ba6e7acabf11:p55"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "ba6e7acabf11:p54",
+    "ba6e7acabf11:p55",
+    "ba6e7acabf11:p57",
+    "ba6e7acabf11:p58",
+    "ba6e7acabf11:p59",
+    "ba6e7acabf11:p60",
+    "ba6e7acabf11:p61",
+    "ba6e7acabf11:p62",
+    "ba6e7acabf11:p63",
+    "ba6e7acabf11:p64",
+    "ba6e7acabf11:p65",
+    "ba6e7acabf11:p66",
+    "ba6e7acabf11:p67",
+    "ba6e7acabf11:p68",
+    "ba6e7acabf11:p69",
+    "ba6e7acabf11:p70",
+    "ba6e7acabf11:p71",
+    "ba6e7acabf11:p73",
+    "ba6e7acabf11:p74",
+    "ba6e7acabf11:p75",
+    "ba6e7acabf11:p76",
+    "ba6e7acabf11:p77",
+    "ba6e7acabf11:p78",
+    "ba6e7acabf11:p79",
+    "ba6e7acabf11:p80",
+    "ba6e7acabf11:p81",
+    "ba6e7acabf11:p82",
+    "ba6e7acabf11:p83",
+    "ba6e7acabf11:p84",
+    "ba6e7acabf11:p85",
+    "ba6e7acabf11:p86"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  }
+ ],
+ "parts": [
+  {
+   "slides": [
+    "ba6e7acabf11:p2",
+    "ba6e7acabf11:p3",
+    "ba6e7acabf11:p4",
+    "ba6e7acabf11:p5",
+    "ba6e7acabf11:p6",
+    "ba6e7acabf11:p7",
+    "ba6e7acabf11:p8",
+    "ba6e7acabf11:p9",
+    "ba6e7acabf11:p10",
+    "ba6e7acabf11:p11",
+    "ba6e7acabf11:p12",
+    "ba6e7acabf11:p13",
+    "ba6e7acabf11:p14",
+    "ba6e7acabf11:p15",
+    "ba6e7acabf11:p16",
+    "ba6e7acabf11:p17"
+   ],
+   "requested": 2,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 3.917973699999493,
+    "usage": {
+     "promptTokenCount": 6475,
+     "candidatesTokenCount": 709,
+     "totalTokenCount": 7184,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 6475
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": true
+   },
+   "notes": "The two generated questions cover distinct concepts from the lecture slides (analytics technique categorization and K-means algorithm mechanics) and fulfill all schema and style guidelines."
+  },
+  {
+   "slides": [
+    "ba6e7acabf11:p18",
+    "ba6e7acabf11:p19",
+    "ba6e7acabf11:p20",
+    "ba6e7acabf11:p21",
+    "ba6e7acabf11:p22",
+    "ba6e7acabf11:p23",
+    "ba6e7acabf11:p24",
+    "ba6e7acabf11:p25",
+    "ba6e7acabf11:p26",
+    "ba6e7acabf11:p27",
+    "ba6e7acabf11:p29",
+    "ba6e7acabf11:p30",
+    "ba6e7acabf11:p31",
+    "ba6e7acabf11:p32",
+    "ba6e7acabf11:p33",
+    "ba6e7acabf11:p34"
+   ],
+   "requested": 2,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 2.626876300000731,
+    "usage": {
+     "promptTokenCount": 6538,
+     "candidatesTokenCount": 570,
+     "totalTokenCount": 7108,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 6538
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": true
+   },
+   "notes": "The generated questions cover K-means cluster evaluation and linear regression residuals as presented in the provided slides."
+  },
+  {
+   "slides": [
+    "ba6e7acabf11:p35",
+    "ba6e7acabf11:p36",
+    "ba6e7acabf11:p37",
+    "ba6e7acabf11:p38",
+    "ba6e7acabf11:p39",
+    "ba6e7acabf11:p40",
+    "ba6e7acabf11:p42",
+    "ba6e7acabf11:p43",
+    "ba6e7acabf11:p44",
+    "ba6e7acabf11:p45",
+    "ba6e7acabf11:p46",
+    "ba6e7acabf11:p47",
+    "ba6e7acabf11:p48",
+    "ba6e7acabf11:p49",
+    "ba6e7acabf11:p50",
+    "ba6e7acabf11:p51",
+    "ba6e7acabf11:p52",
+    "ba6e7acabf11:p53"
+   ],
+   "requested": 2,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 3.2908610999984376,
+    "usage": {
+     "promptTokenCount": 9704,
+     "candidatesTokenCount": 800,
+     "totalTokenCount": 10504,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 9704
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": true
+   },
+   "notes": "The generated questions cover multiple regression models and Naïve Bayesian classification as provided in the lecture evidence."
+  },
+  {
+   "slides": [
+    "ba6e7acabf11:p54",
+    "ba6e7acabf11:p55",
+    "ba6e7acabf11:p57",
+    "ba6e7acabf11:p58",
+    "ba6e7acabf11:p59",
+    "ba6e7acabf11:p60",
+    "ba6e7acabf11:p61",
+    "ba6e7acabf11:p62",
+    "ba6e7acabf11:p63",
+    "ba6e7acabf11:p64",
+    "ba6e7acabf11:p65",
+    "ba6e7acabf11:p66",
+    "ba6e7acabf11:p67",
+    "ba6e7acabf11:p68",
+    "ba6e7acabf11:p69",
+    "ba6e7acabf11:p70",
+    "ba6e7acabf11:p71",
+    "ba6e7acabf11:p73",
+    "ba6e7acabf11:p74",
+    "ba6e7acabf11:p75",
+    "ba6e7acabf11:p76",
+    "ba6e7acabf11:p77",
+    "ba6e7acabf11:p78",
+    "ba6e7acabf11:p79",
+    "ba6e7acabf11:p80",
+    "ba6e7acabf11:p81",
+    "ba6e7acabf11:p82",
+    "ba6e7acabf11:p83",
+    "ba6e7acabf11:p84",
+    "ba6e7acabf11:p85",
+    "ba6e7acabf11:p86"
+   ],
+   "requested": 2,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 2.7510918000007223,
+    "usage": {
+     "promptTokenCount": 16835,
+     "candidatesTokenCount": 662,
+     "totalTokenCount": 17497,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 16835
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": true
+   },
+   "notes": "The questions cover distinct concepts from the lecture (Apriori property and confusion matrix diagnostics) and are fully supported by the provided evidence."
+  }
+ ]
+}

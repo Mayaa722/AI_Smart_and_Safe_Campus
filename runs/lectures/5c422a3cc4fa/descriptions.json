@@ -1,0 +1,907 @@
+{
+ "5c422a3cc4fa:p1|df99a83bb17e07746a4fc40ada5b4c2ae3cac50076820fb1778fab854c49cdbf|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "5c422a3cc4fa:p1",
+  "slide_type": "title",
+  "visual_elements": [
+   {
+    "type": "icon",
+    "informative": true
+   }
+  ],
+  "description": "The slide features a title page for Lecture (4) of the course Analytical Geometry & Calculus I (MATH 111i). The upper right corner displays the Nile University logo. The course title and course code are framed in a blue rectangular box in the center of the slide.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Analytical Geometry & Calculus I",
+   "MATH 111i",
+   "Lecture (4)",
+   "Nile University"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "5c422a3cc4fa:p2|bc3c049b46574dad1ceafe4f8a38ba7b8d08942c68743948d9bdbaa12c1eef77|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "5c422a3cc4fa:p2",
+  "slide_type": "agenda",
+  "visual_elements": [],
+  "description": "This agenda slide outlines the topics related to Hyperbolic Functions, which include the definition, identities, derivatives, and graphs of hyperbolic functions.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Outline",
+   "Hyperbolic Functions",
+   "Definition of Hyperbolic Functions",
+   "Identities of Hyperbolic Functions",
+   "Derivatives of Hyperbolic Functions",
+   "Graphs of Hyperbolic Functions"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "5c422a3cc4fa:p3|9fe8e453f5107bca59f23e49c8c8475291672cc751118f451e0606e6c0723ccf|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "5c422a3cc4fa:p3",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "formula",
+    "informative": true
+   },
+   {
+    "type": "formula",
+    "informative": true
+   },
+   {
+    "type": "formula",
+    "informative": true
+   }
+  ],
+  "description": "The slide defines three hyperbolic functions using mathematical formulas based on exponential functions. It lists the Hyperbolic Sine as $\\sinh(x) = \\frac{e^x - e^{-x}}{2}$, the Hyperbolic Cosine as $\\cosh(x) = \\frac{e^x + e^{-x}}{2}$, and the Hyperbolic Tan as $\\tanh(x) = \\frac{\\sinh(x)}{\\cosh(x)} = \\frac{e^x - e^{-x}}{e^x + e^{-x}}$.",
+  "transcription": "Hyperbolic Sine: $\\sinh(x) = \\frac{e^x - e^{-x}}{2}$\nHyperbolic Cosine: $\\cosh(x) = \\frac{e^x + e^{-x}}{2}$\nHyperbolic Tan: $\\tanh(x) = \\frac{\\sinh(x)}{\\cosh(x)} = \\frac{e^x - e^{-x}}{e^x + e^{-x}}$",
+  "tables": [],
+  "search_terms": [
+   "Definition of Hyperbolic Functions",
+   "Hyperbolic Sine",
+   "Hyperbolic Cosine",
+   "Hyperbolic Tan",
+   "sinh(x)",
+   "cosh(x)",
+   "tanh(x)"
+  ],
+  "text_conflicts": [
+   "Extracted text combined formula parts and line breaks incorrectly; the slide clearly presents three separate equations for hyperbolic sine, cosine, and tangent."
+  ],
+  "unreadable": []
+ },
+ "5c422a3cc4fa:p4|247280b9534176779ffe5b0d4cfe2d1a31ddaad3a82f5a330a593351d0707be8|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "5c422a3cc4fa:p4",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "formula",
+    "informative": true
+   },
+   {
+    "type": "formula",
+    "informative": true
+   },
+   {
+    "type": "formula",
+    "informative": true
+   }
+  ],
+  "description": "The slide presents the mathematical definitions and exponential expressions for three remaining hyperbolic functions: Hyperbolic Cotangent (coth), Hyperbolic Secant (sech), and Hyperbolic Cosecant (csch). Each section provides the function name, its definition in terms of cosh and sinh or as a reciprocal, and its equivalent formula using exponential functions e^x and e^(-x), along with domain restrictions where applicable.",
+  "transcription": "Hyperbolic Cot: $\\text{coth}(x) = \\frac{\\cosh(x)}{\\sinh(x)} = \\frac{e^x + e^{-x}}{e^x - e^{-x}}, \\; x \\neq 0$\n\nHyperbolic Sec: $\\text{sech}(x) = \\frac{1}{\\cosh(x)} = \\frac{2}{e^x + e^{-x}}$\n\nHyperbolic Cosec: $\\text{csch}(x) = \\frac{1}{\\sinh(x)} = \\frac{2}{e^x - e^{-x}}, \\; x \\neq 0$",
+  "tables": [],
+  "search_terms": [
+   "Definition of Hyperbolic Functions",
+   "Hyperbolic Cot",
+   "Hyperbolic Sec",
+   "Hyperbolic Cosec",
+   "coth(x)",
+   "sech(x)",
+   "csch(x)",
+   "exponential definitions"
+  ],
+  "text_conflicts": [
+   "Extracted text garbled fractions and symbols for coth, sech, and csch definitions."
+  ],
+  "unreadable": []
+ },
+ "5c422a3cc4fa:p5|14d88aedab9be3a90e1926b2879e655038a2f5bcfe2b1f5afd0b905e73c8fb22|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "5c422a3cc4fa:p5",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "formula",
+    "informative": true
+   }
+  ],
+  "description": "The slide presents the mathematical proof for the hyperbolic identity cosh x + sinh x = e^x. It begins with the identities to prove (cosh x + sinh x = e^x and cosh x - sinh x = e^-x) and a note instructing to use the definition for any proof. It then demonstrates the step-by-step substitution of the exponential definitions of cosh x and sinh x, combining fractions under a common denominator of 2, simplifying the numerator to 2e^x / 2, and finally arriving at e^x.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Identities of Hyperbolic Functions",
+   "cosh x + sinh x = e^x",
+   "cosh x - sinh x = e^-x",
+   "proof of hyperbolic identity",
+   "hyperbolic functions definition"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "5c422a3cc4fa:p6|198c7062b96cf61f0bc5a6d4e219de8e26846251ea0a469665afa79d83caf97c|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "5c422a3cc4fa:p6",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "formula",
+    "informative": true
+   }
+  ],
+  "description": "This slide shows a mathematical proof involving hyperbolic functions. The main title is Identities of Hyperbolic Functions, and a circled page number 6 is shown below it. The slide states to prove two identities: $\\cosh x + \\sinh x = e^x$ and $\\cosh x - \\sinh x = e^{-x}$, with a green note instructing to use the definition for any proof. Below this, a step-by-step algebraic proof for $\\cosh x - \\sinh x$ is written, substituting the exponential definitions of hyperbolic cosine and sine, simplifying the fractions, combining terms, and resulting in $e^{-x}$.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Identities of Hyperbolic Functions",
+   "cosh x + sinh x = e^x",
+   "cosh x - sinh x = e^-x",
+   "proof using exponential definition"
+  ],
+  "text_conflicts": [
+   "The extracted text shows '= 2 e^-x / 2', but the image shows the fraction line under the entire numerator 'e^x + e^-x - e^x + e^-x / 2'."
+  ],
+  "unreadable": []
+ },
+ "5c422a3cc4fa:p7|62bf09b70a461a05c2b939cf38846a21ff2d3002b39009a226e3b6c3868da050|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "5c422a3cc4fa:p7",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "formula",
+    "informative": true
+   }
+  ],
+  "description": "This slide titled 'Identities of Hyperbolic Functions' presents three hyperbolic function identities: cosh(-x) = cosh(x) (even), sinh(-x) = -sinh(x) (odd), and tanh(-x) = -tanh(x) (odd). Below these statements, a proof is provided for the first identity. The proof starts with the definition of cosh(x) using exponential functions, substitutes -x for x, simplifies the expression, and concludes that cosh(-x) equals cosh(x), confirming it is an even function.",
+  "transcription": "$$\\text{cosh}(-x) = \\text{cosh}(x) \\text{ ( even )}$$ $$\\text{sinh}(-x) = -\\text{sinh}(x) \\text{ ( odd )}$$ $$\\text{tanh}(-x) = -\\text{tanh}(x) \\text{ ( odd )}$$ $$\\text{cosh}(x) = \\frac{e^{x} + e^{-x}}{2}$$ $$\\text{cosh}(-x) = \\frac{e^{-x} + e^{-(-x)}}{2} = \\frac{e^{-x} + e^{x}}{2} = \\text{cosh}(x)$$",
+  "tables": [],
+  "search_terms": [
+   "Identities of Hyperbolic Functions",
+   "cosh(-x) = cosh(x)",
+   "sinh(-x) = -sinh(x)",
+   "tanh(-x) = -tanh(x)",
+   "Even function",
+   "Odd function",
+   "Proof"
+  ],
+  "text_conflicts": [
+   "Extracted text misses parentheses around negative arguments in the proof and writes cosh −𝑥 instead of cosh(-𝑥)."
+  ],
+  "unreadable": []
+ },
+ "5c422a3cc4fa:p8|d655d3c351e9621a388f7217d1e6b1a4dcbadd8ce035dbb453e6393e4dd70581|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "5c422a3cc4fa:p8",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "formula",
+    "informative": true
+   }
+  ],
+  "description": "The slide presents identities of hyperbolic functions, specifically stating three properties: $\\cosh(-x) = \\cosh(x)$ (even), $\\sinh(-x) = -\\sinh(x)$ (odd), and $\\tanh(-x) = -\\tanh(x)$ (odd). It then gives a step-by-step algebraic proof for the second identity using the exponential definition of $\\sinh(x)$.",
+  "transcription": "Identities of Hyperbolic Functions\nProve that\n$\\cosh(-x) = \\cosh(x)$ ( even )\n$\\sinh(-x) = -\\sinh(x)$ ( odd )\n$\\tanh(-x) = -\\tanh(x)$ ( odd )\nProof\n$\\sinh(x) = \\frac{e^x - e^{-x}}{2}$\n$\\sinh(-x) = \\frac{e^{-x} - e^{-(-x)}}{2} = \\frac{e^{-x} - e^x}{2} = -\\sinh(x)$\nOdd function",
+  "tables": [],
+  "search_terms": [
+   "Identities of Hyperbolic Functions",
+   "cosh(-x) = cosh(x)",
+   "sinh(-x) = -sinh(x)",
+   "tanh(-x) = -tanh(x)",
+   "even function",
+   "odd function",
+   "Proof of hyperbolic identity"
+  ],
+  "text_conflicts": [
+   "Extracted text combined separate lines and mathematical fractions into unformatted strings."
+  ],
+  "unreadable": []
+ },
+ "5c422a3cc4fa:p9|7c8b16e046e48091180140842862af62685a566cbc0a382a26169fbb6b33a399|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "5c422a3cc4fa:p9",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "formula",
+    "informative": true
+   }
+  ],
+  "description": "The slide presents identities of hyperbolic functions and a step-by-step proof for the primary identity. The top section lists three formulas: (3) \\cosh^2 x - \\sinh^2 x = 1, 1 - \\tanh^2 x = \\text{sech}^2 x, and \\text{coth}^2 x - 1 = \\text{csch}^2 x. The lower section is titled Proof and demonstrates that \\cosh^2 x - \\sinh^2 x = 1 by substituting the exponential definitions of \\cosh x and \\sinh x. This expands into the difference of two squared fractions, which simplifies algebraically to 4/4, resulting in 1.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Identities of Hyperbolic Functions",
+   "Proof",
+   "hyperbolic identity"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "5c422a3cc4fa:p10|4a295c1921f02edc90e3699b28bf2420921afe45b1f33c4fbed0d96c6b9bab6b|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "5c422a3cc4fa:p10",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "formula",
+    "informative": true
+   }
+  ],
+  "description": "This slide titled \"Identities of Hyperbolic Functions\" provides an example showing the step-by-step proof of an identity involving hyperbolic tangent, sine, and cosine. The first equation states the relation to prove: $\\frac{1-\\tanh x}{1+\\tanh x} = e^{-2x}$. Below this, the proof expands $\\tanh x$ into $\\frac{\\sinh x}{\\cosh x}$, simplifies the fraction to $\\frac{\\cosh x - \\sinh x}{\\cosh x + \\sinh x}$, converts that into exponential form $\\frac{e^{-x}}{e^x}$, and finally resolves it to $e^{-2x}$.",
+  "transcription": "Example Prove that\n$\\frac{1-\\tanh x}{1+\\tanh x}=e^{-2x}$\n$\\frac{1-\\tanh x}{1+\\tanh x} = \\frac{1-\\frac{\\sinh x}{\\cosh x}}{1+\\frac{\\sinh x}{\\cosh x}}$\n$= \\frac{\\cosh x-\\sinh x}{\\cosh x+\\sinh x} = \\frac{e^{-x}}{e^x} = e^{-2x}$",
+  "tables": [],
+  "search_terms": [
+   "Identities of Hyperbolic Functions",
+   "tanh x proof",
+   "cosh x",
+   "sinh x",
+   "hyperbolic functions identities example"
+  ],
+  "text_conflicts": [
+   "Extracted text combined multiple parts of formulas and missed formatting like fraction bars."
+  ],
+  "unreadable": []
+ },
+ "5c422a3cc4fa:p11|9f212d56e9ea8f5c4cdee5937243ccb2537810f7bc4b3fb10fdf405bbdf248bf|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "5c422a3cc4fa:p11",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "formula",
+    "informative": true
+   }
+  ],
+  "description": "The slide features a header reading \"Identities of Hyperbolic Functions\" with a slide number 11 below it. Below a red \"Prove that\" prompt, four hyperbolic identities are listed: sinh 2x = 2 sinh x cosh x, cosh 2x = cosh^2 x + sinh^2 x, cosh^2 x = (1/2)(cosh 2x + 1), and sinh^2 x = (1/2)(cosh 2x - 1). A green \"Try\" label appears in the bottom right corner.",
+  "transcription": "Prove that\nsinh 2x = 2 sinh x cosh x\ncosh 2x = cosh^2 x + sinh^2 x\ncosh^2 x = 1/2(cosh 2x + 1)\nsinh^2 x = 1/2(cosh 2x - 1)\nTry",
+  "tables": [],
+  "search_terms": [
+   "Identities of Hyperbolic Functions",
+   "hyperbolic identities"
+  ],
+  "text_conflicts": [
+   "Extracted text lost parentheses and fraction formatting in the last two formulas, writing \"1 2 cosh 2𝑥+ 1\" and \"1 2 cosh 2𝑥−1\" instead of \"\\frac{1}{2}(\\cosh 2x + 1)\" and \"\\frac{1}{2}(\\cosh 2x - 1)\"."
+  ],
+  "unreadable": []
+ },
+ "5c422a3cc4fa:p12|31f1d950b894f5944980f966b538506d03b5d1c296de6f69f280ec63b7b103a2|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "5c422a3cc4fa:p12",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "formula",
+    "informative": true
+   }
+  ],
+  "description": "The slide displays trigonometric-style sum and difference identities for hyperbolic functions. Under the heading \"Identities of Hyperbolic Functions\", item (4) lists three formulas: the addition and subtraction formulas for the hyperbolic sine function, $\\sinh(x \\pm y)$, the hyperbolic cosine function, $\\cosh(x \\pm y)$, and the hyperbolic tangent function, $\\tanh(x \\pm y)$.",
+  "transcription": "(4) $\\sinh(x \\pm y) = \\sinh x \\cosh y \\pm \\cosh x \\sinh y$\n$\\cosh(x \\pm y) = \\cosh x \\cosh y \\pm \\sinh x \\sinh y$\n$\\tanh(x \\pm y) = \\frac{\\tanh x \\pm \\tanh y}{1 \\mp \\tanh x \\tanh y}$",
+  "tables": [],
+  "search_terms": [
+   "Identities of Hyperbolic Functions",
+   "sinh(x \\pm y)",
+   "cosh(x \\pm y)",
+   "tanh(x \\pm y)",
+   "hyperbolic functions identities"
+  ],
+  "text_conflicts": [
+   "Extracted text failed to properly format the fraction for tanh(x +- y) and omitted the minus-plus sign in the denominator."
+  ],
+  "unreadable": []
+ },
+ "5c422a3cc4fa:p13|e2c71bcebc66adc9b383ccab94adba2cbbec4be4a009254863642ac6f8d35021|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "5c422a3cc4fa:p13",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "formula",
+    "informative": true
+   }
+  ],
+  "description": "The slide presents an example about identities of hyperbolic functions, showing a proof for the logarithmic expression containing hyperbolic cosine and sine. The mathematical statement demonstrates that the natural logarithm of the sum of hyperbolic cosine and hyperbolic sine of nx simplifies to nx.",
+  "transcription": "Example () Prove that $\\ln(\\cosh nx + \\sinh nx)$\n\n$\\ln(\\cosh nx + \\sinh nx) = \\ln e^{nx} = nx$",
+  "tables": [],
+  "search_terms": [
+   "Identities of Hyperbolic Functions",
+   "hyperbolic functions example",
+   "ln(cosh nx + sinh nx) = nx",
+   "hyperbolic identity proof"
+  ],
+  "text_conflicts": [
+   "Extracted text misses parentheses around the arguments of ln, cosh, and sinh, and lacks the number inside the Example parentheses."
+  ],
+  "unreadable": [
+   "The number inside the parentheses of \"Example ()\" is blank/unreadable."
+  ]
+ },
+ "5c422a3cc4fa:p14|555b01898b50b21e383df3b30bd720362abf494af4d2c25030ad892e7df1b972|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "5c422a3cc4fa:p14",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "formula",
+    "informative": true
+   }
+  ],
+  "description": "This slide titled \"Identities of Hyperbolic Functions\" provides a step-by-step algebraic proof. It shows the example to prove that $\\cosh(\\ln x) = \\frac{x^2 + 1}{2x}$. The proof starts by expressing the hyperbolic cosine in exponential form: $\\cosh(\\ln x) = \\frac{e^{\\ln x} + e^{-\\ln x}}{2}$, which is then simplified through logarithmic and algebraic manipulations across two equality steps to reach the final result.",
+  "transcription": "Example () Prove that $\\cosh(\\ln x) = \\frac{x^2 + 1}{2x}$\n$\\cosh(\\ln x) = \\frac{e^{\\ln x} + e^{-\\ln x}}{2} = \\frac{e^{\\ln x} + e^{\\ln \\frac{1}{x}}}{2} = \\frac{x + \\frac{1}{x}}{2} = \\frac{x^2 + 1}{2x}$",
+  "tables": [],
+  "search_terms": [
+   "Identities of Hyperbolic Functions",
+   "cosh ln x",
+   "hyperbolic functions proof",
+   "cosh definition exponential form"
+  ],
+  "text_conflicts": [
+   "Extracted text omits parentheses in cosh(ln x) and has formatting errors in fractions such as x2+1 / 2x without grouping."
+  ],
+  "unreadable": []
+ },
+ "5c422a3cc4fa:p15|4c85319ea42e0f6d692eccf2687335642e18b27e09a28fde24261bf887d64296|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "5c422a3cc4fa:p15",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "formula",
+    "informative": true
+   },
+   {
+    "type": "formula",
+    "informative": true
+   },
+   {
+    "type": "formula",
+    "informative": true
+   },
+   {
+    "type": "formula",
+    "informative": true
+   },
+   {
+    "type": "formula",
+    "informative": true
+   },
+   {
+    "type": "formula",
+    "informative": true
+   }
+  ],
+  "description": "The slide presents the derivatives of six hyperbolic functions grouped into two red-bordered boxes against a light blue background. The left box lists the derivative of sinh x as cosh x, the derivative of tanh x as sech^2 x, and the derivative of sech hx as -sech hx tanh x. The right box lists the derivative of cosh x as sinh x, the derivative of coth x as -csch^2 x, and the derivative of csch hx as -csch hx coth x. Certain terms within the formulas are highlighted with light orange rounded callout ovals.",
+  "transcription": "$\\frac{d}{dx} \\sinh x = \\cosh x$\n$\\frac{d}{dx} \\tanh x = \\sec h^2 x$\n$\\frac{d}{dx} \\sec hx = -\\sec h x \\tanh x$\n$\\frac{d}{dx} \\cosh x = \\sinh x$\n$\\frac{d}{dx} \\coth x = -cs c h^2 x$\n$\\frac{d}{dx} cs c hx = -cs c h x \\coth x$",
+  "tables": [],
+  "search_terms": [
+   "Derivatives of Hyperbolic Functions",
+   "sinh x",
+   "cosh x",
+   "tanh x",
+   "coth x",
+   "sech hx",
+   "csch hx"
+  ],
+  "text_conflicts": [
+   "Extracted text combined several formula fragments incorrectly and omitted spaces and minus signs.",
+   "The extracted text shows sec hx as sec hx instead of sech hx in places."
+  ],
+  "unreadable": []
+ },
+ "5c422a3cc4fa:p16|d5fd274eff552dc3d11139bade81f2a59a705f0cd534ae9340751454cc67a61c|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "5c422a3cc4fa:p16",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "formula",
+    "informative": true
+   }
+  ],
+  "description": "The slide displays the mathematical proof for the derivative of the hyperbolic sine function, sinh x. It demonstrates that the derivative of (e^x - e^(-x))/2 evaluates to (e^x + e^(-x))/2, which is defined as cosh x.",
+  "transcription": "$[ \\sinh x ]' = \\left[ \\frac{e^x - e^{-x}}{2} \\right]'$",
+  "tables": [],
+  "search_terms": [
+   "Derivatives of Hyperbolic Functions",
+   "Proofs",
+   "sinh x derivative",
+   "cosh x definition",
+   "hyperbolic functions calculus"
+  ],
+  "text_conflicts": [
+   "Extracted text omitted the square brackets and prime notation around the fraction on the right-hand side of the first step."
+  ],
+  "unreadable": []
+ },
+ "5c422a3cc4fa:p17|e3811d04722a402abe93b6b0f454b98d02c42965ec519c73d94f4cc4eb40ad84|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "5c422a3cc4fa:p17",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "formula",
+    "informative": true
+   }
+  ],
+  "description": "The slide shows the mathematical proof for the derivative of the hyperbolic tangent function, tanh x. It starts by expressing tanh x as sinh x divided by cosh x, applies the quotient rule for differentiation, expands the numerator using hyperbolic trigonometric identities, simplifies the expression to 1 over cosh^2 x, and concludes that it equals sech^2 x.",
+  "transcription": "$[ \\tanh x ]' = \\left[ \\frac{\\sinh x}{\\cosh x} \\right]'$\n$= \\frac{\\cosh x (\\cosh x) - \\sinh x (\\sinh x)}{\\cosh^2 x}$\n$= \\frac{\\cosh^2 x - \\sinh^2 x}{\\cosh^2 x}$\n$= \\frac{1}{\\cosh^2 x} = \\text{sech}^2 x$",
+  "tables": [],
+  "search_terms": [
+   "Proofs",
+   "tanh x derivative",
+   "Derivatives of Hyperbolic Functions",
+   "hyperbolic identity",
+   "sech^2 x"
+  ],
+  "text_conflicts": [
+   "Extracted text misses the square brackets and parentheses around the terms in the numerator of the quotient rule expansion, and misses the prime notation on the initial bracketed expression."
+  ],
+  "unreadable": []
+ },
+ "5c422a3cc4fa:p18|051d3b13e9d7f29301d630931dcbd8f80f60d512a9444350449785e83ecb2a1e|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "5c422a3cc4fa:p18",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "formula",
+    "informative": true
+   }
+  ],
+  "description": "The slide is titled \"Derivatives of Hyperbolic Functions\" with the subtitle \"Proofs\". It displays the step-by-step mathematical derivation for the derivative of the hyperbolic secant function, $\\operatorname{sech} x$. The proof starts by rewriting $\\operatorname{sech} x$ as $\\frac{1}{\\cosh x}$, applies the quotient rule to find the derivative, simplifies the expression using $\\sinh x$ and $\\cosh^2 x$, and finally rearranges the terms into the product $-\\operatorname{sech} x \\tanh x$.",
+  "transcription": "$$[ \\operatorname{sech} x ]' = \\left[ \\frac{1}{\\cosh x} \\right]'$$ $$= \\frac{0 - \\sinh x}{\\cosh^2 x}$$ $$= -\\frac{1}{\\cosh x} * \\frac{\\sinh x}{\\cosh x}$$ $$= - \\operatorname{sech} x \\tanh x$$",
+  "tables": [],
+  "search_terms": [
+   "Derivatives of Hyperbolic Functions",
+   "Proofs",
+   "sech x derivative",
+   "hyperbolic secant derivative proof",
+   "quotient rule hyperbolic functions"
+  ],
+  "text_conflicts": [
+   "Extracted text flattened the formula into a single line without proper fraction formatting."
+  ],
+  "unreadable": []
+ },
+ "5c422a3cc4fa:p19|d63a02f425d70df825caca9d8e916207752b7e157664838570db5f070fb2506d|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "5c422a3cc4fa:p19",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "formula",
+    "informative": true
+   },
+   {
+    "type": "formula",
+    "informative": true
+   },
+   {
+    "type": "formula",
+    "informative": true
+   },
+   {
+    "type": "formula",
+    "informative": true
+   },
+   {
+    "type": "formula",
+    "informative": true
+   },
+   {
+    "type": "formula",
+    "informative": true
+   }
+  ],
+  "description": "The slide presents the derivatives of six hyperbolic functions combined with the chain rule. It lists formulas for the derivative with respect to x of sinh u, cosh u, tanh u, coth u, sech u, and csch u, each multiplied by the derivative of the inner function du/dx.",
+  "transcription": "$\\frac{d}{dx}\\sinh u = \\cosh u \\frac{du}{dx}$\n$\\frac{d}{dx}\\tanh u = \\sec h^2 u \\frac{du}{dx}$\n$\\frac{d}{dx}\\sec hu = -\\sec hu \\tanh u \\frac{du}{dx}$\n$\\frac{d}{dx}\\cosh u = \\sinh u \\frac{du}{dx}$\n$\\frac{d}{dx}\\coth u = -csch^2 u \\frac{du}{dx}$\n$\\frac{d}{dx}\\csc hu = -csch u \\coth u \\frac{du}{dx}$",
+  "tables": [],
+  "search_terms": [
+   "Derivatives of Hyperbolic Functions",
+   "chain rule",
+   "sinh u",
+   "cosh u",
+   "tanh u",
+   "coth u",
+   "sech u",
+   "csch u"
+  ],
+  "text_conflicts": [
+   "Extracted text lacks clear LaTeX formatting and has typos such as cs hu and sec h."
+  ],
+  "unreadable": []
+ },
+ "5c422a3cc4fa:p20|e558318976d2ff3eedee4c51afffd95bbb8b7b373ee9a254ece0b7b717b85ec6|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "5c422a3cc4fa:p20",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "formula",
+    "informative": true
+   }
+  ],
+  "description": "This slide provides a worked example demonstrating the calculation of the derivative y' for the hyperbolic function y = sqrt(x) * tanh(x) + 1 / (1 + sech(3x)). The solution shows the application of the product rule and chain rule, breaking down the derivative step-by-step into two main parts: the derivative of the product term sqrt(x) * tanh(x) and the derivative of the rational term containing sech(3x). The final simplified expression is presented at the bottom.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Derivatives of Hyperbolic Functions",
+   "Example",
+   "tanh x",
+   "sech 3x",
+   "product rule",
+   "chain rule"
+  ],
+  "text_conflicts": [
+   "Extracted text misses the square root symbol in sqrt(x) and misformats fractions and minus signs in the derivative step."
+  ],
+  "unreadable": []
+ },
+ "5c422a3cc4fa:p21|4d1900088c7421bfd2a4a54c3289fb56a4dd066f3f382603f7b247f2790c786f|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "5c422a3cc4fa:p21",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "formula",
+    "informative": true
+   }
+  ],
+  "description": "This slide presents an example calculation involving the derivatives of hyperbolic functions. At the top, the title 'Derivatives of Hyperbolic Functions' appears above a numbered circle '21'. Below this, the problem statement is given as an example to find the derivative $y'$ of the function $y = \\ln(\\cosh x) - e^{\\sinh(x^3)}$. The solution for the derivative is provided centrally as $y' = \\frac{\\sinh x}{\\cosh x} - e^{\\sinh(x^3)} \\cosh(x^3) (3x^2)$.",
+  "transcription": "Example () Find $y'$ if $y = \\ln(\\cosh x) - e^{\\sinh(x^3)}$\n$y' = \\frac{\\sinh x}{\\cosh x} - e^{\\sinh(x^3)} \\cosh(x^3) (3x^2)$",
+  "tables": [],
+  "search_terms": [
+   "Derivatives of Hyperbolic Functions",
+   "hyperbolic functions derivative example"
+  ],
+  "text_conflicts": [
+   "Extracted text missed the parentheses in the function definition and derivative, rendering $y= \\ln \\cosh x - e^{\\sinh 3}$ instead of $y = \\ln(\\cosh x) - e^{\\sinh(x^3)}$, and formatting the second term incorrectly as $\\cosh x^3$ instead of $\\cosh(x^3)$."
+  ],
+  "unreadable": []
+ },
+ "5c422a3cc4fa:p22|67c090c0466e36d6f1837c52cc8a6bae22f82c8515f72bb4a7b62a1d5fb165bf|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "5c422a3cc4fa:p22",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "formula",
+    "informative": true
+   }
+  ],
+  "description": "This slide presents an example of logarithmic differentiation involving hyperbolic and trigonometric functions. The first example demonstrates finding the derivative y' for y equal to a fraction containing (4-x^2), sin^3 x, 6^cosh x, and the square root of csch x. Steps show taking natural logarithms of both sides, applying logarithm properties, differentiating implicitly with respect to x, and finally isolating y'. The bottom of the slide poses a second practice problem to find y' if y = x^x tanh x, labeled as \"(try to solve)\".",
+  "transcription": "Derivatives of Hyperbolic Functions\nExample () Find y' if y = (4-x^2)*sin^3 x / (6^cosh x * sqrt(csch x))\nln y = ln(4 - x^2) + 3 ln(sin x) - cosh x ln 6 - 1/2 ln(csch x)\ny'/y = -2x / (4-x^2) + 3 (cos x / sin x) - (ln 6) sinh x - 1/2 * (-csch x coth x) / csch x\ny' = y [-2x / (4-x^2) + 3 cot x - (ln 6) sinh x + 1/2 coth x]\nFind y' if y = x^x tanh x (try to solve)",
+  "tables": [],
+  "search_terms": [
+   "Derivatives of Hyperbolic Functions",
+   "logarithmic differentiation",
+   "cosh x",
+   "csch x",
+   "coth x",
+   "sinh x",
+   "calculus example"
+  ],
+  "text_conflicts": [
+   "The extracted text missed parentheses in ln(4-x^2) and ln(sin x), and formatted square root of csch x incorrectly as *cosh x * csch x."
+  ],
+  "unreadable": []
+ },
+ "5c422a3cc4fa:p23|598be684a8f4dd601b979c5fa1b4f58e5b12219918648c48b7f200b7882af74f|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "5c422a3cc4fa:p23",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "plot",
+    "informative": true
+   },
+   {
+    "type": "plot",
+    "informative": true
+   }
+  ],
+  "description": "The slide presents the graphs and properties of the hyperbolic cosine function, denoted as Hyperbolic Cos. It defines the function using exponential expressions, giving $\\cosh(x) = \\frac{e^x + e^{-x}}{2}$ and its split form $\\cosh(x) = \\frac{e^x}{2} + \\frac{e^{-x}}{2}$. It states the domain as $R$, the range as $[1, \\infty)$, and notes that it is an even function. Two plots on the right display the components $\\frac{e^x}{2}$ and $\\frac{e^{-x}}{2}$ and their combined sum forming the $\\cosh x$ curve, with y-axis intercepts at 1 and 0.5.",
+  "transcription": "Hyperbolic Cos:\n$\\cosh(x) = \\frac{e^x + e^{-x}}{2}$\n$\\cosh(x) = \\frac{e^x}{2} + \\frac{e^{-x}}{2}$\n$Domain = R$\n$Range = [1, \\infty)$\nEven function",
+  "tables": [],
+  "search_terms": [
+   "Graphs of Hyperbolic Functions",
+   "Hyperbolic Cos",
+   "cosh(x)",
+   "Domain = R",
+   "Range = [1, infinity)",
+   "Even function"
+  ],
+  "text_conflicts": [
+   "The extracted text incorrectly garbled the formulas and range into 'cosh 2 x x e e x - + = ( )', 'cosh 2 2 x x e e x - = + 23', and '[1, )  Range ='. The image clearly shows the standard mathematical definitions for hyperbolic cosine and the correct interval notation for the range."
+  ],
+  "unreadable": []
+ },
+ "5c422a3cc4fa:p24|f0ec367dbf38a931ea5f9ac853869c5bfeb43714d01bd846a88a0f2e4d44d7da|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "5c422a3cc4fa:p24",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "formula",
+    "informative": true
+   },
+   {
+    "type": "plot",
+    "informative": true
+   }
+  ],
+  "description": "The slide covers the hyperbolic sine function, denoted as Hyperbolic Sin. It shows the formula for sinh(x) as (e^x - e^(-x)) / 2, which can also be written as e^x / 2 - e^(-x) / 2. Below the formulas, properties are listed: Domain = R, Range = R, and Odd Function. Two plots are displayed on the right: the top plot shows the components e^x / 2 and e^(-x) / 2, and the bottom plot shows the resulting graph of sinh x on an x-y coordinate system.",
+  "transcription": "Hyperbolic Sin:\n$\\sinh(x) = \\frac{e^x - e^{-x}}{2}$\n$\\sinh(x) = \\frac{e^x}{2} - \\frac{e^{-x}}{2}$\n$Domain = R$\n$Range = R$\nOdd Function",
+  "tables": [],
+  "search_terms": [
+   "Hyperbolic Sin",
+   "sinh(x)",
+   "Graphs of Hyperbolic Functions",
+   "Domain R",
+   "Range R",
+   "Odd Function",
+   "exponential definition of sinh"
+  ],
+  "text_conflicts": [
+   "Extracted text combined the numerator terms incorrectly in the second formula line."
+  ],
+  "unreadable": []
+ },
+ "5c422a3cc4fa:p25|bc3e80867681b05472249f7a127b029c3592d028814f3661e6c2ab9b5f59f966|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "5c422a3cc4fa:p25",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "formula",
+    "informative": true
+   },
+   {
+    "type": "plot",
+    "informative": true
+   },
+   {
+    "type": "plot",
+    "informative": true
+   }
+  ],
+  "description": "This slide discusses the properties of hyperbolic functions, specifically tanh(x). It defines tanh(x) as sinh(x)/cosh(x) in terms of exponential functions. Text notes indicate that if x > 0, tanh(x) is positive; if x < 0, tanh(x) is negative; and if x = 0, tanh(x) = 0. It also shows the inequality |sinh x| < cosh x implies |tanh x| < 1. Two limits are given for tanh(x) as x approaches positive and negative infinity, resulting in 1 and -1 respectively. Two plots on the right display the curves for sinh x and cosh x on the top graph, and tanh x with horizontal asymptotes at y = 1 and y = -1 on the bottom graph.",
+  "transcription": "tanh(x) = \\frac{\\sinh(x)}{\\cosh(x)} = \\frac{e^x - e^{-x}}{e^x + e^{-x}}\nIf x > 0, tanh(x) is positive\nIf x < 0, tanh(x) is negative\nIf x = 0 tanh(x) = 0\n|\\sinh x| < \\cosh x \\implies |\\tanh x| < 1\n\\lim_{x\\to\\infty} \\frac{e^x - e^{-x}}{e^x + e^{-x}} = 1\n\\lim_{x\\to-\\infty} \\frac{e^x - e^{-x}}{e^x + e^{-x}} = -1",
+  "tables": [],
+  "search_terms": [
+   "Graphs of Hyperbolic Functions",
+   "tanh x",
+   "sinh x",
+   "cosh x",
+   "limits of hyperbolic functions",
+   "exponential definition of tanh"
+  ],
+  "text_conflicts": [
+   "Extracted text failed to capture the inequality symbol properly in |sinh x| < cosh x => |tanh x| < 1."
+  ],
+  "unreadable": []
+ },
+ "5c422a3cc4fa:p26|fb6e312941e7eb4b177b6635e29ac8e8b5e7d9f95de2c9320bf618e859b370f8|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "5c422a3cc4fa:p26",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "formula",
+    "informative": true
+   },
+   {
+    "type": "plot",
+    "informative": true
+   }
+  ],
+  "description": "The slide is titled \"Graphs of Hyperbolic Functions\" and focuses on the hyperbolic tangent function, tanh(x). On the left, it shows the definition of tanh(x) as sinh(x) / cosh(x) and in exponential form (e^x - e^-x) / (e^x + e^-x). Below this, it states the domain as R, the range as (-1, 1), and notes that it is an odd function. On the right, a Cartesian plot shows the S-shaped curve of tanh(x) passing through the origin, with horizontal asymptotes at y = 1 and y = -1.",
+  "transcription": "$\\tanh(x) = \\frac{\\sinh(x)}{\\cosh(x)} = \\frac{e^x - e^{-x}}{e^x + e^{-x}}$\nDomain = $R$\nRange = $(-1, 1)$\nOdd function",
+  "tables": [],
+  "search_terms": [
+   "Graphs of Hyperbolic Functions",
+   "tanh(x)",
+   "hyperbolic tangent",
+   "Domain and Range of tanh",
+   "Odd function",
+   "hyperbolic function graph"
+  ],
+  "text_conflicts": [
+   "Extracted text jumbled all definitions and properties without structure; the image clearly organizes them into the definition formula at the top left, and domain, range, and property at the bottom left."
+  ],
+  "unreadable": []
+ },
+ "5c422a3cc4fa:p27|529741ef0ac94a451d0deb9b46e95144c4f3c272b6a87a91ac326dc381cd5757|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "5c422a3cc4fa:p27",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "formula",
+    "informative": true
+   },
+   {
+    "type": "plot",
+    "informative": true
+   }
+  ],
+  "description": "The slide is titled \"Graphs of Hyperbolic Functions\" and presents the properties of the hyperbolic secant function, sech(x). On the left, it defines the function as the reciprocal of cosh(x), written as sech(x) = 1 / cosh(x) = 2 / (e^x + e^{-x}). It lists its reciprocal nature, domain as R, range as (0, 1], and states that it is an even function. On the right, two coordinate plots are shown: the top plot shows the curves for cosh(x), e^x, and e^{-x}, while the bottom plot shows the bell-shaped curve for sech(x) symmetric about the y-axis.",
+  "transcription": "sech(x) = \\frac{1}{\\cosh(x)} = \\frac{2}{e^x + e^{-x}}",
+  "tables": [],
+  "search_terms": [
+   "Graphs of Hyperbolic Functions",
+   "sech(x)",
+   "hyperbolic secant function",
+   "Reciprocal",
+   "Domain = R",
+   "Range = (0, 1]",
+   "Even function"
+  ],
+  "text_conflicts": [
+   "Extracted text lacks the complete fraction definition for sech(x) and has corrupted layout for the domain and range."
+  ],
+  "unreadable": []
+ },
+ "5c422a3cc4fa:p28|0e3fe308e43c4763fa42dfbf2b7be06ba4818560941cb72595cd6a576f3b3ab5|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "5c422a3cc4fa:p28",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "plot",
+    "informative": true
+   },
+   {
+    "type": "formula",
+    "informative": true
+   }
+  ],
+  "description": "The slide presents the hyperbolic cosecant function, csch(x), along with its reciprocal definition, domain, range, and symmetry property. On the left, the formula states that csch(x) equals 1 / sinh(x), which equals 2 / (e^x - e^(-x)). Below this are the properties: Reciprocal, Domain = R - {0}, Range = R - {0}, and Odd function. On the right, two plots show the curves. The top plot displays the sinh x curve passing through the origin alongside exponential reference curves e^x and e^(-x). The bottom plot displays the graph of the csch x function, showing asymptotes near the axes.",
+  "transcription": "$csch(x) = \\frac{1}{\\sinh(x)} = \\frac{2}{e^x - e^{-x}}$",
+  "tables": [],
+  "search_terms": [
+   "Graphs of Hyperbolic Functions",
+   "csch(x)",
+   "sinh(x)",
+   "Domain = R - {0}",
+   "Range = R - {0}",
+   "Odd function",
+   "Reciprocal",
+   "Hyperbolic cosecant"
+  ],
+  "text_conflicts": [
+   "Extracted text garbled 'csch' as 'cs ch' and then 'cs', and 'ch' for 'cosh'."
+  ],
+  "unreadable": []
+ },
+ "5c422a3cc4fa:p29|8f6c9da95b947beafe94b69830a4975347cf57c3c6700e51c8769debb8225a9f|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "5c422a3cc4fa:p29",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "plot",
+    "informative": true
+   },
+   {
+    "type": "plot",
+    "informative": true
+   },
+   {
+    "type": "plot",
+    "informative": true
+   },
+   {
+    "type": "plot",
+    "informative": true
+   },
+   {
+    "type": "plot",
+    "informative": true
+   },
+   {
+    "type": "plot",
+    "informative": true
+   }
+  ],
+  "description": "The slide displays six plots showing the graphs of the six hyperbolic functions: sinh x, cosh x, tanh x, csch x, sech x, and coth x. Each plot includes coordinate axes with tick marks from -2 to 2, along with the domain (D) and range (R) for each function. For sinh x and cosh x, the component exponential functions $e^x$ and $e^{-x}$ are also plotted lightly in the background.",
+  "transcription": "sinh x, cosh x, tanh x, csch x, sech x, coth x, $D: \\mathbb{R}$, $R: \\mathbb{R}$, $R: [1, \\infty)$, $R: (-1, 1)$, $D: \\mathbb{R} \\setminus \\{0\\}$, $R: \\mathbb{R} \\setminus \\{0\\}$, $R: (0, 1]$, $R: \\mathbb{R} \\setminus [-1, 1]$",
+  "tables": [],
+  "search_terms": [
+   "Graphs of Hyperbolic Functions",
+   "sinh x",
+   "cosh x",
+   "tanh x",
+   "csch x",
+   "sech x",
+   "coth x",
+   "domain and range"
+  ],
+  "text_conflicts": [
+   "Extracted text for range of csch x is missing {0} and formatted incorrectly",
+   "Extracted text for range of sech x has broken characters",
+   "Extracted text for range of coth x has multiple dashes instead of set subtraction"
+  ],
+  "unreadable": []
+ },
+ "5c422a3cc4fa:p30|43b3777f9c32e4e73872b270eeeb1be6175e9d7e6741350d40b4b94737ede335|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "5c422a3cc4fa:p30",
+  "slide_type": "section_divider",
+  "visual_elements": [
+   {
+    "type": "photo",
+    "informative": true
+   },
+   {
+    "type": "photo",
+    "informative": true
+   }
+  ],
+  "description": "This section divider slide introduces Applications of Hyperbolic Functions. It features two photographic images illustrating physical examples: the top photo shows a series of power transmission towers with power lines sagging in a catenary curve, and the bottom photo shows a heavy metal chain suspended between two posts, forming a similar hanging curve.",
+  "transcription": "11.2 Applications of Hyperbolic Functions",
+  "tables": [],
+  "search_terms": [
+   "Applications of Hyperbolic Functions",
+   "power transmission line catenary",
+   "hanging chain curve",
+   "hyperbolic functions"
+  ],
+  "text_conflicts": [],
+  "unreadable": [
+   "small text at the bottom of the top photo"
+  ]
+ },
+ "5c422a3cc4fa:p31|8deb27638ef47056811d3bdad6a4321d75dca4f0a417d49c4a30cdec375f6562|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "5c422a3cc4fa:p31",
+  "slide_type": "administrative",
+  "visual_elements": [
+   {
+    "type": "photo",
+    "informative": false
+   }
+  ],
+  "description": "An administrative closing slide featuring a decorative illustration of a smiling character packing a school bag with a thought bubble above that reads FINISH, followed by the red text See you next week at the bottom.",
+  "transcription": "FINISH\nSee you next week",
+  "tables": [],
+  "search_terms": [
+   "Finish",
+   "See you next week",
+   "closing slide"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "5c422a3cc4fa:p32|36e46cb8c3bc0c864705c207599cf8e1588fa74869cc13d893cdd7568e3e6e90|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "5c422a3cc4fa:p32",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "formula",
+    "informative": true
+   }
+  ],
+  "description": "This slide shows a mathematical proof of the hyperbolic identity sinh(x+y) = sinhx coshy + coshx sinhy. The proof begins with the right-hand side (R.H.S.), substituting the exponential definitions for sinh and cosh. Through algebraic expansion, combining fractions, and simplification, the expression is reduced to the definition of sinh(x+y).",
+  "transcription": "Identities of Hyperbolic Functions\n32\nProve that sinh(x + y) = sinhx coshy + coshx sinhy\nR.H.S = ((e^x - e^-x)/2) ((e^y + e^-y)/2) + ((e^x + e^-x)/2) ((e^y - e^-y)/2)\n= (e^(x+y) + e^(x-y) - e^(-x+y) - e^(-x-y))/4 + (e^(x+y) - e^(x-y) + e^(-x+y) - e^(-x-y))/4\n= (2e^(x+y) - 2e^(-x-y))/4 = (e^(x+y) - e^-(x+y))/2\n= sinh(x + y)",
+  "tables": [],
+  "search_terms": [
+   "Identities of Hyperbolic Functions",
+   "hyperbolic identity proof",
+   "R.H.S simplification"
+  ],
+  "text_conflicts": [
+   "Extracted text missed parentheses in the initial R.H.S expression and formatting of fraction terms."
+  ],
+  "unreadable": []
+ },
+ "5c422a3cc4fa:p33|2c701f69ed3fb3193e8656f253e27fd6741b5b1ce671945cdc106ce7189e5ec2|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "5c422a3cc4fa:p33",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "formula",
+    "informative": true
+   }
+  ],
+  "description": "The slide presents an example problem on the derivatives of hyperbolic functions, showing step-by-step differentiation of the implicit equation y coth(3x) = 4x + y^6 to find y'. The first step applies product rule and chain rule, yielding y' coth(3x) + y(-3 csch^2(3x)) = 4 + 6y^5 y'. Subsequent algebraic rearrangement isolates terms involving y', resulting in (coth(3x) - 6y^5)y' = 4 + 3y csch^2(3x), and finally the expression for y' as a fraction.",
+  "transcription": "$y' \\operatorname{coth} 3x + y(-3 \\operatorname{csch}^2 3x) = 4 + 6y^5 y'$\n$(\\operatorname{coth} 3x - 6y^5)y' = 4 + 3y \\operatorname{csch}^2 3x$\n$y' = \\frac{4 + 3y \\operatorname{csch}^2 3x}{(\\operatorname{coth} 3x - 6y^5)}$",
+  "tables": [],
+  "search_terms": [
+   "Derivatives of Hyperbolic Functions",
+   "coth",
+   "csch",
+   "implicit differentiation example",
+   "hyperbolic functions calculus"
+  ],
+  "text_conflicts": [
+   "Extracted text omits parentheses around the second term in the first step: y(-3 csch^2 3x)",
+   "Extracted text formats the final fraction as text with a slash and missing parentheses in the denominator, whereas the image shows a properly formatted fraction with a horizontal fraction bar and parentheses around (coth 3x - 6y^5)"
+  ],
+  "unreadable": []
+ }
+}

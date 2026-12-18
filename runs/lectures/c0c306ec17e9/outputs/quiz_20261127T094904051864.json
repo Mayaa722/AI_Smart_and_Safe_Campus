@@ -1,0 +1,709 @@
+{
+ "quiz_id": "9e5fb5efb413",
+ "feature": "quiz",
+ "version": "A",
+ "model": "gemini-3.5-flash-lite",
+ "topic": null,
+ "requested": 8,
+ "questions": [
+  {
+   "stem": "When designing the output layer of a neural network for a multi-label text classification task where multiple labels can apply simultaneously, which activation function and decision rule should be used?",
+   "options": [
+    "A single sigmoid output node that forces the model to choose exactly one mutually exclusive binary label.",
+    "A softmax activation function where probabilities sum to 1 and the largest probability is chosen.",
+    "A softmax function applied independently to every individual output node without normalizing across them.",
+    "A separate sigmoid activation function per label where each label is decided independently using a threshold."
+   ],
+   "answer_index": 3,
+   "bloom_level": "understand",
+   "difficulty": "medium",
+   "explanation": "For multi-label tasks, a sigmoid activation function is applied per label ($p_k = \\sigma(z_k) = \\frac{1}{1 + e^{-z_k}}$) so that each label is decided alone, typically using a threshold such as $p > 0.5$ [c0c306ec17e9:p5].",
+   "distractor_rationales": [
+    "A single sigmoid output node is typically used for binary classification, whereas multi-label tasks require independent decisions for multiple labels [c0c306ec17e9:p5].",
+    "A softmax activation function is used for multi-class tasks where probabilities sum to 1 and exactly one label is correct, not multi-label tasks [c0c306ec17e9:p5].",
+    "Softmax normalizes scores across all classes so they sum to 1; applying it independently without normalization is mathematically incorrect for standard multi-class or multi-label layers [c0c306ec17e9:p5]."
+   ],
+   "citations": [
+    "c0c306ec17e9:p5"
+   ]
+  },
+  {
+   "stem": "In rule-based sentiment analysis using custom modifier rules where the intensifier \"very\" multiplies a score by $1.5$ and negation \"not\" multiplies a score by $(-0.5)$, what is the final sentiment score and classification for the text \"The food was not very good.\" given that \"good\" has a base score of $+3$?",
+   "options": [
+    "$-2.25$, classified as Negative",
+    "$-1.5$, classified as Negative",
+    "$+4.5$, classified as Positive",
+    "$+2.25$, classified as Positive"
+   ],
+   "answer_index": 0,
+   "bloom_level": "apply",
+   "difficulty": "medium",
+   "explanation": "First, the base word \"good\" is $+3$. The intensifier \"very\" multiplies this by $1.5$, resulting in $3 \\times 1.5 = +4.5$. Then, the negation \"not\" multiplies that result by $(-0.5)$, yielding $4.5 \\times (-0.5) = -2.25$. Since the final sum is less than $0$, it is classified as Negative [c0c306ec17e9:p9].",
+   "distractor_rationales": [
+    "This incorrectly multiplies the base score directly by the negation factor without the intensifier.",
+    "This reflects only the application of the intensifier before negation is applied.",
+    "This ignores the negative sign resulting from the negation factor."
+   ],
+   "citations": [
+    "c0c306ec17e9:p9"
+   ]
+  },
+  {
+   "stem": "When calculating the TF-IDF weight for a term in a document, how does the document frequency (df) of the term affect its IDF value?",
+   "options": [
+    "A higher document frequency increases the IDF value.",
+    "Document frequency has no effect on the IDF value.",
+    "A higher document frequency decreases the IDF value.",
+    "Document frequency only affects the term frequency component."
+   ],
+   "answer_index": 2,
+   "bloom_level": "understand",
+   "difficulty": "medium",
+   "explanation": "IDF is calculated by dividing the total number of documents by the document frequency containing the term (with smoothing), meaning words that appear in many documents receive lower IDF scores [c0c306ec17e9:p18].",
+   "distractor_rationales": [
+    "Students might confuse inverse document frequency with raw term frequency, assuming common words are rewarded.",
+    "Students might think that appearing across multiple documents makes a term more globally important and thus weighted higher.",
+    "Students might misunderstand the formula components and believe IDF relies solely on the total document count $N$."
+   ],
+   "citations": [
+    "c0c306ec17e9:p18"
+   ]
+  },
+  {
+   "stem": "Why does a standard Naive Bayes classifier fail when evaluating an unseen word that has zero occurrences in the training data for a particular class?",
+   "options": [
+    "It forces the classifier to automatically switch to a discriminative model.",
+    "It results in a negative document frequency for the vocabulary.",
+    "It triggers a division by zero error in the prior probability calculation.",
+    "It causes the entire probability product for that class to become zero."
+   ],
+   "answer_index": 3,
+   "bloom_level": "analyze",
+   "difficulty": "medium",
+   "explanation": "Without smoothing, if a word never appears in training for a class, its conditional probability is zero, which zeroes out the entire product unless Laplace smoothing is used [c0c306ec17e9:p19, c0c306ec17e9:p20].",
+   "distractor_rationales": [
+    "Students might assume the algorithm automatically changes its architectural paradigm when encountering missing features.",
+    "Students might misremember document frequency mechanics, which count whole documents rather than individual class tokens.",
+    "Students might confuse word counts with prior class probabilities, which depend on total documents rather than individual words."
+   ],
+   "citations": [
+    "c0c306ec17e9:p19",
+    "c0c306ec17e9:p20"
+   ]
+  },
+  {
+   "stem": "What is the primary limitation of using unigram Bag-of-Words features in text classification models such as Logistic Regression or Naive Bayes?",
+   "options": [
+    "They make models overly sensitive to document length variations without normalization.",
+    "They restrict the vocabulary size to strictly six distinct words.",
+    "They completely ignore word order and context, treating negated phrases identically to affirmative ones.",
+    "They create dense vector representations that require excessive computational memory."
+   ],
+   "answer_index": 2,
+   "bloom_level": "evaluate",
+   "difficulty": "hard",
+   "explanation": "Bag-of-words models ignore word order, meaning sentences with identical words but opposite meanings (e.g., 'not bad' vs. 'not good') yield the exact same features and predictions [c0c306ec17e9:p25].",
+   "distractor_rationales": [
+    "Students might confuse feature representation sparsity with length scaling issues.",
+    "Students might confuse general feature behavior with the specific toy vocabulary size used in hand-calculated lecture examples.",
+    "Students might confuse Bag-of-Words with dense word embeddings like Word2Vec."
+   ],
+   "citations": [
+    "c0c306ec17e9:p25"
+   ]
+  },
+  {
+   "stem": "In the cross-entropy loss function used to train neural text classifiers, what does the target $p^*$ represent for a given training example?",
+   "options": [
+    "A continuous feature vector $h$ representing the text representation in $d$ dimensions",
+    "A one-hot target vector with a value of 1 for the correct class and 0 elsewhere",
+    "A scalar logit score representing the raw prediction before applying the activation function",
+    "A probability distribution generated by the softmax layer over all $K$ classes"
+   ],
+   "answer_index": 1,
+   "bloom_level": "understand",
+   "difficulty": "easy",
+   "explanation": "The slides state that $p^*$ is a one-hot target which is 1 for the correct class and 0 elsewhere [c0c306ec17e9:p34].",
+   "distractor_rationales": [
+    "This describes the hidden feature representation $h$ produced by the network rather than the target vector.",
+    "This describes raw logits output by the linear layer before the loss or softmax computation.",
+    "This describes the model output or softmax probabilities rather than the target vector."
+   ],
+   "citations": [
+    "c0c306ec17e9:p34"
+   ]
+  },
+  {
+   "stem": "Which component of an LSTM cell is directly responsible for determining how much of the previous cell memory should be forgotten or erased?",
+   "options": [
+    "The forget gate",
+    "The output gate",
+    "The input gate",
+    "The candidate state"
+   ],
+   "answer_index": 0,
+   "bloom_level": "remember",
+   "difficulty": "easy",
+   "explanation": "The forget gate determines how much old memory to keep, where values near 0 erase it and values near 1 keep it [c0c306ec17e9:p40].",
+   "distractor_rationales": [
+    "The output gate decides how much of the memory to show as the new hidden state $h_t$.",
+    "The input gate decides how much of the new candidate to write into the cell state.",
+    "The candidate state represents new candidate values computed from the previous hidden state and current input."
+   ],
+   "citations": [
+    "c0c306ec17e9:p40"
+   ]
+  },
+  {
+   "stem": "When fine-tuning BERT for sentiment classification, which specific output from the encoder layers is fed into the classification head?",
+   "options": [
+    "The final word embedding of the last token in the sequence",
+    "The vector representation corresponding to the special [CLS] token",
+    "The pooled output vector obtained by taking the mean across all tokens",
+    "The concatenated outputs of all intermediate mask tokens"
+   ],
+   "answer_index": 1,
+   "bloom_level": "apply",
+   "difficulty": "medium",
+   "explanation": "For sentiment analysis, BERT fine-tuning relies on the classification head reading the [CLS] output vector [c0c306ec17e9:p42, c0c306ec17e9:p43].",
+   "distractor_rationales": [
+    "The model uses the [CLS] token output rather than the final token embedding.",
+    "Unlike CNNs that use pooling across positions, BERT utilizes the special [CLS] token representation for sequence classification.",
+    "Mask tokens are used during pre-training via Masked Language Modeling rather than serving as the classification head input."
+   ],
+   "citations": [
+    "c0c306ec17e9:p42",
+    "c0c306ec17e9:p43"
+   ]
+  }
+ ],
+ "item_status": [
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked"
+ ],
+ "withheld": [],
+ "items": [
+  {
+   "question": {
+    "stem": "When designing the output layer of a neural network for a multi-label text classification task where multiple labels can apply simultaneously, which activation function and decision rule should be used?",
+    "options": [
+     "A single sigmoid output node that forces the model to choose exactly one mutually exclusive binary label.",
+     "A softmax activation function where probabilities sum to 1 and the largest probability is chosen.",
+     "A softmax function applied independently to every individual output node without normalizing across them.",
+     "A separate sigmoid activation function per label where each label is decided independently using a threshold."
+    ],
+    "answer_index": 3,
+    "bloom_level": "understand",
+    "difficulty": "medium",
+    "explanation": "For multi-label tasks, a sigmoid activation function is applied per label ($p_k = \\sigma(z_k) = \\frac{1}{1 + e^{-z_k}}$) so that each label is decided alone, typically using a threshold such as $p > 0.5$ [c0c306ec17e9:p5].",
+    "distractor_rationales": [
+     "A single sigmoid output node is typically used for binary classification, whereas multi-label tasks require independent decisions for multiple labels [c0c306ec17e9:p5].",
+     "A softmax activation function is used for multi-class tasks where probabilities sum to 1 and exactly one label is correct, not multi-label tasks [c0c306ec17e9:p5].",
+     "Softmax normalizes scores across all classes so they sum to 1; applying it independently without normalization is mathematically incorrect for standard multi-class or multi-label layers [c0c306ec17e9:p5]."
+    ],
+    "citations": [
+     "c0c306ec17e9:p5"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "c0c306ec17e9:p2",
+    "c0c306ec17e9:p3",
+    "c0c306ec17e9:p4",
+    "c0c306ec17e9:p5",
+    "c0c306ec17e9:p6"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "In rule-based sentiment analysis using custom modifier rules where the intensifier \"very\" multiplies a score by $1.5$ and negation \"not\" multiplies a score by $(-0.5)$, what is the final sentiment score and classification for the text \"The food was not very good.\" given that \"good\" has a base score of $+3$?",
+    "options": [
+     "$-2.25$, classified as Negative",
+     "$-1.5$, classified as Negative",
+     "$+4.5$, classified as Positive",
+     "$+2.25$, classified as Positive"
+    ],
+    "answer_index": 0,
+    "bloom_level": "apply",
+    "difficulty": "medium",
+    "explanation": "First, the base word \"good\" is $+3$. The intensifier \"very\" multiplies this by $1.5$, resulting in $3 \\times 1.5 = +4.5$. Then, the negation \"not\" multiplies that result by $(-0.5)$, yielding $4.5 \\times (-0.5) = -2.25$. Since the final sum is less than $0$, it is classified as Negative [c0c306ec17e9:p9].",
+    "distractor_rationales": [
+     "This incorrectly multiplies the base score directly by the negation factor without the intensifier.",
+     "This reflects only the application of the intensifier before negation is applied.",
+     "This ignores the negative sign resulting from the negation factor."
+    ],
+    "citations": [
+     "c0c306ec17e9:p9"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "c0c306ec17e9:p8",
+    "c0c306ec17e9:p9",
+    "c0c306ec17e9:p10",
+    "c0c306ec17e9:p11",
+    "c0c306ec17e9:p12",
+    "c0c306ec17e9:p13",
+    "c0c306ec17e9:p14"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "When calculating the TF-IDF weight for a term in a document, how does the document frequency (df) of the term affect its IDF value?",
+    "options": [
+     "A higher document frequency increases the IDF value.",
+     "Document frequency has no effect on the IDF value.",
+     "A higher document frequency decreases the IDF value.",
+     "Document frequency only affects the term frequency component."
+    ],
+    "answer_index": 2,
+    "bloom_level": "understand",
+    "difficulty": "medium",
+    "explanation": "IDF is calculated by dividing the total number of documents by the document frequency containing the term (with smoothing), meaning words that appear in many documents receive lower IDF scores [c0c306ec17e9:p18].",
+    "distractor_rationales": [
+     "Students might confuse inverse document frequency with raw term frequency, assuming common words are rewarded.",
+     "Students might think that appearing across multiple documents makes a term more globally important and thus weighted higher.",
+     "Students might misunderstand the formula components and believe IDF relies solely on the total document count $N$."
+    ],
+    "citations": [
+     "c0c306ec17e9:p18"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "c0c306ec17e9:p16",
+    "c0c306ec17e9:p17",
+    "c0c306ec17e9:p18",
+    "c0c306ec17e9:p19",
+    "c0c306ec17e9:p20",
+    "c0c306ec17e9:p21",
+    "c0c306ec17e9:p22",
+    "c0c306ec17e9:p23",
+    "c0c306ec17e9:p24",
+    "c0c306ec17e9:p25",
+    "c0c306ec17e9:p26",
+    "c0c306ec17e9:p27",
+    "c0c306ec17e9:p28",
+    "c0c306ec17e9:p29",
+    "c0c306ec17e9:p30",
+    "c0c306ec17e9:p31"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "Why does a standard Naive Bayes classifier fail when evaluating an unseen word that has zero occurrences in the training data for a particular class?",
+    "options": [
+     "It forces the classifier to automatically switch to a discriminative model.",
+     "It results in a negative document frequency for the vocabulary.",
+     "It triggers a division by zero error in the prior probability calculation.",
+     "It causes the entire probability product for that class to become zero."
+    ],
+    "answer_index": 3,
+    "bloom_level": "analyze",
+    "difficulty": "medium",
+    "explanation": "Without smoothing, if a word never appears in training for a class, its conditional probability is zero, which zeroes out the entire product unless Laplace smoothing is used [c0c306ec17e9:p19, c0c306ec17e9:p20].",
+    "distractor_rationales": [
+     "Students might assume the algorithm automatically changes its architectural paradigm when encountering missing features.",
+     "Students might misremember document frequency mechanics, which count whole documents rather than individual class tokens.",
+     "Students might confuse word counts with prior class probabilities, which depend on total documents rather than individual words."
+    ],
+    "citations": [
+     "c0c306ec17e9:p19",
+     "c0c306ec17e9:p20"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "c0c306ec17e9:p16",
+    "c0c306ec17e9:p17",
+    "c0c306ec17e9:p18",
+    "c0c306ec17e9:p19",
+    "c0c306ec17e9:p20",
+    "c0c306ec17e9:p21",
+    "c0c306ec17e9:p22",
+    "c0c306ec17e9:p23",
+    "c0c306ec17e9:p24",
+    "c0c306ec17e9:p25",
+    "c0c306ec17e9:p26",
+    "c0c306ec17e9:p27",
+    "c0c306ec17e9:p28",
+    "c0c306ec17e9:p29",
+    "c0c306ec17e9:p30",
+    "c0c306ec17e9:p31"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "What is the primary limitation of using unigram Bag-of-Words features in text classification models such as Logistic Regression or Naive Bayes?",
+    "options": [
+     "They make models overly sensitive to document length variations without normalization.",
+     "They restrict the vocabulary size to strictly six distinct words.",
+     "They completely ignore word order and context, treating negated phrases identically to affirmative ones.",
+     "They create dense vector representations that require excessive computational memory."
+    ],
+    "answer_index": 2,
+    "bloom_level": "evaluate",
+    "difficulty": "hard",
+    "explanation": "Bag-of-words models ignore word order, meaning sentences with identical words but opposite meanings (e.g., 'not bad' vs. 'not good') yield the exact same features and predictions [c0c306ec17e9:p25].",
+    "distractor_rationales": [
+     "Students might confuse feature representation sparsity with length scaling issues.",
+     "Students might confuse general feature behavior with the specific toy vocabulary size used in hand-calculated lecture examples.",
+     "Students might confuse Bag-of-Words with dense word embeddings like Word2Vec."
+    ],
+    "citations": [
+     "c0c306ec17e9:p25"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "c0c306ec17e9:p16",
+    "c0c306ec17e9:p17",
+    "c0c306ec17e9:p18",
+    "c0c306ec17e9:p19",
+    "c0c306ec17e9:p20",
+    "c0c306ec17e9:p21",
+    "c0c306ec17e9:p22",
+    "c0c306ec17e9:p23",
+    "c0c306ec17e9:p24",
+    "c0c306ec17e9:p25",
+    "c0c306ec17e9:p26",
+    "c0c306ec17e9:p27",
+    "c0c306ec17e9:p28",
+    "c0c306ec17e9:p29",
+    "c0c306ec17e9:p30",
+    "c0c306ec17e9:p31"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "In the cross-entropy loss function used to train neural text classifiers, what does the target $p^*$ represent for a given training example?",
+    "options": [
+     "A continuous feature vector $h$ representing the text representation in $d$ dimensions",
+     "A one-hot target vector with a value of 1 for the correct class and 0 elsewhere",
+     "A scalar logit score representing the raw prediction before applying the activation function",
+     "A probability distribution generated by the softmax layer over all $K$ classes"
+    ],
+    "answer_index": 1,
+    "bloom_level": "understand",
+    "difficulty": "easy",
+    "explanation": "The slides state that $p^*$ is a one-hot target which is 1 for the correct class and 0 elsewhere [c0c306ec17e9:p34].",
+    "distractor_rationales": [
+     "This describes the hidden feature representation $h$ produced by the network rather than the target vector.",
+     "This describes raw logits output by the linear layer before the loss or softmax computation.",
+     "This describes the model output or softmax probabilities rather than the target vector."
+    ],
+    "citations": [
+     "c0c306ec17e9:p34"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "c0c306ec17e9:p33",
+    "c0c306ec17e9:p34",
+    "c0c306ec17e9:p35",
+    "c0c306ec17e9:p36",
+    "c0c306ec17e9:p37",
+    "c0c306ec17e9:p38",
+    "c0c306ec17e9:p39",
+    "c0c306ec17e9:p40",
+    "c0c306ec17e9:p41",
+    "c0c306ec17e9:p42",
+    "c0c306ec17e9:p43",
+    "c0c306ec17e9:p44",
+    "c0c306ec17e9:p45",
+    "c0c306ec17e9:p46",
+    "c0c306ec17e9:p47",
+    "c0c306ec17e9:p48",
+    "c0c306ec17e9:p49",
+    "c0c306ec17e9:p50"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "Which component of an LSTM cell is directly responsible for determining how much of the previous cell memory should be forgotten or erased?",
+    "options": [
+     "The forget gate",
+     "The output gate",
+     "The input gate",
+     "The candidate state"
+    ],
+    "answer_index": 0,
+    "bloom_level": "remember",
+    "difficulty": "easy",
+    "explanation": "The forget gate determines how much old memory to keep, where values near 0 erase it and values near 1 keep it [c0c306ec17e9:p40].",
+    "distractor_rationales": [
+     "The output gate decides how much of the memory to show as the new hidden state $h_t$.",
+     "The input gate decides how much of the new candidate to write into the cell state.",
+     "The candidate state represents new candidate values computed from the previous hidden state and current input."
+    ],
+    "citations": [
+     "c0c306ec17e9:p40"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "c0c306ec17e9:p33",
+    "c0c306ec17e9:p34",
+    "c0c306ec17e9:p35",
+    "c0c306ec17e9:p36",
+    "c0c306ec17e9:p37",
+    "c0c306ec17e9:p38",
+    "c0c306ec17e9:p39",
+    "c0c306ec17e9:p40",
+    "c0c306ec17e9:p41",
+    "c0c306ec17e9:p42",
+    "c0c306ec17e9:p43",
+    "c0c306ec17e9:p44",
+    "c0c306ec17e9:p45",
+    "c0c306ec17e9:p46",
+    "c0c306ec17e9:p47",
+    "c0c306ec17e9:p48",
+    "c0c306ec17e9:p49",
+    "c0c306ec17e9:p50"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "When fine-tuning BERT for sentiment classification, which specific output from the encoder layers is fed into the classification head?",
+    "options": [
+     "The final word embedding of the last token in the sequence",
+     "The vector representation corresponding to the special [CLS] token",
+     "The pooled output vector obtained by taking the mean across all tokens",
+     "The concatenated outputs of all intermediate mask tokens"
+    ],
+    "answer_index": 1,
+    "bloom_level": "apply",
+    "difficulty": "medium",
+    "explanation": "For sentiment analysis, BERT fine-tuning relies on the classification head reading the [CLS] output vector [c0c306ec17e9:p42, c0c306ec17e9:p43].",
+    "distractor_rationales": [
+     "The model uses the [CLS] token output rather than the final token embedding.",
+     "Unlike CNNs that use pooling across positions, BERT utilizes the special [CLS] token representation for sequence classification.",
+     "Mask tokens are used during pre-training via Masked Language Modeling rather than serving as the classification head input."
+    ],
+    "citations": [
+     "c0c306ec17e9:p42",
+     "c0c306ec17e9:p43"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "c0c306ec17e9:p33",
+    "c0c306ec17e9:p34",
+    "c0c306ec17e9:p35",
+    "c0c306ec17e9:p36",
+    "c0c306ec17e9:p37",
+    "c0c306ec17e9:p38",
+    "c0c306ec17e9:p39",
+    "c0c306ec17e9:p40",
+    "c0c306ec17e9:p41",
+    "c0c306ec17e9:p42",
+    "c0c306ec17e9:p43",
+    "c0c306ec17e9:p44",
+    "c0c306ec17e9:p45",
+    "c0c306ec17e9:p46",
+    "c0c306ec17e9:p47",
+    "c0c306ec17e9:p48",
+    "c0c306ec17e9:p49",
+    "c0c306ec17e9:p50"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  }
+ ],
+ "parts": [
+  {
+   "slides": [
+    "c0c306ec17e9:p2",
+    "c0c306ec17e9:p3",
+    "c0c306ec17e9:p4",
+    "c0c306ec17e9:p5",
+    "c0c306ec17e9:p6"
+   ],
+   "requested": 1,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 2.3854535999998916,
+    "usage": {
+     "promptTokenCount": 2128,
+     "candidatesTokenCount": 470,
+     "totalTokenCount": 2598,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 2128
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": false
+   },
+   "notes": "Generated 1 multiple-choice question testing the classification output layers and task types from the lecture evidence."
+  },
+  {
+   "slides": [
+    "c0c306ec17e9:p8",
+    "c0c306ec17e9:p9",
+    "c0c306ec17e9:p10",
+    "c0c306ec17e9:p11",
+    "c0c306ec17e9:p12",
+    "c0c306ec17e9:p13",
+    "c0c306ec17e9:p14"
+   ],
+   "requested": 1,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 33.37872839999909,
+    "usage": {
+     "promptTokenCount": 2496,
+     "candidatesTokenCount": 424,
+     "totalTokenCount": 2920,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 2496
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": false
+   },
+   "format_repair": {
+    "task": "R0",
+    "ok": true,
+    "error": null,
+    "seconds": 2.2803309000009904,
+    "usage": {
+     "promptTokenCount": 2722,
+     "candidatesTokenCount": 486,
+     "totalTokenCount": 3208,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 2722
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "repair_notes": [
+     {
+      "finding": "Question 1: Needs one distractor rationale per wrong option",
+      "action": "fixed",
+      "reason": "Adjusted the distractor_rationales array to contain exactly three rationales corresponding to the three incorrect options."
+     }
+    ]
+   },
+   "notes": "Generated one high-quality application question based on the modifier and negation rules from slide 9."
+  },
+  {
+   "slides": [
+    "c0c306ec17e9:p16",
+    "c0c306ec17e9:p17",
+    "c0c306ec17e9:p18",
+    "c0c306ec17e9:p19",
+    "c0c306ec17e9:p20",
+    "c0c306ec17e9:p21",
+    "c0c306ec17e9:p22",
+    "c0c306ec17e9:p23",
+    "c0c306ec17e9:p24",
+    "c0c306ec17e9:p25",
+    "c0c306ec17e9:p26",
+    "c0c306ec17e9:p27",
+    "c0c306ec17e9:p28",
+    "c0c306ec17e9:p29",
+    "c0c306ec17e9:p30",
+    "c0c306ec17e9:p31"
+   ],
+   "requested": 3,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 101.62717879999946,
+    "usage": {
+     "promptTokenCount": 10062,
+     "candidatesTokenCount": 968,
+     "totalTokenCount": 11030,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 10062
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": false
+   },
+   "notes": "All questions are directly grounded in the lecture evidence regarding TF-IDF calculations, Naive Bayes mechanics, and Bag-of-Words limitations."
+  },
+  {
+   "slides": [
+    "c0c306ec17e9:p33",
+    "c0c306ec17e9:p34",
+    "c0c306ec17e9:p35",
+    "c0c306ec17e9:p36",
+    "c0c306ec17e9:p37",
+    "c0c306ec17e9:p38",
+    "c0c306ec17e9:p39",
+    "c0c306ec17e9:p40",
+    "c0c306ec17e9:p41",
+    "c0c306ec17e9:p42",
+    "c0c306ec17e9:p43",
+    "c0c306ec17e9:p44",
+    "c0c306ec17e9:p45",
+    "c0c306ec17e9:p46",
+    "c0c306ec17e9:p47",
+    "c0c306ec17e9:p48",
+    "c0c306ec17e9:p49",
+    "c0c306ec17e9:p50"
+   ],
+   "requested": 3,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 97.77034140000069,
+    "usage": {
+     "promptTokenCount": 10625,
+     "candidatesTokenCount": 921,
+     "totalTokenCount": 11546,
+     "cachedContentTokenCount": 7813,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 10625
+      }
+     ],
+     "cacheTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 7813
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": false
+   },
+   "notes": "The generated questions cover cross-entropy loss, LSTM gates, and BERT classification based exclusively on the provided lecture slides."
+  }
+ ]
+}

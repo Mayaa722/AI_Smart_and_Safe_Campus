@@ -1,0 +1,842 @@
+{
+ "quiz_id": "b9e7df8130d9",
+ "feature": "quiz",
+ "version": "B",
+ "model": "gemini-3.5-flash-lite",
+ "topic": null,
+ "requested": 8,
+ "questions": [
+  {
+   "stem": "A researcher records daily high temperatures in Celsius and the total weight of biological samples in kilograms. Which of the following correctly classifies these two numerical measurement scales?",
+   "options": [
+    "Both temperature and weight are ratio scales because differences between measurements are meaningful in both cases.",
+    "Temperature is a ratio scale because negative numbers indicate an absence of thermal energy, while weight is an interval scale.",
+    "Both temperature and weight are interval scales because they are quantitative numerical data types.",
+    "Temperature is an interval scale because it lacks a true zero and allows negative values, while weight is a ratio scale because it features a true zero."
+   ],
+   "answer_index": 3,
+   "bloom_level": "apply",
+   "difficulty": "medium",
+   "explanation": "Interval scales, such as temperature in Celsius or Fahrenheit, do not have a true zero and allow for negative numbers, whereas ratio scales, such as weight in kilograms, start with a true zero allowing meaningful magnitude comparisons [411548657528:p7].",
+   "distractor_rationales": [
+    "Incorrect because interval scales do not possess a true zero, which is a requirement for ratio scales [411548657528:p7, 411548657528:p8].",
+    "Incorrect because temperature in Celsius has an arbitrary zero point, not a true zero, and permits negative values [411548657528:p7].",
+    "Incorrect because weight has a true zero and belongs to the ratio scale rather than the interval scale [411548657528:p7, 411548657528:p8]."
+   ],
+   "citations": [
+    "411548657528:p7",
+    "411548657528:p8"
+   ]
+  },
+  {
+   "stem": "Why is $n-1$ used in the denominator when calculating the variance of a data set that represents a sample instead of an entire population?",
+   "options": [
+    "To ensure that the sample estimate is unbiased and as close as possible to the true population parameter.",
+    "To subtract one from each individual data point before squaring its deviation from the mean.",
+    "To adjust the degrees of freedom so that the variance calculation matches the standard error of a population.",
+    "To keep the formula consistent with population variance by always dividing by the total number of observations."
+   ],
+   "answer_index": 0,
+   "bloom_level": "understand",
+   "difficulty": "medium",
+   "explanation": "When dealing with a sample, dividing by $n-1$ (known as Bessel's correction) ensures that the sample estimate is unbiased and as close as possible to the true population parameter [411548657528:p11].",
+   "distractor_rationales": [
+    "This confuses degrees of freedom in the denominator with altering the individual data points.",
+    "This incorrectly suggests the correction is for a population standard error rather than an unbiased sample estimate.",
+    "This contradicts the rule, as population variance divides by $n$ rather than $n-1$."
+   ],
+   "citations": [
+    "411548657528:p11"
+   ]
+  },
+  {
+   "stem": "Suppose a dataset has a mean of 50 and a standard deviation of 10. Using the standard score formula, what is the Z-score for an individual data point of 55?",
+   "options": [
+    "5.0",
+    "0.1",
+    "0.5",
+    "55.0"
+   ],
+   "answer_index": 2,
+   "bloom_level": "apply",
+   "difficulty": "easy",
+   "explanation": "Using the Z-score formula $Z = (X - \\text{mean}) / \\text{SD}$, we subtract the mean from the score and divide by the standard deviation: $(55 - 50) / 10 = 5 / 10 = 0.5$ [411548657528:p20, 411548657528:p21].",
+   "distractor_rationales": [
+    "This value results from dividing by a standard deviation of 1 instead of 10.",
+    "This value results from incorrectly dividing the difference by the mean instead of the standard deviation.",
+    "This value is simply the raw score without applying the formula."
+   ],
+   "citations": [
+    "411548657528:p20",
+    "411548657528:p21"
+   ]
+  },
+  {
+   "stem": "Based on standard statistical rules of thumb for interpreting skewness, how should a distribution with a calculated skewness value of 0.2 be categorized?",
+   "options": [
+    "Highly skewed",
+    "Negatively skewed",
+    "Moderately skewed",
+    "Approximately symmetric"
+   ],
+   "answer_index": 3,
+   "bloom_level": "analyze",
+   "difficulty": "medium",
+   "explanation": "According to the rules of thumb for skewness, if the skewness value falls between -0.5 and 0.5, the distribution is considered approximately symmetric [411548657528:p23].",
+   "distractor_rationales": [
+    "High skewness applies to values less than -1 or greater than 1.",
+    "Negative skewness requires a negative value, whereas 0.2 is positive.",
+    "Moderate skewness applies to values between -1 and -0.5 or between 0.5 and 1."
+   ],
+   "citations": [
+    "411548657528:p23"
+   ]
+  },
+  {
+   "stem": "According to the rules for constructing boxplots, how is an outlier formally identified relative to the interquartile range?",
+   "options": [
+    "A value that falls outside of 2 standard deviations away from the mean of the dataset.",
+    "A value that sits beyond the absolute minimum and maximum data points recorded in the sample.",
+    "A value that is below the first quartile minus 1.5 times the IQR or above the third quartile plus 1.5 times the IQR.",
+    "A value that extends beyond 1 times the interquartile range from the first or third quartile."
+   ],
+   "answer_index": 2,
+   "bloom_level": "understand",
+   "difficulty": "medium",
+   "explanation": "Outliers are specifically defined as data points that lie beyond 1.5 times the interquartile range (IQR) from the quartiles, meaning they are below $Q_1 - 1.5\\times\\text{IQR}$ or above $Q_3 + 1.5\\times\\text{IQR}$ [411548657528:p34].",
+   "distractor_rationales": [
+    "This is incorrect because standard deviation is used for parametric measures like normal distributions rather than the IQR-based outlier rule.",
+    "This is incorrect because whiskers extend to the furthest points not considered outliers rather than marking the absolute data boundaries.",
+    "This is incorrect because the threshold multiplier defined in the lecture is 1.5 times the IQR rather than 1."
+   ],
+   "citations": [
+    "411548657528:p34"
+   ]
+  },
+  {
+   "stem": "A researcher is analyzing a dataset containing two categorical variables and wants to choose an appropriate visual display to examine the relationship between them. Which display method should be selected?",
+   "options": [
+    "Box plots and bar plots",
+    "Crosstabs",
+    "Histograms",
+    "Scatter plots"
+   ],
+   "answer_index": 1,
+   "bloom_level": "apply",
+   "difficulty": "easy",
+   "explanation": "When both Variable 1 and Variable 2 are categorical, the appropriate display example to use is crosstabs [411548657528:p41].",
+   "distractor_rationales": [
+    "Box plots combined with bar plots are recommended when one variable is categorical and the other is continuous [411548657528:p41].",
+    "Histograms are univariate displays used to show the distribution of a single continuous variable rather than the bivariate relationship between two categorical variables [411548657528:p31].",
+    "Scatter plots are used when both variables are continuous rather than categorical [411548657528:p41]."
+   ],
+   "citations": [
+    "411548657528:p41"
+   ]
+  },
+  {
+   "stem": "When visualizing relationships across multiple variables, what limitation is associated with using pairwise scatterplots?",
+   "options": [
+    "They can be somewhat ineffective for categorical data.",
+    "They completely fail and cannot display any form of categorical information under any circumstance.",
+    "They are exclusively designed for visualizing categorical data.",
+    "They are only effective when every variable in the dataset is strictly categorical."
+   ],
+   "answer_index": 0,
+   "bloom_level": "understand",
+   "difficulty": "medium",
+   "explanation": "Pairwise scatterplots can be somewhat ineffective when dealing with categorical data [411548657528:p47].",
+   "distractor_rationales": [
+    "This is incorrect because they are described as 'somewhat ineffective' rather than completely incapable of displaying categorical information [411548657528:p47].",
+    "This is incorrect because pairwise scatterplots are typically used for continuous numerical variables rather than exclusively for categorical data [411548657528:p47].",
+    "This is incorrect because pairwise scatterplots do not require every variable in the dataset to be strictly categorical [411548657528:p47]."
+   ],
+   "citations": [
+    "411548657528:p47"
+   ]
+  },
+  {
+   "stem": "Which technique can be effective for improving the readability of parallel coordinates plots when dealing with dense multivariate datasets?",
+   "options": [
+    "Completely removing all data trends from parallel coordinate plots.",
+    "Applying alpha blending to the intersecting lines.",
+    "Using alpha blending exclusively for standard two-dimensional scatter plots.",
+    "Increasing the brightness of intersecting lines to make individual data points completely opaque."
+   ],
+   "answer_index": 1,
+   "bloom_level": "apply",
+   "difficulty": "medium",
+   "explanation": "Alpha blending can be effective when visualizing multivariate data using parallel coordinates [411548657528:p54].",
+   "distractor_rationales": [
+    "This is incorrect because alpha blending helps reveal patterns rather than removing data trends [411548657528:p54].",
+    "This is incorrect because alpha blending is explicitly demonstrated and effective in parallel coordinate visualizations [411548657528:p54].",
+    "This is incorrect because alpha blending adjusts transparency rather than increasing line brightness or opacity [411548657528:p54]."
+   ],
+   "citations": [
+    "411548657528:p54"
+   ]
+  }
+ ],
+ "item_status": [
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked"
+ ],
+ "withheld": [],
+ "items": [
+  {
+   "question": {
+    "stem": "A researcher records daily high temperatures in Celsius and the total weight of biological samples in kilograms. Which of the following correctly classifies these two numerical measurement scales?",
+    "options": [
+     "Both temperature and weight are ratio scales because differences between measurements are meaningful in both cases.",
+     "Temperature is a ratio scale because negative numbers indicate an absence of thermal energy, while weight is an interval scale.",
+     "Both temperature and weight are interval scales because they are quantitative numerical data types.",
+     "Temperature is an interval scale because it lacks a true zero and allows negative values, while weight is a ratio scale because it features a true zero."
+    ],
+    "answer_index": 3,
+    "bloom_level": "apply",
+    "difficulty": "medium",
+    "explanation": "Interval scales, such as temperature in Celsius or Fahrenheit, do not have a true zero and allow for negative numbers, whereas ratio scales, such as weight in kilograms, start with a true zero allowing meaningful magnitude comparisons [411548657528:p7].",
+    "distractor_rationales": [
+     "Incorrect because interval scales do not possess a true zero, which is a requirement for ratio scales [411548657528:p7, 411548657528:p8].",
+     "Incorrect because temperature in Celsius has an arbitrary zero point, not a true zero, and permits negative values [411548657528:p7].",
+     "Incorrect because weight has a true zero and belongs to the ratio scale rather than the interval scale [411548657528:p7, 411548657528:p8]."
+    ],
+    "citations": [
+     "411548657528:p7",
+     "411548657528:p8"
+    ]
+   },
+   "blueprint_item": {
+    "concept": "Levels of Measurement (Interval vs. Ratio Scales)",
+    "slide_ids": [
+     "411548657528:p7",
+     "411548657528:p8"
+    ],
+    "bloom_level": "apply",
+    "key_fact_quote": "Ratio Scales: Numerical data start with a true zero, allowing for a meaningful comparison of magnitudes.",
+    "misconceptions": [
+     "Confusing interval scales with ratio scales by assuming temperature in Celsius has a true zero.",
+     "Believing that interval scales do not allow negative numbers.",
+     "Assuming that ratio scales lack equal intervals between values."
+    ]
+   },
+   "group_slides": [
+    "411548657528:p3",
+    "411548657528:p4",
+    "411548657528:p5",
+    "411548657528:p6",
+    "411548657528:p7",
+    "411548657528:p8"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "Why is $n-1$ used in the denominator when calculating the variance of a data set that represents a sample instead of an entire population?",
+    "options": [
+     "To ensure that the sample estimate is unbiased and as close as possible to the true population parameter.",
+     "To subtract one from each individual data point before squaring its deviation from the mean.",
+     "To adjust the degrees of freedom so that the variance calculation matches the standard error of a population.",
+     "To keep the formula consistent with population variance by always dividing by the total number of observations."
+    ],
+    "answer_index": 0,
+    "bloom_level": "understand",
+    "difficulty": "medium",
+    "explanation": "When dealing with a sample, dividing by $n-1$ (known as Bessel's correction) ensures that the sample estimate is unbiased and as close as possible to the true population parameter [411548657528:p11].",
+    "distractor_rationales": [
+     "This confuses degrees of freedom in the denominator with altering the individual data points.",
+     "This incorrectly suggests the correction is for a population standard error rather than an unbiased sample estimate.",
+     "This contradicts the rule, as population variance divides by $n$ rather than $n-1$."
+    ],
+    "citations": [
+     "411548657528:p11"
+    ]
+   },
+   "blueprint_item": {
+    "concept": "Sample vs Population Variance and Bessel's Correction",
+    "slide_ids": [
+     "411548657528:p11"
+    ],
+    "bloom_level": "understand",
+    "key_fact_quote": "When the data set is a sample of the population, you divide by n−1, which is known as Bessel's correction",
+    "misconceptions": [
+     "Dividing by $n-1$ is used exclusively for calculating the standard error of a population.",
+     "Bessel's correction requires subtracting one from each individual data point before finding the sum.",
+     "Dividing by $n$ is always used for sample variance to keep the formula consistent with the mean."
+    ]
+   },
+   "group_slides": [
+    "411548657528:p10",
+    "411548657528:p11",
+    "411548657528:p12",
+    "411548657528:p13",
+    "411548657528:p14",
+    "411548657528:p15",
+    "411548657528:p16",
+    "411548657528:p17",
+    "411548657528:p18",
+    "411548657528:p19",
+    "411548657528:p20",
+    "411548657528:p21",
+    "411548657528:p22",
+    "411548657528:p23",
+    "411548657528:p24",
+    "411548657528:p25",
+    "411548657528:p26"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "Suppose a dataset has a mean of 50 and a standard deviation of 10. Using the standard score formula, what is the Z-score for an individual data point of 55?",
+    "options": [
+     "5.0",
+     "0.1",
+     "0.5",
+     "55.0"
+    ],
+    "answer_index": 2,
+    "bloom_level": "apply",
+    "difficulty": "easy",
+    "explanation": "Using the Z-score formula $Z = (X - \\text{mean}) / \\text{SD}$, we subtract the mean from the score and divide by the standard deviation: $(55 - 50) / 10 = 5 / 10 = 0.5$ [411548657528:p20, 411548657528:p21].",
+    "distractor_rationales": [
+     "This value results from dividing by a standard deviation of 1 instead of 10.",
+     "This value results from incorrectly dividing the difference by the mean instead of the standard deviation.",
+     "This value is simply the raw score without applying the formula."
+    ],
+    "citations": [
+     "411548657528:p20",
+     "411548657528:p21"
+    ]
+   },
+   "blueprint_item": {
+    "concept": "Interpretation and Calculation of Z-Scores",
+    "slide_ids": [
+     "411548657528:p20",
+     "411548657528:p21"
+    ],
+    "bloom_level": "apply",
+    "key_fact_quote": "Z = (X – mean)/SD",
+    "misconceptions": [
+     "Multiplying the score by the standard deviation and then adding the mean.",
+     "Dividing the mean by the standard deviation and subtracting the score.",
+     "Subtracting the standard deviation from the score and dividing by the mean."
+    ]
+   },
+   "group_slides": [
+    "411548657528:p10",
+    "411548657528:p11",
+    "411548657528:p12",
+    "411548657528:p13",
+    "411548657528:p14",
+    "411548657528:p15",
+    "411548657528:p16",
+    "411548657528:p17",
+    "411548657528:p18",
+    "411548657528:p19",
+    "411548657528:p20",
+    "411548657528:p21",
+    "411548657528:p22",
+    "411548657528:p23",
+    "411548657528:p24",
+    "411548657528:p25",
+    "411548657528:p26"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "Based on standard statistical rules of thumb for interpreting skewness, how should a distribution with a calculated skewness value of 0.2 be categorized?",
+    "options": [
+     "Highly skewed",
+     "Negatively skewed",
+     "Moderately skewed",
+     "Approximately symmetric"
+    ],
+    "answer_index": 3,
+    "bloom_level": "analyze",
+    "difficulty": "medium",
+    "explanation": "According to the rules of thumb for skewness, if the skewness value falls between -0.5 and 0.5, the distribution is considered approximately symmetric [411548657528:p23].",
+    "distractor_rationales": [
+     "High skewness applies to values less than -1 or greater than 1.",
+     "Negative skewness requires a negative value, whereas 0.2 is positive.",
+     "Moderate skewness applies to values between -1 and -0.5 or between 0.5 and 1."
+    ],
+    "citations": [
+     "411548657528:p23"
+    ]
+   },
+   "blueprint_item": {
+    "concept": "Skewness Rules of Thumb and Interpretation",
+    "slide_ids": [
+     "411548657528:p23"
+    ],
+    "bloom_level": "analyze",
+    "key_fact_quote": "If skewness is between -0.5 and 0.5, the distribution is approximately symmetric.",
+    "misconceptions": [
+     "A skewness value of zero indicates that the data are moderately skewed rather than symmetric.",
+     "A skewness value greater than one means the distribution is approximately symmetric.",
+     "Any non-zero skewness value guarantees that the data are highly skewed."
+    ]
+   },
+   "group_slides": [
+    "411548657528:p10",
+    "411548657528:p11",
+    "411548657528:p12",
+    "411548657528:p13",
+    "411548657528:p14",
+    "411548657528:p15",
+    "411548657528:p16",
+    "411548657528:p17",
+    "411548657528:p18",
+    "411548657528:p19",
+    "411548657528:p20",
+    "411548657528:p21",
+    "411548657528:p22",
+    "411548657528:p23",
+    "411548657528:p24",
+    "411548657528:p25",
+    "411548657528:p26"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "According to the rules for constructing boxplots, how is an outlier formally identified relative to the interquartile range?",
+    "options": [
+     "A value that falls outside of 2 standard deviations away from the mean of the dataset.",
+     "A value that sits beyond the absolute minimum and maximum data points recorded in the sample.",
+     "A value that is below the first quartile minus 1.5 times the IQR or above the third quartile plus 1.5 times the IQR.",
+     "A value that extends beyond 1 times the interquartile range from the first or third quartile."
+    ],
+    "answer_index": 2,
+    "bloom_level": "understand",
+    "difficulty": "medium",
+    "explanation": "Outliers are specifically defined as data points that lie beyond 1.5 times the interquartile range (IQR) from the quartiles, meaning they are below $Q_1 - 1.5\\times\\text{IQR}$ or above $Q_3 + 1.5\\times\\text{IQR}$ [411548657528:p34].",
+    "distractor_rationales": [
+     "This is incorrect because standard deviation is used for parametric measures like normal distributions rather than the IQR-based outlier rule.",
+     "This is incorrect because whiskers extend to the furthest points not considered outliers rather than marking the absolute data boundaries.",
+     "This is incorrect because the threshold multiplier defined in the lecture is 1.5 times the IQR rather than 1."
+    ],
+    "citations": [
+     "411548657528:p34"
+    ]
+   },
+   "blueprint_item": {
+    "concept": "Outliers in Boxplots",
+    "slide_ids": [
+     "411548657528:p34"
+    ],
+    "bloom_level": "understand",
+    "key_fact_quote": "An outlier is beyond 1.5 times the interquartile range (box length) (1.5*IQR), below Q1 – 1.5 IQR or above Q3 + 1.5 IQR.",
+    "misconceptions": [
+     "Outliers are defined as points beyond 1 times the interquartile range from the quartiles.",
+     "Outliers are determined exclusively by values falling outside the minimum and maximum data limits.",
+     "Outliers are points that lie beyond 2 times the standard deviation from the mean."
+    ]
+   },
+   "group_slides": [
+    "411548657528:p29",
+    "411548657528:p30",
+    "411548657528:p31",
+    "411548657528:p32",
+    "411548657528:p33",
+    "411548657528:p34",
+    "411548657528:p35",
+    "411548657528:p36",
+    "411548657528:p37",
+    "411548657528:p38",
+    "411548657528:p40",
+    "411548657528:p41",
+    "411548657528:p42",
+    "411548657528:p43",
+    "411548657528:p44"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "A researcher is analyzing a dataset containing two categorical variables and wants to choose an appropriate visual display to examine the relationship between them. Which display method should be selected?",
+    "options": [
+     "Box plots and bar plots",
+     "Crosstabs",
+     "Histograms",
+     "Scatter plots"
+    ],
+    "answer_index": 1,
+    "bloom_level": "apply",
+    "difficulty": "easy",
+    "explanation": "When both Variable 1 and Variable 2 are categorical, the appropriate display example to use is crosstabs [411548657528:p41].",
+    "distractor_rationales": [
+     "Box plots combined with bar plots are recommended when one variable is categorical and the other is continuous [411548657528:p41].",
+     "Histograms are univariate displays used to show the distribution of a single continuous variable rather than the bivariate relationship between two categorical variables [411548657528:p31].",
+     "Scatter plots are used when both variables are continuous rather than categorical [411548657528:p41]."
+    ],
+    "citations": [
+     "411548657528:p41"
+    ]
+   },
+   "blueprint_item": {
+    "concept": "Bivariate Data Visual Displays",
+    "slide_ids": [
+     "411548657528:p41"
+    ],
+    "bloom_level": "apply",
+    "key_fact_quote": "Categorical Categorical Crosstabs",
+    "misconceptions": [
+     "Use scatter plots when both variables are categorical.",
+     "Use box plots and bar plots when both variables are categorical.",
+     "Use crosstabs when comparing one categorical variable and one continuous variable."
+    ]
+   },
+   "group_slides": [
+    "411548657528:p29",
+    "411548657528:p30",
+    "411548657528:p31",
+    "411548657528:p32",
+    "411548657528:p33",
+    "411548657528:p34",
+    "411548657528:p35",
+    "411548657528:p36",
+    "411548657528:p37",
+    "411548657528:p38",
+    "411548657528:p40",
+    "411548657528:p41",
+    "411548657528:p42",
+    "411548657528:p43",
+    "411548657528:p44"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "When visualizing relationships across multiple variables, what limitation is associated with using pairwise scatterplots?",
+    "options": [
+     "They can be somewhat ineffective for categorical data.",
+     "They completely fail and cannot display any form of categorical information under any circumstance.",
+     "They are exclusively designed for visualizing categorical data.",
+     "They are only effective when every variable in the dataset is strictly categorical."
+    ],
+    "answer_index": 0,
+    "bloom_level": "understand",
+    "difficulty": "medium",
+    "explanation": "Pairwise scatterplots can be somewhat ineffective when dealing with categorical data [411548657528:p47].",
+    "distractor_rationales": [
+     "This is incorrect because they are described as 'somewhat ineffective' rather than completely incapable of displaying categorical information [411548657528:p47].",
+     "This is incorrect because pairwise scatterplots are typically used for continuous numerical variables rather than exclusively for categorical data [411548657528:p47].",
+     "This is incorrect because pairwise scatterplots do not require every variable in the dataset to be strictly categorical [411548657528:p47]."
+    ],
+    "citations": [
+     "411548657528:p47"
+    ]
+   },
+   "blueprint_item": {
+    "concept": "Pairwise Scatterplots for Categorical Data",
+    "slide_ids": [
+     "411548657528:p47"
+    ],
+    "bloom_level": "understand",
+    "key_fact_quote": "Can be somewhat ineffective for categorical data",
+    "misconceptions": [
+     "Pairwise scatterplots are exclusively designed for visualizing categorical data.",
+     "Pairwise scatterplots completely fail and cannot display any form of categorical information under any circumstance.",
+     "Pairwise scatterplots are only effective when every variable in the dataset is strictly categorical."
+    ]
+   },
+   "group_slides": [
+    "411548657528:p46",
+    "411548657528:p47",
+    "411548657528:p48",
+    "411548657528:p49",
+    "411548657528:p50",
+    "411548657528:p51",
+    "411548657528:p52",
+    "411548657528:p53",
+    "411548657528:p54",
+    "411548657528:p55",
+    "411548657528:p56",
+    "411548657528:p57",
+    "411548657528:p58",
+    "411548657528:p59"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "Which technique can be effective for improving the readability of parallel coordinates plots when dealing with dense multivariate datasets?",
+    "options": [
+     "Completely removing all data trends from parallel coordinate plots.",
+     "Applying alpha blending to the intersecting lines.",
+     "Using alpha blending exclusively for standard two-dimensional scatter plots.",
+     "Increasing the brightness of intersecting lines to make individual data points completely opaque."
+    ],
+    "answer_index": 1,
+    "bloom_level": "apply",
+    "difficulty": "medium",
+    "explanation": "Alpha blending can be effective when visualizing multivariate data using parallel coordinates [411548657528:p54].",
+    "distractor_rationales": [
+     "This is incorrect because alpha blending helps reveal patterns rather than removing data trends [411548657528:p54].",
+     "This is incorrect because alpha blending is explicitly demonstrated and effective in parallel coordinate visualizations [411548657528:p54].",
+     "This is incorrect because alpha blending adjusts transparency rather than increasing line brightness or opacity [411548657528:p54]."
+    ],
+    "citations": [
+     "411548657528:p54"
+    ]
+   },
+   "blueprint_item": {
+    "concept": "Parallel Coordinates Alpha Blending",
+    "slide_ids": [
+     "411548657528:p54"
+    ],
+    "bloom_level": "apply",
+    "key_fact_quote": "Alpha blending can be effective",
+    "misconceptions": [
+     "Alpha blending should be avoided because it completely removes all data trends from parallel coordinate plots.",
+     "Alpha blending is only useful for standard two-dimensional scatter plots and cannot be applied to parallel coordinates.",
+     "Alpha blending increases the brightness of intersecting lines to make individual data points completely opaque."
+    ]
+   },
+   "group_slides": [
+    "411548657528:p46",
+    "411548657528:p47",
+    "411548657528:p48",
+    "411548657528:p49",
+    "411548657528:p50",
+    "411548657528:p51",
+    "411548657528:p52",
+    "411548657528:p53",
+    "411548657528:p54",
+    "411548657528:p55",
+    "411548657528:p56",
+    "411548657528:p57",
+    "411548657528:p58",
+    "411548657528:p59"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  }
+ ],
+ "parts": [
+  {
+   "slides": [
+    "411548657528:p3",
+    "411548657528:p4",
+    "411548657528:p5",
+    "411548657528:p6",
+    "411548657528:p7",
+    "411548657528:p8"
+   ],
+   "requested": 1,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 2.684284499999194,
+    "usage": {
+     "promptTokenCount": 4104,
+     "candidatesTokenCount": 694,
+     "totalTokenCount": 4798,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 4104
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": false
+   },
+   "format_repair": {
+    "task": "R0",
+    "ok": true,
+    "error": null,
+    "seconds": 2.6161074999999983,
+    "usage": {
+     "promptTokenCount": 4599,
+     "candidatesTokenCount": 747,
+     "totalTokenCount": 5346,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 4599
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "repair_notes": [
+     {
+      "finding": "Question 1: Needs one distractor rationale per wrong option",
+      "action": "fixed",
+      "reason": "Provided exactly three distractor rationales matching the three incorrect options in the question."
+     }
+    ]
+   },
+   "notes": "The provided slides cover data organization, EDA vs CDA, and the four levels of measurement. A single high-quality question was generated adhering strictly to the provided evidence."
+  },
+  {
+   "slides": [
+    "411548657528:p10",
+    "411548657528:p11",
+    "411548657528:p12",
+    "411548657528:p13",
+    "411548657528:p14",
+    "411548657528:p15",
+    "411548657528:p16",
+    "411548657528:p17",
+    "411548657528:p18",
+    "411548657528:p19",
+    "411548657528:p20",
+    "411548657528:p21",
+    "411548657528:p22",
+    "411548657528:p23",
+    "411548657528:p24",
+    "411548657528:p25",
+    "411548657528:p26"
+   ],
+   "requested": 3,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 4.500423199999204,
+    "usage": {
+     "promptTokenCount": 12146,
+     "candidatesTokenCount": 1520,
+     "totalTokenCount": 13666,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 12146
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": false
+   },
+   "format_repair": {
+    "task": "R0",
+    "ok": true,
+    "error": null,
+    "seconds": 4.142883000000438,
+    "usage": {
+     "promptTokenCount": 13478,
+     "candidatesTokenCount": 1662,
+     "totalTokenCount": 15140,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 13478
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "repair_notes": [
+     {
+      "finding": "Question 1: Needs one distractor rationale per wrong option",
+      "action": "fixed",
+      "reason": "Removed the extra rationale so that the array length matches the number of incorrect options."
+     },
+     {
+      "finding": "Question 2: Needs one distractor rationale per wrong option",
+      "action": "fixed",
+      "reason": "Removed the extra rationale so that the array length matches the number of incorrect options."
+     },
+     {
+      "finding": "Question 3: Needs one distractor rationale per wrong option",
+      "action": "fixed",
+      "reason": "Removed the extra rationale so that the array length matches the number of incorrect options."
+     }
+    ]
+   },
+   "notes": "Fixed distractor rationales arrays to have exactly one rationale per wrong option for all three questions."
+  },
+  {
+   "slides": [
+    "411548657528:p29",
+    "411548657528:p30",
+    "411548657528:p31",
+    "411548657528:p32",
+    "411548657528:p33",
+    "411548657528:p34",
+    "411548657528:p35",
+    "411548657528:p36",
+    "411548657528:p37",
+    "411548657528:p38",
+    "411548657528:p40",
+    "411548657528:p41",
+    "411548657528:p42",
+    "411548657528:p43",
+    "411548657528:p44"
+   ],
+   "requested": 2,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 3.346461900000577,
+    "usage": {
+     "promptTokenCount": 9834,
+     "candidatesTokenCount": 1061,
+     "totalTokenCount": 10895,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 9834
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": false
+   },
+   "notes": "All required blueprint and question items were successfully generated and grounded strictly in the provided evidence."
+  },
+  {
+   "slides": [
+    "411548657528:p46",
+    "411548657528:p47",
+    "411548657528:p48",
+    "411548657528:p49",
+    "411548657528:p50",
+    "411548657528:p51",
+    "411548657528:p52",
+    "411548657528:p53",
+    "411548657528:p54",
+    "411548657528:p55",
+    "411548657528:p56",
+    "411548657528:p57",
+    "411548657528:p58",
+    "411548657528:p59"
+   ],
+   "requested": 2,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 26.613884299998972,
+    "usage": {
+     "promptTokenCount": 4486,
+     "candidatesTokenCount": 995,
+     "totalTokenCount": 5481,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 4486
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": false
+   },
+   "notes": "The blueprint contains two distinct concepts from multivariate data visualization (pairwise scatterplots and parallel coordinates with alpha blending) supported directly by the lecture evidence."
+  }
+ ]
+}

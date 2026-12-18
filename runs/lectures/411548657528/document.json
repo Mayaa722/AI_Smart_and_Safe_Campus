@@ -1,0 +1,2559 @@
+{
+ "doc_id": "411548657528",
+ "sha256": "41154865752843c08b99634a57df7e9465305ef8444de0221856e94fc13cd3f0",
+ "name": "data analysis for testing.pdf",
+ "type": "pdf",
+ "page_count": 59,
+ "has_images": true,
+ "warnings": [],
+ "pages": [
+  {
+   "page": 1,
+   "source_id": "411548657528:p1",
+   "doc_id": "411548657528",
+   "title": "CSCI322: Data Analysis CSCI322: Data",
+   "text": "CSCI322: Data \nAnalysis\nLecture 1: Data Types, \nCollection, Sampling\nDr. Noha Gamal, Dr. Mona \nArafa, and Dr. Mustafa Elattar\nCSCI322: Data \nAnalysis\nLecture 5:  Exploratory Data \nAnalysis \nDr. Noha Gamal, Dr. Mustafa \nElattar, and Dr. Shaimaa \nMohamed",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0001.png",
+   "has_images": true,
+   "n_drawings": 3,
+   "garbled": false,
+   "slide_type": "title",
+   "section": "data analysis for testing",
+   "description": {
+    "slide_id": "411548657528:p1",
+    "slide_type": "title",
+    "visual_elements": [
+     {
+      "type": "photo",
+      "informative": false
+     },
+     {
+      "type": "icon",
+      "informative": false
+     },
+     {
+      "type": "other",
+      "informative": false
+     }
+    ],
+    "description": "This is a title slide for a lecture on data analysis. It features the Nile University logo at the top left, a blue text panel on the left with the course title, lecture title, and instructors' names, and a decorative background photo showing a Nile University building with abstract geometric art at the bottom.",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "CSCI322 Data Analysis",
+     "Lecture 5 Exploratory Data Analysis",
+     "Dr. Noha Gamal",
+     "Dr. Mustafa Elattar",
+     "Dr. Shaimaa Mohamed",
+     "Nile University"
+    ],
+    "text_conflicts": [
+     "The extracted text mistakenly includes content from Lecture 1 alongside Lecture 5, but the image only shows Lecture 5: Exploratory Data Analysis with Dr. Noha Gamal, Dr. Mustafa Elattar, and Dr. Shaimaa Mohamed."
+    ],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 2,
+   "source_id": "411548657528:p2",
+   "doc_id": "411548657528",
+   "title": "Part I: Organizing Data and Understanding",
+   "text": "Part I: \nOrganizing Data and Understanding\n2",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0002.png",
+   "has_images": true,
+   "n_drawings": 1,
+   "garbled": false,
+   "slide_type": "section_divider",
+   "section": "Part I: Organizing Data and Understanding",
+   "description": {
+    "slide_id": "411548657528:p2",
+    "slide_type": "section_divider",
+    "visual_elements": [
+     {
+      "type": "icon",
+      "informative": false
+     }
+    ],
+    "description": "This is a section divider slide introducing Part I of the lecture, titled Organizing Data and Understanding. It features bold centered text, the Nile University logo in the bottom left corner, and the slide number 2 in the bottom right corner.",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "Part I",
+     "Organizing Data and Understanding",
+     "section divider"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 3,
+   "source_id": "411548657528:p3",
+   "doc_id": "411548657528",
+   "title": "Organizing Data in Spreadsheets",
+   "text": "Organizing Data in Spreadsheets\n●Spreadsheets are tools that allow us to arrange data in rows \nand columns, facilitating analysis. \n●How we organize this data can significantly impact our ability \nto analyze it correctly.\n●Stacked vs. Unstacked Data\nSubject\ncondition\nscore\n1\nbefore\n3\n1\nduring\n2\n1\nafter\n5\n2\nbefore\n3\n2\nduring\n8\n2\nafter\n4\n3\nbefore\n3\n3\nduring\n7\n3\nafter\n1\n1.Stacked Data (Long Format):\n•\nStacked data, also known as long format, arranges \ndata so that each row holds a single observation for a \nsingle variable. (ex. Condition column).\n•\nMultiple raw for each subject, each raw represent \ndifferent measure or condition.\nAdvantages:\n1. Ideal for time-series data or repeated measures.\n2. Easier to perform certain statistical procedures that \nrequire data in this format.",
+   "tables": [
+    "|Subject|condition|score|\n|---|---|---|\n|`1`|`before`|`3`|\n|`1`|`during`|`2`|\n|`1`|`after`|`5`|\n|`2`|`before`|`3`|\n|`2`|`during`|`8`|\n|`2`|`after`|`4`|\n|`3`|`before`|`3`|\n|`3`|`during`|`7`|\n|`3`|`after`|`1`|"
+   ],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0003.png",
+   "has_images": true,
+   "n_drawings": 17,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "Part I: Organizing Data and Understanding",
+   "description": {
+    "slide_id": "411548657528:p3",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "table",
+      "informative": true
+     }
+    ],
+    "description": "The slide covers organizing data in spreadsheets, focusing on stacked versus unstacked data. It introduces stacked data (long format), explaining that each row holds a single observation for a single variable with multiple rows for each subject representing different measures or conditions. Advantages listed are being ideal for time-series data or repeated measures, and easier performance of certain statistical procedures. A table on the right illustrates stacked data with columns for Subject, condition (highlighted in yellow), and score, showing repeated subjects across 'before', 'during', and 'after' conditions.",
+    "transcription": "",
+    "tables": [
+     {
+      "caption": "Stacked Data Example",
+      "markdown": "| Subject | condition | score |\n| --- | --- | --- |\n| 1 | before | 3 |\n| 1 | during | 2 |\n| 1 | after | 5 |\n| 2 | before | 3 |\n| 2 | during | 8 |\n| 2 | after | 4 |\n| 3 | before | 3 |\n| 3 | during | 7 |\n| 3 | after | 1 |"
+     }
+    ],
+    "search_terms": [
+     "Organizing Data in Spreadsheets",
+     "Stacked vs. Unstacked Data",
+     "Stacked Data",
+     "Long Format",
+     "repeated measures",
+     "time-series data",
+     "spreadsheet data organization"
+    ],
+    "text_conflicts": [
+     "Extracted text has typos 'raw' instead of 'row' and 'represent' instead of 'represents'."
+    ],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 4,
+   "source_id": "411548657528:p4",
+   "doc_id": "411548657528",
+   "title": "Organizing Data in Spreadsheets",
+   "text": "Organizing Data in Spreadsheets\n2. Unstacked Data (Wide Format):\n•\nUnstacked data, also known as wide format, \nspreads out data so that each row contains \nall observations for a single entity across \nmultiple variables.\n•\nAdvantages:\n• Easier to read and interpret for small datasets.\n• Suitable for data entry and when displaying data \nfor reports.\nCondition\nSubject\nbefore\nduring\nafter\n1\n3\n2\n5\n2\n3\n8\n4\n3\n3\n7\n1\nChoosing the Format:\n•The choice between stacked and \nunstacked depends on the analysis \nneeds, the complexity of the data, \nand the tools used for analysis.\nMonth\nProduct\nSales\nJanuary\nA\n100\nJanuary\nB\n150\nFebruary\nA\n120\nFebruary\nB\n130\nSales\nMonth\nProduct \nA Sales\nProduct \nB Sales\nJanuary\n100\n150\nFebruary\n120\n130\nunstack\nstack",
+   "tables": [
+    "|Col1|Condition|Col3|Col4|\n|---|---|---|---|\n|**`Subject`**|**`before`**|**`during`**|**`after`**|\n|`1`|`3`|`2`|`5`|\n|`2`|`3`|`8`|`4`|\n|`3`|`3`|`7`|`1`|",
+    "|Choosing the Format:<br>•The choice between stacked and<br>unstacked depends on the analysis<br>needs, the complexity of the data,<br>and the tools used for analysis.|Month|Product|Sales|\n|---|---|---|---|\n|**Choosing the Format:**<br>•The choice between stacked and<br>unstacked depends on the analysis<br>needs, the complexity of the data,<br>and the tools used for analysis.|January|A|100|\n|**Choosing the Format:**<br>•The choice between stacked and<br>unstacked depends on the analysis<br>needs, the complexity of the data,<br>and the tools used for analysis.|January|B|150|\n|**Choosing the Format:**<br>•The choice between stacked and<br>unstacked depends on the analysis<br>needs, the complexity of the data,<br>and the tools used for analysis.|February|A|120|\n|**Choosing the Format:**<br>•The choice between stacked and<br>unstacked depends on the analysis<br>needs, the complexity of the data,<br>and the tools used for analysis.|February|B|130|",
+    "|Col1|Sales|Col3|\n|---|---|---|\n|**Month**|**Product**<br>**A Sales**|**Product**<br>**B Sales**|\n|January|100|150|\n|February|120|130|"
+   ],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0004.png",
+   "has_images": true,
+   "n_drawings": 67,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "Part I: Organizing Data and Understanding",
+   "description": {
+    "slide_id": "411548657528:p4",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "table",
+      "informative": true
+     },
+     {
+      "type": "table",
+      "informative": true
+     },
+     {
+      "type": "table",
+      "informative": true
+     },
+     {
+      "type": "diagram",
+      "informative": true
+     }
+    ],
+    "description": "The slide covers unstacked data in spreadsheets, detailing its definition, advantages, and format choice. On the top right, a table shows unstacked data with columns for Subject and Condition (before, during, after) for three subjects. At the bottom right, two tables and two curved arrows illustrate the transformation between stacked and unstacked formats. The left table shows Month, Product, and Sales in a stacked format. An arrow labeled 'unstack' points from the stacked table to the right table, which displays unstacked data with Product A Sales and Product B Sales columns across January and February. A return arrow labeled 'stack' points back to the stacked table.",
+    "transcription": "Organizing Data in Spreadsheets\n2. Unstacked Data (Wide Format):\n• Unstacked data, also known as wide format, spreads out data so that each row contains all observations for a single entity across multiple variables.\n• Advantages:\n• Easier to read and interpret for small datasets.\n• Suitable for data entry and when displaying data for reports.\nChoosing the Format:\n• The choice between stacked and unstacked depends on the analysis needs, the complexity of the data, and the tools used for analysis.",
+    "tables": [
+     {
+      "caption": "Unstacked Data Example",
+      "markdown": "| | Condition | | |\n| :--- | :--- | :--- | :--- |\n| **Subject** | **before** | **during** | **after** |\n| 1 | 3 | 2 | 5 |\n| 2 | 3 | 8 | 4 |\n| 3 | 3 | 7 | 1 |"
+     },
+     {
+      "caption": "Stacked Data Format",
+      "markdown": "| Month | Product | Sales |\n| :--- | :--- | :--- |\n| January | A | 100 |\n| January | B | 150 |\n| February | A | 120 |\n| February | B | 130 |"
+     },
+     {
+      "caption": "Unstacked Data Format",
+      "markdown": "| | Sales | |\n| :--- | :--- | :--- |\n| **Month** | **Product A Sales** | **Product B Sales** |\n| January | 100 | 150 |\n| February | 120 | 130 |"
+     }
+    ],
+    "search_terms": [
+     "Organizing Data in Spreadsheets",
+     "Unstacked Data",
+     "Wide Format",
+     "Stacked Data",
+     "Choosing the Format",
+     "Data Transformation"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 5,
+   "source_id": "411548657528:p5",
+   "doc_id": "411548657528",
+   "title": "Exploratory Data Analysis (EDA)",
+   "text": "Exploratory Data Analysis (EDA)\n●Data analysis can be broadly divided into two categories:\n1. Exploratory Data Analysis (EDA): This is about exploring the data to \nunderstand the data's underlying trends and patterns without any formal \nhypothesis testing. It is open-ended and not driven by a specific set of \nquestions.\n2. Confirmatory Data Analysis (CDA): This is used when there's a clear \nhypothesis or a set of hypotheses that need to be tested against the data. \nIt often involves applying statistical tests to determine the validity of the \nhypotheses.\n●\nEDA precedes CDA in the data analysis pipeline. The insights and \nunderstandings from EDA inform the hypotheses and approaches that will \nbe used in CDA.",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0005.png",
+   "has_images": true,
+   "n_drawings": 2,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "Part I: Organizing Data and Understanding",
+   "description": {
+    "slide_id": "411548657528:p5",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "icon",
+      "informative": false
+     }
+    ],
+    "description": "The slide presents an overview of Exploratory Data Analysis (EDA) and Confirmatory Data Analysis (CDA) as the two broad categories of data analysis. It explains that EDA focuses on exploring data to understand underlying trends and patterns without formal hypothesis testing, while CDA tests clear hypotheses using statistical tests. Additionally, it notes that EDA precedes CDA in the data analysis pipeline, providing insights that inform CDA hypotheses.",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "Exploratory Data Analysis",
+     "EDA",
+     "Confirmatory Data Analysis",
+     "CDA",
+     "hypothesis testing",
+     "data analysis pipeline"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 6,
+   "source_id": "411548657528:p6",
+   "doc_id": "411548657528",
+   "title": "Purpose of EDA: ●To understand the data's structure and extract key variables.",
+   "text": "Purpose of EDA:\n●To understand the data's structure and extract key \nvariables.\n• To gain insights by uncovering patterns and \nanomalies.\n• To detect outliers and validate assumptions.\n• To put the groundwork for subsequent analyses.",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0006.png",
+   "has_images": true,
+   "n_drawings": 1,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "Part I: Organizing Data and Understanding",
+   "description": {
+    "slide_id": "411548657528:p6",
+    "slide_type": "content",
+    "visual_elements": [],
+    "description": "The slide titled \"Purpose of EDA:\" lists four bullet points outlining the objectives of exploratory data analysis. The points include understanding data structure and extracting key variables, gaining insights by uncovering patterns and anomalies, detecting outliers and validating assumptions, and laying the groundwork for subsequent analyses.",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "Purpose of EDA",
+     "Exploratory Data Analysis",
+     "data structure",
+     "patterns and anomalies",
+     "detect outliers",
+     "validate assumptions"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 7,
+   "source_id": "411548657528:p7",
+   "doc_id": "411548657528",
+   "title": "Understanding Data Types",
+   "text": "Understanding Data Types\n●\nWhat is Data? Data are units of observations or transactions (raw information), often \nnumeric, collected through different methods (experiments/surveys…etc). \n●\nIn statistics, there are two main types: Categorical (Qualitative) and Quantitative \n(Quantitative).\n●\nCategorical (Qualitative) Data\n• Nominal Scales: Categories without any inherent order.\n       Example: Colors of shirts (Red, Blue, Green), Types of Animals (Dog, Cat, Bird).\n• Ordinal Scales: Categories with a clear order but not measured against a standard scale.\n        Example: T-shirt sizes (S, M, L, XL), Survey responses (Strongly Disagree to Strongly \nAgree).\n●\nQuantitative (Continuous and Discrete) Data\n       Discrete counting no.\n• Interval Scales: Numerical data without a true zero, differences between measurements \nare meaningful. (negative numbers are allowed)\n       Example: Temperature in Celsius or Fahrenheit, Calendar years.\n• Ratio Scales: Numerical data start with a true zero, allowing for a meaningful comparison \nof magnitudes.\n•\n          Example: Height in centimeters, Weight in kilograms, Age in years.",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0007.png",
+   "has_images": true,
+   "n_drawings": 3,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "Part I: Organizing Data and Understanding",
+   "description": {
+    "slide_id": "411548657528:p7",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "icon",
+      "informative": false
+     }
+    ],
+    "description": "The slide presents an overview of data types in statistics. It defines data as units of observations or transactions, distinguishing between two main types: Categorical (Qualitative) and Quantitative. Categorical data is further divided into Nominal Scales (categories without order, with examples like colors and animal types) and Ordinal Scales (categories with a clear order, with examples like t-shirt sizes and survey responses). Quantitative data covers continuous and discrete data, detailing Interval Scales (numerical data without a true zero, allowing negative numbers and meaningful differences, with examples like temperature and calendar years) and Ratio Scales (numerical data starting with a true zero for meaningful magnitude comparisons, with examples like height, weight, and age).",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "Understanding Data Types",
+     "Categorical Data",
+     "Qualitative Data",
+     "Quantitative Data",
+     "Nominal Scales",
+     "Ordinal Scales",
+     "Interval Scales",
+     "Ratio Scales"
+    ],
+    "text_conflicts": [
+     "Extracted text duplicated Quantitative in parentheses as (Quantitative) instead of matching the slide title style, and added an extra unformatted line 'Discrete counting no.' which appears under Quantitative data in the image."
+    ],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 8,
+   "source_id": "411548657528:p8",
+   "doc_id": "411548657528",
+   "title": "",
+   "text": "",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0008.png",
+   "has_images": true,
+   "n_drawings": 1,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "Part I: Organizing Data and Understanding",
+   "description": {
+    "slide_id": "411548657528:p8",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "table",
+      "informative": true
+     }
+    ],
+    "description": "The slide presents a comparison table titled THE FOUR LEVELS OF MEASUREMENT. The four columns represent the levels of measurement: Nominal, Ordinal, Interval, and Ratio. The four rows list specific characteristics: Categorizes and labels variables, Ranks categories in order, Has known, equal intervals, and Has a true or meaningful zero. Checkmarks indicate which characteristics apply to each level of measurement, showing a cumulative pattern from Nominal to Ratio.",
+    "transcription": "THE FOUR LEVELS OF MEASUREMENT:\nNominal | Ordinal | Interval | Ratio\nCategorizes and labels variables: Nominal (checkmark), Ordinal (checkmark), Interval (checkmark), Ratio (checkmark)\nRanks categories in order: Ordinal (checkmark), Interval (checkmark), Ratio (checkmark)\nHas known, equal intervals: Interval (checkmark), Ratio (checkmark)\nHas a true or meaningful zero: Ratio (checkmark)\nNile University",
+    "tables": [
+     {
+      "caption": "The Four Levels of Measurement",
+      "markdown": "| Characteristics | Nominal | Ordinal | Interval | Ratio |\n| --- | --- | --- | --- | --- |\n| Categorizes and labels variables | ✓ | ✓ | ✓ | ✓ |\n| Ranks categories in order | | ✓ | ✓ | ✓ |\n| Has known, equal intervals | | | ✓ | ✓ |\n| Has a true or meaningful zero | | | | ✓ |"
+     }
+    ],
+    "search_terms": [
+     "The Four Levels of Measurement",
+     "Nominal",
+     "Ordinal",
+     "Interval",
+     "Ratio",
+     "levels of measurement table",
+     "data types"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 9,
+   "source_id": "411548657528:p9",
+   "doc_id": "411548657528",
+   "title": "Part II: Summarizing Data",
+   "text": "Part II: \nSummarizing Data",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0009.png",
+   "has_images": true,
+   "n_drawings": 1,
+   "garbled": false,
+   "slide_type": "section_divider",
+   "section": "Part II: Summarizing Data",
+   "description": {
+    "slide_id": "411548657528:p9",
+    "slide_type": "section_divider",
+    "visual_elements": [],
+    "description": "This is a section divider slide for Part II of the lecture, titled \"Summarizing Data\".",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "Part II",
+     "Summarizing Data"
+    ],
+    "text_conflicts": [
+     "Extracted text says Part II: Summarizing Data, but the slide context mentions Part I: Organizing Data and Understanding. The slide image correctly displays Part II: Summarizing Data."
+    ],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 10,
+   "source_id": "411548657528:p10",
+   "doc_id": "411548657528",
+   "title": "Part III: Descriptive Statistics",
+   "text": "Part III: \nDescriptive Statistics\nIndices of \ncentral \ntendency\nMean\nMode\nMedian\nIndices of \nvariability\nVariance \nStandard \ndeviation\nStandard \nerror",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0010.png",
+   "has_images": true,
+   "n_drawings": 24,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "Part II: Summarizing Data",
+   "description": {
+    "slide_id": "411548657528:p10",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "diagram",
+      "informative": true
+     }
+    ],
+    "description": "The slide displays a hierarchical diagram outlining Part III: Descriptive Statistics. At the top level, the category splits into two main branches: Indices of central tendency and Indices of variability. The Indices of central tendency branch connects downwards to three sub-elements: Mean, Mode, and Median. The Indices of variability branch connects downwards to three sub-elements: Variance, Standard deviation, and Standard error.",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "Part III: Descriptive Statistics",
+     "Indices of central tendency",
+     "Indices of variability",
+     "Mean",
+     "Mode",
+     "Median",
+     "Variance",
+     "Standard deviation",
+     "Standard error",
+     "hierarchical diagram"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 11,
+   "source_id": "411548657528:p11",
+   "doc_id": "411548657528",
+   "title": "Important Formulas:",
+   "text": "Important Formulas:\n●\nMean: is the sum of all data points divided by n is the number of data points.\n●\nMedian:\n•\nFor an odd number of observations: The middle value when the data are ordered.\n•\nFor an even number of observations: The average of the two middle values.\n●\nMode: The value that appears most frequently in the data set.\n•\nThere is no specific formula for mode; it's a count of frequency.\n●\nVariance (S2): Where n−1 is the degrees of freedom (for a sample).\n●\nStandard Deviation (s): The square root of the variance.\n●\nStandard Error (SE):\n•\nIn the context of descriptive statistics, when you calculate the variance or standard deviation or \nany measure that depend on them, the choice between dividing by n or n−1 depends on whether \nyou're dealing with a population or a sample.\n•\nWhen the data set includes the entire population, you divide by n, the size of the population.\n•\nWhen the data set is a sample of the population, you divide by n−1, which is known as Bessel's \ncorrection\n•\nThis correction also used for sample correlation, sample covariance. \n•\nThis ensures that the sample estimate is unbiased and as close as possible to the true population \nparameter.",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0011.png",
+   "has_images": true,
+   "n_drawings": 4,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "Part II: Summarizing Data",
+   "description": {
+    "slide_id": "411548657528:p11",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "formula",
+      "informative": true
+     },
+     {
+      "type": "formula",
+      "informative": true
+     },
+     {
+      "type": "formula",
+      "informative": true
+     },
+     {
+      "type": "formula",
+      "informative": true
+     }
+    ],
+    "description": "This slide lists important descriptive statistics formulas, including mean, variance, standard deviation, and standard error. Each bullet point presents a statistical measure alongside its mathematical formula. Additionally, the slide explains the distinction between population and sample calculations, specifically highlighting the use of Bessel's correction (dividing by n-1 instead of n) to ensure sample estimates remain unbiased.",
+    "transcription": "$\\bar{x} = \\frac{1}{n} \\sum_{i=1}^{n} x_i$\n$s^2 = \\frac{1}{n-1} \\sum_{i=1}^{n} (x_i - \\bar{x})^2$\n$s = \\sqrt{\\frac{1}{n-1} \\sum_{i=1}^{n} (x_i - \\bar{x})^2}$\n$SE = \\frac{s}{\\sqrt{n}}$",
+    "tables": [],
+    "search_terms": [
+     "Important Formulas",
+     "Mean",
+     "Median",
+     "Mode",
+     "Variance",
+     "Standard Deviation",
+     "Standard Error",
+     "Bessel's correction"
+    ],
+    "text_conflicts": [
+     "Extracted text omitted the actual mathematical formulas for mean, variance, standard deviation, and standard error which are rendered as images on the slide."
+    ],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 12,
+   "source_id": "411548657528:p12",
+   "doc_id": "411548657528",
+   "title": "Ex. Data Sample [2,3,5,7,11]",
+   "text": "Ex. \nData Sample\n[2,3,5,7,11]\nVariance?\nStdev?\nStdError?",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0012.png",
+   "has_images": true,
+   "n_drawings": 1,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "Part II: Summarizing Data",
+   "description": {
+    "slide_id": "411548657528:p12",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "formula",
+      "informative": true
+     }
+    ],
+    "description": "This slide provides a step-by-step example of how to calculate variance using the data sample {2, 3, 5, 7, 11}. Step 1 finds the mean: (2 + 3 + 5 + 7 + 11) / 5 = 28 / 5 = 5.6. Step 2 and 3 calculate the squared deviation for each number: (2 - 5.6)^2 = 12.96, (3 - 5.6)^2 = 6.76, (5 - 5.6)^2 = 0.36, (7 - 5.6)^2 = 1.96, and (11 - 5.6)^2 = 29.16. Step 4 finds the mean of these squared deviations to get the sample variance: (12.96 + 6.76 + 0.36 + 1.96 + 29.16) / (5 - 1) = 51.2 / 4 = 12.8. A side section repeats the exercise prompt with the questions Variance?, Stdev?, and StdError?.",
+    "transcription": "1. Find the mean (average) of the numbers.\n2. Subtract the mean from each number to find the deviation of each number from the mean.\n3. Square each deviation.\n4. Find the average of these squared deviations. This is known as the variance.\nFor the sample \\{2, 3, 5, 7, 11\\}, here is how you calculate the variance:\n1. Calculate the mean:\n$Mean = \\frac{2 + 3 + 5 + 7 + 11}{5} = \\frac{28}{5} = 5.6$\n1. Calculate the squared deviation for each number:\n$(2 - 5.6)^2 = 12.96$\n$(3 - 5.6)^2 = 6.76$\n$(5 - 5.6)^2 = 0.36$\n$(7 - 5.6)^2 = 1.96$\n$(11 - 5.6)^2 = 29.16$\n1. Calculate the mean of these squared deviations:\n$Variance (Sample) = \\frac{12.96 + 6.76 + 0.36 + 1.96 + 29.16}{5 - 1} = \\frac{51.2}{4} = 12.8$",
+    "tables": [],
+    "search_terms": [
+     "data sample",
+     "variance calculation example",
+     "mean",
+     "squared deviation",
+     "sample variance",
+     "stdev",
+     "stderror"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 13,
+   "source_id": "411548657528:p13",
+   "doc_id": "411548657528",
+   "title": "The Mean",
+   "text": "The Mean\n●\nMean = sum of all scores divided by number of scores\n      X1 + X2 + X3 + …. Xn\n \n             n\n16\nSubject\nbefore\nduring\nafter\n1\n3\n2\n7\n2\n3\n8\n4\n3\n3\n7\n3\n4\n3\n2\n6\n5\n3\n8\n4\n6\n3\n1\n6\n7\n3\n9\n3\n8\n3\n3\n6\n9\n3\n9\n4\n10\n3\n1\n7\nSum =            30             50             50\n/n                   10             10             10\nMean =            3               5               5",
+   "tables": [
+    "|scores|Col2|Col3|Col4|\n|---|---|---|---|\n|**`Subject`**|**`before`**|**`during`**|**`after`**|\n|**`1`**|`3`|`2`|`7`|\n|**`2`**|`3`|`8`|`4`|\n|**`3`**|`3`|`7`|`3`|\n|**`4`**|`3`|`2`|`6`|\n|**`5`**|`3`|`8`|`4`|\n|**`6`**|`3`|`1`|`6`|\n|**`7`**|`3`|`9`|`3`|\n|**`8`**|`3`|`3`|`6`|\n|**`9`**|`3`|`9`|`4`|\n|**`10`**|`3`|`1`|`7`|"
+   ],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0013.png",
+   "has_images": true,
+   "n_drawings": 19,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "Part II: Summarizing Data",
+   "description": {
+    "slide_id": "411548657528:p13",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "formula",
+      "informative": true
+     },
+     {
+      "type": "table",
+      "informative": true
+     }
+    ],
+    "description": "The slide explains the concept of the mean as the sum of all scores divided by the number of scores, accompanied by the mathematical formula $\\frac{X_1 + X_2 + X_3 + \\dots + X_n}{n}$. On the right, a table lists 10 subjects with values for three conditions ('before', 'during', and 'after'). Below the table, calculations show the sum, division by $n$ (10), and the resulting mean for each of the three conditions (3, 5, and 5 respectively).",
+    "transcription": "$$\\frac{X_1 + X_2 + X_3 + \\dots + X_n}{n}$$",
+    "tables": [
+     {
+      "caption": "Subject scores before, during, and after",
+      "markdown": "| Subject | before | during | after |\n|---|---|---|---|\n| 1 | 3 | 2 | 7 |\n| 2 | 3 | 8 | 4 |\n| 3 | 3 | 7 | 3 |\n| 4 | 3 | 2 | 6 |\n| 5 | 3 | 8 | 4 |\n| 6 | 3 | 1 | 6 |\n| 7 | 3 | 9 | 3 |\n| 8 | 3 | 3 | 6 |\n| 9 | 3 | 9 | 4 |\n| 10 | 3 | 1 | 7 |"
+     }
+    ],
+    "search_terms": [
+     "The Mean",
+     "sum of all scores",
+     "number of scores",
+     "Formula for mean",
+     "Data table before during after",
+     "Mean calculation example"
+    ],
+    "text_conflicts": [
+     "Extracted text combined formula line elements awkwardly and omitted the mathematical fraction representation."
+    ],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 14,
+   "source_id": "411548657528:p14",
+   "doc_id": "411548657528",
+   "title": "The Variance: Sum of the squared deviations divided by number of scores",
+   "text": "The Variance: Sum of the squared deviations \ndivided by number of scores\n17\nSubjec\nt\nbefore\nduring\nafter\n1\n3\n2\n7\n2\n3\n8\n4\n3\n3\n7\n3\n4\n3\n2\n6\n5\n3\n8\n4\n6\n3\n1\n6\n7\n3\n9\n3\n8\n3\n3\n6\n9\n3\n9\n4\n10\n3\n1\n7\nBefore \n-mean\nBefore \n– mean2\nDuring \n- mean\nDuring – \nmean2\nAfter - \nmean\nAfter – \nmean2\n0\n0\n-3\n9\n2\n4\n0\n0\n3\n9\n-1\n1\n0\n0\n2\n4\n-2\n4\n0\n0\n-3\n9\n1\n1\n0\n0\n3\n9\n-1\n1\n0\n0\n-4\n16\n1\n1\n0\n0\n4\n16\n-2\n4\n0\n0\n-2\n4\n1\n1\n0\n0\n4\n16\n-1\n1\n0\n0\n-4\n16\n2\n4\nSum =       30           50          50\n/n              10           10           10\nMean =       3             5            5\n0 \n    0 \n  0              108 \n0               22\n \n   10*                             10                               10\nVAR =             0                             10.8                              2.2\n*actually you divide by n-1 because it is a sample and not a population, but you get the idea…",
+   "tables": [
+    "|Subjec<br>t|before|during|after|Col5|\n|---|---|---|---|---|\n|**`Subjec`**<br>**`t`**|||||\n|**`1`**|`3`|`2`||`7`|\n|**`2`**|`3`|`8`||`4`|\n|**`3`**|`3`|`7`||`3`|\n|**`4`**|`3`|`2`||`6`|\n|**`5`**|`3`|`8`||`4`|\n|**`6`**|`3`|`1`||`6`|\n|**`7`**|`3`|`9`||`3`|\n|**`8`**|`3`|`3`||`6`|\n|**`9`**|`3`|`9`||`4`|\n|**`10`**|`3`|`1`||`7`|",
+    "|Col1|Col2|Col3|Col4|Col5|Col6|Col7|Col8|\n|---|---|---|---|---|---|---|---|\n|**`Before`**<br>**`-mean`**|**`Before`**<br>**`– mean2`**|**`During`**<br>**`- mean`**|||**During –**<br>**mean2**|**After -**<br>**mean**|**`After –`**<br>**`mean2`**|\n|**`0`**|**`0`**|-3|||9|2|4|\n|**`0`**|**`0`**|3|||9|-1|1|\n|**`0`**|**`0`**|2|||4|-2|4|\n|**0**|**0**|-3|||9|1|1|\n|**0**|**0**|3|||9|-1|1|\n|**0**|**0**|-4|||16|1|1|\n|**`0`**|**`0`**|4|||16|-2|4|\n|**0**|**0**|-2|||4|1|1|\n|**0**|**0**|4|||16|-1|1|\n|**0**|**0**|-4|||16|2|4|\n|||||||||"
+   ],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0014.png",
+   "has_images": true,
+   "n_drawings": 149,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "Part II: Summarizing Data",
+   "description": {
+    "slide_id": "411548657528:p14",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "table",
+      "informative": true
+     },
+     {
+      "type": "table",
+      "informative": true
+     }
+    ],
+    "description": "The slide displays a step-by-step table calculation for the variance of three columns of scores: before, during, and after, each containing 10 subjects. The first table shows raw scores, sums, number of items n, and means (3, 5, 5). The second table shows deviations from the mean (Before - mean, During - mean, After - mean) and squared deviations (Before - mean squared, During - mean squared, After - mean squared). At the bottom, sums of squared deviations are calculated as 0, 108, and 22, divided by n (10), resulting in variances of 0, 10.8, and 2.2. A footnote explains that dividing by n-1 is used for samples rather than populations.",
+    "transcription": "",
+    "tables": [
+     {
+      "caption": "Raw scores and summary statistics",
+      "markdown": "| Subject | before | during | after |\n|---|---|---|---|\n| 1 | 3 | 2 | 7 |\n| 2 | 3 | 8 | 4 |\n| 3 | 3 | 7 | 3 |\n| 4 | 3 | 2 | 6 |\n| 5 | 3 | 8 | 4 |\n| 6 | 3 | 1 | 6 |\n| 7 | 3 | 9 | 3 |\n| 8 | 3 | 3 | 6 |\n| 9 | 3 | 9 | 4 |\n| 10 | 3 | 1 | 7 |\n| Sum = | 30 | 50 | 50 |\n| /n | 10 | 10 | 10 |\n| Mean = | 3 | 5 | 5 |"
+     },
+     {
+      "caption": "Deviation calculations and variance",
+      "markdown": "| Before -mean | Before - mean2 | During - mean | During - mean2 | After - mean | After - mean2 |\n|---|---|---|---|---|---|\n| 0 | 0 | -3 | 9 | 2 | 4 |\n| 0 | 0 | 3 | 9 | -1 | 1 |\n| 0 | 0 | 2 | 4 | -2 | 4 |\n| 0 | 0 | -3 | 9 | 1 | 1 |\n| 0 | 0 | 3 | 9 | -1 | 1 |\n| 0 | 0 | -4 | 16 | 1 | 1 |\n| 0 | 0 | 4 | 16 | -2 | 4 |\n| 0 | 0 | -2 | 4 | 1 | 1 |\n| 0 | 0 | 4 | 16 | -1 | 1 |\n| 0 | 0 | -4 | 16 | 2 | 4 |\n| 0 | 0 | 0 | 108 | 0 | 22 |\n| | 10* | | 10 | | 10 |\n| VAR = | 0 | | 10.8 | | 2.2 |"
+     }
+    ],
+    "search_terms": [
+     "The Variance",
+     "Sum of the squared deviations",
+     "mean",
+     "variance calculation example",
+     "sample variance vs population variance",
+     "squared deviations table"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 15,
+   "source_id": "411548657528:p15",
+   "doc_id": "411548657528",
+   "title": "Variance continued",
+   "text": "Variance continued\n18\n    1.00    2.00    3.00    4.00    5.00    6.00    7.00    8.00    9.00   10.00\nsubject\n2.00\n4.00\n6.00\n8.00\nbefore\n\n\n\n\n\n\n\n\n\n\n    1.00    2.00    3.00    4.00    5.00    6.00    7.00    8.00    9.00   10.00\nsubject\n2.00\n4.00\n6.00\n8.00\nduring\n\n\n\n\n\n\n\n\n\n\n    1.00    2.00    3.00    4.00    5.00    6.00    7.00    8.00    9.00   10.00\nsubject\n2.00\n4.00\n6.00\n8.00\nafter\n\n\n\n\n\n\n\n\n\n\nmean\nbefore\n2.8\n2.8\n3\n3\n3.1\n3.1\n3.2\n3.3\n3.3\n3.3\nduring\n1\n1.5\n2.3\n2.3\n3.3\n7.1\n8.6\n8.8\n9.1\n9.5\nafter\n3.2\n3.4\n4.1\n4.2\n4.5\n6.5\n6.6\n6.7\n7\n7.3",
+   "tables": [
+    "|Col1|Col2|before|during|Col5|after|Col7|\n|---|---|---|---|---|---|---|\n|||2.8|1|1|3.2|3.2|\n|||2.8|1.5|1.5|3.4|3.4|\n|||3|2.3|2.3|4.1|4.1|\n|||3|2.3|2.3|4.2|4.2|\n|||3.1|3.3|3.3|4.5|4.5|\n|||3.1|7.1|7.1|6.5|6.5|\n|1.00    2.00    3.00    4.00    5.00    6.00    7.00    8.00    9.00   10.00<br>**subject**<br>2.00<br>4.00<br>6.00<br>8.00<br>**after**<br><br><br><br><br><br><br><br><br><br><br><br>3.2<br>3.3<br>3.3<br>3.3<br><br>8.6<br>~~8.8~~<br>9.1<br>9.5|1.00    2.00    3.00    4.00    5.00    6.00    7.00    8.00    9.00   10.00<br>**subject**<br>2.00<br>4.00<br>6.00<br>8.00<br>**after**<br><br><br><br><br><br><br><br><br><br><br><br>3.2<br>3.3<br>3.3<br>3.3<br><br>8.6<br>~~8.8~~<br>9.1<br>9.5||||||\n|1.00    2.00    3.00    4.00    5.00    6.00    7.00    8.00    9.00   10.00<br>**subject**<br>2.00<br>4.00<br>6.00<br>8.00<br>**after**<br><br><br><br><br><br><br><br><br><br><br><br>3.2<br>3.3<br>3.3<br>3.3<br><br>8.6<br>~~8.8~~<br>9.1<br>9.5|1.00    2.00    3.00    4.00    5.00    6.00    7.00    8.00    9.00   10.00<br>**subject**<br>2.00<br>4.00<br>6.00<br>8.00<br>**after**<br><br><br><br><br><br><br><br><br><br><br><br>3.2<br>3.3<br>3.3<br>3.3<br><br>8.6<br>~~8.8~~<br>9.1<br>9.5|3.2|8.6|8.6||6.6|\n|1.00    2.00    3.00    4.00    5.00    6.00    7.00    8.00    9.00   10.00<br>**subject**<br>2.00<br>4.00<br>6.00<br>8.00<br>**after**<br><br><br><br><br><br><br><br><br><br><br><br>3.2<br>3.3<br>3.3<br>3.3<br><br>8.6<br>~~8.8~~<br>9.1<br>9.5|1.00    2.00    3.00    4.00    5.00    6.00    7.00    8.00    9.00   10.00<br>**subject**<br>2.00<br>4.00<br>6.00<br>8.00<br>**after**<br><br><br><br><br><br><br><br><br><br><br><br>3.2<br>3.3<br>3.3<br>3.3<br><br>8.6<br>~~8.8~~<br>9.1<br>9.5|3.3|~~8.8~~|~~8.8~~||6.7|\n|1.00    2.00    3.00    4.00    5.00    6.00    7.00    8.00    9.00   10.00<br>**subject**<br>2.00<br>4.00<br>6.00<br>8.00<br>**after**<br><br><br><br><br><br><br><br><br><br><br><br>3.2<br>3.3<br>3.3<br>3.3<br><br>8.6<br>~~8.8~~<br>9.1<br>9.5|<br><br><br><br><br><br>3.3<br>3.3<br><br>9.<br>9.||||||\n|1.00    2.00    3.00    4.00    5.00    6.00    7.00    8.00    9.00   10.00<br>**subject**<br>2.00<br>4.00<br>6.00<br>8.00<br>**after**<br><br><br><br><br><br><br><br><br><br><br><br>3.2<br>3.3<br>3.3<br>3.3<br><br>8.6<br>~~8.8~~<br>9.1<br>9.5|<br><br><br><br><br><br>3.3<br>3.3<br><br>9.<br>9.|3.3|9.|1||7|\n|1.00    2.00    3.00    4.00    5.00    6.00    7.00    8.00    9.00   10.00<br>**subject**<br>2.00<br>4.00<br>6.00<br>8.00<br>**after**<br><br><br><br><br><br><br><br><br><br><br><br>3.2<br>3.3<br>3.3<br>3.3<br><br>8.6<br>~~8.8~~<br>9.1<br>9.5|<br><br><br><br><br><br>3.3<br>3.3<br><br>9.<br>9.|3.3|9.|5||7.3|\n|1.00    2.00    3.00    4.00    5.00    6.00    7.00    8.00    9.00   10.00<br>**subject**<br>2.00<br>4.00<br>6.00<br>8.00<br>**after**<br><br><br><br><br><br><br><br><br><br><br><br>3.2<br>3.3<br>3.3<br>3.3<br><br>8.6<br>~~8.8~~<br>9.1<br>9.5|<br><br><br><br>|<br><br><br><br>|<br><br><br><br>|<br><br><br><br>|<br><br><br><br>|<br><br><br><br>|"
+   ],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0015.png",
+   "has_images": true,
+   "n_drawings": 156,
+   "garbled": true,
+   "slide_type": "content",
+   "section": "Part II: Summarizing Data",
+   "description": {
+    "slide_id": "411548657528:p15",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "plot",
+      "informative": true
+     },
+     {
+      "type": "plot",
+      "informative": true
+     },
+     {
+      "type": "plot",
+      "informative": true
+     },
+     {
+      "type": "table",
+      "informative": true
+     }
+    ],
+    "description": "The slide is titled 'Variance continued' and shows three plots side-by-side labeled 'before', 'during', and 'after'. Each plot displays subject on the x-axis ranging from 1.00 to 10.00 and a y-axis from 2.00 to 8.00 with a horizontal line labeled 'mean'. Vertical lines with markers extend from the mean line for each subject, showing deviations. A table in the top right corner lists numeric values for 'before', 'during', and 'after' across ten rows.",
+    "transcription": "",
+    "tables": [
+     {
+      "caption": "mean values table",
+      "markdown": "| before | during | after |\n|---|---|---|\n| 2.8 | 1 | 3.2 |\n| 2.8 | 1.5 | 3.4 |\n| 3 | 2.3 | 4.1 |\n| 3 | 2.3 | 4.2 |\n| 3.1 | 3.3 | 4.5 |\n| 3.1 | 7.1 | 6.5 |\n| 3.2 | 8.6 | 6.6 |\n| 3.3 | 8.8 | 6.7 |\n| 3.3 | 9.1 | 7 |\n| 3.3 | 9.5 | 7.3 |"
+     }
+    ],
+    "search_terms": [
+     "Variance continued",
+     "before",
+     "during",
+     "after",
+     "subject",
+     "mean",
+     "plots"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 16,
+   "source_id": "411548657528:p16",
+   "doc_id": "411548657528",
+   "title": "Distribution",
+   "text": "Distribution\n●\nMeans and variances are ways to describe a distribution of data values.\n●\nKnowing about your distributions is one of the best ways to understand \nyour data\n●\nA NORMAL (aka Gaussian) distribution is the most common assumption of \nstatistics, thus it is often important to check if your data are normally \ndistributed. \n●\nGenerally, Normal distribution is a probability distribution that is symmetric \nabout the mean, showing that data near the mean are more frequent in \noccurrence than data far from the mean.\n●\nWhy normal?\n○\nCentral Limit Theorem (CLT)\n●\nThe central limit theorem states that if you have a population with mean μ and \nstandard deviation σ and take sufficiently large random samples from the \npopulation with replacement, then the distribution of the sample means will be \napproximately normally distributed. This will hold true regardless of whether \nthe source population is normal or skewed, provided the sample size is \nsufficiently large.\n19",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0016.png",
+   "has_images": true,
+   "n_drawings": 1,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "Part II: Summarizing Data",
+   "description": {
+    "slide_id": "411548657528:p16",
+    "slide_type": "content",
+    "visual_elements": [],
+    "description": "This slide discusses the concept of data distributions, focusing on the normal or Gaussian distribution. It explains that means and variances describe distributions, and that normal distributions are symmetric about the mean where central values occur more frequently. It introduces the Central Limit Theorem (CLT), which states that sample means from a population are normally distributed for sufficiently large sample sizes regardless of the source population's distribution.",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "Distribution",
+     "Normal distribution",
+     "Gaussian distribution",
+     "Central Limit Theorem",
+     "CLT",
+     "Mean and variance",
+     "Sample means"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 17,
+   "source_id": "411548657528:p17",
+   "doc_id": "411548657528",
+   "title": "Distribution Contd.",
+   "text": "Distribution Contd.\n●\nBut in order to fully describe what can be said a normally distributed data we \nneed to introduce the idea of a standard deviation, skewness and \nkurtosis.\n20\nleptokurtic\nplatokurtic\n•Standard Deviation: This is the key factor that changes \nthe shape of the normal distribution while keeping the mean \nconstant. \n•Skewness: Although normal distributions are symmetric \nby definition, real-world data that are approximately \nnormally distributed can exhibit skewness, which is a \nmeasure of asymmetry. However, if the data are truly \nnormally distributed, skewness should be zero.\n•Kurtosis: This is another measure that describes the \npeakdness (tailedness) of the distribution (How tall and \nsharp the central peak is, compared to a normal \ndistribution). For a normal distribution (mesokurtic), the \nkurtosis is 0. A different kurtosis would indicate a \ndistribution that is either more peaked or flatter than the \nnormal distribution.\nAll of the same mean \nbut different SD\nSkewed data: not \nsymmetric around the \nmean",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0017.png",
+   "has_images": true,
+   "n_drawings": 1,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "Part II: Summarizing Data",
+   "description": {
+    "slide_id": "411548657528:p17",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "plot",
+      "informative": true
+     },
+     {
+      "type": "plot",
+      "informative": true
+     }
+    ],
+    "description": "The slide contains text and small distribution plots on the right side. The top plot group illustrates distributions with the same mean but different standard deviations (SD). Below that, distributions labeled platokurtic and leptokurtic are shown to illustrate kurtosis. A skewed distribution plot at the bottom right displays an asymmetrical curve with labeled vertical dashed lines for Mode, Median, and Mean.",
+    "transcription": "Mode\nMedian\nMean\n20\n)",
+    "tables": [],
+    "search_terms": [
+     "Standard Deviation",
+     "Skewness",
+     "Kurtosis",
+     "leptokurtic",
+     "platokurtic",
+     "mesokurtic",
+     "Mode Median Mean"
+    ],
+    "text_conflicts": [
+     "Extracted text spells platokurtic as platokurtic (correct spelling on image), and includes slide number 20."
+    ],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 18,
+   "source_id": "411548657528:p18",
+   "doc_id": "411548657528",
+   "title": "Interpreting standard deviation (SD)",
+   "text": "Interpreting standard deviation (SD)\n●\nThe SD will let you know about the distribution of data values around the \nmean. \n●\nHigh SDs (relative to the mean) indicate the scores are spread out\n●\nLow SDs tell you that most scores are very near the mean.\n21\nLow SD\nHigh SD",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0018.png",
+   "has_images": true,
+   "n_drawings": 3,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "Part II: Summarizing Data",
+   "description": {
+    "slide_id": "411548657528:p18",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "diagram",
+      "informative": true
+     },
+     {
+      "type": "icon",
+      "informative": false
+     }
+    ],
+    "description": "The slide presents an explanation of interpreting standard deviation with bullet points describing high and low standard deviations. At the bottom, a diagram displays several bell-shaped distribution curves. An arrow points from 'High SD' towards a wider, flatter distribution curve, and an arrow points from 'Low SD' towards a tall, narrow distribution curve.",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "Interpreting standard deviation",
+     "SD",
+     "High SD",
+     "Low SD",
+     "Distribution of data values",
+     "mean"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 19,
+   "source_id": "411548657528:p19",
+   "doc_id": "411548657528",
+   "title": "Standardized normal distribution",
+   "text": "Standardized normal distribution\n●\nALL Z-scores have a mean of 0 and SD of 1. \n●\nNice and simple.\n22\n•\nStandard Deviation Range: For a normal distribution, approximately 68% of the data \nfalls within one standard deviation of the mean (μ±σ), about 95% falls within two \nstandard deviations (μ±2σ), and about 99.7% falls within three standard deviations \n(μ±3σ). This range is often referred to as the empirical rule or 68-95-99.7 rule.",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0019.png",
+   "has_images": true,
+   "n_drawings": 1,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "Part II: Summarizing Data",
+   "description": {
+    "slide_id": "411548657528:p19",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "plot",
+      "informative": true
+     },
+     {
+      "type": "plot",
+      "informative": true
+     },
+     {
+      "type": "icon",
+      "informative": false
+     }
+    ],
+    "description": "The slide displays two plots illustrating the standardized normal distribution and the empirical rule. The left plot shows a normal curve with a z-score axis ranging from -4 to 4, indicating that 68% of the area falls within one standard deviation, 95% within two, and 99.7% within three. It includes the formula z-score [ z = (X-Mean) / Stdev ]. The right plot shows a similar normal distribution curve segmented by standard deviations from $\\mu - 3\\sigma$ to $\\mu + 3\\sigma$, detailing percentage breakdowns for each section: 0.1%, 2.1%, 13.6%, and 34.1% on each side of the mean.",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "Standardized normal distribution",
+     "Z-scores",
+     "empirical rule",
+     "68-95-99.7 rule",
+     "standard deviation range"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 20,
+   "source_id": "411548657528:p20",
+   "doc_id": "411548657528",
+   "title": "Standardized scores (Z)",
+   "text": "Standardized scores (Z)\n●\nYou can then interpret any individual score in terms of the SD. \n●\nWhen you interpret an individual score using the standard deviation, you are \nessentially looking at how far away the score is from the mean, in units of the \nstandard deviation (as we divide by SD). This is often referred to as a \"standard \nscore\" or \"z-score“.\n●\nSo, you can use SDs to create standardized scores – that is, force the scores \nonto a normal distribution by putting each score into units of SD.\n●\nSubtract the mean from each score and divide by SD   \n●\nZ = (X – mean)/SD \n●\nIt is useful for comparing different datasets and for performing statistical tests \nthat assume a normal distribution with these parameters.​\n23",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0020.png",
+   "has_images": true,
+   "n_drawings": 1,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "Part II: Summarizing Data",
+   "description": {
+    "slide_id": "411548657528:p20",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "formula",
+      "informative": true
+     }
+    ],
+    "description": "This slide titled Standardized scores (Z) presents bulleted points explaining how to interpret individual scores using standard deviation (SD). It describes standard scores or z-scores as a way to measure how far away a score is from the mean in units of SD. It lists the formula Z = (X – mean)/SD, noting that you subtract the mean from each score and divide by SD. Finally, it mentions that this is useful for comparing different datasets and performing statistical tests that assume a normal distribution.",
+    "transcription": "$Z = (X - \\text{mean})/\\text{SD}$",
+    "tables": [],
+    "search_terms": [
+     "Standardized scores",
+     "Z-score",
+     "Standard deviation",
+     "Z = (X – mean)/SD",
+     "Normal distribution",
+     "Standard score"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 21,
+   "source_id": "411548657528:p21",
+   "doc_id": "411548657528",
+   "title": "Ex. Using SD to get an insight about some data points",
+   "text": "Ex. Using SD to get an insight about some data \npoints\n●\nFor example: mean = 50, SD = 10\n             versus   mean = 50, SD = 1\n●\nA score of 55 is:\n○\n(55-50)/10=0.5 Standard deviation units from the mean (not \nmuch)  OR\n○\n(55-50)/1= 5 standard deviation units from mean (a lot!) → an \nOutlier?\n24",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0021.png",
+   "has_images": true,
+   "n_drawings": 1,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "Part II: Summarizing Data",
+   "description": {
+    "slide_id": "411548657528:p21",
+    "slide_type": "content",
+    "visual_elements": [],
+    "description": "This slide provides an example of using standard deviation (SD) to interpret data points, comparing two scenarios where the mean is 50 but the standard deviation differs (SD = 10 versus SD = 1). It evaluates a score of 55 in both contexts using the formula (score - mean) / SD. In the first case, 55 is 0.5 standard deviation units from the mean, which is not much. In the second case, it is 5 standard deviation units from the mean, which is a lot and suggests an outlier.",
+    "transcription": "Ex. Using SD to get an insight about some data points\n● For example: mean = 50, SD = 10\n     versus   mean = 50, SD = 1\n● A score of 55 is:\n  ○ (55-50)/10=0.5 Standard deviation units from the mean (not much) OR\n  ○ (55-50)/1= 5 standard deviation units from mean (a lot!) → an Outlier?\n24",
+    "tables": [],
+    "search_terms": [
+     "Using SD",
+     "data points",
+     "mean = 50",
+     "SD = 10",
+     "SD = 1",
+     "Outlier"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 22,
+   "source_id": "411548657528:p22",
+   "doc_id": "411548657528",
+   "title": "The trouble with normal",
+   "text": "The trouble with normal\n●\nWe violate assumptions about statistical tests if the distributions of our \nvariables are not approximately normal.\n●\nThus, we must first examine each variable’s distribution and make \nadjustments when necessary so that assumptions are met.\n•\nExamples of Violations:\n●\nSkewness: Asymmetry in the distribution. \n○\nPositive skew: Tail on the right.\n○\nNegative skew: Tail on the left.\n●\nKurtosis: How tall and sharp the central peak is, compared to a normal \ndistribution.\n○\nLeptokurtic: Taller peak, indicating more data around the mean.\n○\nPlatykurtic: Flatter peak, indicating a more even spread of data.\n•\nStrategies of fixing:\n•\nTransformations (e.g., log, square root) to reduce skewness.\n•\nRemoving or adjusting outliers to mitigate their impact.\n26",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0022.png",
+   "has_images": true,
+   "n_drawings": 1,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "Part II: Summarizing Data",
+   "description": {
+    "slide_id": "411548657528:p22",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "icon",
+      "informative": false
+     }
+    ],
+    "description": "This slide titled 'The trouble with normal' lists key concepts regarding violations of statistical assumptions when variable distributions are not approximately normal. It details examples of violations including Skewness (positive and negative) and Kurtosis (leptokurtic and platykurtic), and outlines strategies for fixing them such as transformations and outlier adjustments.",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "The trouble with normal",
+     "Skewness",
+     "Kurtosis",
+     "Positive skew",
+     "Negative skew",
+     "Leptokurtic",
+     "Platykurtic",
+     "Strategies of fixing",
+     "Transformations"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 23,
+   "source_id": "411548657528:p23",
+   "doc_id": "411548657528",
+   "title": "SKEWNESS",
+   "text": "SKEWNESS\n●\nIn statistics, skewness is a measure of the asymmetry of the probability distribution of a \nrandom variable about its mean. In other words, skewness tells you the amount and \ndirection of skew (departure from horizontal symmetry). \n●\nThe skewness value can be positive or negative, or even undefined. If skewness is 0, the \ndata are perfectly symmetrical, although it is quite unlikely for real-world data. As a \ngeneral rule of thumb:\n○\nIf skewness is less than -1 or greater than 1, the distribution is highly skewed.\n○\nIf skewness is between -1 and -0.5 or between 0.5 and 1, the distribution is \nmoderately skewed.\n○\nIf skewness is between -0.5 and 0.5, the distribution is approximately symmetric.\n27",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0023.png",
+   "has_images": true,
+   "n_drawings": 1,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "Part II: Summarizing Data",
+   "description": {
+    "slide_id": "411548657528:p23",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "plot",
+      "informative": true
+     },
+     {
+      "type": "plot",
+      "informative": true
+     }
+    ],
+    "description": "The slide contains two bar charts illustrating probability distributions with different skewness values. The left chart shows negatively skewed data with a skewness of -1.60, where the x-axis represents Measurement (from 1 to 13) and the y-axis represents Frequency (from 0 to 80), with a tail extending to the left. The right chart shows positively skewed data with a skewness of 1.60, sharing the same axis ranges, but with a tail extending to the right. Bullet points provide definitions and rules of thumb for interpreting skewness values.",
+    "transcription": "Skewness = -1.60\nSkewness = 1.60",
+    "tables": [],
+    "search_terms": [
+     "skewness",
+     "probability distribution",
+     "asymmetry",
+     "negatively skewed",
+     "positively skewed",
+     "rule of thumb",
+     "statistics"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 24,
+   "source_id": "411548657528:p24",
+   "doc_id": "411548657528",
+   "title": "28",
+   "text": "28",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0024.png",
+   "has_images": true,
+   "n_drawings": 1,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "Part II: Summarizing Data",
+   "description": {
+    "slide_id": "411548657528:p24",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "plot",
+      "informative": true
+     },
+     {
+      "type": "formula",
+      "informative": true
+     }
+    ],
+    "description": "The slide presents a horizontal plot and a formula related to skewness. The plot maps skewness values on the x-axis ranging from -2.0 to 2.0, divided into regions: 'Approx. normal' in the center between -0.5 and 0.5 (colored green), 'Moderately skewed' between -1.0 to -0.5 and 0.5 to 1.0 (colored yellow), and 'Highly skewed' outside those ranges below -1.0 and above 1.0 (colored red). Below the plot, the formula for calculating skewness is shown as a fraction with the third central moment in the numerator and the standard deviation cubed in the denominator.",
+    "transcription": "Skewness\n-2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 2.0\nHighly Skewed\nModerately Skewed\nApprox. normal\nLegend: Highly skewed, Moderately skewed, Approx. normal\n$\\frac{\\frac{1}{n} \\sum_{i=1}^{n} (x_i - \\overline{x})^3}{(\\frac{1}{n} \\sum_{i=1}^{n} (x_i - \\overline{x})^2)^{3/2}}$\n28",
+    "tables": [],
+    "search_terms": [
+     "Skewness",
+     "Skewness formula",
+     "Highly skewed",
+     "Moderately skewed",
+     "Approx normal",
+     "Data analysis",
+     "Statistics"
+    ],
+    "text_conflicts": [
+     "Extracted text only contains '28', completely missing all plot labels and the mathematical formula."
+    ],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 25,
+   "source_id": "411548657528:p25",
+   "doc_id": "411548657528",
+   "title": "KURTOSIS",
+   "text": "KURTOSIS\nKurtosis tells you the height and sharpness of the central peak, relative to that of a standard \nbell curve (normal distribution).\n29",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0025.png",
+   "has_images": true,
+   "n_drawings": 1,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "Part II: Summarizing Data",
+   "description": {
+    "slide_id": "411548657528:p25",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "plot",
+      "informative": true
+     },
+     {
+      "type": "plot",
+      "informative": true
+     },
+     {
+      "type": "formula",
+      "informative": true
+     }
+    ],
+    "description": "The slide defines kurtosis, explaining that it measures the height and sharpness of a distribution's central peak relative to a standard bell curve. It includes two histograms illustrating different kurtosis values: one with a high kurtosis of 1.51 showing a sharp central peak around measurements 5, 6, and 7, and another with a low kurtosis of -1.10 showing a flatter distribution across measurements 1 through 11. Both histograms plot Measurement on the x-axis against Frequency on the y-axis. At the bottom, the mathematical formula for excess kurtosis is displayed as $\\frac{\\frac{1}{n}\\sum_{i=1}^{n}(x_i-\\overline{x})^4}{\\left(\\frac{1}{n}\\sum_{i=1}^{n}(x_i-\\overline{x})^2\\right)^2}-3$.",
+    "transcription": "KURTOSIS\nKurtosis tells you the height and sharpness of the central peak, relative to that of a standard bell curve (normal distribution).\nKurtosis = 1.51\nKurtosis = -1.10\nMeasurement\nFrequency\n$\\frac{\\frac{1}{n}\\sum_{i=1}^{n}(x_i-\\overline{x})^4}{\\left(\\frac{1}{n}\\sum_{i=1}^{n}(x_i-\\overline{x})^2\\right)^2}-3$",
+    "tables": [],
+    "search_terms": [
+     "KURTOSIS",
+     "Kurtosis formula",
+     "Kurtosis = 1.51",
+     "Kurtosis = -1.10"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 26,
+   "source_id": "411548657528:p26",
+   "doc_id": "411548657528",
+   "title": "Dealing with skewed distributions",
+   "text": "Dealing with skewed distributions\n●\nPositive skew is reduced by using the square root or log\n●\nNegative skew is reduced by squaring the data values\n32\n(Skewness and kurtosis greater than +/- 2)",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0026.png",
+   "has_images": true,
+   "n_drawings": 7,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "Part II: Summarizing Data",
+   "description": {
+    "slide_id": "411548657528:p26",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "plot",
+      "informative": true
+     }
+    ],
+    "description": "The slide is titled \"Dealing with skewed distributions\" and outlines methods to reduce skewness. Two bullet points state that positive skew is reduced by using the square root or log, and negative skew is reduced by squaring the data values. Below this, a parenthetical note reads \"(Skewness and kurtosis greater than +/- 2)\". At the bottom, two line plots illustrate skewed distributions: the left plot shows a positively skewed distribution curve with a long right tail, and the right plot shows a negatively skewed distribution curve with a long left tail.",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "Dealing with skewed distributions",
+     "Positive skew",
+     "Negative skew",
+     "Square root or log",
+     "Squaring data values",
+     "Skewness and kurtosis",
+     "positively skewed distribution plot",
+     "negatively skewed distribution plot"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 27,
+   "source_id": "411548657528:p27",
+   "doc_id": "411548657528",
+   "title": "Part IV: Visual Display of Data",
+   "text": "Part IV: \nVisual Display of Data",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0027.png",
+   "has_images": true,
+   "n_drawings": 1,
+   "garbled": false,
+   "slide_type": "section_divider",
+   "section": "Part IV: Visual Display of Data",
+   "description": {
+    "slide_id": "411548657528:p27",
+    "slide_type": "section_divider",
+    "visual_elements": [],
+    "description": "This is a section divider slide featuring the title 'Part IV: Visual Display of Data' centered on the slide, along with the Nile University logo in the bottom left corner.",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "Part IV",
+     "Visual Display of Data"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 28,
+   "source_id": "411548657528:p28",
+   "doc_id": "411548657528",
+   "title": "A. Univariate Data",
+   "text": "A. Univariate Data",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0028.png",
+   "has_images": true,
+   "n_drawings": 1,
+   "garbled": false,
+   "slide_type": "section_divider",
+   "section": "A. Univariate Data",
+   "description": {
+    "slide_id": "411548657528:p28",
+    "slide_type": "section_divider",
+    "visual_elements": [],
+    "description": "This is a section divider slide displaying the title \"A. Univariate Data\" in the center. A Nile University logo is visible in the bottom left corner.",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "A. Univariate Data",
+     "Univariate Data",
+     "Nile University"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 29,
+   "source_id": "411548657528:p29",
+   "doc_id": "411548657528",
+   "title": "Univariate Data ●Univariate data refers to a type of data that consists of observations on only a single",
+   "text": "Univariate Data\n●Univariate data refers to a type of data that \nconsists of observations on only a single \ncharacteristic or attribute. In simpler terms, it's \ndata collected for one variable. \n●When analyzing univariate data, the focus is on \nunderstanding and summarizing the data \nrelated to that one variable without \nconsidering any other characteristics.",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0029.png",
+   "has_images": true,
+   "n_drawings": 1,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "A. Univariate Data",
+   "description": {
+    "slide_id": "411548657528:p29",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "icon",
+      "informative": false
+     }
+    ],
+    "description": "This slide contains a title and two bullet points defining univariate data. The first bullet explains that univariate data consists of observations on a single characteristic, attribute, or variable. The second bullet notes that analyzing univariate data focuses on understanding and summarizing information related to that single variable without considering other characteristics. A university logo appears in the bottom left corner.",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "Univariate Data",
+     "single characteristic or attribute",
+     "one variable",
+     "analyzing univariate data"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 30,
+   "source_id": "411548657528:p30",
+   "doc_id": "411548657528",
+   "title": "Visual display of univariate data",
+   "text": "Visual display of univariate data\n●\nNow the example data from before has decimals \n●\nPrecision has increased\n38\nSubject\nbefore\nduring\nafter\n1\n3.1\n2.3\n7\n2\n3.2\n8.8\n4.2\n3\n2.8\n7.1\n3.2\n4\n3.3\n2.3\n6.7\n5\n3.3\n8.6\n4.5\n6\n3.3\n1.5\n6.6\n7\n2.8\n9.1\n3.4\n8\n3\n3.3\n6.5\n9\n3.1\n9.5\n4.1\n10\n3\n1\n7.3",
+   "tables": [
+    "|Subject|before|during|after|\n|---|---|---|---|\n|**`1`**|3.1|`2.3`|`7`|\n|**`2`**|3.2|`8.8`|`4.2`|\n|**`3`**|2.8|`7.1`|`3.2`|\n|**`4`**|3.3|`2.3`|`6.7`|\n|**`5`**|3.3|`8.6`|`4.5`|\n|**`6`**|3.3|`1.5`|`6.6`|\n|**`7`**|2.8|`9.1`|`3.4`|\n|**`8`**|3|`3.3`|`6.5`|\n|**`9`**|3.1|`9.5`|`4.1`|\n|**`10`**|3|`1`|`7.3`|"
+   ],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0030.png",
+   "has_images": true,
+   "n_drawings": 18,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "A. Univariate Data",
+   "description": {
+    "slide_id": "411548657528:p30",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "table",
+      "informative": true
+     }
+    ],
+    "description": "The slide is titled \"Visual display of univariate data\" and notes that the example data from before now includes decimals, indicating increased precision. On the right side, a table displays data for 10 subjects across three columns: \"before\", \"during\", and \"after\".",
+    "transcription": "",
+    "tables": [
+     {
+      "caption": "Example data with increased precision",
+      "markdown": "| Subject | before | during | after |\n| --- | --- | --- | --- |\n| 1 | 3.1 | 2.3 | 7 |\n| 2 | 3.2 | 8.8 | 4.2 |\n| 3 | 2.8 | 7.1 | 3.2 |\n| 4 | 3.3 | 2.3 | 6.7 |\n| 5 | 3.3 | 8.6 | 4.5 |\n| 6 | 3.3 | 1.5 | 6.6 |\n| 7 | 2.8 | 9.1 | 3.4 |\n| 8 | 3 | 3.3 | 6.5 |\n| 9 | 3.1 | 9.5 | 4.1 |\n| 10 | 3 | 1 | 7.3 |"
+     }
+    ],
+    "search_terms": [
+     "Visual display of univariate data",
+     "univariate data",
+     "precision",
+     "decimals",
+     "Subject",
+     "before during after"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 31,
+   "source_id": "411548657528:p31",
+   "doc_id": "411548657528",
+   "title": "Visual display of univariate data",
+   "text": "Visual display of univariate data\n●\nHistograms\n●\nStem and Leaf plots\n●\nBoxplots\n●\nQQ Plots\n…and many many more\n39\nSubject\nbefore\nduring\nafter\n1\n3.1\n2.3\n7\n2\n3.2\n8.8\n4.2\n3\n2.8\n7.1\n3.2\n4\n3.3\n2.3\n6.7\n5\n3.3\n8.6\n4.5\n6\n3.3\n1.5\n6.6\n7\n2.8\n9.1\n3.4\n8\n3\n3.3\n6.5\n9\n3.1\n9.5\n4.1\n10\n3\n1\n7.3",
+   "tables": [
+    "|Subject|before|during|after|\n|---|---|---|---|\n|**`1`**|3.1|`2.3`|`7`|\n|**`2`**|3.2|`8.8`|`4.2`|\n|**`3`**|2.8|`7.1`|`3.2`|\n|**`4`**|3.3|`2.3`|`6.7`|\n|**`5`**|3.3|`8.6`|`4.5`|\n|**`6`**|3.3|`1.5`|`6.6`|\n|**`7`**|2.8|`9.1`|`3.4`|\n|**`8`**|3|`3.3`|`6.5`|\n|**`9`**|3.1|`9.5`|`4.1`|\n|**`10`**|3|`1`|`7.3`|"
+   ],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0031.png",
+   "has_images": true,
+   "n_drawings": 18,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "A. Univariate Data",
+   "description": {
+    "slide_id": "411548657528:p31",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "table",
+      "informative": true
+     },
+     {
+      "type": "icon",
+      "informative": false
+     }
+    ],
+    "description": "The slide titled Visual display of univariate data lists bullet points including Histograms, Stem and Leaf plots, Boxplots, QQ Plots, and ...and many many more. On the right side, there is a data table with four columns labeled Subject, before, during, and after, containing 10 rows of numerical values corresponding to measurements taken at different time points.",
+    "transcription": "",
+    "tables": [
+     {
+      "caption": "Dataset table with measurements before, during, and after for 10 subjects",
+      "markdown": "| Subject | before | during | after |\n| --- | --- | --- | --- |\n| 1 | 3.1 | 2.3 | 7 |\n| 2 | 3.2 | 8.8 | 4.2 |\n| 3 | 2.8 | 7.1 | 3.2 |\n| 4 | 3.3 | 2.3 | 6.7 |\n| 5 | 3.3 | 8.6 | 4.5 |\n| 6 | 3.3 | 1.5 | 6.6 |\n| 7 | 2.8 | 9.1 | 3.4 |\n| 8 | 3 | 3.3 | 6.5 |\n| 9 | 3.1 | 9.5 | 4.1 |\n| 10 | 3 | 1 | 7.3 |"
+     }
+    ],
+    "search_terms": [
+     "Visual display of univariate data",
+     "Histograms",
+     "Stem and Leaf plots",
+     "Boxplots",
+     "QQ Plots",
+     "Subject before during after table"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 32,
+   "source_id": "411548657528:p32",
+   "doc_id": "411548657528",
+   "title": "Histograms",
+   "text": "Histograms\n●\n# of bins is very important:\n40\nbefore\n3.45\n3.35\n3.25\n3.15\n3.05\n2.95\n2.85\n2.75\n2.65\n2.55\nHistogram\n5\n4\n3\n2\n1\n0\nStd. Dev = .19  \nMean = 3.09\nN = 10.00\nduring\n14.3\n13.0\n11.7\n10.3\n9.0\n7.7\n6.3\n5.0\n3.7\n2.3\n1.0\n-.3\n-1.7\n-3.0\n-4.3\nHistogram\n5\n4\n3\n2\n1\n0\nStd. Dev = 3.86  \nMean = 5.2\nN = 10.00\nafter\n19.5\n18.5\n17.5\n16.5\n15.5\n14.5\n13.5\n12.5\n11.5\n10.5\n9.5\n8.5\n7.5\n6.5\n5.5\n4.5\n3.5\n2.5\n1.5\n.5\nHistogram\n3.5\n3.0\n2.5\n2.0\n1.5\n1.0\n.5\n0.0\nStd. Dev = 4.03 \nMean = 6.4\nN = 10.00\nBefore\n2.8\n2.8\n3\n3\n3.1\n3.1\n3.3\n3.3\n3.3\n3.3\nduring\n1\n1.5\n2.3\n2.3\n3.3\n7.1\n8.6\n8.8\n9.1\n9.5\nafter\n3.2\n3.4\n4.1\n4.2\n4.5\n6.5\n6.6\n6.7\n7\n7.3",
+   "tables": [
+    "|Before|Col2|during|after|\n|---|---|---|---|\n|2.8||1|3.2|\n|2.8||1.5|3.4|\n|3||2.3|4.1|\n|3||2.3|4.2|\n|= 3.86<br>3.1||3.3|4.5|\n|<br>  .2<br>3.1||7.1|6.5|\n|<br>3.3||8.6|6.6|\n|3.3||8.8|6.7|\n|3.3||9.1|40<br>7|\n|3.3||9.5|7.3|"
+   ],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0032.png",
+   "has_images": true,
+   "n_drawings": 118,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "A. Univariate Data",
+   "description": {
+    "slide_id": "411548657528:p32",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "chart",
+      "informative": true
+     },
+     {
+      "type": "chart",
+      "informative": true
+     },
+     {
+      "type": "chart",
+      "informative": true
+     },
+     {
+      "type": "table",
+      "informative": true
+     }
+    ],
+    "description": "The slide is titled Histograms and features the bullet point \"# of bins is very important:\". It displays three histograms labeled \"before\", \"during\", and \"after\", each with a fitted normal curve overlaid. Below each histogram are descriptive statistics showing Std. Dev, Mean, and N = 10.00. To the right, a table lists the raw data values under the columns \"Before\", \"during\", and \"after\" with ten rows of numbers each.",
+    "transcription": "",
+    "tables": [
+     {
+      "caption": "Raw data for before, during, and after",
+      "markdown": "| Before | during | after |\n|---|---|---|\n| 2.8 | 1 | 3.2 |\n| 2.8 | 1.5 | 3.4 |\n| 3 | 2.3 | 4.1 |\n| 3 | 2.3 | 4.2 |\n| 3.1 | 3.3 | 4.5 |\n| 3.1 | 7.1 | 6.5 |\n| 3.3 | 8.6 | 6.6 |\n| 3.3 | 8.8 | 6.7 |\n| 3.3 | 9.1 | 7 |\n| 3.3 | 9.5 | 7.3 |"
+     }
+    ],
+    "search_terms": [
+     "Histograms",
+     "# of bins",
+     "Std. Dev",
+     "Mean",
+     "before during after data"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 33,
+   "source_id": "411548657528:p33",
+   "doc_id": "411548657528",
+   "title": "Stem and Leaf plots",
+   "text": "Stem and Leaf plots \nBefore:\nN = 10   Median = 3.1 Quartiles = 3, 3.3\n \n \n \n2 : 8 8\n \n \n \n3 : 0 0 1 1 3 3 3 3\nAfter:\nN = 10   Median = 5.5 Quartiles = 4.1, 6.7\n \n \n3 : 2 4\n \n \n4 : 1 2 5\n \n \n6 : 5 6 7\n \n \n7 : 0 3\n41\nDuring:\nN = 10   Median = 5.2 Quartiles = 2.3, 8.8\n \n \n \n1 : 0 5\n \n \n \n2 : 3 3\n \n \n \n3 : 3\n \n \n \n7 : 1\n \n \n \n8 : 6 8\n \n \n \n9 : 1 5\nSubject\nbefore\nduring\nafter\n1\n3.1\n2.3\n7\n2\n3.2\n8.8\n4.2\n3\n2.8\n7.1\n3.2\n4\n3.3\n2.3\n6.7\n5\n3.3\n8.6\n4.5\n6\n3.3\n1.5\n6.6\n7\n2.8\n9.1\n3.4\n8\n3\n3.3\n6.5\n9\n3.1\n9.5\n4.1\n10\n3\n1\n7.3\nbefore\n2.8\n2.8\n3\n3\n3.1\n3.1\n3.3\n3.3\n3.3\n3.3\nduring\n1\n1.5\n2.3\n2.3\n3.3\n7.1\n8.6\n8.8\n9.1\n9.5\nafter\n3.2\n3.4\n4.1\n4.2\n4.5\n6.5\n6.6\n6.7\n7\n7.3",
+   "tables": [
+    "|Col1|Col2|Col3|9 : 1 5|\n|---|---|---|---|\n|**`Subject`**|<br> <br>**`before`**|<br>**`during`**|<br>**`after`**|\n|**`1`**|3.1|`2.3`|`7`|\n|**`2`**|3.2|`8.8`|`4.2`|\n|**`3`**|2.8|`7.1`|`3.2`|\n|**`4`**|3.3|`2.3`|`6.7`|\n|**`5`**|3.3|`8.6`|`4.5`|\n|**`6`**|3.3|`1.5`|`6.6`|\n|**`7`**|2.8|`9.1`|`3.4`|\n|**`8`**|3|`3.3`|`6.5`|\n|**`9`**|3.1|`9.5`|`4.1`|\n|**`10`**|3|`1`|`7.3`|",
+    "|before|during|after|\n|---|---|---|\n|<br>2.8|1|<br>3.2|\n|2.8|1.5|3.4|\n|3|2.3|4.1|\n|3|2.3|4.2|\n|3.1|3.3|4.5|\n|3.1|7.1|6.5|\n|3.3|8.6|6.6|\n|3.3|8.8|6.7|\n|3.3|9.1|7|\n|3.3|9.5|7.3|"
+   ],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0033.png",
+   "has_images": true,
+   "n_drawings": 137,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "A. Univariate Data",
+   "description": {
+    "slide_id": "411548657528:p33",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "other",
+      "informative": true
+     },
+     {
+      "type": "table",
+      "informative": true
+     }
+    ],
+    "description": "The slide is titled 'Stem and Leaf plots' and illustrates statistical data representation across three conditions: Before, During, and After. Each condition includes the number of subjects (N = 10), the Median, and Quartiles, alongside corresponding stem-and-leaf plots. A data table titled 'Subject' lists raw values for 10 subjects across the three conditions ('before', 'during', 'after'), accompanied by sorted lists of these values at the bottom left.",
+    "transcription": "",
+    "tables": [
+     {
+      "caption": "Subject data",
+      "markdown": "| Subject | before | during | after |\n|---|---|---|---|\n| 1 | 3.1 | 2.3 | 7 |\n| 2 | 3.2 | 8.8 | 4.2 |\n| 3 | 2.8 | 7.1 | 3.2 |\n| 4 | 3.3 | 2.3 | 6.7 |\n| 5 | 3.3 | 8.6 | 4.5 |\n| 6 | 3.3 | 1.5 | 6.6 |\n| 7 | 2.8 | 9.1 | 3.4 |\n| 8 | 3 | 3.3 | 6.5 |\n| 9 | 3.1 | 9.5 | 4.1 |\n| 10 | 3 | 1 | 7.3 |"
+     }
+    ],
+    "search_terms": [
+     "Stem and Leaf plots",
+     "Univariate Data",
+     "Median",
+     "Quartiles",
+     "Subject data table"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 34,
+   "source_id": "411548657528:p34",
+   "doc_id": "411548657528",
+   "title": "Boxplots",
+   "text": "Boxplots\n●\nUpper and lower bounds of boxes are the 25th and 75th percentile (interquartile range, \n(25th to 75th percentile))\n●\nthe line inside the box is the median,\n●\n and the whiskers extend to the furthest points that are not considered outliers.\n●\nPoints beyond the whiskers are considered outliers and are plotted individually.\n●\nAn outlier is beyond 1.5 times the interquartile range (box length) (1.5*IQR), below Q1 – \n1.5 IQR or above Q3 + 1.5 IQR.\n42",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0034.png",
+   "has_images": true,
+   "n_drawings": 1,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "A. Univariate Data",
+   "description": {
+    "slide_id": "411548657528:p34",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "plot",
+      "informative": true
+     }
+    ],
+    "description": "The slide presents an explanatory list detailing the structure of boxplots, accompanied by a boxplot chart at the bottom. The chart displays three boxplots labeled \"Before\", \"During\", and \"After\" along the horizontal axis, against a vertical axis labeled \"Values\". The title above the chart reads \"Boxplot for Before, During, and After Data\".",
+    "transcription": "Boxplots\nUpper and lower bounds of boxes are the 25th and 75th percentile (interquartile range, (25th to 75th percentile))\nthe line inside the box is the median,\nand the whiskers extend to the furthest points that are not considered outliers.\nPoints beyond the whiskers are considered outliers and are plotted individually.\nAn outlier is beyond 1.5 times the interquartile range (box length) (1.5*IQR), below Q1 – 1.5 IQR or above Q3 + 1.5 IQR.\nBoxplot for Before, During, and After Data\nValues\n8\n6\n4\n2\nBefore\nDuring\nAfter\n42",
+    "tables": [],
+    "search_terms": [
+     "Boxplots",
+     "interquartile range",
+     "IQR",
+     "median",
+     "outliers"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 35,
+   "source_id": "411548657528:p35",
+   "doc_id": "411548657528",
+   "title": "Quantile-Quantile (Q-Q) Plots",
+   "text": "Quantile-Quantile (Q-Q) Plots\n●\nThe Q-Q (quantile-quantile) plot compares the distribution of data to a normal \ndistribution. Points following the line suggest normality. Deviations from the line \nindicate departures from normality, such as skewness or kurtosis. \n●\nHow? The Q-Q plot takes the quantiles from your data and compares them to the \nquantiles of a theoretical distribution. If your data are perfectly distributed \naccording to the theoretical distribution, the points will fall on a straight line.\n43",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0035.png",
+   "has_images": true,
+   "n_drawings": 1,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "A. Univariate Data",
+   "description": {
+    "slide_id": "411548657528:p35",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "plot",
+      "informative": true
+     },
+     {
+      "type": "plot",
+      "informative": true
+     },
+     {
+      "type": "plot",
+      "informative": true
+     },
+     {
+      "type": "icon",
+      "informative": false
+     }
+    ],
+    "description": "The slide features an explanatory text about Quantile-Quantile (Q-Q) plots and three plots illustrating how a Q-Q plot is constructed. The top-left plot is titled \"Data\" with axes \"Cumulative Distribution\" (0.0 to 1.0) and \"value\" (0 to 12). The top-right plot is titled \"Normal Distribution\" with axes \"Cumulative Distribution\" (0.0 to 1.0) and \"value\" (-4 to 4). Arrows demonstrate how a specific cumulative probability from the Data plot maps to a value on the Normal Distribution plot. The bottom plot is titled \"Normal QQ plot\" with axes \"Data Value\" (0 to 12) and \"Normal Value\" (-2 to 2), showing points aligning along a diagonal straight line.",
+    "transcription": "43",
+    "tables": [],
+    "search_terms": [
+     "Quantile-Quantile Plots",
+     "Q-Q plot",
+     "Normal Distribution",
+     "Cumulative Distribution",
+     "Normal QQ plot",
+     "Data Value",
+     "Normal Value"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 36,
+   "source_id": "411548657528:p36",
+   "doc_id": "411548657528",
+   "title": "Quantile-Quantile (Q-Q) Plots",
+   "text": "Quantile-Quantile (Q-Q) Plots\n45",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0036.png",
+   "has_images": true,
+   "n_drawings": 1,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "A. Univariate Data",
+   "description": {
+    "slide_id": "411548657528:p36",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "plot",
+      "informative": true
+     }
+    ],
+    "description": "The slide presents three Quantile-Quantile (Q-Q) plots comparing sample quantiles against theoretical quantiles for different sample sizes: n = 5, n = 100, and n = 1000. Each plot displays a diagonal red reference line and black data points representing the quantiles. The x-axis is labeled 'Theoretical quantile' ranging from -3 to 3, and the y-axis on the left plot is labeled 'Sample quantile' ranging from -3 to 3. As the sample size n increases from 5 to 1000, the black points cluster more tightly around the diagonal red line.",
+    "transcription": "n = 5\nn = 100\nn = 1000\nTheoretical quantile\nSample quantile\n45",
+    "tables": [],
+    "search_terms": [
+     "Quantile-Quantile Plots",
+     "Q-Q Plots",
+     "Sample quantile",
+     "Theoretical quantile",
+     "sample size n=5",
+     "sample size n=100",
+     "sample size n=1000"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 37,
+   "source_id": "411548657528:p37",
+   "doc_id": "411548657528",
+   "title": "Q-Q Plots",
+   "text": "Q-Q Plots\n46\nNORMAL\n12\n10\n8\n6\n4\n2\n0\nStd. Dev = 1.02  \nMean = -.10\nN = 100.00\nEXP\n.450\n.425\n.400\n.375\n.350\n.325\n.300\n.275\n.250\n.225\n.200\n.175\n.150\n.125\n.100\n.075\n.050\n.025\n0.000\n30\n20\n10\n0\nStd. Dev = .09  \nMean = .092\nN = 100.00\n-2\n-1\n0\n1\n2\n-2\n-1\n0\n1\n2\nM=-0.10,Sd= 1.02,Sk= 0.02,K=-0.61\ndistributions$NORMAL,N=100\nStd Norm Qntls \n-2\n-1\n0\n1\n2\n0.0\n0.1\n0.2\n0.3\n0.4\nM=0.09,Sd=0.09,Sk=1.64*,K=3.38*\ndistributions$EXP,N=100\nStd Norm Qntls",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0037.png",
+   "has_images": true,
+   "n_drawings": 1185,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "A. Univariate Data",
+   "description": {
+    "slide_id": "411548657528:p37",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "plot",
+      "informative": true
+     },
+     {
+      "type": "plot",
+      "informative": true
+     },
+     {
+      "type": "plot",
+      "informative": true
+     },
+     {
+      "type": "plot",
+      "informative": true
+     }
+    ],
+    "description": "This slide features four plots comparing two distributions: Normal and Exponential. At the top are two histograms with fitted curves, showing summary statistics such as standard deviation, mean, and sample size (N = 100). Below each histogram is a corresponding Q-Q plot (Quantile-Quantile plot) displaying the data points against Standard Normal Quantiles on the x-axis, with y-axis labels showing the sample quantiles. Each Q-Q plot includes a diagonal reference line to assess normality, along with parameters such as mean (M), standard deviation (Sd), skewness (Sk), and kurtosis (K).",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "Q-Q Plots",
+     "Quantile-Quantile Plots",
+     "NORMAL distribution",
+     "EXP distribution",
+     "Std Norm Qntls",
+     "data analysis"
+    ],
+    "text_conflicts": [
+     "The extracted text shows distributions$EXP,N=100 whereas the image for the exponential Q-Q plot y-axis reads distributions$EXP,N=300."
+    ],
+    "unreadable": [
+     "X-axis labels on the top-left NORMAL histogram are partially overlapping and rotated."
+    ]
+   }
+  },
+  {
+   "page": 38,
+   "source_id": "411548657528:p38",
+   "doc_id": "411548657528",
+   "title": "In the plot, the data points roughly follow the line, but with such a small sample, it's difficult to draw strong conclusions about normality. With larger datas",
+   "text": "In the plot, the data points roughly follow the line, but with such a small sample, it's \ndifficult to draw strong conclusions about normality. With larger datasets, the pattern \nwould be more evident.​",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0038.png",
+   "has_images": true,
+   "n_drawings": 1,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "A. Univariate Data",
+   "description": {
+    "slide_id": "411548657528:p38",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "plot",
+      "informative": true
+     },
+     {
+      "type": "plot",
+      "informative": true
+     },
+     {
+      "type": "plot",
+      "informative": true
+     }
+    ],
+    "description": "The slide contains three Q-Q plots side by side, titled \"Q-Q Plot for Before Data\", \"Q-Q Plot for During Data\", and \"Q-Q Plot for After Data\" respectively. Each plot has a y-axis labeled \"Sample Quantiles\" and an x-axis labeled \"Theoretical Quantiles\", showing green data points scattered around a red diagonal reference line. Below the plots, explanatory text notes that the data points roughly follow the line, but with a small sample size, conclusions about normality are difficult.",
+    "transcription": "Q-Q Plot for Before Data\nQ-Q Plot for During Data\nQ-Q Plot for After Data",
+    "tables": [],
+    "search_terms": [
+     "Q-Q plots",
+     "normality",
+     "sample quantiles",
+     "theoretical quantiles",
+     "Before Data",
+     "During Data",
+     "After Data"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 39,
+   "source_id": "411548657528:p39",
+   "doc_id": "411548657528",
+   "title": "B. Bivariate Data",
+   "text": "B. Bivariate Data",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0039.png",
+   "has_images": true,
+   "n_drawings": 1,
+   "garbled": false,
+   "slide_type": "section_divider",
+   "section": "B. Bivariate Data",
+   "description": {
+    "slide_id": "411548657528:p39",
+    "slide_type": "section_divider",
+    "visual_elements": [],
+    "description": "This is a section divider slide displaying the section title B. Bivariate Data on a blank white background, along with the Nile University logo in the bottom left corner.",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "B. Bivariate Data",
+     "Section B",
+     "Bivariate Data"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 40,
+   "source_id": "411548657528:p40",
+   "doc_id": "411548657528",
+   "title": "Visual Display of Bivariate Data",
+   "text": "Visual Display of Bivariate Data\n●\nSo, you have examined each variable for mistakes, outliers and distribution \nand made any necessary alterations. Now what?\n●\nLook at the relationship between 2 (or more) variables at a time\n49",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0040.png",
+   "has_images": true,
+   "n_drawings": 7,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "B. Bivariate Data",
+   "description": {
+    "slide_id": "411548657528:p40",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "plot",
+      "informative": true
+     }
+    ],
+    "description": "The slide is titled Visual Display of Bivariate Data and presents two bullet points asking what to do after examining each variable for mistakes, outliers, and distributions, prompting the viewer to look at the relationship between two or more variables at a time. At the bottom, two simple line plots show distribution curves with axes.",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "Visual Display of Bivariate Data",
+     "bivariate data",
+     "variables",
+     "mistakes",
+     "outliers",
+     "distribution"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 41,
+   "source_id": "411548657528:p41",
+   "doc_id": "411548657528",
+   "title": "Visual Displays of Bivariate Data",
+   "text": "Visual Displays of Bivariate Data\n50\nVariable 1\nVariable 2\nDisplay Example\nCategorical\nCategorical\nCrosstabs\nCategorical\nContinuous\nBox plots+ Bar plots\nContinuous\nContinuous\nScatter plots",
+   "tables": [
+    "|Variable 1|Variable 2|Display Example|\n|---|---|---|\n|Categorical|Categorical|Crosstabs|\n|Categorical|Continuous|Box plots+ Bar plots|\n|Continuous|Continuous|Scatter plots|"
+   ],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0041.png",
+   "has_images": true,
+   "n_drawings": 10,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "B. Bivariate Data",
+   "description": {
+    "slide_id": "411548657528:p41",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "table",
+      "informative": true
+     },
+     {
+      "type": "icon",
+      "informative": false
+     }
+    ],
+    "description": "This slide presents a summary table titled 'Visual Displays of Bivariate Data' that maps different combinations of data types for Variable 1 and Variable 2 to appropriate visual display examples. It shows three rows: when both variables are Categorical, Crosstabs are used; when Variable 1 is Categorical and Variable 2 is Continuous, Box plots + Bar plots are used; and when both variables are Continuous, Scatter plots are used.",
+    "transcription": "",
+    "tables": [
+     {
+      "caption": "Visual Displays of Bivariate Data",
+      "markdown": "| Variable 1 | Variable 2 | Display Example |\n| --- | --- | --- |\n| Categorical | Categorical | Crosstabs |\n| Categorical | Continuous | Box plots+ Bar plots |\n| Continuous | Continuous | Scatter plots |"
+     }
+    ],
+    "search_terms": [
+     "Visual Displays of Bivariate Data",
+     "Variable 1",
+     "Variable 2",
+     "Display Example",
+     "Categorical",
+     "Continuous",
+     "Crosstabs",
+     "Box plots",
+     "Bar plots",
+     "Scatter plots"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 42,
+   "source_id": "411548657528:p42",
+   "doc_id": "411548657528",
+   "title": "Crosstabs",
+   "text": "Crosstabs\n51\nStudent\nClass Level\nLiving \nSituation\n1\nSophomore\nOn Campus\n2\nSenior\nOff Campus\n3\nJunior\nOn Campus\n4\nJunior\nOff Campus\n5\nFreshman\nOff Campus\nThis dataset can be used for various analyses, such as determining if there is any \nassociation between class level and living situation.​",
+   "tables": [
+    "|Student|Class Level|Living<br>Situation|\n|---|---|---|\n|1|Sophomore|On Campus|\n|2|Senior|Off Campus|\n|3|Junior|On Campus|\n|4|Junior|Off Campus|\n|5|Freshman|Off Campus|"
+   ],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0042.png",
+   "has_images": true,
+   "n_drawings": 12,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "B. Bivariate Data",
+   "description": {
+    "slide_id": "411548657528:p42",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "table",
+      "informative": true
+     },
+     {
+      "type": "table",
+      "informative": true
+     },
+     {
+      "type": "table",
+      "informative": true
+     },
+     {
+      "type": "chart",
+      "informative": true
+     }
+    ],
+    "description": "The slide discusses Crosstabs. It includes a small table on the upper right showing five students with their Class Level and Living Situation. On the upper left, a crosstabulation table displays counts for 'Class rank ^ Do you live on campus? Crosstabulation' with rows for Freshman, Sophomore, Junior, and Senior, broken down by Off-campus and On-campus living situations. On the bottom right, a more complex three-way crosstabulation table includes State of residence (In state, Out of state) and Class Rank (Underclassman, Upperclassman) against living situation. On the bottom left, a clustered bar chart titled 'Bivariate Distribution of Class Level and Living Situation' shows the count on the y-axis (from 0 to 14) and Class Level (Sophomore, Senior, Junior, Freshman) on the x-axis, with two green bars per category representing On Campus and Off Campus living situations.",
+    "transcription": "Class rank ^ Do you live on campus? Crosstabulation\nCount\nClass rank | Do you live on campus? Off-campus | On-campus | Total\nFreshman | 37 | 100 | 137\nSophomore | 42 | 48 | 90\nJunior | 90 | 8 | 98\nSenior | 62 | 1 | 63\nTotal | 231 | 157 | 388\n\nClass Rank ^ Do you live on campus? ^ State of residence Crosstabulation\nCount\nState of residence | Do you live on campus? Off-campus | On-campus | Total\nIn state | Class Rank | Underclassman | 58 | 110 | 168\nIn state | Class Rank | Upperclassman | 108 | 7 | 115\nIn state | Total | 166 | 117 | 283\nOut of state | Class Rank | Underclassman | 13 | 30 | 43\nOut of state | Class Rank | Upperclassman | 39 | 2 | 41\nOut of state | Total | 52 | 32 | 84\nTotal | Class Rank | Underclassman | 71 | 140 | 211\nTotal | Class Rank | Upperclassman | 147 | 9 | 156\nTotal | Total | 218 | 149 | 367",
+    "tables": [
+     {
+      "caption": "Student dataset sample",
+      "markdown": "| Student | Class Level | Living Situation |\n| --- | --- | --- |\n| 1 | Sophomore | On Campus |\n| 2 | Senior | Off Campus |\n| 3 | Junior | On Campus |\n| 4 | Junior | Off Campus |\n| 5 | Freshman | Off Campus |"
+     }
+    ],
+    "search_terms": [
+     "Crosstabs",
+     "Bivariate Distribution of Class Level and Living Situation",
+     "Class rank and living situation",
+     "Crosstabulation table",
+     "Student dataset",
+     "State of residence crosstabulation"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 43,
+   "source_id": "411548657528:p43",
+   "doc_id": "411548657528",
+   "title": "Bivariate Distribution",
+   "text": "Bivariate Distribution\n52\nNORMAL\n3\n2\n1\n0\n-1\n-2\n-3\nEXP\n5\n4\n3\n2\n1\n0\n-1\nNORMAL\n2.25\n2.00\n1.75\n1.50\n1.25\n1.00\n.75\n.50\n.25\n0.00\n-.25\n-.50\n-.75\n-1.00\n-1.25\n-1.50\n-1.75\n-2.00\n-2.25\n-2.50\n14\n12\n10\n8\n6\n4\n2\n0\nStd. Dev = 1.02  \nMean = -.16\nN = 100.00\nEXP\n4.25\n4.00\n3.75\n3.50\n3.25\n3.00\n2.75\n2.50\n2.25\n2.00\n1.75\n1.50\n1.25\n1.00\n.75\n.50\n.25\n0.00\n30\n20\n10\n0\nStd. Dev = .85  \nMean = .95\nN = 100.00",
+   "tables": [
+    "|30 20 10 Std. Dev = .85 Mean = .95 N = 100.00 0 0.00 .50 1.00 1.50 2.00 2.50 3.00 3.50 4.00 .25 .75 1.25 1.75 2.25 2.75 3.25 3.75 4.25 EXP EXP|Col2|Col3|Col4|\n|---|---|---|---|\n|<br>EXP<br>EXP<br>4.25<br>4.00<br>3.75<br>3.50<br>3.25<br>3.00<br>2.75<br>2.50<br>2.25<br>2.00<br>1.75<br>1.50<br>1.25<br>1.00<br>.75<br>.50<br>.25<br>0.00<br>30<br>20<br>10<br>0<br>Std. Dev = .85<br>Mean = .95<br>N = 100.00|EXP<br>EXP<br><br><br><br><br><br><br><br><br>|EXP<br>EXP<br><br><br><br><br><br><br><br><br>|3<br>2<br>1<br>0<br>-1<br>-2<br>-3<br>5<br>4<br>3<br>2<br>1<br>0<br>-1|\n|<br>EXP<br>EXP<br>4.25<br>4.00<br>3.75<br>3.50<br>3.25<br>3.00<br>2.75<br>2.50<br>2.25<br>2.00<br>1.75<br>1.50<br>1.25<br>1.00<br>.75<br>.50<br>.25<br>0.00<br>30<br>20<br>10<br>0<br>Std. Dev = .85<br>Mean = .95<br>N = 100.00|EXP<br>EXP<br><br><br><br><br><br><br><br><br>|||\n|<br>EXP<br>EXP<br>4.25<br>4.00<br>3.75<br>3.50<br>3.25<br>3.00<br>2.75<br>2.50<br>2.25<br>2.00<br>1.75<br>1.50<br>1.25<br>1.00<br>.75<br>.50<br>.25<br>0.00<br>30<br>20<br>10<br>0<br>Std. Dev = .85<br>Mean = .95<br>N = 100.00||||",
+    "|NORMAL|Col2|Col3|Col4|\n|---|---|---|---|\n|||||\n|||||"
+   ],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0043.png",
+   "has_images": true,
+   "n_drawings": 69,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "B. Bivariate Data",
+   "description": {
+    "slide_id": "411548657528:p43",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "plot",
+      "informative": true
+     },
+     {
+      "type": "plot",
+      "informative": true
+     },
+     {
+      "type": "chart",
+      "informative": true
+     },
+     {
+      "type": "chart",
+      "informative": true
+     }
+    ],
+    "description": "The slide displays statistical charts illustrating a bivariate distribution with individual histograms and a scatter plot. The top-right plot shows data points distributed across an EXP and NORMAL coordinate space with mean and standard deviation guides. The top-left panel shows a histogram for EXP with a superimposed normal curve, listing Std. Dev = .85, Mean = .95, and N = 100.00. The bottom panel displays a histogram for NORMAL with a superimposed normal curve, listing Std. Dev = 1.02, Mean = -.16, and N = 100.00.",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "Bivariate Distribution",
+     "NORMAL",
+     "EXP",
+     "Std. Dev",
+     "Mean",
+     "N = 100.00",
+     "Histogram",
+     "Scatter plot"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 44,
+   "source_id": "411548657528:p44",
+   "doc_id": "411548657528",
+   "title": "Two Variables - one categorical",
+   "text": "Two Variables - one categorical\n●\nSide by side boxplots are very effective in showing differences in a \nquantitative variable across factor levels\n●\ntips data\n○\ndo men or women tip better\n●\norchard sprays\n○\nmeasuring potency of various orchard sprays in repelling honeybees\n53",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0044.png",
+   "has_images": true,
+   "n_drawings": 1,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "B. Bivariate Data",
+   "description": {
+    "slide_id": "411548657528:p44",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "plot",
+      "informative": true
+     },
+     {
+      "type": "plot",
+      "informative": true
+     },
+     {
+      "type": "plot",
+      "informative": true
+     }
+    ],
+    "description": "The slide discusses analyzing two variables where one is categorical, using side-by-side boxplots to show quantitative differences across factor levels. It lists two examples: tips data (comparing tips between men and women) and orchard sprays (measuring potency in repelling honeybees). Three boxplot graphs are shown at the bottom: the first compares two groups labeled F and M on the x-axis with a y-axis from 2 to 10; the second compares four groups labeled Fri, Sat, Sun, Thu with a y-axis from 2 to 10; and the third shows multiple orange boxplots with an upward trend on a y-axis ranging from 0 to 120.",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "Two Variables",
+     "one categorical",
+     "Side by side boxplots",
+     "quantitative variable",
+     "tips data",
+     "orchard sprays",
+     "boxplots"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 45,
+   "source_id": "411548657528:p45",
+   "doc_id": "411548657528",
+   "title": "C. Multivariate Data",
+   "text": "C. Multivariate Data",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0045.png",
+   "has_images": true,
+   "n_drawings": 1,
+   "garbled": false,
+   "slide_type": "section_divider",
+   "section": "C. Multivariate Data",
+   "description": {
+    "slide_id": "411548657528:p45",
+    "slide_type": "section_divider",
+    "visual_elements": [],
+    "description": "This is a section divider slide displaying the section title 'C. Multivariate Data' and the Nile University logo in the bottom left corner.",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "C. Multivariate Data",
+     "Multivariate Data"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 46,
+   "source_id": "411548657528:p46",
+   "doc_id": "411548657528",
+   "title": "Multivariate: More than two variables",
+   "text": "Multivariate: More than two variables\n55",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0046.png",
+   "has_images": true,
+   "n_drawings": 1,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "C. Multivariate Data",
+   "description": {
+    "slide_id": "411548657528:p46",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "plot",
+      "informative": true
+     }
+    ],
+    "description": "The slide is titled \"Multivariate: More than two variables\" located at the top left. In the lower right area, there is a blue scatter plot or cluster plot showing data points plotted over geographic or abstract outline shapes. A Nile University logo appears in the bottom left corner, and the page number 55 is displayed in the bottom right corner.",
+    "transcription": "Multivariate: More than two variables\n55",
+    "tables": [],
+    "search_terms": [
+     "Multivariate",
+     "More than two variables",
+     "Multivariate data analysis",
+     "Scatter plot"
+    ],
+    "text_conflicts": [],
+    "unreadable": [
+     "Axis labels and tick values on the plot"
+    ]
+   }
+  },
+  {
+   "page": 47,
+   "source_id": "411548657528:p47",
+   "doc_id": "411548657528",
+   "title": "More than two variables",
+   "text": "More than \ntwo \nvariables\nPairwise \nscatterplots\nCan be \nsomewhat \nineffective for \ncategorical \ndata\n56",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0047.png",
+   "has_images": true,
+   "n_drawings": 1,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "C. Multivariate Data",
+   "description": {
+    "slide_id": "411548657528:p47",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "plot",
+      "informative": true
+     }
+    ],
+    "description": "The slide displays a pair plot matrix comparing three variables: Age, Height, and Weight. The diagonal panels show histograms of each individual variable (Age from 18 to 22, Height from 150 to 200, and Weight from roughly 30 to 110). The off-diagonal panels show pairwise scatterplots of the variables plotted against each other using cross-shaped markers. Text on the left notes that pairwise scatterplots can be somewhat ineffective for categorical data.",
+    "transcription": "56",
+    "tables": [],
+    "search_terms": [
+     "More than two variables",
+     "Pairwise scatterplots",
+     "Categorical data",
+     "Pairplot matrix",
+     "Age",
+     "Height",
+     "Weight"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 48,
+   "source_id": "411548657528:p48",
+   "doc_id": "411548657528",
+   "title": "57",
+   "text": "57",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0048.png",
+   "has_images": true,
+   "n_drawings": 1,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "C. Multivariate Data",
+   "description": {
+    "slide_id": "411548657528:p48",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "plot",
+      "informative": true
+     }
+    ],
+    "description": "The slide displays a pairwise plot (pairplot) showing relationships between three variables: Height, Weight, and Age, color-coded by Gender (red for Female, blue for Male). The diagonal subplots show kernel density estimate distributions for each variable separated by gender. The off-diagonal subplots show scatter plots of variable pairs, illustrating bivariate relationships with crosses representing individual data points.",
+    "transcription": "Height\nWeight\nAge\nGender\nFemale\nMale\n57",
+    "tables": [],
+    "search_terms": [
+     "pairwise plot",
+     "pairplot",
+     "Height",
+     "Weight",
+     "Age",
+     "Gender",
+     "kernel density estimate",
+     "scatter plot"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 49,
+   "source_id": "411548657528:p49",
+   "doc_id": "411548657528",
+   "title": "ex. we have 10 parameters for a certain cell or DNA and these parameters are classified to cancerous or normal, plot a pairwise with color coding the two catego",
+   "text": "58\nex. we have 10 parameters for a certain cell or DNA and these \nparameters are classified to cancerous or normal, plot a pairwise \nwith color coding the two categories on each pairwise scatter",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0049.png",
+   "has_images": true,
+   "n_drawings": 1,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "C. Multivariate Data",
+   "description": {
+    "slide_id": "411548657528:p49",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "plot",
+      "informative": true
+     }
+    ],
+    "description": "This slide features a pairwise scatter plot matrix illustrating an example with 10 parameters for cells or DNA classified as cancerous or normal. The triangular grid displays pairwise scatter plots for all combinations of parameters, with histograms along the diagonal. A color-coded legend indicates red for cancer and blue for normal cell types. The parameter names along the axes and diagonal labels are COEFFVAR, DIAGMOM, PRODMOM, PGDNA, VALLEY, SUMOPT, CELLAREA, PERIMETER, and DENSITY.",
+    "transcription": "58",
+    "tables": [],
+    "search_terms": [
+     "pairwise scatter plot matrix",
+     "cancerous vs normal cell parameters",
+     "cell data classification example",
+     "scatter plot matrix with color coding"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 50,
+   "source_id": "411548657528:p50",
+   "doc_id": "411548657528",
+   "title": "Parallel Coordinates",
+   "text": "Parallel Coordinates \n59\nSepal \nLength\n5.1\nsepal \nlength \nsepal \nwidth \npetal \nlength \npetal \nwidth \n5.1 \n3.5 \n1.4 \n0.2",
+   "tables": [
+    "|sepal<br>length|sepal<br>width|petal<br>length|petal<br>width|\n|---|---|---|---|\n|5.1|3.5|1.4|0.2|"
+   ],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0050.png",
+   "has_images": true,
+   "n_drawings": 104,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "C. Multivariate Data",
+   "description": {
+    "slide_id": "411548657528:p50",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "diagram",
+      "informative": true
+     },
+     {
+      "type": "table",
+      "informative": true
+     },
+     {
+      "type": "photo",
+      "informative": false
+     }
+    ],
+    "description": "The slide is titled \"Parallel Coordinates\" and features a single vertical axis labeled \"Sepal Length\" with a data point marked at value 5.1. At the bottom, a table displays four parameters and their values: sepal length (5.1), sepal width (3.5), petal length (1.4), and petal width (0.2). In the top right corner, there is a photograph of a flower with labels pointing to its sepal and petal.",
+    "transcription": "",
+    "tables": [
+     {
+      "caption": "Iris parameters table",
+      "markdown": "| sepal length | sepal width | petal length | petal width |\n| --- | --- | --- | --- |\n| 5.1 | 3.5 | 1.4 | 0.2 |"
+     }
+    ],
+    "search_terms": [
+     "Parallel Coordinates",
+     "Sepal Length",
+     "sepal length",
+     "sepal width",
+     "petal length",
+     "petal width",
+     "data analysis for testing"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 51,
+   "source_id": "411548657528:p51",
+   "doc_id": "411548657528",
+   "title": "Parallel Coordinates: 2 D",
+   "text": "Parallel Coordinates: 2 D\n60\nSepal \nLength\n5.1\nSepal \nWidth\n3.5\nsepal \nlength \nsepal \nwidth \npetal \nlength \npetal \nwidth \n5.1 \n3.5 \n1.4 \n0.2",
+   "tables": [
+    "|sepal<br>length|sepal<br>width|petal<br>length|petal<br>width|\n|---|---|---|---|\n|5.1|3.5|1.4|0.2|"
+   ],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0051.png",
+   "has_images": true,
+   "n_drawings": 107,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "C. Multivariate Data",
+   "description": {
+    "slide_id": "411548657528:p51",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "plot",
+      "informative": true
+     },
+     {
+      "type": "table",
+      "informative": true
+     }
+    ],
+    "description": "The slide titled 'Parallel Coordinates: 2 D' illustrates a two-dimensional parallel coordinates plot with two vertical axes labeled 'Sepal Length' and 'Sepal Width'. An orange data point is plotted at value 5.1 on the Sepal Length axis and at value 3.5 on the Sepal Width axis, with a straight black line connecting them. Below the plot, a table displays four columns: sepal length (5.1), sepal width (3.5), petal length (1.4), and petal width (0.2).",
+    "transcription": "",
+    "tables": [
+     {
+      "caption": "Data table showing measurements for sepal length, sepal width, petal length, and petal width",
+      "markdown": "| sepal length | sepal width | petal length | petal width |\n| --- | --- | --- | --- |\n| 5.1 | 3.5 | 1.4 | 0.2 |"
+     }
+    ],
+    "search_terms": [
+     "Parallel Coordinates: 2 D",
+     "Sepal Length",
+     "Sepal Width",
+     "parallel coordinates plot",
+     "sepal length",
+     "sepal width",
+     "petal length",
+     "petal width"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 52,
+   "source_id": "411548657528:p52",
+   "doc_id": "411548657528",
+   "title": "Parallel Coordinates: 4 D",
+   "text": "Parallel Coordinates: 4 D\n61\nSepal \nLength\n5.1\nSepal \nWidth\nPetal \nlength\nPetal \nWidth\n3.5\nsepal \nlength \nsepal \nwidth \npetal \nlength \npetal \nwidth \n5.1 \n3.5 \n1.4 \n0.2 \n  \n1.4\n0.2",
+   "tables": [
+    "|sepal<br>length|sepal<br>width|petal<br>length|petal<br>width|\n|---|---|---|---|\n|5.1|3.5|1.4|0.2|"
+   ],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0052.png",
+   "has_images": true,
+   "n_drawings": 113,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "C. Multivariate Data",
+   "description": {
+    "slide_id": "411548657528:p52",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "diagram",
+      "informative": true
+     },
+     {
+      "type": "table",
+      "informative": true
+     }
+    ],
+    "description": "The slide titled \"Parallel Coordinates: 4 D\" illustrates a parallel coordinates plot with four vertical axes: Sepal Length, Sepal Width, Petal length, and Petal Width. A polyline connects data points across these four axes with orange circular markers at each coordinate: 5.1 on Sepal Length, 3.5 on Sepal Width, 1.4 on Petal length, and 0.2 on Petal Width. Below the plot, a table displays the same four attribute values corresponding to these coordinates.",
+    "transcription": "",
+    "tables": [
+     {
+      "caption": "Data values for the parallel coordinates plot",
+      "markdown": "| sepal length | sepal width | petal length | petal width |\n| --- | --- | --- | --- |\n| 5.1 | 3.5 | 1.4 | 0.2 |"
+     }
+    ],
+    "search_terms": [
+     "Parallel Coordinates: 4 D",
+     "Sepal Length",
+     "Sepal Width",
+     "Petal length",
+     "Petal Width",
+     "parallel coordinates plot"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 53,
+   "source_id": "411548657528:p53",
+   "doc_id": "411548657528",
+   "title": "Parallel Visualization of Iris data",
+   "text": "Parallel Visualization of Iris data\n62\n5.1\n3.5\n1.4\n0.2",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0053.png",
+   "has_images": true,
+   "n_drawings": 5,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "C. Multivariate Data",
+   "description": {
+    "slide_id": "411548657528:p53",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "plot",
+      "informative": true
+     }
+    ],
+    "description": "The slide displays a parallel coordinates plot titled Parallel Visualization of Iris data. It features four vertical axes representing iris dataset features: sepal_length (with range 4.12 to 8.08), sepal_width (1.88 to 4.52), petal_length (0.10 to 7.20), and petal_width (-0.02 to 2.62). Multiple green lines connect values across the four axes to illustrate multivariate data relationships. Four specific values are highlighted with cyan circles: 5.1 on sepal_length, 3.5 on sepal_width, 1.4 on petal_length, and 0.2 on petal_width, with one particular sample polyline highlighted in darker brown connecting these exact values.",
+    "transcription": "sepal_length: 8.08\nsepal_length: 4.12\nsepal_width: 4.52\nsepal_width: 1.88\npetal_length: 7.20\npetal_length: 0.10\npetal_width: 2.62\npetal_width: -0.02",
+    "tables": [],
+    "search_terms": [
+     "Parallel Visualization",
+     "Iris data",
+     "parallel coordinates plot",
+     "sepal_length",
+     "sepal_width",
+     "petal_length",
+     "petal_width",
+     "multivariate data visualization"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 54,
+   "source_id": "411548657528:p54",
+   "doc_id": "411548657528",
+   "title": "Multivariate: Parallel coordinates",
+   "text": "Multivariate: Parallel coordinates\n63\nCourtesy Unwin, Theus, Hofmann\nAlpha blending \ncan be effective",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0054.png",
+   "has_images": true,
+   "n_drawings": 1,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "C. Multivariate Data",
+   "description": {
+    "slide_id": "411548657528:p54",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "plot",
+      "informative": true
+     }
+    ],
+    "description": "The slide displays three parallel coordinate plots showing the \"Olive Oils\" data (Figure 6.15) with varying alpha transparency values: alpha = 0.5 (top), alpha = 0.1 (middle), and alpha = 0.05 (bottom). Each plot has parallel vertical axes labeled palmitic, palmitoleic, stearic, oleic, linoleic, linolenic, arachidic, and eicosenoic, with intersecting lines representing multivariate data points. On the right, text states that alpha blending can be effective.",
+    "transcription": "168 Martin Theus\nFigure 6.15. The \"Olive Oils\" data with alpha = 0.5 (top), alpha = 0.1 (middle), and alpha = 0.05 (bottom)",
+    "tables": [],
+    "search_terms": [
+     "Multivariate",
+     "Parallel coordinates",
+     "Alpha blending",
+     "Olive Oils data",
+     "Martin Theus",
+     "Unwin Theus Hofmann"
+    ],
+    "text_conflicts": [],
+    "unreadable": [
+     "Some axis labels on the top and middle plots are partially overlapping or too small to fully distinguish at the top right."
+    ]
+   }
+  },
+  {
+   "page": 55,
+   "source_id": "411548657528:p55",
+   "doc_id": "411548657528",
+   "title": "Parallel coordinates",
+   "text": "Parallel coordinates\n●\nUseful in an interactive setting\n64",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0055.png",
+   "has_images": true,
+   "n_drawings": 1,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "C. Multivariate Data",
+   "description": {
+    "slide_id": "411548657528:p55",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "screenshot",
+      "informative": true
+     }
+    ],
+    "description": "The slide is titled \"Parallel coordinates\" and includes the bullet point \"Useful in an interactive setting\". Below this text is a screenshot of a parallel coordinates plot titled \"PC(Olive Oil.txt)\" against a yellow-tan background. The plot features multiple vertical axes representing different variables: Region, palmitoleic, oleic, linolenic, eicosenoic, Area, palmitic, stearic, linoleic, and arachidic. Numerous intersecting black lines represent multivariate data points, with a highlighted subset of pink lines demonstrating interactivity, accompanied by a tooltip reading \"Level: Inland-Sardinia\".",
+    "transcription": "PC(Olive Oil.txt)\nRegion\npalmitoleic\noleic\nlinolenic\neicosenoic\nLevel: Inland-Sardinia\nArea\npalmitic\nstearic\nlinoleic\narachidic",
+    "tables": [],
+    "search_terms": [
+     "Parallel coordinates",
+     "Multivariate data visualization",
+     "Interactive plot",
+     "Olive Oil dataset",
+     "PC(Olive Oil.txt)"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 56,
+   "source_id": "411548657528:p56",
+   "doc_id": "411548657528",
+   "title": "Networks and Graphs",
+   "text": "Networks and Graphs\n●Visualizing networks is helpful, even if is not obvious that \na network exists\n65",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0056.png",
+   "has_images": true,
+   "n_drawings": 1,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "C. Multivariate Data",
+   "description": {
+    "slide_id": "411548657528:p56",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "diagram",
+      "informative": true
+     }
+    ],
+    "description": "The slide is titled \"Networks and Graphs\" and features a bullet point stating \"Visualizing networks is helpful, even if is not obvious that a network exists\". Below the text, there is a large network graph diagram showing numerous interconnected nodes labeled with names such as Adam, Abraham, Jesus, Moses, and various others, connected by light grey lines, with some nodes significantly larger than others.",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "Networks and Graphs",
+     "Visualizing networks",
+     "network graph",
+     "nodes and edges"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 57,
+   "source_id": "411548657528:p57",
+   "doc_id": "411548657528",
+   "title": "Network Visualization",
+   "text": "Network Visualization\n●\nGraphviz (open source software)  is a nice layout tool for big and \nsmall graphs\n66",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0057.png",
+   "has_images": true,
+   "n_drawings": 1,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "C. Multivariate Data",
+   "description": {
+    "slide_id": "411548657528:p57",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "diagram",
+      "informative": true
+     }
+    ],
+    "description": "The slide is titled Network Visualization and contains a bullet point noting that Graphviz is an open source software and a nice layout tool for big and small graphs. Below the text, there is a large, complex network graph diagram rendered with blue nodes and black connecting edges, sprawling across the center and lower half of the slide.",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "Network Visualization",
+     "Graphviz",
+     "open source software",
+     "layout tool",
+     "big and small graphs",
+     "network graph diagram"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 58,
+   "source_id": "411548657528:p58",
+   "doc_id": "411548657528",
+   "title": "Worst graphic in the world?",
+   "text": "Worst graphic in the world?\n67",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0058.png",
+   "has_images": true,
+   "n_drawings": 1,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "C. Multivariate Data",
+   "description": {
+    "slide_id": "411548657528:p58",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "plot",
+      "informative": true
+     },
+     {
+      "type": "chart",
+      "informative": true
+     },
+     {
+      "type": "chart",
+      "informative": true
+     },
+     {
+      "type": "plot",
+      "informative": true
+     }
+    ],
+    "description": "The slide features four examples of poorly designed data visualizations presented under the title \"Worst graphic in the world?\". Top left shows a complex line plot labeled \"BINNED FREQUENCY DATA - D10S28 CHINESE, JAPANESE, KOREAN, VIETNAMESE\" with overlapping lines and a legend for CHI, JAP, KOR, and VIE. Top right is an overly complex and distorted 3D pie chart with unreadable angled text labels. Bottom left is a multi-layered 3D bar chart titled \"The Rotundity!\" with cluttered numeric data on top of bars and dense axis labels. Bottom right is a 3D grid plot with axes labeled \"profit\", \"revenue\", and \"cost\", featuring floating columns and overlapping blue and green range labels.",
+    "transcription": "Worst graphic in the world?\nB\nBINNED FREQUENCY DATA - D10S28\nCHINESE, JAPANESE, KOREAN, VIETNAMESE\nCHI\nJAP\nKOR\nVIE\nThe Rotundity!\nActual Stats\n5'3.5\" 314 #\nrevenue\ncost\nprofit",
+    "tables": [],
+    "search_terms": [
+     "Worst graphic in the world",
+     "Binned frequency data",
+     "Bad data visualization",
+     "3D pie chart",
+     "3D bar chart",
+     "Data analysis for testing"
+    ],
+    "text_conflicts": [],
+    "unreadable": [
+     "Values on top of the bars in the bottom-left chart are partially overlapping and blurry.",
+     "Labels on the 3D pie chart are rotated and cut off."
+    ]
+   }
+  },
+  {
+   "page": 59,
+   "source_id": "411548657528:p59",
+   "doc_id": "411548657528",
+   "title": "Summary",
+   "text": "Summary\n●\nExamine all your variables thoroughly and carefully before you begin analysis\n●\nUse visual displays whenever possible\n●\nTransform each variable as necessary to deal with mistakes, outliers, and \ndistributions\n68",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\411548657528\\pages\\p0059.png",
+   "has_images": true,
+   "n_drawings": 1,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "C. Multivariate Data",
+   "description": {
+    "slide_id": "411548657528:p59",
+    "slide_type": "content",
+    "visual_elements": [],
+    "description": "The slide is titled \"Summary\" and lists three bullet points for data analysis best practices. The first bullet advises examining all variables thoroughly and carefully before beginning any analysis. The second bullet recommends using visual displays whenever possible. The third bullet suggests transforming each variable as necessary to deal with mistakes, outliers, and distributions.",
+    "transcription": "Summary\n- Examine all your variables thoroughly and carefully before you begin analysis\n- Use visual displays whenever possible\n- Transform each variable as necessary to deal with mistakes, outliers, and distributions\n68",
+    "tables": [],
+    "search_terms": [
+     "Summary",
+     "Examine all your variables thoroughly and carefully before you begin analysis",
+     "Use visual displays whenever possible",
+     "Transform each variable as necessary to deal with mistakes, outliers, and distributions"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  }
+ ],
+ "undescribed": []
+}

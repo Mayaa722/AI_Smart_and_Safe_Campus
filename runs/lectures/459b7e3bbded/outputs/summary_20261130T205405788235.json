@@ -1,0 +1,21 @@
+{
+ "feature": "summary",
+ "version": "B",
+ "model": "openai/gpt-oss-120b",
+ "trimmed_evidence": false,
+ "skipped_non_content": [
+  "459b7e3bbded:p1",
+  "459b7e3bbded:p2",
+  "459b7e3bbded:p12",
+  "459b7e3bbded:p25"
+ ],
+ "generation": {
+  "ok": false,
+  "error": "Input too large for groq-gpt-oss-120b (~12106 tokens).",
+  "seconds": 0.0,
+  "usage": {},
+  "cached": false
+ },
+ "status": "error",
+ "output": null
+}

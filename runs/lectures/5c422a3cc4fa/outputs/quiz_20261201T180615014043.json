@@ -1,0 +1,825 @@
+{
+ "quiz_id": "bf4c61a86130",
+ "feature": "quiz",
+ "version": "B",
+ "model": "gemini-3.5-flash-lite",
+ "topic": null,
+ "requested": 8,
+ "questions": [
+  {
+   "stem": "Which of the following expressions correctly defines the hyperbolic sine function in terms of exponential functions?",
+   "options": [
+    "$$\\frac{e^x - e^{-x}}{4}$$",
+    "$$\\frac{e^x + e^{-x}}{2}$$",
+    "$$\\frac{e^{-x} - e^x}{2}$$",
+    "$$\\frac{e^x - e^{-x}}{2}$$"
+   ],
+   "answer_index": 3,
+   "bloom_level": "remember",
+   "difficulty": "easy",
+   "explanation": "The hyperbolic sine function is defined as $\\sinh(x) = \\frac{e^x - e^{-x}}{2}$ [5c422a3cc4fa:p3].",
+   "distractor_rationales": [
+    "Dividing by 4 instead of 2 is an incorrect coefficient for the exponential difference.",
+    "This formula defines the hyperbolic cosine function instead of the hyperbolic sine.",
+    "Reversing the order of the exponential terms without a leading negative sign yields the negation of the hyperbolic sine."
+   ],
+   "citations": [
+    "5c422a3cc4fa:p3"
+   ]
+  },
+  {
+   "stem": "What is the result of simplifying the expression $\\cosh^2 x - \\sinh^2 x$ using the exponential definitions of hyperbolic functions?",
+   "options": [
+    "$$1$$",
+    "$$\\frac{1}{2}$$",
+    "$$0$$",
+    "$$-1$$"
+   ],
+   "answer_index": 0,
+   "bloom_level": "apply",
+   "difficulty": "medium",
+   "explanation": "According to the fundamental identity of hyperbolic functions, $\\cosh^2 x - \\sinh^2 x = 1$ [5c422a3cc4fa:p9].",
+   "distractor_rationales": [
+    "A value of one-half misinterprets the algebraic reduction of the expanded exponential fractions.",
+    "A value of zero incorrectly assumes that squared cosine and sine are equal in this combination.",
+    "A value of negative one incorrectly reverses the order of subtraction in the squared terms."
+   ],
+   "citations": [
+    "5c422a3cc4fa:p9"
+   ]
+  },
+  {
+   "stem": "How does the hyperbolic sine function behave when evaluated at a negative input, $-x$?",
+   "options": [
+    "It remains unchanged as $\\sinh(x)$ because it is an even function.",
+    "It becomes $\\cosh(x)$ due to exponential symmetry.",
+    "It becomes $-\\sinh(x)$ because it is an odd function.",
+    "It evaluates to zero for all real values of $x$."
+   ],
+   "answer_index": 2,
+   "bloom_level": "analyze",
+   "difficulty": "hard",
+   "explanation": "The hyperbolic sine function is an odd function, meaning that $\\sinh(-x) = -\\sinh(x)$ [5c422a3cc4fa:p8].",
+   "distractor_rationales": [
+    "Remaining unchanged describes an even function, which applies to hyperbolic cosine rather than hyperbolic sine.",
+    "Converting to hyperbolic cosine confuses the definitions of the separate hyperbolic components.",
+    "Evaluating to zero incorrectly assumes the function maps all negative inputs to zero."
+   ],
+   "citations": [
+    "5c422a3cc4fa:p7",
+    "5c422a3cc4fa:p8"
+   ]
+  },
+  {
+   "stem": "What is the derivative of the hyperbolic tangent function with respect to x?",
+   "options": [
+    "\\text{csch}^2 x",
+    "\\text{sech } x \\tanh x",
+    "-\\text{sech}^2 x",
+    "\\text{sech}^2 x"
+   ],
+   "answer_index": 3,
+   "bloom_level": "apply",
+   "difficulty": "medium",
+   "explanation": "Using the quotient rule on $\\frac{\\sinh x}{\\cosh x}$, the numerator expands to $\\cosh^2 x - \\sinh^2 x$, which equals $1$, resulting in $\\frac{1}{\\cosh^2 x} = \\text{sech}^2 x$ [5c422a3cc4fa:p17].",
+   "distractor_rationales": [
+    "This is related to coth x, not tanh x [5c422a3cc4fa:p15].",
+    "This resembles the derivative of sech x rather than tanh x [5c422a3cc4fa:p15].",
+    "The negative sign is a confusion with the derivative of coth x [5c422a3cc4fa:p15]."
+   ],
+   "citations": [
+    "5c422a3cc4fa:p17"
+   ]
+  },
+  {
+   "stem": "What is the result of differentiating the hyperbolic secant function $\\text{sech } x$?",
+   "options": [
+    "-\\text{csch } x \\coth x",
+    "\\text{sech}^2 x",
+    "-\\text{sech } x \\tanh x",
+    "\\text{sech } x \\tanh x"
+   ],
+   "answer_index": 2,
+   "bloom_level": "analyze",
+   "difficulty": "medium",
+   "explanation": "Expressing $\\text{sech } x$ as $\\frac{1}{\\cosh x}$ and applying the quotient rule yields $\\frac{0 - \\sinh x}{\\cosh^2 x}$, which simplifies to $-\\text{sech } x \\tanh x$ [5c422a3cc4fa:p18].",
+   "distractor_rationales": [
+    "This is the derivative of $\\text{csch } x$, not $\\text{sech } x$ [5c422a3cc4fa:p15].",
+    "This is the derivative of $\\text{tanh } x$, not $\\text{sech } x$ [5c422a3cc4fa:p15].",
+    "Omitting the negative sign is a common algebraic error during the quotient rule expansion [5c422a3cc4fa:p18]."
+   ],
+   "citations": [
+    "5c422a3cc4fa:p18"
+   ]
+  },
+  {
+   "stem": "What is the derivative of $\\sinh(3x)$ with respect to $x$?",
+   "options": [
+    "$\\cosh(3x)$",
+    "$3\\cosh(3x)$",
+    "$3\\sinh(3x)$",
+    "$-3\\cosh(3x)$"
+   ],
+   "answer_index": 1,
+   "bloom_level": "apply",
+   "difficulty": "medium",
+   "explanation": "According to the derivative rule for hyperbolic sine combined with the chain rule, $\\frac{d}{dx}\\sinh(u) = \\cosh(u) \\frac{du}{dx}$ [5c422a3cc4fa:p19]. For $u = 3x$, the inner derivative is $\\frac{du}{dx} = 3$, giving $3\\cosh(3x)$.",
+   "distractor_rationales": [
+    "Fails to apply the chain rule by omitting the derivative of the inner function $3x$.",
+    "Mistakenly leaves the function as sinh instead of changing it to cosh.",
+    "Incorrectly applies a negative sign, which is only present in certain co-function derivatives like coth or csch."
+   ],
+   "citations": [
+    "5c422a3cc4fa:p19"
+   ]
+  },
+  {
+   "stem": "What is the range of the hyperbolic tangent function, $\\tanh(x)$?",
+   "options": [
+    "$(-1, 1)$",
+    "$(-\\infty, \\infty)$",
+    "$[1, \\infty)$",
+    "$[0, 1]$"
+   ],
+   "answer_index": 0,
+   "bloom_level": "understand",
+   "difficulty": "easy",
+   "explanation": "The range of $\\tanh(x)$ is given as $(-1, 1)$ [5c422a3cc4fa:p26], which is also supported by the horizontal asymptotes at $y = 1$ and $y = -1$ approached as $x$ tends to positive and negative infinity [5c422a3cc4fa:p25].",
+   "distractor_rationales": [
+    "This is the range of the hyperbolic sine function, $\\sinh(x)$ [5c422a3cc4fa:p24].",
+    "This is the range of the hyperbolic cosine function, $\\cosh(x)$ [5c422a3cc4fa:p23].",
+    "Incorrectly restricts the range to non-negative values, ignoring negative function outputs for $x < 0$ [5c422a3cc4fa:p25]."
+   ],
+   "citations": [
+    "5c422a3cc4fa:p25",
+    "5c422a3cc4fa:p26"
+   ]
+  },
+  {
+   "stem": "What is the result of differentiating the term $y \\coth(3x)$ with respect to $x$ when performing implicit differentiation?",
+   "options": [
+    "$$y' \\coth(3x) - y \\csch^2(3x)$$",
+    "$$y' \\coth(3x) - 3y \\csch^2(3x)$$",
+    "$$3y' \\csch^2(3x) - y \\coth(3x)$$",
+    "$$y' \\coth(3x) + 3y \\csch^2(3x)$$"
+   ],
+   "answer_index": 1,
+   "bloom_level": "apply",
+   "difficulty": "medium",
+   "explanation": "Applying the product rule to $y \\coth(3x)$ gives $y' \\coth(3x) + y \\cdot (-3 \\csch^2(3x)) = y' \\coth(3x) - 3y \\csch^2(3x)$, incorporating the chain rule factor of 3 for the argument $3x$ [5c422a3cc4fa:p33].",
+   "distractor_rationales": [
+    "This option misses the chain rule factor of 3 from differentiating the inner argument $3x$.",
+    "This option incorrectly swaps the functions and omits the product rule treatment for $y$.",
+    "This option misses the negative sign associated with the derivative of the hyperbolic cotangent function."
+   ],
+   "citations": [
+    "5c422a3cc4fa:p33"
+   ]
+  }
+ ],
+ "item_status": [
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked"
+ ],
+ "withheld": [],
+ "items": [
+  {
+   "question": {
+    "stem": "Which of the following expressions correctly defines the hyperbolic sine function in terms of exponential functions?",
+    "options": [
+     "$$\\frac{e^x - e^{-x}}{4}$$",
+     "$$\\frac{e^x + e^{-x}}{2}$$",
+     "$$\\frac{e^{-x} - e^x}{2}$$",
+     "$$\\frac{e^x - e^{-x}}{2}$$"
+    ],
+    "answer_index": 3,
+    "bloom_level": "remember",
+    "difficulty": "easy",
+    "explanation": "The hyperbolic sine function is defined as $\\sinh(x) = \\frac{e^x - e^{-x}}{2}$ [5c422a3cc4fa:p3].",
+    "distractor_rationales": [
+     "Dividing by 4 instead of 2 is an incorrect coefficient for the exponential difference.",
+     "This formula defines the hyperbolic cosine function instead of the hyperbolic sine.",
+     "Reversing the order of the exponential terms without a leading negative sign yields the negation of the hyperbolic sine."
+    ],
+    "citations": [
+     "5c422a3cc4fa:p3"
+    ]
+   },
+   "blueprint_item": {
+    "concept": "Definition and Exponential Form of Hyperbolic Functions",
+    "slide_ids": [
+     "5c422a3cc4fa:p3"
+    ],
+    "bloom_level": "remember",
+    "key_fact_quote": "Hyperbolic Sine:\nHyperbolic Cosine:\n( )\ncosh\n2\nx\nx\ne\ne\nx\n-\n+\n=\nDefinition of Hyperbolic Functions\nHyperbolic Tan:\n( )\n( )\n( )\nsinh\ntanh\ncosh\nx\nx\nx\nx\nx\ne\ne\nx\nx\ne\ne\n-\n-\n-\n=\n=\n+\n3\n( )\nsinh x =\n2\nx\nx\ne\ne-\n-",
+    "misconceptions": [
+     "Confusing the plus sign in the numerator for cosh with the minus sign in sinh",
+     "Dividing the exponential difference by 4 instead of 2 for hyperbolic sine",
+     "Defining hyperbolic tangent as the ratio of cosine over sine instead of sine over cosine"
+    ]
+   },
+   "group_slides": [
+    "5c422a3cc4fa:p3",
+    "5c422a3cc4fa:p4",
+    "5c422a3cc4fa:p5",
+    "5c422a3cc4fa:p6",
+    "5c422a3cc4fa:p7",
+    "5c422a3cc4fa:p8",
+    "5c422a3cc4fa:p9",
+    "5c422a3cc4fa:p10"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "What is the result of simplifying the expression $\\cosh^2 x - \\sinh^2 x$ using the exponential definitions of hyperbolic functions?",
+    "options": [
+     "$$1$$",
+     "$$\\frac{1}{2}$$",
+     "$$0$$",
+     "$$-1$$"
+    ],
+    "answer_index": 0,
+    "bloom_level": "apply",
+    "difficulty": "medium",
+    "explanation": "According to the fundamental identity of hyperbolic functions, $\\cosh^2 x - \\sinh^2 x = 1$ [5c422a3cc4fa:p9].",
+    "distractor_rationales": [
+     "A value of one-half misinterprets the algebraic reduction of the expanded exponential fractions.",
+     "A value of zero incorrectly assumes that squared cosine and sine are equal in this combination.",
+     "A value of negative one incorrectly reverses the order of subtraction in the squared terms."
+    ],
+    "citations": [
+     "5c422a3cc4fa:p9"
+    ]
+   },
+   "blueprint_item": {
+    "concept": "Fundamental Pythogorean Identity for Hyperbolic Functions",
+    "slide_ids": [
+     "5c422a3cc4fa:p9"
+    ],
+    "bloom_level": "apply",
+    "key_fact_quote": "cosh2 𝑥−sinh2 𝑥= 1",
+    "misconceptions": [
+     "Thinking the fundamental identity has a plus sign between squared terms equal to 1",
+     "Believing that the difference of squared hyperbolic cosine and sine equals zero",
+     "Assuming the identity results in negative one instead of positive one"
+    ]
+   },
+   "group_slides": [
+    "5c422a3cc4fa:p3",
+    "5c422a3cc4fa:p4",
+    "5c422a3cc4fa:p5",
+    "5c422a3cc4fa:p6",
+    "5c422a3cc4fa:p7",
+    "5c422a3cc4fa:p8",
+    "5c422a3cc4fa:p9",
+    "5c422a3cc4fa:p10"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "How does the hyperbolic sine function behave when evaluated at a negative input, $-x$?",
+    "options": [
+     "It remains unchanged as $\\sinh(x)$ because it is an even function.",
+     "It becomes $\\cosh(x)$ due to exponential symmetry.",
+     "It becomes $-\\sinh(x)$ because it is an odd function.",
+     "It evaluates to zero for all real values of $x$."
+    ],
+    "answer_index": 2,
+    "bloom_level": "analyze",
+    "difficulty": "hard",
+    "explanation": "The hyperbolic sine function is an odd function, meaning that $\\sinh(-x) = -\\sinh(x)$ [5c422a3cc4fa:p8].",
+    "distractor_rationales": [
+     "Remaining unchanged describes an even function, which applies to hyperbolic cosine rather than hyperbolic sine.",
+     "Converting to hyperbolic cosine confuses the definitions of the separate hyperbolic components.",
+     "Evaluating to zero incorrectly assumes the function maps all negative inputs to zero."
+    ],
+    "citations": [
+     "5c422a3cc4fa:p7",
+     "5c422a3cc4fa:p8"
+    ]
+   },
+   "blueprint_item": {
+    "concept": "Even and Odd Properties of Hyperbolic Functions",
+    "slide_ids": [
+     "5c422a3cc4fa:p7",
+     "5c422a3cc4fa:p8"
+    ],
+    "bloom_level": "analyze",
+    "key_fact_quote": "sinh(−𝑥) = −sinh(𝑥) ( odd )",
+    "misconceptions": [
+     "Assuming hyperbolic sine is an even function like hyperbolic cosine",
+     "Believing that evaluating hyperbolic sine at a negative argument leaves the function unchanged without a negative sign",
+     "Thinking that odd hyperbolic functions return zero for all negative inputs"
+    ]
+   },
+   "group_slides": [
+    "5c422a3cc4fa:p3",
+    "5c422a3cc4fa:p4",
+    "5c422a3cc4fa:p5",
+    "5c422a3cc4fa:p6",
+    "5c422a3cc4fa:p7",
+    "5c422a3cc4fa:p8",
+    "5c422a3cc4fa:p9",
+    "5c422a3cc4fa:p10"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "What is the derivative of the hyperbolic tangent function with respect to x?",
+    "options": [
+     "\\text{csch}^2 x",
+     "\\text{sech } x \\tanh x",
+     "-\\text{sech}^2 x",
+     "\\text{sech}^2 x"
+    ],
+    "answer_index": 3,
+    "bloom_level": "apply",
+    "difficulty": "medium",
+    "explanation": "Using the quotient rule on $\\frac{\\sinh x}{\\cosh x}$, the numerator expands to $\\cosh^2 x - \\sinh^2 x$, which equals $1$, resulting in $\\frac{1}{\\cosh^2 x} = \\text{sech}^2 x$ [5c422a3cc4fa:p17].",
+    "distractor_rationales": [
+     "This is related to coth x, not tanh x [5c422a3cc4fa:p15].",
+     "This resembles the derivative of sech x rather than tanh x [5c422a3cc4fa:p15].",
+     "The negative sign is a confusion with the derivative of coth x [5c422a3cc4fa:p15]."
+    ],
+    "citations": [
+     "5c422a3cc4fa:p17"
+    ]
+   },
+   "blueprint_item": {
+    "concept": "Derivative of hyperbolic tangent function",
+    "slide_ids": [
+     "5c422a3cc4fa:p17"
+    ],
+    "bloom_level": "apply",
+    "key_fact_quote": "= cosh2 𝑥−sinh2 𝑥 cosh2 𝑥",
+    "misconceptions": [
+     "Thinking the derivative is sech x",
+     "Confusing the numerator of the quotient rule with an addition sign instead of subtraction",
+     "Forgetting the denominator squared term"
+    ]
+   },
+   "group_slides": [
+    "5c422a3cc4fa:p11",
+    "5c422a3cc4fa:p12",
+    "5c422a3cc4fa:p13",
+    "5c422a3cc4fa:p14",
+    "5c422a3cc4fa:p15",
+    "5c422a3cc4fa:p16",
+    "5c422a3cc4fa:p17",
+    "5c422a3cc4fa:p18"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "What is the result of differentiating the hyperbolic secant function $\\text{sech } x$?",
+    "options": [
+     "-\\text{csch } x \\coth x",
+     "\\text{sech}^2 x",
+     "-\\text{sech } x \\tanh x",
+     "\\text{sech } x \\tanh x"
+    ],
+    "answer_index": 2,
+    "bloom_level": "analyze",
+    "difficulty": "medium",
+    "explanation": "Expressing $\\text{sech } x$ as $\\frac{1}{\\cosh x}$ and applying the quotient rule yields $\\frac{0 - \\sinh x}{\\cosh^2 x}$, which simplifies to $-\\text{sech } x \\tanh x$ [5c422a3cc4fa:p18].",
+    "distractor_rationales": [
+     "This is the derivative of $\\text{csch } x$, not $\\text{sech } x$ [5c422a3cc4fa:p15].",
+     "This is the derivative of $\\text{tanh } x$, not $\\text{sech } x$ [5c422a3cc4fa:p15].",
+     "Omitting the negative sign is a common algebraic error during the quotient rule expansion [5c422a3cc4fa:p18]."
+    ],
+    "citations": [
+     "5c422a3cc4fa:p18"
+    ]
+   },
+   "blueprint_item": {
+    "concept": "Derivative of hyperbolic secant function",
+    "slide_ids": [
+     "5c422a3cc4fa:p18"
+    ],
+    "bloom_level": "analyze",
+    "key_fact_quote": "= −sech 𝑥tanh 𝑥",
+    "misconceptions": [
+     "Forgetting the negative sign in the derivative of sech x",
+     "Confusing the result with just tanh x",
+     "Including csch x instead of tanh x in the product"
+    ]
+   },
+   "group_slides": [
+    "5c422a3cc4fa:p11",
+    "5c422a3cc4fa:p12",
+    "5c422a3cc4fa:p13",
+    "5c422a3cc4fa:p14",
+    "5c422a3cc4fa:p15",
+    "5c422a3cc4fa:p16",
+    "5c422a3cc4fa:p17",
+    "5c422a3cc4fa:p18"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "What is the derivative of $\\sinh(3x)$ with respect to $x$?",
+    "options": [
+     "$\\cosh(3x)$",
+     "$3\\cosh(3x)$",
+     "$3\\sinh(3x)$",
+     "$-3\\cosh(3x)$"
+    ],
+    "answer_index": 1,
+    "bloom_level": "apply",
+    "difficulty": "medium",
+    "explanation": "According to the derivative rule for hyperbolic sine combined with the chain rule, $\\frac{d}{dx}\\sinh(u) = \\cosh(u) \\frac{du}{dx}$ [5c422a3cc4fa:p19]. For $u = 3x$, the inner derivative is $\\frac{du}{dx} = 3$, giving $3\\cosh(3x)$.",
+    "distractor_rationales": [
+     "Fails to apply the chain rule by omitting the derivative of the inner function $3x$.",
+     "Mistakenly leaves the function as sinh instead of changing it to cosh.",
+     "Incorrectly applies a negative sign, which is only present in certain co-function derivatives like coth or csch."
+    ],
+    "citations": [
+     "5c422a3cc4fa:p19"
+    ]
+   },
+   "blueprint_item": {
+    "concept": "Derivative of hyperbolic sine with chain rule",
+    "slide_ids": [
+     "5c422a3cc4fa:p19"
+    ],
+    "bloom_level": "apply",
+    "key_fact_quote": "cosh\nsinh\nd\ndu\nu\nu\ndx\ndx\n=\n2",
+    "misconceptions": [
+     "Confusing the derivative of sinh u with -cosh u (neglecting the sign rule of hyperbolic functions)",
+     "Forgetting to multiply by the inner derivative du/dx",
+     "Mixing up the derivative and getting sinh u instead of cosh u"
+    ]
+   },
+   "group_slides": [
+    "5c422a3cc4fa:p19",
+    "5c422a3cc4fa:p20",
+    "5c422a3cc4fa:p21",
+    "5c422a3cc4fa:p22",
+    "5c422a3cc4fa:p23",
+    "5c422a3cc4fa:p24",
+    "5c422a3cc4fa:p25",
+    "5c422a3cc4fa:p26"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "What is the range of the hyperbolic tangent function, $\\tanh(x)$?",
+    "options": [
+     "$(-1, 1)$",
+     "$(-\\infty, \\infty)$",
+     "$[1, \\infty)$",
+     "$[0, 1]$"
+    ],
+    "answer_index": 0,
+    "bloom_level": "understand",
+    "difficulty": "easy",
+    "explanation": "The range of $\\tanh(x)$ is given as $(-1, 1)$ [5c422a3cc4fa:p26], which is also supported by the horizontal asymptotes at $y = 1$ and $y = -1$ approached as $x$ tends to positive and negative infinity [5c422a3cc4fa:p25].",
+    "distractor_rationales": [
+     "This is the range of the hyperbolic sine function, $\\sinh(x)$ [5c422a3cc4fa:p24].",
+     "This is the range of the hyperbolic cosine function, $\\cosh(x)$ [5c422a3cc4fa:p23].",
+     "Incorrectly restricts the range to non-negative values, ignoring negative function outputs for $x < 0$ [5c422a3cc4fa:p25]."
+    ],
+    "citations": [
+     "5c422a3cc4fa:p25",
+     "5c422a3cc4fa:p26"
+    ]
+   },
+   "blueprint_item": {
+    "concept": "Range and limits of the hyperbolic tangent function",
+    "slide_ids": [
+     "5c422a3cc4fa:p25",
+     "5c422a3cc4fa:p26"
+    ],
+    "bloom_level": "understand",
+    "key_fact_quote": "Range = -\n1,1",
+    "misconceptions": [
+     "Believing the range of tanh(x) is the same as cosh(x) which is [1, infinity)",
+     "Thinking the range of tanh(x) is all real numbers R like sinh(x)",
+     "Assuming the limits as x approaches infinity are equal to zero"
+    ]
+   },
+   "group_slides": [
+    "5c422a3cc4fa:p19",
+    "5c422a3cc4fa:p20",
+    "5c422a3cc4fa:p21",
+    "5c422a3cc4fa:p22",
+    "5c422a3cc4fa:p23",
+    "5c422a3cc4fa:p24",
+    "5c422a3cc4fa:p25",
+    "5c422a3cc4fa:p26"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "What is the result of differentiating the term $y \\coth(3x)$ with respect to $x$ when performing implicit differentiation?",
+    "options": [
+     "$$y' \\coth(3x) - y \\csch^2(3x)$$",
+     "$$y' \\coth(3x) - 3y \\csch^2(3x)$$",
+     "$$3y' \\csch^2(3x) - y \\coth(3x)$$",
+     "$$y' \\coth(3x) + 3y \\csch^2(3x)$$"
+    ],
+    "answer_index": 1,
+    "bloom_level": "apply",
+    "difficulty": "medium",
+    "explanation": "Applying the product rule to $y \\coth(3x)$ gives $y' \\coth(3x) + y \\cdot (-3 \\csch^2(3x)) = y' \\coth(3x) - 3y \\csch^2(3x)$, incorporating the chain rule factor of 3 for the argument $3x$ [5c422a3cc4fa:p33].",
+    "distractor_rationales": [
+     "This option misses the chain rule factor of 3 from differentiating the inner argument $3x$.",
+     "This option incorrectly swaps the functions and omits the product rule treatment for $y$.",
+     "This option misses the negative sign associated with the derivative of the hyperbolic cotangent function."
+    ],
+    "citations": [
+     "5c422a3cc4fa:p33"
+    ]
+   },
+   "blueprint_item": {
+    "concept": "Derivatives of Hyperbolic Functions",
+    "slide_ids": [
+     "5c422a3cc4fa:p33"
+    ],
+    "bloom_level": "apply",
+    "key_fact_quote": "𝑦′ coth 3𝑥+ 𝑦−3 csch2 3𝑥= 4 + 6𝑦5𝑦′",
+    "misconceptions": [
+     "Confusing the derivative of coth(3x) with csch(3x) instead of -3 csch^2(3x)",
+     "Forgetting to apply the chain rule factor of 3 to the argument inside the hyperbolic function",
+     "Incorrectly applying the product rule by multiplying y by the derivative of coth(3x) without keeping y"
+    ]
+   },
+   "group_slides": [
+    "5c422a3cc4fa:p27",
+    "5c422a3cc4fa:p28",
+    "5c422a3cc4fa:p29",
+    "5c422a3cc4fa:p32",
+    "5c422a3cc4fa:p33"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  }
+ ],
+ "parts": [
+  {
+   "slides": [
+    "5c422a3cc4fa:p3",
+    "5c422a3cc4fa:p4",
+    "5c422a3cc4fa:p5",
+    "5c422a3cc4fa:p6",
+    "5c422a3cc4fa:p7",
+    "5c422a3cc4fa:p8",
+    "5c422a3cc4fa:p9",
+    "5c422a3cc4fa:p10"
+   ],
+   "requested": 3,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 7.097425099998873,
+    "usage": {
+     "promptTokenCount": 4078,
+     "candidatesTokenCount": 1461,
+     "totalTokenCount": 5539,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 4078
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": false
+   },
+   "format_repair": {
+    "task": "R0",
+    "ok": true,
+    "error": null,
+    "seconds": 35.9373814999999,
+    "usage": {
+     "promptTokenCount": 5250,
+     "candidatesTokenCount": 1525,
+     "totalTokenCount": 6775,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 5250
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "repair_notes": [
+     {
+      "finding": "Blueprint item 1: key_fact_quote not found word for word",
+      "action": "fixed",
+      "reason": "Updated the key_fact_quote to match the exact string from the slide text on slide 3."
+     }
+    ]
+   },
+   "notes": "All 3 questions were successfully generated and grounded strictly in the provided lecture evidence."
+  },
+  {
+   "slides": [
+    "5c422a3cc4fa:p11",
+    "5c422a3cc4fa:p12",
+    "5c422a3cc4fa:p13",
+    "5c422a3cc4fa:p14",
+    "5c422a3cc4fa:p15",
+    "5c422a3cc4fa:p16",
+    "5c422a3cc4fa:p17",
+    "5c422a3cc4fa:p18"
+   ],
+   "requested": 2,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 3.3323958000000857,
+    "usage": {
+     "promptTokenCount": 3647,
+     "candidatesTokenCount": 1047,
+     "totalTokenCount": 4694,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 3647
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": false
+   },
+   "format_repair": {
+    "task": "R0",
+    "ok": true,
+    "error": null,
+    "seconds": 3.2626528999990114,
+    "usage": {
+     "promptTokenCount": 4452,
+     "candidatesTokenCount": 1137,
+     "totalTokenCount": 5589,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 4452
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "repair_notes": [
+     {
+      "finding": "Question 1: Needs one distractor rationale per wrong option",
+      "action": "fixed",
+      "reason": "Aligned the list of distractor rationales to match the exact number of incorrect options."
+     },
+     {
+      "finding": "Question 2: Needs one distractor rationale per wrong option",
+      "action": "fixed",
+      "reason": "Aligned the list of distractor rationales to match the exact number of incorrect options."
+     }
+    ]
+   },
+   "notes": "The slides provided were fully sufficient to create two distinct and robust questions covering the proofs of derivatives of hyperbolic functions."
+  },
+  {
+   "slides": [
+    "5c422a3cc4fa:p19",
+    "5c422a3cc4fa:p20",
+    "5c422a3cc4fa:p21",
+    "5c422a3cc4fa:p22",
+    "5c422a3cc4fa:p23",
+    "5c422a3cc4fa:p24",
+    "5c422a3cc4fa:p25",
+    "5c422a3cc4fa:p26"
+   ],
+   "requested": 2,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 3.463564399999086,
+    "usage": {
+     "promptTokenCount": 4377,
+     "candidatesTokenCount": 1099,
+     "totalTokenCount": 5476,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 4377
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": false
+   },
+   "format_repair": {
+    "task": "R0",
+    "ok": true,
+    "error": null,
+    "seconds": 3.707396099998732,
+    "usage": {
+     "promptTokenCount": 5389,
+     "candidatesTokenCount": 1295,
+     "totalTokenCount": 6684,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 5389
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "repair_notes": [
+     {
+      "finding": "Question 1: Needs one distractor rationale per wrong option",
+      "action": "fixed",
+      "reason": "Aligned distractor_rationales list length to match the three incorrect options."
+     },
+     {
+      "finding": "Question 2: Needs one distractor rationale per wrong option",
+      "action": "fixed",
+      "reason": "Aligned distractor_rationales list length to match the three incorrect options."
+     },
+     {
+      "finding": "Blueprint item 1: key_fact_quote not found word for word",
+      "action": "fixed",
+      "reason": "Replaced key_fact_quote with exact text segment extracted directly from slide text."
+     },
+     {
+      "finding": "Blueprint item 2: key_fact_quote not found word for word",
+      "action": "fixed",
+      "reason": "Replaced key_fact_quote with exact text segment extracted directly from slide text."
+     }
+    ]
+   },
+   "notes": "All requested items were successfully generated and grounded in the provided lecture evidence."
+  },
+  {
+   "slides": [
+    "5c422a3cc4fa:p27",
+    "5c422a3cc4fa:p28",
+    "5c422a3cc4fa:p29",
+    "5c422a3cc4fa:p32",
+    "5c422a3cc4fa:p33"
+   ],
+   "requested": 1,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 2.672777699999642,
+    "usage": {
+     "promptTokenCount": 3020,
+     "candidatesTokenCount": 661,
+     "totalTokenCount": 3681,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 3020
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": false
+   },
+   "format_repair": {
+    "task": "R0",
+    "ok": true,
+    "error": null,
+    "seconds": 2.809041900000011,
+    "usage": {
+     "promptTokenCount": 3468,
+     "candidatesTokenCount": 708,
+     "totalTokenCount": 4176,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 3468
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "repair_notes": [
+     {
+      "finding": "Question 1: Needs one distractor rationale per wrong option",
+      "action": "fixed",
+      "reason": "Adjusted the distractor rationales array so that there is exactly one rationale for each of the three incorrect answer choices."
+     }
+    ]
+   },
+   "notes": "The provided slides cover hyperbolic function definitions, identities, graphs, and derivatives. One multiple-choice question was generated focusing on applying differentiation rules to hyperbolic functions."
+  }
+ ]
+}

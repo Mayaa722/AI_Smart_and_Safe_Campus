@@ -1,0 +1,58 @@
+{
+ "fb3bf8400376:p1|55b81306156b151f879c04b56955d4e0ae31a76a5ff3d26998f629a73c210448|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "fb3bf8400376:p1",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "table",
+    "informative": true
+   }
+  ],
+  "description": "The slide contains lecture notes on microeconomics titled 'Lecture 3: Supply, Demand and Market Equilibrium'. It outlines three main sections: 1. The Law of Demand, covering demand shifters, substitutes, complements, normal and inferior goods; 2. The Law of Supply, covering supply shifters; and 3. Demand and Supply Schedule for the Tomato Market, featuring an informative table detailing price in EGP/kg, quantity demanded (Qd), quantity supplied (Qs), and the resulting market situation (shortage, equilibrium, or surplus) across five price points.",
+  "transcription": "",
+  "tables": [
+   {
+    "caption": "Demand and Supply Schedule (Tomato Market)",
+    "markdown": "| Price (EGP/kg) | Quantity demanded (Qd) | Quantity supplied (Qs) | Market situation |\n| --- | --- | --- | --- |\n| 10 | 80 | 40 | Shortage of 40 |\n| 15 | 70 | 50 | Shortage of 20 |\n| 20 | 60 | 60 | Equilibrium |\n| 25 | 50 | 70 | Surplus of 20 |\n| 30 | 40 | 80 | Surplus of 40 |"
+   }
+  ],
+  "search_terms": [
+   "Law of Demand",
+   "Law of Supply",
+   "Demand and Supply Schedule",
+   "Tomato Market",
+   "Market Equilibrium",
+   "Demand shifters",
+   "Supply shifters",
+   "Shortage and Surplus",
+   "ECO 101 Principles of Microeconomics"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "fb3bf8400376:p2|5f775c40ded82df988cbd465690f4153034362bb8d15133fe8f85a004a93bba5|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "fb3bf8400376:p2",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "plot",
+    "informative": true
+   }
+  ],
+  "description": "The slide contains a market equilibrium and price controls plot titled Figure 1. Market for tomatoes in a local market. The vertical axis shows Price (EGP per kg) ranging from 0 to 40, and the horizontal axis shows Quantity (thousand kg per week) ranging from 0 to 100. A downward-sloping green demand curve (Demand: Qd = 100 - 2P) and an upward-sloping brown supply curve (Supply: Qs = 20 + 2P) intersect at equilibrium (Q=60, P=20). A dashed grey horizontal line indicates a Price ceiling P = 15 below the equilibrium price. Text notes and bullet points explain equilibrium finding, price controls, price elasticity of demand, and key reminders including a quiz date.",
+  "transcription": "Figure 1. Market for tomatoes in a local market\nDemand: Qd = 100 - 2P\nSupply: Qs = 20 + 2P\nEquilibrium (Q=60, P=20)\nPrice ceiling P = 15",
+  "tables": [],
+  "search_terms": [
+   "Market for tomatoes",
+   "Finding the Equilibrium",
+   "Price Controls",
+   "Price Elasticity of Demand",
+   "Market equilibrium plot",
+   "Price ceiling"
+  ],
+  "text_conflicts": [
+   "Extracted text omits the figure title and the plot labels entirely, which are visible in the image."
+  ],
+  "unreadable": []
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "doc_id": "cd1b9547b7bf",
+ "sha256": "cd1b9547b7bf7d571e220f04b66577cc10fa3a4ed9fc6f7ad7b998baadee8ae8",
+ "name": "MLOps_Test_Document.pdf",
+ "type": "pdf",
+ "page_count": 2,
+ "has_images": true,
+ "warnings": [],
+ "pages": [
+  {
+   "page": 1,
+   "source_id": "cd1b9547b7bf:p1",
+   "doc_id": "cd1b9547b7bf",
+   "title": "MLOps Handbook: From Notebook to Production",
+   "text": "Nilewave Analytics - Internal MLOps Handbook v2.3 (sample test document)\nPage 1 of 2\nMLOps Handbook: From Notebook to Production\nNilewave Analytics · Platform Engineering Team · Version 2.3 · Published 14 October 2026\n1. What Is MLOps?\nMLOps (Machine Learning Operations) is the set of practices that combines machine learning,\nDevOps, and data engineering to deploy and maintain ML models in production reliably and\nefficiently. At Nilewave Analytics, the MLOps program was launched in March 2024 after an internal\naudit found that only 3 out of 11 trained models had ever reached production. Since adopting the\npractices in this handbook, the average time from a finished experiment to a production deployment\ndropped from 42 days to 6 days.\n2. Core Principles\n•\nReproducibility: every model must be rebuildable from versioned code, data, and configuration.\n•\nAutomation: training, testing, and deployment run through CI/CD pipelines, not by hand.\n•\nMonitoring: deployed models are watched for data drift, latency, and accuracy decay.\n•\nCollaboration: data scientists and engineers share one model registry and one review process.\n3. The Model Lifecycle\nThe Nilewave lifecycle has five stages: Data Preparation, Experimentation, Validation,\nDeployment, and Monitoring. A model may only move from Validation to Deployment after it passes\nthe quality gate: accuracy at least 2 percentage points above the current production model, p95\nlatency under 250 ms, and a fairness check showing no subgroup error rate more than 1.5 times the\noverall error rate. Approval requires sign-off from two reviewers, one of whom must be from the\nPlatform Engineering team.\n4. Standard Tool Stack\nPurpose\nTool\nNotes\nCode versioning\nGit + GitHub\nTrunk-based development, protected main branch\nData versioning\nDVC\nRemote storage on an S3-compatible bucket\nExperiment tracking\nMLflow\nEvery run logs params, metrics and artifacts\nModel registry\nMLflow Model Registry\nStages: Staging, Production, Archived\nPipelines / CI-CD\nGitHub Actions\nTraining job triggered on merge to main\nServing\nFastAPI in Docker\nDeployed on Kubernetes, min 2 replicas\nMonitoring\nPrometheus + Grafana\nDrift report generated with Evidently\nLocal LLM inference\nOllama\nUsed for internal RAG prototypes",
+   "tables": [
+    "|Purpose|Tool|Notes|\n|---|---|---|\n|Code versioning|Git + GitHub|Trunk-based development, protected main branch|\n|Data versioning|DVC|Remote storage on an S3-compatible bucket|\n|Experiment tracking|MLflow|Every run logs params, metrics and artifacts|\n|Model registry|MLflow Model Registry|Stages: Staging, Production, Archived|\n|Pipelines / CI-CD|GitHub Actions|Training job triggered on merge to main|\n|Serving|FastAPI in Docker|Deployed on Kubernetes, min 2 replicas|\n|Monitoring|Prometheus + Grafana|Drift report generated with Evidently|\n|Local LLM inference|Ollama|Used for internal RAG prototypes|"
+   ],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\cd1b9547b7bf\\pages\\p0001.png",
+   "has_images": false,
+   "n_drawings": 23,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "MLOps Handbook: From Notebook to Production",
+   "description": {
+    "slide_id": "cd1b9547b7bf:p1",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "table",
+      "informative": true
+     }
+    ],
+    "description": "The slide presents an internal MLOps handbook titled 'From Notebook to Production' for Nilewave Analytics. It covers four main sections: what MLOps is, core principles (reproducibility, automation, monitoring, collaboration), the model lifecycle stages with quality gate criteria, and a standard tool stack detailing purpose, tools, and notes in a structured table.",
+    "transcription": "",
+    "tables": [
+     {
+      "caption": "4. Standard Tool Stack",
+      "markdown": "| Purpose | Tool | Notes |\n| --- | --- | --- |\n| Code versioning | Git + GitHub | Trunk-based development, protected main branch |\n| Data versioning | DVC | Remote storage on an S3-compatible bucket |\n| Experiment tracking | MLflow | Every run logs params, metrics and artifacts |\n| Model registry | MLflow Model Registry | Stages: Staging, Production, Archived |\n| Pipelines / CI-CD | GitHub Actions | Training job triggered on merge to main |\n| Serving | FastAPI in Docker | Deployed on Kubernetes, min 2 replicas |\n| Monitoring | Prometheus + Grafana | Drift report generated with Evidently |\n| Local LLM inference | Ollama | Used for internal RAG prototypes |"
+     }
+    ],
+    "search_terms": [
+     "MLOps Handbook",
+     "What Is MLOps",
+     "Core Principles",
+     "The Model Lifecycle",
+     "Standard Tool Stack",
+     "Nilewave Analytics",
+     "MLflow",
+     "GitHub Actions",
+     "DVC",
+     "Prometheus + Grafana"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 2,
+   "source_id": "cd1b9547b7bf:p2",
+   "doc_id": "cd1b9547b7bf",
+   "title": "5. Monitoring and Drift Detection 6. Retraining Policy 7. Case Study: Invoice Classifier",
+   "text": "Nilewave Analytics - Internal MLOps Handbook v2.3 (sample test document)\nPage 2 of 2\n5. Monitoring and Drift Detection\nProduction models are monitored on three signals. Data drift is measured weekly with the Population\nStability Index (PSI); a PSI above 0.2 on any top-10 feature raises a warning, and above 0.25 triggers\nan automatic retraining job. Performance decay is tracked against labelled feedback; if accuracy\nfalls more than 5% below the value recorded at deployment, the on-call engineer is paged.\nOperational health covers latency, error rate, and memory; the service-level objective is 99.5%\navailability per calendar month.\n6. Retraining Policy\n•\nScheduled retraining runs on the first Sunday of every month at 02:00 Cairo time.\n•\nDrift-triggered retraining can run at most twice per week to avoid unstable model churn.\n•\nEach retrained model is first deployed as a shadow model for 72 hours, receiving copies of live\ntraffic without affecting users.\n•\nAfter the shadow period, a canary release sends 10% of traffic to the new model for 24 hours\nbefore full rollout.\n•\nRollback to the previous registry version must be possible within 15 minutes.\n7. Case Study: Invoice Classifier\nThe Invoice Classifier sorts incoming supplier PDFs into 14 categories. Version 1 was a TF-IDF plus\nLinear SVM model with 87.4% accuracy. Version 2 replaced it with a fine-tuned DistilBERT model\nreaching 93.1% accuracy, but raised p95 latency from 40 ms to 180 ms, which still passed the 250\nms gate. In June 2026 a new supplier changed its invoice layout, pushing PSI to 0.31; the pipeline\nretrained automatically and accuracy recovered from 84.0% to 92.6% within four days. The project\nowner is Dr. Salma Fawzy, and the model currently serves about 18,000 documents per day.\n8. Common Pitfalls\n•\nTraining-serving skew: preprocessing code differs between training and inference. Fix: share one\nfeature module.\n•\nUntracked data: a model cannot be reproduced because the training snapshot was overwritten.\nFix: version data with DVC.\n•\nSilent failures: the API returns 200 OK while predictions are wrong. Fix: monitor prediction\ndistributions, not just uptime.\n•\nNotebook-only code: logic lives in .ipynb files that CI cannot test. Fix: move it into a Python\npackage with unit tests.\n9. Glossary\nPSI - Population Stability Index, a drift score comparing two distributions. Shadow deployment -\nrunning a new model on live inputs without serving its outputs. Canary release - gradually routing a\nsmall share of traffic to a new version. Model registry - a central store of model versions and their\nlifecycle stage. RAG - Retrieval-Augmented Generation, where an LLM answers using retrieved\ndocument chunks.",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\cd1b9547b7bf\\pages\\p0002.png",
+   "has_images": false,
+   "n_drawings": 0,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "5. Monitoring and Drift Detection 6. Retraining Policy 7. Case Study: Invoice Classifier"
+  }
+ ],
+ "undescribed": []
+}

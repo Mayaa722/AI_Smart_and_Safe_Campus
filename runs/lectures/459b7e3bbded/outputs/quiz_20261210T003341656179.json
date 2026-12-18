@@ -1,0 +1,653 @@
+{
+ "quiz_id": "a0f14918103a",
+ "feature": "quiz",
+ "version": "A",
+ "model": "gemini-3.5-flash-lite",
+ "topic": null,
+ "requested": 8,
+ "questions": [
+  {
+   "stem": "Which network type is defined as city-scale in computer network terminology?",
+   "options": [
+    "Local Area Network",
+    "Wide Area Network",
+    "Wireless Personal Area Network",
+    "Metropolitan Area Network"
+   ],
+   "answer_index": 3,
+   "bloom_level": "remember",
+   "difficulty": "easy",
+   "explanation": "A Metropolitan Area Network (MAN) is defined in the lecture as being city-scale [459b7e3bbded:p3].",
+   "distractor_rationales": [
+    "A Local Area Network is defined as laboratory or office-scale [459b7e3bbded:p3].",
+    "A Wide Area Network is defined as world-wide, such as the Internet [459b7e3bbded:p3].",
+    "A Wireless Personal Area Network corresponds to Bluetooth technology [459b7e3bbded:p3]."
+   ],
+   "citations": [
+    "459b7e3bbded:p3"
+   ]
+  },
+  {
+   "stem": "What is the primary role of the client in a client-server model?",
+   "options": [
+    "It serves as an active component that initiates communication.",
+    "It operates strictly at the physical layer of the protocol stack.",
+    "It acts as a passive component that listens and responds to requests.",
+    "It functions as an intermediate network node containing only the bottom three layers."
+   ],
+   "answer_index": 0,
+   "bloom_level": "understand",
+   "difficulty": "medium",
+   "explanation": "The client in a client-server model is described as active because it initiates communication [459b7e3bbded:p15].",
+   "distractor_rationales": [
+    "The lecture does not restrict clients to operating strictly at the physical layer [459b7e3bbded:p17].",
+    "Acting as a passive component that listens and responds defines the server, not the client [459b7e3bbded:p15].",
+    "Intermediate network nodes containing the bottom three layers are part of the communication network architecture, not the definition of a client [459b7e3bbded:p17]."
+   ],
+   "citations": [
+    "459b7e3bbded:p15",
+    "459b7e3bbded:p17"
+   ]
+  },
+  {
+   "stem": "Which digital modulation technique is characterized by being very simple and having low bandwidth requirements, while also being very susceptible to interference?",
+   "options": [
+    "Frequency Shift Keying",
+    "Phase Shift Keying",
+    "Amplitude Shift Keying",
+    "Code Division Multiple Access"
+   ],
+   "answer_index": 2,
+   "bloom_level": "understand",
+   "difficulty": "easy",
+   "explanation": "Amplitude Shift Keying (ASK) is described as very simple, having low bandwidth requirements, and being very susceptible to interference [459b7e3bbded:p27].",
+   "distractor_rationales": [
+    "Frequency Shift Keying needs a larger bandwidth rather than being noted for low bandwidth requirements [459b7e3bbded:p27].",
+    "Phase Shift Keying is more complex and robust against interference rather than simple and susceptible [459b7e3bbded:p27].",
+    "Code Division Multiple Access is a multiple access technique rather than a digital modulation scheme [459b7e3bbded:p28]."
+   ],
+   "citations": [
+    "459b7e3bbded:p27"
+   ]
+  },
+  {
+   "stem": "What are the primary characteristics of high frequencies in mobile communication?",
+   "options": [
+    "They travel long distances and can penetrate water for submarine communication.",
+    "They easily diffract around edges and pass through obstacles using shadowing.",
+    "They offer low data rates and follow the Earth’s surface.",
+    "They offer high data rates and travel in straight lines that cannot penetrate objects."
+   ],
+   "answer_index": 3,
+   "bloom_level": "understand",
+   "difficulty": "medium",
+   "explanation": "High frequencies provide high data rates, travel in short distances, move in straight lines, and cannot penetrate objects, which is known as Line of Sight [459b7e3bbded:p23].",
+   "distractor_rationales": [
+    "Traveling long distances and penetrating water describes low frequencies [459b7e3bbded:p23].",
+    "High frequencies cannot penetrate objects and require Line of Sight, rather than easily passing through obstacles [459b7e3bbded:p23].",
+    "Offering low data rates and following the Earth's surface describes low frequencies, not high frequencies [459b7e3bbded:p23]."
+   ],
+   "citations": [
+    "459b7e3bbded:p23"
+   ]
+  },
+  {
+   "stem": "Which MAC protocol component involves a transmitter sending a request-to-send (RTS) frame and a receiver replying with a clear-to-send (CTS) frame to reserve the channel?",
+   "options": [
+    "Carrier Sense",
+    "Multiple Access",
+    "Channel Reservations",
+    "Collision Detection"
+   ],
+   "answer_index": 2,
+   "bloom_level": "understand",
+   "difficulty": "easy",
+   "explanation": "In the Wi-Fi (802.11) CSMA/CA protocol, channel reservations are performed when the transmitter sends an RTS and the receiver replies with a CTS so that other nodes hearing them stay quiet [459b7e3bbded:p33].",
+   "distractor_rationales": [
+    "Carrier Sense refers to listening to the carrier to check if anyone is talking, not exchanging explicit RTS and CTS frames for reservation [459b7e3bbded:p31, 459b7e3bbded:p33].",
+    "Multiple Access describes sharing the medium among multiple nodes rather than the specific reservation mechanism of RTS and CTS [459b7e3bbded:p30, 459b7e3bbded:p33].",
+    "Collision Detection is used in Ethernet CSMA/CD where nodes listen while transmitting, rather than reserving channels with RTS and CTS [459b7e3bbded:p30, 459b7e3bbded:p33]."
+   ],
+   "citations": [
+    "459b7e3bbded:p33"
+   ]
+  },
+  {
+   "stem": "What does the CIDR notation suffix in an IP address like 192.168.1.10/24 specify?",
+   "options": [
+    "The decimal value of the last octet in the subnet mask",
+    "The number of bits allocated to the network portion",
+    "The specific routing table row number for the next hop",
+    "The total number of host addresses available on the network"
+   ],
+   "answer_index": 1,
+   "bloom_level": "apply",
+   "difficulty": "medium",
+   "explanation": "CIDR notation uses a forward slash followed by a number to indicate the number of bits dedicated to the network portion, such as 24 bits in the example 192.168.1.10/24 [459b7e3bbded:p35].",
+   "distractor_rationales": [
+    "The suffix represents the prefix bit count rather than the decimal value of the last octet in the subnet mask [459b7e3bbded:p35].",
+    "Routing table row numbers and next hops are determined by router lookups rather than the CIDR prefix length itself [459b7e3bbded:p38].",
+    "The suffix specifies bit length rather than counting the total usable host addresses directly [459b7e3bbded:p35]."
+   ],
+   "citations": [
+    "459b7e3bbded:p35"
+   ]
+  },
+  {
+   "stem": "Which of the following transport layer protocols ensures reliable delivery using acknowledgment packets and in-order packet delivery through sequence numbers?",
+   "options": [
+    "Transmission Control Protocol (TCP)",
+    "Internet Protocol (IP)",
+    "User Datagram Protocol (UDP)",
+    "Hypertext Transfer Protocol (HTTP)"
+   ],
+   "answer_index": 0,
+   "bloom_level": "understand",
+   "difficulty": "easy",
+   "explanation": "TCP (Transmission Control Protocol) is a reliable protocol that provides in-order delivery of packets using sequence numbers and reliable delivery using acknowledgment (ACK) packets [459b7e3bbded:p45].",
+   "distractor_rationales": [
+    "IP operates at the network layer rather than the transport layer for this specific reliable delivery feature.",
+    "UDP is explicitly described as unreliable, where packets can get lost or arrive out of order [459b7e3bbded:p39].",
+    "HTTP is an application layer protocol, not a transport layer protocol [459b7e3bbded:p47, p48]."
+   ],
+   "citations": [
+    "459b7e3bbded:p45"
+   ]
+  },
+  {
+   "stem": "During a UDP port scan, what response from a server indicates to an attacker that a specific port is open?",
+   "options": [
+    "A \"Destination Unreachable\" message",
+    "No response",
+    "An acknowledgment (ACK) packet",
+    "A TCP SYN-ACK packet"
+   ],
+   "answer_index": 1,
+   "bloom_level": "apply",
+   "difficulty": "medium",
+   "explanation": "In a UDP port scan, if there is no response from the server, the port is open and the hacker can exploit the vulnerable port [459b7e3bbded:p43].",
+   "distractor_rationales": [
+    "A \"Destination Unreachable\" message indicates to the attacker that the port is closed and they must move on to another port [459b7e3bbded:p43].",
+    "Acknowledgment packets are used by TCP for reliable delivery rather than indicating open ports in a UDP port scan [459b7e3bbded:p45].",
+    "A TCP SYN-ACK packet is part of the TCP handshake process, not a response indicating an open port during a UDP scan [459b7e3bbded:p44]."
+   ],
+   "citations": [
+    "459b7e3bbded:p43"
+   ]
+  }
+ ],
+ "item_status": [
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked"
+ ],
+ "withheld": [],
+ "items": [
+  {
+   "question": {
+    "stem": "Which network type is defined as city-scale in computer network terminology?",
+    "options": [
+     "Local Area Network",
+     "Wide Area Network",
+     "Wireless Personal Area Network",
+     "Metropolitan Area Network"
+    ],
+    "answer_index": 3,
+    "bloom_level": "remember",
+    "difficulty": "easy",
+    "explanation": "A Metropolitan Area Network (MAN) is defined in the lecture as being city-scale [459b7e3bbded:p3].",
+    "distractor_rationales": [
+     "A Local Area Network is defined as laboratory or office-scale [459b7e3bbded:p3].",
+     "A Wide Area Network is defined as world-wide, such as the Internet [459b7e3bbded:p3].",
+     "A Wireless Personal Area Network corresponds to Bluetooth technology [459b7e3bbded:p3]."
+    ],
+    "citations": [
+     "459b7e3bbded:p3"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "459b7e3bbded:p3",
+    "459b7e3bbded:p4",
+    "459b7e3bbded:p5",
+    "459b7e3bbded:p6",
+    "459b7e3bbded:p7",
+    "459b7e3bbded:p8",
+    "459b7e3bbded:p9",
+    "459b7e3bbded:p10",
+    "459b7e3bbded:p11",
+    "459b7e3bbded:p13",
+    "459b7e3bbded:p14",
+    "459b7e3bbded:p15",
+    "459b7e3bbded:p16",
+    "459b7e3bbded:p17",
+    "459b7e3bbded:p18",
+    "459b7e3bbded:p19"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "What is the primary role of the client in a client-server model?",
+    "options": [
+     "It serves as an active component that initiates communication.",
+     "It operates strictly at the physical layer of the protocol stack.",
+     "It acts as a passive component that listens and responds to requests.",
+     "It functions as an intermediate network node containing only the bottom three layers."
+    ],
+    "answer_index": 0,
+    "bloom_level": "understand",
+    "difficulty": "medium",
+    "explanation": "The client in a client-server model is described as active because it initiates communication [459b7e3bbded:p15].",
+    "distractor_rationales": [
+     "The lecture does not restrict clients to operating strictly at the physical layer [459b7e3bbded:p17].",
+     "Acting as a passive component that listens and responds defines the server, not the client [459b7e3bbded:p15].",
+     "Intermediate network nodes containing the bottom three layers are part of the communication network architecture, not the definition of a client [459b7e3bbded:p17]."
+    ],
+    "citations": [
+     "459b7e3bbded:p15",
+     "459b7e3bbded:p17"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "459b7e3bbded:p3",
+    "459b7e3bbded:p4",
+    "459b7e3bbded:p5",
+    "459b7e3bbded:p6",
+    "459b7e3bbded:p7",
+    "459b7e3bbded:p8",
+    "459b7e3bbded:p9",
+    "459b7e3bbded:p10",
+    "459b7e3bbded:p11",
+    "459b7e3bbded:p13",
+    "459b7e3bbded:p14",
+    "459b7e3bbded:p15",
+    "459b7e3bbded:p16",
+    "459b7e3bbded:p17",
+    "459b7e3bbded:p18",
+    "459b7e3bbded:p19"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "Which digital modulation technique is characterized by being very simple and having low bandwidth requirements, while also being very susceptible to interference?",
+    "options": [
+     "Frequency Shift Keying",
+     "Phase Shift Keying",
+     "Amplitude Shift Keying",
+     "Code Division Multiple Access"
+    ],
+    "answer_index": 2,
+    "bloom_level": "understand",
+    "difficulty": "easy",
+    "explanation": "Amplitude Shift Keying (ASK) is described as very simple, having low bandwidth requirements, and being very susceptible to interference [459b7e3bbded:p27].",
+    "distractor_rationales": [
+     "Frequency Shift Keying needs a larger bandwidth rather than being noted for low bandwidth requirements [459b7e3bbded:p27].",
+     "Phase Shift Keying is more complex and robust against interference rather than simple and susceptible [459b7e3bbded:p27].",
+     "Code Division Multiple Access is a multiple access technique rather than a digital modulation scheme [459b7e3bbded:p28]."
+    ],
+    "citations": [
+     "459b7e3bbded:p27"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "459b7e3bbded:p20",
+    "459b7e3bbded:p21",
+    "459b7e3bbded:p22",
+    "459b7e3bbded:p23",
+    "459b7e3bbded:p24",
+    "459b7e3bbded:p26",
+    "459b7e3bbded:p27",
+    "459b7e3bbded:p28",
+    "459b7e3bbded:p29"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "What are the primary characteristics of high frequencies in mobile communication?",
+    "options": [
+     "They travel long distances and can penetrate water for submarine communication.",
+     "They easily diffract around edges and pass through obstacles using shadowing.",
+     "They offer low data rates and follow the Earth’s surface.",
+     "They offer high data rates and travel in straight lines that cannot penetrate objects."
+    ],
+    "answer_index": 3,
+    "bloom_level": "understand",
+    "difficulty": "medium",
+    "explanation": "High frequencies provide high data rates, travel in short distances, move in straight lines, and cannot penetrate objects, which is known as Line of Sight [459b7e3bbded:p23].",
+    "distractor_rationales": [
+     "Traveling long distances and penetrating water describes low frequencies [459b7e3bbded:p23].",
+     "High frequencies cannot penetrate objects and require Line of Sight, rather than easily passing through obstacles [459b7e3bbded:p23].",
+     "Offering low data rates and following the Earth's surface describes low frequencies, not high frequencies [459b7e3bbded:p23]."
+    ],
+    "citations": [
+     "459b7e3bbded:p23"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "459b7e3bbded:p20",
+    "459b7e3bbded:p21",
+    "459b7e3bbded:p22",
+    "459b7e3bbded:p23",
+    "459b7e3bbded:p24",
+    "459b7e3bbded:p26",
+    "459b7e3bbded:p27",
+    "459b7e3bbded:p28",
+    "459b7e3bbded:p29"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "Which MAC protocol component involves a transmitter sending a request-to-send (RTS) frame and a receiver replying with a clear-to-send (CTS) frame to reserve the channel?",
+    "options": [
+     "Carrier Sense",
+     "Multiple Access",
+     "Channel Reservations",
+     "Collision Detection"
+    ],
+    "answer_index": 2,
+    "bloom_level": "understand",
+    "difficulty": "easy",
+    "explanation": "In the Wi-Fi (802.11) CSMA/CA protocol, channel reservations are performed when the transmitter sends an RTS and the receiver replies with a CTS so that other nodes hearing them stay quiet [459b7e3bbded:p33].",
+    "distractor_rationales": [
+     "Carrier Sense refers to listening to the carrier to check if anyone is talking, not exchanging explicit RTS and CTS frames for reservation [459b7e3bbded:p31, 459b7e3bbded:p33].",
+     "Multiple Access describes sharing the medium among multiple nodes rather than the specific reservation mechanism of RTS and CTS [459b7e3bbded:p30, 459b7e3bbded:p33].",
+     "Collision Detection is used in Ethernet CSMA/CD where nodes listen while transmitting, rather than reserving channels with RTS and CTS [459b7e3bbded:p30, 459b7e3bbded:p33]."
+    ],
+    "citations": [
+     "459b7e3bbded:p33"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "459b7e3bbded:p30",
+    "459b7e3bbded:p31",
+    "459b7e3bbded:p32",
+    "459b7e3bbded:p33",
+    "459b7e3bbded:p34",
+    "459b7e3bbded:p35",
+    "459b7e3bbded:p36",
+    "459b7e3bbded:p37",
+    "459b7e3bbded:p38"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "What does the CIDR notation suffix in an IP address like 192.168.1.10/24 specify?",
+    "options": [
+     "The decimal value of the last octet in the subnet mask",
+     "The number of bits allocated to the network portion",
+     "The specific routing table row number for the next hop",
+     "The total number of host addresses available on the network"
+    ],
+    "answer_index": 1,
+    "bloom_level": "apply",
+    "difficulty": "medium",
+    "explanation": "CIDR notation uses a forward slash followed by a number to indicate the number of bits dedicated to the network portion, such as 24 bits in the example 192.168.1.10/24 [459b7e3bbded:p35].",
+    "distractor_rationales": [
+     "The suffix represents the prefix bit count rather than the decimal value of the last octet in the subnet mask [459b7e3bbded:p35].",
+     "Routing table row numbers and next hops are determined by router lookups rather than the CIDR prefix length itself [459b7e3bbded:p38].",
+     "The suffix specifies bit length rather than counting the total usable host addresses directly [459b7e3bbded:p35]."
+    ],
+    "citations": [
+     "459b7e3bbded:p35"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "459b7e3bbded:p30",
+    "459b7e3bbded:p31",
+    "459b7e3bbded:p32",
+    "459b7e3bbded:p33",
+    "459b7e3bbded:p34",
+    "459b7e3bbded:p35",
+    "459b7e3bbded:p36",
+    "459b7e3bbded:p37",
+    "459b7e3bbded:p38"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "Which of the following transport layer protocols ensures reliable delivery using acknowledgment packets and in-order packet delivery through sequence numbers?",
+    "options": [
+     "Transmission Control Protocol (TCP)",
+     "Internet Protocol (IP)",
+     "User Datagram Protocol (UDP)",
+     "Hypertext Transfer Protocol (HTTP)"
+    ],
+    "answer_index": 0,
+    "bloom_level": "understand",
+    "difficulty": "easy",
+    "explanation": "TCP (Transmission Control Protocol) is a reliable protocol that provides in-order delivery of packets using sequence numbers and reliable delivery using acknowledgment (ACK) packets [459b7e3bbded:p45].",
+    "distractor_rationales": [
+     "IP operates at the network layer rather than the transport layer for this specific reliable delivery feature.",
+     "UDP is explicitly described as unreliable, where packets can get lost or arrive out of order [459b7e3bbded:p39].",
+     "HTTP is an application layer protocol, not a transport layer protocol [459b7e3bbded:p47, p48]."
+    ],
+    "citations": [
+     "459b7e3bbded:p45"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "459b7e3bbded:p39",
+    "459b7e3bbded:p40",
+    "459b7e3bbded:p41",
+    "459b7e3bbded:p42",
+    "459b7e3bbded:p43",
+    "459b7e3bbded:p44",
+    "459b7e3bbded:p45",
+    "459b7e3bbded:p46",
+    "459b7e3bbded:p47",
+    "459b7e3bbded:p48",
+    "459b7e3bbded:p49",
+    "459b7e3bbded:p50"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "During a UDP port scan, what response from a server indicates to an attacker that a specific port is open?",
+    "options": [
+     "A \"Destination Unreachable\" message",
+     "No response",
+     "An acknowledgment (ACK) packet",
+     "A TCP SYN-ACK packet"
+    ],
+    "answer_index": 1,
+    "bloom_level": "apply",
+    "difficulty": "medium",
+    "explanation": "In a UDP port scan, if there is no response from the server, the port is open and the hacker can exploit the vulnerable port [459b7e3bbded:p43].",
+    "distractor_rationales": [
+     "A \"Destination Unreachable\" message indicates to the attacker that the port is closed and they must move on to another port [459b7e3bbded:p43].",
+     "Acknowledgment packets are used by TCP for reliable delivery rather than indicating open ports in a UDP port scan [459b7e3bbded:p45].",
+     "A TCP SYN-ACK packet is part of the TCP handshake process, not a response indicating an open port during a UDP scan [459b7e3bbded:p44]."
+    ],
+    "citations": [
+     "459b7e3bbded:p43"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "459b7e3bbded:p39",
+    "459b7e3bbded:p40",
+    "459b7e3bbded:p41",
+    "459b7e3bbded:p42",
+    "459b7e3bbded:p43",
+    "459b7e3bbded:p44",
+    "459b7e3bbded:p45",
+    "459b7e3bbded:p46",
+    "459b7e3bbded:p47",
+    "459b7e3bbded:p48",
+    "459b7e3bbded:p49",
+    "459b7e3bbded:p50"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  }
+ ],
+ "parts": [
+  {
+   "slides": [
+    "459b7e3bbded:p3",
+    "459b7e3bbded:p4",
+    "459b7e3bbded:p5",
+    "459b7e3bbded:p6",
+    "459b7e3bbded:p7",
+    "459b7e3bbded:p8",
+    "459b7e3bbded:p9",
+    "459b7e3bbded:p10",
+    "459b7e3bbded:p11",
+    "459b7e3bbded:p13",
+    "459b7e3bbded:p14",
+    "459b7e3bbded:p15",
+    "459b7e3bbded:p16",
+    "459b7e3bbded:p17",
+    "459b7e3bbded:p18",
+    "459b7e3bbded:p19"
+   ],
+   "requested": 2,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 2.5678976999988663,
+    "usage": {
+     "promptTokenCount": 4205,
+     "candidatesTokenCount": 625,
+     "totalTokenCount": 4830,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 4205
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": true
+   },
+   "notes": "Generated two multiple-choice questions covering network terminology and the client-server model based strictly on the provided slide evidence."
+  },
+  {
+   "slides": [
+    "459b7e3bbded:p20",
+    "459b7e3bbded:p21",
+    "459b7e3bbded:p22",
+    "459b7e3bbded:p23",
+    "459b7e3bbded:p24",
+    "459b7e3bbded:p26",
+    "459b7e3bbded:p27",
+    "459b7e3bbded:p28",
+    "459b7e3bbded:p29"
+   ],
+   "requested": 2,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 34.23041249999915,
+    "usage": {
+     "promptTokenCount": 3396,
+     "candidatesTokenCount": 646,
+     "totalTokenCount": 4042,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 3396
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": true
+   },
+   "notes": "Generated two multiple-choice questions covering digital modulation and wireless frequency characteristics based strictly on the provided slides."
+  },
+  {
+   "slides": [
+    "459b7e3bbded:p30",
+    "459b7e3bbded:p31",
+    "459b7e3bbded:p32",
+    "459b7e3bbded:p33",
+    "459b7e3bbded:p34",
+    "459b7e3bbded:p35",
+    "459b7e3bbded:p36",
+    "459b7e3bbded:p37",
+    "459b7e3bbded:p38"
+   ],
+   "requested": 2,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 95.9538491000003,
+    "usage": {
+     "promptTokenCount": 3756,
+     "candidatesTokenCount": 798,
+     "totalTokenCount": 4554,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 3756
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": true
+   },
+   "notes": "Generated two high-quality multiple-choice questions covering MAC protocols (Wi-Fi channel reservations) and Network Layer addressing (IPv4 CIDR notation) based strictly on the provided lecture evidence."
+  },
+  {
+   "slides": [
+    "459b7e3bbded:p39",
+    "459b7e3bbded:p40",
+    "459b7e3bbded:p41",
+    "459b7e3bbded:p42",
+    "459b7e3bbded:p43",
+    "459b7e3bbded:p44",
+    "459b7e3bbded:p45",
+    "459b7e3bbded:p46",
+    "459b7e3bbded:p47",
+    "459b7e3bbded:p48",
+    "459b7e3bbded:p49",
+    "459b7e3bbded:p50"
+   ],
+   "requested": 2,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 2.7519956000014645,
+    "usage": {
+     "promptTokenCount": 3731,
+     "candidatesTokenCount": 653,
+     "totalTokenCount": 4384,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 3731
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": true
+   },
+   "notes": "Generated 2 multiple-choice questions covering transport layer protocol characteristics and UDP port scanning security concepts from the provided lecture slides."
+  }
+ ]
+}

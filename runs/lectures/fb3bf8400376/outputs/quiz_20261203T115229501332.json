@@ -1,0 +1,322 @@
+{
+ "quiz_id": "db68df77db3e",
+ "feature": "quiz",
+ "version": "A",
+ "model": "gemini-3.5-flash-lite",
+ "topic": null,
+ "requested": 5,
+ "questions": [
+  {
+   "stem": "According to the law of demand, what happens when the price of a good rises, assuming all other factors remain constant?",
+   "options": [
+    "The quantity demanded rises, causing a movement along the demand curve.",
+    "The whole demand curve shifts to the right.",
+    "The whole demand curve shifts to the left.",
+    "The quantity demanded falls, causing a movement along the demand curve."
+   ],
+   "answer_index": 3,
+   "bloom_level": "understand",
+   "difficulty": "easy",
+   "explanation": "The law of demand states that when the price of a good rises, the quantity demanded falls, which is represented by a movement along the demand curve [fb3bf8400376:p1].",
+   "distractor_rationales": [
+    "A rise in price causes a decrease in quantity demanded, not an increase.",
+    "A change in the good's own price causes a movement along the curve, not a shift of the entire curve.",
+    "A change in the good's own price causes a movement along the curve, not a shift of the entire curve."
+   ],
+   "citations": [
+    "fb3bf8400376:p1"
+   ]
+  },
+  {
+   "stem": "If coffee becomes more expensive, what is the expected effect on the market for tea, which is considered a substitute for coffee?",
+   "options": [
+    "Quantity supplied of tea falls because of higher input costs.",
+    "Demand for tea rises because consumers use it in place of coffee.",
+    "Supply of tea rises due to expectations about future prices.",
+    "Demand for tea falls because consumers buy less coffee."
+   ],
+   "answer_index": 1,
+   "bloom_level": "apply",
+   "difficulty": "medium",
+   "explanation": "A substitute is a good used in place of another, so if coffee becomes more expensive, the demand for tea rises [fb3bf8400376:p1].",
+   "distractor_rationales": [
+    "This confuses a demand shifter with supply factors like input costs.",
+    "This confuses consumer substitution with producer expectations.",
+    "This describes complements or assumes consumers buy less of both, but substitutes move in the opposite direction."
+   ],
+   "citations": [
+    "fb3bf8400376:p1"
+   ]
+  },
+  {
+   "stem": "Based on the tomato market schedule, what is the market situation when the price is set at 25 EGP/kg?",
+   "options": [
+    "A shortage of 20 thousand kg per week",
+    "Market equilibrium with equal quantities",
+    "A surplus of 20 thousand kg per week",
+    "A shortage of 40 thousand kg per week"
+   ],
+   "answer_index": 2,
+   "bloom_level": "analyze",
+   "difficulty": "medium",
+   "explanation": "At a price of 25 EGP/kg, the quantity demanded is 50 and the quantity supplied is 70, resulting in a surplus of 20 thousand kg per week [fb3bf8400376:p1].",
+   "distractor_rationales": [
+    "A shortage of 20 occurs at a lower price of 15 EGP/kg where demand exceeds supply.",
+    "Equilibrium occurs at a price of 20 EGP/kg where quantity demanded and supplied are both 60.",
+    "A shortage of 40 occurs at the lowest price of 10 EGP/kg."
+   ],
+   "citations": [
+    "fb3bf8400376:p1"
+   ]
+  },
+  {
+   "stem": "Suppose the demand equation for a good is given by Qd = 100 - 2P and the supply equation is Qs = 20 + 2P. What are the equilibrium price and equilibrium quantity?",
+   "options": [
+    "Price is 20 EGP per kg and quantity is 60 thousand kg per week",
+    "Price is 15 EGP per kg and quantity is 70 thousand kg per week",
+    "Price is 20 EGP per kg and quantity is 50 thousand kg per week",
+    "Price is 40 EGP per kg and quantity is 20 thousand kg per week"
+   ],
+   "answer_index": 0,
+   "bloom_level": "apply",
+   "difficulty": "medium",
+   "explanation": "Equilibrium occurs where quantity demanded equals quantity supplied ($Q_d = Q_s$). Setting $100 - 2P = 20 + 2P$ yields $80 = 4P$, so $P = 20$ EGP per kg. Substituting this back into either equation gives $Q = 60$ thousand kg per week [fb3bf8400376:p2].",
+   "distractor_rationales": [
+    "This describes the market outcome under a price ceiling of 15 EGP where demand equals 70 and supply equals 50 [fb3bf8400376:p2].",
+    "This incorrectly pairs the equilibrium price with the supply quantity resulting from a price ceiling of 15 EGP [fb3bf8400376:p2].",
+    "This incorrectly computes the price and quantity values by miscalculating the algebraic intersection of the equations [fb3bf8400376:p2]."
+   ],
+   "citations": [
+    "fb3bf8400376:p2"
+   ]
+  },
+  {
+   "stem": "If the price of a cinema ticket rises from 100 to 110 EGP, representing a 10 percent increase, and the quantity of tickets sold falls from 500 to 425 per day, representing a 15 percent decrease, what is the price elasticity of demand?",
+   "options": [
+    "-1.50",
+    "-1.00",
+    "-2.22",
+    "-0.67"
+   ],
+   "answer_index": 0,
+   "bloom_level": "apply",
+   "difficulty": "medium",
+   "explanation": "Price elasticity of demand is calculated as the percentage change in quantity demanded divided by the percentage change in price. Here, $-15\\% / 10\\% = -1.5$, which indicates elastic demand [fb3bf8400376:p2].",
+   "distractor_rationales": [
+    "This represents unitary elasticity, which incorrectly assumes the percentage change in quantity demanded equals the percentage change in price [fb3bf8400376:p2].",
+    "This reflects an incorrect calculation using absolute changes rather than percentage changes [fb3bf8400376:p2].",
+    "This results from inverting the ratio and dividing the percentage change in price by the percentage change in quantity demanded [fb3bf8400376:p2]."
+   ],
+   "citations": [
+    "fb3bf8400376:p2"
+   ]
+  }
+ ],
+ "item_status": [
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked"
+ ],
+ "withheld": [],
+ "items": [
+  {
+   "question": {
+    "stem": "According to the law of demand, what happens when the price of a good rises, assuming all other factors remain constant?",
+    "options": [
+     "The quantity demanded rises, causing a movement along the demand curve.",
+     "The whole demand curve shifts to the right.",
+     "The whole demand curve shifts to the left.",
+     "The quantity demanded falls, causing a movement along the demand curve."
+    ],
+    "answer_index": 3,
+    "bloom_level": "understand",
+    "difficulty": "easy",
+    "explanation": "The law of demand states that when the price of a good rises, the quantity demanded falls, which is represented by a movement along the demand curve [fb3bf8400376:p1].",
+    "distractor_rationales": [
+     "A rise in price causes a decrease in quantity demanded, not an increase.",
+     "A change in the good's own price causes a movement along the curve, not a shift of the entire curve.",
+     "A change in the good's own price causes a movement along the curve, not a shift of the entire curve."
+    ],
+    "citations": [
+     "fb3bf8400376:p1"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "fb3bf8400376:p1"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "If coffee becomes more expensive, what is the expected effect on the market for tea, which is considered a substitute for coffee?",
+    "options": [
+     "Quantity supplied of tea falls because of higher input costs.",
+     "Demand for tea rises because consumers use it in place of coffee.",
+     "Supply of tea rises due to expectations about future prices.",
+     "Demand for tea falls because consumers buy less coffee."
+    ],
+    "answer_index": 1,
+    "bloom_level": "apply",
+    "difficulty": "medium",
+    "explanation": "A substitute is a good used in place of another, so if coffee becomes more expensive, the demand for tea rises [fb3bf8400376:p1].",
+    "distractor_rationales": [
+     "This confuses a demand shifter with supply factors like input costs.",
+     "This confuses consumer substitution with producer expectations.",
+     "This describes complements or assumes consumers buy less of both, but substitutes move in the opposite direction."
+    ],
+    "citations": [
+     "fb3bf8400376:p1"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "fb3bf8400376:p1"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "Based on the tomato market schedule, what is the market situation when the price is set at 25 EGP/kg?",
+    "options": [
+     "A shortage of 20 thousand kg per week",
+     "Market equilibrium with equal quantities",
+     "A surplus of 20 thousand kg per week",
+     "A shortage of 40 thousand kg per week"
+    ],
+    "answer_index": 2,
+    "bloom_level": "analyze",
+    "difficulty": "medium",
+    "explanation": "At a price of 25 EGP/kg, the quantity demanded is 50 and the quantity supplied is 70, resulting in a surplus of 20 thousand kg per week [fb3bf8400376:p1].",
+    "distractor_rationales": [
+     "A shortage of 20 occurs at a lower price of 15 EGP/kg where demand exceeds supply.",
+     "Equilibrium occurs at a price of 20 EGP/kg where quantity demanded and supplied are both 60.",
+     "A shortage of 40 occurs at the lowest price of 10 EGP/kg."
+    ],
+    "citations": [
+     "fb3bf8400376:p1"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "fb3bf8400376:p1"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "Suppose the demand equation for a good is given by Qd = 100 - 2P and the supply equation is Qs = 20 + 2P. What are the equilibrium price and equilibrium quantity?",
+    "options": [
+     "Price is 20 EGP per kg and quantity is 60 thousand kg per week",
+     "Price is 15 EGP per kg and quantity is 70 thousand kg per week",
+     "Price is 20 EGP per kg and quantity is 50 thousand kg per week",
+     "Price is 40 EGP per kg and quantity is 20 thousand kg per week"
+    ],
+    "answer_index": 0,
+    "bloom_level": "apply",
+    "difficulty": "medium",
+    "explanation": "Equilibrium occurs where quantity demanded equals quantity supplied ($Q_d = Q_s$). Setting $100 - 2P = 20 + 2P$ yields $80 = 4P$, so $P = 20$ EGP per kg. Substituting this back into either equation gives $Q = 60$ thousand kg per week [fb3bf8400376:p2].",
+    "distractor_rationales": [
+     "This describes the market outcome under a price ceiling of 15 EGP where demand equals 70 and supply equals 50 [fb3bf8400376:p2].",
+     "This incorrectly pairs the equilibrium price with the supply quantity resulting from a price ceiling of 15 EGP [fb3bf8400376:p2].",
+     "This incorrectly computes the price and quantity values by miscalculating the algebraic intersection of the equations [fb3bf8400376:p2]."
+    ],
+    "citations": [
+     "fb3bf8400376:p2"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "fb3bf8400376:p2"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "If the price of a cinema ticket rises from 100 to 110 EGP, representing a 10 percent increase, and the quantity of tickets sold falls from 500 to 425 per day, representing a 15 percent decrease, what is the price elasticity of demand?",
+    "options": [
+     "-1.50",
+     "-1.00",
+     "-2.22",
+     "-0.67"
+    ],
+    "answer_index": 0,
+    "bloom_level": "apply",
+    "difficulty": "medium",
+    "explanation": "Price elasticity of demand is calculated as the percentage change in quantity demanded divided by the percentage change in price. Here, $-15\\% / 10\\% = -1.5$, which indicates elastic demand [fb3bf8400376:p2].",
+    "distractor_rationales": [
+     "This represents unitary elasticity, which incorrectly assumes the percentage change in quantity demanded equals the percentage change in price [fb3bf8400376:p2].",
+     "This reflects an incorrect calculation using absolute changes rather than percentage changes [fb3bf8400376:p2].",
+     "This results from inverting the ratio and dividing the percentage change in price by the percentage change in quantity demanded [fb3bf8400376:p2]."
+    ],
+    "citations": [
+     "fb3bf8400376:p2"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "fb3bf8400376:p2"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  }
+ ],
+ "parts": [
+  {
+   "slides": [
+    "fb3bf8400376:p1"
+   ],
+   "requested": 3,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 4.279529999999795,
+    "usage": {
+     "promptTokenCount": 1783,
+     "candidatesTokenCount": 898,
+     "totalTokenCount": 2681,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 1783
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": false
+   },
+   "notes": "All three questions are derived directly from the provided lecture slide covering demand, substitutes, and the market schedule."
+  },
+  {
+   "slides": [
+    "fb3bf8400376:p2"
+   ],
+   "requested": 2,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 4.277864000000136,
+    "usage": {
+     "promptTokenCount": 1696,
+     "candidatesTokenCount": 846,
+     "totalTokenCount": 2542,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 1696
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": false
+   },
+   "notes": "Two valid multiple-choice questions were successfully generated from the provided slide text covering equilibrium calculations and price elasticity of demand."
+  }
+ ]
+}

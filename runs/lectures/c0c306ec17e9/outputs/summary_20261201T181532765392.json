@@ -1,0 +1,321 @@
+{
+ "feature": "summary",
+ "version": "B",
+ "model": "gemini-3.5-flash-lite",
+ "trimmed_evidence": false,
+ "skipped_non_content": [
+  "c0c306ec17e9:p1",
+  "c0c306ec17e9:p7",
+  "c0c306ec17e9:p15",
+  "c0c306ec17e9:p32"
+ ],
+ "generation": {
+  "ok": true,
+  "error": null,
+  "seconds": 8.334558300000936,
+  "usage": {
+   "promptTokenCount": 22629,
+   "candidatesTokenCount": 3544,
+   "totalTokenCount": 26173,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 22629
+    }
+   ],
+   "serviceTier": "standard"
+  },
+  "cached": true
+ },
+ "raw_output": {
+  "outline": [
+   {
+    "heading": "Classification Task Types and Learning Settings",
+    "slide_ids": [
+     "c0c306ec17e9:p4",
+     "c0c306ec17e9:p5",
+     "c0c306ec17e9:p6"
+    ],
+    "key_points": [
+     "Classification tasks are categorized into binary (two labels, one correct), multi-class (many labels, one correct), and multi-label (many labels, several correct) [c0c306ec17e9:p4].",
+     "Softmax output layers are used for multi-class tasks where probabilities sum to 1, while sigmoid per label is used for multi-label tasks where each label is decided independently with $p > 0.5$ [c0c306ec17e9:p5].",
+     "Learning settings distinguish unsupervised approaches (lexicon scoring, clustering, topic modeling) from supervised approaches (Naive Bayes, Logistic Regression, CNN, LSTM, BERT) [c0c306ec17e9:p6]."
+    ]
+   },
+   {
+    "heading": "Rule-Based Approaches",
+    "slide_ids": [
+     "c0c306ec17e9:p8",
+     "c0c306ec17e9:p9",
+     "c0c306ec17e9:p10",
+     "c0c306ec17e9:p11",
+     "c0c306ec17e9:p12"
+    ],
+    "key_points": [
+     "Rule-based sentiment analysis follows four steps: tokenization, normalization, lexicon lookup, and applying rules to sum polarities [c0c306ec17e9:p8].",
+     "Lexicons such as AFINN assign scores from $-5$ to $+5$, while TextBlob provides polarity ($-\\textbf{1}$ to $+\\textbf{1}$) and subjectivity ($\\textbf{0}$ to $\\textbf{1}$) scores [c0c306ec17e9:p8, c0c306ec17e9:p10].",
+     "Rule-based systems offer high interpretability and simplicity without training data, but suffer from limited coverage and lack of context [c0c306ec17e9:p12]."
+    ]
+   },
+   {
+    "heading": "Machine Learning Approaches and Evaluation",
+    "slide_ids": [
+     "c0c306ec17e9:p16",
+     "c0c306ec17e9:p17",
+     "c0c306ec17e9:p18",
+     "c0c306ec17e9:p19",
+     "c0c306ec17e9:p20",
+     "c0c306ec17e9:p22",
+     "c0c306ec17e9:p24",
+     "c0c306ec17e9:p25",
+     "c0c306ec17e9:p26",
+     "c0c306ec17e9:p27",
+     "c0c306ec17e9:p28",
+     "c0c306ec17e9:p29"
+    ],
+    "key_points": [
+     "Machine learning approaches train classifiers on labeled data using feature extractions like TF-IDF, which weighs down common words and weights up rare ones [c0c306ec17e9:p16, c0c306ec17e9:p17].",
+     "Naive Bayes uses Bayes' rule and word independence assumptions with Laplace smoothing ($\\textbf{$\\boldsymbol{\\delta}$} = \\textbf{1}$) to compute generative class probabilities [c0c306ec17e9:p19].",
+     "Logistic regression computes $z = b + \textstyle\\frac{\textstyle}{\textstyle}\textstyle \textstyle \textstyle w_j x_j$ and applies the sigmoid function to map features to probabilities [c0c306ec17e9:p22].",
+     "Support Vector Machines find the hyperplane that maximizes the margin between classes using support vectors and can incorporate bigram features to resolve word-order ambiguities [c0c306ec17e9:p26, c0c306ec17e9:p27]."
+    ]
+   },
+   {
+    "heading": "Deep Learning Models",
+    "slide_ids": [
+     "c0c306ec17e9:p33",
+     "c0c306ec17e9:p34",
+     "c0c306ec17e9:p35",
+     "c0c306ec17e9:p36",
+     "c0c306ec17e9:p37",
+     "c0c306ec17e9:p38",
+     "c0c306ec17e9:p39",
+     "c0c306ec17e9:p40",
+     "c0c306ec17e9:p42",
+     "c0c306ec17e9:p43",
+     "c0c306ec17e9:p46",
+     "c0c306ec17e9:p49",
+     "c0c306ec17e9:p50"
+    ],
+    "key_points": [
+     "Neural networks learn text representations end-to-end and are trained using cross-entropy loss to push correct class probabilities up [c0c306ec17e9:p33, c0c306ec17e9:p34].",
+     "Convolutional Neural Networks (CNNs) use filters, ReLU non-linearity, and max-pooling to extract local n-gram patterns regardless of their position [c0c306ec17e9:p36].",
+     "Recurrent Neural Networks (RNNs) and LSTMs process text sequentially, with LSTM gated memory mechanisms (forget, input, output gates) preventing vanishing gradients over long sequences [c0c306ec17e9:p39, c0c306ec17e9:p40].",
+     "BERT uses bidirectional Transformer encoders pre-trained via Masked Language Modeling and Next Sentence Prediction, fine-tuned using the $\\text{[CLS]}$ token output vector [c0c306ec17e9:p42, c0c306ec17e9:p43]."
+    ]
+   }
+  ],
+  "skipped_slides": [
+   "c0c306ec17e9:p2",
+   "c0c306ec17e9:p3",
+   "c0c306ec17e9:p8",
+   "c0c306ec17e9:p13",
+   "c0c306ec17e9:p14",
+   "c0c306ec17e9:p21",
+   "c0c306ec17e9:p23",
+   "c0c306ec17e9:p30",
+   "c0c306ec17e9:p31",
+   "c0c306ec17e9:p41",
+   "c0c306ec17e9:p44",
+   "c0c306ec17e9:p45",
+   "c0c306ec17e9:p47",
+   "c0c306ec17e9:p48"
+  ],
+  "title": "Revision Summary: Natural Language Processing for Sentiment Analysis",
+  "body": "## Overview\nThis lecture covers natural language processing techniques for sentiment analysis, progressing from rule-based systems to traditional machine learning and deep learning architectures. It explores how texts are transformed into numerical representations and classified using various models.\n\n## Classification Task Types and Learning Settings\n- Text classification tasks are categorized into binary (two labels, one correct), multi-class (many labels, one correct), and multi-label (many labels, several correct) [c0c306ec17e9:p4].\n- Softmax output layers are used for multi-class models so probabilities sum to $1$, whereas independent sigmoid outputs are used for multi-label classification [c0c306ec17e9:p5].\n- Learning settings are divided into unsupervised approaches (lexicon scoring, clustering) and supervised approaches (Naive Bayes, Logistic Regression, CNN, LSTM, BERT) [c0c306ec17e9:p6].\n\n## Rule-Based Approaches\n- Rule-based sentiment analysis involves four primary steps: tokenization, normalization, lexicon lookup, and rule application [c0c306ec17e9:p8].\n- Sentiment lexicons include AFINN (scores from $-5$ to $+5$) and TextBlob, which provides polarity ($-\\textbf{1}$ to $+\\textbf{1}$) and subjectivity ($\\textbf{0}$ to $\\textbf{1}$) [c0c306ec17e9:p8, c0c306ec17e9:p10].\n- While rule-based systems offer high interpretability and require no training data, they are limited by a lack of context and inability to handle sarcasm [c0c306ec17e9:p12].\n\n## Machine Learning Approaches and Evaluation\n- Machine learning pipelines convert text into features using TF-IDF, which assigns lower weights to common words and higher weights to rare words [c0c306ec17e9:p16, c0c306ec17e9:p17].\n- Naive Bayes applies Bayes' rule assuming feature independence, utilizing Laplace smoothing ($\\textbf{$\\boldsymbol{\\delta}$} = \\textbf{1}$) to handle zero-count tokens [c0c306ec17e9:p19].\n- Logistic regression computes linear combinations of features transformed via the sigmoid function, allowing each word weight to be interpreted [c0c306ec17e9:p22].\n- Support Vector Machines (SVMs) determine maximum-margin hyperplanes using support vectors, and bigram features can be incorporated to resolve bag-of-words limitations [c0c306ec17e9:p26, c0c306ec17e9:p27].\n\n| Approach | How | Pros | Cons | Best for |\n|---|---|---|---|---|\n| Rule-based | rules + lexicons | interpretable, simple, no training data | brittle, little context, maintenance | simple tasks, explainability |\n| Machine learning | learns from labeled data | good performance, scalable | labeled data, feature engineering | general SA, strong baseline |\n| Deep learning | neural networks (CNN, LSTM, BERT) | state of the art, learns context | black box, data- and compute-hungry | performance is the priority |\n\n## Deep Learning Models\n- Neural networks learn text representations end-to-end and are trained using cross-entropy loss to maximize the correct class probability [c0c306ec17e9:p33, c0c306ec17e9:p34].\n- Convolutional Neural Networks (CNNs) utilize filters, ReLU non-linearity, and max-pooling to detect local n-gram patterns independently of position [c0c306ec17e9:p36].\n- Recurrent Neural Networks (RNNs) and LSTMs process sequences sequentially, with LSTM gates (forget, input, output) controlling memory updates to mitigate vanishing gradients [c0c306ec17e9:p39, c0c306ec17e9:p40].\n- BERT employs bidirectional Transformer encoders pre-trained via Masked Language Modeling and Next Sentence Prediction, utilizing the $\\text{[CLS]}$ token representation for classification [c0c306ec17e9:p42, c0c306ec17e9:p43].\n\n## Key takeaways\n- Sentiment analysis tasks can be addressed through rule-based, machine learning, or deep learning paradigms depending on compute, data availability, and interpretability requirements [c0c306ec17e9:p49].\n- Feature extraction methods evolve from simple bag-of-counts and TF-IDF to dense word embeddings and contextualized transformer representations [c0c306ec17e9:p17, c0c306ec17e9:p35, c0c306ec17e9:p42].\n- Evaluation metrics such as precision, recall, and $F_1$-score are critical for assessing performance, especially in the presence of class imbalance [c0c306ec17e9:p24].\n- Pretrained models and transfer learning significantly enhance performance when labeled sentiment data is scarce [c0c306ec17e9:p50].",
+  "citations": [
+   "c0c306ec17e9:p4",
+   "c0c306ec17e9:p5",
+   "c0c306ec17e9:p6",
+   "c0c306ec17e9:p8",
+   "c0c306ec17e9:p10",
+   "c0c306ec17e9:p12",
+   "c0c306ec17e9:p16",
+   "c0c306ec17e9:p17",
+   "c0c306ec17e9:p19",
+   "c0c306ec17e9:p22",
+   "c0c306ec17e9:p26",
+   "c0c306ec17e9:p27",
+   "c0c306ec17e9:p33",
+   "c0c306ec17e9:p34",
+   "c0c306ec17e9:p36",
+   "c0c306ec17e9:p39",
+   "c0c306ec17e9:p40",
+   "c0c306ec17e9:p42",
+   "c0c306ec17e9:p43",
+   "c0c306ec17e9:p49",
+   "c0c306ec17e9:p50"
+  ],
+  "uncertainties": []
+ },
+ "status": "unchecked",
+ "output": {
+  "outline": [
+   {
+    "heading": "Classification Task Types and Learning Settings",
+    "slide_ids": [
+     "c0c306ec17e9:p4",
+     "c0c306ec17e9:p5",
+     "c0c306ec17e9:p6"
+    ],
+    "key_points": [
+     "Classification tasks are categorized into binary (two labels, one correct), multi-class (many labels, one correct), and multi-label (many labels, several correct) [c0c306ec17e9:p4].",
+     "Softmax output layers are used for multi-class tasks where probabilities sum to 1, while sigmoid per label is used for multi-label tasks where each label is decided independently with $p > 0.5$ [c0c306ec17e9:p5].",
+     "Learning settings distinguish unsupervised approaches (lexicon scoring, clustering, topic modeling) from supervised approaches (Naive Bayes, Logistic Regression, CNN, LSTM, BERT) [c0c306ec17e9:p6]."
+    ]
+   },
+   {
+    "heading": "Rule-Based Approaches",
+    "slide_ids": [
+     "c0c306ec17e9:p8",
+     "c0c306ec17e9:p9",
+     "c0c306ec17e9:p10",
+     "c0c306ec17e9:p11",
+     "c0c306ec17e9:p12"
+    ],
+    "key_points": [
+     "Rule-based sentiment analysis follows four steps: tokenization, normalization, lexicon lookup, and applying rules to sum polarities [c0c306ec17e9:p8].",
+     "Lexicons such as AFINN assign scores from $-5$ to $+5$, while TextBlob provides polarity ($-\\textbf{1}$ to $+\\textbf{1}$) and subjectivity ($\\textbf{0}$ to $\\textbf{1}$) scores [c0c306ec17e9:p8, c0c306ec17e9:p10].",
+     "Rule-based systems offer high interpretability and simplicity without training data, but suffer from limited coverage and lack of context [c0c306ec17e9:p12]."
+    ]
+   },
+   {
+    "heading": "Machine Learning Approaches and Evaluation",
+    "slide_ids": [
+     "c0c306ec17e9:p16",
+     "c0c306ec17e9:p17",
+     "c0c306ec17e9:p18",
+     "c0c306ec17e9:p19",
+     "c0c306ec17e9:p20",
+     "c0c306ec17e9:p22",
+     "c0c306ec17e9:p24",
+     "c0c306ec17e9:p25",
+     "c0c306ec17e9:p26",
+     "c0c306ec17e9:p27",
+     "c0c306ec17e9:p28",
+     "c0c306ec17e9:p29"
+    ],
+    "key_points": [
+     "Machine learning approaches train classifiers on labeled data using feature extractions like TF-IDF, which weighs down common words and weights up rare ones [c0c306ec17e9:p16, c0c306ec17e9:p17].",
+     "Naive Bayes uses Bayes' rule and word independence assumptions with Laplace smoothing ($\\textbf{$\\boldsymbol{\\delta}$} = \\textbf{1}$) to compute generative class probabilities [c0c306ec17e9:p19].",
+     "Logistic regression computes $z = b + \textstyle\\frac{\textstyle}{\textstyle}\textstyle \textstyle \textstyle w_j x_j$ and applies the sigmoid function to map features to probabilities [c0c306ec17e9:p22].",
+     "Support Vector Machines find the hyperplane that maximizes the margin between classes using support vectors and can incorporate bigram features to resolve word-order ambiguities [c0c306ec17e9:p26, c0c306ec17e9:p27]."
+    ]
+   },
+   {
+    "heading": "Deep Learning Models",
+    "slide_ids": [
+     "c0c306ec17e9:p33",
+     "c0c306ec17e9:p34",
+     "c0c306ec17e9:p35",
+     "c0c306ec17e9:p36",
+     "c0c306ec17e9:p37",
+     "c0c306ec17e9:p38",
+     "c0c306ec17e9:p39",
+     "c0c306ec17e9:p40",
+     "c0c306ec17e9:p42",
+     "c0c306ec17e9:p43",
+     "c0c306ec17e9:p46",
+     "c0c306ec17e9:p49",
+     "c0c306ec17e9:p50"
+    ],
+    "key_points": [
+     "Neural networks learn text representations end-to-end and are trained using cross-entropy loss to push correct class probabilities up [c0c306ec17e9:p33, c0c306ec17e9:p34].",
+     "Convolutional Neural Networks (CNNs) use filters, ReLU non-linearity, and max-pooling to extract local n-gram patterns regardless of their position [c0c306ec17e9:p36].",
+     "Recurrent Neural Networks (RNNs) and LSTMs process text sequentially, with LSTM gated memory mechanisms (forget, input, output gates) preventing vanishing gradients over long sequences [c0c306ec17e9:p39, c0c306ec17e9:p40].",
+     "BERT uses bidirectional Transformer encoders pre-trained via Masked Language Modeling and Next Sentence Prediction, fine-tuned using the $\\text{[CLS]}$ token output vector [c0c306ec17e9:p42, c0c306ec17e9:p43]."
+    ]
+   }
+  ],
+  "skipped_slides": [
+   "c0c306ec17e9:p2",
+   "c0c306ec17e9:p3",
+   "c0c306ec17e9:p8",
+   "c0c306ec17e9:p13",
+   "c0c306ec17e9:p14",
+   "c0c306ec17e9:p21",
+   "c0c306ec17e9:p23",
+   "c0c306ec17e9:p30",
+   "c0c306ec17e9:p31",
+   "c0c306ec17e9:p41",
+   "c0c306ec17e9:p44",
+   "c0c306ec17e9:p45",
+   "c0c306ec17e9:p47",
+   "c0c306ec17e9:p48"
+  ],
+  "title": "Revision Summary: Natural Language Processing for Sentiment Analysis",
+  "body": "## Overview\nThis lecture covers natural language processing techniques for sentiment analysis, progressing from rule-based systems to traditional machine learning and deep learning architectures. It explores how texts are transformed into numerical representations and classified using various models.\n\n## Classification Task Types and Learning Settings\n- Text classification tasks are categorized into binary (two labels, one correct), multi-class (many labels, one correct), and multi-label (many labels, several correct) [c0c306ec17e9:p4].\n- Softmax output layers are used for multi-class models so probabilities sum to $1$, whereas independent sigmoid outputs are used for multi-label classification [c0c306ec17e9:p5].\n- Learning settings are divided into unsupervised approaches (lexicon scoring, clustering) and supervised approaches (Naive Bayes, Logistic Regression, CNN, LSTM, BERT) [c0c306ec17e9:p6].\n\n## Rule-Based Approaches\n- Rule-based sentiment analysis involves four primary steps: tokenization, normalization, lexicon lookup, and rule application [c0c306ec17e9:p8].\n- Sentiment lexicons include AFINN (scores from $-5$ to $+5$) and TextBlob, which provides polarity ($-\\textbf{1}$ to $+\\textbf{1}$) and subjectivity ($\\textbf{0}$ to $\\textbf{1}$) [c0c306ec17e9:p8, c0c306ec17e9:p10].\n- While rule-based systems offer high interpretability and require no training data, they are limited by a lack of context and inability to handle sarcasm [c0c306ec17e9:p12].\n\n## Machine Learning Approaches and Evaluation\n- Machine learning pipelines convert text into features using TF-IDF, which assigns lower weights to common words and higher weights to rare words [c0c306ec17e9:p16, c0c306ec17e9:p17].\n- Naive Bayes applies Bayes' rule assuming feature independence, utilizing Laplace smoothing ($\\textbf{$\\boldsymbol{\\delta}$} = \\textbf{1}$) to handle zero-count tokens [c0c306ec17e9:p19].\n- Logistic regression computes linear combinations of features transformed via the sigmoid function, allowing each word weight to be interpreted [c0c306ec17e9:p22].\n- Support Vector Machines (SVMs) determine maximum-margin hyperplanes using support vectors, and bigram features can be incorporated to resolve bag-of-words limitations [c0c306ec17e9:p26, c0c306ec17e9:p27].\n\n| Approach | How | Pros | Cons | Best for |\n|---|---|---|---|---|\n| Rule-based | rules + lexicons | interpretable, simple, no training data | brittle, little context, maintenance | simple tasks, explainability |\n| Machine learning | learns from labeled data | good performance, scalable | labeled data, feature engineering | general SA, strong baseline |\n| Deep learning | neural networks (CNN, LSTM, BERT) | state of the art, learns context | black box, data- and compute-hungry | performance is the priority |\n\n## Deep Learning Models\n- Neural networks learn text representations end-to-end and are trained using cross-entropy loss to maximize the correct class probability [c0c306ec17e9:p33, c0c306ec17e9:p34].\n- Convolutional Neural Networks (CNNs) utilize filters, ReLU non-linearity, and max-pooling to detect local n-gram patterns independently of position [c0c306ec17e9:p36].\n- Recurrent Neural Networks (RNNs) and LSTMs process sequences sequentially, with LSTM gates (forget, input, output) controlling memory updates to mitigate vanishing gradients [c0c306ec17e9:p39, c0c306ec17e9:p40].\n- BERT employs bidirectional Transformer encoders pre-trained via Masked Language Modeling and Next Sentence Prediction, utilizing the $\\text{[CLS]}$ token representation for classification [c0c306ec17e9:p42, c0c306ec17e9:p43].\n\n## Key takeaways\n- Sentiment analysis tasks can be addressed through rule-based, machine learning, or deep learning paradigms depending on compute, data availability, and interpretability requirements [c0c306ec17e9:p49].\n- Feature extraction methods evolve from simple bag-of-counts and TF-IDF to dense word embeddings and contextualized transformer representations [c0c306ec17e9:p17, c0c306ec17e9:p35, c0c306ec17e9:p42].\n- Evaluation metrics such as precision, recall, and $F_1$-score are critical for assessing performance, especially in the presence of class imbalance [c0c306ec17e9:p24].\n- Pretrained models and transfer learning significantly enhance performance when labeled sentiment data is scarce [c0c306ec17e9:p50].",
+  "citations": [
+   "c0c306ec17e9:p4",
+   "c0c306ec17e9:p5",
+   "c0c306ec17e9:p6",
+   "c0c306ec17e9:p8",
+   "c0c306ec17e9:p10",
+   "c0c306ec17e9:p12",
+   "c0c306ec17e9:p16",
+   "c0c306ec17e9:p17",
+   "c0c306ec17e9:p19",
+   "c0c306ec17e9:p22",
+   "c0c306ec17e9:p26",
+   "c0c306ec17e9:p27",
+   "c0c306ec17e9:p33",
+   "c0c306ec17e9:p34",
+   "c0c306ec17e9:p36",
+   "c0c306ec17e9:p39",
+   "c0c306ec17e9:p40",
+   "c0c306ec17e9:p42",
+   "c0c306ec17e9:p43",
+   "c0c306ec17e9:p49",
+   "c0c306ec17e9:p50"
+  ],
+  "uncertainties": []
+ },
+ "evidence_slides": [
+  "c0c306ec17e9:p2",
+  "c0c306ec17e9:p3",
+  "c0c306ec17e9:p4",
+  "c0c306ec17e9:p5",
+  "c0c306ec17e9:p6",
+  "c0c306ec17e9:p8",
+  "c0c306ec17e9:p9",
+  "c0c306ec17e9:p10",
+  "c0c306ec17e9:p11",
+  "c0c306ec17e9:p12",
+  "c0c306ec17e9:p13",
+  "c0c306ec17e9:p14",
+  "c0c306ec17e9:p16",
+  "c0c306ec17e9:p17",
+  "c0c306ec17e9:p18",
+  "c0c306ec17e9:p19",
+  "c0c306ec17e9:p20",
+  "c0c306ec17e9:p21",
+  "c0c306ec17e9:p22",
+  "c0c306ec17e9:p23",
+  "c0c306ec17e9:p24",
+  "c0c306ec17e9:p25",
+  "c0c306ec17e9:p26",
+  "c0c306ec17e9:p27",
+  "c0c306ec17e9:p28",
+  "c0c306ec17e9:p29",
+  "c0c306ec17e9:p30",
+  "c0c306ec17e9:p31",
+  "c0c306ec17e9:p33",
+  "c0c306ec17e9:p34",
+  "c0c306ec17e9:p35",
+  "c0c306ec17e9:p36",
+  "c0c306ec17e9:p37",
+  "c0c306ec17e9:p38",
+  "c0c306ec17e9:p39",
+  "c0c306ec17e9:p40",
+  "c0c306ec17e9:p41",
+  "c0c306ec17e9:p42",
+  "c0c306ec17e9:p43",
+  "c0c306ec17e9:p44",
+  "c0c306ec17e9:p45",
+  "c0c306ec17e9:p46",
+  "c0c306ec17e9:p47",
+  "c0c306ec17e9:p48",
+  "c0c306ec17e9:p49",
+  "c0c306ec17e9:p50"
+ ]
+}

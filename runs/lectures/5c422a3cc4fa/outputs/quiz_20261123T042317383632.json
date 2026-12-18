@@ -1,0 +1,2206 @@
+{
+ "quiz_id": "6d38b180befb",
+ "feature": "quiz",
+ "version": "A",
+ "model": "gemini-3.5-flash-lite",
+ "topic": null,
+ "requested": 8,
+ "questions": [
+  {
+   "stem": "What is the definition of the hyperbolic cosecant function in terms of exponential functions?",
+   "options": [
+    "$\\frac{e^x - e^{-x}}{2}$",
+    "$\\frac{2}{e^x - e^{-x}}$",
+    "$\\frac{2}{e^x + e^{-x}}$",
+    "$\\frac{e^x + e^{-x}}{2}$"
+   ],
+   "answer_index": 1,
+   "bloom_level": "remember",
+   "difficulty": "easy",
+   "explanation": "The hyperbolic cosecant function is defined as the reciprocal of the hyperbolic sine, $\\text{csch}(x) = \\frac{1}{\\sinh(x)} = \\frac{2}{e^x - e^{-x}}$ [5c422a3cc4fa:p4].",
+   "distractor_rationales": [
+    "This is the definition of the hyperbolic sine function.",
+    "This is the definition of the hyperbolic secant function.",
+    "This is the definition of the hyperbolic cosine function."
+   ],
+   "citations": [
+    "5c422a3cc4fa:p4"
+   ]
+  },
+  {
+   "stem": "Which of the following hyperbolic functions is classified as an even function?",
+   "options": [
+    "Hyperbolic tangent",
+    "Hyperbolic sine",
+    "Hyperbolic cosecant",
+    "Hyperbolic cosine"
+   ],
+   "answer_index": 3,
+   "bloom_level": "remember",
+   "difficulty": "medium",
+   "explanation": "Hyperbolic cosine is an even function because $\\text{cosh}(-x) = \\text{cosh}(x)$ [5c422a3cc4fa:p7].",
+   "distractor_rationales": [
+    "Hyperbolic tangent is an odd function since $\\tanh(-x) = -\\tanh(x)$ [5c422a3cc4fa:p7].",
+    "Hyperbolic sine is an odd function since $\\sinh(-x) = -\\sinh(x)$ [5c422a3cc4fa:p8].",
+    "Hyperbolic cosecant is derived from hyperbolic sine and is also an odd function [5c422a3cc4fa:p4]."
+   ],
+   "citations": [
+    "5c422a3cc4fa:p4",
+    "5c422a3cc4fa:p7",
+    "5c422a3cc4fa:p8"
+   ]
+  },
+  {
+   "stem": "Which fundamental identity holds true for hyperbolic functions?",
+   "options": [
+    "$\\cosh^2 x - \\sinh^2 x = 1$",
+    "$\\sinh^2 x - \\cosh^2 x = 1$",
+    "$1 - \\cosh^2 x = \\sinh^2 x$",
+    "$\\cosh^2 x + \\sinh^2 x = 1$"
+   ],
+   "answer_index": 0,
+   "bloom_level": "remember",
+   "difficulty": "medium",
+   "explanation": "Using the exponential definitions for $\\cosh x$ and $\\sinh x$, the subtraction simplifies to $\\frac{4}{4} = 1$, confirming that $\\cosh^2 x - \\sinh^2 x = 1$ [5c422a3cc4fa:p9].",
+   "distractor_rationales": [
+    "This incorrectly reverses the terms, which would result in $-1$.",
+    "This mixes up the signs of the standard hyperbolic identity.",
+    "This confuses the hyperbolic identity with the standard trigonometric Pythagorean identity."
+   ],
+   "citations": [
+    "5c422a3cc4fa:p9"
+   ]
+  },
+  {
+   "stem": "What is the derivative of the hyperbolic tangent function, $\\tanh x$?",
+   "options": [
+    "$\\text{csch}^2 x$",
+    "$-\\text{csch}^2 x$",
+    "$\\text{sech}^2 x$",
+    "$-\\text{sech}^2 x$"
+   ],
+   "answer_index": 2,
+   "bloom_level": "remember",
+   "difficulty": "easy",
+   "explanation": "Using the quotient rule on $\\tanh x = \\frac{\\sinh x}{\\cosh x}$, the derivative simplifies to $\\frac{1}{\\cosh^2 x}$, which is defined as $\\text{sech}^2 x$ [5c422a3cc4fa:p17].",
+   "distractor_rationales": [
+    "This is the derivative of $\\coth x$, not $\\tanh x$ [5c422a3cc4fa:p15].",
+    "This is a sign error for the derivative of $\\coth x$ [5c422a3cc4fa:p15].",
+    "This is a sign error; the derivative of $\\tanh x$ is positive $\\text{sech}^2 x$ [5c422a3cc4fa:p15]."
+   ],
+   "citations": [
+    "5c422a3cc4fa:p15",
+    "5c422a3cc4fa:p17"
+   ]
+  },
+  {
+   "stem": "Which of the following expressions is equivalent to $\\cosh(\\ln x)$ for $x > 0$?",
+   "options": [
+    "$\\frac{x - 1}{2x}$",
+    "$\\frac{x + 1}{2x}$",
+    "$\\frac{x^2 + 1}{2x}$",
+    "$\\frac{x^2 - 1}{2x}$"
+   ],
+   "answer_index": 2,
+   "bloom_level": "apply",
+   "difficulty": "medium",
+   "explanation": "By definition, $\\cosh(\\ln x) = \\frac{e^{\\ln x} + e^{-\\ln x}}{2} = \\frac{x + \\frac{1}{x}}{2} = \\frac{x^2 + 1}{2x}$ [5c422a3cc4fa:p14].",
+   "distractor_rationales": [
+    "This confuses the argument by dropping the exponent on the $x$ term in the numerator [5c422a3cc4fa:p14].",
+    "This mixes up the algebraic simplification after converting the negative exponential [5c422a3cc4fa:p14].",
+    "This corresponds to the numerator of the hyperbolic sine equivalent, $\\sinh(\\ln x)$, which features a minus sign instead of a plus [5c422a3cc4fa:p14]."
+   ],
+   "citations": [
+    "5c422a3cc4fa:p14"
+   ]
+  },
+  {
+   "stem": "What is the derivative of the hyperbolic function $\\tanh(u)$ with respect to $x$?",
+   "options": [
+    "$\\text{sech}^2(u) \\frac{du}{dx}$",
+    "$-\\text{csch}^2(u) \\frac{du}{dx}$",
+    "$-\\text{sech}(u)\\tanh(u) \\frac{du}{dx}$",
+    "$\\cosh(u) \\frac{du}{dx}$"
+   ],
+   "answer_index": 0,
+   "bloom_level": "remember",
+   "difficulty": "easy",
+   "explanation": "According to the rules of differentiation for hyperbolic functions, the derivative of $\\tanh(u)$ is $\\text{sech}^2(u) \\frac{du}{dx}$ [5c422a3cc4fa:p19].",
+   "distractor_rationales": [
+    "This is the derivative formula for $\\coth(u)$, which includes a negative sign.",
+    "This is the derivative formula for $\\text{sech}(u)$ instead of $\\tanh(u)$.",
+    "This is the derivative formula for $\\sinh(u)$ rather than $\\tanh(u)$."
+   ],
+   "citations": [
+    "5c422a3cc4fa:p19"
+   ]
+  },
+  {
+   "stem": "What is the correct range of the hyperbolic secant function, $\\text{sech}(x)$?",
+   "options": [
+    "$[1, \\infty)$",
+    "$(0, 1]$",
+    "$-\\infty < x < \\infty$",
+    "$(-1, 1)$"
+   ],
+   "answer_index": 1,
+   "bloom_level": "remember",
+   "difficulty": "easy",
+   "explanation": "The hyperbolic secant function is defined as $\\text{sech}(x) = \\frac{1}{\\cosh(x)}$. Since $\\cosh(x) \\ge 1$ for all real numbers, its reciprocal $\\text{sech}(x)$ takes values strictly greater than 0 and up to 1 inclusive, giving a range of $(0, 1]$ [5c422a3cc4fa:p27].",
+   "distractor_rationales": [
+    "This is the range of $\\cosh(x)$, not $\\text{sech}(x)$ [5c422a3cc4fa:p29].",
+    "This is the domain of $\\text{sech}(x)$, not its range [5c422a3cc4fa:p27].",
+    "This is the range of $\\tanh(x)$, not $\\text{sech}(x)$ [5c422a3cc4fa:p29]."
+   ],
+   "citations": [
+    "5c422a3cc4fa:p27"
+   ]
+  }
+ ],
+ "item_status": [
+  "verified",
+  "verified",
+  "verified",
+  "verified",
+  "verified",
+  "verified",
+  "verified"
+ ],
+ "withheld": [
+  {
+   "question": {
+    "stem": "What is the range of the hyperbolic tangent function, $\\tanh(x)$?",
+    "options": [
+     "$(-1, 1)$",
+     "$[1, \\infty)$",
+     "$(-^\\infty, \\infty)$",
+     "$[0, 1]$"
+    ],
+    "answer_index": 0,
+    "bloom_level": "remember",
+    "difficulty": "easy",
+    "explanation": "The range of the hyperbolic tangent function is given as $(-1, 1)$ [5c422a3cc4fa:p26].",
+    "distractor_rationales": [
+     "This interval represents the range of the hyperbolic cosine function, $\\cosh(x)$ [5c422a3cc4fa:p23].",
+     "This is the range of the hyperbolic sine function, $\\sinh(x)$, which spans all real numbers [5c422a3cc4fa:p24].",
+     "This is an incorrect subset that does not capture the negative values reached by $\\tanh(x)$ as $x$ approaches negative infinity [5c422a3cc4fa:p25]."
+    ],
+    "citations": [
+     "5c422a3cc4fa:p26"
+    ]
+   },
+   "status": "withheld",
+   "checks": {
+    "solves": [
+     {
+      "ok": true,
+      "model": "openai/gpt-oss-120b",
+      "raw": {
+       "option_judgments": {
+        "A": {
+         "judgment": "incorrect",
+         "reason": "Slide states range is (-1,1), not [0,1]"
+        },
+        "B": {
+         "judgment": "correct",
+         "reason": "Slide explicitly gives range = (-1, 1)"
+        },
+        "C": {
+         "judgment": "incorrect",
+         "reason": "Slide does not list the whole real line as range"
+        },
+        "D": {
+         "judgment": "incorrect",
+         "reason": "Slide does not list [1, ∞) as range"
+        }
+       },
+       "defensible_options": [
+        "B"
+       ],
+       "best_option": "B",
+       "verdict": "single_answer",
+       "supporting_ids": [
+        "5c422a3cc4fa:p26"
+       ],
+       "quote": "Range = $(-1, 1)$",
+       "stem_issues": []
+      },
+      "verdict": "single_answer",
+      "best_index": 0,
+      "defensible_indices": [
+       0
+      ],
+      "key_confirmed": true
+     },
+     {
+      "ok": true,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "raw": {
+       "option_judgments": {
+        "A": {
+         "judgment": "incorrect",
+         "reason": "Slide p23 gives [1, ∞) as the range of cosh(x), not tanh(x)."
+        },
+        "B": {
+         "judgment": "incorrect",
+         "reason": "Slide p24 gives R as the range of sinh(x), not tanh(x)."
+        },
+        "C": {
+         "judgment": "incorrect",
+         "reason": "No slide states [0, 1] as the range of tanh(x)."
+        },
+        "D": {
+         "judgment": "correct",
+         "reason": "Slide p26 explicitly states Range = (-1, 1) for tanh(x)."
+        }
+       },
+       "defensible_options": [
+        "D"
+       ],
+       "best_option": "D",
+       "verdict": "single_answer",
+       "supporting_ids": [
+        "5c422a3cc4fa:p26"
+       ],
+       "quote": "Range = (-1, 1)",
+       "stem_issues": []
+      },
+      "verdict": "single_answer",
+      "best_index": 0,
+      "defensible_indices": [
+       0
+      ],
+      "key_confirmed": true
+     }
+    ],
+    "review": {
+     "ok": true,
+     "model": "openai/gpt-oss-120b",
+     "answerable_from_cited": true,
+     "explanation_correct": {
+      "value": true,
+      "reason": "Slide 5c422a3cc4fa:p26 explicitly states the range of tanh(x) is (-1, 1)."
+     },
+     "distractor_quality": [
+      {
+       "option": "B",
+       "label": "plausible",
+       "reason": "Slide 5c422a3cc4fa:p23 gives the range of cosh(x) as [1, ∞), a common confusion with tanh."
+      },
+      {
+       "option": "C",
+       "label": "plausible",
+       "reason": "Slide 5c422a3cc4fa:p24 lists the range of sinh(x) as ℝ, another likely mix‑up."
+      },
+      {
+       "option": "D",
+       "label": "weak",
+       "reason": "The interval [0, 1] is not suggested anywhere in the slides and reflects an unlikely misconception."
+      }
+     ],
+     "cues": [],
+     "stem_quality": {
+      "label": "clear",
+      "reason": "The question directly asks for the range of tanh(x) with no ambiguous wording."
+     },
+     "bloom_level_actual": "remember",
+     "bloom_matches": true,
+     "trivial": false,
+     "verdict": "revise",
+     "fixes": [
+      "Replace option D with a more plausible misconception, e.g., \"(-∞, ∞)\" (confusing with sinh) or \"[‑1, 0]\" (ignoring the positive side).",
+      "Ensure all distractors are plausible confusions derived from the lecture material."
+     ]
+    }
+   }
+  }
+ ],
+ "items": [
+  {
+   "question": {
+    "stem": "What is the definition of the hyperbolic cosecant function in terms of exponential functions?",
+    "options": [
+     "$\\frac{e^x - e^{-x}}{2}$",
+     "$\\frac{2}{e^x - e^{-x}}$",
+     "$\\frac{2}{e^x + e^{-x}}$",
+     "$\\frac{e^x + e^{-x}}{2}$"
+    ],
+    "answer_index": 1,
+    "bloom_level": "remember",
+    "difficulty": "easy",
+    "explanation": "The hyperbolic cosecant function is defined as the reciprocal of the hyperbolic sine, $\\text{csch}(x) = \\frac{1}{\\sinh(x)} = \\frac{2}{e^x - e^{-x}}$ [5c422a3cc4fa:p4].",
+    "distractor_rationales": [
+     "This is the definition of the hyperbolic sine function.",
+     "This is the definition of the hyperbolic secant function.",
+     "This is the definition of the hyperbolic cosine function."
+    ],
+    "citations": [
+     "5c422a3cc4fa:p4"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "5c422a3cc4fa:p3",
+    "5c422a3cc4fa:p4",
+    "5c422a3cc4fa:p5",
+    "5c422a3cc4fa:p6",
+    "5c422a3cc4fa:p7",
+    "5c422a3cc4fa:p8",
+    "5c422a3cc4fa:p9",
+    "5c422a3cc4fa:p10"
+   ],
+   "code_issues": [],
+   "status": "verified",
+   "checks": {
+    "solves": [
+     {
+      "ok": true,
+      "model": "openai/gpt-oss-120b",
+      "raw": {
+       "option_judgments": {
+        "A": {
+         "judgment": "incorrect",
+         "reason": "A gives the formula for hyperbolic secant, not cosecant."
+        },
+        "B": {
+         "judgment": "incorrect",
+         "reason": "B is the formula for hyperbolic cosine."
+        },
+        "C": {
+         "judgment": "incorrect",
+         "reason": "C is the formula for hyperbolic sine."
+        },
+        "D": {
+         "judgment": "correct",
+         "reason": "Slide p4 defines csch(x) = 2/(e^x - e^{-x})."
+        }
+       },
+       "defensible_options": [
+        "D"
+       ],
+       "best_option": "D",
+       "verdict": "single_answer",
+       "supporting_ids": [
+        "5c422a3cc4fa:p4"
+       ],
+       "quote": "Hyperbolic Cosec: ... = \\frac{2}{e^x - e^{-x}}",
+       "stem_issues": []
+      },
+      "verdict": "single_answer",
+      "best_index": 1,
+      "defensible_indices": [
+       1
+      ],
+      "key_confirmed": true
+     },
+     {
+      "ok": true,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "raw": {
+       "option_judgments": {
+        "A": {
+         "judgment": "correct",
+         "reason": "Slide p4 defines hyperbolic cosecant as csch(x) = 1/sinh(x) = 2/(e^x - e^(-x)), x ≠ 0."
+        },
+        "B": {
+         "judgment": "incorrect",
+         "reason": "This is the definition of sinh(x), not csch(x) (slide p3)."
+        },
+        "C": {
+         "judgment": "incorrect",
+         "reason": "This is the definition of sech(x), not csch(x) (slide p4)."
+        },
+        "D": {
+         "judgment": "incorrect",
+         "reason": "This is the definition of cosh(x), not csch(x) (slide p3)."
+        }
+       },
+       "defensible_options": [
+        "A"
+       ],
+       "best_option": "A",
+       "verdict": "single_answer",
+       "supporting_ids": [
+        "5c422a3cc4fa:p4"
+       ],
+       "quote": "Hyperbolic Cosec: csch(x) = 1/sinh(x) = 2/(e^x - e^(-x)), x ≠ 0",
+       "stem_issues": []
+      },
+      "verdict": "single_answer",
+      "best_index": 1,
+      "defensible_indices": [
+       1
+      ],
+      "key_confirmed": true
+     }
+    ],
+    "review": {
+     "ok": true,
+     "model": "openai/gpt-oss-120b",
+     "answerable_from_cited": true,
+     "explanation_correct": {
+      "value": true,
+      "reason": "Slide p4 explicitly defines csch(x) as 2/(e^x - e^{-x}), matching the explanation."
+     },
+     "distractor_quality": [
+      {
+       "option": "A",
+       "label": "plausible",
+       "reason": "Confuses csch with the definition of cosh, a common misconception."
+      },
+      {
+       "option": "C",
+       "label": "plausible",
+       "reason": "Confuses csch with the definition of sinh, another realistic error."
+      },
+      {
+       "option": "D",
+       "label": "plausible",
+       "reason": "Confuses csch with the definition of sech, a plausible mix‑up."
+      }
+     ],
+     "cues": [],
+     "stem_quality": {
+      "label": "clear",
+      "reason": "The question directly asks for the exponential form of csch without ambiguous wording."
+     },
+     "bloom_level_actual": "remember",
+     "bloom_matches": true,
+     "trivial": false,
+     "verdict": "pass",
+     "fixes": []
+    }
+   }
+  },
+  {
+   "question": {
+    "stem": "Which of the following hyperbolic functions is classified as an even function?",
+    "options": [
+     "Hyperbolic tangent",
+     "Hyperbolic sine",
+     "Hyperbolic cosecant",
+     "Hyperbolic cosine"
+    ],
+    "answer_index": 3,
+    "bloom_level": "remember",
+    "difficulty": "medium",
+    "explanation": "Hyperbolic cosine is an even function because $\\text{cosh}(-x) = \\text{cosh}(x)$ [5c422a3cc4fa:p7].",
+    "distractor_rationales": [
+     "Hyperbolic tangent is an odd function since $\\tanh(-x) = -\\tanh(x)$ [5c422a3cc4fa:p7].",
+     "Hyperbolic sine is an odd function since $\\sinh(-x) = -\\sinh(x)$ [5c422a3cc4fa:p8].",
+     "Hyperbolic cosecant is derived from hyperbolic sine and is also an odd function [5c422a3cc4fa:p4]."
+    ],
+    "citations": [
+     "5c422a3cc4fa:p4",
+     "5c422a3cc4fa:p7",
+     "5c422a3cc4fa:p8"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "5c422a3cc4fa:p3",
+    "5c422a3cc4fa:p4",
+    "5c422a3cc4fa:p5",
+    "5c422a3cc4fa:p6",
+    "5c422a3cc4fa:p7",
+    "5c422a3cc4fa:p8",
+    "5c422a3cc4fa:p9",
+    "5c422a3cc4fa:p10"
+   ],
+   "code_issues": [],
+   "status": "verified",
+   "checks": {
+    "solves": [
+     {
+      "ok": true,
+      "model": "openai/gpt-oss-120b",
+      "raw": {
+       "option_judgments": {
+        "A": {
+         "judgment": "incorrect",
+         "reason": "Slide states csch is defined as 1/sinh and does not claim it is even; sinh is odd."
+        },
+        "B": {
+         "judgment": "incorrect",
+         "reason": "Slide explicitly says sinh(-x) = -sinh(x) (odd)."
+        },
+        "C": {
+         "judgment": "correct",
+         "reason": "Slide states cosh(-x) = cosh(x) (even)."
+        },
+        "D": {
+         "judgment": "incorrect",
+         "reason": "Slide states tanh(-x) = -tanh(x) (odd)."
+        }
+       },
+       "defensible_options": [
+        "C"
+       ],
+       "best_option": "C",
+       "verdict": "single_answer",
+       "supporting_ids": [
+        "5c422a3cc4fa:p7"
+       ],
+       "quote": "cosh(-x)=cosh(x) ( even )",
+       "stem_issues": []
+      },
+      "verdict": "single_answer",
+      "best_index": 2,
+      "defensible_indices": [
+       2
+      ],
+      "key_confirmed": true
+     },
+     {
+      "ok": true,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "raw": {
+       "option_judgments": {
+        "A": {
+         "judgment": "incorrect",
+         "reason": "Slide p7 explicitly states tanh(−x) = −tanh(x) (odd), so hyperbolic tangent is not even."
+        },
+        "B": {
+         "judgment": "correct",
+         "reason": "Slide p7 explicitly states cosh(−x) = cosh(x) (even)."
+        },
+        "C": {
+         "judgment": "incorrect",
+         "reason": "The slides define csch = 1/sinh (p4) and state sinh is odd (p7), so csch is odd, not even; no slide classifies cosecant as even."
+        },
+        "D": {
+         "judgment": "incorrect",
+         "reason": "Slide p7 explicitly states sinh(−x) = −sinh(x) (odd), so hyperbolic sine is not even."
+        }
+       },
+       "defensible_options": [
+        "B"
+       ],
+       "best_option": "B",
+       "verdict": "single_answer",
+       "supporting_ids": [
+        "5c422a3cc4fa:p7"
+       ],
+       "quote": "cosh(𝑥) ( even ); sinh(−𝑥) = −sinh(𝑥) ( odd ); tanh −𝑥= −tanh(𝑥) ( odd )",
+       "stem_issues": []
+      },
+      "verdict": "single_answer",
+      "best_index": 2,
+      "defensible_indices": [
+       2
+      ],
+      "key_confirmed": true
+     }
+    ],
+    "review": {
+     "ok": true,
+     "model": "openai/gpt-oss-120b",
+     "answerable_from_cited": true,
+     "explanation_correct": {
+      "value": true,
+      "reason": "Slide p7 explicitly states cosh(-x)=cosh(x), confirming cosine is even."
+     },
+     "distractor_quality": [
+      {
+       "option": "A",
+       "label": "plausible",
+       "reason": "Slide p8 shows sinh(-x) = -sinh(x), indicating sinh is odd, a common confusion."
+      },
+      {
+       "option": "B",
+       "label": "plausible",
+       "reason": "Slide p7 states tanh(-x) = -tanh(x), making tanh odd; students may mistakenly think otherwise."
+      },
+      {
+       "option": "D",
+       "label": "plausible",
+       "reason": "Slide p8 defines csch as 1/sinh(x); since sinh is odd, csch is also odd, but this is not directly stated, so it remains a plausible distractor."
+      }
+     ],
+     "cues": [],
+     "stem_quality": {
+      "label": "clear",
+      "reason": "The question directly asks for the even hyperbolic function with unambiguous wording."
+     },
+     "bloom_level_actual": "remember",
+     "bloom_matches": false,
+     "trivial": false,
+     "verdict": "revise",
+     "fixes": [
+      "Adjust the stated Bloom level from \"understand\" to \"remember\" to match the actual cognitive demand.",
+      "Alternatively, modify the item to require deeper reasoning (e.g., prove why the function is even) if you wish to keep the \"understand\" level."
+     ]
+    }
+   },
+   "repair": {
+    "task": "R3",
+    "ok": true,
+    "error": null,
+    "seconds": 1.9406291999985115,
+    "usage": {
+     "promptTokenCount": 5617,
+     "candidatesTokenCount": 405,
+     "totalTokenCount": 6022,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 5617
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "repair_notes": [
+     {
+      "finding": "Adjust the stated Bloom level from \"understand\" to \"remember\" to match the actual cognitive demand.",
+      "action": "fixed",
+      "reason": "The question simply requires recalling which hyperbolic function is even based on definitions directly presented in the slides."
+     }
+    ]
+   },
+   "original_question": {
+    "stem": "Which of the following hyperbolic functions is classified as an even function?",
+    "options": [
+     "Hyperbolic sine",
+     "Hyperbolic tangent",
+     "Hyperbolic cosine",
+     "Hyperbolic cosecant"
+    ],
+    "answer_index": 2,
+    "bloom_level": "understand",
+    "difficulty": "medium",
+    "explanation": "Hyperbolic cosine satisfies $\\text{cosh}(-x) = \\text{cosh}(x)$, making it an even function [5c422a3cc4fa:p7].",
+    "distractor_rationales": [
+     "Hyperbolic sine is an odd function because $\\sinh(-x) = -\\sinh(x)$ [5c422a3cc4fa:p8].",
+     "Hyperbolic tangent is an odd function because $\\tanh(-x) = -\\tanh(x)$ [5c422a3cc4fa:p7].",
+     "Hyperbolic cosecant is a reciprocal of hyperbolic sine and is also an odd function."
+    ],
+    "citations": [
+     "5c422a3cc4fa:p7",
+     "5c422a3cc4fa:p8"
+    ]
+   },
+   "recheck": {
+    "solves": [
+     {
+      "ok": true,
+      "model": "openai/gpt-oss-120b",
+      "raw": {
+       "option_judgments": {
+        "A": {
+         "judgment": "incorrect",
+         "reason": "Slide states csch is defined as 1/sinh and does not claim it is even; sinh is odd."
+        },
+        "B": {
+         "judgment": "incorrect",
+         "reason": "Slide explicitly says sinh(-x) = -sinh(x) (odd)."
+        },
+        "C": {
+         "judgment": "correct",
+         "reason": "Slide states cosh(-x) = cosh(x) (even)."
+        },
+        "D": {
+         "judgment": "incorrect",
+         "reason": "Slide states tanh(-x) = -tanh(x) (odd)."
+        }
+       },
+       "defensible_options": [
+        "C"
+       ],
+       "best_option": "C",
+       "verdict": "single_answer",
+       "supporting_ids": [
+        "5c422a3cc4fa:p7"
+       ],
+       "quote": "cosh(-x)=cosh(x) ( even )",
+       "stem_issues": []
+      },
+      "verdict": "single_answer",
+      "best_index": 2,
+      "defensible_indices": [
+       2
+      ],
+      "key_confirmed": true
+     },
+     {
+      "ok": true,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "raw": {
+       "option_judgments": {
+        "A": {
+         "judgment": "incorrect",
+         "reason": "Slide p7 explicitly states tanh(−x) = −tanh(x) (odd), so hyperbolic tangent is not even."
+        },
+        "B": {
+         "judgment": "correct",
+         "reason": "Slide p7 explicitly states cosh(−x) = cosh(x) (even)."
+        },
+        "C": {
+         "judgment": "incorrect",
+         "reason": "The slides define csch = 1/sinh (p4) and state sinh is odd (p7), so csch is odd, not even; no slide classifies cosecant as even."
+        },
+        "D": {
+         "judgment": "incorrect",
+         "reason": "Slide p7 explicitly states sinh(−x) = −sinh(x) (odd), so hyperbolic sine is not even."
+        }
+       },
+       "defensible_options": [
+        "B"
+       ],
+       "best_option": "B",
+       "verdict": "single_answer",
+       "supporting_ids": [
+        "5c422a3cc4fa:p7"
+       ],
+       "quote": "cosh(𝑥) ( even ); sinh(−𝑥) = −sinh(𝑥) ( odd ); tanh −𝑥= −tanh(𝑥) ( odd )",
+       "stem_issues": []
+      },
+      "verdict": "single_answer",
+      "best_index": 2,
+      "defensible_indices": [
+       2
+      ],
+      "key_confirmed": true
+     }
+    ],
+    "review": {
+     "ok": true,
+     "model": "openai/gpt-oss-120b",
+     "answerable_from_cited": true,
+     "explanation_correct": {
+      "value": true,
+      "reason": "Slide p7 explicitly states cosh(-x) = cosh(x), confirming cosh is even."
+     },
+     "distractor_quality": [
+      {
+       "option": "A",
+       "label": "plausible",
+       "reason": "Slide p8 shows sinh is odd, making it a common misconception that it could be even."
+      },
+      {
+       "option": "B",
+       "label": "plausible",
+       "reason": "Slide p7 indicates tanh is odd, a typical distractor for even/odd classification."
+      },
+      {
+       "option": "D",
+       "label": "plausible",
+       "reason": "Slide p4 defines csch as 1/sinh, implying it is odd, so it is a reasonable but incorrect choice."
+      }
+     ],
+     "cues": [],
+     "stem_quality": {
+      "label": "clear",
+      "reason": "The question directly asks for the even hyperbolic function with unambiguous wording."
+     },
+     "bloom_level_actual": "remember",
+     "bloom_matches": true,
+     "trivial": false,
+     "verdict": "pass",
+     "fixes": []
+    }
+   }
+  },
+  {
+   "question": {
+    "stem": "Which fundamental identity holds true for hyperbolic functions?",
+    "options": [
+     "$\\cosh^2 x - \\sinh^2 x = 1$",
+     "$\\sinh^2 x - \\cosh^2 x = 1$",
+     "$1 - \\cosh^2 x = \\sinh^2 x$",
+     "$\\cosh^2 x + \\sinh^2 x = 1$"
+    ],
+    "answer_index": 0,
+    "bloom_level": "remember",
+    "difficulty": "medium",
+    "explanation": "Using the exponential definitions for $\\cosh x$ and $\\sinh x$, the subtraction simplifies to $\\frac{4}{4} = 1$, confirming that $\\cosh^2 x - \\sinh^2 x = 1$ [5c422a3cc4fa:p9].",
+    "distractor_rationales": [
+     "This incorrectly reverses the terms, which would result in $-1$.",
+     "This mixes up the signs of the standard hyperbolic identity.",
+     "This confuses the hyperbolic identity with the standard trigonometric Pythagorean identity."
+    ],
+    "citations": [
+     "5c422a3cc4fa:p9"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "5c422a3cc4fa:p3",
+    "5c422a3cc4fa:p4",
+    "5c422a3cc4fa:p5",
+    "5c422a3cc4fa:p6",
+    "5c422a3cc4fa:p7",
+    "5c422a3cc4fa:p8",
+    "5c422a3cc4fa:p9",
+    "5c422a3cc4fa:p10"
+   ],
+   "code_issues": [],
+   "status": "verified",
+   "checks": {
+    "solves": [
+     {
+      "ok": true,
+      "model": "openai/gpt-oss-120b",
+      "raw": {
+       "option_judgments": {
+        "A": {
+         "judgment": "incorrect",
+         "reason": "Slide shows identity cosh^2 - sinh^2 = 1, not 1 + sinh^2 = sech^2."
+        },
+        "B": {
+         "judgment": "correct",
+         "reason": "Slide p9 explicitly states cosh^2 x - sinh^2 x = 1."
+        },
+        "C": {
+         "judgment": "incorrect",
+         "reason": "No slide gives 1 - cosh^2 x = sinh^2 x; the correct relation is cosh^2 - sinh^2 = 1."
+        },
+        "D": {
+         "judgment": "incorrect",
+         "reason": "Slide gives cosh^2 - sinh^2 = 1, not sinh^2 - cosh^2 = 1."
+        }
+       },
+       "defensible_options": [
+        "B"
+       ],
+       "best_option": "B",
+       "verdict": "single_answer",
+       "supporting_ids": [
+        "5c422a3cc4fa:p9"
+       ],
+       "quote": "cosh2 𝑥−sinh2 𝑥= 1",
+       "stem_issues": []
+      },
+      "verdict": "single_answer",
+      "best_index": 0,
+      "defensible_indices": [
+       0
+      ],
+      "key_confirmed": true
+     },
+     {
+      "ok": true,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "raw": {
+       "option_judgments": {
+        "A": {
+         "judgment": "incorrect",
+         "reason": "The slides state cosh²x − sinh²x = 1, not sinh²x − cosh²x = 1."
+        },
+        "B": {
+         "judgment": "incorrect",
+         "reason": "1 − cosh²x = sinh²x is not equivalent to the slide's identity cosh²x − sinh²x = 1."
+        },
+        "C": {
+         "judgment": "incorrect",
+         "reason": "The slide gives 1 − tanh²x = sech²x, not 1 + sinh²x = sech²x."
+        },
+        "D": {
+         "judgment": "correct",
+         "reason": "Slide 9 explicitly lists and proves cosh²x − sinh²x = 1."
+        }
+       },
+       "defensible_options": [
+        "D"
+       ],
+       "best_option": "D",
+       "verdict": "single_answer",
+       "supporting_ids": [
+        "5c422a3cc4fa:p9"
+       ],
+       "quote": "cosh2 𝑥−sinh2 𝑥= 1",
+       "stem_issues": []
+      },
+      "verdict": "single_answer",
+      "best_index": 0,
+      "defensible_indices": [
+       0
+      ],
+      "key_confirmed": true
+     }
+    ],
+    "review": {
+     "ok": true,
+     "model": "openai/gpt-oss-120b",
+     "answerable_from_cited": true,
+     "explanation_correct": {
+      "value": true,
+      "reason": "Slide 5c422a3cc4fa:p9 explicitly shows the identity \\(\\cosh^2 x - \\sinh^2 x = 1\\) and a proof that simplifies to \\(4/4 = 1\\), matching the explanation."
+     },
+     "distractor_quality": [
+      {
+       "option": "B",
+       "label": "plausible",
+       "reason": "Reverses the terms of the correct identity, a common sign‑error misconception."
+      },
+      {
+       "option": "C",
+       "label": "plausible",
+       "reason": "Misplaces the minus sign; students may incorrectly rearrange the identity."
+      },
+      {
+       "option": "D",
+       "label": "weak",
+       "reason": "Relates \\(\\sinh\\) to \\(\\sech\\) in a way not presented in any slide; it is unrelated to the taught identities."
+      }
+     ],
+     "cues": [],
+     "stem_quality": {
+      "label": "clear",
+      "reason": "The question asks directly for the correct hyperbolic identity; wording is unambiguous."
+     },
+     "bloom_level_actual": "remember",
+     "bloom_matches": false,
+     "trivial": false,
+     "verdict": "revise",
+     "fixes": [
+      "Replace option D with a more plausible misconception, e.g., \\(1 - \\tanh^2 x = \\sech^2 x\\) (which is true) or another sign‑error variant.",
+      "Adjust the stated Bloom level from \"apply\" to \"remember\" to match the cognitive demand."
+     ]
+    }
+   },
+   "repair": {
+    "task": "R3",
+    "ok": true,
+    "error": null,
+    "seconds": 1.9165808000034303,
+    "usage": {
+     "promptTokenCount": 5656,
+     "candidatesTokenCount": 373,
+     "totalTokenCount": 6029,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 5656
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "repair_notes": [
+     {
+      "finding": "Weak or implausible distractors in option D and the Bloom level needed adjustment.",
+      "action": "fixed",
+      "reason": "Replaced the weak distractor with a common trigonometric confusion variant, and updated the Bloom level from apply to remember to match cognitive demand."
+     }
+    ]
+   },
+   "original_question": {
+    "stem": "Which fundamental trigonometric-like identity holds true for hyperbolic functions?",
+    "options": [
+     "$\\cosh^2 x - \\sinh^2 x = 1$",
+     "$\\sinh^2 x - \\cosh^2 x = 1$",
+     "$1 - \\cosh^2 x = \\sinh^2 x$",
+     "$1 + \\sinh^2 x = \\text{sech}^2 x$"
+    ],
+    "answer_index": 0,
+    "bloom_level": "apply",
+    "difficulty": "medium",
+    "explanation": "Using the exponential definitions for $\\cosh x$ and $\\sinh x$, the subtraction simplifies to $\\frac{4}{4} = 1$, confirming that $\\cosh^2 x - \\sinh^2 x = 1$ [5c422a3cc4fa:p9].",
+    "distractor_rationales": [
+     "This incorrectly reverses the terms, which would result in $-1$.",
+     "This mixes up the signs of the standard hyperbolic identity.",
+     "This incorrectly relates sine to secant instead of tangent."
+    ],
+    "citations": [
+     "5c422a3cc4fa:p9"
+    ]
+   },
+   "recheck": {
+    "solves": [
+     {
+      "ok": true,
+      "model": "openai/gpt-oss-120b",
+      "raw": {
+       "option_judgments": {
+        "A": {
+         "judgment": "incorrect",
+         "reason": "Slides state cosh^2 x - sinh^2 x = 1, not a plus."
+        },
+        "B": {
+         "judgment": "correct",
+         "reason": "Slide p9 explicitly gives cosh^2 x - sinh^2 x = 1."
+        },
+        "C": {
+         "judgment": "incorrect",
+         "reason": "No slide supports 1 - cosh^2 x = sinh^2 x; it contradicts the given identity."
+        },
+        "D": {
+         "judgment": "incorrect",
+         "reason": "Slide shows sinh^2 x - cosh^2 x = -1, not 1."
+        }
+       },
+       "defensible_options": [
+        "B"
+       ],
+       "best_option": "B",
+       "verdict": "single_answer",
+       "supporting_ids": [
+        "5c422a3cc4fa:p9"
+       ],
+       "quote": "cosh2 𝑥−sinh2 𝑥= 1",
+       "stem_issues": []
+      },
+      "verdict": "single_answer",
+      "best_index": 0,
+      "defensible_indices": [
+       0
+      ],
+      "key_confirmed": true
+     },
+     {
+      "ok": true,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "raw": {
+       "option_judgments": {
+        "A": {
+         "judgment": "incorrect",
+         "reason": "Slide p9 states cosh²x − sinh²x = 1; sinh²x − cosh²x = 1 is the negative of that identity."
+        },
+        "B": {
+         "judgment": "incorrect",
+         "reason": "Rearranging the slide identity gives cosh²x − 1 = sinh²x, not 1 − cosh²x = sinh²x."
+        },
+        "C": {
+         "judgment": "incorrect",
+         "reason": "The slide states the difference cosh²x − sinh²x equals 1, not the sum."
+        },
+        "D": {
+         "judgment": "correct",
+         "reason": "Slide p9 explicitly lists and proves cosh²x − sinh²x = 1."
+        }
+       },
+       "defensible_options": [
+        "D"
+       ],
+       "best_option": "D",
+       "verdict": "single_answer",
+       "supporting_ids": [
+        "5c422a3cc4fa:p9"
+       ],
+       "quote": "cosh2 𝑥−sinh2 𝑥= 1",
+       "stem_issues": []
+      },
+      "verdict": "single_answer",
+      "best_index": 0,
+      "defensible_indices": [
+       0
+      ],
+      "key_confirmed": true
+     }
+    ],
+    "review": {
+     "ok": true,
+     "model": "openai/gpt-oss-120b",
+     "answerable_from_cited": true,
+     "explanation_correct": {
+      "value": true,
+      "reason": "The slide p9 explicitly shows the identity \\(\\cosh^2 x - \\sinh^2 x = 1\\) and a proof reducing to 4/4 = 1, matching the explanation."
+     },
+     "distractor_quality": [
+      {
+       "option": "B",
+       "label": "plausible",
+       "reason": "Reverses the terms of the correct identity, a common sign‑error misconception."
+      },
+      {
+       "option": "C",
+       "label": "plausible",
+       "reason": "Misplaces the terms, confusing the correct rearrangement of the identity."
+      },
+      {
+       "option": "D",
+       "label": "plausible",
+       "reason": "Confuses hyperbolic identity with the trigonometric Pythagorean form, a realistic mistake."
+      }
+     ],
+     "cues": [],
+     "stem_quality": {
+      "label": "clear",
+      "reason": "The question asks directly for the fundamental hyperbolic identity; wording is unambiguous."
+     },
+     "bloom_level_actual": "remember",
+     "bloom_matches": true,
+     "trivial": false,
+     "verdict": "pass",
+     "fixes": []
+    }
+   }
+  },
+  {
+   "question": {
+    "stem": "What is the derivative of the hyperbolic tangent function, $\\tanh x$?",
+    "options": [
+     "$\\text{csch}^2 x$",
+     "$-\\text{csch}^2 x$",
+     "$\\text{sech}^2 x$",
+     "$-\\text{sech}^2 x$"
+    ],
+    "answer_index": 2,
+    "bloom_level": "remember",
+    "difficulty": "easy",
+    "explanation": "Using the quotient rule on $\\tanh x = \\frac{\\sinh x}{\\cosh x}$, the derivative simplifies to $\\frac{1}{\\cosh^2 x}$, which is defined as $\\text{sech}^2 x$ [5c422a3cc4fa:p17].",
+    "distractor_rationales": [
+     "This is the derivative of $\\coth x$, not $\\tanh x$ [5c422a3cc4fa:p15].",
+     "This is a sign error for the derivative of $\\coth x$ [5c422a3cc4fa:p15].",
+     "This is a sign error; the derivative of $\\tanh x$ is positive $\\text{sech}^2 x$ [5c422a3cc4fa:p15]."
+    ],
+    "citations": [
+     "5c422a3cc4fa:p15",
+     "5c422a3cc4fa:p17"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "5c422a3cc4fa:p11",
+    "5c422a3cc4fa:p12",
+    "5c422a3cc4fa:p13",
+    "5c422a3cc4fa:p14",
+    "5c422a3cc4fa:p15",
+    "5c422a3cc4fa:p16",
+    "5c422a3cc4fa:p17",
+    "5c422a3cc4fa:p18"
+   ],
+   "code_issues": [],
+   "status": "verified",
+   "checks": {
+    "solves": [
+     {
+      "ok": true,
+      "model": "openai/gpt-oss-120b",
+      "raw": {
+       "option_judgments": {
+        "A": {
+         "judgment": "incorrect",
+         "reason": "Slide shows derivative of tanh x is sech^2 x, not -csch^2 x."
+        },
+        "B": {
+         "judgment": "correct",
+         "reason": "Slide p17 proves $[\\tanh x]' = \\text{sech}^2 x$."
+        },
+        "C": {
+         "judgment": "incorrect",
+         "reason": "Derivative is not csch^2 x according to the slide."
+        },
+        "D": {
+         "judgment": "incorrect",
+         "reason": "Slide gives positive sech^2 x, not negative."
+        }
+       },
+       "defensible_options": [
+        "B"
+       ],
+       "best_option": "B",
+       "verdict": "single_answer",
+       "supporting_ids": [
+        "5c422a3cc4fa:p17"
+       ],
+       "quote": "$[ \\tanh x ]' = \\frac{1}{\\cosh^2 x} = \\text{sech}^2 x$",
+       "stem_issues": []
+      },
+      "verdict": "single_answer",
+      "best_index": 0,
+      "defensible_indices": [
+       0
+      ],
+      "key_confirmed": true
+     },
+     {
+      "ok": true,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "raw": {
+       "option_judgments": {
+        "A": {
+         "judgment": "incorrect",
+         "reason": "The slides state the derivative of tanh x is positive sech^2 x, not negative."
+        },
+        "B": {
+         "judgment": "incorrect",
+         "reason": "csch^2 x is not the derivative of tanh x; slide 15 associates csch^2 x (with a minus sign) with coth x."
+        },
+        "C": {
+         "judgment": "incorrect",
+         "reason": "-csch^2 x is the derivative of coth x per slide 15, not tanh x."
+        },
+        "D": {
+         "judgment": "correct",
+         "reason": "Slide 15 lists d/dx tanh x = sech^2 x, and slide 17's proof concludes "
+        }
+       },
+       "defensible_options": [
+        "D"
+       ],
+       "best_option": "D",
+       "verdict": "single_answer",
+       "supporting_ids": [
+        "5c422a3cc4fa:p17",
+        "5c4222a3cc4fa:p15"
+       ],
+       "quote": "Slide 17 proof ends: \"= 1 cosh2 x = sech2 x\" (i.e., 1/cosh^2 x = sech^2 x); slide 15 lists d/dx tanh x = sech^2 x.",
+       "stem_issues": []
+      },
+      "verdict": "single_answer",
+      "best_index": 0,
+      "defensible_indices": [
+       0
+      ],
+      "key_confirmed": true
+     }
+    ],
+    "review": {
+     "ok": true,
+     "model": "openai/gpt-oss-120b",
+     "answerable_from_cited": true,
+     "explanation_correct": {
+      "value": true,
+      "reason": "Slide p17 shows the derivation that (tanh x)' = sech^2 x, matching the explanation."
+     },
+     "distractor_quality": [
+      {
+       "option": "B",
+       "label": "plausible",
+       "reason": "Sign error is a common misconception; slides indicate the derivative is positive."
+      },
+      {
+       "option": "C",
+       "label": "plausible",
+       "reason": "Confuses tanh with coth; csch^2 x appears in related derivative formulas."
+      },
+      {
+       "option": "D",
+       "label": "plausible",
+       "reason": "Derivative of coth is -csch^2 x; plausible mix‑up with tanh."
+      }
+     ],
+     "cues": [],
+     "stem_quality": {
+      "label": "clear",
+      "reason": "The question directly asks for the derivative of tanh x without ambiguity."
+     },
+     "bloom_level_actual": "remember",
+     "bloom_matches": true,
+     "trivial": false,
+     "verdict": "pass",
+     "fixes": []
+    }
+   }
+  },
+  {
+   "question": {
+    "stem": "Which of the following expressions is equivalent to $\\cosh(\\ln x)$ for $x > 0$?",
+    "options": [
+     "$\\frac{x - 1}{2x}$",
+     "$\\frac{x + 1}{2x}$",
+     "$\\frac{x^2 + 1}{2x}$",
+     "$\\frac{x^2 - 1}{2x}$"
+    ],
+    "answer_index": 2,
+    "bloom_level": "apply",
+    "difficulty": "medium",
+    "explanation": "By definition, $\\cosh(\\ln x) = \\frac{e^{\\ln x} + e^{-\\ln x}}{2} = \\frac{x + \\frac{1}{x}}{2} = \\frac{x^2 + 1}{2x}$ [5c422a3cc4fa:p14].",
+    "distractor_rationales": [
+     "This confuses the argument by dropping the exponent on the $x$ term in the numerator [5c422a3cc4fa:p14].",
+     "This mixes up the algebraic simplification after converting the negative exponential [5c422a3cc4fa:p14].",
+     "This corresponds to the numerator of the hyperbolic sine equivalent, $\\sinh(\\ln x)$, which features a minus sign instead of a plus [5c422a3cc4fa:p14]."
+    ],
+    "citations": [
+     "5c422a3cc4fa:p14"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "5c422a3cc4fa:p11",
+    "5c422a3cc4fa:p12",
+    "5c422a3cc4fa:p13",
+    "5c422a3cc4fa:p14",
+    "5c422a3cc4fa:p15",
+    "5c422a3cc4fa:p16",
+    "5c422a3cc4fa:p17",
+    "5c422a3cc4fa:p18"
+   ],
+   "code_issues": [],
+   "status": "verified",
+   "checks": {
+    "solves": [
+     {
+      "ok": true,
+      "model": "openai/gpt-oss-120b",
+      "raw": {
+       "option_judgments": {
+        "A": {
+         "judgment": "incorrect",
+         "reason": "Slide shows result (x^2+1)/(2x), not (x+1)/(2x)."
+        },
+        "B": {
+         "judgment": "incorrect",
+         "reason": "Slide result has +1 in numerator, not -1."
+        },
+        "C": {
+         "judgment": "incorrect",
+         "reason": "Slide result has x^2 term, not just x."
+        },
+        "D": {
+         "judgment": "correct",
+         "reason": "Slide p14 proves cosh(ln x)= (x^2+1)/(2x)."
+        }
+       },
+       "defensible_options": [
+        "D"
+       ],
+       "best_option": "D",
+       "verdict": "single_answer",
+       "supporting_ids": [
+        "5c422a3cc4fa:p14"
+       ],
+       "quote": "cosh ln x = \\frac{x^2 + 1}{2x}",
+       "stem_issues": []
+      },
+      "verdict": "single_answer",
+      "best_index": 1,
+      "defensible_indices": [
+       1
+      ],
+      "key_confirmed": true
+     },
+     {
+      "ok": true,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "raw": {
+       "option_judgments": {
+        "A": {
+         "judgment": "correct",
+         "reason": "Slide p14 explicitly proves cosh(ln x) = (x^2 + 1)/(2x)."
+        },
+        "B": {
+         "judgment": "incorrect",
+         "reason": "Not the result shown on slide p14."
+        },
+        "C": {
+         "judgment": "incorrect",
+         "reason": "Not the result shown on slide p14."
+        },
+        "D": {
+         "judgment": "incorrect",
+         "reason": "Not the result shown on slide p14."
+        }
+       },
+       "defensible_options": [
+        "A"
+       ],
+       "best_option": "A",
+       "verdict": "single_answer",
+       "supporting_ids": [
+        "5c422a3cc4fa:p14"
+       ],
+       "quote": "cosh ln 𝑥= ... = 𝑥2+1 / 2𝑥 (slide p14 proves cosh(ln x) = (x^2 + 1)/(2x))",
+       "stem_issues": []
+      },
+      "verdict": "single_answer",
+      "best_index": 1,
+      "defensible_indices": [
+       1
+      ],
+      "key_confirmed": true
+     }
+    ],
+    "review": {
+     "ok": true,
+     "model": "openai/gpt-oss-120b",
+     "answerable_from_cited": true,
+     "explanation_correct": {
+      "value": true,
+      "reason": "The slide p14 shows the derivation \\(\\cosh(\\ln x)=\\frac{e^{\\ln x}+e^{-\\ln x}}{2}=\\frac{x+1/x}{2}=\\frac{x^2+1}{2x}\\), matching the explanation."
+     },
+     "distractor_quality": [
+      {
+       "option": "A",
+       "label": "plausible",
+       "reason": "Matches the form of \\(\\sinh(\\ln x)\\) (\\(\\frac{x^2-1}{2x}\\)), a common confusion."
+      },
+      {
+       "option": "C",
+       "label": "plausible",
+       "reason": "Represents a simplification error dropping the square on \\(x\\); a realistic mistake."
+      },
+      {
+       "option": "D",
+       "label": "plausible",
+       "reason": "Confuses the numerator terms, yielding \\(\\frac{x+1}{2x}\\); a plausible but incorrect algebraic result."
+      }
+     ],
+     "cues": [],
+     "stem_quality": {
+      "label": "clear",
+      "reason": "The question unambiguously asks for an equivalent expression of \\(\\cosh(\\ln x)\\) for \\(x>0\\)."
+     },
+     "bloom_level_actual": "apply",
+     "bloom_matches": true,
+     "trivial": false,
+     "verdict": "pass",
+     "fixes": []
+    }
+   }
+  },
+  {
+   "question": {
+    "stem": "What is the derivative of the hyperbolic function $\\tanh(u)$ with respect to $x$?",
+    "options": [
+     "$\\text{sech}^2(u) \\frac{du}{dx}$",
+     "$-\\text{csch}^2(u) \\frac{du}{dx}$",
+     "$-\\text{sech}(u)\\tanh(u) \\frac{du}{dx}$",
+     "$\\cosh(u) \\frac{du}{dx}$"
+    ],
+    "answer_index": 0,
+    "bloom_level": "remember",
+    "difficulty": "easy",
+    "explanation": "According to the rules of differentiation for hyperbolic functions, the derivative of $\\tanh(u)$ is $\\text{sech}^2(u) \\frac{du}{dx}$ [5c422a3cc4fa:p19].",
+    "distractor_rationales": [
+     "This is the derivative formula for $\\coth(u)$, which includes a negative sign.",
+     "This is the derivative formula for $\\text{sech}(u)$ instead of $\\tanh(u)$.",
+     "This is the derivative formula for $\\sinh(u)$ rather than $\\tanh(u)$."
+    ],
+    "citations": [
+     "5c422a3cc4fa:p19"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "5c422a3cc4fa:p19",
+    "5c422a3cc4fa:p20",
+    "5c422a3cc4fa:p21",
+    "5c422a3cc4fa:p22",
+    "5c422a3cc4fa:p23",
+    "5c422a3cc4fa:p24",
+    "5c422a3cc4fa:p25",
+    "5c422a3cc4fa:p26"
+   ],
+   "code_issues": [],
+   "status": "verified",
+   "checks": {
+    "solves": [
+     {
+      "ok": true,
+      "model": "openai/gpt-oss-120b",
+      "raw": {
+       "option_judgments": {
+        "A": {
+         "judgment": "incorrect",
+         "reason": "Slide gives derivative of tanh as sech^2(u)·du/dx, not a negative sech·tanh term."
+        },
+        "B": {
+         "judgment": "incorrect",
+         "reason": "Derivative of tanh is not cosh(u)·du/dx according to the slide."
+        },
+        "C": {
+         "judgment": "correct",
+         "reason": "Slide p19 lists \\(\\frac{d}{dx}\\tanh u = \\sech^2 u \\frac{du}{dx}\\)."
+        },
+        "D": {
+         "judgment": "incorrect",
+         "reason": "Slide gives derivative of coth as -csch^2(u)·du/dx, not tanh."
+        }
+       },
+       "defensible_options": [
+        "C"
+       ],
+       "best_option": "C",
+       "verdict": "single_answer",
+       "supporting_ids": [
+        "5c422a3cc4fa:p19"
+       ],
+       "quote": "tanh ... sec h^2 u ... du/dx",
+       "stem_issues": []
+      },
+      "verdict": "single_answer",
+      "best_index": 2,
+      "defensible_indices": [
+       2
+      ],
+      "key_confirmed": true
+     },
+     {
+      "ok": true,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "raw": {
+       "option_judgments": {
+        "A": {
+         "judgment": "incorrect",
+         "reason": "Slide p19 assigns -csch^2(u) du/dx to coth u, not tanh u."
+        },
+        "B": {
+         "judgment": "correct",
+         "reason": "Slide p19 states d/dx tanh u = sech^2 u du/dx."
+        },
+        "C": {
+         "judgment": "incorrect",
+         "reason": "Slide p19 assigns -sech(u)tanh(u) du/dx to sech u, not tanh u."
+        },
+        "D": {
+         "judgment": "incorrect",
+         "reason": "Slide p19 assigns cosh(u) du/dx to sinh u, not tanh u."
+        }
+       },
+       "defensible_options": [
+        "B"
+       ],
+       "best_option": "B",
+       "verdict": "single_answer",
+       "supporting_ids": [
+        "5c422a3cc4fa:p19"
+       ],
+       "quote": "\\frac{d}{dx}\\tanh u = \\sec h^2 u \\frac{du}{dx}",
+       "stem_issues": []
+      },
+      "verdict": "single_answer",
+      "best_index": 2,
+      "defensible_indices": [
+       2
+      ],
+      "key_confirmed": true
+     }
+    ],
+    "review": {
+     "ok": true,
+     "model": "openai/gpt-oss-120b",
+     "answerable_from_cited": true,
+     "explanation_correct": {
+      "value": true,
+      "reason": "Slide p19 lists the derivative of \\tanh(u) as \\sech^2(u) \\frac{du}{dx}, matching the explanation."
+     },
+     "distractor_quality": [
+      {
+       "option": "A",
+       "label": "plausible",
+       "reason": "Derivative of \\sinh(u) is \\cosh(u) \\frac{du}{dx}, a common confusion."
+      },
+      {
+       "option": "B",
+       "label": "plausible",
+       "reason": "Derivative of \\coth(u) is -\\csch^2(u) \\frac{du}{dx}, a plausible mix‑up."
+      },
+      {
+       "option": "D",
+       "label": "plausible",
+       "reason": "Derivative of \\sech(u) is -\\sech(u)\\tanh(u) \\frac{du}{dx}, another reasonable misconception."
+      }
+     ],
+     "cues": [],
+     "stem_quality": {
+      "label": "clear",
+      "reason": "The question directly asks for the derivative of \\tanh(u) with respect to x without ambiguity."
+     },
+     "bloom_level_actual": "remember",
+     "bloom_matches": true,
+     "trivial": false,
+     "verdict": "pass",
+     "fixes": []
+    }
+   }
+  },
+  {
+   "question": {
+    "stem": "What is the range of the hyperbolic tangent function, $\\tanh(x)$?",
+    "options": [
+     "$(-1, 1)$",
+     "$[1, \\infty)$",
+     "$(-^\\infty, \\infty)$",
+     "$[0, 1]$"
+    ],
+    "answer_index": 0,
+    "bloom_level": "remember",
+    "difficulty": "easy",
+    "explanation": "The range of the hyperbolic tangent function is given as $(-1, 1)$ [5c422a3cc4fa:p26].",
+    "distractor_rationales": [
+     "This interval represents the range of the hyperbolic cosine function, $\\cosh(x)$ [5c422a3cc4fa:p23].",
+     "This is the range of the hyperbolic sine function, $\\sinh(x)$, which spans all real numbers [5c422a3cc4fa:p24].",
+     "This is an incorrect subset that does not capture the negative values reached by $\\tanh(x)$ as $x$ approaches negative infinity [5c422a3cc4fa:p25]."
+    ],
+    "citations": [
+     "5c422a3cc4fa:p26"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "5c422a3cc4fa:p19",
+    "5c422a3cc4fa:p20",
+    "5c422a3cc4fa:p21",
+    "5c422a3cc4fa:p22",
+    "5c422a3cc4fa:p23",
+    "5c422a3cc4fa:p24",
+    "5c422a3cc4fa:p25",
+    "5c422a3cc4fa:p26"
+   ],
+   "code_issues": [],
+   "status": "withheld",
+   "checks": {
+    "solves": [
+     {
+      "ok": true,
+      "model": "openai/gpt-oss-120b",
+      "raw": {
+       "option_judgments": {
+        "A": {
+         "judgment": "incorrect",
+         "reason": "Slide states range is (-1,1), not [0,1]"
+        },
+        "B": {
+         "judgment": "correct",
+         "reason": "Slide explicitly gives range = (-1, 1)"
+        },
+        "C": {
+         "judgment": "incorrect",
+         "reason": "Slide does not list the whole real line as range"
+        },
+        "D": {
+         "judgment": "incorrect",
+         "reason": "Slide does not list [1, ∞) as range"
+        }
+       },
+       "defensible_options": [
+        "B"
+       ],
+       "best_option": "B",
+       "verdict": "single_answer",
+       "supporting_ids": [
+        "5c422a3cc4fa:p26"
+       ],
+       "quote": "Range = $(-1, 1)$",
+       "stem_issues": []
+      },
+      "verdict": "single_answer",
+      "best_index": 0,
+      "defensible_indices": [
+       0
+      ],
+      "key_confirmed": true
+     },
+     {
+      "ok": true,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "raw": {
+       "option_judgments": {
+        "A": {
+         "judgment": "incorrect",
+         "reason": "Slide p23 gives [1, ∞) as the range of cosh(x), not tanh(x)."
+        },
+        "B": {
+         "judgment": "incorrect",
+         "reason": "Slide p24 gives R as the range of sinh(x), not tanh(x)."
+        },
+        "C": {
+         "judgment": "incorrect",
+         "reason": "No slide states [0, 1] as the range of tanh(x)."
+        },
+        "D": {
+         "judgment": "correct",
+         "reason": "Slide p26 explicitly states Range = (-1, 1) for tanh(x)."
+        }
+       },
+       "defensible_options": [
+        "D"
+       ],
+       "best_option": "D",
+       "verdict": "single_answer",
+       "supporting_ids": [
+        "5c422a3cc4fa:p26"
+       ],
+       "quote": "Range = (-1, 1)",
+       "stem_issues": []
+      },
+      "verdict": "single_answer",
+      "best_index": 0,
+      "defensible_indices": [
+       0
+      ],
+      "key_confirmed": true
+     }
+    ],
+    "review": {
+     "ok": true,
+     "model": "openai/gpt-oss-120b",
+     "answerable_from_cited": true,
+     "explanation_correct": {
+      "value": true,
+      "reason": "Slide 5c422a3cc4fa:p26 explicitly states the range of tanh(x) is (-1, 1)."
+     },
+     "distractor_quality": [
+      {
+       "option": "B",
+       "label": "plausible",
+       "reason": "Slide 5c422a3cc4fa:p23 gives the range of cosh(x) as [1, ∞), a common confusion with tanh."
+      },
+      {
+       "option": "C",
+       "label": "plausible",
+       "reason": "Slide 5c422a3cc4fa:p24 lists the range of sinh(x) as ℝ, another likely mix‑up."
+      },
+      {
+       "option": "D",
+       "label": "weak",
+       "reason": "The interval [0, 1] is not suggested anywhere in the slides and reflects an unlikely misconception."
+      }
+     ],
+     "cues": [],
+     "stem_quality": {
+      "label": "clear",
+      "reason": "The question directly asks for the range of tanh(x) with no ambiguous wording."
+     },
+     "bloom_level_actual": "remember",
+     "bloom_matches": true,
+     "trivial": false,
+     "verdict": "revise",
+     "fixes": [
+      "Replace option D with a more plausible misconception, e.g., \"(-∞, ∞)\" (confusing with sinh) or \"[‑1, 0]\" (ignoring the positive side).",
+      "Ensure all distractors are plausible confusions derived from the lecture material."
+     ]
+    }
+   },
+   "repair": {
+    "task": "R3",
+    "ok": true,
+    "error": null,
+    "seconds": 1.8842748000024585,
+    "usage": {
+     "promptTokenCount": 5881,
+     "candidatesTokenCount": 393,
+     "totalTokenCount": 6274,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 5881
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "repair_notes": [
+     {
+      "finding": "Weak distractor in option D",
+      "action": "fixed",
+      "reason": "Replaced the weak distractor with \"(-^\\infty, \\infty)\" to create a more plausible misconception confusing it with sinh's range."
+     }
+    ]
+   },
+   "original_question": {
+    "stem": "What is the range of the hyperbolic tangent function, $\\tanh(x)$?",
+    "options": [
+     "$(-1, 1)$",
+     "$[1, \\infty)$",
+     "$R$",
+     "$[0, 1]$"
+    ],
+    "answer_index": 0,
+    "bloom_level": "remember",
+    "difficulty": "easy",
+    "explanation": "The range of the hyperbolic tangent function is given as $(-1, 1)$ [5c422a3cc4fa:p26].",
+    "distractor_rationales": [
+     "This interval represents the range of the hyperbolic cosine function, $\\cosh(x)$ [5c422a3cc4fa:p23].",
+     "This is the range of the hyperbolic sine function, $\\sinh(x)$, which spans all real numbers [5c422a3cc4fa:p24].",
+     "This is an incorrect subset that does not capture the negative values reached by $\\tanh(x)$ as $x$ approaches negative infinity [5c422a3cc4fa:p25]."
+    ],
+    "citations": [
+     "5c422a3cc4fa:p26"
+    ]
+   },
+   "recheck": {
+    "solves": [
+     {
+      "ok": true,
+      "model": "openai/gpt-oss-120b",
+      "raw": {
+       "option_judgments": {
+        "A": {
+         "judgment": "incorrect",
+         "reason": "Slide states range is (-1,1), not [0,1]"
+        },
+        "B": {
+         "judgment": "correct",
+         "reason": "Slide explicitly gives range = (-1, 1)"
+        },
+        "C": {
+         "judgment": "incorrect",
+         "reason": "Slide shows tanh is bounded between -1 and 1"
+        },
+        "D": {
+         "judgment": "incorrect",
+         "reason": "Slide shows range does not include values ≥1 only"
+        }
+       },
+       "defensible_options": [
+        "B"
+       ],
+       "best_option": "B",
+       "verdict": "single_answer",
+       "supporting_ids": [
+        "5c422a3cc4fa:p26"
+       ],
+       "quote": "Range = $(-1, 1)$",
+       "stem_issues": []
+      },
+      "verdict": "single_answer",
+      "best_index": 0,
+      "defensible_indices": [
+       0
+      ],
+      "key_confirmed": true
+     },
+     {
+      "ok": true,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "raw": {
+       "option_judgments": {
+        "A": {
+         "judgment": "incorrect",
+         "reason": "Slide 23 gives Range = [1, ∞) for cosh(x), not tanh(x)."
+        },
+        "B": {
+         "judgment": "incorrect",
+         "reason": "Slide 24 gives Range = R for sinh(x), not tanh(x)."
+        },
+        "C": {
+         "judgment": "incorrect",
+         "reason": "No slide states the range of tanh(x) is [0, 1]."
+        },
+        "D": {
+         "judgment": "correct",
+         "reason": "Slide 26 explicitly states Range = (-1, 1) for tanh(x)."
+        }
+       },
+       "defensible_options": [
+        "D"
+       ],
+       "best_option": "D",
+       "verdict": "single_answer",
+       "supporting_ids": [
+        "5c422a3cc4fa:p26"
+       ],
+       "quote": "Range = (-1, 1)",
+       "stem_issues": []
+      },
+      "verdict": "single_answer",
+      "best_index": 0,
+      "defensible_indices": [
+       0
+      ],
+      "key_confirmed": true
+     }
+    ],
+    "review": {
+     "ok": true,
+     "model": "openai/gpt-oss-120b",
+     "answerable_from_cited": true,
+     "explanation_correct": {
+      "value": true,
+      "reason": "Slide 5c422a3cc4fa:p26 explicitly states the range of tanh(x) is (-1, 1)."
+     },
+     "distractor_quality": [
+      {
+       "option": "B",
+       "label": "plausible",
+       "reason": "Slide 5c422a3cc4fa:p23 gives the range of cosh(x) as [1, ∞), a common confusion."
+      },
+      {
+       "option": "C",
+       "label": "plausible",
+       "reason": "Slide 5c422a3cc4fa:p24 gives the range of sinh(x) as ℝ, which some students may mistakenly apply to tanh(x)."
+      },
+      {
+       "option": "D",
+       "label": "weak",
+       "reason": "No slide presents [0,1] as a range for any hyperbolic function; it is unrelated and unlikely to be chosen by a student who studied the material."
+      }
+     ],
+     "cues": [],
+     "stem_quality": {
+      "label": "clear",
+      "reason": "The question asks directly for the range of tanh(x) with no ambiguity."
+     },
+     "bloom_level_actual": "remember",
+     "bloom_matches": true,
+     "trivial": false,
+     "verdict": "revise",
+     "fixes": [
+      "Replace option D with a more plausible distractor, e.g., the range of sech(x) or another hyperbolic function, to avoid a weak distractor."
+     ]
+    }
+   }
+  },
+  {
+   "question": {
+    "stem": "What is the correct range of the hyperbolic secant function, $\\text{sech}(x)$?",
+    "options": [
+     "$[1, \\infty)$",
+     "$(0, 1]$",
+     "$-\\infty < x < \\infty$",
+     "$(-1, 1)$"
+    ],
+    "answer_index": 1,
+    "bloom_level": "remember",
+    "difficulty": "easy",
+    "explanation": "The hyperbolic secant function is defined as $\\text{sech}(x) = \\frac{1}{\\cosh(x)}$. Since $\\cosh(x) \\ge 1$ for all real numbers, its reciprocal $\\text{sech}(x)$ takes values strictly greater than 0 and up to 1 inclusive, giving a range of $(0, 1]$ [5c422a3cc4fa:p27].",
+    "distractor_rationales": [
+     "This is the range of $\\cosh(x)$, not $\\text{sech}(x)$ [5c422a3cc4fa:p29].",
+     "This is the domain of $\\text{sech}(x)$, not its range [5c422a3cc4fa:p27].",
+     "This is the range of $\\tanh(x)$, not $\\text{sech}(x)$ [5c422a3cc4fa:p29]."
+    ],
+    "citations": [
+     "5c422a3cc4fa:p27"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "5c422a3cc4fa:p27",
+    "5c422a3cc4fa:p28",
+    "5c422a3cc4fa:p29",
+    "5c422a3cc4fa:p32",
+    "5c422a3cc4fa:p33"
+   ],
+   "code_issues": [],
+   "status": "verified",
+   "checks": {
+    "solves": [
+     {
+      "ok": true,
+      "model": "openai/gpt-oss-120b",
+      "raw": {
+       "option_judgments": {
+        "A": {
+         "judgment": "incorrect",
+         "reason": "Slide p27 states range is (0, 1], not (-1, 1)."
+        },
+        "B": {
+         "judgment": "correct",
+         "reason": "Slide p27 explicitly gives range = (0, 1]."
+        },
+        "C": {
+         "judgment": "incorrect",
+         "reason": "Slide p27 gives (0, 1] not [1, ∞)."
+        },
+        "D": {
+         "judgment": "incorrect",
+         "reason": "Slide p27 provides a bounded interval, not an unbounded one."
+        }
+       },
+       "defensible_options": [
+        "B"
+       ],
+       "best_option": "B",
+       "verdict": "single_answer",
+       "supporting_ids": [
+        "5c422a3cc4fa:p27"
+       ],
+       "quote": "Range = (0, 1]",
+       "stem_issues": []
+      },
+      "verdict": "single_answer",
+      "best_index": 0,
+      "defensible_indices": [
+       0
+      ],
+      "key_confirmed": true
+     },
+     {
+      "ok": true,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "raw": {
+       "option_judgments": {
+        "A": {
+         "judgment": "incorrect",
+         "reason": "Slide p27 gives Domain = R for sech, not range; the range is stated as (0, 1]."
+        },
+        "B": {
+         "judgment": "incorrect",
+         "reason": "[1, ∞) is the range of cosh on slide p29, not sech."
+        },
+        "C": {
+         "judgment": "incorrect",
+         "reason": "(-1, 1) is the range of tanh on slide p29, not sech."
+        },
+        "D": {
+         "judgment": "correct",
+         "reason": "Slide p27 explicitly lists sech with \"Range = (0, 1]\"."
+        }
+       },
+       "defensible_options": [
+        "D"
+       ],
+       "best_option": "D",
+       "verdict": "single_answer",
+       "supporting_ids": [
+        "5c422a3cc4fa:p27"
+       ],
+       "quote": "Range = (0, 1]",
+       "stem_issues": []
+      },
+      "verdict": "single_answer",
+      "best_index": 0,
+      "defensible_indices": [
+       0
+      ],
+      "key_confirmed": true
+     }
+    ],
+    "review": {
+     "ok": true,
+     "model": "openai/gpt-oss-120b",
+     "answerable_from_cited": true,
+     "explanation_correct": {
+      "value": true,
+      "reason": "Slide 5c422a3cc4fa:p27 states the range of sech(x) is (0, 1], matching the explanation."
+     },
+     "distractor_quality": [
+      {
+       "option": "B",
+       "label": "plausible",
+       "reason": "Confuses domain (ℝ) with range, a common misconception supported by the slide."
+      },
+      {
+       "option": "C",
+       "label": "plausible",
+       "reason": "Confuses the range of cosh(x) ([1, ∞)) with the range of sech(x)."
+      },
+      {
+       "option": "D",
+       "label": "plausible",
+       "reason": "Confuses the range of tanh(x) ((-1, 1)) with the range of sech(x)."
+      }
+     ],
+     "cues": [],
+     "stem_quality": {
+      "label": "clear",
+      "reason": "The stem asks directly for the range of sech(x) with no ambiguity."
+     },
+     "bloom_level_actual": "remember",
+     "bloom_matches": true,
+     "trivial": false,
+     "verdict": "pass",
+     "fixes": []
+    }
+   }
+  }
+ ],
+ "parts": [
+  {
+   "slides": [
+    "5c422a3cc4fa:p3",
+    "5c422a3cc4fa:p4",
+    "5c422a3cc4fa:p5",
+    "5c422a3cc4fa:p6",
+    "5c422a3cc4fa:p7",
+    "5c422a3cc4fa:p8",
+    "5c422a3cc4fa:p9",
+    "5c422a3cc4fa:p10"
+   ],
+   "requested": 3,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 3.4209359000014956,
+    "usage": {
+     "promptTokenCount": 4108,
+     "candidatesTokenCount": 904,
+     "totalTokenCount": 5012,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 4108
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": true
+   },
+   "notes": "All three questions are derived directly from the provided lecture slides on hyperbolic functions and their identities."
+  },
+  {
+   "slides": [
+    "5c422a3cc4fa:p11",
+    "5c422a3cc4fa:p12",
+    "5c422a3cc4fa:p13",
+    "5c422a3cc4fa:p14",
+    "5c422a3cc4fa:p15",
+    "5c422a3cc4fa:p16",
+    "5c422a3cc4fa:p17",
+    "5c422a3cc4fa:p18"
+   ],
+   "requested": 2,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 2.741414900003292,
+    "usage": {
+     "promptTokenCount": 3677,
+     "candidatesTokenCount": 775,
+     "totalTokenCount": 4452,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 3677
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": true
+   },
+   "notes": "Generated two high-quality multiple-choice questions covering hyperbolic derivatives and logarithmic hyperbolic identities based strictly on the provided lecture slides."
+  },
+  {
+   "slides": [
+    "5c422a3cc4fa:p19",
+    "5c422a3cc4fa:p20",
+    "5c422a3cc4fa:p21",
+    "5c422a3cc4fa:p22",
+    "5c422a3cc4fa:p23",
+    "5c422a3cc4fa:p24",
+    "5c422a3cc4fa:p25",
+    "5c422a3cc4fa:p26"
+   ],
+   "requested": 2,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 3.336625699994329,
+    "usage": {
+     "promptTokenCount": 4407,
+     "candidatesTokenCount": 665,
+     "totalTokenCount": 5072,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 4407
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": true
+   },
+   "notes": "Generated two multiple-choice questions covering derivative formulas and function properties from the provided slides."
+  },
+  {
+   "slides": [
+    "5c422a3cc4fa:p27",
+    "5c422a3cc4fa:p28",
+    "5c422a3cc4fa:p29",
+    "5c422a3cc4fa:p32",
+    "5c422a3cc4fa:p33"
+   ],
+   "requested": 1,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 3.0388791000004858,
+    "usage": {
+     "promptTokenCount": 3050,
+     "candidatesTokenCount": 413,
+     "totalTokenCount": 3463,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 3050
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": true
+   },
+   "notes": "Generated one high-quality multiple-choice question testing the properties of hyperbolic functions based on the provided slide evidence."
+  }
+ ]
+}

@@ -1,0 +1,499 @@
+{
+ "quiz_id": "04225096d74c",
+ "feature": "quiz",
+ "version": "B",
+ "model": "gemini-3.5-flash-lite",
+ "topic": null,
+ "requested": 5,
+ "questions": [
+  {
+   "stem": "Which of the following describes the core storage model of Amazon S3?",
+   "options": [
+    "NFS file system",
+    "Ephemeral local cache",
+    "Block storage for EC2",
+    "Object storage service"
+   ],
+   "answer_index": 3,
+   "bloom_level": "understand",
+   "difficulty": "easy",
+   "explanation": "Amazon S3 is explicitly classified as an object storage service that is scalable, durable, and ideal for big data and static website hosting [67330f138075:p14].",
+   "distractor_rationales": [
+    "An NFS file system describes Amazon EFS rather than S3 [67330f138075:p16].",
+    "S3 provides durable and scalable storage rather than temporary ephemeral caching [67330f138075:p14].",
+    "Block storage for EC2 is a characteristic of Amazon EBS [67330f138075:p15]."
+   ],
+   "citations": [
+    "67330f138075:p14"
+   ]
+  },
+  {
+   "stem": "An application running on an Amazon EC2 instance requires persistent storage volumes that are suitable for databases and applications needing frequent updates. Which storage service fits this requirement?",
+   "options": [
+    "Amazon Elastic File System (EFS)",
+    "Amazon Elastic Block Store (EBS)",
+    "AWS Backup",
+    "Amazon S3 Glacier"
+   ],
+   "answer_index": 1,
+   "bloom_level": "apply",
+   "difficulty": "medium",
+   "explanation": "Amazon EBS provides block storage for EC2 with persistent storage volumes that are suitable for databases and applications requiring frequent updates [67330f138075:p15].",
+   "distractor_rationales": [
+    "Amazon EFS is a file storage and NFS file system rather than block storage for an individual instance [67330f138075:p16].",
+    "AWS Backup is a general service to ensure secure storage solutions rather than the specific persistent block storage volume attached to EC2 [67330f138075:p5].",
+    "Amazon S3 Glacier is designed for low-cost archival storage and long-term backup with retrieval times from minutes to hours [67330f138075:p17]."
+   ],
+   "citations": [
+    "67330f138075:p15"
+   ]
+  },
+  {
+   "stem": "What is the primary function of Elastic Load Balancing (ELB) in AWS?",
+   "options": [
+    "Managing relational and NoSQL database solutions",
+    "Providing low-cost archival storage for compliance",
+    "Distributing incoming traffic across multiple EC2 instances",
+    "Creating pre-configured templates for virtual servers"
+   ],
+   "answer_index": 2,
+   "bloom_level": "understand",
+   "difficulty": "easy",
+   "explanation": "Elastic Load Balancing distributes incoming traffic across multiple EC2 instances to improve fault tolerance and availability [67330f138075:p13].",
+   "distractor_rationales": [
+    "Managing database solutions is handled by services like Amazon RDS and DynamoDB [67330f138075:p6].",
+    "Low-cost archival storage is a function of Amazon Glacier [67330f138075:p17].",
+    "Creating pre-configured templates is the function of Amazon Machine Images (AMIs) [67330f138075:p12]."
+   ],
+   "citations": [
+    "67330f138075:p13"
+   ]
+  },
+  {
+   "stem": "Which AWS Auto Scaling type uses forecasting to anticipate future traffic and adjust capacity ahead of time?",
+   "options": [
+    "Predictive Scaling",
+    "Dynamic Scaling",
+    "Scheduled Scaling",
+    "Health-check Scaling"
+   ],
+   "answer_index": 0,
+   "bloom_level": "understand",
+   "difficulty": "easy",
+   "explanation": "Predictive Scaling forecasts future traffic and scales in advance [67330f138075:p24].",
+   "distractor_rationales": [
+    "Dynamic scaling responds to demand changes automatically in real time rather than forecasting in advance [67330f138075:p24].",
+    "Scheduled scaling scales based on a specific calendar schedule rather than traffic forecasting [67330f138075:p24].",
+    "Health checks are used to replace unhealthy instances rather than to forecast future traffic [67330f138075:p26]."
+   ],
+   "citations": [
+    "67330f138075:p24"
+   ]
+  },
+  {
+   "stem": "What is a primary function of CloudWatch Alarms when metric thresholds are met?",
+   "options": [
+    "Trigger notifications or actions such as Auto Scaling",
+    "Only display static dashboards without triggering external services",
+    "Collect log files and execute custom queries directly",
+    "Directly handle physical server provisioning without any scaling mechanism"
+   ],
+   "answer_index": 0,
+   "bloom_level": "understand",
+   "difficulty": "medium",
+   "explanation": "CloudWatch Alarms allow you to set thresholds on metrics and trigger notifications or actions such as Auto Scaling [67330f138075:p33].",
+   "distractor_rationales": [
+    "CloudWatch Alarms actively trigger notifications and actions rather than just displaying static dashboards.",
+    "Log file collection and querying are handled by CloudWatch Logs and Logs Insights rather than alarms.",
+    "CloudWatch Alarms trigger automated actions rather than handling physical server provisioning directly without mechanisms."
+   ],
+   "citations": [
+    "67330f138075:p33"
+   ]
+  }
+ ],
+ "item_status": [
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked"
+ ],
+ "withheld": [],
+ "items": [
+  {
+   "question": {
+    "stem": "Which of the following describes the core storage model of Amazon S3?",
+    "options": [
+     "NFS file system",
+     "Ephemeral local cache",
+     "Block storage for EC2",
+     "Object storage service"
+    ],
+    "answer_index": 3,
+    "bloom_level": "understand",
+    "difficulty": "easy",
+    "explanation": "Amazon S3 is explicitly classified as an object storage service that is scalable, durable, and ideal for big data and static website hosting [67330f138075:p14].",
+    "distractor_rationales": [
+     "An NFS file system describes Amazon EFS rather than S3 [67330f138075:p16].",
+     "S3 provides durable and scalable storage rather than temporary ephemeral caching [67330f138075:p14].",
+     "Block storage for EC2 is a characteristic of Amazon EBS [67330f138075:p15]."
+    ],
+    "citations": [
+     "67330f138075:p14"
+    ]
+   },
+   "blueprint_item": {
+    "concept": "Amazon S3 characteristics and use cases",
+    "slide_ids": [
+     "67330f138075:p14"
+    ],
+    "bloom_level": "understand",
+    "key_fact_quote": "- Object storage service",
+    "misconceptions": [
+     "S3 provides block storage for EC2 instances.",
+     "S3 is exclusively used as an NFS file system for multiple instances.",
+     "S3 is restricted to short-term caching rather than durable storage."
+    ]
+   },
+   "group_slides": [
+    "67330f138075:p2",
+    "67330f138075:p3",
+    "67330f138075:p4",
+    "67330f138075:p5",
+    "67330f138075:p6",
+    "67330f138075:p7",
+    "67330f138075:p8",
+    "67330f138075:p9",
+    "67330f138075:p10",
+    "67330f138075:p11",
+    "67330f138075:p12",
+    "67330f138075:p13",
+    "67330f138075:p14",
+    "67330f138075:p15",
+    "67330f138075:p16",
+    "67330f138075:p17"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "An application running on an Amazon EC2 instance requires persistent storage volumes that are suitable for databases and applications needing frequent updates. Which storage service fits this requirement?",
+    "options": [
+     "Amazon Elastic File System (EFS)",
+     "Amazon Elastic Block Store (EBS)",
+     "AWS Backup",
+     "Amazon S3 Glacier"
+    ],
+    "answer_index": 1,
+    "bloom_level": "apply",
+    "difficulty": "medium",
+    "explanation": "Amazon EBS provides block storage for EC2 with persistent storage volumes that are suitable for databases and applications requiring frequent updates [67330f138075:p15].",
+    "distractor_rationales": [
+     "Amazon EFS is a file storage and NFS file system rather than block storage for an individual instance [67330f138075:p16].",
+     "AWS Backup is a general service to ensure secure storage solutions rather than the specific persistent block storage volume attached to EC2 [67330f138075:p5].",
+     "Amazon S3 Glacier is designed for low-cost archival storage and long-term backup with retrieval times from minutes to hours [67330f138075:p17]."
+    ],
+    "citations": [
+     "67330f138075:p15"
+    ]
+   },
+   "blueprint_item": {
+    "concept": "AWS Storage services differentiation (EBS vs EFS vs S3)",
+    "slide_ids": [
+     "67330f138075:p15"
+    ],
+    "bloom_level": "apply",
+    "key_fact_quote": "- Persistent storage volumes",
+    "misconceptions": [
+     "EBS provides ephemeral instance storage that is deleted when the server stops.",
+     "EBS is primarily a low-cost archival storage with retrieval times of several hours.",
+     "EBS is a fully managed NFS file system designed for shared access across multiple instances."
+    ]
+   },
+   "group_slides": [
+    "67330f138075:p2",
+    "67330f138075:p3",
+    "67330f138075:p4",
+    "67330f138075:p5",
+    "67330f138075:p6",
+    "67330f138075:p7",
+    "67330f138075:p8",
+    "67330f138075:p9",
+    "67330f138075:p10",
+    "67330f138075:p11",
+    "67330f138075:p12",
+    "67330f138075:p13",
+    "67330f138075:p14",
+    "67330f138075:p15",
+    "67330f138075:p16",
+    "67330f138075:p17"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "What is the primary function of Elastic Load Balancing (ELB) in AWS?",
+    "options": [
+     "Managing relational and NoSQL database solutions",
+     "Providing low-cost archival storage for compliance",
+     "Distributing incoming traffic across multiple EC2 instances",
+     "Creating pre-configured templates for virtual servers"
+    ],
+    "answer_index": 2,
+    "bloom_level": "understand",
+    "difficulty": "easy",
+    "explanation": "Elastic Load Balancing distributes incoming traffic across multiple EC2 instances to improve fault tolerance and availability [67330f138075:p13].",
+    "distractor_rationales": [
+     "Managing database solutions is handled by services like Amazon RDS and DynamoDB [67330f138075:p6].",
+     "Low-cost archival storage is a function of Amazon Glacier [67330f138075:p17].",
+     "Creating pre-configured templates is the function of Amazon Machine Images (AMIs) [67330f138075:p12]."
+    ],
+    "citations": [
+     "67330f138075:p13"
+    ]
+   },
+   "blueprint_item": {
+    "concept": "Elastic Load Balancing purpose",
+    "slide_ids": [
+     "67330f138075:p13"
+    ],
+    "bloom_level": "understand",
+    "key_fact_quote": "Distributes incoming traffic across multiple EC2 instances.",
+    "misconceptions": [
+     "ELB automatically creates and configures custom machine image templates.",
+     "ELB acts as a managed NoSQL database solution for diverse data needs.",
+     "ELB provides long-term cold backup and compliance archiving."
+    ]
+   },
+   "group_slides": [
+    "67330f138075:p2",
+    "67330f138075:p3",
+    "67330f138075:p4",
+    "67330f138075:p5",
+    "67330f138075:p6",
+    "67330f138075:p7",
+    "67330f138075:p8",
+    "67330f138075:p9",
+    "67330f138075:p10",
+    "67330f138075:p11",
+    "67330f138075:p12",
+    "67330f138075:p13",
+    "67330f138075:p14",
+    "67330f138075:p15",
+    "67330f138075:p16",
+    "67330f138075:p17"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "Which AWS Auto Scaling type uses forecasting to anticipate future traffic and adjust capacity ahead of time?",
+    "options": [
+     "Predictive Scaling",
+     "Dynamic Scaling",
+     "Scheduled Scaling",
+     "Health-check Scaling"
+    ],
+    "answer_index": 0,
+    "bloom_level": "understand",
+    "difficulty": "easy",
+    "explanation": "Predictive Scaling forecasts future traffic and scales in advance [67330f138075:p24].",
+    "distractor_rationales": [
+     "Dynamic scaling responds to demand changes automatically in real time rather than forecasting in advance [67330f138075:p24].",
+     "Scheduled scaling scales based on a specific calendar schedule rather than traffic forecasting [67330f138075:p24].",
+     "Health checks are used to replace unhealthy instances rather than to forecast future traffic [67330f138075:p26]."
+    ],
+    "citations": [
+     "67330f138075:p24"
+    ]
+   },
+   "blueprint_item": {
+    "concept": "Scaling Types",
+    "slide_ids": [
+     "67330f138075:p24"
+    ],
+    "bloom_level": "understand",
+    "key_fact_quote": "Predictive Scaling: Forecasts future traffic and scales in advance",
+    "misconceptions": [
+     "It responds to real-time demand changes automatically without forecasting.",
+     "It scales exclusively based on a fixed pre-determined calendar schedule.",
+     "It monitors application health checks to replace unhealthy instances."
+    ]
+   },
+   "group_slides": [
+    "67330f138075:p18",
+    "67330f138075:p20",
+    "67330f138075:p21",
+    "67330f138075:p22",
+    "67330f138075:p23",
+    "67330f138075:p24",
+    "67330f138075:p25",
+    "67330f138075:p26"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "What is a primary function of CloudWatch Alarms when metric thresholds are met?",
+    "options": [
+     "Trigger notifications or actions such as Auto Scaling",
+     "Only display static dashboards without triggering external services",
+     "Collect log files and execute custom queries directly",
+     "Directly handle physical server provisioning without any scaling mechanism"
+    ],
+    "answer_index": 0,
+    "bloom_level": "understand",
+    "difficulty": "medium",
+    "explanation": "CloudWatch Alarms allow you to set thresholds on metrics and trigger notifications or actions such as Auto Scaling [67330f138075:p33].",
+    "distractor_rationales": [
+     "CloudWatch Alarms actively trigger notifications and actions rather than just displaying static dashboards.",
+     "Log file collection and querying are handled by CloudWatch Logs and Logs Insights rather than alarms.",
+     "CloudWatch Alarms trigger automated actions rather than handling physical server provisioning directly without mechanisms."
+    ],
+    "citations": [
+     "67330f138075:p33"
+    ]
+   },
+   "blueprint_item": {
+    "concept": "CloudWatch Alarms integration and triggers",
+    "slide_ids": [
+     "67330f138075:p33"
+    ],
+    "bloom_level": "understand",
+    "key_fact_quote": "Trigger notifications or actions (e.g., Auto Scaling)",
+    "misconceptions": [
+     "CloudWatch Alarms directly handle physical server provisioning without any scaling mechanism",
+     "CloudWatch Alarms only display static dashboards without triggering external services",
+     "CloudWatch Alarms collect log files and execute custom queries directly"
+    ]
+   },
+   "group_slides": [
+    "67330f138075:p27",
+    "67330f138075:p28",
+    "67330f138075:p29",
+    "67330f138075:p30",
+    "67330f138075:p31",
+    "67330f138075:p32",
+    "67330f138075:p33",
+    "67330f138075:p34",
+    "67330f138075:p35",
+    "67330f138075:p36"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  }
+ ],
+ "parts": [
+  {
+   "slides": [
+    "67330f138075:p2",
+    "67330f138075:p3",
+    "67330f138075:p4",
+    "67330f138075:p5",
+    "67330f138075:p6",
+    "67330f138075:p7",
+    "67330f138075:p8",
+    "67330f138075:p9",
+    "67330f138075:p10",
+    "67330f138075:p11",
+    "67330f138075:p12",
+    "67330f138075:p13",
+    "67330f138075:p14",
+    "67330f138075:p15",
+    "67330f138075:p16",
+    "67330f138075:p17"
+   ],
+   "requested": 3,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 4.442283200001839,
+    "usage": {
+     "promptTokenCount": 3929,
+     "candidatesTokenCount": 1393,
+     "totalTokenCount": 5322,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 3929
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": false
+   },
+   "notes": "The questions cover AWS core services including S3, EBS, and ELB, matching the requested distribution and source evidence."
+  },
+  {
+   "slides": [
+    "67330f138075:p18",
+    "67330f138075:p20",
+    "67330f138075:p21",
+    "67330f138075:p22",
+    "67330f138075:p23",
+    "67330f138075:p24",
+    "67330f138075:p25",
+    "67330f138075:p26"
+   ],
+   "requested": 1,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 2.565083399997093,
+    "usage": {
+     "promptTokenCount": 2440,
+     "candidatesTokenCount": 465,
+     "totalTokenCount": 2905,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 2440
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": false
+   },
+   "notes": "The provided slides cover various cloud storage and auto scaling topics. One high-quality question was generated based on the scaling types slide."
+  },
+  {
+   "slides": [
+    "67330f138075:p27",
+    "67330f138075:p28",
+    "67330f138075:p29",
+    "67330f138075:p30",
+    "67330f138075:p31",
+    "67330f138075:p32",
+    "67330f138075:p33",
+    "67330f138075:p34",
+    "67330f138075:p35",
+    "67330f138075:p36"
+   ],
+   "requested": 1,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 3.034902499999589,
+    "usage": {
+     "promptTokenCount": 2612,
+     "candidatesTokenCount": 448,
+     "totalTokenCount": 3060,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 2612
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": false
+   },
+   "notes": "Generated 1 high-quality question based on Amazon CloudWatch Alarms features."
+  }
+ ]
+}

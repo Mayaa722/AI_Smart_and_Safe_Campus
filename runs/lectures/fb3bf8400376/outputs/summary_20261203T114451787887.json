@@ -1,0 +1,142 @@
+{
+ "feature": "summary",
+ "version": "B",
+ "model": "gemini-3.5-flash-lite",
+ "trimmed_evidence": false,
+ "skipped_non_content": [],
+ "generation": {
+  "ok": true,
+  "error": null,
+  "seconds": 8.039788799999997,
+  "usage": {
+   "promptTokenCount": 2513,
+   "candidatesTokenCount": 1721,
+   "totalTokenCount": 4234,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2513
+    }
+   ],
+   "serviceTier": "standard"
+  },
+  "cached": false
+ },
+ "raw_output": {
+  "outline": [
+   {
+    "heading": "The Law of Demand and Supply",
+    "slide_ids": [
+     "fb3bf8400376:p1"
+    ],
+    "key_points": [
+     "The law of demand states that when the price of a good rises, the quantity demanded falls, assuming ceteris paribus [fb3bf8400376:p1].",
+     "Demand shifters include consumer income, prices of related goods, tastes, expectations, and the number of buyers [fb3bf8400376:p1].",
+     "The law of supply states that a higher price leads producers to supply a larger quantity, assuming ceteris paribus [fb3bf8400376:p1].",
+     "Supply shifters include input costs, technology, taxes and subsidies, expectations, and the number of sellers [fb3bf8400376:p1]."
+    ]
+   },
+   {
+    "heading": "Demand and Supply Schedule and Market Equilibrium",
+    "slide_ids": [
+     "fb3bf8400376:p1",
+     "fb3bf8400376:p2"
+    ],
+    "key_points": [
+     "At a price of 20 EGP/kg, both quantity demanded and quantity supplied are 60 thousand kg per week, representing market equilibrium [fb3bf8400376:p1].",
+     "Using equations $Q_d = 100 - 2P$ and $Q_s = 20 + 2P$, the equilibrium price is $20$ EGP per kg and quantity is $60$ thousand kg per week [fb3bf8400376:p2].",
+     "Total spending by consumers at equilibrium is calculated as $20 \\times 60,000 = 1.2$ million EGP per week [fb3bf8400376:p2]."
+    ]
+   },
+   {
+    "heading": "Price Controls and Price Elasticity of Demand",
+    "slide_ids": [
+     "fb3bf8400376:p2"
+    ],
+    "key_points": [
+     "A price ceiling is a legal maximum price that only has an effect if set below the equilibrium price [fb3bf8400376:p2].",
+     "Price elasticity of demand measures how strongly quantity demanded responds to price: $\\text{PED} = \\frac{\\% \\text{ change in quantity demanded}}{\\% \\text{ change in price}}$ [fb3bf8400376:p2].",
+     "If $|\\text{PED}| > 1$ demand is elastic, and if $|\\text{PED}| < 1$ demand is inelastic [fb3bf8400376:p2]."
+    ]
+   }
+  ],
+  "skipped_slides": [],
+  "title": "Revision Summary: Supply, Demand and Market Equilibrium",
+  "body": "## Overview\nThis lecture covers the fundamental microeconomic concepts of supply and demand, including the laws governing them and market schedules [fb3bf8400376:p1]. It further explains how to mathematically calculate market equilibrium, analyze price controls, and measure the price elasticity of demand [fb3bf8400376:p2].\n\n## The Law of Demand and Supply\n* The law of demand states that, other things being equal (ceteris paribus), when the price of a good rises, the quantity demanded falls [fb3bf8400376:p1].\n* A change in a good's own price causes a movement along the demand curve, while a change in any other factor shifts the entire curve [fb3bf8400376:p1].\n* The main demand shifters include consumer income, prices of related goods, tastes, expectations about future prices, and the number of buyers [fb3bf8400376:p1].\n* The law of supply states that, other things being equal, a higher price leads producers to supply a larger quantity [fb3bf8400376:p1].\n* Supply shifters include input costs, technology, taxes and subsidies, expectations, and the number of sellers [fb3bf8400376:p1].\n\n## Demand and Supply Schedule and Market Equilibrium\n* In the tomato market schedule, quantities are measured in thousand kg per week [fb3bf8400376:p1].\n* At a price of 20 EGP/kg, the quantity demanded equals 60 and the quantity supplied equals 60, creating market equilibrium [fb3bf8400376:p1].\n* Using the linear equations $Q_d = 100 - 2P$ and $Q_s = 20 + 2P$, setting them equal yields an equilibrium price $P$ of 20 EGP per kg and an equilibrium quantity of 60 thousand kg per week [fb3bf8400376:p2].\n* Total spending by consumers at equilibrium is $20 \\times 60,000 = 1.2$ million EGP per week [fb3bf8400376:p2].\n\n## Price Controls and Price Elasticity of Demand\n* A price ceiling is a legal maximum price that only has an effect if it is set below equilibrium [fb3bf8400376:p2].\n* Setting a ceiling of 15 EGP creates a quantity demanded of 70 and quantity supplied of 50, resulting in a shortage of 20 thousand kg per week [fb3bf8400376:p2].\n* A price floor is a legal minimum price that only has an effect if set above equilibrium, causing a surplus [fb3bf8400376:p2].\n* Price elasticity of demand (PED) is defined as $\\text{PED} = \\frac{\\% \\text{ change in quantity demanded}}{\\% \\text{ change in price}}$ [fb3bf8400376:p2].\n* If $|\\text{PED}| > 1$, demand is elastic; if $|\\text{PED}| < 1$, demand is inelastic [fb3bf8400376:p2].\n\n## Key takeaways\n* Price changes move you along a curve, whereas other factors shift the curve [fb3bf8400376:p2].\n* An increase in demand raises both equilibrium price and quantity [fb3bf8400376:p2].\n* An increase in supply lowers price but raises quantity [fb3bf8400376:p2].\n* Quiz 1 covers Lectures 1-3, takes place on Tuesday 15 December 2026 in Hall B12, and is worth 5% of the final grade [fb3bf8400376:p2].",
+  "citations": [
+   "fb3bf8400376:p1",
+   "fb3bf8400376:p2"
+  ],
+  "uncertainties": [
+   "The visual description notes that the extracted text for slide 2 omits the figure title and plot labels which are visible in the image."
+  ]
+ },
+ "format_repair": {
+  "task": "R0",
+  "ok": true,
+  "error": null,
+  "seconds": 7.366588999999976,
+  "usage": {
+   "promptTokenCount": 4082,
+   "candidatesTokenCount": 1535,
+   "totalTokenCount": 5617,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 4082
+    }
+   ],
+   "serviceTier": "standard"
+  },
+  "repair_notes": [
+   {
+    "finding": "Slides placed in more than one outline topic",
+    "action": "fixed",
+    "reason": "Assigned each slide to exactly one outline entry to satisfy the exclusivity constraint."
+   }
+  ]
+ },
+ "code_findings": [],
+ "status": "unchecked",
+ "output": {
+  "outline": [
+   {
+    "heading": "The Law of Demand and Supply",
+    "slide_ids": [
+     "fb3bf8400376:p1"
+    ],
+    "key_points": [
+     "The law of demand states that when the price of a good rises, the quantity demanded falls, assuming ceteris paribus [fb3bf8400376:p1].",
+     "Demand shifters include consumer income, prices of related goods, tastes, expectations, and the number of buyers [fb3bf8400376:p1].",
+     "The law of supply states that a higher price leads producers to supply a larger quantity, assuming ceteris paribus [fb3bf8400376:p1].",
+     "Supply shifters include input costs, technology, taxes and subsidies, expectations, and the number of sellers [fb3bf8400376:p1]."
+    ]
+   },
+   {
+    "heading": "Price Controls and Price Elasticity of Demand",
+    "slide_ids": [
+     "fb3bf8400376:p2"
+    ],
+    "key_points": [
+     "A price ceiling is a legal maximum price that only has an effect if set below the equilibrium price [fb3bf8400376:p2].",
+     "Price elasticity of demand measures how strongly quantity demanded responds to price: $\\text{PED} = \\frac{\\% \\text{ change in quantity demanded}}{\\% \\text{ change in price}}$ [fb3bf8400376:p2].",
+     "If $|\\text{PED}| > 1$ demand is elastic, and if $|\\text{PED}| < 1$ demand is inelastic [fb3bf8400376:p2]."
+    ]
+   }
+  ],
+  "skipped_slides": [],
+  "title": "Revision Summary: Supply, Demand and Market Equilibrium",
+  "body": "## Overview\nThis lecture covers the fundamental microeconomic concepts of supply and demand, including the laws governing them and market schedules [fb3bf8400376:p1]. It further explains how to mathematically calculate market equilibrium, analyze price controls, and measure the price elasticity of demand [fb3bf8400376:p2].\n\n## The Law of Demand and Supply\n* The law of demand states that, other things being equal (ceteris paribus), when the price of a good rises, the quantity demanded falls [fb3bf8400376:p1].\n* A change in a good's own price causes a movement along the demand curve, while a change in any other factor shifts the entire curve [fb3bf8400376:p1].\n* The main demand shifters include consumer income, prices of related goods, tastes, expectations about future prices, and the number of buyers [fb3bf8400376:p1].\n* The law of supply states that, other things being equal, a higher price leads producers to supply a larger quantity [fb3bf8400376:p1].\n* Supply shifters include input costs, technology, taxes and subsidies, expectations, and the number of sellers [fb3bf8400376:p1].\n\n## Demand and Supply Schedule and Market Equilibrium\n* In the tomato market schedule, quantities are measured in thousand kg per week [fb3bf8400376:p1].\n* At a price of 20 EGP/kg, the quantity demanded equals 60 and the quantity supplied equals 60, creating market equilibrium [fb3bf8400376:p1].\n* Using the linear equations $Q_d = 100 - 2P$ and $Q_s = 20 + 2P$, setting them equal yields an equilibrium price $P$ of 20 EGP per kg and an equilibrium quantity of 60 thousand kg per week [fb3bf8400376:p2].\n* Total spending by consumers at equilibrium is $20 \\times 60,000 = 1.2$ million EGP per week [fb3bf8400376:p2].\n\n## Price Controls and Price Elasticity of Demand\n* A price ceiling is a legal maximum price that only has an effect if it is set below equilibrium [fb3bf8400376:p2].\n* Setting a ceiling of 15 EGP creates a quantity demanded of 70 and quantity supplied of 50, resulting in a shortage of 20 thousand kg per week [fb3bf8400376:p2].\n* A price floor is a legal minimum price that only has an effect if set above equilibrium, causing a surplus [fb3bf8400376:p2].\n* Price elasticity of demand (PED) is defined as $\\text{PED} = \\frac{\\% \\text{ change in quantity demanded}}{\\% \\text{ change in price}}$ [fb3bf8400376:p2].\n* If $|\\text{PED}| > 1$, demand is elastic; if $|\\text{PED}| < 1$, demand is inelastic [fb3bf8400376:p2].\n\n## Key takeaways\n* Price changes move you along a curve, whereas other factors shift the curve [fb3bf8400376:p2].\n* An increase in demand raises both equilibrium price and quantity [fb3bf8400376:p2].\n* An increase in supply lowers price but raises quantity [fb3bf8400376:p2].\n* Quiz 1 covers Lectures 1-3, takes place on Tuesday 15 December 2026 in Hall B12, and is worth 5% of the final grade [fb3bf8400376:p2].",
+  "citations": [
+   "fb3bf8400376:p1",
+   "fb3bf8400376:p2"
+  ],
+  "uncertainties": [
+   "The visual description notes that the extracted text for slide 2 omits the figure title and plot labels which are visible in the image."
+  ]
+ },
+ "evidence_slides": [
+  "fb3bf8400376:p1",
+  "fb3bf8400376:p2"
+ ]
+}

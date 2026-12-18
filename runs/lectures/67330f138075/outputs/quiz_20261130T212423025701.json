@@ -1,0 +1,439 @@
+{
+ "quiz_id": "fc9ed42f1551",
+ "feature": "quiz",
+ "version": "A",
+ "model": "gemini-3.5-flash-lite",
+ "topic": null,
+ "requested": 5,
+ "questions": [
+  {
+   "stem": "Which AWS EC2 pricing model is best suited for workloads that can tolerate interruptions and require low-cost, spare compute capacity?",
+   "options": [
+    "Dedicated Hosts",
+    "Savings Plans",
+    "Reserved Instances",
+    "Spot Instances"
+   ],
+   "answer_index": 3,
+   "bloom_level": "understand",
+   "difficulty": "medium",
+   "explanation": "Spot Instances are part of the EC2 pricing models [67330f138075:p10] and are typically used for flexible workloads that can withstand interruptions to take advantage of unused compute capacity at a lower cost.",
+   "distractor_rationales": [
+    "Dedicated Hosts provide physical EC2 server hardware dedicated solely to a single customer's use for compliance or licensing needs.",
+    "Savings Plans offer lower prices on AWS usage in exchange for a commitment to a consistent amount of usage measured in USD per hour.",
+    "Reserved Instances provide a discounted hourly rate and capacity reservation for steady-state workloads rather than handling interruptions."
+   ],
+   "citations": [
+    "67330f138075:p10"
+   ]
+  },
+  {
+   "stem": "What type of storage service provides scalable, fully managed NFS file systems that allow shared access across multiple EC2 instances?",
+   "options": [
+    "Amazon S3 Glacier",
+    "Amazon EFS",
+    "Amazon S3",
+    "Amazon EBS"
+   ],
+   "answer_index": 1,
+   "bloom_level": "apply",
+   "difficulty": "easy",
+   "explanation": "Amazon EFS (Elastic File System) provides file storage that is a scalable, fully managed NFS file system supporting shared access for multiple EC2 instances [67330f138075:p16].",
+   "distractor_rationales": [
+    "Amazon S3 Glacier is designed for low-cost archival storage and long-term backup with retrieval times ranging from minutes to hours.",
+    "Amazon S3 is an object storage service primarily used for backups, big data, data lakes, and hosting static websites.",
+    "Amazon EBS provides block storage volumes attached to individual EC2 instances rather than a shared NFS file system."
+   ],
+   "citations": [
+    "67330f138075:p16"
+   ]
+  },
+  {
+   "stem": "When configuring an architecture that requires distributing incoming traffic across multiple EC2 instances to improve fault tolerance and availability, which AWS service should be used?",
+   "options": [
+    "Amazon Machine Images",
+    "AWS Backup",
+    "Elastic Load Balancing",
+    "Amazon RDS"
+   ],
+   "answer_index": 2,
+   "bloom_level": "analyze",
+   "difficulty": "medium",
+   "explanation": "Elastic Load Balancing (ELB) distributes incoming traffic across multiple EC2 instances, which directly improves fault tolerance and availability [67330f138075:p13].",
+   "distractor_rationales": [
+    "Amazon Machine Images (AMIs) are pre-configured templates containing operating systems and applications used to launch EC2 instances.",
+    "AWS Backup is a storage service utility used to ensure secure and cost-effective storage administration rather than traffic distribution.",
+    "Amazon RDS is a managed database service used to fulfill diverse data needs rather than load balancing network traffic."
+   ],
+   "citations": [
+    "67330f138075:p13"
+   ]
+  },
+  {
+   "stem": "Which scaling type automatically forecasts future traffic patterns and adjusts capacity in advance?",
+   "options": [
+    "Predictive Scaling",
+    "Dynamic Scaling",
+    "Scheduled Scaling",
+    "Reactive Scaling"
+   ],
+   "answer_index": 0,
+   "bloom_level": "remember",
+   "difficulty": "easy",
+   "explanation": "Predictive Scaling forecasts future traffic and scales in advance [67330f138075:p24].",
+   "distractor_rationales": [
+    "Dynamic Scaling responds to demand changes automatically as they happen rather than forecasting in advance [67330f138075:p24].",
+    "Scheduled Scaling scales based on a pre-set schedule rather than forecasting future traffic [67330f138075:p24].",
+    "Reactive Scaling is not a scaling type mentioned in the lecture evidence [67330f138075:p24]."
+   ],
+   "citations": [
+    "67330f138075:p24"
+   ]
+  },
+  {
+   "stem": "Which component of Amazon CloudWatch allows you to set specific thresholds on metrics to trigger automated actions such as Auto Scaling?",
+   "options": [
+    "CloudWatch Alarms",
+    "CloudWatch Dashboards",
+    "CloudWatch Metrics",
+    "CloudWatch Logs"
+   ],
+   "answer_index": 0,
+   "bloom_level": "understand",
+   "difficulty": "easy",
+   "explanation": "CloudWatch Alarms are used to set thresholds on metrics and can trigger notifications or actions such as Auto Scaling [67330f138075:p33].",
+   "distractor_rationales": [
+    "CloudWatch Dashboards are designed for creating customized visualizations and views of application and infrastructure health [67330f138075:p34].",
+    "CloudWatch Metrics track resource utilization and performance using standard or custom metrics rather than evaluating thresholds to trigger actions [67330f138075:p31].",
+    "CloudWatch Logs are used to collect, monitor, and store log files rather than setting metric thresholds [67330f138075:p32]."
+   ],
+   "citations": [
+    "67330f138075:p33"
+   ]
+  }
+ ],
+ "item_status": [
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked"
+ ],
+ "withheld": [],
+ "items": [
+  {
+   "question": {
+    "stem": "Which AWS EC2 pricing model is best suited for workloads that can tolerate interruptions and require low-cost, spare compute capacity?",
+    "options": [
+     "Dedicated Hosts",
+     "Savings Plans",
+     "Reserved Instances",
+     "Spot Instances"
+    ],
+    "answer_index": 3,
+    "bloom_level": "understand",
+    "difficulty": "medium",
+    "explanation": "Spot Instances are part of the EC2 pricing models [67330f138075:p10] and are typically used for flexible workloads that can withstand interruptions to take advantage of unused compute capacity at a lower cost.",
+    "distractor_rationales": [
+     "Dedicated Hosts provide physical EC2 server hardware dedicated solely to a single customer's use for compliance or licensing needs.",
+     "Savings Plans offer lower prices on AWS usage in exchange for a commitment to a consistent amount of usage measured in USD per hour.",
+     "Reserved Instances provide a discounted hourly rate and capacity reservation for steady-state workloads rather than handling interruptions."
+    ],
+    "citations": [
+     "67330f138075:p10"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "67330f138075:p2",
+    "67330f138075:p3",
+    "67330f138075:p4",
+    "67330f138075:p5",
+    "67330f138075:p6",
+    "67330f138075:p7",
+    "67330f138075:p8",
+    "67330f138075:p9",
+    "67330f138075:p10",
+    "67330f138075:p11",
+    "67330f138075:p12",
+    "67330f138075:p13",
+    "67330f138075:p14",
+    "67330f138075:p15",
+    "67330f138075:p16",
+    "67330f138075:p17"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "What type of storage service provides scalable, fully managed NFS file systems that allow shared access across multiple EC2 instances?",
+    "options": [
+     "Amazon S3 Glacier",
+     "Amazon EFS",
+     "Amazon S3",
+     "Amazon EBS"
+    ],
+    "answer_index": 1,
+    "bloom_level": "apply",
+    "difficulty": "easy",
+    "explanation": "Amazon EFS (Elastic File System) provides file storage that is a scalable, fully managed NFS file system supporting shared access for multiple EC2 instances [67330f138075:p16].",
+    "distractor_rationales": [
+     "Amazon S3 Glacier is designed for low-cost archival storage and long-term backup with retrieval times ranging from minutes to hours.",
+     "Amazon S3 is an object storage service primarily used for backups, big data, data lakes, and hosting static websites.",
+     "Amazon EBS provides block storage volumes attached to individual EC2 instances rather than a shared NFS file system."
+    ],
+    "citations": [
+     "67330f138075:p16"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "67330f138075:p2",
+    "67330f138075:p3",
+    "67330f138075:p4",
+    "67330f138075:p5",
+    "67330f138075:p6",
+    "67330f138075:p7",
+    "67330f138075:p8",
+    "67330f138075:p9",
+    "67330f138075:p10",
+    "67330f138075:p11",
+    "67330f138075:p12",
+    "67330f138075:p13",
+    "67330f138075:p14",
+    "67330f138075:p15",
+    "67330f138075:p16",
+    "67330f138075:p17"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "When configuring an architecture that requires distributing incoming traffic across multiple EC2 instances to improve fault tolerance and availability, which AWS service should be used?",
+    "options": [
+     "Amazon Machine Images",
+     "AWS Backup",
+     "Elastic Load Balancing",
+     "Amazon RDS"
+    ],
+    "answer_index": 2,
+    "bloom_level": "analyze",
+    "difficulty": "medium",
+    "explanation": "Elastic Load Balancing (ELB) distributes incoming traffic across multiple EC2 instances, which directly improves fault tolerance and availability [67330f138075:p13].",
+    "distractor_rationales": [
+     "Amazon Machine Images (AMIs) are pre-configured templates containing operating systems and applications used to launch EC2 instances.",
+     "AWS Backup is a storage service utility used to ensure secure and cost-effective storage administration rather than traffic distribution.",
+     "Amazon RDS is a managed database service used to fulfill diverse data needs rather than load balancing network traffic."
+    ],
+    "citations": [
+     "67330f138075:p13"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "67330f138075:p2",
+    "67330f138075:p3",
+    "67330f138075:p4",
+    "67330f138075:p5",
+    "67330f138075:p6",
+    "67330f138075:p7",
+    "67330f138075:p8",
+    "67330f138075:p9",
+    "67330f138075:p10",
+    "67330f138075:p11",
+    "67330f138075:p12",
+    "67330f138075:p13",
+    "67330f138075:p14",
+    "67330f138075:p15",
+    "67330f138075:p16",
+    "67330f138075:p17"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "Which scaling type automatically forecasts future traffic patterns and adjusts capacity in advance?",
+    "options": [
+     "Predictive Scaling",
+     "Dynamic Scaling",
+     "Scheduled Scaling",
+     "Reactive Scaling"
+    ],
+    "answer_index": 0,
+    "bloom_level": "remember",
+    "difficulty": "easy",
+    "explanation": "Predictive Scaling forecasts future traffic and scales in advance [67330f138075:p24].",
+    "distractor_rationales": [
+     "Dynamic Scaling responds to demand changes automatically as they happen rather than forecasting in advance [67330f138075:p24].",
+     "Scheduled Scaling scales based on a pre-set schedule rather than forecasting future traffic [67330f138075:p24].",
+     "Reactive Scaling is not a scaling type mentioned in the lecture evidence [67330f138075:p24]."
+    ],
+    "citations": [
+     "67330f138075:p24"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "67330f138075:p18",
+    "67330f138075:p20",
+    "67330f138075:p21",
+    "67330f138075:p22",
+    "67330f138075:p23",
+    "67330f138075:p24",
+    "67330f138075:p25",
+    "67330f138075:p26"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "Which component of Amazon CloudWatch allows you to set specific thresholds on metrics to trigger automated actions such as Auto Scaling?",
+    "options": [
+     "CloudWatch Alarms",
+     "CloudWatch Dashboards",
+     "CloudWatch Metrics",
+     "CloudWatch Logs"
+    ],
+    "answer_index": 0,
+    "bloom_level": "understand",
+    "difficulty": "easy",
+    "explanation": "CloudWatch Alarms are used to set thresholds on metrics and can trigger notifications or actions such as Auto Scaling [67330f138075:p33].",
+    "distractor_rationales": [
+     "CloudWatch Dashboards are designed for creating customized visualizations and views of application and infrastructure health [67330f138075:p34].",
+     "CloudWatch Metrics track resource utilization and performance using standard or custom metrics rather than evaluating thresholds to trigger actions [67330f138075:p31].",
+     "CloudWatch Logs are used to collect, monitor, and store log files rather than setting metric thresholds [67330f138075:p32]."
+    ],
+    "citations": [
+     "67330f138075:p33"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "67330f138075:p27",
+    "67330f138075:p28",
+    "67330f138075:p29",
+    "67330f138075:p30",
+    "67330f138075:p31",
+    "67330f138075:p32",
+    "67330f138075:p33",
+    "67330f138075:p34",
+    "67330f138075:p35",
+    "67330f138075:p36"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  }
+ ],
+ "parts": [
+  {
+   "slides": [
+    "67330f138075:p2",
+    "67330f138075:p3",
+    "67330f138075:p4",
+    "67330f138075:p5",
+    "67330f138075:p6",
+    "67330f138075:p7",
+    "67330f138075:p8",
+    "67330f138075:p9",
+    "67330f138075:p10",
+    "67330f138075:p11",
+    "67330f138075:p12",
+    "67330f138075:p13",
+    "67330f138075:p14",
+    "67330f138075:p15",
+    "67330f138075:p16",
+    "67330f138075:p17"
+   ],
+   "requested": 3,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 3.6306097000015143,
+    "usage": {
+     "promptTokenCount": 3959,
+     "candidatesTokenCount": 865,
+     "totalTokenCount": 4824,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 3959
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": false
+   },
+   "notes": "Generated three multiple-choice questions covering different topics (EC2 pricing models, storage services, and load balancing) based strictly on the provided lecture slides."
+  },
+  {
+   "slides": [
+    "67330f138075:p18",
+    "67330f138075:p20",
+    "67330f138075:p21",
+    "67330f138075:p22",
+    "67330f138075:p23",
+    "67330f138075:p24",
+    "67330f138075:p25",
+    "67330f138075:p26"
+   ],
+   "requested": 1,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 2.1006333000004815,
+    "usage": {
+     "promptTokenCount": 2470,
+     "candidatesTokenCount": 305,
+     "totalTokenCount": 2775,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 2470
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": false
+   },
+   "notes": "Generated one multiple-choice question testing the scaling types covered in the lecture."
+  },
+  {
+   "slides": [
+    "67330f138075:p27",
+    "67330f138075:p28",
+    "67330f138075:p29",
+    "67330f138075:p30",
+    "67330f138075:p31",
+    "67330f138075:p32",
+    "67330f138075:p33",
+    "67330f138075:p34",
+    "67330f138075:p35",
+    "67330f138075:p36"
+   ],
+   "requested": 1,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 2.1293043000005127,
+    "usage": {
+     "promptTokenCount": 2642,
+     "candidatesTokenCount": 352,
+     "totalTokenCount": 2994,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 2642
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": false
+   },
+   "notes": "Generated 1 high-quality multiple-choice question covering Amazon CloudWatch features based directly on the provided lecture slides."
+  }
+ ]
+}

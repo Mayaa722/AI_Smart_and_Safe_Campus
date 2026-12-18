@@ -1,0 +1,1120 @@
+{
+ "459b7e3bbded:p1|c0d26e47f940835711e43f8ee66f4d03af5b302bbaffbd8913122f830222200b|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "459b7e3bbded:p1",
+  "slide_type": "title",
+  "visual_elements": [
+   {
+    "type": "icon",
+    "informative": false
+   }
+  ],
+  "description": "This is a title slide for the Internet-of-Things (IoT) course, numbered CSCI410, taught at Nile University's School of Information Technology and Computer Science. A decorative blue Wi-Fi signal icon is positioned on the left side of the slide.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Internet-of-Things",
+   "IoT",
+   "CSCI410",
+   "Nile University",
+   "School of Information Technology and Computer Science"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "459b7e3bbded:p3|cf0966bbc1c03d5165b34ae483d7c5c097f3fb79689fe905922d82631e859d58|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "459b7e3bbded:p3",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "icon",
+    "informative": true
+   },
+   {
+    "type": "icon",
+    "informative": true
+   },
+   {
+    "type": "icon",
+    "informative": true
+   },
+   {
+    "type": "icon",
+    "informative": true
+   }
+  ],
+  "description": "The slide titled 'Computer Network Terminology' presents a list of definitions for network types contained within four light blue horizontal text boxes. Each box includes a small icon on the left followed by text: the first defines a general network, the second defines a Wide Area Network (WAN), the third defines a Metropolitan Area Network (MAN), and the fourth defines Local Area Network (LAN) along with three additional wireless network types (WLAN, WPAN, WBAN) listed on the right side of the box.",
+  "transcription": "Computer Network Terminology\nNetwork: group of computers and associated devices that are connected by communication facilities\nWide Area Network (WAN): world-wide (Internet)\nMetropolitan Area Network (MAN): city-scale\nLocal Area Network (LAN): laboratory/office-scale (Ethernet)\nWLAN: wireless LAN (Wi-Fi)\nWPAN: wireless personal area network (Bluetooth)\nWBAN: wireless body area network",
+  "tables": [],
+  "search_terms": [
+   "Computer Network Terminology",
+   "Network",
+   "WAN",
+   "MAN",
+   "LAN",
+   "WLAN",
+   "WPAN",
+   "WBAN"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "459b7e3bbded:p5|d7f524afb9a66376819ddebd33c0ee7a9d6b5fc11abf1acb595c2dc3375f7809|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "459b7e3bbded:p5",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "icon",
+    "informative": true
+   },
+   {
+    "type": "icon",
+    "informative": true
+   },
+   {
+    "type": "icon",
+    "informative": true
+   }
+  ],
+  "description": "The slide titled \"Network Protocols\" features three horizontal content blocks with icons. The first block shows a computer icon and states that protocols are the building blocks of a network architecture. The second block features a chat bubbles icon and describes protocols as formal standards and policies enabling communication. The third block shows a network antenna/router icon and details IEEE (Institute of Electrical and Electronics Engineers) standardization, including examples from Project 802: 802.3 for Ethernet, 802.11 for WLAN, and 802.15 for WPAN.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Network Protocols",
+   "IEEE standardization",
+   "Project 802",
+   "802.3 Ethernet",
+   "802.11 WLAN",
+   "802.15 WPAN",
+   "Institute of Electrical and Electronics Engineers"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "459b7e3bbded:p6|312287d3df992a394a5d9c2069564847863b842d69804494991e3ea6c7cace6e|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "459b7e3bbded:p6",
+  "slide_type": "content",
+  "visual_elements": [],
+  "description": "The slide presents an activity question related to Part 1 (Fundamentals) concerning IP addresses. It asks an important networking question: given a specific IP address, how can one determine both the network address and the host address using available subnetting or addressing rules covered in the fundamentals section of the course.",
+  "transcription": "• Part 1 (Fundamentals) Link\n• Activities:\nGiven an IP address, how can we determine the network address and the host address?",
+  "tables": [],
+  "search_terms": [
+   "Part 1 Fundamentals",
+   "Activities",
+   "IP address",
+   "network address",
+   "host address"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "459b7e3bbded:p11|6878df743522eef27a7f329527e8a1d2676ff97ff563b13e364c78b0e7a0c00c|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "459b7e3bbded:p11",
+  "slide_type": "content",
+  "visual_elements": [],
+  "description": "This slide displays a comprehensive list of topics comparing UDP and TCP protocols for the lecture series. The visible items include connection orientation, reliability, flow control with a spelling error, protocol overheads, and an overview of four common myths. Certain headers and list items are underlined on the slide canvas, guiding the audience through the specific characteristics of network communication layers being analyzed in this segment of the presentation.",
+  "transcription": "Part 5 (UDP vs TCP) Link\nConnection oriented\nReliable\n• Flow Conrol\n• Over Heads\n• 4 Myths",
+  "tables": [],
+  "search_terms": [
+   "Part 5 (UDP vs TCP)",
+   "Connection oriented",
+   "Reliable",
+   "Flow Conrol",
+   "Over Heads",
+   "4 Myths"
+  ],
+  "text_conflicts": [
+   "Extracted text has 'Conrol' instead of 'Control' (spelling error is present in image), and 'Over Heads' instead of 'Overheads'."
+  ],
+  "unreadable": []
+ },
+ "459b7e3bbded:p12|8bb22c01ecf08d8c0479c7497a7c396e9b50843ee1ba17a90b8d17734691c33e|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "459b7e3bbded:p12",
+  "slide_type": "agenda",
+  "visual_elements": [],
+  "description": "The slide presents an agenda or outline focused on TLS/SSL security. It lists seven topic items, each accompanied by a hyperlink labeled 'Link'. The topics cover security overview, Part 2, how SSL/TLS protect data, anti-replay, non-repudiation, key players, and certificate authority.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "TLS/SSL",
+   "Security SSL/TLS",
+   "Anti-Replay",
+   "Non-Repudiation",
+   "KeyPlayers",
+   "Certificate Authority"
+  ],
+  "text_conflicts": [
+   "Extracted text says 'Certificate Authority: LInk', image shows 'Certificate Authority: Link'"
+  ],
+  "unreadable": []
+ },
+ "459b7e3bbded:p17|b05dcfb8a8aaf6422de6880922a41824ec017aeab8b9c483f4aa3dd4b9d180dd|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "459b7e3bbded:p17",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "diagram",
+    "informative": true
+   }
+  ],
+  "description": "The slide displays a diagram titled \"Network Protocols (\"Protocol Stack\")\". It shows two full seven-layer OSI protocol stacks on the left and right ends, representing two communicating end systems. Each stack contains, from top to bottom: Application Layer, Presentation Layer, Session Layer, Transport Layer, Network Layer, Data Link Layer, and Physical Layer. Double-headed dotted arrows connect corresponding layers across the two end systems. Between them, at the bottom, is a \"Communication Network\" encompassing two intermediate nodes, each consisting of the bottom three layers (Network, Data Link, and Physical Layer). Double-headed dotted arrows also indicate the protocol interactions across these intermediate nodes.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Network Protocols",
+   "Protocol Stack",
+   "Application Layer",
+   "Presentation Layer",
+   "Session Layer",
+   "Transport Layer",
+   "Network Layer",
+   "Data Link Layer",
+   "Physical Layer",
+   "Communication Network"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "459b7e3bbded:p18|06437d11dc64924f43f69329e8c2d1e01fd55afd52352a038b9e695f1bb78626|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "459b7e3bbded:p18",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "diagram",
+    "informative": true
+   }
+  ],
+  "description": "The slide illustrates how network protocols handle data using headers and trailers as data moves down the layers from Application A to Application B. Two vertical stacks representing Application A and Application B contain seven layers: Application Layer, Presentation Layer, Session Layer, Transport Layer, Network Layer, Data Link Layer, and Physical Layer. In the middle, data packets are shown descending through the layers: starting with raw data, adding an application header (ah), presentation header (ph), session header (sh), transport header (th), network header (nh), and data link header (dh) and trailer (dt), ending with bits at the physical layer before being transmitted to Application B.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Network Protocols",
+   "Headers and Trailers",
+   "Application Layer",
+   "Presentation Layer",
+   "Session Layer",
+   "Transport Layer",
+   "Network Layer",
+   "Data Link Layer",
+   "Physical Layer",
+   "Layered architecture diagram"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "459b7e3bbded:p20|34b3ed38903c469194d0c847fc5e3f0dbea5c2959bf66f7cead99d83f5ae5b3c|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "459b7e3bbded:p20",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "diagram",
+    "informative": true
+   }
+  ],
+  "description": "The slide features a 7-layer OSI model diagram stacked vertically, numbered from 1 to 7. Layers 1 through 3 are grouped under 'TRANSPORT SERVICE' and colored light green. Layer 4 is colored yellow and sits between the groups. Layers 5 through 7 are grouped under 'UPPER LAYERS' and colored light pink. Each layer lists its name and a brief description: Layer 1 (Physical Layer) covers bit stream, physical medium, and method of representing bits; Layer 2 (Data Link Layer) covers error detection and flow control on physical link; Layer 3 (Network Layer) covers network addressing, routing or switching; Layer 4 (Transport Layer) covers end-to-end error control; Layer 5 (Session Layer) covers authentication, permissions, session restoration; Layer 6 (Presentation Layer) covers coding into 1s and 0s, encryption, compression; Layer 7 (Application Layer) covers message format, Human-Machine Interfaces.",
+  "transcription": "7 -> Application Layer -> Message format, Human-Machine Interfaces\n6 -> Presentation Layer -> Coding into 1s and 0s; encryption, compression\n5 -> Session Layer -> Authentication, permissions, session restoration\n4 -> Transport Layer -> End-to-end error control\n3 -> Network Layer -> Network addressing; routing or switching\n2 -> Data Link Layer -> Error detection, flow control on physical link\n1 -> Physical Layer -> Bit stream: physical medium, method of representing bits\nUPPER LAYERS\nTRANSPORT SERVICE",
+  "tables": [],
+  "search_terms": [
+   "Open System Interconnection",
+   "OSI model layers",
+   "Physical Layer",
+   "Data Link Layer",
+   "Network Layer",
+   "Transport Layer",
+   "Session Layer",
+   "Presentation Layer",
+   "Application Layer",
+   "layered architecture diagram"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "459b7e3bbded:p21|1041ea28206c5da836124b28e87a6c0021f41bb70743659bc447355b2ea6b01c|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "459b7e3bbded:p21",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "icon",
+    "informative": true
+   },
+   {
+    "type": "icon",
+    "informative": true
+   },
+   {
+    "type": "icon",
+    "informative": true
+   },
+   {
+    "type": "icon",
+    "informative": true
+   }
+  ],
+  "description": "The slide is titled Physical Layer (Layer 1) and presents four key concepts, each accompanied by a round icon containing a symbol. The first point relates to physical/electrical characteristics, paired with a warning triangle icon showing a lightning bolt. The second point covers cable type, length, connectors, voltage levels, signal durations, and more, paired with an icon of a worker holding a plug. The third point describes binary data (bits) as electrical or optical signals, accompanied by a microchip icon. The fourth point mentions frequencies in wireless communication, represented by a wireless signal icon.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Physical Layer",
+   "Layer 1",
+   "Physical/electrical characteristics",
+   "Cable type",
+   "Binary data",
+   "Frequencies wireless",
+   "OSI model"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "459b7e3bbded:p23|d81556838b9712f6f6ec33ed3adfb94baf9e0d6ea2cc2610a7d59671df010d6e|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "459b7e3bbded:p23",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "diagram",
+    "informative": true
+   },
+   {
+    "type": "icon",
+    "informative": true
+   }
+  ],
+  "description": "The slide presents two opposing block arrows labeled Low Frequencies and High Frequencies, comparing their mobile communication characteristics. The left block arrow for Low Frequencies lists low data rates, long-distance travel, following the Earth's surface, and penetrating objects and water (submarine communication), accompanied by a transmission tower and a brick wall icon. The right block arrow for High Frequencies lists high data rates, short distances, straight-line travel, and the inability to penetrate objects known as Line of Sight or LOS, accompanied by another transmission tower icon.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Frequencies for Mobile Communication",
+   "Low Frequencies",
+   "High Frequencies",
+   "Line of Sight",
+   "LOS",
+   "mobile communication frequencies"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "459b7e3bbded:p25|7dceb09abfa0a83b0cf2419301d1a3bea42a881dce254fc714915b7cf1497181|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "459b7e3bbded:p25",
+  "slide_type": "section_divider",
+  "visual_elements": [
+   {
+    "type": "plot",
+    "informative": true
+   },
+   {
+    "type": "plot",
+    "informative": true
+   },
+   {
+    "type": "plot",
+    "informative": true
+   }
+  ],
+  "description": "The slide is a section divider titled 'Real World Examples' and features three heat maps or propagation plots illustrating wireless signal coverage or line-of-sight in different environments. The leftmost plot represents Central Munich with radial propagation patterns. The middle plot shows an indoor floor plan with dimensions 20 m wide and 13.60 m high. The rightmost plot displays an outdoor or terrain propagation map with dimensions 123 km wide and 1450 m high.",
+  "transcription": "Central Munich, 20 m, 13.60 m, 123 km, 1450 m",
+  "tables": [],
+  "search_terms": [
+   "Real World Examples",
+   "Central Munich",
+   "indoor propagation map",
+   "outdoor terrain propagation",
+   "propagation plots",
+   "wireless signal coverage"
+  ],
+  "text_conflicts": [],
+  "unreadable": [
+   "Some small text labels within the middle floor plan plot and right terrain plot are partially blurry."
+  ]
+ },
+ "459b7e3bbded:p26|0b6a23f7fe624087e9779dc798a3ebeb35818cbbb1ab2deea1395be673040940|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "459b7e3bbded:p26",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "diagram",
+    "informative": true
+   }
+  ],
+  "description": "The slide illustrates multipath propagation using a diagram. A transmission tower on the left sends signals along multiple paths to a red car on the right. One direct path goes from the tower to the car, while other paths bounce off a building and a stop sign due to reflection, scattering, and diffraction. Below the sender, a bar chart labeled 'signal at sender' shows initial signal pulses. Below the receiver, a line graph labeled 'signal at receiver' shows 'LOS pulses' and later 'multipath pulses' under the heading 'Delay Spread'.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Multipath Propagation",
+   "Delay Spread",
+   "LOS pulses",
+   "multipath pulses",
+   "signal at sender",
+   "signal at receiver"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "459b7e3bbded:p27|2de7341ce92d82c859b3095f5e08b0e1e11e0183d0cb23cfe66f939b65dfc887|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "459b7e3bbded:p27",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "plot",
+    "informative": true
+   },
+   {
+    "type": "plot",
+    "informative": true
+   },
+   {
+    "type": "plot",
+    "informative": true
+   }
+  ],
+  "description": "The slide covers digital modulation techniques. On the left, bullet points describe Amplitude Shift Keying (ASK), Frequency Shift Keying (FSK), and Phase Shift Keying (PSK) regarding their complexity, bandwidth requirements, and susceptibility to interference. On the right, three corresponding waveform plots illustrate the digital signals representing bits 1, 0, and 1 over time t for ASK, FSK, and PSK respectively.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Digital Modulation",
+   "Amplitude Shift Keying",
+   "ASK",
+   "Frequency Shift Keying",
+   "FSK",
+   "Phase Shift Keying",
+   "PSK",
+   "waveform plots"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "459b7e3bbded:p29|b172f648947190879bd4010ac5cd1f128de399751ec0c0f30816b3dd1c2a1154|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "459b7e3bbded:p29",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "diagram",
+    "informative": true
+   }
+  ],
+  "description": "The slide displays a title \"Example: Ethernet (802.3)\", bullet points detailing Ethernet characteristics on the left, and a network diagram on the top right. The diagram illustrates an Ethernet bus architecture with two horizontal lines labeled \"Ethernet bus segment\". Various devices such as computers, printers, servers, and another routing or connecting box are connected via vertical lines to these bus segments. Ellipses (...) indicate multiple omitted devices in the rows of computers.",
+  "transcription": "Example: Ethernet bus segment\nEthernet bus segment\nExample: Ethernet (802.3)",
+  "tables": [],
+  "search_terms": [
+   "Example: Ethernet (802.3)",
+   "LAN technology",
+   "bus architecture",
+   "Ethernet bus segment",
+   "network diagram"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "459b7e3bbded:p31|70d2fe8948e37f9e00ef4c214168ef613a674fa22aa14fb96d9386903cd03429|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "459b7e3bbded:p31",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "diagram",
+    "informative": true
+   }
+  ],
+  "description": "The slide presents an example of Ethernet communication rules using a bulleted list and an illustrative diagram. The diagram shows three nodes labeled A, B, and C connected along a shared line. Node B has a thought bubble saying \"Don't transmit\". A purple arrow points along the shared medium from A towards C, below which a question box asks \"Can collisions still occur?\". The bulleted points outline the carrier sense and collision detection mechanism: sensing the carrier, waiting if busy or transmitting if idle, and keeping listening while transmitting with a retry mechanism if a collision is detected.",
+  "transcription": "Node A\nNode B\nNode C\nDon't transmit\nCan collisions still occur?",
+  "tables": [],
+  "search_terms": [
+   "Example: Ethernet",
+   "Sense carrier",
+   "CD",
+   "collision detected",
+   "transmission media diagram",
+   "nodes A B C"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "459b7e3bbded:p32|1b0108cb55fbccaac1797083b052c81d131976d195e88e2687bf8131413e1bf0|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "459b7e3bbded:p32",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "diagram",
+    "informative": true
+   }
+  ],
+  "description": "The slide presents an example of Wi-Fi (802.11), noted as the most popular wireless LAN architecture. A central diagram shows an Access Point connected via wireless links (represented by jagged arrows) to five surrounding computers. To the right of the diagram, a list contains the terms Access point, Wi-Fi router, Base station, and Hotspot.",
+  "transcription": "Computer",
+  "tables": [],
+  "search_terms": [
+   "Example: Wi-Fi (802.11)",
+   "wireless LAN architecture",
+   "Access point",
+   "Wi-Fi router",
+   "Base station",
+   "Hotspot",
+   "network diagram"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "459b7e3bbded:p39|f1529a3e990bee3604f825adb11f71fe3bb0439759094c3237b52e7dc1e07c03|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "459b7e3bbded:p39",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "diagram",
+    "informative": true
+   }
+  ],
+  "description": "The slide presents details on UDP (User Datagram Protocol) under the Transport Layer. Bullet points explain that UDP adds port addressing to IP addresses to specify applications on a computer, gives an example with a web browser URL containing port 80, and notes that UDP is unreliable because packets can be lost or arrive out of order. A simple block diagram shows a UDP packet divided into a UDP Header and Data. A more detailed blue block diagram on the right breaks down the UDP header fields into Source Port, Destination Port, Length, and Checksum, followed by a larger Data block at the bottom.",
+  "transcription": "Transport Layer (Layer 4)\nTransfrare Protocols\n\n• UDP (User Datagram Protocol)\n• Adds more addressing: “ports”\n  • IP address tell you which computer\n  • Ports tell you which application on that computer\n  • Example: a web server “listens” to requests on port 80\n  • Web browser: http://www.google.com:80 = http://216.58.216.100:80\n    • “:80”: optional\n• Unreliable!\n  • Packets can get lost; packets can arrive out of order",
+  "tables": [],
+  "search_terms": [
+   "Transport Layer",
+   "UDP",
+   "User Datagram Protocol",
+   "ports",
+   "UDP Header"
+  ],
+  "text_conflicts": [
+   "Extracted text has a typo httWp://www.google.com:80 while the image shows http://www.google.com:80"
+  ],
+  "unreadable": []
+ },
+ "459b7e3bbded:p41|3e23a5fde1b272fa7a5f73eeab836c112cd464d25e1ac91a2ca223bd965da26f|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "459b7e3bbded:p41",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "diagram",
+    "informative": true
+   }
+  ],
+  "description": "The slide features a title and a three-point list explaining UDP security risks on the left. On the right, a diagram titled \"UDP Flood Attack Example\" illustrates an attacker controlling three bots that send spoofed UDP packets to a server. The server responds with Destination Unreachable messages pointing towards a user and off-screen query marks, while legitimate traffic from a user flows to the server.",
+  "transcription": "UDP Flood Attack Example\nAttacker\nBot\nServer\nSpoofed UDP Packets\nLegitimate Traffic\nUser\nDestination Unreachable Messages",
+  "tables": [],
+  "search_terms": [
+   "Transport Layer",
+   "Layer 4",
+   "UDP Security",
+   "UDP Flood Attack Example",
+   "Spoofed UDP Packets",
+   "Destination Unreachable",
+   "Denial of Service"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "459b7e3bbded:p42|a6fb037e271eab1a98f327cd9a2fbf758ae7aa3e66d6acd45e0f0ebe4d7df012|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "459b7e3bbded:p42",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "diagram",
+    "informative": true
+   },
+   {
+    "type": "icon",
+    "informative": true
+   }
+  ],
+  "description": "The slide presents a diagram illustrating a DNS Amplification Attack Example at the top right. It shows an Attacker controlling three Bots which send Spoofed Requests to Servers. The Servers then reply with Large Responses directed towards a Victim, which corresponds to the three numbered steps listed at the bottom of the slide describing the attack mechanism.",
+  "transcription": "DNS Amplification Attack Example\nAttacker\nBot\nServers\nSpoofed Requests\nLarge Responses\nVictim",
+  "tables": [],
+  "search_terms": [
+   "Transport Layer",
+   "UDP Security",
+   "DNS Amplification Attack Example",
+   "Attacker",
+   "Bot",
+   "Servers",
+   "Victim",
+   "Spoofed Requests",
+   "Large Responses"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "459b7e3bbded:p43|c31e00801de88b9b5c892caa6cf880f187ff94edc434318e9cc9a5a409c1a09f|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "459b7e3bbded:p43",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "diagram",
+    "informative": true
+   }
+  ],
+  "description": "The slide features a diagram illustrating a UDP Port Scan mechanism with two scenarios. In the first scenario (\"Closed Port\"), an attacker sends a datagram to a server, and the server replies with a \"Destination Unreachable\" message. In the second scenario (\"Open Port\"), an attacker sends a datagram to a server, receives \"No Response,\" and then launches an attack (\"Attack!\") indicated by lightning bolt icons.",
+  "transcription": "UDP Port Scan\nClosed Port\nAttacker -> Server: Datagram\nAttacker <- Server: Destination Unreachable\nOpen Port\nAttacker -> Server: Datagram\nAttacker <- Server: No Response\nAttacker -> Server: Attack!",
+  "tables": [],
+  "search_terms": [
+   "Transport Layer",
+   "UDP Security",
+   "UDP Port Scan",
+   "Closed Port",
+   "Open Port",
+   "Attacker",
+   "Server",
+   "Destination Unreachable",
+   "No Response"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "459b7e3bbded:p44|6a0315fb386df19cd3b9e14451875cfc65eb3ea6278800b80ff2ac7779c85081|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "459b7e3bbded:p44",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "diagram",
+    "informative": true
+   },
+   {
+    "type": "diagram",
+    "informative": true
+   }
+  ],
+  "description": "The slide presents two comparative diagrams illustrating TCP vs UDP Communication. The left box titled TCP HANDSHAKE shows message exchanges between a Sender computer and a Receiver device with arrows labeled SYN, SYN ACK, and ACK. The right box titled UDP shows a Sender computer sending a REQUEST arrow and receiving multiple RESPONSE arrows from a Receiver device.",
+  "transcription": "TCP vs Communication\nTCP HANDSHAKE\nSender -> Receiver: SYN, ACK\nReceiver -> Sender: SYN ACK\nUDP\nSender -> Receiver: RESPONSE, RESPONSE, RESPONSE\nReceiver -> Sender: REQUEST",
+  "tables": [],
+  "search_terms": [
+   "Transport Layer",
+   "Transfrare Protocols",
+   "TCP vs UDP Communication",
+   "TCP Handshake",
+   "SYN SYN ACK ACK",
+   "UDP communication diagram",
+   "Sender and Receiver"
+  ],
+  "text_conflicts": [
+   "Extracted text reads 'Transfrare Protocols', but the image clearly displays 'Transfrare Protocols' as well (note: 'Transfrare' is a misspelling on the slide for Transfer/Transport)."
+  ],
+  "unreadable": []
+ },
+ "459b7e3bbded:p46|09e090ff3ab3be3e317231a50a111f219ee3b4ef948b2b84dff337bcdb666dee|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "459b7e3bbded:p46",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "icon",
+    "informative": true
+   },
+   {
+    "type": "icon",
+    "informative": true
+   }
+  ],
+  "description": "The slide compares two transport layer protocols, TCP and UDP, arranged in a two-column layout. The left column features a server icon above the heading 'TCP:', followed by text explaining that TCP is the typical choice for most applications where data loss and out-of-order arrival must be avoided, such as email, web traffic, and financial transactions. The right column features a microchip processor icon above the heading 'UDP:', followed by bullet points stating that UDP can be faster due to no flow or congestion control and no retransmissions, making it good for real-time traffic where out-of-order arrival can be reordered at the application level and data loss is acceptable, such as missing frames in video or audio streams.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "UDP vs TCP",
+   "TCP",
+   "UDP",
+   "Transport Layer",
+   "flow control",
+   "congestion control",
+   "real-time traffic"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "459b7e3bbded:p48|c6b8075ec03fb19db9530381a63a0f4bc60cb9691c89547efffb34108a29f478|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "459b7e3bbded:p48",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "diagram",
+    "informative": true
+   }
+  ],
+  "description": "The slide illustrates a web server example featuring an HTTP client box on the left and an HTTP server box on the right. A double-ended arrow connects the two boxes, representing communication. A red arrow above points from the client to the server labeled \"Request\", and a blue arrow below points from the server to the client labeled \"Response\".",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Example: Web Servers",
+   "HTTP client",
+   "HTTP server",
+   "Request",
+   "Response",
+   "Client-server communication diagram"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "459b7e3bbded:p4|e0014688ba371fac1085dc395065c4b8d8ea67f12bfa46e69b919f327f75399b|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "459b7e3bbded:p4",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "diagram",
+    "informative": true
+   }
+  ],
+  "description": "The slide displays a section header titled Network Topologies on a blue banner on the left, and five network topology diagrams on the white background on the right. The diagrams are: Fully Connected Network Topology showing computers connected to every other computer in a mesh; Common Bus Topology showing computers connected along a single central bus line; Mesh Network Topology showing partial interconnections between computers; Star Network Topology showing computers radiating outwards from a central hub connected to an Internet cloud; and Ring Network Topology showing computers connected in a circular closed loop.",
+  "transcription": "Fully Connected Network Topology\nCommon Bus Topology\nMesh Network Topology\nInternet\nStar Network Topology\nRing\nRing Network Topology",
+  "tables": [],
+  "search_terms": [
+   "Network Topologies",
+   "Fully Connected Network Topology",
+   "Common Bus Topology",
+   "Mesh Network Topology",
+   "Star Network Topology",
+   "Ring Network Topology",
+   "Internet"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "459b7e3bbded:p14|bcbba6152da3da52279d3fcdbc9116af4bcdaafcd50346b7bf17cb9a0b79ae21|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "459b7e3bbded:p14",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "diagram",
+    "informative": true
+   }
+  ],
+  "description": "The slide is titled Protocols and shows a timeline diagram split into two parts by a central vertical time arrow. The left side depicts a conversation between two human cartoon characters involving messages: Hi, Hi, Got the time?, and 2:00. The right side depicts a network exchange between a computer icon and a file/server icon, showing a TCP connection request, a TCP connection response, Get http://www.awl.com/kurose-ross, and <file>.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Protocols",
+   "TCP connection request",
+   "TCP connection response",
+   "timeline diagram",
+   "time"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "459b7e3bbded:p15|90fdaf1bc29224172cdcb48be1ea949db64b0b751ff199e9439a96238a714734|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "459b7e3bbded:p15",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "diagram",
+    "informative": true
+   }
+  ],
+  "description": "The slide presents a diagram illustrating the Client/Server Model. On the left, a rounded rectangle labeled 'Client' represents the active component that initiates communication. On the right, a circle labeled 'Server' represents the passive component that listens and responds. A curved dashed arrow points from the client to the server with the label 'request', and another curved dashed arrow points from the server back to the client with the label 'response'. Below the diagram, bullet points define the client as active and the server as passive.",
+  "transcription": "Client → Server (request)\nServer → Client (response)",
+  "tables": [],
+  "search_terms": [
+   "Client/Server Model",
+   "Client",
+   "Server",
+   "request",
+   "response",
+   "active client",
+   "passive server",
+   "communication diagram"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "459b7e3bbded:p16|1c07eb548812313dbe1440f233dd50e1a4b0788c9db42df8c2d43bf7ff53f0bf|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "459b7e3bbded:p16",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "diagram",
+    "informative": true
+   }
+  ],
+  "description": "The slide presents five examples of the Client/Server Model arranged in a circular cyclical diagram with directional arrows pointing clockwise between five colored segments. The segments contain the following protocols and systems: orange for HTTP (Hypertext Transfer Protocol), grey for SMTP (Simple Mail Transfer Protocol), yellow for SSH (Secure Shell), blue for DNS (Domain Name System), and green for NFS/AFS (Network/Andrew File System).",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Client/Server Model Examples",
+   "HTTP (Hypertext Transfer Protocol)",
+   "SMTP (Simple Mail Transfer Protocol)",
+   "SSH (Secure Shell)",
+   "DNS (Domain Name System)",
+   "NFS/AFS (Network/Andrew File System)",
+   "cyclical diagram"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "459b7e3bbded:p22|3c8de79d759c6be55ca42f60128cfac85a3def3630e93bda70f2d926c990114a|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "459b7e3bbded:p22",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "diagram",
+    "informative": true
+   },
+   {
+    "type": "formula",
+    "informative": true
+   }
+  ],
+  "description": "The slide is titled Wireless Characteristics and lists frequency band definitions in several blue horizontal boxes. It defines VLF (Very Low Frequency), LF (Low Frequency), MF (Medium Frequency), HF (High Frequency), VHF (Very High Frequency), UHF (Ultra High Frequency), SHF (Super High Frequency), EHF (Extra High Frequency), and UV (Ultraviolet Light). Below the boxes, it gives the wavelength and frequency formula lambda = c / f, defining wavelength lambda, speed of light c = 3 x 10^8 m/s, and frequency f. At the bottom, a spectrum diagram maps the frequency bands and light types across wavelengths from 1 Mm to 1 um and frequencies from 300 Hz to 300 THz.",
+  "transcription": "• $\\lambda = c/f$\n• wave length $\\lambda$, speed of light $c \\cong 3\\times10^8\\text{m/s}$, frequency $f$",
+  "tables": [],
+  "search_terms": [
+   "Wireless Characteristics",
+   "VLF Very Low Frequency",
+   "LF Low Frequency",
+   "MF Medium Frequency",
+   "HF High Frequency",
+   "VHF Very High Frequency",
+   "UHF Ultra High Frequency",
+   "SHF Super High Frequency",
+   "EHF Extra High Frequency",
+   "UV Ultraviolet Light",
+   "Frequency and wave length spectrum diagram"
+  ],
+  "text_conflicts": [
+   "The extracted text lists definitions out of visual order and separates them incorrectly, whereas the slide arranges them in multiple blue banner rows."
+  ],
+  "unreadable": []
+ },
+ "459b7e3bbded:p28|2d33447bc8f5237bf7dcd4da3833d21fcbf3d6e404e6b0865748afe98e326dcc|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "459b7e3bbded:p28",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "diagram",
+    "informative": true
+   }
+  ],
+  "description": "The slide features a diagram on the right side illustrating three multiple access techniques: FDMA (Frequency Division Multiple Access), TDMA (Time Division Multiple Access), and CDMA (Code Division Multiple Access). Each technique is shown in a small graph plotting Frequency on the vertical axis against Time on the horizontal axis. FDMA divides the spectrum into frequency bands f1, f2, f3 over time. TDMA assigns time slots 1, 2, 3 across frequencies. CDMA uses spread codes across frequency and time axes.",
+  "transcription": "FDMA (Frequency Division Multiple Access), TDMA (Time Division Multiple Access), CDMA (Code Division Multiple Access)",
+  "tables": [],
+  "search_terms": [
+   "Data Link Layer",
+   "Layer 2",
+   "Medium Access Control",
+   "MAC",
+   "FDMA",
+   "TDMA",
+   "CDMA",
+   "Frequency Division Multiple Access",
+   "Time Division Multiple Access",
+   "Code Division Multiple Access"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "459b7e3bbded:p35|029e34690f524a6fe62a4386a49f3f91516135af5e6a9628b1d1e9d0f60097c2|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "459b7e3bbded:p35",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "diagram",
+    "informative": true
+   },
+   {
+    "type": "table",
+    "informative": true
+   }
+  ],
+  "description": "The slide covers IPv4 addressing classes and subnet masks. On the left, a diagram illustrates IPv4 classes A, B, and C, breaking down the bit allocations for the network and host portions, including prefix lengths. On the right, tables illustrate Subnet Masks for Class A, Class B, and Class C with corresponding octet decimal values (e.g., 255.0.0.0 format representations). Below the diagrams, text explains CIDR (Classless Inter-Domain Routing) notation as an alternative to writing the full subnet mask, providing the example 192.168.1.10/24.",
+  "transcription": "",
+  "tables": [
+   {
+    "caption": "Class A Subnet Mask",
+    "markdown": "| Netwok | Host | Host | Host |\n|---|---|---|---|\n| 255 | 0 | 0 | 0 |"
+   },
+   {
+    "caption": "Class B Subnet Mask",
+    "markdown": "| Netwok | Network | Host | Host |\n|---|---|---|---|\n| 255 | 255 | 0 | 0 |"
+   },
+   {
+    "caption": "Class C Subnet Mask",
+    "markdown": "| Netwok | Network | Network | Host |\n|---|---|---|---|\n| 255 | 255 | 255 | 0 |"
+   }
+  ],
+  "search_terms": [
+   "IPv4",
+   "CIDR",
+   "Classless Inter-Domain Routing",
+   "Subnet Mask",
+   "Class A",
+   "Class B",
+   "Class C",
+   "Network Portion",
+   "Host Portion"
+  ],
+  "text_conflicts": [],
+  "unreadable": [
+   "Small bit labels above Class A diagram bits"
+  ]
+ },
+ "459b7e3bbded:p36|22d95c182ecb5fff6a30f57ae12cd441018ca2732b9dc98cee11417f7506694e|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "459b7e3bbded:p36",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "diagram",
+    "informative": true
+   }
+  ],
+  "description": "The slide displays a layered architecture diagram illustrating the OSI reference model for network protocols, titled \"Network Protocols (\"Protocol Stack\")\". Two main vertical stacks representing end systems are shown on the far left and far right, each containing seven layers from Application Layer down to Physical Layer. Between them, two intermediate network nodes are enclosed in a rounded rectangle labeled \"Communication Network\", each containing the bottom three layers (Network Layer, Data Link Layer, Physical Layer). Horizontal dotted double-headed arrows connect corresponding layers across the stacks and intermediate nodes to indicate peer communication. At the bottom, lines connect the vertical stacks and nodes.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Network Protocols",
+   "Protocol Stack",
+   "Application Layer",
+   "Presentation Layer",
+   "Session Layer",
+   "Transport Layer",
+   "Network Layer",
+   "Data Link Layer",
+   "Physical Layer",
+   "Communication Network",
+   "Figure 2.6",
+   "layered architecture diagram"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "459b7e3bbded:p38|837b69ccb4c5cce14c963f22a9e454885a1fc713dcab708db80bd686607de9ba|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "459b7e3bbded:p38",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "diagram",
+    "informative": true
+   },
+   {
+    "type": "table",
+    "informative": true
+   },
+   {
+    "type": "code",
+    "informative": true
+   }
+  ],
+  "description": "The slide is titled Routers and details their role in forming the backbone of the Internet using the IP layer to identify packet sources and destinations via routing tables. On the left, a network diagram displays interconnected Autonomous Systems (AS 1, AS 2, AS 3, AS 4, AS 5) containing computers and routers. On the right, bullet points outline router functions alongside a routing table showing Destination IP addresses mapped to Next Hop IP addresses. Below these points, network diagnostic commands and DNS lookup queries such as Traceroute / mtr, Ping, ifconfig, nslookup www.google.com, and grep \"nameserver\" /etc/resolv.conf are listed.",
+  "transcription": "",
+  "tables": [
+   {
+    "caption": "Routing Table",
+    "markdown": "| Destination | Next Hop |\n| --- | --- |\n| 147.39.21.X | 131.19.18.121 |\n| 89.44.X.X | 131.19.22.119 |\n| 203.21.X.X | 137.18.47.48 |"
+   }
+  ],
+  "search_terms": [
+   "Routers",
+   "backbone of the Internet",
+   "IP layer",
+   "routing tables",
+   "next hop",
+   "Traceroute",
+   "Ping",
+   "ifconfig",
+   "nslookup"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "459b7e3bbded:p40|0700f32afb6dd7ef9b30504e3f8417df0e724d12047183358e5ec5e37ec5d763|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "459b7e3bbded:p40",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "diagram",
+    "informative": true
+   }
+  ],
+  "description": "The slide is titled \"Transport Layer (Layer 4) Transfrare Protocols\" and features a diagram illustrating \"How User Datagram Protocol (UDP) Works\". At the top, a sender laptop icon communicates with three receiver server icons. A left-pointing arrow labeled \"Request\" points from the receivers to the sender, and three right-pointing arrows labeled \"Response\" point from the sender to the receivers. Below this, three network transmission types are shown: Unicast (One-to-One), Broadcast (One-to-All), and Multicast (One-to-Several), represented by small node connection diagrams.",
+  "transcription": "How User Datagram Protocol (UDP) Works\nSender\nReceiver\nRequest\nResponse\nResponse\nResponse\nUnicast (One-to-One)\nBroadcast (One-to-All)\nMulticast (One-to-Several)",
+  "tables": [],
+  "search_terms": [
+   "Transport Layer",
+   "Layer 4",
+   "Transfrare Protocols",
+   "User Datagram Protocol",
+   "UDP",
+   "Sender",
+   "Receiver",
+   "Unicast",
+   "Broadcast",
+   "Multicast"
+  ],
+  "text_conflicts": [
+   "Extracted text says \"Transfrare Protocols\", which appears to be a typo for \"Transfer Protocols\" on the slide image."
+  ],
+  "unreadable": []
+ },
+ "459b7e3bbded:p49|c929274be809d4617cb6df6393b1e55947b3098385c47c474b4dbdb8fe7ab61c|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "459b7e3bbded:p49",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "diagram",
+    "informative": true
+   }
+  ],
+  "description": "The slide illustrates a web server communication example involving an HTTP client and an HTTP server. The diagram shows an HTTP client connected via TCP to an HTTP server. Arrows indicate the flow of requests and responses between the client and server blocks, passing through TCP layers. The client side includes an Ephemeral Port #, while the server side is associated with Port 80. Packet header structures are represented with fields like GET, 80, #, and STATUS.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Example: Web Servers",
+   "HTTP client",
+   "HTTP server",
+   "TCP",
+   "Port 80",
+   "Ephemeral Port",
+   "network diagram"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "459b7e3bbded:p2|8fcbbc6d244bccea3d9d429217b5e7a13a41d998ec4bcd0c76d1f13795ea8018|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "459b7e3bbded:p2",
+  "slide_type": "agenda",
+  "visual_elements": [
+   {
+    "type": "table",
+    "informative": true
+   }
+  ],
+  "description": "The slide presents a course overview in a table format with three columns: Week, Lecture, and Lab. It outlines the weekly schedule from Week 1 to Week 6, detailing the lecture topics and corresponding lab activities for each week, ranging from fundamentals of IoT and Raspberry Pi in Week 1 to the final project in Week 6.",
+  "transcription": "",
+  "tables": [
+   {
+    "caption": "Course Overview",
+    "markdown": "| | Lecture | Lab |\n| --- | --- | --- |\n| Week 1 | Fundamentals of IoT, basic concepts, applications | Basic Python programming, meet your Raspberry Pi |\n| Week 2 | Smart objects, user interfaces, sensing, actuation | Sensor programming, control loops, digital/analog I/O |\n| Week 3 | Fundamentals of computer and wireless networks | Wi-Fi and Bluetooth networks, network measurements |\n| Week 4 | Sensor networks, mesh networks, routing, WPANs | ZigBee, WPANs, WBANs, routing, network measurements |\n| Week 5 | Processing, IoT cloud, analytics, visualization | IoT cloud integration, sensor fusion, analytics, visualization |\n| Week 6 | IoT ecosystem, security, privacy, ethics, trends, case studies | Final project |"
+   }
+  ],
+  "search_terms": [
+   "Course Overview",
+   "IoT lecture schedule",
+   "IoT lab schedule",
+   "Raspberry Pi",
+   "Sensor programming",
+   "IoT cloud",
+   "Wireless networks"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "459b7e3bbded:p24|63143da19c8498abdb0caaab365f85174ecf3ca8d9e933c8d339520a633f65ff|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "459b7e3bbded:p24",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "diagram",
+    "informative": true
+   }
+  ],
+  "description": "The slide lists five other propagation effects in bullet points: Shadowing, Reflection at large obstacles, Refraction depending on the density of a medium, Scattering at small obstacles, and Diffraction at edges. Below the text, small illustrative icons with labels show shadowing, reflection, refraction, scattering, and diffraction.",
+  "transcription": "Other Propagation Effects\n• Shadowing\n• Reflection at large obstacles\n• Refraction depending on the density of a medium\n• Scattering at small obstacles\n• Diffraction at edges\nshadowing\nreflection\nrefraction\nscattering\ndiffraction",
+  "tables": [],
+  "search_terms": [
+   "Other Propagation Effects",
+   "Shadowing",
+   "Reflection",
+   "Refraction",
+   "Scattering",
+   "Diffraction"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "459b7e3bbded:p30|55524b735af16c326be3724640598f193fb48e564d0418ca08e5eabf0c4bda19|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "459b7e3bbded:p30",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "diagram",
+    "informative": true
+   }
+  ],
+  "description": "The slide illustrates the Ethernet Medium Access Control (MAC) protocol, specifically the CSMA/CD (Carrier Sense Multiple Access with Collision Detection) protocol. Bullet points list the protocol components: Carrier Sense, Multiple Access, and Collision Detection. At the bottom, a diagram features three nodes labeled A, B, and C connected to a shared medium, showing multiple signal transmissions that result in a collision represented by a red burst labeled collision.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Example: Ethernet",
+   "Medium Access Control (MAC) protocol",
+   "CSMA/CD Protocol",
+   "Carrier Sense",
+   "Multiple Access",
+   "Collision Detection",
+   "collision diagram"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "459b7e3bbded:p33|2cf8f08f812726ee913217ba96bf4d6a8a55358e4338ba91681e8315b3e97ae2|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "459b7e3bbded:p33",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "diagram",
+    "informative": true
+   }
+  ],
+  "description": "The slide features a bulleted list explaining the CSMA/CA protocol for Wi-Fi (802.11) on the left, covering carrier sense, multiple access, collision avoidance, channel reservations (RTS/CTS), and advantages. On the right, a diagram illustrates a collision scenario with three nodes labeled A, B, and C, showing overlapping circular transmission ranges and a collision burst labeled \"Collision\" above node B.",
+  "transcription": "Node A -> Node B (RTS) \nNode C -> Node B (RTS) \nCollision",
+  "tables": [],
+  "search_terms": [
+   "Wi-Fi",
+   "802.11",
+   "CSMA/CA Protocol",
+   "Carrier Sense",
+   "Multiple Access",
+   "Collision Avoidance",
+   "Request-to-send RTS",
+   "Clear-to-send CTS",
+   "Collision diagram"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "459b7e3bbded:p37|acf26b9f91e66b0819824fb72f2ce1bcf46f82c39f044619663c51c417b59166|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "459b7e3bbded:p37",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "diagram",
+    "informative": true
+   },
+   {
+    "type": "diagram",
+    "informative": true
+   }
+  ],
+  "description": "The slide features two side-by-side comparison diagrams illustrating network protocols and the protocol stack. The left side compares the 7-layer OSI MODEL (layers numbered 1 to 7 with corresponding functions like Physical Layer, Data Link Layer, Network Layer, Transport Layer, Session Layer, Presentation Layer, and Application Layer) with the TCP/IP protocol stack alongside it. The right side shows 'OSI MODEL LAYERS' colored in gradient bands from red at layer 7 down to grey at layer 1, paired with corresponding TCP/IP protocols (HTTP, SMTP, FTP, TCP, IP, Wi-Fi) and icons such as a Wi-Fi router.",
+  "transcription": "Network Protocols (\"Protocol Stack\")\nOSI MODEL\n7 Application Layer - Type of communication: E-mail, file transfer, client/server.\n6 Presentation Layer - Encryption, data conversion: ASCII to EBCDIC, BCD to binary, etc.\n5 Session Layer - Starts, stops session. Maintains order.\n4 Transport Layer - Ensures delivery of entire file or message.\n3 Network Layer - Routes data to different LANs and WANs based on network address.\n2 Data Link (MAC) Layer - Transmits packets from node to node based on station address.\n1 Physical Layer - Electrical signals and cabling.\nTCP/IP (left table): FTP, Telnet, HTTP, SMTP, SNMP, DNS, OSPF, RIP, Ping, Traceroute, TCP (delivery ensured), UDP (delivery NOT ensured), IP (ICMP, IGMP, ARP, RARP).\nOSI MODEL LAYERS (right diagram):\n7 APPLICATION - Web, email, file transfer.\n6 PRESENTATION - Encrypt, convert.\n5 SESSION - Start, stop.\n4 TRANSPORT - Ensure reliable delivery.\n3 NETWORK to NETWORK\n2 STATION to STATION - Ethernet / Wi-Fi\n1 PHYSICAL - Signals, cables, antennas.\nTCP/IP (right diagram): HTTP, SMTP, FTP; TCP; IP; Wi-Fi.\nCopyright ©2000 The McGraw Hill Companies",
+  "tables": [],
+  "search_terms": [
+   "Network Protocols",
+   "Protocol Stack",
+   "OSI Model",
+   "TCP/IP"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "459b7e3bbded:p19|a45b1bf973378aa2163237d749aed0985fe4f2600895c4aaf4e0b2bf5fc8f9a8|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "459b7e3bbded:p19",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "icon",
+    "informative": true
+   },
+   {
+    "type": "icon",
+    "informative": true
+   },
+   {
+    "type": "icon",
+    "informative": true
+   },
+   {
+    "type": "icon",
+    "informative": true
+   }
+  ],
+  "description": "The slide is titled \"Why A Layered Design?\" and features four points arranged in a two-by-two grid, each accompanied by a circular blue icon containing a white symbol. The first point explains that a layered design provides an explicit structure for dealing with a complex system, paired with a hierarchical tree diagram icon. The second point states that it simplifies the design process, paired with a document icon. The third point notes that modularity eases maintenance and updating of system components, paired with a two-gear icon. The fourth point indicates that it accommodates incremental changes, paired with a checkmark icon.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Why A Layered Design?",
+   "Explicit structure for complex system",
+   "Simplifies the design process",
+   "Modularity of layers eases maintenance",
+   "Accommodates incremental changes"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ }
+}

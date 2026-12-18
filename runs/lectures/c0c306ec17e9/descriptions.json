@@ -1,0 +1,829 @@
+{
+ "c0c306ec17e9:p1|39b95c4f8acb3b734d15c8730a9bcf1d0ee051acf30df07355fdaeb93fc31ce7|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "c0c306ec17e9:p1",
+  "slide_type": "title",
+  "visual_elements": [
+   {
+    "type": "photo",
+    "informative": false
+   },
+   {
+    "type": "icon",
+    "informative": false
+   }
+  ],
+  "description": "This is a title slide for a lecture on Natural Language Processing, specifically covering Chapter 6 on Sentiment Analysis. The top banner features a decorative graphic with circuit board patterns, a robot icon, and a human hand interacting with digital elements. Below the banner, the slide displays the course title AIS411: NLP, the chapter subtitle, the semester Fall 2026, the instructor Dr. Ensaf Hussein with her title and affiliation, and the Nile University logo in the bottom left corner.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "AIS411 NLP",
+   "Natural Language Processing",
+   "Chapter 6 Sentiment Analysis",
+   "Dr. Ensaf Hussein",
+   "Nile University",
+   "Fall 2026"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "c0c306ec17e9:p4|e7539178d9a79f8d886ffdc816d54e9e2f28d983dc60bbfb34d3e1f2a5a0241c|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "c0c306ec17e9:p4",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "diagram",
+    "informative": true
+   }
+  ],
+  "description": "The slide presents three types of text classification tasks in a three-column layout: Binary (two labels, exactly one correct, exemplified by spam vs not spam), Multi-class (many labels, exactly one correct, exemplified by star ratings), and Multi-label (many labels, several correct, exemplified by hashtags). A bottom banner explains that sentiment analysis can be binary or multi-class, and most tasks are single-label.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Binary classification",
+   "Multi-class classification",
+   "Multi-label classification",
+   "Sentiment analysis",
+   "Task types",
+   "Spam classification"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "c0c306ec17e9:p7|2b7e02a189638775f43670c7ffa6e0b496bc60db1384f1561ff392462b30486a|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "c0c306ec17e9:p7",
+  "slide_type": "section_divider",
+  "visual_elements": [],
+  "description": "This is a section divider slide for Part 1, lasting 16 minutes, titled '6.1 Rule-based approaches'. An agenda sub-flow is displayed at the bottom listing the topics in order: Workflow, lexicons, negation rules, TextBlob, AFINN, pros & cons, and recap, connected by right arrows.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Part 1",
+   "6.1 Rule-based approaches",
+   "Workflow",
+   "lexicons",
+   "negation rules",
+   "TextBlob",
+   "AFINN",
+   "pros & cons",
+   "recap"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "c0c306ec17e9:p13|1328a7c2c3f1df5a9229bd737e41eb5e6802732ab2fd02c38555c983fee6b41c|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "c0c306ec17e9:p13",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "icon",
+    "informative": true
+   }
+  ],
+  "description": "This slide is a recap quiz for rule-based natural language processing approaches. It contains three multiple-choice questions with options A, B, C, and D displayed in boxes. Question 1 asks about an AFINN score of 0. Question 2 asks about TextBlob polarity and subjectivity scores. Question 3 asks why a rule-based system rates a sarcastic sentence as positive. A QR code placeholder at the top right prompts users to scan to answer.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Quick recap: rule-based approaches",
+   "AFINN",
+   "TextBlob",
+   "polarity",
+   "subjectivity",
+   "sentiment analysis quiz"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "c0c306ec17e9:p15|1b6f089a1d24453a910d0557b6293e200d59461655cc83be1b903b14212c6045|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "c0c306ec17e9:p15",
+  "slide_type": "section_divider",
+  "visual_elements": [],
+  "description": "This is a section divider slide introducing Part 2 of the lecture, titled '6.2 Machine learning approaches'. It outlines the agenda with a horizontal flow of topics: Workflow to TF-IDF to Naive Bayes to logistic regression to SVM to evaluation to recap.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Machine learning approaches",
+   "Workflow",
+   "TF-IDF",
+   "Naive Bayes",
+   "logistic regression",
+   "SVM",
+   "evaluation",
+   "recap"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "c0c306ec17e9:p19|a8b570f8db40caa412cc92defef757e7ae55921e0134843838cacb6be348cb36|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "c0c306ec17e9:p19",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "diagram",
+    "informative": true
+   }
+  ],
+  "description": "The slide presents an overview of Naive Bayes as a generative classifier. On the left, a diagram compares generative and discriminative models, showing data distributions for generative models with class probabilities like $p(x|y=1)$, $p(x|y=2)$, and $p(x|y=3)$, and decision boundaries for discriminative models. On the right, the slide outlines the four main components of Naive Bayes: 1. Bayes' rule, 2. Naive assumptions (bag of words with feature independence), 3. Counting priors, and 4. Counting and smoothing words using Laplace smoothing ($\\delta = 1$).",
+  "transcription": "$$y^* = \\arg\\max_k P(x \\mid y = k) P(y = k)$$\n$$P(x \\mid y = k) = \\prod_i P(x_i \\mid y = k)$$\n$$P(y = k) = \\frac{N(y = k)}{N}$$\n$$P(x_i \\mid y = k) = \\frac{\\delta + N(x_i, k)}{\\delta |V| + \\sum_t N(x_t, k)}$$",
+  "tables": [],
+  "search_terms": [
+   "Naive Bayes",
+   "generative classifier",
+   "discriminative models",
+   "Bayes rule",
+   "bag of words",
+   "Laplace smoothing",
+   "machine learning"
+  ],
+  "text_conflicts": [
+   "Extracted text has formatting errors in formulas, such as missing product symbols and incorrect subscripts (e.g. p(x,y)=p(x|y)p(y) in the diagram vs standard notation, and unformatted math symbols)."
+  ],
+  "unreadable": []
+ },
+ "c0c306ec17e9:p20|82b5c840eb241a9991ad321c9474a320d93d43975ac95b65ecfe60fc56092a9e|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "c0c306ec17e9:p20",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "table",
+    "informative": true
+   },
+   {
+    "type": "formula",
+    "informative": true
+   }
+  ],
+  "description": "This slide walks through a Naive Bayes classification example for the sentence \"This film is awesome!\". On the left, a table lists training counts for words across positive and negative reviews, along with parameters like vocabulary size and smoothing. On the right, probability calculations for the words \"awesome\" and \"film\" are evaluated for positive and negative classes, leading to class scores and a final positive probability of 0.77. Below the calculations, text boxes explain the result, noting that sentiment words like \"awesome\" drive the decision while neutral words like \"film\" have minimal impact.",
+  "transcription": "",
+  "tables": [
+   {
+    "caption": "Training counts",
+    "markdown": "| Word | N(w, +) | N(w, −) |\n|---|---|---|\n| film | 3 | 3 |\n| awesome | 2 | 0 |\n| great | 3 | 0 |\n| boring | 0 | 3 |\n| awful | 0 | 2 |\n| plot | 1 | 2 |\n| total | 9 | 10 |"
+   }
+  ],
+  "search_terms": [
+   "Naive Bayes",
+   "Machine Learning",
+   "sentiment analysis",
+   "training counts",
+   "classification by hand",
+   "smoothing",
+   "probability calculation"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "c0c306ec17e9:p21|ceaa86a50104f9e1a27519941158ce5d9d6eb73493521be111bb8400437fc9f4|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "c0c306ec17e9:p21",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "table",
+    "informative": true
+   },
+   {
+    "type": "formula",
+    "informative": true
+   }
+  ],
+  "description": "This slide presents a class activity for Naive Bayes classification. It includes a table of word counts for the words 'boring' and 'plot' across positive and negative classes, along with parameters such as vocabulary size |V| = 6, delta = 1, and prior P(pm) = 0.5. Four numbered steps guide the classification task. A dark box on the right provides the step-by-step mathematical solution, calculating probabilities with smoothing, class scores, and the posterior probability P(-|x) = 0.84, classifying the input as Negative. A final banner at the bottom confirms the answer.",
+  "transcription": "$|V| = 6, \\quad \\delta = 1, \\quad P(\\pm) = 0.5$",
+  "tables": [
+   {
+    "caption": "Word counts table",
+    "markdown": "| Word | N(w, +) | N(w, -) |\n| --- | --- | --- |\n| boring | 0 | 3 |\n| plot | 1 | 2 |\n| total | 9 | 10 |"
+   }
+  ],
+  "search_terms": [
+   "Naive Bayes class activity",
+   "classify boring plot",
+   "Naive Bayes calculation by hand",
+   "Smoothing in Naive Bayes",
+   "score(+) score(-)",
+   "P(-|x)"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "c0c306ec17e9:p26|9cd4bc54b5fbc897d67e719719278281c73344ad3984a1474f97a0995355469c|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "c0c306ec17e9:p26",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "table",
+    "informative": true
+   }
+  ],
+  "description": "The slide explains support vector machines with bag of words and bigrams for text classification. It covers the core idea of finding the hyperplane with the largest margin, explains why it works well in high-dimensional sparse spaces, and lists typical features. A table demonstrates how bigrams resolve the bag-of-words problem by showing different feature values for similar phrases like \"not bad\" versus \"not good\", while unigrams remain identical. A final box highlights that SVMs on BoW plus bigrams usually outperform Naive Bayes, referencing the scikit-learn implementation TfidfVectorizer and LinearSVC.",
+  "transcription": "",
+  "tables": [
+   {
+    "caption": "Bigrams fix the bag-of-words problem",
+    "markdown": "| Feature | \"...not bad at all!\" | \"...not good at all!\" |\n| --- | --- | --- |\n| good, bad, not | 1, 1, 1 | 1, 1, 1 |\n| not bad | 1 | 0 |\n| not good | 0 | 1 |"
+   }
+  ],
+  "search_terms": [
+   "Support vector machines",
+   "maximum margin",
+   "BoW + bigrams",
+   "bag of words",
+   "bigrams",
+   "LinearSVC",
+   "TfidfVectorizer",
+   "scikit-learn"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "c0c306ec17e9:p27|052135c4744a8b5ac9c97207400ac04839a84709c268c7cfb93e6dae09fae41b|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "c0c306ec17e9:p27",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "table",
+    "informative": true
+   },
+   {
+    "type": "plot",
+    "informative": true
+   },
+   {
+    "type": "formula",
+    "informative": true
+   }
+  ],
+  "description": "The slide presents an introduction to Support Vector Machines (SVM) by hand using toy data. It features a table with six reviews characterized by positive words (x1) and negative words (x2) along with their class labels (y = +1 or -1). The highlighted rows indicate support vectors. A 2D scatter plot displays the data points with x1 on the horizontal axis and x2 on the vertical axis, showing a solid decision boundary line and dashed margin lines. Below the table and plot, model equations define the linear model, constraints, and objective function to maximize the margin.",
+  "transcription": "",
+  "tables": [
+   {
+    "caption": "Toy data",
+    "markdown": "| Review | x₁ | x₂ | y |\n|---|---|---|---|\n| \"great acting, great plot, but slow\" | 2 | 1 | +1 |\n| \"brilliant, moving, fun, but long\" | 3 | 1 | +1 |\n| \"excellent, wonderful, superb, beautiful\" | 4 | 0 | +1 |\n| \"nice idea, but boring and dull\" | 1 | 2 | −1 |\n| \"boring and predictable\" | 0 | 2 | −1 |\n| \"good cast, but awful, dull, boring script\" | 1 | 3 | −1 |"
+   }
+  ],
+  "search_terms": [
+   "SVM by hand",
+   "maximum-margin line",
+   "Support Vector Machines",
+   "toy data",
+   "support vectors",
+   "margin band",
+   "decision boundary"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "c0c306ec17e9:p30|22880887062626d98fc45f74047271c549b3582a9fac5e39a516b71d7f46d1a2|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "c0c306ec17e9:p30",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "other",
+    "informative": true
+   }
+  ],
+  "description": "The slide displays a quick recap quiz with three multiple-choice questions regarding machine learning approaches. Question 1 asks about TF-IDF weights for specific words with options A through D. Question 2 asks to calculate the F1 score given precision and recall values. Question 3 presents a Naive Bayes scenario with no smoothing regarding sentiment classification scores. A placeholder for a QR code labeled SCAN TO ANSWER is positioned in the top right corner.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Quick recap machine learning approaches",
+   "TF-IDF weight",
+   "F1 score calculation",
+   "Naive Bayes no smoothing",
+   "sentiment model precision and recall"
+  ],
+  "text_conflicts": [],
+  "unreadable": [
+   "QR code graphic"
+  ]
+ },
+ "c0c306ec17e9:p32|1beba88826a8e35b59abdc28f5e38b7b17375a4485e877e907765052902bb5e7|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "c0c306ec17e9:p32",
+  "slide_type": "section_divider",
+  "visual_elements": [],
+  "description": "This is a section divider slide for Part 3, titled 6.3 Deep learning, indicating a duration of 28 minutes. It outlines the upcoming topics in a horizontal flow connected by arrows: Pipelines, cross-entropy, CNN, RNN, LSTM, BERT, interpretability, and recap.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Part 3",
+   "28 min",
+   "6.3 Deep learning",
+   "Pipelines",
+   "cross-entropy",
+   "CNN",
+   "RNN",
+   "LSTM",
+   "BERT",
+   "interpretability",
+   "recap"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "c0c306ec17e9:p33|c2d1b89ec3338f928d32ffb453f8478090b41d39394ae1363e8e875e13ea9dbf|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "c0c306ec17e9:p33",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "diagram",
+    "informative": true
+   }
+  ],
+  "description": "The slide presents two classification pipelines side by side in a diagram. The General Classification Pipeline takes input text, extracts features into a d-sized vector h using a feature extractor, and passes it to a classification method to get a probability distribution over classes. The Classification with Neural Networks pipeline takes token embeddings, feeds them into a neural network to produce feature representation h, passes it through a linear layer and softmax over K classes to output class probabilities. Below, four boxes describe different neural network architectures: CNN for local n-gram patterns, RNN for reading word by word with memory, LSTM for long-range dependencies, and BERT using self-attention as state of the art.",
+  "transcription": "General Classification Pipeline\nFeature extractor (e.g., hand-crafted or neural network) → h: feature representation of the text → Classification method → P(class = k | I liked...<eos>)\nInput text: I liked the cat . <eos>\nget probability distribution over classes\n\nClassification with Neural Networks\nInput text: I liked the cat . <eos> → Token embeddings → Neural Network → h: feature representation of the text (d-sized vector) → Linear layer → softmax → P(class = k | ...)\nK classes\nprocess text (document)",
+  "tables": [],
+  "search_terms": [
+   "Deep learning SA",
+   "classification pipelines",
+   "general classification pipeline",
+   "classification with neural networks",
+   "CNN",
+   "RNN",
+   "LSTM",
+   "BERT"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "c0c306ec17e9:p34|7d5a117ee9aacad8febca0d3e4525c271677cbdf781666a744e73e310f566ba0|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "c0c306ec17e9:p34",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "formula",
+    "informative": true
+   },
+   {
+    "type": "other",
+    "informative": true
+   }
+  ],
+  "description": "The slide explains the cross-entropy loss function used for training neural classifiers. It provides the mathematical formula L = - sum_i p_i^* log P(y = i | x) = - log P(correct class | x) inside a dark blue box, explaining that p* is a one-hot target. A worked example demonstrates calculations for a review with two classes (positive and negative), showing vector z, exponentiated values, and softmax outputs, with resulting losses for both true label cases. Finally, it notes how the loss is implemented in the book's code for CNN, LSTM, and BERT models, concluding that the same loss applies to every neural classifier.",
+  "transcription": "$\\mathcal{L} = -\\sum_{i} p_{i}^{*} \\log P(y = i \\mid x) = -\\log P(\\text{correct class} \\mid x)$",
+  "tables": [],
+  "search_terms": [
+   "cross-entropy loss",
+   "training neural classifiers",
+   "softmax",
+   "binary_crossentropy",
+   "SparseCategoricalCrossentropy",
+   "one-hot target",
+   "worked example"
+  ],
+  "text_conflicts": [
+   "Extracted text has a broken formula representation: 'ℒ= −෍ 𝑖 𝑝𝑖 ∗log𝑃𝑦= 𝑖∣𝑥= −log𝑃correct class ∣𝑥' instead of proper LaTeX math symbols."
+  ],
+  "unreadable": []
+ },
+ "c0c306ec17e9:p35|bcc085fa3bac8bea38f97e2f33bb696c973eafbfe39f6e0b9e8392d3015e495d|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "c0c306ec17e9:p35",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "table",
+    "informative": true
+   },
+   {
+    "type": "formula",
+    "informative": true
+   }
+  ],
+  "description": "The slide covers the simplest neural text vector method: (weighted) bag of embeddings. It presents a table showing three words ('love', 'this', 'movie') alongside their 2-d toy embeddings and TF-IDF weights. Next to the table, two formulas compute the sentence representation vector h: first as the unweighted mean (BOE), and second as the weighted BOE using TF-IDF weights. Below these, text notes that weighting by TF-IDF pulls h toward the informative word 'love', and discusses classification via a linear layer and softmax. Final notes explain that word order is lost, setting up the next topic of CNNs and RNNs.",
+  "transcription": "$h = \\frac{[0.9, 0.2] + [0.1, 0.1] + [0.2, 0.3]}{3} = [0.40, 0.20]$",
+  "tables": [
+   {
+    "caption": "Toy 2-d embeddings",
+    "markdown": "| Word | Embedding | TF-IDF weight |\n| --- | --- | --- |\n| love | $[0.9, 0.2]$ | $0.6$ |\n| this | $[0.1, 0.1]$ | $0.1$ |\n| movie | $[0.2, 0.3]$ | $0.3$ |"
+   }
+  ],
+  "search_terms": [
+   "Bag of Embeddings",
+   "BOE",
+   "Weighted BOE",
+   "Word embeddings",
+   "TF-IDF weight",
+   "Neural text vector",
+   "Text classification",
+   "Word2Vec GloVe"
+  ],
+  "text_conflicts": [
+   "Extracted text wrote 'h= 0.9, 0.2 + 0.1, 0.1 + 0.2, 0.3 / 3 = 0.40, 0.20' without brackets and fraction formatting, whereas the image shows proper vector brackets and fraction division."
+  ],
+  "unreadable": []
+ },
+ "c0c306ec17e9:p37|f15437ab10ece8ab3ba07706c874b4f1b6bfdfd7391da078a9cc805774768225|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "c0c306ec17e9:p37",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "table",
+    "informative": true
+   }
+  ],
+  "description": "The slide explains convolution for text, detailing definitions for Window, Filter, Kernel size k, and Stride. On the right, a toy example demonstrates vector embeddings and convolution scores for three word pairs: \"this movie\", \"movie not\", and \"not bad\". A table lists the window, the concatenated vector u, and the dot product score u * w for each pair. Below the table, explanatory text notes that the filter fires on \"not bad\" with a score of 2.0. A dark blue box at the bottom provides a concrete parameter calculation example for a Conv1D model.",
+  "transcription": "",
+  "tables": [
+   {
+    "caption": "Toy example convolution table",
+    "markdown": "| Window | u (k\\cdot d = 4 numbers) | u \\cdot w |\n| --- | --- | --- |\n| this movie | [0, 0, 0.2, 0.1] | 0.1 |\n| movie not | [0.2, 0.1, 1, 0] | 0.2 |\n| not bad | [1, 0, 0, 1] | 2.0 |"
+   }
+  ],
+  "search_terms": [
+   "Convolution",
+   "CNN",
+   "Window",
+   "Filter",
+   "Kernel size",
+   "Stride",
+   "Toy example",
+   "Conv1D parameters"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "c0c306ec17e9:p39|13f77c26395a7f2a490ed1be86fc5bb305c4a6cd43c1b070d0e8cb23bd8a106f|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "c0c306ec17e9:p39",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "diagram",
+    "informative": true
+   },
+   {
+    "type": "table",
+    "informative": true
+   }
+  ],
+  "description": "The slide explains Recurrent Neural Networks (RNNs) that read text word by word while maintaining a hidden state. It includes two diagrams: an architectural breakdown of an RNN cell showing how previous state $h_{t-1}$ and current input $x_t$ are combined using weights $W_h$ and $W_x$ with a tanh activation, and a sequential illustration showing a sentence (\"I like the cat on a mat <eos>\") processed token by token where the final state acts as a vector representation of the text. A toy example table computes step-by-step state transitions for $t=1, 2, 3$ given $W_h = 0.5$, $W_x = 1$, and $h_0 = 0$. Additional text boxes introduce multi-layer RNNs, bidirectional RNNs, and the vanishing gradient problem leading to LSTMs.",
+  "transcription": "",
+  "tables": [
+   {
+    "caption": "Toy example",
+    "markdown": "| $t$ | $x_t$ | $h_t = \\tanh(0.5\\,h_{t-1} + x_t)$ |\n|---|---|---|\n| 1 | 1.0 | $\\tanh(1.0) = 0.762$ |\n| 2 | 0.5 | $\\tanh(0.381 + 0.5) = 0.707$ |\n| 3 | -1.0 | $\\tanh(0.354 - 1.0) = -0.569$ |"
+   }
+  ],
+  "search_terms": [
+   "Recurrent networks",
+   "RNN",
+   "RNN cell architecture",
+   "toy example",
+   "vanishing gradients",
+   "LSTM",
+   "Multi-layer RNN",
+   "Bidirectional RNN"
+  ],
+  "text_conflicts": [
+   "Extracted text has $h_t = \\tanh 0.5\\,h_{t-1} + x_t$ without parentheses, whereas the image shows $h_t = \\tanh(0.5\\,h_{t-1} + x_t)$ and $h_t = \\tanh(h_{t-1}W_h + x_tW_x)$."
+  ],
+  "unreadable": []
+ },
+ "c0c306ec17e9:p42|a02deda10bc13012c20f55d3daa2116176756986ee0e5dc9e21c5702a0f52064|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "c0c306ec17e9:p42",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "diagram",
+    "informative": true
+   },
+   {
+    "type": "diagram",
+    "informative": true
+   }
+  ],
+  "description": "The slide presents BERT and its architecture variants (BERT BASE and BERT LARGE) alongside diagrams illustrating the pre-training and fine-tuning stages. The pre-training diagram shows an unlabeled sentence A and B pair processed via Masked Language Modeling (Mask LM) and Next Sentence Prediction (NSP). The fine-tuning diagram shows task-specific heads like MNLI, NER, SQuAD, and Start/End Span. A lower architecture diagram compares BERT base (12 encoder layers) and BERT large (24 encoder layers). Text blocks on the right explain Encoder only, Pre-training (MLM and NSP), and Fine-tuning.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "BERT",
+   "Bidirectional Encoder Representations from Transformers",
+   "BERT BASE",
+   "BERT LARGE",
+   "Pre-training",
+   "Fine-Tuning",
+   "MLM",
+   "NSP",
+   "Encoder only",
+   "transformer encoder"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "c0c306ec17e9:p47|15dc89b0e040565f685e641e1cddf5b8ac12fd52e5879e0ef3e9d9540617be4a|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "c0c306ec17e9:p47",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "icon",
+    "informative": true
+   }
+  ],
+  "description": "The slide presents a quick recap quiz with three multiple-choice questions regarding deep learning approaches in NLP for testing. Question 1 asks about GlobalMaxPooling1D after Conv1D in a CNN, with options A through D. Question 2 asks about LSTM gates and cell memory, with options A through D. Question 3 asks about TFBertForSequenceClassification.from_pretrained(..., num_labels=2) and what num_labels=2 adds, with options A through D. A placeholder box for a QR code with the text 'SCAN TO ANSWER' appears in the top right corner.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Quick recap: deep learning approaches",
+   "CNN GlobalMaxPooling1D Conv1D",
+   "LSTM gate forget gate",
+   "TFBertForSequenceClassification.from_pretrained",
+   "num_labels=2"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "c0c306ec17e9:p49|bea817e1baa0618925d14c5a293fb88ee73f604514a80946fc9e46dd48aa004c|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "c0c306ec17e9:p49",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "table",
+    "informative": true
+   }
+  ],
+  "description": "The slide features a summary table comparing three sentiment analysis approaches: Rule-based, Machine learning, and Deep learning. The table is structured into four rows representing 'How' each approach works, their 'Pros', their 'Cons', and what they are 'Best for'. A final text box at the bottom provides decision criteria: performance, interpretability, available labeled data, and computational resources.",
+  "transcription": "",
+  "tables": [
+   {
+    "caption": "Choosing a sentiment analysis approach",
+    "markdown": "| | Rule-based | Machine learning | Deep learning |\n|---|---|---|---|\n| How | rules + lexicons | learns from labeled data | neural networks (CNN, LSTM, BERT) |\n| Pros | interpretable, simple, no training data | good performance, scalable | state of the art, learns context |\n| Cons | brittle, little context, maintenance | labeled data, feature engineering | black box, data- and compute-hungry |\n| Best for | simple tasks, explainability | general SA, strong baseline | performance is the priority |"
+   }
+  ],
+  "search_terms": [
+   "Choosing a sentiment analysis approach",
+   "Rule-based sentiment analysis",
+   "Machine learning sentiment analysis",
+   "Deep learning sentiment analysis",
+   "Sentiment analysis comparison table",
+   "CNN",
+   "LSTM",
+   "BERT"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "c0c306ec17e9:p22|5b53c0de8e733f859dfad15957b6df6db8f72d21e8913951162e58de323bb796|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "c0c306ec17e9:p22",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "formula",
+    "informative": true
+   },
+   {
+    "type": "table",
+    "informative": true
+   }
+  ],
+  "description": "The slide illustrates how logistic regression works by hand using weights, features, and the sigmoid function. A dark blue box at the top displays the formulas $z = b + \\sum_{j} w_j x_j$ and $P(\\text{positive} \\mid x) = \\sigma(z) = \\frac{1}{1 + e^{-z}}$. Below this, a table lists features (love, happy, worst, disappointed, bias b) alongside their learned weights ($w$). Two example text classification boxes show how these weights are applied to compute $z$ and the sigmoid probability $\\sigma(z)$ for positive and negative review sentences. A final footer highlights model interpretability.",
+  "transcription": "",
+  "tables": [
+   {
+    "caption": "Learned weights for features",
+    "markdown": "| Feature | Learned w |\n| --- | --- |\n| love | +1.5 |\n| happy | +1.2 |\n| worst | -2.0 |\n| disappointed | -1.8 |\n| bias b | 0.0 |"
+   }
+  ],
+  "search_terms": [
+   "Logistic regression by hand",
+   "weights features sigmoid",
+   "cross-entropy gradient descent",
+   "logistic regression interpretability",
+   "P(positive | x)"
+  ],
+  "text_conflicts": [
+   "Extracted text has formatting glitches in formulas such as σ𝑗𝑤𝑗𝑥𝑗 instead of \\sum_{j} w_j x_j and Ppositive ∣𝑥= 𝜎𝑧= instead of P(\\text{positive} \\mid x) = \\sigma(z)."
+  ],
+  "unreadable": []
+ },
+ "c0c306ec17e9:p24|7843702080e6603ef1d839c066500e8cb3b88198cb7cfdb3880bb34082322476|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "c0c306ec17e9:p24",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "table",
+    "informative": true
+   },
+   {
+    "type": "formula",
+    "informative": true
+   },
+   {
+    "type": "other",
+    "informative": true
+   },
+   {
+    "type": "code",
+    "informative": true
+   }
+  ],
+  "description": "The slide covers evaluation by numbers for machine learning classifiers. It displays a confusion matrix for 100 test reviews, showing true positives (TP = 40), false negatives (FN = 20), false positives (FP = 10), and true negatives (TN = 30). A dark blue box to the right calculates accuracy (0.70), precision (0.80), recall (0.67), and F1-score (0.73) using these values. Below, a bordered box highlights the class imbalance trap using an example of 95 negative and 5 positive reviews. A final dark blue code box demonstrates how classification_report(y_test, y_pred) prints these metrics in code.",
+  "transcription": "Accuracy = $\\frac{40+30}{100} = 0.70$\nPrecision = $\\frac{40}{40+10} = 0.80$\nRecall = $\\frac{40}{40+20} = 0.67$\n$F_1 = \\frac{2 \\cdot 0.80 \\cdot 0.67}{0.80+0.67} = 0.73$\nImbalance trap: 95 negative and 5 positive reviews. A model that always says \"negative\" gets accuracy = 95/100 = 0.95, but recall(+) = 0/5 = 0 and $F_1(+) = 0$. Report precision, recall and F1.\nIn code: classification_report(y_test, y_pred) prints precision, recall, F1 and support for each class.",
+  "tables": [
+   {
+    "caption": "Confusion Matrix for 100 test reviews",
+    "markdown": "| | Predicted + | Predicted − |\n|---|---|---|\n| **Actual +** | TP = 40 | FN = 20 |\n| **Actual −** | FP = 10 | TN = 30 |"
+   }
+  ],
+  "search_terms": [
+   "confusion matrix",
+   "true positive TP",
+   "false negative FN",
+   "false positive FP",
+   "true negative TN",
+   "accuracy precision recall F1",
+   "imbalance trap",
+   "classification_report"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "c0c306ec17e9:p28|2490735b59a381a1ee42571c049f8a5aa6524801f19abcd8f9ea6ee876256a35|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "c0c306ec17e9:p28",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "table",
+    "informative": true
+   },
+   {
+    "type": "formula",
+    "informative": true
+   }
+  ],
+  "description": "The slide details step-by-step how to solve an SVM by hand, check the constraints, and perform predictions. It is divided into four numbered boxes on the left showing direction, bias, scale, and margin calculations. On the right, a table checks constraints for various reviews, followed by two examples demonstrating positive and negative predictions for given text reviews. A bottom banner introduces soft margin concepts and hinge loss.",
+  "transcription": "",
+  "tables": [
+   {
+    "caption": "Check every review",
+    "markdown": "| $\\mathbf{x} = (x_1, x_2)$ | $y$ | $f(x) = x_1 - x_2$ | $y \\cdot f(x)$ |\n| :--- | :--- | :--- | :--- |\n| $(2, 1)$ | $+1$ | $1$ | $1 \\leftarrow \\text{SV}$ |\n| $(3, 1)$ | $+1$ | $2$ | $2$ |\n| $(4, 0)$ | $+1$ | $4$ | $4$ |\n| $(1, 2)$ | $-1$ | $-1$ | $1 \\leftarrow \\text{SV}$ |\n| $(0, 2)$ | $-1$ | $-2$ | $2$ |\n| $(1, 3)$ | $-1$ | $-2$ | $2$ |"
+   }
+  ],
+  "search_terms": [
+   "SVM by hand",
+   "Support Vector Machine",
+   "LinearSVC",
+   "hinge loss",
+   "soft margin",
+   "direction bias scale margin",
+   "dual check"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "c0c306ec17e9:p36|68a29f8f0d241b8f5d7914e02859eb66e85846481ba8502856ae7f5acf8bf3b0|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "c0c306ec17e9:p36",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "diagram",
+    "informative": true
+   }
+  ],
+  "description": "The slide presents a CNN pipeline for text classification. On the left, a detailed diagram illustrates the sequence of operations from input tokens up to softmax probabilities. Starting from a sequence of word embeddings for tokens like '<pad> I like the cat on a mat <eos> <pad>', convolution extracts patterns, ReLU applies non-linearity, and max-pooling aggregates matches into a vector h. This vector then passes through a linear layer and softmax to yield class probabilities. On the right and bottom, the 6 pipeline steps are detailed: word embeddings, convolution, ReLU, pooling, linear layer, and softmax. An example explains how pooling preserves the strongest match regardless of token position.",
+  "transcription": "Standard part (same for all NNs): get probability distribution\nSpecific to CNNs: process text (document)\nh: vector representation of the text\nm-sized vector\nK classes\nP(class = k | ...)\nlinear layer\nsoftmax\npooling\nnon-linearity (ReLU)\nconvolution\nword embeddings\n<pad> I like the cat on a mat <eos> <pad>\nFind matches with patterns (aka \"find a cat\")\nnon-linearity (ReLU)\npooling (aka \"we don't care where the cat is\")\nAggregate matches over positions",
+  "tables": [],
+  "search_terms": [
+   "CNN pipeline",
+   "text classification",
+   "word embeddings",
+   "convolution",
+   "ReLU",
+   "pooling",
+   "linear layer",
+   "softmax",
+   "neural network architecture diagram"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "c0c306ec17e9:p38|ac84cc63349bf9de3b278da46b1245053d0929c0da95e7c0d0990b74bec8f9ce|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "c0c306ec17e9:p38",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "table",
+    "informative": true
+   },
+   {
+    "type": "diagram",
+    "informative": true
+   }
+  ],
+  "description": "The slide explains CNN pooling to produce a fixed-size vector for text of any length. On the left, a table shows filter scores at six positions for filters 1 to m, alongside max and mean pooled values. Below the table, definitions are given for Max pooling, Mean pooling, and Global pooling. On the right, a diagram illustrates convolutions with kernel sizes 2, 3, and 4 applied to an input sentence, each max-over-time pooled, and then concatenated into a final vector h.",
+  "transcription": "",
+  "tables": [
+   {
+    "caption": "Filter scores at 6 positions",
+    "markdown": "| Filter | 1 | 2 | 3 | 4 | 5 | 6 | max | mean |\n|---|---|---|---|---|---|---|---|---|\n| 1 | 0.1 | 1.2 | 0.4 | 0.9 | 0.3 | 0.2 | 1.2 | 0.52 |\n| 2 | 0.3 | 0.2 | 0.4 | 1.4 | 1.3 | 0.1 | 1.4 | 0.62 |\n| 3 | 0.2 | 0.4 | 1.3 | 0.4 | 0.1 | 0.5 | 1.3 | 0.48 |\n| m | 0.5 | 0.1 | 0.1 | 0.3 | 1.1 | 0.2 | 1.1 | 0.38 |"
+   }
+  ],
+  "search_terms": [
+   "CNN pooling",
+   "Max pooling",
+   "Mean pooling",
+   "Global pooling",
+   "GlobalMaxPooling1D",
+   "convolution kernel size",
+   "Kim 2014"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "c0c306ec17e9:p40|70e34ef1fce34fca3b56b638a44c82a3585739438eba239b64fd84def6f16b8b|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "c0c306ec17e9:p40",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "formula",
+    "informative": true
+   },
+   {
+    "type": "formula",
+    "informative": true
+   }
+  ],
+  "description": "This slide details the LSTM gated memory mechanism. It features two dark boxes containing mathematical formulas for the forget gate, input gate, candidate, cell state, output gate, and new state, along with a numerical example demonstrating one step of memory update. Explanations for each gate and a summary of a book model configuration with parameter calculations are also provided.",
+  "transcription": "$f_t = \\sigma(W_f [h_{t-1}, x_t] + b_f)$ forget gate\n$i_t = \\sigma(W_i [h_{t-1}, x_t] + b_i)$ input gate\n$\\tilde{c}_t = \\tanh(W_c [h_{t-1}, x_t] + b_c)$ candidate\n$c_t = f_t \\odot c_{t-1} + i_t \\odot \\tilde{c}_t$ cell state\n$o_t = \\sigma(W_o [h_{t-1}, x_t] + b_o)$ output gate\n$h_t = o_t \\odot \\tanh(c_t)$ new state\n\nOne step by numbers\n$c_{t-1} = 1.0$\n$f = 0.9, \\quad i = 0.2, \\quad \\tilde{c} = 0.5$\n$c_t = 0.9 \\times 1.0 + 0.2 \\times 0.5 = 1.0$\n$o = 0.8$\n$h_t = 0.8 \\times \\tanh(1.0) = 0.61$",
+  "tables": [],
+  "search_terms": [
+   "LSTM",
+   "gated memory",
+   "forget gate",
+   "input gate",
+   "output gate",
+   "cell state",
+   "Long Short-Term Memory",
+   "deep learning formulas"
+  ],
+  "text_conflicts": [
+   "Extracted text uses 'ǁ' and missing brackets instead of tilde characters and concatenation brackets in formulas like \\tilde{c}_t and [h_{t-1}, x_t]."
+  ],
+  "unreadable": []
+ },
+ "c0c306ec17e9:p45|0bcdbd4127f457c713ede6a391212dd66b787501f52cc68c51ad97e24c69af4c|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "c0c306ec17e9:p45",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "table",
+    "informative": true
+   },
+   {
+    "type": "table",
+    "informative": true
+   }
+  ],
+  "description": "The slide presents an analysis method for opening the black box of CNN filters to see what they detect, detailing the process of picking a filter, finding where it activates most, and tracing back to the n-gram under its window. It includes two tables: the first lists filters (1, 2, 3, 4, 5, 7) alongside their top n-grams and activation scores, and the second details multiple top n-grams for filter 4 with their corresponding scores. A concluding text box notes that filters learn families of n-grams with similar meanings, which helps explain CNN decisions as required by regulations such as the EU GDPR.",
+  "transcription": "",
+  "tables": [
+   {
+    "caption": "Filter analysis",
+    "markdown": "| Filter | Top n-gram | Score |\n|---|---|---|\n| 1 | poorly designed junk | 7.31 |\n| 2 | simply would not | 5.75 |\n| 3 | a minor drawback | 6.11 |\n| 4 | still working perfect | 6.42 |\n| 5 | absolutely gorgeous . | 5.36 |\n| 7 | utterly useless . | 6.33 |"
+   },
+   {
+    "caption": "Top n-grams for filter 4",
+    "markdown": "| Top n-grams for filter 4 | Score |\n|---|---|\n| still working perfect | 6.42 |\n| works – perfect | 5.78 |\n| isolation proves invaluable | 5.61 |\n| still near perfect | 5.60 |\n| still working great | 5.45 |\n| works as good | 5.44 |"
+   }
+  ],
+  "search_terms": [
+   "Opening the black box",
+   "CNN filters",
+   "n-gram analysis",
+   "filter activation score",
+   "EU GDPR automated decisions",
+   "deep learning analysis",
+   "table"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "c0c306ec17e9:p18|3117a1f212bdf0eab331d7e528c535eb453c37495d5ad9109d4e5d76647dc9c0|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "c0c306ec17e9:p18",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "formula",
+    "informative": true
+   },
+   {
+    "type": "table",
+    "informative": true
+   }
+  ],
+  "description": "This slide provides a step-by-step hand calculation of TF-IDF for sentence 2 (\"This is the worst service...\"). It displays formulas for TF-IDF and IDF given $N = 4$ documents. A table shows the word, term frequency (tf), document frequency (df), idf calculation, and the resulting product for four words: \"worst\", \"service\", \"the\", and \"this\". Below the table, a normalization step calculates the L2 norm vector length and scaled TF-IDF weights. A side box compares Bag of Words with TF-IDF, noting how rare words get more weight than frequent ones.",
+  "transcription": "$\\text{tfidf}(w, d) = \\text{tf}(w, d) \\times \\text{idf}(w) \\newline \\text{idf}(w) = \\ln \\frac{1+N}{1+\\text{df}(w)} + 1 \\newline N = 4 \\text{ documents } \\cdot \\text{ df}(w) = \\text{ documents containing } w \\cdot \\text{ scikit-learn then scales each row to length } 1 \\text{ (L2 norm)}$",
+  "tables": [
+   {
+    "caption": "TF-IDF Calculation Table",
+    "markdown": "| Word | tf | df | idf | tf × idf |\n|---|---|---|---|---|\n| worst | 1 | 1 | $\\ln(5/2) + 1 = 1.92$ | $1.92$ |\n| service | 1 | 1 | $\\ln(5/2) + 1 = 1.92$ | $1.92$ |\n| the | 1 | 2 | $\\ln(5/3) + 1 = 1.51$ | $1.51$ |\n| this | 1 | 3 | $\\ln(5/4) + 1 = 1.22$ | $1.22$ |"
+   }
+  ],
+  "search_terms": [
+   "TF-IDF by hand",
+   "term frequency inverse document frequency",
+   "Bag of Words vs TF-IDF",
+   "scikit-learn TfidfVectorizer",
+   "L2 norm scaling"
+  ],
+  "text_conflicts": [
+   "Extracted text showed simplified inline math for the formulas and table values, whereas the image contains properly formatted mathematical expressions and fractions."
+  ],
+  "unreadable": []
+ }
+}

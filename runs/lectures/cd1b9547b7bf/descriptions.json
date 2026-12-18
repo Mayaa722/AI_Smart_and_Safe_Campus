@@ -1,0 +1,34 @@
+{
+ "cd1b9547b7bf:p1|6823a91c09ae83b18a16d757c6ae0b8963e8b5c21fa52c9c6e659174ac173335|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "cd1b9547b7bf:p1",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "table",
+    "informative": true
+   }
+  ],
+  "description": "The slide presents an internal MLOps handbook titled 'From Notebook to Production' for Nilewave Analytics. It covers four main sections: what MLOps is, core principles (reproducibility, automation, monitoring, collaboration), the model lifecycle stages with quality gate criteria, and a standard tool stack detailing purpose, tools, and notes in a structured table.",
+  "transcription": "",
+  "tables": [
+   {
+    "caption": "4. Standard Tool Stack",
+    "markdown": "| Purpose | Tool | Notes |\n| --- | --- | --- |\n| Code versioning | Git + GitHub | Trunk-based development, protected main branch |\n| Data versioning | DVC | Remote storage on an S3-compatible bucket |\n| Experiment tracking | MLflow | Every run logs params, metrics and artifacts |\n| Model registry | MLflow Model Registry | Stages: Staging, Production, Archived |\n| Pipelines / CI-CD | GitHub Actions | Training job triggered on merge to main |\n| Serving | FastAPI in Docker | Deployed on Kubernetes, min 2 replicas |\n| Monitoring | Prometheus + Grafana | Drift report generated with Evidently |\n| Local LLM inference | Ollama | Used for internal RAG prototypes |"
+   }
+  ],
+  "search_terms": [
+   "MLOps Handbook",
+   "What Is MLOps",
+   "Core Principles",
+   "The Model Lifecycle",
+   "Standard Tool Stack",
+   "Nilewave Analytics",
+   "MLflow",
+   "GitHub Actions",
+   "DVC",
+   "Prometheus + Grafana"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ }
+}

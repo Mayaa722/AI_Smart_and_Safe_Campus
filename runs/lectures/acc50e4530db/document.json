@@ -1,0 +1,1846 @@
+{
+ "doc_id": "acc50e4530db",
+ "sha256": "acc50e4530dbcebe258c0e130bfacba5c82e2a4451480c944300c361db201c71",
+ "name": "software for testing.pdf",
+ "type": "pdf",
+ "page_count": 46,
+ "has_images": true,
+ "warnings": [],
+ "pages": [
+  {
+   "page": 1,
+   "source_id": "acc50e4530db:p1",
+   "doc_id": "acc50e4530db",
+   "title": "Lecture 3",
+   "text": "Chapter 4 – Requirements Engineering\nLecture 3\n1\nChapter 4 Requirements engineering",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\acc50e4530db\\pages\\p0001.png",
+   "has_images": true,
+   "n_drawings": 2,
+   "garbled": false,
+   "slide_type": "title",
+   "section": "Introduction",
+   "description": {
+    "slide_id": "acc50e4530db:p1",
+    "slide_type": "title",
+    "visual_elements": [
+     {
+      "type": "photo",
+      "informative": false
+     }
+    ],
+    "description": "This is a title slide for Chapter 4 - Requirements Engineering, Lecture 3. It features a decorative book cover graphic in the top right corner and a footer showing the chapter title and page number.",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "Chapter 4 Requirements Engineering",
+     "Lecture 3",
+     "Somerville Software Engineering 9"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 2,
+   "source_id": "acc50e4530db:p2",
+   "doc_id": "acc50e4530db",
+   "title": "Topics covered Functional and non-functional requirements The software requirements document",
+   "text": "Topics covered\nFunctional and non-functional requirements\nThe software requirements document \nRequirements specification\nRequirements engineering processes\nRequirements elicitation and analysis\nRequirements validation\nRequirements management\n2\nChapter 4 Requirements engineering",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\acc50e4530db\\pages\\p0002.png",
+   "has_images": true,
+   "n_drawings": 2,
+   "garbled": true,
+   "slide_type": "agenda",
+   "section": "Introduction",
+   "description": {
+    "slide_id": "acc50e4530db:p2",
+    "slide_type": "agenda",
+    "visual_elements": [
+     {
+      "type": "photo",
+      "informative": false
+     }
+    ],
+    "description": "The slide presents an agenda titled \"Topics covered\" for Chapter 4, Requirements engineering. It lists seven topics: functional and non-functional requirements, the software requirements document, requirements specification, requirements engineering processes, requirements elicitation and analysis, requirements validation, and requirements management.",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "Topics covered",
+     "Functional and non-functional requirements",
+     "The software requirements document",
+     "Requirements specification",
+     "Requirements engineering processes",
+     "Requirements elicitation and analysis",
+     "Requirements validation",
+     "Requirements management",
+     "Chapter 4 Requirements engineering"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 3,
+   "source_id": "acc50e4530db:p3",
+   "doc_id": "acc50e4530db",
+   "title": "Requirements engineering The process of establishing the services that the customer requires from a system and the constraints under which it operates and is d",
+   "text": "Requirements engineering\nThe process of establishing the services that the customer requires from a \nsystem and the constraints under which it operates and is developed.\nThe requirements themselves are the descriptions of the system services \nand constraints that are generated during the requirements engineering \nprocess.\n3\nChapter 4 Requirements engineering",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\acc50e4530db\\pages\\p0003.png",
+   "has_images": true,
+   "n_drawings": 2,
+   "garbled": true,
+   "slide_type": "content",
+   "section": "Requirements engineering The process of establishing the services that the customer requires from a system and the cons",
+   "description": {
+    "slide_id": "acc50e4530db:p3",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "photo",
+      "informative": false
+     }
+    ],
+    "description": "The slide titled Requirements engineering presents two bullet points defining the process and the requirements themselves. The first bullet defines requirements engineering as the process of establishing customer-required services and operational constraints for a system. The second bullet explains that requirements are descriptions of these services and constraints generated during the requirements engineering process.",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "Requirements engineering",
+     "customer requires",
+     "system constraints",
+     "system services",
+     "Chapter 4 Requirements engineering"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 4,
+   "source_id": "acc50e4530db:p4",
+   "doc_id": "acc50e4530db",
+   "title": "What is a requirement? It may range from a high-level abstract statement of a service or of a system constraint to a detailed mathematical functional specifica",
+   "text": "What is a requirement?\nIt may range from a high-level abstract statement of a service or of a system \nconstraint to a detailed mathematical functional specification.\nThis is inevitable as requirements may serve a dual function\n▪May be the basis for a bid for a contract - therefore must be open to interpretation;\n▪May be the basis for the contract itself - therefore must be defined in detail;\n▪Both these statements may be called requirements.\n4\nChapter 4 Requirements engineering",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\acc50e4530db\\pages\\p0004.png",
+   "has_images": true,
+   "n_drawings": 2,
+   "garbled": true,
+   "slide_type": "content",
+   "section": "What is a requirement? It may range from a high-level abstract statement of a service or of a system constraint to a de",
+   "description": {
+    "slide_id": "acc50e4530db:p4",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "photo",
+      "informative": false
+     }
+    ],
+    "description": "This slide titled \"What is a requirement?\" explains the range and dual function of requirements in software engineering. It notes that requirements can vary from high-level abstract statements of a service or system constraint to detailed mathematical functional specifications. It further highlights that requirements serve a dual function: they may form the basis for a bid for a contract (requiring openness to interpretation) or serve as the basis for the contract itself (requiring detailed definition), with both types being called requirements.",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "What is a requirement?",
+     "requirements engineering",
+     "basis for a bid for a contract",
+     "the contract itself",
+     "dual function of requirements",
+     "system constraint",
+     "functional specification"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 5,
+   "source_id": "acc50e4530db:p5",
+   "doc_id": "acc50e4530db",
+   "title": "Requirements abstraction (Davis) “If a company wishes to let a contract for a large software development project, it must define its needs in a sufficiently abs",
+   "text": "Requirements abstraction (Davis)\n“If a company wishes to let a contract for a large software development project, \nit must define its needs in a sufficiently abstract way that a solution is not pre-\ndefined. The requirements must be written so that several contractors can bid \nfor the contract, offering, perhaps, different ways of meeting the client \norganization’s needs. Once a contract has been awarded, the contractor must \nwrite a system definition for the client in more detail so that the client \nunderstands and can validate what the software will do. Both of these \ndocuments may be called the requirements document for the system.”\n5\nChapter 4 Requirements engineering",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\acc50e4530db\\pages\\p0005.png",
+   "has_images": true,
+   "n_drawings": 2,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "Requirements abstraction (Davis) “If a company wishes to let a contract for a large software development project, it mus",
+   "description": {
+    "slide_id": "acc50e4530db:p5",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "photo",
+      "informative": false
+     }
+    ],
+    "description": "This slide presents a quotation by Davis on requirements abstraction. The title reads 'Requirements abstraction (Davis)'. Below the title, a large paragraph explains that companies commissioning large software projects must define needs abstractly so multiple contractors can bid. After awarding the contract, a detailed system definition must be written for client validation. Both documents may be referred to as the requirements document. A textbook cover thumbnail is in the top right corner, and the bottom footer displays 'Chapter 4 Requirements engineering' with the page number 5.",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "Requirements abstraction",
+     "Davis",
+     "software development project",
+     "contractor",
+     "system definition",
+     "requirements document",
+     "Chapter 4 Requirements engineering"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 6,
+   "source_id": "acc50e4530db:p6",
+   "doc_id": "acc50e4530db",
+   "title": "Types of requirement User requirements System requirements",
+   "text": "Types of requirement\nUser requirements\n▪Statements in natural language plus diagrams of the services the system provides and \nits operational constraints. Written for customers.\nSystem requirements\n▪A structured document setting out detailed descriptions of the system’s functions, \nservices and operational constraints. Defines what should be implemented so may be \npart of a contract between client and contractor.\n6\nChapter 4 Requirements engineering",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\acc50e4530db\\pages\\p0006.png",
+   "has_images": true,
+   "n_drawings": 5,
+   "garbled": true,
+   "slide_type": "content",
+   "section": "Types of requirement User requirements System requirements",
+   "description": {
+    "slide_id": "acc50e4530db:p6",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "photo",
+      "informative": false
+     }
+    ],
+    "description": "The slide presents two main types of requirements in software engineering: user requirements and system requirements. User requirements are described as statements in natural language plus diagrams detailing the services the system provides and its operational constraints, written for customers. System requirements are described as a structured document setting out detailed descriptions of the system's functions, services, and operational constraints, defining what should be implemented and potentially forming part of a contract between client and contractor.",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "Types of requirement",
+     "User requirements",
+     "System requirements",
+     "Operational constraints",
+     "Chapter 4 Requirements engineering"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 7,
+   "source_id": "acc50e4530db:p7",
+   "doc_id": "acc50e4530db",
+   "title": "User and system requirements",
+   "text": "User and system requirements \n7\nChapter 4 Requirements engineering",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\acc50e4530db\\pages\\p0007.png",
+   "has_images": true,
+   "n_drawings": 2,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "User and system requirements",
+   "description": {
+    "slide_id": "acc50e4530db:p7",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "other",
+      "informative": true
+     },
+     {
+      "type": "photo",
+      "informative": false
+     }
+    ],
+    "description": "The slide displays two text boxes illustrating user requirement definition and system requirements specification. The user requirement section contains one numbered statement describing a high-level management report requirement for the MHC-PMS system. The system requirements specification section contains five numbered and more detailed descriptive statements specifying generation schedules, report contents, formatting by dose units, and access restrictions.",
+    "transcription": "User requirement definition\n1. The MHC-PMS shall generate monthly management reports showing the cost of drugs prescribed by each clinic during that month.\nSystem requirements specification\n1.1 On the last working day of each month, a summary of the drugs prescribed, their cost and the prescribing clinics shall be generated.\n1.2 The system shall automatically generate the report for printing after 17.30 on the last working day of the month.\n1.3 A report shall be created for each clinic and shall list the individual drug names, the total number of prescriptions, the number of doses prescribed and the total cost of the prescribed drugs.\n1.4 If drugs are available in different dose units (e.g. 10mg, 20 mg, etc.) separate reports shall be created for each dose unit.\n1.5 Access to all cost reports shall be restricted to authorized users listed on a management access control list.",
+    "tables": [],
+    "search_terms": [
+     "User and system requirements",
+     "User requirement definition",
+     "System requirements specification",
+     "MHC-PMS",
+     "Requirements engineering"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 8,
+   "source_id": "acc50e4530db:p8",
+   "doc_id": "acc50e4530db",
+   "title": "Functional and non-functional requirements Functional requirements Non-functional requirements",
+   "text": "Functional and non-functional requirements\nFunctional requirements\n▪Statements of services the system should provide, how the system should react to \nparticular inputs and how the system should behave in particular situations.\n▪May state what the system should not do.\nNon-functional requirements\n▪Constraints on the services or functions offered by the system such as timing \nconstraints, constraints on the development process, standards, etc.\n▪Often apply to the system as a whole rather than individual features or services.\nDomain requirements\n▪Constraints on the system from the domain of operation\n9\nChapter 4 Requirements engineering",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\acc50e4530db\\pages\\p0008.png",
+   "has_images": true,
+   "n_drawings": 2,
+   "garbled": true,
+   "slide_type": "content",
+   "section": "Functional and non-functional requirements Functional requirements Non-functional requirements",
+   "description": {
+    "slide_id": "acc50e4530db:p8",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "photo",
+      "informative": false
+     }
+    ],
+    "description": "The slide is titled \"Functional and non-functional requirements\" and contains three main bullet points with sub-bullets. The first bullet covers functional requirements, detailing statements of services the system should provide, reactions to inputs, behavior in particular situations, and what the system should not do. The second bullet covers non-functional requirements, describing constraints on services, timing constraints, development process constraints, standards, and how they apply to the system as a whole. The third bullet introduces domain requirements as constraints from the domain of operation.",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "Functional requirements",
+     "Non-functional requirements",
+     "Domain requirements",
+     "Constraints",
+     "Chapter 4 Requirements engineering"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 9,
+   "source_id": "acc50e4530db:p9",
+   "doc_id": "acc50e4530db",
+   "title": "Functional requirements Describe functionality or system services. Depend on the type of software, expected users and the type of system",
+   "text": "Functional requirements\nDescribe functionality or system services.\nDepend on the type of software, expected users and the type of system \nwhere the software is used.\nFunctional user requirements may be high-level statements of what the \nsystem should do.\nFunctional system requirements should describe the system services in \ndetail.\n10\nChapter 4 Requirements engineering",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\acc50e4530db\\pages\\p0009.png",
+   "has_images": true,
+   "n_drawings": 2,
+   "garbled": true,
+   "slide_type": "content",
+   "section": "Functional requirements Describe functionality or system services. Depend on the type of software, expected users and ",
+   "description": {
+    "slide_id": "acc50e4530db:p9",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "photo",
+      "informative": false
+     }
+    ],
+    "description": "This slide, titled 'Functional requirements', presents four distinct bullet points outlining software requirements. It explains that they describe functionality or system services, depend on expected users and system types, distinguish between high-level functional user requirements, and detail functional system requirements comprehensively.",
+    "transcription": "Functional requirements\n\nDescribe functionality or system services.\n\nDepend on the type of software, expected users and the type of system where the software is used.\n\nFunctional user requirements may be high-level statements of what the system should do.\n\nFunctional system requirements should describe the system services in detail.\n\nChapter 4 Requirements engineering\n10",
+    "tables": [],
+    "search_terms": [
+     "Functional requirements",
+     "Functional user requirements",
+     "Functional system requirements",
+     "Requirements engineering",
+     "Software engineering"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 10,
+   "source_id": "acc50e4530db:p10",
+   "doc_id": "acc50e4530db",
+   "title": "Functional requirements for the MHC-PMS A user shall be able to search the appointments lists for all clinics. The system shall generate each day, for each cl",
+   "text": "Functional requirements for the MHC-PMS\nA user shall be able to search the appointments lists for all clinics.\nThe system shall generate each day, for each clinic, a list of patients who are \nexpected to attend appointments that day. \nEach staff member using the system shall be uniquely identified by his or her \n8-digit employee number. \n11\nChapter 4 Requirements engineering",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\acc50e4530db\\pages\\p0010.png",
+   "has_images": true,
+   "n_drawings": 2,
+   "garbled": true,
+   "slide_type": "content",
+   "section": "Functional requirements for the MHC-PMS A user shall be able to search the appointments lists for all clinics. The sys",
+   "description": {
+    "slide_id": "acc50e4530db:p10",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "photo",
+      "informative": false
+     }
+    ],
+    "description": "This slide lists three specific functional requirements for the Mental Health Care Patient Management System (MHC-PMS). It includes requirements allowing users to search appointment lists across all clinics, daily generation of expected patient lists per clinic, and unique identification of staff members via an 8-digit employee number.",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "Functional requirements",
+     "MHC-PMS",
+     "Mental Health Care Patient Management System",
+     "appointment lists",
+     "staff member identification",
+     "Chapter 4 Requirements engineering"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 11,
+   "source_id": "acc50e4530db:p11",
+   "doc_id": "acc50e4530db",
+   "title": "Requirements imprecision Problems arise when requirements are not precisely stated. Ambiguous requirements may be interpreted in different ways by developers",
+   "text": "Requirements imprecision\nProblems arise when requirements are not precisely stated.\nAmbiguous requirements may be interpreted in different ways by developers \nand users.\nConsider the term ‘search’ in requirement 1\n▪User intention – search for a patient name across all appointments in all clinics;\n▪Developer interpretation – search for a patient name in an individual clinic. User chooses \nclinic then search.\n12\nChapter 4 Requirements engineering",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\acc50e4530db\\pages\\p0011.png",
+   "has_images": true,
+   "n_drawings": 2,
+   "garbled": true,
+   "slide_type": "content",
+   "section": "Requirements imprecision Problems arise when requirements are not precisely stated. Ambiguous requirements may be inte",
+   "description": {
+    "slide_id": "acc50e4530db:p11",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "photo",
+      "informative": false
+     }
+    ],
+    "description": "This slide discusses requirements imprecision, explaining that problems arise when requirements are not precisely stated and can be interpreted differently by users and developers. It provides an example using the term 'search' in requirement 1, contrasting the user intention (searching for a patient name across all appointments in all clinics) with the developer interpretation (searching for a patient name in an individual clinic after choosing the clinic).",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "Requirements imprecision",
+     "Ambiguous requirements",
+     "User intention vs developer interpretation",
+     "Search requirement example",
+     "Chapter 4 Requirements engineering"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 12,
+   "source_id": "acc50e4530db:p12",
+   "doc_id": "acc50e4530db",
+   "title": "Requirements completeness and consistency In principle, requirements should be both complete and consistent. Complete",
+   "text": "Requirements completeness and consistency\nIn principle, requirements should be both complete and consistent.\nComplete\n▪They should include descriptions of all facilities required.\nConsistent\n▪There should be no conflicts or contradictions in the descriptions of the system facilities.\nIn practice, it is impossible to produce a complete and consistent \nrequirements document.\n13\nChapter 4 Requirements engineering",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\acc50e4530db\\pages\\p0012.png",
+   "has_images": true,
+   "n_drawings": 4,
+   "garbled": true,
+   "slide_type": "content",
+   "section": "Requirements completeness and consistency In principle, requirements should be both complete and consistent. Complete",
+   "description": {
+    "slide_id": "acc50e4530db:p12",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "photo",
+      "informative": false
+     }
+    ],
+    "description": "The slide presents bullet points discussing requirements completeness and consistency in software engineering. It states that requirements should be both complete (including descriptions of all required facilities) and consistent (free from conflicts or contradictions). It concludes with the practical observation that producing a completely complete and consistent requirements document is impossible.",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "Requirements completeness",
+     "Requirements consistency",
+     "Complete requirements",
+     "Consistent requirements",
+     "Software engineering chapter 4"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 13,
+   "source_id": "acc50e4530db:p13",
+   "doc_id": "acc50e4530db",
+   "title": "Non-functional requirements These define system properties and constraints e.g. reliability, response time and storage requirements. Constraints are I/O device",
+   "text": "Non-functional requirements\nThese define system properties and constraints e.g. reliability, response \ntime and storage requirements. Constraints are I/O device capability, \nsystem representations, etc.\nProcess requirements may also be specified mandating a particular IDE, \nprogramming language or development method.\nNon-functional requirements may be more critical than functional \nrequirements. If these are not met, the system may be useless.\n14\nChapter 4 Requirements engineering",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\acc50e4530db\\pages\\p0013.png",
+   "has_images": true,
+   "n_drawings": 2,
+   "garbled": true,
+   "slide_type": "content",
+   "section": "Non-functional requirements These define system properties and constraints e.g. reliability, response time and storage ",
+   "description": {
+    "slide_id": "acc50e4530db:p13",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "photo",
+      "informative": false
+     }
+    ],
+    "description": "This slide is a content slide titled Non-functional requirements. It presents three bulleted points detailing what non-functional requirements are, how process requirements fit in, and their potential criticality compared to functional requirements within software engineering principles.",
+    "transcription": "Non-functional requirements\nThese define system properties and constraints e.g. reliability, response time and storage requirements. Constraints are I/O device capability, system representations, etc.\nProcess requirements may also be specified mandating a particular IDE, programming language or development method.\nNon-functional requirements may be more critical than functional requirements. If these are not met, the system may be useless.",
+    "tables": [],
+    "search_terms": [
+     "Non-functional requirements",
+     "system properties and constraints",
+     "reliability",
+     "response time",
+     "storage requirements",
+     "Process requirements",
+     "Chapter 4 Requirements engineering"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 14,
+   "source_id": "acc50e4530db:p14",
+   "doc_id": "acc50e4530db",
+   "title": "Types of nonfunctional requirement",
+   "text": "Types of nonfunctional requirement \n15\nChapter 4 Requirements engineering",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\acc50e4530db\\pages\\p0014.png",
+   "has_images": true,
+   "n_drawings": 2,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "Types of nonfunctional requirement",
+   "description": {
+    "slide_id": "acc50e4530db:p14",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "flowchart",
+      "informative": true
+     },
+     {
+      "type": "photo",
+      "informative": false
+     }
+    ],
+    "description": "The slide features a hierarchical flowchart detailing the types of non-functional requirements. At the top is \"Non-functional requirements\", branching down into three main categories: \"Product requirements\", \"Organizational requirements\", and \"External requirements\". Product requirements further branch into \"Efficiency requirements\", \"Dependability requirements\", and \"Security requirements\". Efficiency splits into \"Usability requirements\", which further splits into \"Performance requirements\" and \"Space requirements\". Organizational requirements branch into \"Environmental requirements\", \"Operational requirements\", and \"Development requirements\". External requirements branch into \"Regulatory requirements\" and \"Ethical requirements\". Regulatory requirements further branch into \"Legislative requirements\", which splits into \"Accounting requirements\" and \"Safety/security requirements\".",
+    "transcription": "Non-functional requirements -> Product requirements, Organizational requirements, External requirements\nProduct requirements -> Efficiency requirements, Dependability requirements, Security requirements\nEfficiency requirements -> Usability requirements\nUsability requirements -> Performance requirements, Space requirements\nOrganizational requirements -> Environmental requirements, Operational requirements, Development requirements\nExternal requirements -> Regulatory requirements, Ethical requirements\nRegulatory requirements -> Legislative requirements\nLegislative requirements -> Accounting requirements, Safety/security requirements",
+    "tables": [],
+    "search_terms": [
+     "Types of nonfunctional requirement",
+     "Product requirements",
+     "Organizational requirements",
+     "External requirements",
+     "Efficiency requirements",
+     "Dependability requirements",
+     "Security requirements",
+     "Usability requirements",
+     "Performance requirements",
+     "Space requirements"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 15,
+   "source_id": "acc50e4530db:p15",
+   "doc_id": "acc50e4530db",
+   "title": "Non-functional requirements implementation Non-functional requirements may affect the overall architecture of a system rather than the individual components.",
+   "text": "Non-functional requirements implementation\nNon-functional requirements may affect the overall architecture of a \nsystem rather than the individual components.\n▪For example, to ensure that performance requirements are met, you may have to \norganize the system to minimize communications between components.\nA single non-functional requirement, such as a security requirement, may \ngenerate a number of related functional requirements that define system \nservices that are required.\n▪It may also generate requirements that restrict existing requirements. \n16\nChapter 4 Requirements engineering",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\acc50e4530db\\pages\\p0015.png",
+   "has_images": true,
+   "n_drawings": 2,
+   "garbled": true,
+   "slide_type": "content",
+   "section": "Non-functional requirements implementation Non-functional requirements may affect the overall architecture of a system ",
+   "description": {
+    "slide_id": "acc50e4530db:p15",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "photo",
+      "informative": false
+     }
+    ],
+    "description": "This slide discusses the implementation of non-functional requirements in software engineering. It is a content slide containing bullet points explaining how non-functional requirements can affect the overall system architecture rather than just individual components, and how a single non-functional requirement (like security) can generate related functional requirements or restrict existing ones.",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "Non-functional requirements implementation",
+     "overall architecture of a system",
+     "performance requirements",
+     "security requirement",
+     "functional requirements",
+     "Chapter 4 Requirements engineering"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 16,
+   "source_id": "acc50e4530db:p16",
+   "doc_id": "acc50e4530db",
+   "title": "Non-functional classifications Product requirements Organisational requirements",
+   "text": "Non-functional classifications\nProduct requirements\n▪Requirements which specify that the delivered product must behave in a particular way \ne.g. execution speed, reliability, etc.\nOrganisational requirements\n▪Requirements which are a consequence of organisational policies and procedures e.g. \nprocess standards used, implementation requirements, etc.\nExternal requirements\n▪Requirements which arise from factors which are external to the system and its \ndevelopment process e.g. interoperability requirements, legislative requirements, etc.\n17\nChapter 4 Requirements engineering",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\acc50e4530db\\pages\\p0016.png",
+   "has_images": true,
+   "n_drawings": 2,
+   "garbled": true,
+   "slide_type": "content",
+   "section": "Non-functional classifications Product requirements Organisational requirements",
+   "description": {
+    "slide_id": "acc50e4530db:p16",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "photo",
+      "informative": false
+     }
+    ],
+    "description": "The slide presents a list of non-functional classifications structured with bullet points. It details product requirements specifying how the delivered product behaves (e.g., execution speed, reliability), organisational requirements resulting from company policies and procedures (e.g., process standards used, implementation requirements), and external requirements arising from factors outside the system and development process (e.g., interoperability requirements, legislative requirements).",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "Non-functional classifications",
+     "Product requirements",
+     "Organisational requirements",
+     "External requirements",
+     "Chapter 4 Requirements engineering"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 17,
+   "source_id": "acc50e4530db:p17",
+   "doc_id": "acc50e4530db",
+   "title": "Examples of nonfunctional requirements in the MHC-PMS",
+   "text": "Examples of nonfunctional requirements in the MHC-PMS \nProduct requirement\nThe MHC-PMS shall be available to all clinics during normal working \nhours (Mon–Fri, 0830–17.30). Downtime within normal working hours \nshall not exceed five seconds in any one day.\nOrganizational requirement\nUsers of the MHC-PMS system shall authenticate themselves using \ntheir health authority identity card.\nExternal requirement\nThe system shall implement patient privacy provisions as set out in \nHStan-03-2006-priv.\n18\nChapter 4 Requirements engineering",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\acc50e4530db\\pages\\p0017.png",
+   "has_images": true,
+   "n_drawings": 7,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "Examples of nonfunctional requirements in the MHC-PMS",
+   "description": {
+    "slide_id": "acc50e4530db:p17",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "photo",
+      "informative": false
+     }
+    ],
+    "description": "The slide displays examples of nonfunctional requirements in the MHC-PMS system, categorized into product, organizational, and external requirements inside a light blue framed box. It includes specific rules regarding system availability, user authentication methods, and patient privacy compliance standards.",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "nonfunctional requirements",
+     "MHC-PMS",
+     "Product requirement",
+     "Organizational requirement",
+     "External requirement",
+     "Chapter 4 Requirements engineering"
+    ],
+    "text_conflicts": [
+     "Extracted text has 17.30 instead of 17.30 in the image, and HStan-03-2006-priv is bold in the image."
+    ],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 18,
+   "source_id": "acc50e4530db:p18",
+   "doc_id": "acc50e4530db",
+   "title": "Goals and requirements Non-functional requirements may be very difficult to state precisely and imprecise requirements may be difficult to verify.",
+   "text": "Goals and requirements\nNon-functional requirements may be very difficult to state precisely and \nimprecise requirements may be difficult to verify.\nGoal\n▪A general intention of the user such as ease of use.\nVerifiable non-functional requirement\n▪A statement using some measure that can be objectively tested.\nGoals are helpful to developers as they convey the intentions of the system \nusers.\n19\nChapter 4 Requirements engineering",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\acc50e4530db\\pages\\p0018.png",
+   "has_images": true,
+   "n_drawings": 2,
+   "garbled": true,
+   "slide_type": "content",
+   "section": "Goals and requirements Non-functional requirements may be very difficult to state precisely and imprecise requirements ",
+   "description": {
+    "slide_id": "acc50e4530db:p18",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "photo",
+      "informative": false
+     }
+    ],
+    "description": "The slide presents definitions and explanations regarding goals and non-functional requirements in software engineering. It contrasts general user intentions, defined as goals, with verifiable non-functional requirements that can be objectively tested using a measure, noting that goals help developers understand user intentions despite the difficulty in stating non-functional requirements precisely.",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "Goals and requirements",
+     "Non-functional requirements",
+     "Goal",
+     "Verifiable non-functional requirement",
+     "Chapter 4 Requirements engineering"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 19,
+   "source_id": "acc50e4530db:p19",
+   "doc_id": "acc50e4530db",
+   "title": "Usability requirements The system should be easy to use by medical staff and should be organized in such a way that user errors are minimized. (Goal)",
+   "text": "Usability requirements\nThe system should be easy to use by medical staff and should be organized \nin such a way that user errors are minimized. (Goal)\nMedical staff shall be able to use all the system functions after four \nhours of training. After this training, the average number of errors made by \nexperienced users shall not exceed two per hour of system use. (Testable \nnon-functional requirement)\n20\nChapter 4 Requirements engineering",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\acc50e4530db\\pages\\p0019.png",
+   "has_images": true,
+   "n_drawings": 2,
+   "garbled": true,
+   "slide_type": "content",
+   "section": "Usability requirements The system should be easy to use by medical staff and should be organized in such a way that use",
+   "description": {
+    "slide_id": "acc50e4530db:p19",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "photo",
+      "informative": false
+     }
+    ],
+    "description": "The slide presents an example comparing a general usability goal with a testable non-functional requirement. It includes a title 'Usability requirements', two bullet points with diamond symbols, a footer indicating 'Chapter 4 Requirements engineering', and a page number '20'.",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "Usability requirements",
+     "Goal",
+     "Testable non-functional requirement",
+     "User errors",
+     "Chapter 4 Requirements engineering"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 20,
+   "source_id": "acc50e4530db:p20",
+   "doc_id": "acc50e4530db",
+   "title": "Metrics for specifying nonfunctional requirements",
+   "text": "Metrics for specifying nonfunctional requirements\nProperty\nMeasure\nSpeed\nProcessed transactions/second\nUser/event response time\nScreen refresh time\nSize\nMbytes\nNumber of ROM chips\nEase of use\nTraining time\nNumber of help frames\nReliability\nMean time to failure\nProbability of unavailability\nRate of failure occurrence\nAvailability\nRobustness\nTime to restart after failure\nPercentage of events causing failure\nProbability of data corruption on failure\nPortability\nPercentage of target dependent statements\nNumber of target systems\n21\nChapter 4 Requirements engineering",
+   "tables": [
+    "|Property|Measure|\n|---|---|\n|Speed|Processed transactions/second<br>User/event response time<br>Screen refresh time|\n|Size|Mbytes<br>Number of ROM chips|\n|Ease of use|Training time<br>Number of help frames|\n|Reliability|Mean time to failure<br>Probability of unavailability<br>Rate of failure occurrence<br>Availability|\n|Robustness|Time to restart after failure<br>Percentage of events causing failure<br>Probability of data corruption on failure|\n|Portability|Percentage of target dependent statements<br>Number of target systems|"
+   ],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\acc50e4530db\\pages\\p0020.png",
+   "has_images": true,
+   "n_drawings": 27,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "Metrics for specifying nonfunctional requirements",
+   "description": {
+    "slide_id": "acc50e4530db:p20",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "table",
+      "informative": true
+     },
+     {
+      "type": "photo",
+      "informative": false
+     }
+    ],
+    "description": "The slide contains a table detailing metrics for specifying nonfunctional requirements. The table has two columns: Property and Measure. Properties listed include Speed, Size, Ease of use, Reliability, Robustness, and Portability, with corresponding quantitative measures provided for each.",
+    "transcription": "",
+    "tables": [
+     {
+      "caption": "Metrics for specifying nonfunctional requirements",
+      "markdown": "| Property | Measure |\n| --- | --- |\n| Speed | Processed transactions/second<br>User/event response time<br>Screen refresh time |\n| Size | Mbytes<br>Number of ROM chips |\n| Ease of use | Training time<br>Number of help frames |\n| Reliability | Mean time to failure<br>Probability of unavailability<br>Rate of failure occurrence<br>Availability |\n| Robustness | Time to restart after failure<br>Percentage of events causing failure<br>Probability of data corruption on failure |\n| Portability | Percentage of target dependent statements<br>Number of target systems |"
+     }
+    ],
+    "search_terms": [
+     "Metrics for specifying nonfunctional requirements",
+     "Nonfunctional requirements metrics table",
+     "Software engineering metrics",
+     "Speed measure",
+     "Size measure",
+     "Ease of use measure",
+     "Reliability measure",
+     "Robustness measure",
+     "Portability measure"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 21,
+   "source_id": "acc50e4530db:p21",
+   "doc_id": "acc50e4530db",
+   "title": "Domain requirements The system’s operational domain imposes requirements on the system. Domain requirements be new functional requirements, constraints on exi",
+   "text": "Domain requirements\nThe system’s operational domain imposes requirements on the system.\n▪For example, a train control system has to take into account the braking characteristics \nin different weather conditions.\nDomain requirements be new functional requirements, constraints on existing \nrequirements or define specific computations.\nIf domain requirements are not satisfied, the system may be unworkable.\n22\nChapter 4 Requirements engineering",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\acc50e4530db\\pages\\p0021.png",
+   "has_images": true,
+   "n_drawings": 3,
+   "garbled": true,
+   "slide_type": "content",
+   "section": "Domain requirements The system’s operational domain imposes requirements on the system. Domain requirements be new fun",
+   "description": {
+    "slide_id": "acc50e4530db:p21",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "photo",
+      "informative": false
+     }
+    ],
+    "description": "The slide is a content slide titled \"Domain requirements\". It lists three bullet points with diamond markers explaining how an operational domain imposes requirements on a system. The first point explains that the operational domain imposes requirements, with a sub-bullet giving the example of a train control system accounting for braking characteristics in different weather conditions. The second point states that domain requirements can be new functional requirements, constraints on existing requirements, or specific computations. The third point warns that if domain requirements are not satisfied, the system may be unworkable. A textbook cover image is visible in the top right corner.",
+    "transcription": "Domain requirements be new functional requirements, constraints on existing requirements or define specific computations.",
+    "tables": [],
+    "search_terms": [
+     "Domain requirements",
+     "system's operational domain",
+     "train control system",
+     "functional requirements",
+     "Chapter 4 Requirements engineering"
+    ],
+    "text_conflicts": [
+     "Extracted text says 'Domain requirements be new functional requirements' whereas the slide image says 'Domain requirements be new functional requirements' (no difference, but note typo 'be' instead of 'can be' in slide image)."
+    ],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 22,
+   "source_id": "acc50e4530db:p22",
+   "doc_id": "acc50e4530db",
+   "title": "Train protection system This is a domain requirement for a train protection system: The deceleration of the train shall be computed as:",
+   "text": "Train protection system\nThis is a domain requirement for a train protection system:\nThe deceleration of the train shall be computed as:\n▪Dtrain = Dcontrol + Dgradient \n▪where Dgradient is 9.81ms2 * compensated gradient/alpha and where the values of \n9.81ms2 /alpha are known for different types of train.\nIt is difficult for a non-specialist to understand the implications of this \nand how it interacts with other requirements.\n23\nChapter 4 Requirements engineering",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\acc50e4530db\\pages\\p0022.png",
+   "has_images": true,
+   "n_drawings": 2,
+   "garbled": true,
+   "slide_type": "content",
+   "section": "Train protection system This is a domain requirement for a train protection system: The deceleration of the train shal",
+   "description": {
+    "slide_id": "acc50e4530db:p22",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "formula",
+      "informative": true
+     },
+     {
+      "type": "photo",
+      "informative": false
+     }
+    ],
+    "description": "This slide presents a domain requirement example for a train protection system. It details a formula for computing train deceleration: Dtrain = Dcontrol + Dgradient, where Dgradient is defined using gravity (9.81ms2) multiplied by the compensated gradient divided by alpha. A concluding bullet point notes that such domain requirements are difficult for non-specialists to understand and integrate with other requirements.",
+    "transcription": "$D_{train} = D_{control} + D_{gradient}$",
+    "tables": [],
+    "search_terms": [
+     "Train protection system",
+     "Domain requirements",
+     "Deceleration computation formula",
+     "Requirements engineering"
+    ],
+    "text_conflicts": [
+     "Extracted text lacks subscript formatting for formula terms (e.g., Dtrain vs $D_{train}$) and uses plain text formatting without mathematical notation."
+    ],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 23,
+   "source_id": "acc50e4530db:p23",
+   "doc_id": "acc50e4530db",
+   "title": "Domain requirements problems Understandability Implicitness",
+   "text": "Domain requirements problems\nUnderstandability\n▪Requirements are expressed in the language of the application domain;\n▪This is often not understood by software engineers developing the system.\nImplicitness\n▪Domain specialists understand the area so well that they do not think of making the \ndomain requirements explicit.\n24\nChapter 4 Requirements engineering",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\acc50e4530db\\pages\\p0023.png",
+   "has_images": true,
+   "n_drawings": 2,
+   "garbled": true,
+   "slide_type": "content",
+   "section": "Domain requirements problems Understandability Implicitness",
+   "description": {
+    "slide_id": "acc50e4530db:p23",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "photo",
+      "informative": false
+     }
+    ],
+    "description": "This slide discusses the problems associated with domain requirements, focusing on two main points: Understandability, where requirements are expressed in the application domain language and may not be understood by software engineers, and Implicitness, where domain specialists understand the area so well they fail to make domain requirements explicit. A textbook cover thumbnail appears in the top right corner.",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "Domain requirements problems",
+     "Understandability",
+     "Implicitness",
+     "Requirements engineering"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 24,
+   "source_id": "acc50e4530db:p24",
+   "doc_id": "acc50e4530db",
+   "title": "Break",
+   "text": "Break\n25\nChapter 4 Requirements engineering",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\acc50e4530db\\pages\\p0024.png",
+   "has_images": true,
+   "n_drawings": 2,
+   "garbled": false,
+   "slide_type": "section_divider",
+   "section": "Break",
+   "description": {
+    "slide_id": "acc50e4530db:p24",
+    "slide_type": "section_divider",
+    "visual_elements": [
+     {
+      "type": "photo",
+      "informative": false
+     }
+    ],
+    "description": "This is a section divider slide for a break in the lecture on Chapter 4 Requirements engineering.",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "Break",
+     "Chapter 4 Requirements engineering"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 25,
+   "source_id": "acc50e4530db:p25",
+   "doc_id": "acc50e4530db",
+   "title": "The software requirements document The software requirements document is the official statement of what is required of the system developers.",
+   "text": "The software requirements document\nThe software requirements document is the official statement of what is \nrequired of the system developers.\nShould include both a definition of user requirements and a specification \nof the system requirements.\nIt is NOT a design document. As far as possible, it should set of WHAT the \nsystem should do rather than HOW it should do it.\n26\nChapter 4 Requirements engineering",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\acc50e4530db\\pages\\p0025.png",
+   "has_images": true,
+   "n_drawings": 5,
+   "garbled": true,
+   "slide_type": "content",
+   "section": "The software requirements document The software requirements document is the official statement of what is required of ",
+   "description": {
+    "slide_id": "acc50e4530db:p25",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "photo",
+      "informative": false
+     }
+    ],
+    "description": "This slide is a content slide titled 'The software requirements document' and includes three bullet points detailing its definition and purpose. It states that the document is the official statement of required system development features, should include both user requirements and system requirements specifications, and is explicitly not a design document because it focuses on WHAT the system should do rather than HOW.",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "The software requirements document",
+     "user requirements",
+     "system requirements",
+     "design document",
+     "WHAT vs HOW",
+     "Chapter 4 Requirements engineering"
+    ],
+    "text_conflicts": [
+     "Extracted text has 'it should set of WHAT' whereas the slide image actually says 'it should set of WHAT' with a typo present in the image ('set of' instead of 'set forth' or 'set out')."
+    ],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 26,
+   "source_id": "acc50e4530db:p26",
+   "doc_id": "acc50e4530db",
+   "title": "Agile methods and requirements Many agile methods argue that producing a requirements document is a waste of time as requirements change so quickly.",
+   "text": "Agile methods and requirements\nMany agile methods argue that producing a requirements document is a \nwaste of time as requirements change so quickly.\nThe document is therefore always out of date.\nAgile Methods use incremental requirements engineering and express \nrequirements as ‘user stories’ (discussed in Chapter 3).\nThis is practical for business systems but problematic for systems that \nrequire a lot of pre-delivery analysis (e.g. critical systems) or systems \ndeveloped by several teams.\n27\nChapter 4 Requirements engineering",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\acc50e4530db\\pages\\p0026.png",
+   "has_images": true,
+   "n_drawings": 2,
+   "garbled": true,
+   "slide_type": "content",
+   "section": "Agile methods and requirements Many agile methods argue that producing a requirements document is a waste of time as re",
+   "description": {
+    "slide_id": "acc50e4530db:p26",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "photo",
+      "informative": false
+     }
+    ],
+    "description": "This slide titled 'Agile methods and requirements' discusses how agile methods view requirements documents. It lists four bullet points with diamond symbols, noting that agile methods consider requirements documents a waste of time due to rapid changes, leading them to be out of date. Instead, agile methods use incremental requirements engineering and user stories. The slide concludes that while this is practical for business systems, it is problematic for critical systems requiring extensive pre-delivery analysis or systems developed by multiple teams.",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "Agile methods and requirements",
+     "requirements document",
+     "incremental requirements engineering",
+     "user stories",
+     "business systems",
+     "critical systems",
+     "Chapter 4 Requirements engineering"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 27,
+   "source_id": "acc50e4530db:p27",
+   "doc_id": "acc50e4530db",
+   "title": "Requirements document variability Information in requirements document depends on type of system and the approach to development used.",
+   "text": "Requirements document variability\nInformation in requirements document depends on type of system and the \napproach to development used.\nSystems developed incrementally will, typically, have less detail in the \nrequirements document.\nRequirements documents standards have been designed e.g. IEEE \nstandard. These are mostly applicable to the requirements for large \nsystems engineering projects.\nChapter 4 Requirements engineering\n29",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\acc50e4530db\\pages\\p0027.png",
+   "has_images": true,
+   "n_drawings": 2,
+   "garbled": true,
+   "slide_type": "content",
+   "section": "Requirements document variability Information in requirements document depends on type of system and the approach to de",
+   "description": {
+    "slide_id": "acc50e4530db:p27",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "photo",
+      "informative": false
+     }
+    ],
+    "description": "This slide is a content slide titled \"Requirements document variability\". It lists three bullet points with diamond symbols discussing how the information in requirements documents varies based on the system type and development approach, noting that incrementally developed systems typically have less detail, and mentioning that standards like the IEEE standard are designed mostly for large systems engineering projects. A small book cover image appears in the top right corner.",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "Requirements document variability",
+     "Systems developed incrementally",
+     "IEEE standard",
+     "Chapter 4 Requirements engineering"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 28,
+   "source_id": "acc50e4530db:p28",
+   "doc_id": "acc50e4530db",
+   "title": "The structure of a requirements document",
+   "text": "The structure of a requirements document \nChapter\nDescription\nPreface\nThis should define the expected readership of the document and \ndescribe its version history, including a rationale for the creation of a \nnew version and a summary of the changes made in each version.\nIntroduction\nThis should describe the need for the system. It should briefly describe \nthe system’s functions and explain how it will work with other systems. \nIt should also describe how the system fits into the overall business or \nstrategic objectives of the organization commissioning the software.\nGlossary\nThis should define the technical terms used in the document. You should \nnot make assumptions about the experience or expertise of the reader.\nUser \nrequirements \ndefinition\nHere, you describe the services provided for the user. The \nnonfunctional system requirements should also be described in this \nsection. This description may use natural language, diagrams, or other \nnotations that are understandable to customers. Product and process \nstandards that must be followed should be specified.\nSystem architecture\nThis chapter should present a high-level overview of the anticipated \nsystem architecture, showing the distribution of functions across \nsystem modules. Architectural components that are reused should be \nhighlighted.\n30\nChapter 4 Requirements engineering",
+   "tables": [
+    "|Chapter|Description|\n|---|---|\n|Preface|This should** define the expected readership of the document and**<br>**describe its version history**, including a rationale for the creation of a<br>new version and a summary of the changes made in each version.|\n|Introduction|This should**describe the need for the system**. It should briefly describe<br>the**system’s functions** and explain h**ow it will work with other systems**. <br>It should also describe how the system fits into the overall business or<br>**strategic objectives** of the organization commissioning the software.|\n|Glossary|This should define the**technical terms** used in the document. You should<br>not make assumptions about the experience or expertise of the reader.|\n|User<br>requirements<br>definition|Here, you describe the s**ervices provided for the user**. T**he**<br>**nonfunctional system requirements** should also be described in this<br>section. This description may use natural language, diagrams, or other<br>notations that are understandable to customers. Product and process<br>standards that must be followed should be specified.|\n|System architecture|This chapter should present a**high-level overview of the anticipated**<br>**system** architecture, showing the**distribution of functions across**<br>**system** modules. Architectural componentsthat are reused should be<br>highlighted.<br>|"
+   ],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\acc50e4530db\\pages\\p0028.png",
+   "has_images": true,
+   "n_drawings": 24,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "The structure of a requirements document",
+   "description": {
+    "slide_id": "acc50e4530db:p28",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "table",
+      "informative": true
+     },
+     {
+      "type": "photo",
+      "informative": false
+     }
+    ],
+    "description": "The slide contains a table detailing the structure of a requirements document, outlining five chapters or sections: Preface, Introduction, Glossary, User requirements definition, and System architecture, along with their respective descriptions.",
+    "transcription": "",
+    "tables": [
+     {
+      "caption": "The structure of a requirements document",
+      "markdown": "| Chapter | Description |\n| --- | --- |\n| Preface | This should define the expected readership of the document and describe its version history, including a rationale for the creation of a new version and a summary of the changes made in each version. |\n| Introduction | This should describe the need for the system. It should briefly describe the system's functions and explain how it will work with other systems. It should also describe how the system fits into the overall business or strategic objectives of the organization commissioning the software. |\n| Glossary | This should define the technical terms used in the document. You should not make assumptions about the experience or expertise of the reader. |\n| User requirements definition | Here, you describe the services provided for the user. The nonfunctional system requirements should also be described in this section. This description may use natural language, diagrams, or other notations that are understandable to customers. Product and process standards that must be followed should be specified. |\n| System architecture | This chapter should present a high-level overview of the anticipated system architecture, showing the distribution of functions across system modules. Architectural components that are reused should be highlighted. |"
+     }
+    ],
+    "search_terms": [
+     "The structure of a requirements document",
+     "Preface",
+     "Introduction",
+     "Glossary",
+     "User requirements definition",
+     "System architecture",
+     "Chapter 4 Requirements engineering"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 29,
+   "source_id": "acc50e4530db:p29",
+   "doc_id": "acc50e4530db",
+   "title": "The structure of a requirements document",
+   "text": "The structure of a requirements document \nChapter\nDescription\nSystem \nrequirements \nspecification\nThis should describe the functional and nonfunctional requirements in more \ndetail. If necessary, further detail may also be added to the nonfunctional \nrequirements. Interfaces to other systems may be defined.\nSystem models\nThis might include graphical system models showing the relationships between \nthe system components and the system and its environment. Examples of \npossible models are object models, data-flow models, or semantic data \nmodels.\nSystem evolution\nThis should describe the fundamental assumptions on which the system is \nbased, and any anticipated changes due to hardware evolution, changing \nuser needs, and so on. This section is useful for system designers as it may help \nthem avoid design decisions that would constrain likely future changes to the \nsystem.\nAppendices\nThese should provide detailed, specific information that is related to the \napplication being developed; for example, hardware and database descriptions. \nHardware requirements define the minimal and optimal configurations for the \nsystem. Database requirements define the logical organization of the data used \nby the system and the relationships between data.\nIndex\nSeveral indexes to the document may be included. As well as a normal alphabetic \nindex, there may be an index of diagrams, an index of functions, and so on.\n31\nChapter 4 Requirements engineering",
+   "tables": [
+    "|Chapter|Description|\n|---|---|\n|System<br>requirements<br>specification|This should d**escribe the functional and nonfunctional requirementsin more **<br>**detail.** If necessary, further detail may also be added to the nonfunctional<br>requirements. Interfaces to other systems may be defined.|\n|System models|This might include**graphical system models** showing the relationships between<br>the system components and the system and its environment. Examples of<br>possible models are**object models, data-flow models**, or**semantic data**<br>**models.**|\n|System evolution|This should describe the**fundamental assumptions on which the system is**<br>**based,** and any**anticipated changes due to hardware evolution**, **changing**<br>**user needs**, and so on. This section is useful for system designers as it may help<br>them avoid design decisions that would constrain likely future changes to the<br>system.|\n|Appendices|These should**provide detailed, specific information** that is related to the<br>application being developed; for example,**hardware**and** database descriptions**. <br>Hardware requirements define the minimal and**optimal configurations** for the<br>system.**Database requirements**define the logical organization of the data used<br>by the system and the relationships between data.|\n|Index|Several indexes to the document may be included. As well as a normal alphabetic<br>index, there may be an index of diagrams, an index of functions, and so on.<br>Chapter 4 Requirements engineering|"
+   ],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\acc50e4530db\\pages\\p0029.png",
+   "has_images": true,
+   "n_drawings": 26,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "The structure of a requirements document",
+   "description": {
+    "slide_id": "acc50e4530db:p29",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "table",
+      "informative": true
+     },
+     {
+      "type": "photo",
+      "informative": false
+     }
+    ],
+    "description": "The slide displays a table titled The structure of a requirements document, detailing five sections of a requirements document: System requirements specification, System models, System evolution, Appendices, and Index. Each row associates a chapter name with a description of its contents.",
+    "transcription": "",
+    "tables": [
+     {
+      "caption": "The structure of a requirements document",
+      "markdown": "| Chapter | Description |\n| --- | --- |\n| System requirements specification | This should describe the functional and nonfunctional requirements in more detail. If necessary, further detail may also be added to the nonfunctional requirements. Interfaces to other systems may be defined. |\n| System models | This might include graphical system models showing the relationships between the system components and the system and its environment. Examples of possible models are object models, data-flow models, or semantic data models. |\n| System evolution | This should describe the fundamental assumptions on which the system is based, and any anticipated changes due to hardware evolution, changing user needs, and so on. This section is useful for system designers as it may help them avoid design decisions that would constrain likely future changes to the system. |\n| Appendices | These should provide detailed, specific information that is related to the application being developed; for example, hardware and database descriptions. Hardware requirements define the minimal and optimal configurations for the system. Database requirements define the logical organization of the data used by the system and the relationships between data. |\n| Index | Several indexes to the document may be included. As well as a normal alphabetic index, there may be an index of diagrams, an index of functions, and so on. |"
+     }
+    ],
+    "search_terms": [
+     "structure of a requirements document",
+     "system requirements specification",
+     "system models",
+     "system evolution",
+     "appendices",
+     "index",
+     "requirements engineering table"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 30,
+   "source_id": "acc50e4530db:p30",
+   "doc_id": "acc50e4530db",
+   "title": "Ways of writing a system requirements specification",
+   "text": "Ways of writing a system requirements specification \nNotation\nDescription\nNatural language\nThe requirements are written using numbered sentences in natural \nlanguage. Each sentence should express one requirement.\nStructured \nnatural \nlanguage \nThe requirements are written in natural language on a standard form or \ntemplate. Each field provides information about an aspect of the \nrequirement.\nDesign description \nlanguages\nThis approach uses a language like a programming language, but with \nmore abstract features to specify the requirements by defining an \noperational model of the system. This approach is now rarely used although \nit can be useful for interface specifications.\nGraphical notations\nGraphical models, supplemented by text annotations, are used to define \nthe functional requirements for the system; UML use case and sequence \ndiagrams are commonly used.\nMathematical \nspecifications\nThese notations are based on mathematical concepts such as finite-state \nmachines or sets. Although these unambiguous specifications can reduce \nthe ambiguity in a requirements document, most customers don’t \nunderstand a formal specification. They cannot check that it represents \nwhat they want and are reluctant to accept it as a system contract\n33\nChapter 4 Requirements engineering",
+   "tables": [
+    "|Notation|Description|\n|---|---|\n|**Natural language**|The requirements are written**using numbered sentences** in**natural**<br>**language**. Each sentence should express one requirement.|\n|Structured<br>natural<br>language|The requirements are written in**natural language on a standard form or**<br>**template.** Each field provides information about an aspect of the<br>requirement.|\n|Design description<br>languages|This approach uses a** language like a programming language**, but with<br>**more abstract**features to specify the requirements by defining an<br>operational model of the system. This approach is now rarely used although<br>it can be**useful for interface specifications.**|\n|Graphical notations|**Graphical models**, supplemented by text annotations, are used to define<br>the functional requirements for the system;**UMLuse case** and**sequence**<br>**diagrams** are commonly used.|\n|Mathematical<br>specifications|These notations are based on mathematical concepts such as**finite-state**<br>**machines**or sets. Although these unambiguous specifications can reduce<br>the ambiguity in a requirements document,** most customers don’t**<br>**understand** a formal specification. They cannot check that it represents<br>what they want and are reluctant to accept it as a system contract|"
+   ],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\acc50e4530db\\pages\\p0030.png",
+   "has_images": true,
+   "n_drawings": 25,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "Ways of writing a system requirements specification",
+   "description": {
+    "slide_id": "acc50e4530db:p30",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "table",
+      "informative": true
+     },
+     {
+      "type": "photo",
+      "informative": false
+     }
+    ],
+    "description": "The slide presents a table titled \"Ways of writing a system requirements specification\" with two columns: Notation and Description. It lists five different notations (Natural language, Structured natural language, Design description languages, Graphical notations, and Mathematical specifications) and details their respective descriptions, characteristics, and use cases.",
+    "transcription": "",
+    "tables": [
+     {
+      "caption": "Ways of writing a system requirements specification",
+      "markdown": "| Notation | Description |\n| --- | --- |\n| Natural language | The requirements are written using numbered sentences in natural language. Each sentence should express one requirement. |\n| Structured natural language | The requirements are written in natural language on a standard form or template. Each field provides information about an aspect of the requirement. |\n| Design description languages | This approach uses a language like a programming language, but with more abstract features to specify the requirements by defining an operational model of the system. This approach is now rarely used although it can be useful for interface specifications. |\n| Graphical notations | Graphical models, supplemented by text annotations, are used to define the functional requirements for the system; UML use case and sequence diagrams are commonly used. |\n| Mathematical specifications | These notations are based on mathematical concepts such as finite-state machines or sets. Although these unambiguous specifications can reduce the ambiguity in a requirements document, most customers don’t understand a formal specification. They cannot check that it represents what they want and are reluctant to accept it as a system contract |"
+     }
+    ],
+    "search_terms": [
+     "System requirements specification",
+     "Natural language requirements",
+     "Structured natural language",
+     "Design description languages",
+     "Graphical notations",
+     "Mathematical specifications",
+     "Requirements engineering"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 31,
+   "source_id": "acc50e4530db:p31",
+   "doc_id": "acc50e4530db",
+   "title": "Guidelines for writing requirements Invent a standard format and use it for all requirements. Use language in a consistent way. Use shall for mandatory requir",
+   "text": "Guidelines for writing requirements\nInvent a standard format and use it for all requirements.\nUse language in a consistent way. Use shall for mandatory requirements, \nshould for desirable requirements.\nUse text highlighting to identify key parts of the requirement.\nAvoid the use of computer jargon.",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\acc50e4530db\\pages\\p0031.png",
+   "has_images": true,
+   "n_drawings": 2,
+   "garbled": true,
+   "slide_type": "content",
+   "section": "Guidelines for writing requirements Invent a standard format and use it for all requirements. Use language in a consis",
+   "description": {
+    "slide_id": "acc50e4530db:p31",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "photo",
+      "informative": false
+     }
+    ],
+    "description": "This slide outlines guidelines for writing requirements. It lists four bullet points: inventing and using a standard format for all requirements, using language consistently with specific terms like 'shall' for mandatory requirements and 'should' for desirable requirements, using text highlighting to identify key parts, and avoiding computer jargon. A small textbook cover thumbnail is displayed in the top right corner.",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "Guidelines for writing requirements",
+     "Invent a standard format",
+     "shall for mandatory requirements",
+     "should for desirable requirements",
+     "Use text highlighting",
+     "Avoid the use of computer jargon"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 32,
+   "source_id": "acc50e4530db:p32",
+   "doc_id": "acc50e4530db",
+   "title": "Problems with natural language Lack of clarity Requirements confusion",
+   "text": "Problems with natural language\nLack of clarity\n▪Precision is difficult without making the document difficult to read.\nRequirements confusion\n▪Functional and non-functional requirements tend to be mixed-up.\nRequirements amalgamation(mix)\n▪Several different requirements may be expressed together.",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\acc50e4530db\\pages\\p0032.png",
+   "has_images": true,
+   "n_drawings": 2,
+   "garbled": true,
+   "slide_type": "content",
+   "section": "Problems with natural language Lack of clarity Requirements confusion",
+   "description": {
+    "slide_id": "acc50e4530db:p32",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "photo",
+      "informative": false
+     }
+    ],
+    "description": "The slide lists the problems associated with using natural language for requirements engineering. It highlights three main issues: lack of clarity, requirements confusion where functional and non-functional requirements are mixed up, and requirements amalgamation where several different requirements are expressed together.",
+    "transcription": "Problems with natural language\n╲ Lack of clarity\n  ▪ Precision is difficult without making the document difficult to read.\n╲ Requirements confusion\n  ▪ Functional and non-functional requirements tend to be mixed-up.\n╲ Requirements amalgamation(mix)\n  ▪ Several different requirements may be expressed together.",
+    "tables": [],
+    "search_terms": [
+     "Problems with natural language",
+     "Lack of clarity",
+     "Requirements confusion",
+     "Requirements amalgamation",
+     "Functional and non-functional requirements"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 33,
+   "source_id": "acc50e4530db:p33",
+   "doc_id": "acc50e4530db",
+   "title": "Example requirements for the insulin pump software system",
+   "text": "Example requirements for the insulin pump software system \n3.2 The system shall measure the blood sugar and deliver \ninsulin, if required, every 10 minutes. (Changes in blood sugar \nare relatively slow so more frequent measurement is \nunnecessary; less frequent measurement could lead to \nunnecessarily high sugar levels.)\n3.6 The system shall run a self-test routine every minute with \nthe conditions to be tested and the associated actions defined \nin Table 1. (A self-test routine can discover hardware and \nsoftware problems and alert the user to the fact the normal \noperation may be impossible.)\n38\nChapter 4 Requirements engineering",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\acc50e4530db\\pages\\p0033.png",
+   "has_images": true,
+   "n_drawings": 7,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "Example requirements for the insulin pump software system",
+   "description": {
+    "slide_id": "acc50e4530db:p33",
+    "slide_type": "content",
+    "visual_elements": [],
+    "description": "The slide presents two numbered requirements for an insulin pump software system inside a light blue framed box. Requirement 3.2 specifies blood sugar measurement and insulin delivery every 10 minutes, accompanied by a rationale. Requirement 3.6 specifies a self-test routine running every minute referencing Table 1, also with an explanatory rationale.",
+    "transcription": "Example requirements for the insulin pump software system\n\n3.2 The system shall measure the blood sugar and deliver insulin, if required, every 10 minutes. (Changes in blood sugar are relatively slow so more frequent measurement is unnecessary; less frequent measurement could lead to unnecessarily high sugar levels.)\n\n3.6 The system shall run a self-test routine every minute with the conditions to be tested and the associated actions defined in Table 1. (A self-test routine can discover hardware and software problems and alert the user to the fact the normal operation may be impossible.)\n\nChapter 4 Requirements engineering\n38",
+    "tables": [],
+    "search_terms": [
+     "Example requirements",
+     "insulin pump",
+     "Requirement 3.2",
+     "Requirement 3.6",
+     "Requirements engineering"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 34,
+   "source_id": "acc50e4530db:p34",
+   "doc_id": "acc50e4530db",
+   "title": "Structured specifications An approach to writing requirements where the freedom of the requirements writer is limited and requirements are written in a standar",
+   "text": "Structured specifications\nAn approach to writing requirements where the freedom of the \nrequirements writer is limited and requirements are written in a standard \nway.\nThis works well for some types of requirements e.g. requirements for \nembedded control system but is sometimes too rigid for writing business \nsystem requirements.\nChapter 4 Requirements engineering\n39",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\acc50e4530db\\pages\\p0034.png",
+   "has_images": true,
+   "n_drawings": 2,
+   "garbled": true,
+   "slide_type": "content",
+   "section": "Structured specifications An approach to writing requirements where the freedom of the requirements writer is limited a",
+   "description": {
+    "slide_id": "acc50e4530db:p34",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "photo",
+      "informative": false
+     }
+    ],
+    "description": "The slide is titled Structured specifications and contains two bullet points with diamond symbols. The first bullet explains that structured specifications limit the freedom of the requirements writer to ensure requirements are written in a standard way. The second bullet notes that this approach works well for types of requirements such as embedded control systems, but can be too rigid for business system requirements.",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "Structured specifications",
+     "Requirements engineering",
+     "Embedded control system",
+     "Business system requirements",
+     "Standardized requirements"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 35,
+   "source_id": "acc50e4530db:p35",
+   "doc_id": "acc50e4530db",
+   "title": "Form-based specifications Definition of the function or entity. Description of inputs and where they come from.",
+   "text": "Form-based specifications\nDefinition of the function or entity.\nDescription of inputs and where they come from.\nDescription of outputs and where they go to.\nInformation about the information needed for the computation and other \nentities used.\nDescription of the action to be taken.\nPre and post conditions (if appropriate).\nThe side effects (if any) of the function.",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\acc50e4530db\\pages\\p0035.png",
+   "has_images": true,
+   "n_drawings": 2,
+   "garbled": true,
+   "slide_type": "content",
+   "section": "Form-based specifications Definition of the function or entity. Description of inputs and where they come from.",
+   "description": {
+    "slide_id": "acc50e4530db:p35",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "photo",
+      "informative": false
+     }
+    ],
+    "description": "The slide titled Form-based specifications lists seven key components required when writing form-based requirements specifications. These components include the definition of the function or entity, descriptions of inputs and outputs with their origins and destinations, information needed for computation and other used entities, description of actions to be taken, pre- and post-conditions, and any side effects.",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "Form-based specifications",
+     "Definition of the function or entity",
+     "inputs and outputs",
+     "action to be taken",
+     "Pre and post conditions",
+     "The side effects"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 36,
+   "source_id": "acc50e4530db:p36",
+   "doc_id": "acc50e4530db",
+   "title": "A structured specification of a requirement for an insulin pump",
+   "text": "A structured specification of a requirement for an insulin pump \n41\nChapter 4 Requirements engineering",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\acc50e4530db\\pages\\p0036.png",
+   "has_images": true,
+   "n_drawings": 2,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "A structured specification of a requirement for an insulin pump",
+   "description": {
+    "slide_id": "acc50e4530db:p36",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "table",
+      "informative": true
+     },
+     {
+      "type": "photo",
+      "informative": false
+     }
+    ],
+    "description": "The slide displays a structured specification of a requirement for an insulin pump control software system. A table with yellow alternating rows lists the requirement details, including Function (Compute insulin dose: safe sugar level), Description, Inputs, Source, Outputs, and Destination.",
+    "transcription": "Insulin Pump/Control Software/SRS/3.3.2\nFunction Compute insulin dose: safe sugar level.\nDescription\nComputes the dose of insulin to be delivered when the current measured sugar level is in the safe zone between 3 and 7 units.\nInputs Current sugar reading (r2); the previous two readings (r0 and r1).\nSource Current sugar reading from sensor. Other readings from memory.\nOutputs CompDose—the dose in insulin to be delivered.\nDestination Main control loop.",
+    "tables": [
+     {
+      "caption": "Insulin Pump/Control Software/SRS/3.3.2",
+      "markdown": "| Field | Description |\n| --- | --- |\n| Function | Compute insulin dose: safe sugar level. |\n| Description | Computes the dose of insulin to be delivered when the current measured sugar level is in the safe zone between 3 and 7 units. |\n| Inputs | Current sugar reading (r2); the previous two readings (r0 and r1). |\n| Source | Current sugar reading from sensor. Other readings from memory. |\n| Outputs | CompDose—the dose in insulin to be delivered. |\n| Destination | Main control loop. |"
+     }
+    ],
+    "search_terms": [
+     "insulin pump",
+     "requirements",
+     "specification",
+     "software"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 37,
+   "source_id": "acc50e4530db:p37",
+   "doc_id": "acc50e4530db",
+   "title": "A structured specification of a requirement for an insulin pump",
+   "text": "A structured specification of a requirement for an insulin pump \n42\nChapter 4 Requirements engineering",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\acc50e4530db\\pages\\p0037.png",
+   "has_images": true,
+   "n_drawings": 2,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "A structured specification of a requirement for an insulin pump",
+   "description": {
+    "slide_id": "acc50e4530db:p37",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "table",
+      "informative": true
+     },
+     {
+      "type": "photo",
+      "informative": false
+     }
+    ],
+    "description": "This slide presents a structured specification of a requirement for an insulin pump, detailing the action, requirements, pre-condition, post-condition, and side effects in a table format. The Action section specifies how CompDose is determined based on sugar levels and their rates of change. Requirements state that two previous readings are needed to compute the rate of change. The Pre-condition ensures the insulin reservoir contains at least the maximum allowed single dose. The Post-condition describes how readings r0, r1, and r2 are updated, and Side effects indicate none.",
+    "transcription": "Action: CompDose is zero if the sugar level is stable or falling or if the level is increasing but the rate of increase is decreasing. If the level is increasing and the rate of increase is increasing, then CompDose is computed by dividing the difference between the current sugar level and the previous level by 4 and rounding the result. If the result, is rounded to zero then CompDose is set to the minimum dose that can be delivered.\nRequirements: Two previous readings so that the rate of change of sugar level can be computed.\nPre-condition: The insulin reservoir contains at least the maximum allowed single dose of insulin.\nPost-condition: r0 is replaced by r1 then r1 is replaced by r2.\nSide effects: None.",
+    "tables": [
+     {
+      "caption": "A structured specification of a requirement for an insulin pump",
+      "markdown": "| | |\n| --- | --- |\n| **Action** | CompDose is zero if the sugar level is stable or falling or if the level is increasing but the rate of increase is decreasing. If the level is increasing and the rate of increase is increasing, then CompDose is computed by dividing the difference between the current sugar level and the previous level by 4 and rounding the result. If the result, is rounded to zero then CompDose is set to the minimum dose that can be delivered. |\n| **Requirements** | Two previous readings so that the rate of change of sugar level can be computed. |\n| **Pre-condition** | The insulin reservoir contains at least the maximum allowed single dose of insulin. |\n| **Post-condition** | r0 is replaced by r1 then r1 is replaced by r2. |\n| **Side effects** | None. |"
+     }
+    ],
+    "search_terms": [
+     "structured specification",
+     "insulin pump requirement",
+     "CompDose",
+     "Action",
+     "Requirements",
+     "Pre-condition",
+     "Post-condition",
+     "Side effects",
+     "Chapter 4 Requirements engineering"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 38,
+   "source_id": "acc50e4530db:p38",
+   "doc_id": "acc50e4530db",
+   "title": "Tabular specification Used to supplement natural language. Particularly useful when you have to define a number of possible",
+   "text": "Tabular specification\nUsed to supplement natural language.\nParticularly useful when you have to define a number of possible \nalternative courses of action.\nFor example, the insulin pump systems bases its computations on the rate of \nchange of blood sugar level and the tabular specification explains how to \ncalculate the insulin requirement for different scenarios.",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\acc50e4530db\\pages\\p0038.png",
+   "has_images": true,
+   "n_drawings": 2,
+   "garbled": true,
+   "slide_type": "content",
+   "section": "Tabular specification Used to supplement natural language. Particularly useful when you have to define a number of pos",
+   "description": {
+    "slide_id": "acc50e4530db:p38",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "photo",
+      "informative": false
+     }
+    ],
+    "description": "This slide is a content slide titled 'Tabular specification'. It presents three bullet points with diamond symbols discussing the purpose of tabular specifications in software engineering. The points explain that tabular specifications are used to supplement natural language, are particularly useful when defining a number of possible alternative courses of action, and give the example of insulin pump systems that base computations on the rate of change of blood sugar levels.",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "Tabular specification",
+     "natural language",
+     "alternative courses of action",
+     "insulin pump systems",
+     "blood sugar level",
+     "insulin requirement"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 39,
+   "source_id": "acc50e4530db:p39",
+   "doc_id": "acc50e4530db",
+   "title": "Tabular specification of computation for an insulin pump",
+   "text": "Tabular specification of computation for an insulin pump \nCondition\nAction\nSugar level falling (r2 < r1)\nCompDose = 0\nSugar level stable (r2 = r1)\nCompDose = 0\nSugar level increasing and rate of \nincrease \ndecreasing \n((r2 – r1) < (r1 – r0))\nCompDose = 0\nSugar level increasing and rate of \nincrease \nstable \nor \nincreasing \n((r2 – r1) ≥ (r1 – r0))\nCompDose \n= \n      round ((r2 – r1)/4)\nIf rounded result = 0 then \nCompDose \n= \nMinimumDose\n44\nChapter 4 Requirements engineering",
+   "tables": [
+    "|Condition|Action|\n|---|---|\n|Sugar level falling (r2 < r1)|CompDose = 0|\n|Sugar level stable (r2 = r1)|CompDose = 0|\n|Sugar level increasing and rate of<br>increase<br>decreasing<br>((r2 – r1) < (r1 – r0))|CompDose = 0|\n|Sugar level increasing and rate of<br>increase<br>stable<br>or<br>increasing<br>((r2 – r1) ≥ (r1 – r0))|CompDose<br>= <br>      round ((r2 – r1)/4)<br>If rounded result = 0 then<br>CompDose<br>= <br>MinimumDose|"
+   ],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\acc50e4530db\\pages\\p0039.png",
+   "has_images": true,
+   "n_drawings": 21,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "Tabular specification of computation for an insulin pump",
+   "description": {
+    "slide_id": "acc50e4530db:p39",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "table",
+      "informative": true
+     },
+     {
+      "type": "photo",
+      "informative": false
+     }
+    ],
+    "description": "The slide contains a table with two columns titled Condition and Action. The table specifies the computed insulin dose (CompDose) based on sugar levels (r0, r1, r2). When the sugar level is falling, stable, or increasing at a decreasing rate, CompDose is set to 0. When the sugar level is increasing at a stable or increasing rate, CompDose is calculated as round ((r2 - r1) / 4); if this rounded result equals 0, CompDose is set to MinimumDose.",
+    "transcription": "",
+    "tables": [
+     {
+      "caption": "Tabular specification of computation for an insulin pump",
+      "markdown": "| Condition | Action |\n| --- | --- |\n| Sugar level falling (r2 < r1) | CompDose = 0 |\n| Sugar level stable (r2 = r1) | CompDose = 0 |\n| Sugar level increasing and rate of increase decreasing ((r2 – r1) < (r1 – r0)) | CompDose = 0 |\n| Sugar level increasing and rate of increase stable or increasing ((r2 – r1) ≥ (r1 – r0)) | CompDose = round ((r2 – r1)/4)<br>If rounded result = 0 then<br>CompDose = MinimumDose |"
+     }
+    ],
+    "search_terms": [
+     "Tabular specification",
+     "Insulin pump",
+     "Requirements engineering",
+     "Computation specification",
+     "CompDose"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 40,
+   "source_id": "acc50e4530db:p40",
+   "doc_id": "acc50e4530db",
+   "title": "Requirements engineering processes The processes used for RE vary widely depending on the application domain, the people involved and the organisation developi",
+   "text": "Requirements engineering processes\nThe processes used for RE vary widely depending on the application domain, \nthe people involved and the organisation developing the requirements.\nHowever, there are a number of generic activities common to all processes\n▪Requirements elicitation;\n▪Requirements analysis;\n▪Requirements validation;\n▪Requirements management.\nIn practice, RE is an iterative activity in which these processes are \ninterleaved.\n45\nChapter 4 Requirements engineering",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\acc50e4530db\\pages\\p0040.png",
+   "has_images": true,
+   "n_drawings": 2,
+   "garbled": true,
+   "slide_type": "content",
+   "section": "Requirements engineering processes The processes used for RE vary widely depending on the application domain, the peopl",
+   "description": {
+    "slide_id": "acc50e4530db:p40",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "photo",
+      "informative": false
+     }
+    ],
+    "description": "The slide titled 'Requirements engineering processes' explains that requirements engineering processes vary by domain, people, and organization, but share four generic activities: requirements elicitation, requirements analysis, requirements validation, and requirements management. It notes that RE is an iterative activity with interleaved processes. A small textbook cover image appears in the top right corner.",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "Requirements engineering processes",
+     "Requirements elicitation",
+     "Requirements analysis",
+     "Requirements validation",
+     "Requirements management",
+     "Chapter 4 Requirements engineering"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 41,
+   "source_id": "acc50e4530db:p41",
+   "doc_id": "acc50e4530db",
+   "title": "Requirements elicitation and analysis Sometimes called requirements elicitation or requirements discovery. Involves technical staff working with customers to ",
+   "text": "Requirements elicitation and analysis\nSometimes called requirements elicitation or requirements discovery.\nInvolves technical staff working with customers to find out about the \napplication domain, the services that the system should provide and the \nsystem’s operational constraints.\nMay involve end-users, managers, engineers involved in maintenance, \ndomain experts, trade unions, etc. These are called stakeholders.\n47\nChapter 4 Requirements engineering",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\acc50e4530db\\pages\\p0041.png",
+   "has_images": true,
+   "n_drawings": 6,
+   "garbled": true,
+   "slide_type": "content",
+   "section": "Requirements elicitation and analysis Sometimes called requirements elicitation or requirements discovery. Involves te",
+   "description": {
+    "slide_id": "acc50e4530db:p41",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "photo",
+      "informative": false
+     }
+    ],
+    "description": "This slide is a content slide titled \"Requirements elicitation and analysis\". It contains three bullet points detailing the process of requirements elicitation and analysis: alternative names (requirements elicitation or requirements discovery), the involvement of technical staff working with customers to understand the application domain and constraints, and the various roles involved (end-users, managers, maintenance engineers, domain experts, trade unions), which are termed stakeholders. A small book cover graphic is present in the top right corner.",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "Requirements elicitation and analysis",
+     "requirements discovery",
+     "application domain",
+     "operational constraints",
+     "stakeholders",
+     "Chapter 4 Requirements engineering"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 42,
+   "source_id": "acc50e4530db:p42",
+   "doc_id": "acc50e4530db",
+   "title": "Scenarios Scenarios are real-life examples of how a system can be used. They should include",
+   "text": "Scenarios\nScenarios are real-life examples of how a system can be used.\nThey should include\n▪A description of the starting situation;\n▪A description of the normal flow of events;\n▪A description of what can go wrong;\n▪Information about other concurrent activities;\n▪A description of the state when the scenario finishes.",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\acc50e4530db\\pages\\p0042.png",
+   "has_images": true,
+   "n_drawings": 2,
+   "garbled": true,
+   "slide_type": "content",
+   "section": "Scenarios Scenarios are real-life examples of how a system can be used. They should include",
+   "description": {
+    "slide_id": "acc50e4530db:p42",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "photo",
+      "informative": false
+     }
+    ],
+    "description": "This slide titled 'Scenarios' explains what scenarios are in the context of system usage and requirements. It consists of a heading, a primary definition stating that scenarios are real-life examples of how a system can be used, and a bulleted list outlining what scenarios should include: a description of the starting situation, the normal flow of events, what can go wrong, concurrent activities, and the final state when the scenario finishes.",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "Scenarios",
+     "real-life examples",
+     "starting situation",
+     "normal flow of events",
+     "concurrent activities",
+     "scenario finishes"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 43,
+   "source_id": "acc50e4530db:p43",
+   "doc_id": "acc50e4530db",
+   "title": "Scenario for collecting medical history in MHC-PMS",
+   "text": "Scenario for collecting medical history in MHC-PMS \n54\nChapter 4 Requirements engineering",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\acc50e4530db\\pages\\p0043.png",
+   "has_images": true,
+   "n_drawings": 2,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "Scenario for collecting medical history in MHC-PMS",
+   "description": {
+    "slide_id": "acc50e4530db:p43",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "photo",
+      "informative": false
+     }
+    ],
+    "description": "The slide presents a scenario for collecting medical history in the MHC-PMS system. It details the initial assumption, which states that a medical receptionist has already created a patient record and collected personal information, and a nurse is logged on to collect medical history. It also outlines the normal flow of events, where the nurse searches for the patient by family name, distinguishes patients with the same surname using given name and date of birth, chooses the menu option to add medical history, and follows system prompts to enter consultation information, existing medical conditions, medication currently taken, allergies, and home life.",
+    "transcription": "Initial assumption: The patient has seen a medical receptionist who has created a record in the system and collected the patient's personal information (name, address, age, etc.). A nurse is logged on to the system and is collecting medical history.\nNormal: The nurse searches for the patient by family name. If there is more than one patient with the same surname, the given name (first name in English) and date of birth are used to identify the patient.\nThe nurse chooses the menu option to add medical history.\nThe nurse then follows a series of prompts from the system to enter information about consultations elsewhere on mental health problems (free text input), existing medical conditions (nurse selects conditions from menu), medication currently taken (selected from menu), allergies (free text), and home life (form).",
+    "tables": [],
+    "search_terms": [
+     "Scenario",
+     "medical history",
+     "MHC-PMS",
+     "Requirements engineering",
+     "Initial assumption",
+     "Normal scenario flow"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 44,
+   "source_id": "acc50e4530db:p44",
+   "doc_id": "acc50e4530db",
+   "title": "Scenario for collecting medical history in MHC-PMS",
+   "text": "Scenario for collecting medical history in MHC-PMS \n55\nChapter 4 Requirements engineering",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\acc50e4530db\\pages\\p0044.png",
+   "has_images": true,
+   "n_drawings": 2,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "Scenario for collecting medical history in MHC-PMS",
+   "description": {
+    "slide_id": "acc50e4530db:p44",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "photo",
+      "informative": false
+     }
+    ],
+    "description": "This slide outlines specific scenarios and handling instructions for collecting medical history in the MHC-PMS (Mental Health Care Patient Management System). It details exceptional situations under bold headings such as 'What can go wrong:', 'Other activities:', and 'System state on completion:'. For instance, if a patient's record does not exist, the nurse must create a new record. If information cannot be provided, the nurse enters free text and prints a standard exclusion form. The final system state confirms user login, database entry of the medical history record, and log entries tracking session details.",
+    "transcription": "What can go wrong: The patient’s record does not exist or cannot be found. The nurse should create a new record and record personal information.\nPatient conditions or medication are not entered in the menu. The nurse should choose the ‘other’ option and enter free text describing the condition/medication.\nPatient cannot/will not provide information on medical history. The nurse should enter free text recording the patient’s inability/unwillingness to provide information. The system should print the standard exclusion form stating that the lack of information may mean that treatment will be limited or delayed. This should be signed and handed to the patient.\nOther activities: Record may be consulted but not edited by other staff while information is being entered.\nSystem state on completion: User is logged on. The patient record including medical history is entered in the database, a record is added to the system log showing the start and end time of the session and the nurse involved.",
+    "tables": [],
+    "search_terms": [
+     "Scenario for collecting medical history",
+     "MHC-PMS",
+     "Mental Health Care Patient Management System",
+     "Chapter 4 Requirements engineering",
+     "What can go wrong",
+     "System state on completion"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 45,
+   "source_id": "acc50e4530db:p45",
+   "doc_id": "acc50e4530db",
+   "title": "Use cases Use-cases are a scenario based technique in the UML which identify the actors in an interaction and which describe the interaction itself.",
+   "text": "Use cases\nUse-cases are a scenario based technique in the UML which identify the \nactors in an interaction and which describe the interaction itself.\nA set of use cases should describe all possible interactions with the system.\n▪High-level graphical model supplemented by more detailed tabular description (see \nChapter 5).\nSequence diagrams may be used to add detail to use-cases by showing the \nsequence of event processing in the system.\n56\nChapter 4 Requirements engineering",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\acc50e4530db\\pages\\p0045.png",
+   "has_images": true,
+   "n_drawings": 3,
+   "garbled": true,
+   "slide_type": "content",
+   "section": "Use cases Use-cases are a scenario based technique in the UML which identify the actors in an interaction and which des",
+   "description": {
+    "slide_id": "acc50e4530db:p45",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "photo",
+      "informative": false
+     }
+    ],
+    "description": "This slide titled 'Use cases' presents three main bullet points about requirements engineering. The first point defines use-cases as a scenario-based technique in UML that identifies actors and interactions. The second point states that a set of use cases should describe all possible interactions, supported by a high-level graphical model and a detailed tabular description. The third point notes that sequence diagrams can add detail by showing the sequence of event processing. A small book cover thumbnail is visible in the top right corner.",
+    "transcription": "",
+    "tables": [],
+    "search_terms": [
+     "Use cases",
+     "UML",
+     "actors",
+     "interaction",
+     "scenario based technique",
+     "sequence diagrams",
+     "Chapter 4 Requirements engineering"
+    ],
+    "text_conflicts": [],
+    "unreadable": [
+     "Text on the small book cover thumbnail in the top right corner."
+    ]
+   }
+  },
+  {
+   "page": 46,
+   "source_id": "acc50e4530db:p46",
+   "doc_id": "acc50e4530db",
+   "title": "Use cases for the MHC-PMS",
+   "text": "Use cases for the MHC-PMS \n57\nChapter 4 Requirements engineering",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\acc50e4530db\\pages\\p0046.png",
+   "has_images": true,
+   "n_drawings": 2,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "Use cases for the MHC-PMS",
+   "description": {
+    "slide_id": "acc50e4530db:p46",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "diagram",
+      "informative": true
+     },
+     {
+      "type": "photo",
+      "informative": false
+     }
+    ],
+    "description": "The slide displays a UML use case diagram for the MHC-PMS system. It features four actors represented by stick figures: Medical receptionist, Nurse, Manager, and Doctor. Lines connect the actors to various use cases represented as ovals: Medical receptionist connects to \"Register patient\" and \"View personal info\"; Nurse connects to \"View record\" and \"Edit record\"; Manager connects to \"Export statistics\", \"View personal info\", and \"Generate report\"; Doctor connects to \"View record\", \"Edit record\", \"Generate report\", and \"Setup consultation\".",
+    "transcription": "Medical receptionist -> Register patient\nMedical receptionist -> View personal info\nNurse -> View record\nNurse -> Edit record\nManager -> Export statistics\nManager -> View personal info\nManager -> Generate report\nDoctor -> View record\nDoctor -> Edit record\nDoctor -> Generate report\nDoctor -> Setup consultation",
+    "tables": [],
+    "search_terms": [
+     "Use cases for the MHC-PMS",
+     "UML use case diagram",
+     "Medical receptionist",
+     "Nurse",
+     "Manager",
+     "Doctor",
+     "Chapter 4 Requirements engineering"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  }
+ ],
+ "undescribed": []
+}

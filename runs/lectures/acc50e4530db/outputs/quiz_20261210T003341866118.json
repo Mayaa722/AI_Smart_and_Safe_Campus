@@ -1,0 +1,668 @@
+{
+ "quiz_id": "61d339c984b2",
+ "feature": "quiz",
+ "version": "A",
+ "model": "gemini-3.5-flash-lite",
+ "topic": null,
+ "requested": 8,
+ "questions": [
+  {
+   "stem": "Why might requirements be deliberately written in a high-level and abstract way?",
+   "options": [
+    "To provide an exact mathematical functional specification of system components",
+    "To serve as a detailed technical specification for the final contract",
+    "To eliminate all possible ambiguity between developers and clients",
+    "To allow multiple contractors to bid without pre-defining the solution"
+   ],
+   "answer_index": 3,
+   "bloom_level": "understand",
+   "difficulty": "easy",
+   "explanation": "Davis's principles on requirements abstraction state that needs must be defined abstractly so that several contractors can bid for a project, offering different ways to meet the client's needs [acc50e4530db:p5].",
+   "distractor_rationales": [
+    "Abstract requirements purposely avoid pre-defining the solution rather than providing a detailed mathematical specification [acc50e4530db:p4, acc50e4530db:p5].",
+    "Detailed definitions are written after the contract is awarded, not for the initial abstract bidding phase [acc50e4530db:p4, acc50e4530db:p5].",
+    "High-level abstract statements are open to interpretation rather than completely eliminating ambiguity [acc50e4530db:p4]."
+   ],
+   "citations": [
+    "acc50e4530db:p4",
+    "acc50e4530db:p5"
+   ]
+  },
+  {
+   "stem": "How do user requirements differ from system requirements?",
+   "options": [
+    "User requirements are natural language statements with diagrams for customers, whereas system requirements are structured documents detailing functions for implementation.",
+    "User requirements form the binding contract between client and contractor, whereas system requirements are used strictly for initial bidding purposes.",
+    "User requirements are detailed mathematical specifications for developers, whereas system requirements are high-level goals written by customers.",
+    "User requirements define non-functional constraints, whereas system requirements define only functional behaviours."
+   ],
+   "answer_index": 0,
+   "bloom_level": "analyze",
+   "difficulty": "medium",
+   "explanation": "User requirements are statements in natural language plus diagrams describing system services and operational constraints written for customers, while system requirements are structured documents setting out detailed descriptions of functions, services, and operational constraints for implementation [acc50e4530db:p6].",
+   "distractor_rationales": [
+    "System requirements specification may form part of the contract, whereas abstract requirements are used for bids [acc50e4530db:p4, acc50e4530db:p6].",
+    "This reverses the roles, as user requirements are high-level rather than detailed mathematical specifications [acc50e4530db:p4, acc50e4530db:p6].",
+    "Both user and system requirements can cover functional and operational constraints rather than separating them strictly by functional or non-functional boundaries [acc50e4530db:p6]."
+   ],
+   "citations": [
+    "acc50e4530db:p4",
+    "acc50e4530db:p6"
+   ]
+  },
+  {
+   "stem": "Which category of non-functional requirements includes constraints arising from legislative and ethical factors?",
+   "options": [
+    "Product requirements",
+    "Organisational requirements",
+    "External requirements",
+    "Development requirements"
+   ],
+   "answer_index": 2,
+   "bloom_level": "remember",
+   "difficulty": "easy",
+   "explanation": "External requirements arise from factors external to the system and its development process, such as interoperability or legislative requirements [acc50e4530db:p16].",
+   "distractor_rationales": [
+    "Product requirements specify how the delivered product behaves, such as execution speed and reliability [acc50e4530db:p16].",
+    "Organisational requirements are a consequence of organisational policies and procedures, such as process standards and implementation requirements [acc50e4530db:p16].",
+    "Development requirements branch under organisational requirements rather than encompassing external legislative factors [acc50e4530db:p14, acc50e4530db:p16]."
+   ],
+   "citations": [
+    "acc50e4530db:p14",
+    "acc50e4530db:p16"
+   ]
+  },
+  {
+   "stem": "Why is it important to transform a general user goal into a verifiable non-functional requirement?",
+   "options": [
+    "Because verifiable requirements eliminate the need for any system architecture design.",
+    "Because verifiable requirements ensure that functional services are completely removed from the system.",
+    "Because goals are too specific for developers to understand user intentions easily.",
+    "Because goals cannot be objectively tested using a specific measure."
+   ],
+   "answer_index": 3,
+   "bloom_level": "evaluate",
+   "difficulty": "hard",
+   "explanation": "Non-functional requirements can be difficult to state precisely, and general user goals (such as ease of use) lack the objective measures needed for verification, whereas verifiable requirements use measures that can be objectively tested [acc50e4530db:p18].",
+   "distractor_rationales": [
+    "Non-functional requirements often affect the overall architecture of a system rather than eliminating design needs [acc50e4530db:p15].",
+    "Verifiable non-functional requirements constrain services or functions, but they do not remove functional services from the system [acc50e4530db:p8].",
+    "Goals actually help developers convey user intentions; the issue is that they are too general to state precisely or test [acc50e4530db:p18]."
+   ],
+   "citations": [
+    "acc50e4530db:p8",
+    "acc50e4530db:p15",
+    "acc50e4530db:p18"
+   ]
+  },
+  {
+   "stem": "Which property and quantitative measure pair is correctly specified for non-functional requirements according to the metrics table?",
+   "options": [
+    "Portability and percentage of events causing failure",
+    "Robustness and Mbytes",
+    "Speed and screen refresh time",
+    "Reliability and number of ROM chips"
+   ],
+   "answer_index": 2,
+   "bloom_level": "understand",
+   "difficulty": "medium",
+   "explanation": "According to the metrics for specifying non-functional requirements, speed can be measured using screen refresh time [acc50e4530db:p20].",
+   "distractor_rationales": [
+    "The percentage of events causing failure is a measure for robustness, not portability [acc50e4530db:p20].",
+    "Mbytes is a measure for size, not robustness [acc50e4530db:p20].",
+    "The number of ROM chips is a measure for size, not reliability [acc50e4530db:p20]."
+   ],
+   "citations": [
+    "acc50e4530db:p20"
+   ]
+  },
+  {
+   "stem": "Which document section defines the expected readership, version history, and rationale for creating a new version of a requirements document?",
+   "options": [
+    "System architecture",
+    "Preface",
+    "User requirements definition",
+    "Introduction"
+   ],
+   "answer_index": 1,
+   "bloom_level": "remember",
+   "difficulty": "easy",
+   "explanation": "The preface chapter of a requirements document defines the expected readership and describes its version history along with the rationale and summary of changes [acc50e4530db:p28].",
+   "distractor_rationales": [
+    "The system architecture presents a high-level overview of the anticipated architecture and distribution of functions across modules [acc50e4530db:p28].",
+    "The user requirements definition describes the services provided for the user and nonfunctional requirements [acc50e4530db:p28].",
+    "The introduction describes the need for the system, its functions, and how it fits into strategic objectives [acc50e4530db:p28]."
+   ],
+   "citations": [
+    "acc50e4530db:p28"
+   ]
+  },
+  {
+   "stem": "Under what condition does the insulin pump compute the insulin dose (CompDose) as a non-zero value based on the current sugar reading $r_2$ and previous readings $r_0$ and $r_1$?",
+   "options": [
+    "When the sugar level is increasing and the rate of increase is stable or increasing",
+    "When the sugar level is stable",
+    "When the sugar level is falling",
+    "When the sugar level is increasing and the rate of increase is decreasing"
+   ],
+   "answer_index": 0,
+   "bloom_level": "understand",
+   "difficulty": "medium",
+   "explanation": "According to the tabular specification, CompDose is calculated using $\\text{round}((r_2 - r_1)/4)$ specifically when the sugar level is increasing and the rate of increase is stable or increasing [acc50e4530db:p39].",
+   "distractor_rationales": [
+    "When the sugar level is stable, CompDose is set to 0 [acc50e4530db:p39].",
+    "When the sugar level is falling, CompDose is set to 0 rather than being computed [acc50e4530db:p39].",
+    "When the sugar level is increasing at a decreasing rate, CompDose is set to 0 [acc50e4530db:p39]."
+   ],
+   "citations": [
+    "acc50e4530db:p39"
+   ]
+  },
+  {
+   "stem": "Which component of a scenario describes the system's situation after the interaction concludes?",
+   "options": [
+    "The starting situation description",
+    "The final state description",
+    "The normal flow of events",
+    "The concurrent activities information"
+   ],
+   "answer_index": 1,
+   "bloom_level": "remember",
+   "difficulty": "easy",
+   "explanation": "A scenario should include a description of the state when the scenario finishes [acc50e4530db:p42].",
+   "distractor_rationales": [
+    "The starting situation describes the initial conditions rather than the final state [acc50e4530db:p42].",
+    "The normal flow of events outlines how the interaction proceeds, not the ending state [acc50e4530db:p42].",
+    "Concurrent activities provide information about other parallel tasks, not the completion state [acc50e4530db:p42]."
+   ],
+   "citations": [
+    "acc50e4530db:p42"
+   ]
+  }
+ ],
+ "item_status": [
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked"
+ ],
+ "withheld": [],
+ "items": [
+  {
+   "question": {
+    "stem": "Why might requirements be deliberately written in a high-level and abstract way?",
+    "options": [
+     "To provide an exact mathematical functional specification of system components",
+     "To serve as a detailed technical specification for the final contract",
+     "To eliminate all possible ambiguity between developers and clients",
+     "To allow multiple contractors to bid without pre-defining the solution"
+    ],
+    "answer_index": 3,
+    "bloom_level": "understand",
+    "difficulty": "easy",
+    "explanation": "Davis's principles on requirements abstraction state that needs must be defined abstractly so that several contractors can bid for a project, offering different ways to meet the client's needs [acc50e4530db:p5].",
+    "distractor_rationales": [
+     "Abstract requirements purposely avoid pre-defining the solution rather than providing a detailed mathematical specification [acc50e4530db:p4, acc50e4530db:p5].",
+     "Detailed definitions are written after the contract is awarded, not for the initial abstract bidding phase [acc50e4530db:p4, acc50e4530db:p5].",
+     "High-level abstract statements are open to interpretation rather than completely eliminating ambiguity [acc50e4530db:p4]."
+    ],
+    "citations": [
+     "acc50e4530db:p4",
+     "acc50e4530db:p5"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "acc50e4530db:p3",
+    "acc50e4530db:p4",
+    "acc50e4530db:p5",
+    "acc50e4530db:p6",
+    "acc50e4530db:p7",
+    "acc50e4530db:p8",
+    "acc50e4530db:p9",
+    "acc50e4530db:p10",
+    "acc50e4530db:p11",
+    "acc50e4530db:p12",
+    "acc50e4530db:p13",
+    "acc50e4530db:p14",
+    "acc50e4530db:p15",
+    "acc50e4530db:p16",
+    "acc50e4530db:p17",
+    "acc50e4530db:p18"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "How do user requirements differ from system requirements?",
+    "options": [
+     "User requirements are natural language statements with diagrams for customers, whereas system requirements are structured documents detailing functions for implementation.",
+     "User requirements form the binding contract between client and contractor, whereas system requirements are used strictly for initial bidding purposes.",
+     "User requirements are detailed mathematical specifications for developers, whereas system requirements are high-level goals written by customers.",
+     "User requirements define non-functional constraints, whereas system requirements define only functional behaviours."
+    ],
+    "answer_index": 0,
+    "bloom_level": "analyze",
+    "difficulty": "medium",
+    "explanation": "User requirements are statements in natural language plus diagrams describing system services and operational constraints written for customers, while system requirements are structured documents setting out detailed descriptions of functions, services, and operational constraints for implementation [acc50e4530db:p6].",
+    "distractor_rationales": [
+     "System requirements specification may form part of the contract, whereas abstract requirements are used for bids [acc50e4530db:p4, acc50e4530db:p6].",
+     "This reverses the roles, as user requirements are high-level rather than detailed mathematical specifications [acc50e4530db:p4, acc50e4530db:p6].",
+     "Both user and system requirements can cover functional and operational constraints rather than separating them strictly by functional or non-functional boundaries [acc50e4530db:p6]."
+    ],
+    "citations": [
+     "acc50e4530db:p4",
+     "acc50e4530db:p6"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "acc50e4530db:p3",
+    "acc50e4530db:p4",
+    "acc50e4530db:p5",
+    "acc50e4530db:p6",
+    "acc50e4530db:p7",
+    "acc50e4530db:p8",
+    "acc50e4530db:p9",
+    "acc50e4530db:p10",
+    "acc50e4530db:p11",
+    "acc50e4530db:p12",
+    "acc50e4530db:p13",
+    "acc50e4530db:p14",
+    "acc50e4530db:p15",
+    "acc50e4530db:p16",
+    "acc50e4530db:p17",
+    "acc50e4530db:p18"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "Which category of non-functional requirements includes constraints arising from legislative and ethical factors?",
+    "options": [
+     "Product requirements",
+     "Organisational requirements",
+     "External requirements",
+     "Development requirements"
+    ],
+    "answer_index": 2,
+    "bloom_level": "remember",
+    "difficulty": "easy",
+    "explanation": "External requirements arise from factors external to the system and its development process, such as interoperability or legislative requirements [acc50e4530db:p16].",
+    "distractor_rationales": [
+     "Product requirements specify how the delivered product behaves, such as execution speed and reliability [acc50e4530db:p16].",
+     "Organisational requirements are a consequence of organisational policies and procedures, such as process standards and implementation requirements [acc50e4530db:p16].",
+     "Development requirements branch under organisational requirements rather than encompassing external legislative factors [acc50e4530db:p14, acc50e4530db:p16]."
+    ],
+    "citations": [
+     "acc50e4530db:p14",
+     "acc50e4530db:p16"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "acc50e4530db:p3",
+    "acc50e4530db:p4",
+    "acc50e4530db:p5",
+    "acc50e4530db:p6",
+    "acc50e4530db:p7",
+    "acc50e4530db:p8",
+    "acc50e4530db:p9",
+    "acc50e4530db:p10",
+    "acc50e4530db:p11",
+    "acc50e4530db:p12",
+    "acc50e4530db:p13",
+    "acc50e4530db:p14",
+    "acc50e4530db:p15",
+    "acc50e4530db:p16",
+    "acc50e4530db:p17",
+    "acc50e4530db:p18"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "Why is it important to transform a general user goal into a verifiable non-functional requirement?",
+    "options": [
+     "Because verifiable requirements eliminate the need for any system architecture design.",
+     "Because verifiable requirements ensure that functional services are completely removed from the system.",
+     "Because goals are too specific for developers to understand user intentions easily.",
+     "Because goals cannot be objectively tested using a specific measure."
+    ],
+    "answer_index": 3,
+    "bloom_level": "evaluate",
+    "difficulty": "hard",
+    "explanation": "Non-functional requirements can be difficult to state precisely, and general user goals (such as ease of use) lack the objective measures needed for verification, whereas verifiable requirements use measures that can be objectively tested [acc50e4530db:p18].",
+    "distractor_rationales": [
+     "Non-functional requirements often affect the overall architecture of a system rather than eliminating design needs [acc50e4530db:p15].",
+     "Verifiable non-functional requirements constrain services or functions, but they do not remove functional services from the system [acc50e4530db:p8].",
+     "Goals actually help developers convey user intentions; the issue is that they are too general to state precisely or test [acc50e4530db:p18]."
+    ],
+    "citations": [
+     "acc50e4530db:p8",
+     "acc50e4530db:p15",
+     "acc50e4530db:p18"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "acc50e4530db:p3",
+    "acc50e4530db:p4",
+    "acc50e4530db:p5",
+    "acc50e4530db:p6",
+    "acc50e4530db:p7",
+    "acc50e4530db:p8",
+    "acc50e4530db:p9",
+    "acc50e4530db:p10",
+    "acc50e4530db:p11",
+    "acc50e4530db:p12",
+    "acc50e4530db:p13",
+    "acc50e4530db:p14",
+    "acc50e4530db:p15",
+    "acc50e4530db:p16",
+    "acc50e4530db:p17",
+    "acc50e4530db:p18"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "Which property and quantitative measure pair is correctly specified for non-functional requirements according to the metrics table?",
+    "options": [
+     "Portability and percentage of events causing failure",
+     "Robustness and Mbytes",
+     "Speed and screen refresh time",
+     "Reliability and number of ROM chips"
+    ],
+    "answer_index": 2,
+    "bloom_level": "understand",
+    "difficulty": "medium",
+    "explanation": "According to the metrics for specifying non-functional requirements, speed can be measured using screen refresh time [acc50e4530db:p20].",
+    "distractor_rationales": [
+     "The percentage of events causing failure is a measure for robustness, not portability [acc50e4530db:p20].",
+     "Mbytes is a measure for size, not robustness [acc50e4530db:p20].",
+     "The number of ROM chips is a measure for size, not reliability [acc50e4530db:p20]."
+    ],
+    "citations": [
+     "acc50e4530db:p20"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "acc50e4530db:p19",
+    "acc50e4530db:p20",
+    "acc50e4530db:p21",
+    "acc50e4530db:p22",
+    "acc50e4530db:p23",
+    "acc50e4530db:p25",
+    "acc50e4530db:p26",
+    "acc50e4530db:p27"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "Which document section defines the expected readership, version history, and rationale for creating a new version of a requirements document?",
+    "options": [
+     "System architecture",
+     "Preface",
+     "User requirements definition",
+     "Introduction"
+    ],
+    "answer_index": 1,
+    "bloom_level": "remember",
+    "difficulty": "easy",
+    "explanation": "The preface chapter of a requirements document defines the expected readership and describes its version history along with the rationale and summary of changes [acc50e4530db:p28].",
+    "distractor_rationales": [
+     "The system architecture presents a high-level overview of the anticipated architecture and distribution of functions across modules [acc50e4530db:p28].",
+     "The user requirements definition describes the services provided for the user and nonfunctional requirements [acc50e4530db:p28].",
+     "The introduction describes the need for the system, its functions, and how it fits into strategic objectives [acc50e4530db:p28]."
+    ],
+    "citations": [
+     "acc50e4530db:p28"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "acc50e4530db:p28",
+    "acc50e4530db:p29",
+    "acc50e4530db:p30",
+    "acc50e4530db:p31",
+    "acc50e4530db:p32",
+    "acc50e4530db:p33",
+    "acc50e4530db:p34",
+    "acc50e4530db:p35"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "Under what condition does the insulin pump compute the insulin dose (CompDose) as a non-zero value based on the current sugar reading $r_2$ and previous readings $r_0$ and $r_1$?",
+    "options": [
+     "When the sugar level is increasing and the rate of increase is stable or increasing",
+     "When the sugar level is stable",
+     "When the sugar level is falling",
+     "When the sugar level is increasing and the rate of increase is decreasing"
+    ],
+    "answer_index": 0,
+    "bloom_level": "understand",
+    "difficulty": "medium",
+    "explanation": "According to the tabular specification, CompDose is calculated using $\\text{round}((r_2 - r_1)/4)$ specifically when the sugar level is increasing and the rate of increase is stable or increasing [acc50e4530db:p39].",
+    "distractor_rationales": [
+     "When the sugar level is stable, CompDose is set to 0 [acc50e4530db:p39].",
+     "When the sugar level is falling, CompDose is set to 0 rather than being computed [acc50e4530db:p39].",
+     "When the sugar level is increasing at a decreasing rate, CompDose is set to 0 [acc50e4530db:p39]."
+    ],
+    "citations": [
+     "acc50e4530db:p39"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "acc50e4530db:p36",
+    "acc50e4530db:p37",
+    "acc50e4530db:p38",
+    "acc50e4530db:p39",
+    "acc50e4530db:p40",
+    "acc50e4530db:p41",
+    "acc50e4530db:p42",
+    "acc50e4530db:p43",
+    "acc50e4530db:p44",
+    "acc50e4530db:p45",
+    "acc50e4530db:p46"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "Which component of a scenario describes the system's situation after the interaction concludes?",
+    "options": [
+     "The starting situation description",
+     "The final state description",
+     "The normal flow of events",
+     "The concurrent activities information"
+    ],
+    "answer_index": 1,
+    "bloom_level": "remember",
+    "difficulty": "easy",
+    "explanation": "A scenario should include a description of the state when the scenario finishes [acc50e4530db:p42].",
+    "distractor_rationales": [
+     "The starting situation describes the initial conditions rather than the final state [acc50e4530db:p42].",
+     "The normal flow of events outlines how the interaction proceeds, not the ending state [acc50e4530db:p42].",
+     "Concurrent activities provide information about other parallel tasks, not the completion state [acc50e4530db:p42]."
+    ],
+    "citations": [
+     "acc50e4530db:p42"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "acc50e4530db:p36",
+    "acc50e4530db:p37",
+    "acc50e4530db:p38",
+    "acc50e4530db:p39",
+    "acc50e4530db:p40",
+    "acc50e4530db:p41",
+    "acc50e4530db:p42",
+    "acc50e4530db:p43",
+    "acc50e4530db:p44",
+    "acc50e4530db:p45",
+    "acc50e4530db:p46"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  }
+ ],
+ "parts": [
+  {
+   "slides": [
+    "acc50e4530db:p3",
+    "acc50e4530db:p4",
+    "acc50e4530db:p5",
+    "acc50e4530db:p6",
+    "acc50e4530db:p7",
+    "acc50e4530db:p8",
+    "acc50e4530db:p9",
+    "acc50e4530db:p10",
+    "acc50e4530db:p11",
+    "acc50e4530db:p12",
+    "acc50e4530db:p13",
+    "acc50e4530db:p14",
+    "acc50e4530db:p15",
+    "acc50e4530db:p16",
+    "acc50e4530db:p17",
+    "acc50e4530db:p18"
+   ],
+   "requested": 4,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 4.4107733000000735,
+    "usage": {
+     "promptTokenCount": 5261,
+     "candidatesTokenCount": 1495,
+     "totalTokenCount": 6756,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 5261
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": true
+   },
+   "notes": "All four questions have been successfully generated based strictly on the provided lecture evidence covering requirements engineering, abstraction, types of requirements, and non-functional requirements."
+  },
+  {
+   "slides": [
+    "acc50e4530db:p19",
+    "acc50e4530db:p20",
+    "acc50e4530db:p21",
+    "acc50e4530db:p22",
+    "acc50e4530db:p23",
+    "acc50e4530db:p25",
+    "acc50e4530db:p26",
+    "acc50e4530db:p27"
+   ],
+   "requested": 1,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 2.1350767000003543,
+    "usage": {
+     "promptTokenCount": 3378,
+     "candidatesTokenCount": 324,
+     "totalTokenCount": 3702,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 3378
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": true
+   },
+   "notes": "Generated one high-quality multiple-choice question testing the metrics for non-functional requirements from the provided lecture slides."
+  },
+  {
+   "slides": [
+    "acc50e4530db:p28",
+    "acc50e4530db:p29",
+    "acc50e4530db:p30",
+    "acc50e4530db:p31",
+    "acc50e4530db:p32",
+    "acc50e4530db:p33",
+    "acc50e4530db:p34",
+    "acc50e4530db:p35"
+   ],
+   "requested": 1,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 2.334092499999315,
+    "usage": {
+     "promptTokenCount": 5082,
+     "candidatesTokenCount": 326,
+     "totalTokenCount": 5408,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 5082
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": true
+   },
+   "notes": "Generated 1 question successfully based on the provided lecture evidence regarding the structure of a requirements document."
+  },
+  {
+   "slides": [
+    "acc50e4530db:p36",
+    "acc50e4530db:p37",
+    "acc50e4530db:p38",
+    "acc50e4530db:p39",
+    "acc50e4530db:p40",
+    "acc50e4530db:p41",
+    "acc50e4530db:p42",
+    "acc50e4530db:p43",
+    "acc50e4530db:p44",
+    "acc50e4530db:p45",
+    "acc50e4530db:p46"
+   ],
+   "requested": 2,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 2.5885038999986136,
+    "usage": {
+     "promptTokenCount": 4869,
+     "candidatesTokenCount": 670,
+     "totalTokenCount": 5539,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 4869
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": true
+   },
+   "notes": "The questions cover the tabular specifications of the insulin pump and the components of requirements scenarios."
+  }
+ ]
+}

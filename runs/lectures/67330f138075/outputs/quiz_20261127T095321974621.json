@@ -1,0 +1,615 @@
+{
+ "quiz_id": "65dafa99cca1",
+ "feature": "quiz",
+ "version": "A",
+ "model": "gemini-3.5-flash-lite",
+ "topic": null,
+ "requested": 8,
+ "questions": [
+  {
+   "stem": "Which AWS service category includes Amazon RDS and DynamoDB to offer managed database solutions?",
+   "options": [
+    "AWS Storage Services",
+    "AWS Compute Services",
+    "AWS Global Infrastructure",
+    "AWS Database Services"
+   ],
+   "answer_index": 3,
+   "bloom_level": "remember",
+   "difficulty": "easy",
+   "explanation": "Amazon RDS and DynamoDB are part of the managed database solutions offered under AWS Database Services [67330f138075:p6].",
+   "distractor_rationales": [
+    "Incorrect because storage services include Amazon S3, EBS, EFS, and AWS Backup [67330f138075:p5].",
+    "Incorrect because compute services include Amazon EC2 and AWS Lambda, not databases [67330f138075:p4].",
+    "Incorrect because global infrastructure refers to regions and availability zones rather than database solutions [67330f138075:p3]."
+   ],
+   "citations": [
+    "67330f138075:p6"
+   ]
+  },
+  {
+   "stem": "Which Amazon EC2 instance type category is most appropriate for workloads requiring high performance from processors, such as high-performance computing?",
+   "options": [
+    "Compute Optimized",
+    "Memory Optimized",
+    "General Purpose",
+    "Storage Optimized"
+   ],
+   "answer_index": 0,
+   "bloom_level": "understand",
+   "difficulty": "medium",
+   "explanation": "Compute Optimized instances, such as c5, are designed for workloads that benefit from high-performance processors [67330f138075:p9].",
+   "distractor_rationales": [
+    "Incorrect because Memory Optimized instances (such as r5) are designed for workloads that process large datasets in memory [67330f138075:p9].",
+    "Incorrect because General Purpose instances provide a balance of resources like t3 and m5 rather than specialized compute optimization [67330f138075:p9].",
+    "Incorrect because Storage Optimized instances (such as i3) are designed for high, sequential read and write access to large datasets on local storage [67330f138075:p9]."
+   ],
+   "citations": [
+    "67330f138075:p9"
+   ]
+  },
+  {
+   "stem": "Which AWS storage service is specifically designed to provide block storage volumes for Amazon EC2 instances?",
+   "options": [
+    "Amazon S3",
+    "Amazon EFS",
+    "Amazon EBS",
+    "Amazon Glacier"
+   ],
+   "answer_index": 2,
+   "bloom_level": "understand",
+   "difficulty": "easy",
+   "explanation": "Amazon EBS (Elastic Block Store) provides block storage for EC2, offering persistent storage volumes suitable for databases and applications requiring frequent updates [67330f138075:p15].",
+   "distractor_rationales": [
+    "Amazon S3 is an object storage service ideal for backups, data lakes, and static website hosting rather than block storage for EC2 [67330f138075:p14].",
+    "Amazon EFS provides a scalable, fully managed NFS file system for shared access across multiple instances rather than block storage [67330f138075:p16].",
+    "Amazon Glacier is intended for low-cost archival storage and long-term backups with retrieval times ranging from minutes to hours [67330f138075:p17]."
+   ],
+   "citations": [
+    "67330f138075:p15"
+   ]
+  },
+  {
+   "stem": "What is the primary function of Elastic Load Balancing (ELB) in an AWS architecture?",
+   "options": [
+    "To provide pre-configured templates containing operating systems and applications",
+    "To offer low-cost long-term data archiving with delayed retrieval",
+    "To host static websites and large data lakes",
+    "To distribute incoming traffic across multiple EC2 instances"
+   ],
+   "answer_index": 3,
+   "bloom_level": "understand",
+   "difficulty": "easy",
+   "explanation": "Elastic Load Balancing distributes incoming traffic across multiple EC2 instances, which improves fault tolerance and availability [67330f138075:p13].",
+   "distractor_rationales": [
+    "Providing pre-configured templates for EC2 instances describes Amazon Machine Images (AMIs) [67330f138075:p12].",
+    "Offering low-cost long-term data archiving describes Amazon Glacier [67330f138075:p17].",
+    "Hosting static websites and data lakes is a common use case for Amazon S3, not a load balancer [67330f138075:p14]."
+   ],
+   "citations": [
+    "67330f138075:p13"
+   ]
+  },
+  {
+   "stem": "Which AWS storage option is best suited for archival data storage?",
+   "options": [
+    "EBS",
+    "EFS",
+    "Glacier",
+    "S3"
+   ],
+   "answer_index": 2,
+   "bloom_level": "remember",
+   "difficulty": "easy",
+   "explanation": "Glacier is specifically designed for archival storage [67330f138075:p18].",
+   "distractor_rationales": [
+    "EBS is designed for persistent, fast access block storage [67330f138075:p18].",
+    "EFS is used for shared file storage rather than archival storage [67330f138075:p18].",
+    "S3 is used for general purpose object storage rather than archival storage [67330f138075:p18]."
+   ],
+   "citations": [
+    "67330f138075:p18"
+   ]
+  },
+  {
+   "stem": "Which AWS Auto Scaling type forecasts future traffic and scales capacity in advance?",
+   "options": [
+    "Scheduled Scaling",
+    "Predictive Scaling",
+    "Automatic Scaling",
+    "Dynamic Scaling"
+   ],
+   "answer_index": 1,
+   "bloom_level": "understand",
+   "difficulty": "medium",
+   "explanation": "Predictive scaling forecasts future traffic and scales in advance [67330f138075:p24].",
+   "distractor_rationales": [
+    "Scheduled scaling scales based on a predefined schedule instead of forecasting traffic [67330f138075:p24].",
+    "Automatic scaling is a general term rather than the specific type defined for forecasting traffic [67330f138075:p24].",
+    "Dynamic scaling responds to demand changes automatically rather than forecasting future traffic [67330f138075:p24]."
+   ],
+   "citations": [
+    "67330f138075:p24"
+   ]
+  },
+  {
+   "stem": "Which component of Amazon CloudWatch allows users to set thresholds on metrics and trigger automated actions such as Auto Scaling?",
+   "options": [
+    "CloudWatch Alarms",
+    "CloudWatch Dashboards",
+    "CloudWatch Logs",
+    "CloudWatch Metrics"
+   ],
+   "answer_index": 0,
+   "bloom_level": "remember",
+   "difficulty": "easy",
+   "explanation": "CloudWatch Alarms are used to set thresholds on metrics, trigger notifications or actions (such as Auto Scaling), and integrate with Amazon SNS for alerts [67330f138075:p33].",
+   "distractor_rationales": [
+    "CloudWatch Dashboards are used to create customized views and visualize health rather than executing threshold-based triggers [67330f138075:p34].",
+    "CloudWatch Logs are used for collecting, monitoring, and storing log files rather than setting thresholds to trigger scaling actions [67330f138075:p32].",
+    "CloudWatch Metrics provide standard and custom measurements of resource utilization but do not themselves trigger actions when thresholds are crossed [67330f138075:p31]."
+   ],
+   "citations": [
+    "67330f138075:p33"
+   ]
+  },
+  {
+   "stem": "What is the primary function of CloudWatch Logs Insights when used with CloudWatch Logs?",
+   "options": [
+    "Triggering alerts via SNS",
+    "Querying log files",
+    "Visualizing infrastructure health",
+    "Collecting custom metrics"
+   ],
+   "answer_index": 1,
+   "bloom_level": "understand",
+   "difficulty": "medium",
+   "explanation": "CloudWatch Logs can be used with CloudWatch Logs Insights for querying log data [67330f138075:p32].",
+   "distractor_rationales": [
+    "Triggering alerts via SNS is handled by CloudWatch Alarms rather than Logs Insights [67330f138075:p33].",
+    "Visualizing application and infrastructure health is the function of CloudWatch Dashboards [67330f138075:p34].",
+    "Collecting metrics is handled by CloudWatch Metrics rather than the logging query service [67330f138075:p31]."
+   ],
+   "citations": [
+    "67330f138075:p32"
+   ]
+  }
+ ],
+ "item_status": [
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked"
+ ],
+ "withheld": [],
+ "items": [
+  {
+   "question": {
+    "stem": "Which AWS service category includes Amazon RDS and DynamoDB to offer managed database solutions?",
+    "options": [
+     "AWS Storage Services",
+     "AWS Compute Services",
+     "AWS Global Infrastructure",
+     "AWS Database Services"
+    ],
+    "answer_index": 3,
+    "bloom_level": "remember",
+    "difficulty": "easy",
+    "explanation": "Amazon RDS and DynamoDB are part of the managed database solutions offered under AWS Database Services [67330f138075:p6].",
+    "distractor_rationales": [
+     "Incorrect because storage services include Amazon S3, EBS, EFS, and AWS Backup [67330f138075:p5].",
+     "Incorrect because compute services include Amazon EC2 and AWS Lambda, not databases [67330f138075:p4].",
+     "Incorrect because global infrastructure refers to regions and availability zones rather than database solutions [67330f138075:p3]."
+    ],
+    "citations": [
+     "67330f138075:p6"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "67330f138075:p2",
+    "67330f138075:p3",
+    "67330f138075:p4",
+    "67330f138075:p5",
+    "67330f138075:p6",
+    "67330f138075:p7",
+    "67330f138075:p8",
+    "67330f138075:p9"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "Which Amazon EC2 instance type category is most appropriate for workloads requiring high performance from processors, such as high-performance computing?",
+    "options": [
+     "Compute Optimized",
+     "Memory Optimized",
+     "General Purpose",
+     "Storage Optimized"
+    ],
+    "answer_index": 0,
+    "bloom_level": "understand",
+    "difficulty": "medium",
+    "explanation": "Compute Optimized instances, such as c5, are designed for workloads that benefit from high-performance processors [67330f138075:p9].",
+    "distractor_rationales": [
+     "Incorrect because Memory Optimized instances (such as r5) are designed for workloads that process large datasets in memory [67330f138075:p9].",
+     "Incorrect because General Purpose instances provide a balance of resources like t3 and m5 rather than specialized compute optimization [67330f138075:p9].",
+     "Incorrect because Storage Optimized instances (such as i3) are designed for high, sequential read and write access to large datasets on local storage [67330f138075:p9]."
+    ],
+    "citations": [
+     "67330f138075:p9"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "67330f138075:p2",
+    "67330f138075:p3",
+    "67330f138075:p4",
+    "67330f138075:p5",
+    "67330f138075:p6",
+    "67330f138075:p7",
+    "67330f138075:p8",
+    "67330f138075:p9"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "Which AWS storage service is specifically designed to provide block storage volumes for Amazon EC2 instances?",
+    "options": [
+     "Amazon S3",
+     "Amazon EFS",
+     "Amazon EBS",
+     "Amazon Glacier"
+    ],
+    "answer_index": 2,
+    "bloom_level": "understand",
+    "difficulty": "easy",
+    "explanation": "Amazon EBS (Elastic Block Store) provides block storage for EC2, offering persistent storage volumes suitable for databases and applications requiring frequent updates [67330f138075:p15].",
+    "distractor_rationales": [
+     "Amazon S3 is an object storage service ideal for backups, data lakes, and static website hosting rather than block storage for EC2 [67330f138075:p14].",
+     "Amazon EFS provides a scalable, fully managed NFS file system for shared access across multiple instances rather than block storage [67330f138075:p16].",
+     "Amazon Glacier is intended for low-cost archival storage and long-term backups with retrieval times ranging from minutes to hours [67330f138075:p17]."
+    ],
+    "citations": [
+     "67330f138075:p15"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "67330f138075:p10",
+    "67330f138075:p11",
+    "67330f138075:p12",
+    "67330f138075:p13",
+    "67330f138075:p14",
+    "67330f138075:p15",
+    "67330f138075:p16",
+    "67330f138075:p17"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "What is the primary function of Elastic Load Balancing (ELB) in an AWS architecture?",
+    "options": [
+     "To provide pre-configured templates containing operating systems and applications",
+     "To offer low-cost long-term data archiving with delayed retrieval",
+     "To host static websites and large data lakes",
+     "To distribute incoming traffic across multiple EC2 instances"
+    ],
+    "answer_index": 3,
+    "bloom_level": "understand",
+    "difficulty": "easy",
+    "explanation": "Elastic Load Balancing distributes incoming traffic across multiple EC2 instances, which improves fault tolerance and availability [67330f138075:p13].",
+    "distractor_rationales": [
+     "Providing pre-configured templates for EC2 instances describes Amazon Machine Images (AMIs) [67330f138075:p12].",
+     "Offering low-cost long-term data archiving describes Amazon Glacier [67330f138075:p17].",
+     "Hosting static websites and data lakes is a common use case for Amazon S3, not a load balancer [67330f138075:p14]."
+    ],
+    "citations": [
+     "67330f138075:p13"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "67330f138075:p10",
+    "67330f138075:p11",
+    "67330f138075:p12",
+    "67330f138075:p13",
+    "67330f138075:p14",
+    "67330f138075:p15",
+    "67330f138075:p16",
+    "67330f138075:p17"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "Which AWS storage option is best suited for archival data storage?",
+    "options": [
+     "EBS",
+     "EFS",
+     "Glacier",
+     "S3"
+    ],
+    "answer_index": 2,
+    "bloom_level": "remember",
+    "difficulty": "easy",
+    "explanation": "Glacier is specifically designed for archival storage [67330f138075:p18].",
+    "distractor_rationales": [
+     "EBS is designed for persistent, fast access block storage [67330f138075:p18].",
+     "EFS is used for shared file storage rather than archival storage [67330f138075:p18].",
+     "S3 is used for general purpose object storage rather than archival storage [67330f138075:p18]."
+    ],
+    "citations": [
+     "67330f138075:p18"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "67330f138075:p18",
+    "67330f138075:p20",
+    "67330f138075:p21",
+    "67330f138075:p22",
+    "67330f138075:p23",
+    "67330f138075:p24",
+    "67330f138075:p25",
+    "67330f138075:p26"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "Which AWS Auto Scaling type forecasts future traffic and scales capacity in advance?",
+    "options": [
+     "Scheduled Scaling",
+     "Predictive Scaling",
+     "Automatic Scaling",
+     "Dynamic Scaling"
+    ],
+    "answer_index": 1,
+    "bloom_level": "understand",
+    "difficulty": "medium",
+    "explanation": "Predictive scaling forecasts future traffic and scales in advance [67330f138075:p24].",
+    "distractor_rationales": [
+     "Scheduled scaling scales based on a predefined schedule instead of forecasting traffic [67330f138075:p24].",
+     "Automatic scaling is a general term rather than the specific type defined for forecasting traffic [67330f138075:p24].",
+     "Dynamic scaling responds to demand changes automatically rather than forecasting future traffic [67330f138075:p24]."
+    ],
+    "citations": [
+     "67330f138075:p24"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "67330f138075:p18",
+    "67330f138075:p20",
+    "67330f138075:p21",
+    "67330f138075:p22",
+    "67330f138075:p23",
+    "67330f138075:p24",
+    "67330f138075:p25",
+    "67330f138075:p26"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "Which component of Amazon CloudWatch allows users to set thresholds on metrics and trigger automated actions such as Auto Scaling?",
+    "options": [
+     "CloudWatch Alarms",
+     "CloudWatch Dashboards",
+     "CloudWatch Logs",
+     "CloudWatch Metrics"
+    ],
+    "answer_index": 0,
+    "bloom_level": "remember",
+    "difficulty": "easy",
+    "explanation": "CloudWatch Alarms are used to set thresholds on metrics, trigger notifications or actions (such as Auto Scaling), and integrate with Amazon SNS for alerts [67330f138075:p33].",
+    "distractor_rationales": [
+     "CloudWatch Dashboards are used to create customized views and visualize health rather than executing threshold-based triggers [67330f138075:p34].",
+     "CloudWatch Logs are used for collecting, monitoring, and storing log files rather than setting thresholds to trigger scaling actions [67330f138075:p32].",
+     "CloudWatch Metrics provide standard and custom measurements of resource utilization but do not themselves trigger actions when thresholds are crossed [67330f138075:p31]."
+    ],
+    "citations": [
+     "67330f138075:p33"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "67330f138075:p27",
+    "67330f138075:p28",
+    "67330f138075:p29",
+    "67330f138075:p30",
+    "67330f138075:p31",
+    "67330f138075:p32",
+    "67330f138075:p33",
+    "67330f138075:p34",
+    "67330f138075:p35",
+    "67330f138075:p36"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "What is the primary function of CloudWatch Logs Insights when used with CloudWatch Logs?",
+    "options": [
+     "Triggering alerts via SNS",
+     "Querying log files",
+     "Visualizing infrastructure health",
+     "Collecting custom metrics"
+    ],
+    "answer_index": 1,
+    "bloom_level": "understand",
+    "difficulty": "medium",
+    "explanation": "CloudWatch Logs can be used with CloudWatch Logs Insights for querying log data [67330f138075:p32].",
+    "distractor_rationales": [
+     "Triggering alerts via SNS is handled by CloudWatch Alarms rather than Logs Insights [67330f138075:p33].",
+     "Visualizing application and infrastructure health is the function of CloudWatch Dashboards [67330f138075:p34].",
+     "Collecting metrics is handled by CloudWatch Metrics rather than the logging query service [67330f138075:p31]."
+    ],
+    "citations": [
+     "67330f138075:p32"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "67330f138075:p27",
+    "67330f138075:p28",
+    "67330f138075:p29",
+    "67330f138075:p30",
+    "67330f138075:p31",
+    "67330f138075:p32",
+    "67330f138075:p33",
+    "67330f138075:p34",
+    "67330f138075:p35",
+    "67330f138075:p36"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  }
+ ],
+ "parts": [
+  {
+   "slides": [
+    "67330f138075:p2",
+    "67330f138075:p3",
+    "67330f138075:p4",
+    "67330f138075:p5",
+    "67330f138075:p6",
+    "67330f138075:p7",
+    "67330f138075:p8",
+    "67330f138075:p9"
+   ],
+   "requested": 2,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 2.6321078999990277,
+    "usage": {
+     "promptTokenCount": 2254,
+     "candidatesTokenCount": 633,
+     "totalTokenCount": 2887,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 2254
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": false
+   },
+   "notes": "The generated questions cover different sections of the provided AWS lecture evidence and adhere to the specified constraints."
+  },
+  {
+   "slides": [
+    "67330f138075:p10",
+    "67330f138075:p11",
+    "67330f138075:p12",
+    "67330f138075:p13",
+    "67330f138075:p14",
+    "67330f138075:p15",
+    "67330f138075:p16",
+    "67330f138075:p17"
+   ],
+   "requested": 2,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 34.07037279999895,
+    "usage": {
+     "promptTokenCount": 2566,
+     "candidatesTokenCount": 684,
+     "totalTokenCount": 3250,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 2566
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": false
+   },
+   "notes": "Generated two multiple-choice questions covering Amazon EBS and Elastic Load Balancing based strictly on the provided lecture evidence."
+  },
+  {
+   "slides": [
+    "67330f138075:p18",
+    "67330f138075:p20",
+    "67330f138075:p21",
+    "67330f138075:p22",
+    "67330f138075:p23",
+    "67330f138075:p24",
+    "67330f138075:p25",
+    "67330f138075:p26"
+   ],
+   "requested": 2,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 2.3257118000001356,
+    "usage": {
+     "promptTokenCount": 2470,
+     "candidatesTokenCount": 564,
+     "totalTokenCount": 3034,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 2470
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": false
+   },
+   "notes": "The questions cover storage types and scaling types based strictly on the provided lecture slides."
+  },
+  {
+   "slides": [
+    "67330f138075:p27",
+    "67330f138075:p28",
+    "67330f138075:p29",
+    "67330f138075:p30",
+    "67330f138075:p31",
+    "67330f138075:p32",
+    "67330f138075:p33",
+    "67330f138075:p34",
+    "67330f138075:p35",
+    "67330f138075:p36"
+   ],
+   "requested": 2,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 218.84182820000024,
+    "usage": {
+     "promptTokenCount": 2642,
+     "candidatesTokenCount": 650,
+     "totalTokenCount": 3292,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 2642
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": false
+   },
+   "notes": "The two generated questions cover different features of Amazon CloudWatch as presented in the lecture slides."
+  }
+ ]
+}

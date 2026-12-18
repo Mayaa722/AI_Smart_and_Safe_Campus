@@ -1,0 +1,789 @@
+{
+ "quiz_id": "cac7531014c1",
+ "feature": "quiz",
+ "version": "B",
+ "model": "gemini-3.5-flash-lite",
+ "topic": null,
+ "requested": 8,
+ "questions": [
+  {
+   "stem": "Which of the following best characterizes a multi-label text classification task?",
+   "options": [
+    "A task where many categories exist but only a single correct label can be assigned",
+    "A task where exactly two labels exist and one must be chosen",
+    "A task that operates on raw text without any human-provided category labels",
+    "A task where many labels are available and several can be correct simultaneously"
+   ],
+   "answer_index": 3,
+   "bloom_level": "understand",
+   "difficulty": "easy",
+   "explanation": "In a multi-label classification setting, there are many labels and several can be correct for a given text [c0c306ec17e9:p4].",
+   "distractor_rationales": [
+    "This describes a multi-class task where only one label is correct, not multi-label [c0c306ec17e9:p4].",
+    "This describes a binary classification task rather than a multi-label one [c0c306ec17e9:p4].",
+    "This describes an unsupervised learning setting rather than multi-label supervised classification [c0c306ec17e9:p6]."
+   ],
+   "citations": [
+    "c0c306ec17e9:p4"
+   ]
+  },
+  {
+   "stem": "A custom rule-based sentiment analyzer evaluates a phrase where a base word has a score of +4.0, which is modified by an intensifier and a subsequent negation. Following the custom rules where the intensifier multiplies the score by 1.5 and negation multiplies the score by -0.5, what is the final resulting score?",
+   "options": [
+    "-3.0",
+    "2.5",
+    "-2.0",
+    "6.0"
+   ],
+   "answer_index": 0,
+   "bloom_level": "apply",
+   "difficulty": "medium",
+   "explanation": "According to the custom rules, the intensifier multiplies the score by $1.5$ ($4.0 \\times 1.5 = 6.0$), and the negation then multiplies that intermediate result by $-0.5$ ($6.0 \\times (-0.5) = -3.0$) [c0c306ec17e9:p9].",
+   "distractor_rationales": [
+    "This arises from incorrectly adding the modifier values instead of multiplying them.",
+    "This option incorrectly treats negation as a simple additive subtraction or applies wrong precedence.",
+    "This comes from applying only the intensifier without applying the subsequent negation factor [c0c306ec17e9:p9]."
+   ],
+   "citations": [
+    "c0c306ec17e9:p9"
+   ]
+  },
+  {
+   "stem": "Why does a term like \"worst\" receive a higher TF-IDF weight than a common term like \"this\" in a document corpus?",
+   "options": [
+    "It occurs with a higher frequency in every individual document.",
+    "It contains more characters than the shorter common words.",
+    "It appears in fewer documents across the corpus.",
+    "It appears in a greater number of documents across the corpus."
+   ],
+   "answer_index": 2,
+   "bloom_level": "understand",
+   "difficulty": "medium",
+   "explanation": "TF-IDF weights down counts for common words and weights them up for rare ones [c0c306ec17e9:p17, c0c306ec17e9:p18]. Because \"worst\" appears in fewer documents than \"this\", its inverse document frequency (IDF) is higher, resulting in a higher final TF-IDF weight [c0c306ec17e9:p18].",
+   "distractor_rationales": [
+    "Rare words receive higher weights because they appear in fewer documents, not lower ones.",
+    "TF-IDF weights are determined by document and inverse document frequency, not word length.",
+    "Words that appear everywhere have a lower IDF and get weighted down, not up."
+   ],
+   "citations": [
+    "c0c306ec17e9:p17",
+    "c0c306ec17e9:p18"
+   ]
+  },
+  {
+   "stem": "What happens to the class score in an unsmoothed Naive Bayes classifier when evaluating a text containing a word that never appeared in the training data for that class?",
+   "options": [
+    "The missing word generates a negative score value.",
+    "The classification algorithm ignores the missing word entirely.",
+    "The missing word is assigned a default probability of one.",
+    "The entire probability product for that class becomes zero."
+   ],
+   "answer_index": 3,
+   "bloom_level": "apply",
+   "difficulty": "medium",
+   "explanation": "Without Laplace smoothing, if a word never appears in training data for a class, its conditional probability is zero [c0c306ec17e9:p20]. Because Naive Bayes multiplies conditional probabilities together, multiplying by zero makes the entire score zero [c0c306ec17e9:p20, c0c306ec17e9:p31].",
+   "distractor_rationales": [
+    "Unsmoothed word probabilities become zero, not one.",
+    "Naive Bayes multiplies all vocabulary terms unless smoothed, rather than dropping unseen words.",
+    "Unsmoothed zero counts turn the product into zero rather than triggering a negative score."
+   ],
+   "citations": [
+    "c0c306ec17e9:p20",
+    "c0c306ec17e9:p31"
+   ]
+  },
+  {
+   "stem": "If a sentiment classification model achieves a precision of $0.80$ and a recall of $0.50$, what is its resulting F1-score?",
+   "options": [
+    "0.40",
+    "0.80",
+    "0.62",
+    "0.65"
+   ],
+   "answer_index": 2,
+   "bloom_level": "apply",
+   "difficulty": "medium",
+   "explanation": "The F1-score is the harmonic mean of precision and recall [c0c306ec17e9:p24]. Calculating this yields $2 \\times 0.80 \\times 0.50 / (0.80 + 0.50) = 0.80 / 1.30 \\approx 0.62$ [c0c306ec17e9:p30, c0c306ec17e9:p31].",
+   "distractor_rationales": [
+    "0.40 is incorrect because it represents the simple product of precision and recall without the harmonic mean formula.",
+    "0.80 incorrectly mirrors the precision value instead of computing the harmonic mean.",
+    "0.65 is incorrect because it is the arithmetic mean rather than the harmonic mean [c0c306ec17e9:p31]."
+   ],
+   "citations": [
+    "c0c306ec17e9:p24",
+    "c0c306ec17e9:p30",
+    "c0c306ec17e9:p31"
+   ]
+  },
+  {
+   "stem": "What is the primary function of max pooling when applied after convolution in a text classification model?",
+   "options": [
+    "It calculates the average score of all extracted n-grams across the text.",
+    "It preserves each filter's strongest n-gram response regardless of its position.",
+    "It transforms discrete token strings into integer sequence IDs.",
+    "It pads every input sentence to a uniform length of ten tokens."
+   ],
+   "answer_index": 1,
+   "bloom_level": "understand",
+   "difficulty": "easy",
+   "explanation": "Max pooling aggregates matches by keeping the strongest match per filter so that the model captures important patterns regardless of where they appear in the text [c0c306ec17e9:p36, c0c306ec17e9:p38].",
+   "distractor_rationales": [
+    "Averaging scores describes mean pooling rather than max pooling [c0c306ec17e9:p38].",
+    "Integer IDs are generated beforehand by the tokenizer, not by max pooling [c0c306ec17e9:p41].",
+    "Padding is performed before the model processes sequences, not by the pooling layer [c0c306ec17e9:p41]."
+   ],
+   "citations": [
+    "c0c306ec17e9:p36",
+    "c0c306ec17e9:p38",
+    "c0c306ec17e9:p41"
+   ]
+  },
+  {
+   "stem": "During the operation of an LSTM cell, which component controls the proportion of previous memory that is retained or erased?",
+   "options": [
+    "The forget gate",
+    "The output gate",
+    "The input gate",
+    "The candidate state"
+   ],
+   "answer_index": 0,
+   "bloom_level": "apply",
+   "difficulty": "medium",
+   "explanation": "The forget gate determines how much of the old memory to keep, where values near 1 keep the memory and values near 0 erase it [c0c306ec17e9:p40].",
+   "distractor_rationales": [
+    "The output gate decides how much of the cell memory is shown as the new hidden state [c0c306ec17e9:p40].",
+    "The input gate controls how much of the new candidate information to write into memory [c0c306ec17e9:p40].",
+    "The candidate state provides new feature values rather than regulating memory retention [c0c306ec17e9:p40]."
+   ],
+   "citations": [
+    "c0c306ec17e9:p40"
+   ]
+  },
+  {
+   "stem": "When initializing a sequence classification model using a pre-trained transformer, what modification does setting the number of labels parameter introduce?",
+   "options": [
+    "It inserts additional transformer encoder layers into the architecture.",
+    "It adds a task-specific classification head with corresponding output classes.",
+    "It forces the system to mask a specified number of words per sequence.",
+    "It configures a second independent tokenizer to process the inputs."
+   ],
+   "answer_index": 1,
+   "bloom_level": "understand",
+   "difficulty": "easy",
+   "explanation": "Setting the label parameter adds a classification head on top of the pre-trained architecture, such as a 2-class classification layer [c0c306ec17e9:p44].",
+   "distractor_rationales": [
+    "The parameter adds a classification head, not extra encoder layers [c0c306ec17e9:p44].",
+    "Masked words are used during pre-training objectives like MLM rather than task classification configuration [c0c306ec17e9:p42].",
+    "A single tokenizer is typically used to maintain the pre-training vocabulary consistency [c0c306ec17e9:p44]."
+   ],
+   "citations": [
+    "c0c306ec17e9:p42",
+    "c0c306ec17e9:p44"
+   ]
+  }
+ ],
+ "item_status": [
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked"
+ ],
+ "withheld": [],
+ "items": [
+  {
+   "question": {
+    "stem": "Which of the following best characterizes a multi-label text classification task?",
+    "options": [
+     "A task where many categories exist but only a single correct label can be assigned",
+     "A task where exactly two labels exist and one must be chosen",
+     "A task that operates on raw text without any human-provided category labels",
+     "A task where many labels are available and several can be correct simultaneously"
+    ],
+    "answer_index": 3,
+    "bloom_level": "understand",
+    "difficulty": "easy",
+    "explanation": "In a multi-label classification setting, there are many labels and several can be correct for a given text [c0c306ec17e9:p4].",
+    "distractor_rationales": [
+     "This describes a multi-class task where only one label is correct, not multi-label [c0c306ec17e9:p4].",
+     "This describes a binary classification task rather than a multi-label one [c0c306ec17e9:p4].",
+     "This describes an unsupervised learning setting rather than multi-label supervised classification [c0c306ec17e9:p6]."
+    ],
+    "citations": [
+     "c0c306ec17e9:p4"
+    ]
+   },
+   "blueprint_item": {
+    "concept": "Classification task types",
+    "slide_ids": [
+     "c0c306ec17e9:p4"
+    ],
+    "bloom_level": "understand",
+    "key_fact_quote": "Multi-label: many labels, several can be correct",
+    "misconceptions": [
+     "Thinking multi-label means multiple classes where only one is correct",
+     "Believing multi-label restricts texts to exactly two categories",
+     "Confusing multi-label tasks with unsupervised clustering"
+    ]
+   },
+   "group_slides": [
+    "c0c306ec17e9:p2",
+    "c0c306ec17e9:p3",
+    "c0c306ec17e9:p4",
+    "c0c306ec17e9:p5",
+    "c0c306ec17e9:p6"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "A custom rule-based sentiment analyzer evaluates a phrase where a base word has a score of +4.0, which is modified by an intensifier and a subsequent negation. Following the custom rules where the intensifier multiplies the score by 1.5 and negation multiplies the score by -0.5, what is the final resulting score?",
+    "options": [
+     "-3.0",
+     "2.5",
+     "-2.0",
+     "6.0"
+    ],
+    "answer_index": 0,
+    "bloom_level": "apply",
+    "difficulty": "medium",
+    "explanation": "According to the custom rules, the intensifier multiplies the score by $1.5$ ($4.0 \\times 1.5 = 6.0$), and the negation then multiplies that intermediate result by $-0.5$ ($6.0 \\times (-0.5) = -3.0$) [c0c306ec17e9:p9].",
+    "distractor_rationales": [
+     "This arises from incorrectly adding the modifier values instead of multiplying them.",
+     "This option incorrectly treats negation as a simple additive subtraction or applies wrong precedence.",
+     "This comes from applying only the intensifier without applying the subsequent negation factor [c0c306ec17e9:p9]."
+    ],
+    "citations": [
+     "c0c306ec17e9:p9"
+    ]
+   },
+   "blueprint_item": {
+    "concept": "Rule-based modifier and negation scoring",
+    "slide_ids": [
+     "c0c306ec17e9:p9"
+    ],
+    "bloom_level": "apply",
+    "key_fact_quote": "intensifier \"very\" × 1.5 · negation \"not\" × (−0.5) · sum > 0 → Positive",
+    "misconceptions": [
+     "Confusing negation as an additive subtraction rather than a multiplicative factor",
+     "Applying the negation factor before scaling by the intensifier",
+     "Treating intensifiers as additive constants rather than multipliers"
+    ]
+   },
+   "group_slides": [
+    "c0c306ec17e9:p8",
+    "c0c306ec17e9:p9",
+    "c0c306ec17e9:p10",
+    "c0c306ec17e9:p11",
+    "c0c306ec17e9:p12",
+    "c0c306ec17e9:p13",
+    "c0c306ec17e9:p14"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "Why does a term like \"worst\" receive a higher TF-IDF weight than a common term like \"this\" in a document corpus?",
+    "options": [
+     "It occurs with a higher frequency in every individual document.",
+     "It contains more characters than the shorter common words.",
+     "It appears in fewer documents across the corpus.",
+     "It appears in a greater number of documents across the corpus."
+    ],
+    "answer_index": 2,
+    "bloom_level": "understand",
+    "difficulty": "medium",
+    "explanation": "TF-IDF weights down counts for common words and weights them up for rare ones [c0c306ec17e9:p17, c0c306ec17e9:p18]. Because \"worst\" appears in fewer documents than \"this\", its inverse document frequency (IDF) is higher, resulting in a higher final TF-IDF weight [c0c306ec17e9:p18].",
+    "distractor_rationales": [
+     "Rare words receive higher weights because they appear in fewer documents, not lower ones.",
+     "TF-IDF weights are determined by document and inverse document frequency, not word length.",
+     "Words that appear everywhere have a lower IDF and get weighted down, not up."
+    ],
+    "citations": [
+     "c0c306ec17e9:p17",
+     "c0c306ec17e9:p18"
+    ]
+   },
+   "blueprint_item": {
+    "concept": "TF-IDF Weighting Principle",
+    "slide_ids": [
+     "c0c306ec17e9:p17",
+     "c0c306ec17e9:p18",
+     "c0c306ec17e9:p30"
+    ],
+    "bloom_level": "understand",
+    "key_fact_quote": "counts weighted down for common words, up for rare ones",
+    "misconceptions": [
+     "Rare words receive lower weights because they appear less frequently in the corpus.",
+     "TF-IDF weights are determined solely by the length of the word in characters.",
+     "Words that appear in every document receive the highest TF-IDF weight."
+    ]
+   },
+   "group_slides": [
+    "c0c306ec17e9:p16",
+    "c0c306ec17e9:p17",
+    "c0c306ec17e9:p18",
+    "c0c306ec17e9:p19",
+    "c0c306ec17e9:p20",
+    "c0c306ec17e9:p21",
+    "c0c306ec17e9:p22",
+    "c0c306ec17e9:p23",
+    "c0c306ec17e9:p24",
+    "c0c306ec17e9:p25",
+    "c0c306ec17e9:p26",
+    "c0c306ec17e9:p27",
+    "c0c306ec17e9:p28",
+    "c0c306ec17e9:p29",
+    "c0c306ec17e9:p30",
+    "c0c306ec17e9:p31"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "What happens to the class score in an unsmoothed Naive Bayes classifier when evaluating a text containing a word that never appeared in the training data for that class?",
+    "options": [
+     "The missing word generates a negative score value.",
+     "The classification algorithm ignores the missing word entirely.",
+     "The missing word is assigned a default probability of one.",
+     "The entire probability product for that class becomes zero."
+    ],
+    "answer_index": 3,
+    "bloom_level": "apply",
+    "difficulty": "medium",
+    "explanation": "Without Laplace smoothing, if a word never appears in training data for a class, its conditional probability is zero [c0c306ec17e9:p20]. Because Naive Bayes multiplies conditional probabilities together, multiplying by zero makes the entire score zero [c0c306ec17e9:p20, c0c306ec17e9:p31].",
+    "distractor_rationales": [
+     "Unsmoothed word probabilities become zero, not one.",
+     "Naive Bayes multiplies all vocabulary terms unless smoothed, rather than dropping unseen words.",
+     "Unsmoothed zero counts turn the product into zero rather than triggering a negative score."
+    ],
+    "citations": [
+     "c0c306ec17e9:p20",
+     "c0c306ec17e9:p31"
+    ]
+   },
+   "blueprint_item": {
+    "concept": "Naive Bayes Zero Probability Issue",
+    "slide_ids": [
+     "c0c306ec17e9:p19",
+     "c0c306ec17e9:p20",
+     "c0c306ec17e9:p30"
+    ],
+    "bloom_level": "apply",
+    "key_fact_quote": "δ = 1 (Laplace): an unseen word no longer makes the product 0",
+    "misconceptions": [
+     "An unseen word results in a negative score calculation rather than zero.",
+     "An unseen word is automatically ignored without affecting the overall class probability calculation.",
+     "An unseen word defaults to a probability of 1.0 during multiplication."
+    ]
+   },
+   "group_slides": [
+    "c0c306ec17e9:p16",
+    "c0c306ec17e9:p17",
+    "c0c306ec17e9:p18",
+    "c0c306ec17e9:p19",
+    "c0c306ec17e9:p20",
+    "c0c306ec17e9:p21",
+    "c0c306ec17e9:p22",
+    "c0c306ec17e9:p23",
+    "c0c306ec17e9:p24",
+    "c0c306ec17e9:p25",
+    "c0c306ec17e9:p26",
+    "c0c306ec17e9:p27",
+    "c0c306ec17e9:p28",
+    "c0c306ec17e9:p29",
+    "c0c306ec17e9:p30",
+    "c0c306ec17e9:p31"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "If a sentiment classification model achieves a precision of $0.80$ and a recall of $0.50$, what is its resulting F1-score?",
+    "options": [
+     "0.40",
+     "0.80",
+     "0.62",
+     "0.65"
+    ],
+    "answer_index": 2,
+    "bloom_level": "apply",
+    "difficulty": "medium",
+    "explanation": "The F1-score is the harmonic mean of precision and recall [c0c306ec17e9:p24]. Calculating this yields $2 \\times 0.80 \\times 0.50 / (0.80 + 0.50) = 0.80 / 1.30 \\approx 0.62$ [c0c306ec17e9:p30, c0c306ec17e9:p31].",
+    "distractor_rationales": [
+     "0.40 is incorrect because it represents the simple product of precision and recall without the harmonic mean formula.",
+     "0.80 incorrectly mirrors the precision value instead of computing the harmonic mean.",
+     "0.65 is incorrect because it is the arithmetic mean rather than the harmonic mean [c0c306ec17e9:p31]."
+    ],
+    "citations": [
+     "c0c306ec17e9:p24",
+     "c0c306ec17e9:p30",
+     "c0c306ec17e9:p31"
+    ]
+   },
+   "blueprint_item": {
+    "concept": "F1-Score Calculation",
+    "slide_ids": [
+     "c0c306ec17e9:p23",
+     "c0c306ec17e9:p24",
+     "c0c306ec17e9:p30"
+    ],
+    "bloom_level": "apply",
+    "key_fact_quote": "F1  harmonic mean of precision and recall",
+    "misconceptions": [
+     "The F1-score is calculated as the simple arithmetic mean of precision and recall.",
+     "The F1-score is calculated by subtracting recall from precision.",
+     "The F1-score represents the product of precision and recall divided by two."
+    ]
+   },
+   "group_slides": [
+    "c0c306ec17e9:p16",
+    "c0c306ec17e9:p17",
+    "c0c306ec17e9:p18",
+    "c0c306ec17e9:p19",
+    "c0c306ec17e9:p20",
+    "c0c306ec17e9:p21",
+    "c0c306ec17e9:p22",
+    "c0c306ec17e9:p23",
+    "c0c306ec17e9:p24",
+    "c0c306ec17e9:p25",
+    "c0c306ec17e9:p26",
+    "c0c306ec17e9:p27",
+    "c0c306ec17e9:p28",
+    "c0c306ec17e9:p29",
+    "c0c306ec17e9:p30",
+    "c0c306ec17e9:p31"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "What is the primary function of max pooling when applied after convolution in a text classification model?",
+    "options": [
+     "It calculates the average score of all extracted n-grams across the text.",
+     "It preserves each filter's strongest n-gram response regardless of its position.",
+     "It transforms discrete token strings into integer sequence IDs.",
+     "It pads every input sentence to a uniform length of ten tokens."
+    ],
+    "answer_index": 1,
+    "bloom_level": "understand",
+    "difficulty": "easy",
+    "explanation": "Max pooling aggregates matches by keeping the strongest match per filter so that the model captures important patterns regardless of where they appear in the text [c0c306ec17e9:p36, c0c306ec17e9:p38].",
+    "distractor_rationales": [
+     "Averaging scores describes mean pooling rather than max pooling [c0c306ec17e9:p38].",
+     "Integer IDs are generated beforehand by the tokenizer, not by max pooling [c0c306ec17e9:p41].",
+     "Padding is performed before the model processes sequences, not by the pooling layer [c0c306ec17e9:p41]."
+    ],
+    "citations": [
+     "c0c306ec17e9:p36",
+     "c0c306ec17e9:p38",
+     "c0c306ec17e9:p41"
+    ]
+   },
+   "blueprint_item": {
+    "concept": "Convolutional Neural Network Pooling Function",
+    "slide_ids": [
+     "c0c306ec17e9:p38"
+    ],
+    "bloom_level": "understand",
+    "key_fact_quote": "Max pooling  the strongest match per filter: h = [1.2, 1.4, 1.3, …, 1.1]",
+    "misconceptions": [
+     "Max pooling reduces the sentence length to a fixed number of tokens by padding.",
+     "Max pooling averages all n-gram scores across positions to produce a smooth mean vector.",
+     "Max pooling outputs integer token IDs to feed into the embedding layer."
+    ]
+   },
+   "group_slides": [
+    "c0c306ec17e9:p33",
+    "c0c306ec17e9:p34",
+    "c0c306ec17e9:p35",
+    "c0c306ec17e9:p36",
+    "c0c306ec17e9:p37",
+    "c0c306ec17e9:p38",
+    "c0c306ec17e9:p39",
+    "c0c306ec17e9:p40",
+    "c0c306ec17e9:p41",
+    "c0c306ec17e9:p42",
+    "c0c306ec17e9:p43",
+    "c0c306ec17e9:p44",
+    "c0c306ec17e9:p45",
+    "c0c306ec17e9:p46",
+    "c0c306ec17e9:p47",
+    "c0c306ec17e9:p48",
+    "c0c306ec17e9:p49",
+    "c0c306ec17e9:p50"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "During the operation of an LSTM cell, which component controls the proportion of previous memory that is retained or erased?",
+    "options": [
+     "The forget gate",
+     "The output gate",
+     "The input gate",
+     "The candidate state"
+    ],
+    "answer_index": 0,
+    "bloom_level": "apply",
+    "difficulty": "medium",
+    "explanation": "The forget gate determines how much of the old memory to keep, where values near 1 keep the memory and values near 0 erase it [c0c306ec17e9:p40].",
+    "distractor_rationales": [
+     "The output gate decides how much of the cell memory is shown as the new hidden state [c0c306ec17e9:p40].",
+     "The input gate controls how much of the new candidate information to write into memory [c0c306ec17e9:p40].",
+     "The candidate state provides new feature values rather than regulating memory retention [c0c306ec17e9:p40]."
+    ],
+    "citations": [
+     "c0c306ec17e9:p40"
+    ]
+   },
+   "blueprint_item": {
+    "concept": "LSTM Gate Mechanism",
+    "slide_ids": [
+     "c0c306ec17e9:p40"
+    ],
+    "bloom_level": "apply",
+    "key_fact_quote": "Forget gate  how much old memory to keep (0 = erase, 1 = keep)",
+    "misconceptions": [
+     "The input gate determines how much of the old memory should be forgotten or erased.",
+     "The output gate decides how much of the new candidate features to write into the cell state.",
+     "The forget gate scales the final hidden state to control the activation function."
+    ]
+   },
+   "group_slides": [
+    "c0c306ec17e9:p33",
+    "c0c306ec17e9:p34",
+    "c0c306ec17e9:p35",
+    "c0c306ec17e9:p36",
+    "c0c306ec17e9:p37",
+    "c0c306ec17e9:p38",
+    "c0c306ec17e9:p39",
+    "c0c306ec17e9:p40",
+    "c0c306ec17e9:p41",
+    "c0c306ec17e9:p42",
+    "c0c306ec17e9:p43",
+    "c0c306ec17e9:p44",
+    "c0c306ec17e9:p45",
+    "c0c306ec17e9:p46",
+    "c0c306ec17e9:p47",
+    "c0c306ec17e9:p48",
+    "c0c306ec17e9:p49",
+    "c0c306ec17e9:p50"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "When initializing a sequence classification model using a pre-trained transformer, what modification does setting the number of labels parameter introduce?",
+    "options": [
+     "It inserts additional transformer encoder layers into the architecture.",
+     "It adds a task-specific classification head with corresponding output classes.",
+     "It forces the system to mask a specified number of words per sequence.",
+     "It configures a second independent tokenizer to process the inputs."
+    ],
+    "answer_index": 1,
+    "bloom_level": "understand",
+    "difficulty": "easy",
+    "explanation": "Setting the label parameter adds a classification head on top of the pre-trained architecture, such as a 2-class classification layer [c0c306ec17e9:p44].",
+    "distractor_rationales": [
+     "The parameter adds a classification head, not extra encoder layers [c0c306ec17e9:p44].",
+     "Masked words are used during pre-training objectives like MLM rather than task classification configuration [c0c306ec17e9:p42].",
+     "A single tokenizer is typically used to maintain the pre-training vocabulary consistency [c0c306ec17e9:p44]."
+    ],
+    "citations": [
+     "c0c306ec17e9:p42",
+     "c0c306ec17e9:p44"
+    ]
+   },
+   "blueprint_item": {
+    "concept": "BERT Fine-tuning Parameters",
+    "slide_ids": [
+     "c0c306ec17e9:p44"
+    ],
+    "bloom_level": "understand",
+    "key_fact_quote": "num_labels=2 adds a 2-class classification head on top of BERT",
+    "misconceptions": [
+     "num_labels=2 specifies that two extra transformer encoder layers are added.",
+     "num_labels=2 requires the model to mask exactly two words per sentence during fine-tuning.",
+     "num_labels=2 instructs the tokenizer to use a dual-vocabulary configuration."
+    ]
+   },
+   "group_slides": [
+    "c0c306ec17e9:p33",
+    "c0c306ec17e9:p34",
+    "c0c306ec17e9:p35",
+    "c0c306ec17e9:p36",
+    "c0c306ec17e9:p37",
+    "c0c306ec17e9:p38",
+    "c0c306ec17e9:p39",
+    "c0c306ec17e9:p40",
+    "c0c306ec17e9:p41",
+    "c0c306ec17e9:p42",
+    "c0c306ec17e9:p43",
+    "c0c306ec17e9:p44",
+    "c0c306ec17e9:p45",
+    "c0c306ec17e9:p46",
+    "c0c306ec17e9:p47",
+    "c0c306ec17e9:p48",
+    "c0c306ec17e9:p49",
+    "c0c306ec17e9:p50"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  }
+ ],
+ "parts": [
+  {
+   "slides": [
+    "c0c306ec17e9:p2",
+    "c0c306ec17e9:p3",
+    "c0c306ec17e9:p4",
+    "c0c306ec17e9:p5",
+    "c0c306ec17e9:p6"
+   ],
+   "requested": 1,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 2.433250699999917,
+    "usage": {
+     "promptTokenCount": 2098,
+     "candidatesTokenCount": 498,
+     "totalTokenCount": 2596,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 2098
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": false
+   },
+   "notes": "Generated one high-quality multiple choice question covering text classification task types based on the lecture evidence."
+  },
+  {
+   "slides": [
+    "c0c306ec17e9:p8",
+    "c0c306ec17e9:p9",
+    "c0c306ec17e9:p10",
+    "c0c306ec17e9:p11",
+    "c0c306ec17e9:p12",
+    "c0c306ec17e9:p13",
+    "c0c306ec17e9:p14"
+   ],
+   "requested": 1,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 2.601812400000199,
+    "usage": {
+     "promptTokenCount": 2466,
+     "candidatesTokenCount": 538,
+     "totalTokenCount": 3004,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 2466
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": false
+   },
+   "notes": "Generated 1 question covering rule-based modifiers and negation based on slide 9."
+  },
+  {
+   "slides": [
+    "c0c306ec17e9:p16",
+    "c0c306ec17e9:p17",
+    "c0c306ec17e9:p18",
+    "c0c306ec17e9:p19",
+    "c0c306ec17e9:p20",
+    "c0c306ec17e9:p21",
+    "c0c306ec17e9:p22",
+    "c0c306ec17e9:p23",
+    "c0c306ec17e9:p24",
+    "c0c306ec17e9:p25",
+    "c0c306ec17e9:p26",
+    "c0c306ec17e9:p27",
+    "c0c306ec17e9:p28",
+    "c0c306ec17e9:p29",
+    "c0c306ec17e9:p30",
+    "c0c306ec17e9:p31"
+   ],
+   "requested": 3,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 5.141592500000115,
+    "usage": {
+     "promptTokenCount": 10032,
+     "candidatesTokenCount": 1703,
+     "totalTokenCount": 11735,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 10032
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": false
+   },
+   "notes": "All three blueprint items successfully cover distinct core machine learning concepts from the provided lecture slides, spanning TF-IDF weighting, Naive Bayes smoothing mechanics, and classifier evaluation metrics."
+  },
+  {
+   "slides": [
+    "c0c306ec17e9:p33",
+    "c0c306ec17e9:p34",
+    "c0c306ec17e9:p35",
+    "c0c306ec17e9:p36",
+    "c0c306ec17e9:p37",
+    "c0c306ec17e9:p38",
+    "c0c306ec17e9:p39",
+    "c0c306ec17e9:p40",
+    "c0c306ec17e9:p41",
+    "c0c306ec17e9:p42",
+    "c0c306ec17e9:p43",
+    "c0c306ec17e9:p44",
+    "c0c306ec17e9:p45",
+    "c0c306ec17e9:p46",
+    "c0c306ec17e9:p47",
+    "c0c306ec17e9:p48",
+    "c0c306ec17e9:p49",
+    "c0c306ec17e9:p50"
+   ],
+   "requested": 3,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 4.82194299999901,
+    "usage": {
+     "promptTokenCount": 10595,
+     "candidatesTokenCount": 1557,
+     "totalTokenCount": 12152,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 10595
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": false
+   },
+   "notes": "The blueprint and questions successfully span CNN pooling, LSTM gates, and BERT fine-tuning parameters, addressing different Bloom levels across the deep learning section."
+  }
+ ]
+}

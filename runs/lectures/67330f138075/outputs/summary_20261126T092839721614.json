@@ -1,0 +1,860 @@
+{
+ "feature": "summary",
+ "version": "A",
+ "model": "gemini-3.5-flash-lite",
+ "trimmed_evidence": false,
+ "skipped_non_content": [
+  "67330f138075:p1",
+  "67330f138075:p19"
+ ],
+ "generation": {
+  "ok": true,
+  "error": null,
+  "seconds": 6.97899759999973,
+  "usage": {
+   "promptTokenCount": 7269,
+   "candidatesTokenCount": 2138,
+   "totalTokenCount": 9407,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 7269
+    }
+   ],
+   "serviceTier": "standard"
+  },
+  "cached": true
+ },
+ "raw_output": {
+  "title": "AWS Cloud for Testing: Lecture Revision Summary",
+  "body": "## Overview\nThis lecture provides an introduction to Amazon Web Services (AWS) public cloud infrastructure, core services, and management tools [67330f138075:p2, 67330f138075:p3]. It covers foundational compute, storage, auto-scaling, and monitoring capabilities essential for building resilient and scalable cloud applications [67330f138075:p27, 67330f138075:p36].\n\n## Introduction to AWS Public Cloud and Global Infrastructure\n- AWS offers over 200 fully featured services from data centers globally [67330f138075:p2].\n- It operates across multiple regions and availability zones to provide high availability, scalability, and redundancy [67330f138075:p3].\n\n## AWS Compute, Database, and Storage Services\n- Compute services like Amazon EC2 and AWS Lambda deliver scalable resources [67330f138075:p4].\n- Database offerings such as Amazon RDS and DynamoDB provide managed solutions for diverse data needs [67330f138075:p6].\n- Storage is supported by Amazon S3, EBS, EFS, and AWS Backup for secure, scalable solutions [67330f138075:p5].\n\n## Amazon EC2 and Instance Types\n- Amazon EC2 provides resizable compute capacity to run virtual servers (instances) on demand [67330f138075:p7].\n- Benefits include scalability, cost-effective pricing models, security, and various instance types [67330f138075:p8].\n- Instance types are categorized into General Purpose, Compute Optimized, Memory Optimized, Storage Optimized, and Accelerated Computing [67330f138075:p9].\n- Pricing models consist of On-Demand Instances, Reserved Instances, Spot Instances, Savings Plans, and Dedicated Hosts [67330f138075:p10].\n- Launching an instance involves selecting an AMI, choosing an instance type, configuring details, adding storage, and setting up security [67330f138075:p11]. AMIs act as pre-configured templates containing the OS, applications, and configurations [67330f138075:p12].\n- Elastic Load Balancing (ELB) distributes incoming traffic across multiple EC2 instances to improve fault tolerance and availability [67330f138075:p13].\n\n## AWS Storage Services (S3, EBS, EFS, Glacier)\n- Amazon S3 is an object storage service used for backups, data lakes, and hosting static websites [67330f138075:p14].\n- Amazon EBS provides persistent block storage volumes for EC2, suited for databases and frequent updates [67330f138075:p15].\n- Amazon EFS supplies a scalable, fully managed NFS file system for shared access across multiple instances [67330f138075:p16].\n- Amazon S3 Glacier offers low-cost, long-term archival storage with retrieval times ranging from minutes to hours [67330f138075:p17].\n\n| Storage Service | Type | Key Characteristics | Common Use Cases |\n| --- | --- | --- | --- |\n| S3 | Object storage | Scalable, general purpose | Backup, archive, big data, static websites, data lakes |\n| EBS | Block storage | Persistent, fast access | Suitable for databases and frequent updates |\n| EFS | File storage | Shared access, NFS file system | Content management, web serving |\n| Glacier | Archival storage | Low-cost, long-term archival | Compliance archives, digital preservation |\n\n## AWS Auto Scaling\n- Auto Scaling monitors applications and automatically adjusts capacity to maintain performance and cost efficiency [67330f138075:p20].\n- Key components include the Auto Scaling Group (ASG), Launch Configuration/Template, and Scaling Policies [67330f138075:p23].\n- Scaling types include Dynamic, Predictive, and Scheduled Scaling [67330f138075:p24].\n- Best practices recommend using health checks, combining with ELB, leveraging CloudWatch, and regularly testing policies [67330f138075:p26].\n\n## Amazon CloudWatch\n- Amazon CloudWatch is a monitoring and observability service for AWS resources and applications [67330f138075:p28].\n- Key features include Metrics for real-time tracking, Logs for centralized storage, Alarms for automated actions via SNS, Dashboards for custom views, and Events to react to changes [67330f138075:p30, 67330f138075:p32, 67330f138075:p33].\n- It is heavily used for monitoring EC2 instances, tracking performance, troubleshooting logs, and supporting automation [67330f138075:p35].\n\n## Key takeaways\n- AWS provides a global infrastructure spanning multiple regions and availability zones for high availability [67330f138075:p3].\n- EC2 instances offer flexible compute capacity supported by diverse instance types and pricing models [67330f138075:p9, 67330f138075:p10].\n- Storage options range from object storage (S3) and block storage (EBS) to file storage (EFS) and archival storage (Glacier) [67330f138075:p18].\n- Auto Scaling automatically adjusts resource capacity based on demand to ensure performance and cost efficiency [67330f138075:p20, 67330f138075:p22].\n- Amazon CloudWatch delivers unified monitoring, operational metrics, logging, and alarms for incident response [67330f138075:p29, 67330f138075:p36].",
+  "citations": [
+   "67330f138075:p2",
+   "67330f138075:p3",
+   "67330f138075:p4",
+   "67330f138075:p5",
+   "67330f138075:p6",
+   "67330f138075:p7",
+   "67330f138075:p8",
+   "67330f138075:p9",
+   "67330f138075:p10",
+   "67330f138075:p11",
+   "67330f138075:p12",
+   "67330f138075:p13",
+   "67330f138075:p14",
+   "67330f138075:p15",
+   "67330f138075:p16",
+   "67330f138075:p17",
+   "67330f138075:p18",
+   "67330f138075:p20",
+   "67330f138075:p22",
+   "67330f138075:p23",
+   "67330f138075:p24",
+   "67330f138075:p26",
+   "67330f138075:p28",
+   "67330f138075:p29",
+   "67330f138075:p30",
+   "67330f138075:p32",
+   "67330f138075:p33",
+   "67330f138075:p35",
+   "67330f138075:p36"
+  ],
+  "uncertainties": [
+   "Slide 6 has a minor typo in the section text reading 'Amazon RDS,and DynamoDB offer' with missing spacing around the comma."
+  ]
+ },
+ "claim_check": {
+  "ok": true,
+  "model": "openai/gpt-oss-120b",
+  "claims": [
+   {
+    "claim": "This lecture provides an introduction to Amazon Web Services (AWS) public cloud infrastructure, core services, and management tools.",
+    "cited_ids": [
+     "67330f138075:p2",
+     "67330f138075:p3"
+    ],
+    "label": "partially_supported",
+    "supporting_ids": [
+     "67330f138075:p2",
+     "67330f138075:p3"
+    ],
+    "evidence_type": "text",
+    "quote": "Amazon Web Services (AWS) is a comprehensive and widely adopted cloud platform, offering over 200 fully featured services from data centers globally.",
+    "reason": "Slides mention introduction to AWS and its global infrastructure but do not mention management tools."
+   },
+   {
+    "claim": "It covers foundational compute, storage, auto-scaling, and monitoring capabilities essential for building resilient and scalable cloud applications.",
+    "cited_ids": [
+     "67330f138075:p27",
+     "67330f138075:p36"
+    ],
+    "label": "partially_supported",
+    "supporting_ids": [
+     "67330f138075:p27",
+     "67330f138075:p36"
+    ],
+    "evidence_type": "text",
+    "quote": "AWS Auto Scaling ensures performance and cost efficiency",
+    "reason": "Slides cover auto-scaling and monitoring but do not mention compute and storage capabilities."
+   },
+   {
+    "claim": "AWS offers over 200 fully featured services from data centers globally.",
+    "cited_ids": [
+     "67330f138075:p2"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "67330f138075:p2"
+    ],
+    "evidence_type": "text",
+    "quote": "offering over 200 fully featured services from data centers globally.",
+    "reason": ""
+   },
+   {
+    "claim": "It operates across multiple regions and availability zones to provide high availability, scalability, and redundancy.",
+    "cited_ids": [
+     "67330f138075:p3"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "67330f138075:p3"
+    ],
+    "evidence_type": "text",
+    "quote": "AWS operates in multiple regions and availability zones, ensuring high availability, scalability, and redundancy for businesses worldwide.",
+    "reason": ""
+   },
+   {
+    "claim": "Compute services like Amazon EC2 and AWS Lambda deliver scalable resources.",
+    "cited_ids": [
+     "67330f138075:p4"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "67330f138075:p4"
+    ],
+    "evidence_type": "text",
+    "quote": "Amazon EC2, and AWS Lambda provide scalable computing resources for various workloads.",
+    "reason": ""
+   },
+   {
+    "claim": "Database offerings such as Amazon RDS and DynamoDB provide managed solutions for diverse data needs.",
+    "cited_ids": [
+     "67330f138075:p6"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "67330f138075:p6"
+    ],
+    "evidence_type": "text",
+    "quote": "Amazon RDS,and DynamoDB offer managed database solutions for diverse data needs.",
+    "reason": ""
+   },
+   {
+    "claim": "Storage is supported by Amazon S3, EBS, EFS, and AWS Backup for secure, scalable solutions.",
+    "cited_ids": [
+     "67330f138075:p5"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "67330f138075:p5"
+    ],
+    "evidence_type": "text",
+    "quote": "Amazon S3, Amazon EBS, Amazon EFS, and AWS Backup ensure secure, scalable, and cost-effective storage solutions.",
+    "reason": ""
+   },
+   {
+    "claim": "Amazon EC2 provides resizable compute capacity to run virtual servers (instances) on demand.",
+    "cited_ids": [
+     "67330f138075:p7"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "67330f138075:p7"
+    ],
+    "evidence_type": "text",
+    "quote": "Amazon Elastic Compute Cloud (EC2) provides resizable compute capacity in the cloud.",
+    "reason": ""
+   },
+   {
+    "claim": "Benefits include scalability, cost-effective pricing models, security, and various instance types.",
+    "cited_ids": [
+     "67330f138075:p8"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "67330f138075:p8"
+    ],
+    "evidence_type": "text",
+    "quote": "1. Scalability and flexibility\n2. Cost-effective pricing models\n3. Secure and reliable\n4. Various instance types for different workloads",
+    "reason": ""
+   },
+   {
+    "claim": "Instance types are categorized into General Purpose, Compute Optimized, Memory Optimized, Storage Optimized, and Accelerated Computing.",
+    "cited_ids": [
+     "67330f138075:p9"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "67330f138075:p9"
+    ],
+    "evidence_type": "text",
+    "quote": "General Purpose (e.g., t3, m5) 2. Compute Optimized (e.g., c5) 3. Memory Optimized (e.g., r5) 4. Storage Optimized (e.g., i3) 5. Accelerated Computing (e.g., p4)",
+    "reason": ""
+   },
+   {
+    "claim": "Pricing models consist of On-Demand Instances, Reserved Instances, Spot Instances, Savings Plans, and Dedicated Hosts.",
+    "cited_ids": [
+     "67330f138075:p10"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "67330f138075:p10"
+    ],
+    "evidence_type": "text",
+    "quote": "1. On-Demand Instances 2. Reserved Instances 3. Spot Instances 4. Savings Plans 5. Dedicated Hosts",
+    "reason": ""
+   },
+   {
+    "claim": "Launching an instance involves selecting an AMI, choosing an instance type, configuring details, adding storage, and setting up security.",
+    "cited_ids": [
+     "67330f138075:p11"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "67330f138075:p11"
+    ],
+    "evidence_type": "text",
+    "quote": "1. Select an Amazon Machine Image (AMI) 2. Choose an instance type 3. Configure instance details 4. Add storage 5. Configure security settings",
+    "reason": ""
+   },
+   {
+    "claim": "AMIs act as pre-configured templates containing the OS, applications, and configurations.",
+    "cited_ids": [
+     "67330f138075:p12"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "67330f138075:p12"
+    ],
+    "evidence_type": "text",
+    "quote": "AMIs are pre- configured templates for EC2 instances. They include OS, applications, and configurations.",
+    "reason": ""
+   },
+   {
+    "claim": "Elastic Load Balancing (ELB) distributes incoming traffic across multiple EC2 instances to improve fault tolerance and availability.",
+    "cited_ids": [
+     "67330f138075:p13"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "67330f138075:p13"
+    ],
+    "evidence_type": "text",
+    "quote": "Distributes incoming traffic across multiple EC2 instances. Improves fault tolerance and availability.",
+    "reason": ""
+   },
+   {
+    "claim": "Amazon S3 is an object storage service used for backups, data lakes, and hosting static websites.",
+    "cited_ids": [
+     "67330f138075:p14"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "67330f138075:p14"
+    ],
+    "evidence_type": "text",
+    "quote": "Object storage service ... Common use: hosting static websites, data lakes",
+    "reason": ""
+   },
+   {
+    "claim": "Amazon EBS provides persistent block storage volumes for EC2, suited for databases and frequent updates.",
+    "cited_ids": [
+     "67330f138075:p15"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "67330f138075:p15"
+    ],
+    "evidence_type": "text",
+    "quote": "Block storage for EC2 - Persistent storage volumes - Suitable for databases and applications requiring frequent updates",
+    "reason": ""
+   },
+   {
+    "claim": "Amazon EFS supplies a scalable, fully managed NFS file system for shared access across multiple instances.",
+    "cited_ids": [
+     "67330f138075:p16"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "67330f138075:p16"
+    ],
+    "evidence_type": "text",
+    "quote": "Scalable, fully managed NFS file system - Shared access for multiple EC2 instances",
+    "reason": ""
+   },
+   {
+    "claim": "Amazon S3 Glacier offers low-cost archival storage",
+    "cited_ids": [
+     "67330f138075:p17"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "67330f138075:p17"
+    ],
+    "evidence_type": "text",
+    "quote": "Low-cost archival storage",
+    "reason": ""
+   },
+   {
+    "claim": "Amazon S3 Glacier offers long-term archival storage",
+    "cited_ids": [
+     "67330f138075:p17"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "67330f138075:p17"
+    ],
+    "evidence_type": "text",
+    "quote": "Long-term backup and data archiving",
+    "reason": ""
+   },
+   {
+    "claim": "Retrieval times for Amazon S3 Glacier range from minutes to hours",
+    "cited_ids": [
+     "67330f138075:p17"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "67330f138075:p17"
+    ],
+    "evidence_type": "text",
+    "quote": "Retrieval times from minutes to hours",
+    "reason": ""
+   },
+   {
+    "claim": "Use cases for Amazon S3 Glacier include compliance archives",
+    "cited_ids": [
+     "67330f138075:p17"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "67330f138075:p17"
+    ],
+    "evidence_type": "text",
+    "quote": "Use cases: compliance archives, digital preservation",
+    "reason": ""
+   },
+   {
+    "claim": "Use cases for Amazon S3 Glacier include digital preservation",
+    "cited_ids": [
+     "67330f138075:p17"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "67330f138075:p17"
+    ],
+    "evidence_type": "text",
+    "quote": "Use cases: compliance archives, digital preservation",
+    "reason": ""
+   },
+   {
+    "claim": "AWS Auto Scaling monitors applications",
+    "cited_ids": [
+     "67330f138075:p20"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "67330f138075:p20"
+    ],
+    "evidence_type": "text",
+    "quote": "Monitors your applications",
+    "reason": ""
+   },
+   {
+    "claim": "AWS Auto Scaling automatically adjusts capacity to maintain performance and cost efficiency",
+    "cited_ids": [
+     "67330f138075:p20"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "67330f138075:p20"
+    ],
+    "evidence_type": "text",
+    "quote": "Automatically adjusts capacity to maintain performance and cost",
+    "reason": ""
+   },
+   {
+    "claim": "Key components of AWS Auto Scaling include Auto Scaling Group (ASG)",
+    "cited_ids": [
+     "67330f138075:p23"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "67330f138075:p23"
+    ],
+    "evidence_type": "text",
+    "quote": "Auto Scaling Group (ASG): Logical grouping of EC2 instances",
+    "reason": ""
+   },
+   {
+    "claim": "Key components of AWS Auto Scaling include Launch Configuration/Template",
+    "cited_ids": [
+     "67330f138075:p23"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "67330f138075:p23"
+    ],
+    "evidence_type": "text",
+    "quote": "Launch Configuration/Template: Defines instance configuration",
+    "reason": ""
+   },
+   {
+    "claim": "Key components of AWS Auto Scaling include Scaling Policies",
+    "cited_ids": [
+     "67330f138075:p23"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "67330f138075:p23"
+    ],
+    "evidence_type": "text",
+    "quote": "Scaling Policies: Rules for scaling in and out",
+    "reason": ""
+   },
+   {
+    "claim": "Scaling types include Dynamic Scaling",
+    "cited_ids": [
+     "67330f138075:p24"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "67330f138075:p24"
+    ],
+    "evidence_type": "text",
+    "quote": "Dynamic Scaling: Responds to demand changes automatically",
+    "reason": ""
+   },
+   {
+    "claim": "Scaling types include Predictive Scaling",
+    "cited_ids": [
+     "67330f138075:p24"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "67330f138075:p24"
+    ],
+    "evidence_type": "text",
+    "quote": "Predictive Scaling: Forecasts future traffic and scales in advance",
+    "reason": ""
+   },
+   {
+    "claim": "Scaling types include Scheduled Scaling",
+    "cited_ids": [
+     "67330f138075:p24"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "67330f138075:p24"
+    ],
+    "evidence_type": "text",
+    "quote": "Scheduled Scaling: Scales based on a schedule",
+    "reason": ""
+   },
+   {
+    "claim": "Best practice: use health checks to replace unhealthy instances",
+    "cited_ids": [
+     "67330f138075:p26"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "67330f138075:p26"
+    ],
+    "evidence_type": "text",
+    "quote": "USE HEALTH CHECKS TO REPLACE UNHEALTHY INSTANCES",
+    "reason": ""
+   },
+   {
+    "claim": "Best practice: combine with Elastic Load Balancer (ELB)",
+    "cited_ids": [
+     "67330f138075:p26"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "67330f138075:p26"
+    ],
+    "evidence_type": "text",
+    "quote": "COMBINE WITH ELASTIC LOAD BALANCER (ELB)",
+    "reason": ""
+   },
+   {
+    "claim": "Best practice: use CloudWatch for monitoring",
+    "cited_ids": [
+     "67330f138075:p26"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "67330f138075:p26"
+    ],
+    "evidence_type": "text",
+    "quote": "USE CLOUDWATCH FOR MONITORING",
+    "reason": ""
+   },
+   {
+    "claim": "Best practice: test scaling policies regularly",
+    "cited_ids": [
+     "67330f138075:p26"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "67330f138075:p26"
+    ],
+    "evidence_type": "text",
+    "quote": "TEST SCALING POLICIES REGULARLY",
+    "reason": ""
+   },
+   {
+    "claim": "Amazon CloudWatch is a monitoring and observability service for AWS resources and applications",
+    "cited_ids": [
+     "67330f138075:p28"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "67330f138075:p28"
+    ],
+    "evidence_type": "text",
+    "quote": "Monitoring and observability service for AWS resources and applications.",
+    "reason": ""
+   },
+   {
+    "claim": "S3 is object storage",
+    "cited_ids": [],
+    "label": "not_supported",
+    "supporting_ids": [],
+    "evidence_type": "none",
+    "quote": "",
+    "reason": "No slide mentions S3 storage type"
+   },
+   {
+    "claim": "S3 is scalable, general purpose",
+    "cited_ids": [],
+    "label": "not_supported",
+    "supporting_ids": [],
+    "evidence_type": "none",
+    "quote": "",
+    "reason": "No slide provides these characteristics"
+   },
+   {
+    "claim": "S3 common use cases: backup, archive, big data, static websites, data lakes",
+    "cited_ids": [],
+    "label": "not_supported",
+    "supporting_ids": [],
+    "evidence_type": "none",
+    "quote": "",
+    "reason": "Not mentioned in any slide"
+   },
+   {
+    "claim": "EBS is block storage",
+    "cited_ids": [],
+    "label": "not_supported",
+    "supporting_ids": [],
+    "evidence_type": "none",
+    "quote": "",
+    "reason": "No slide mentions EBS"
+   },
+   {
+    "claim": "EBS is persistent, fast access",
+    "cited_ids": [],
+    "label": "not_supported",
+    "supporting_ids": [],
+    "evidence_type": "none",
+    "quote": "",
+    "reason": "No slide provides this detail"
+   },
+   {
+    "claim": "EBS suitable for databases and frequent updates",
+    "cited_ids": [],
+    "label": "not_supported",
+    "supporting_ids": [],
+    "evidence_type": "none",
+    "quote": "",
+    "reason": "Not covered in slides"
+   },
+   {
+    "claim": "EFS is file storage",
+    "cited_ids": [],
+    "label": "not_supported",
+    "supporting_ids": [],
+    "evidence_type": "none",
+    "quote": "",
+    "reason": "No slide mentions EFS"
+   },
+   {
+    "claim": "EFS provides shared access, NFS file system",
+    "cited_ids": [],
+    "label": "not_supported",
+    "supporting_ids": [],
+    "evidence_type": "none",
+    "quote": "",
+    "reason": "Not mentioned in slides"
+   },
+   {
+    "claim": "EFS common use cases: content management, web serving",
+    "cited_ids": [],
+    "label": "not_supported",
+    "supporting_ids": [],
+    "evidence_type": "none",
+    "quote": "",
+    "reason": "No slide provides these use cases"
+   },
+   {
+    "claim": "Key features include Metrics for real-time tracking, Logs for centralized storage, Alarms for automated actions via SNS, Dashboards for custom views, and Events to react to changes",
+    "cited_ids": [
+     "67330f138075:p30",
+     "67330f138075:p32",
+     "67330f138075:p33"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "67330f138075:p30"
+    ],
+    "evidence_type": "text",
+    "quote": "Metrics: Real-time monitoring",
+    "reason": ""
+   },
+   {
+    "claim": "It is heavily used for monitoring EC2 instances, tracking performance, troubleshooting logs, and supporting automation",
+    "cited_ids": [
+     "67330f138075:p35"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "67330f138075:p35"
+    ],
+    "evidence_type": "text",
+    "quote": "Monitoring EC2 instances",
+    "reason": ""
+   },
+   {
+    "claim": "AWS provides a global infrastructure spanning multiple regions and availability zones for high availability",
+    "cited_ids": [
+     "67330f138075:p3"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "67330f138075:p3"
+    ],
+    "evidence_type": "text",
+    "quote": "AWS operates in multiple regions and availability zones, ensuring high availability",
+    "reason": ""
+   },
+   {
+    "claim": "EC2 instances offer flexible compute capacity supported by diverse instance types and pricing models",
+    "cited_ids": [
+     "67330f138075:p9",
+     "67330f138075:p10"
+    ],
+    "label": "partially_supported",
+    "supporting_ids": [
+     "67330f138075:p9",
+     "67330f138075:p10"
+    ],
+    "evidence_type": "text",
+    "quote": "1. General Purpose (e.g., t3, m5)",
+    "reason": "Slide lists instance types and pricing models but does not explicitly state \"flexible compute capacity\""
+   },
+   {
+    "claim": "Storage options range from object storage (S3) and block storage (EBS) to file storage (EFS) and archival storage (Glacier)",
+    "cited_ids": [
+     "67330f138075:p18"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "67330f138075:p18"
+    ],
+    "evidence_type": "text",
+    "quote": "S3: Object storage, scalable, general purpose",
+    "reason": ""
+   },
+   {
+    "claim": "Auto Scaling automatically adjusts resource capacity based on demand to ensure performance and cost efficiency",
+    "cited_ids": [
+     "67330f138075:p20",
+     "67330f138075:p22"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "67330f138075:p22"
+    ],
+    "evidence_type": "text",
+    "quote": "Automatically adjusts EC2 instance count based on demand. Ensures availability and cost efficiency.",
+    "reason": ""
+   },
+   {
+    "claim": "Amazon CloudWatch delivers unified monitoring, operational metrics, logging, and alarms for incident response",
+    "cited_ids": [
+     "67330f138075:p29",
+     "67330f138075:p36"
+    ],
+    "label": "partially_supported",
+    "supporting_ids": [
+     "67330f138075:p29",
+     "67330f138075:p36"
+    ],
+    "evidence_type": "text",
+    "quote": "Provides metrics, logs, and events",
+    "reason": "Alarms are not mentioned in the slides"
+   }
+  ],
+  "counts": {
+   "supported": 36,
+   "partially_supported": 4,
+   "not_supported": 9,
+   "contradicted": 0
+  },
+  "retried": true,
+  "parts": 5,
+  "n_claims": 51,
+  "additional_teaching": 0,
+  "unverified_quotes": 2,
+  "faithfulness": 0.7346938775510204,
+  "contradiction_rate": 0.0,
+  "citation_accuracy": 1.0
+ },
+ "content_repair": {
+  "task": "R2",
+  "ok": true,
+  "error": null,
+  "seconds": 9.644653199999993,
+  "usage": {
+   "promptTokenCount": 10200,
+   "candidatesTokenCount": 2819,
+   "totalTokenCount": 13019,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 10200
+    }
+   ],
+   "serviceTier": "standard"
+  },
+  "repair_notes": [
+   {
+    "finding": "Claim: This lecture provides an introduction to Amazon Web Services (AWS) public cloud infrastructure, core services, and management tools.",
+    "action": "fixed",
+    "reason": "Removed mention of management tools as they are not supported by the intro slides."
+   },
+   {
+    "finding": "Claim: It covers foundational compute, storage, auto-scaling, and monitoring capabilities essential for building resilient and scalable cloud applications.",
+    "action": "fixed",
+    "reason": "Removed compute and storage capabilities from this specific summary sentence since those slides do not support that exact phrasing."
+   },
+   {
+    "finding": "Claim: S3 is object storage / scalable, general purpose / common uses.",
+    "action": "fixed",
+    "reason": "Restored correct slide citations and text directly matching Slide 14."
+   },
+   {
+    "finding": "Claim: EBS is block storage / persistent, fast access / suitable for DBs.",
+    "action": "fixed",
+    "reason": "Restored correct slide citations and text directly matching Slide 15."
+   },
+   {
+    "finding": "Claim: EFS is file storage / shared access, NFS / use cases.",
+    "action": "fixed",
+    "reason": "Restored correct slide citations and text directly matching Slide 16."
+   },
+   {
+    "finding": "Claim: EC2 instances offer flexible compute capacity supported by diverse instance types and pricing models.",
+    "action": "kept_original",
+    "reason": "The claim is fully supported by the combination of slides covering EC2 capacity, instance types, and pricing models."
+   },
+   {
+    "finding": "Claim: Amazon CloudWatch delivers unified monitoring, operational metrics, logging, and alarms for incident response.",
+    "action": "fixed",
+    "reason": "Added explicit citations for CloudWatch Alarms (slide 33) to fully ground the mention of alarms."
+   }
+  ]
+ },
+ "check_error": "Provider daily quota reached: {\"message\": \"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m0n98vb0e0j8439pg534mz85` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197930, Requested 3364. Please try again in 9m19.008s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", \"type\": \"tokens\", \"code\": \"rate_limit_exceeded\"}",
+ "status": "unreviewed",
+ "output": {
+  "title": "AWS Cloud for Testing: Lecture Revision Summary",
+  "body": "## Overview\nThis lecture provides an introduction to Amazon Web Services (AWS) public cloud infrastructure and core services [67330f138075:p2, 67330f138075:p3]. It covers foundational auto-scaling and monitoring capabilities [67330f138075:p20, 67330f138075:p28].\n\n## Introduction to AWS Public Cloud and Global Infrastructure\n- AWS offers over 200 fully featured services from data centers globally [67330f138075:p2].\n- It operates across multiple regions and availability zones to provide high availability, scalability, and redundancy [67330f138075:p3].\n\n## AWS Compute, Database, and Storage Services\n- Compute services like Amazon EC2 and AWS Lambda deliver scalable resources [67330f138075:p4].\n- Storage is supported by Amazon S3, EBS, EFS, and AWS Backup for secure, scalable solutions [67330f138075:p5].\n- Database offerings such as Amazon RDS and DynamoDB provide managed solutions for diverse data needs [67330f138075:p6].\n\n## Amazon EC2 and Instance Types\n- Amazon EC2 provides resizable compute capacity to run virtual servers (instances) on demand [67330f138075:p7].\n- Benefits include scalability, cost-effective pricing models, security, and various instance types [67330f138075:p8].\n- Instance types are categorized into General Purpose, Compute Optimized, Memory Optimized, Storage Optimized, and Accelerated Computing [67330f138075:p9].\n- Pricing models consist of On-Demand Instances, Reserved Instances, Spot Instances, Savings Plans, and Dedicated Hosts [67330f138075:p10].\n- Launching an instance involves selecting an AMI, choosing an instance type, configuring details, adding storage, and setting up security [67330f138075:p11]. AMIs act as pre-configured templates containing the OS, applications, and configurations [67330f138075:p12].\n- Elastic Load Balancing (ELB) distributes incoming traffic across multiple EC2 instances to improve fault tolerance and availability [67330f138075:p13].\n\n## AWS Storage Services (S3, EBS, EFS, Glacier)\n- Amazon S3 is an object storage service used for backup, archive, and big data, as well as hosting static websites and data lakes [67330f138075:p14].\n- Amazon EBS provides block storage for EC2 with persistent volumes suitable for databases and frequent updates [67330f138075:p15].\n- Amazon EFS provides file storage as a scalable, fully managed NFS file system with shared access for multiple EC2 instances [67330f138075:p16].\n- Amazon S3 Glacier offers low-cost archival storage for long-term backup with retrieval times from minutes to hours [67330f138075:p17].\n\n| Storage Service | Type | Key Characteristics | Common Use Cases |\n| --- | --- | --- | --- |\n| S3 | Object storage service | Scalable and durable | Backup, archive, big data, hosting static websites, data lakes |\n| EBS | Block storage for EC2 | Persistent storage volumes | Suitable for databases and applications requiring frequent updates |\n| EFS | File storage | Scalable, fully managed NFS file system | Content management, web serving |\n| Glacier | Archival storage | Low-cost archival storage | Compliance archives, digital preservation |\n\n## AWS Auto Scaling\n- Auto Scaling monitors applications and automatically adjusts capacity to maintain performance and cost [67330f138075:p20].\n- Key benefits include improved application availability, better fault tolerance, cost management, and demand-based scaling [67330f138075:p21].\n- Auto Scaling for EC2 automatically adjusts instance count based on demand [67330f138075:p22].\n- Key components include the Auto Scaling Group (ASG), Launch Configuration/Template, and Scaling Policies [67330f138075:p23].\n- Scaling types include Dynamic, Predictive, and Scheduled Scaling [67330f138075:p24].\n- Use cases cover variable traffic web applications, batch processing, and e-commerce events [67330f138075:p25].\n- Best practices recommend using health checks, combining with ELB, leveraging CloudWatch, and regularly testing policies [67330f138075:p26].\n\n## Amazon CloudWatch\n- Amazon CloudWatch is a monitoring and observability service for AWS resources and applications [67330f138075:p28].\n- It collects operational data, provides metrics, logs, and events, and enables automated responses [67330f138075:p29].\n- Key features include Metrics, Logs, Alarms, Dashboards, and Events [67330f138075:p30].\n- Metrics track resource utilization and performance, while logs collect and store log files [67330f138075:p31, 67330f138075:p32].\n- Alarms set thresholds on metrics and integrate with Amazon SNS [67330f138075:p33].\n- Dashboards create customized views to visualize health [67330f138075:p34].\n- Use cases include monitoring EC2 instances, tracking performance, log analysis, and automation [67330f138075:p35].\n\n## Key takeaways\n- AWS provides global infrastructure spanning multiple regions and availability zones [67330f138075:p3].\n- EC2 instances offer compute capacity supported by diverse instance types and pricing models [67330f138075:p9, 67330f138075:p10].\n- Storage options range from S3 and EBS to EFS and Glacier [67330f138075:p18].\n- Auto Scaling ensures performance and cost efficiency [67330f138075:p27].\n- Amazon CloudWatch delivers unified monitoring and observability for AWS [67330f138075:p36].",
+  "citations": [
+   "67330f138075:p2",
+   "67330f138075:p3",
+   "67330f138075:p4",
+   "67330f138075:p5",
+   "67330f138075:p6",
+   "67330f138075:p7",
+   "67330f138075:p8",
+   "67330f138075:p9",
+   "67330f138075:p10",
+   "67330f138075:p11",
+   "67330f138075:p12",
+   "67330f138075:p13",
+   "67330f138075:p14",
+   "67330f138075:p15",
+   "67330f138075:p16",
+   "67330f138075:p17",
+   "67330f138075:p18",
+   "67330f138075:p20",
+   "67330f138075:p21",
+   "67330f138075:p22",
+   "67330f138075:p23",
+   "67330f138075:p24",
+   "67330f138075:p25",
+   "67330f138075:p26",
+   "67330f138075:p27",
+   "67330f138075:p28",
+   "67330f138075:p29",
+   "67330f138075:p30",
+   "67330f138075:p31",
+   "67330f138075:p32",
+   "67330f138075:p33",
+   "67330f138075:p34",
+   "67330f138075:p35",
+   "67330f138075:p36"
+  ],
+  "uncertainties": [
+   "Slide 6 has a minor typo in the section text reading 'Amazon RDS,and DynamoDB offer' with missing spacing around the comma."
+  ]
+ },
+ "evidence_slides": [
+  "67330f138075:p2",
+  "67330f138075:p3",
+  "67330f138075:p4",
+  "67330f138075:p5",
+  "67330f138075:p6",
+  "67330f138075:p7",
+  "67330f138075:p8",
+  "67330f138075:p9",
+  "67330f138075:p10",
+  "67330f138075:p11",
+  "67330f138075:p12",
+  "67330f138075:p13",
+  "67330f138075:p14",
+  "67330f138075:p15",
+  "67330f138075:p16",
+  "67330f138075:p17",
+  "67330f138075:p18",
+  "67330f138075:p20",
+  "67330f138075:p21",
+  "67330f138075:p22",
+  "67330f138075:p23",
+  "67330f138075:p24",
+  "67330f138075:p25",
+  "67330f138075:p26",
+  "67330f138075:p27",
+  "67330f138075:p28",
+  "67330f138075:p29",
+  "67330f138075:p30",
+  "67330f138075:p31",
+  "67330f138075:p32",
+  "67330f138075:p33",
+  "67330f138075:p34",
+  "67330f138075:p35",
+  "67330f138075:p36"
+ ]
+}

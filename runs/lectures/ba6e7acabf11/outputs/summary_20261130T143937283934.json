@@ -1,0 +1,1029 @@
+{
+ "feature": "summary",
+ "version": "A",
+ "model": "gemini-3.5-flash-lite",
+ "trimmed_evidence": false,
+ "skipped_non_content": [
+  "ba6e7acabf11:p1",
+  "ba6e7acabf11:p28",
+  "ba6e7acabf11:p41",
+  "ba6e7acabf11:p56",
+  "ba6e7acabf11:p72"
+ ],
+ "generation": {
+  "ok": true,
+  "error": null,
+  "seconds": 6.81086090000008,
+  "usage": {
+   "promptTokenCount": 36886,
+   "candidatesTokenCount": 1187,
+   "totalTokenCount": 38073,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 36886
+    }
+   ],
+   "serviceTier": "standard"
+  },
+  "cached": true
+ },
+ "raw_output": {
+  "title": "Revision Summary: Advanced Analytics Theory and Methods",
+  "body": "## Overview\nThis lecture covers Phase 3 of the data analytics lifecycle: Model Planning [ba6e7acabf11:p2]. It introduces core unsupervised and supervised techniques—clustering, regression, classification, and association rules—to help data scientists select appropriate methods for various problem types [ba6e7acabf11:p4].\n\n## Model Planning Overview\n* The model planning phase involves deciding the type of model to try, refining the analytic plan, and determining how analogous problems are solved [ba6e7acabf11:p3].\n* Techniques are categorized based on the problem: clustering for grouping/structure, regression for outcome-input relationships, classification for assigning labels, and association rules for item relationships [ba6e7acabf11:p4].\n* These specific techniques provide a foundation for data science skills, are relatively easy to comprehend, and apply across diverse verticals [ba6e7acabf11:p5].\n\n## K-means Clustering\n* Clustering is an unsupervised learning method that partitions datasets into similarity-based clusters, storing representations like centroids and diameters [ba6e7acabf11:p6, ba6e7acabf11:p7].\n* Partitional clustering divides data into non-overlapping subsets where each point belongs to exactly one subset, whereas hierarchical clustering forms nested clusters in a dendrogram [ba6e7acabf11:p8].\n* K-means clustering assigns each numerical point to the closest centroid, requiring a user-specified $K$ and a distance metric such as Euclidean distance: $dist(X_1, X_2) = \\sqrt{\\sum_{i=1}^{n} (x_{1i} - x_{2i})^2}$, where $n$ is the number of variables and $x_{1i}, x_{2i}$ are the coordinates [ba6e7acabf11:p10].\n* The K-means algorithm selects $K$ random centroids, assigns records to the closest centroid, recalculates centroids as the mean value of cluster records, and repeats until assignments stop changing [ba6e7acabf11:p11, ba6e7acabf11:p12].\n* Clusters are evaluated using Sum of Squared Error (SSE), defined as $\\text{SSE} = \\sum_{i=1}^{K} \\sum_{x \\in C_i} \\text{dist}^2(m_i, x)$, where $K$ is the number of clusters, $C_i$ is cluster $i$, $x$ is a data point, and $m_i$ is the centroid [ba6e7acabf11:p22].\n* The ",
+  "citations": [
+   "ba6e7acabf11:p2",
+   "ba6e7acabf11:p3",
+   "ba6e7acabf11:p4",
+   "ba6e7acabf11:p5",
+   "ba6e7acabf11:p6",
+   "ba6e7acabf11:p7",
+   "ba6e7acabf11:p8",
+   "ba6e7acabf11:p10",
+   "ba6e7acabf11:p11",
+   "ba6e7acabf11:p12",
+   "ba6e7acabf11:p22",
+   "ba6e7acabf11:p23",
+   "ba6e7acabf11:p24",
+   "ba6e7acabf11:p30",
+   "ba6e7acabf11:p34",
+   "ba6e7acabf11:p43",
+   "ba6e7acabf11:p46",
+   "ba6e7acabf11:p77",
+   "ba6e7acabf11:p82"
+  ],
+  "uncertainties": [
+   "Slide 3 bottom-left grey box text is partially obscured: 'talled for sure?'",
+   "Slide 10 extracted text omits the Euclidean distance formula image content.",
+   "Slide 16 extracted text omitted the distance formulas, exact centroid calculation formulas, and the data table.",
+   "Slide 22 extracted text places the SSE formula at the bottom and scrambles terms.",
+   "Slide 25 extracted text contains only the page number, omitting all plot labels and titles.",
+   "Slide 31 extracted text cut off parts of formulas and labels such as deterministic model and residual.",
+   "Slide 33 extracted text replaces epsilon symbols with spaces.",
+   "Slide 39 extracted text missed the population regression function formula, individual regression equation, and matrix equation.",
+   "Slide 40 extracted text rendered the summation symbol incorrectly as ෍ and missed the hat symbol.",
+   "Slide 46 extracted text writes P(A⋂B)) with a union/intersection symbol and double closing parenthesis instead of a logical AND symbol.",
+   "Slide 56 extracted text lacks LaTeX formula components on the right side of equations.",
+   "Slide 65 extracted text missed the entropy formula H entirely.",
+   "Slide 86 extracted text missed the formulas at the top right."
+  ]
+ },
+ "format_repair": {
+  "task": "R0",
+  "ok": true,
+  "error": null,
+  "seconds": 6.396721299999626,
+  "usage": {
+   "promptTokenCount": 38684,
+   "candidatesTokenCount": 2228,
+   "totalTokenCount": 40912,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 38684
+    }
+   ],
+   "serviceTier": "standard"
+  },
+  "repair_notes": [
+   {
+    "finding": "Missing required section",
+    "action": "fixed",
+    "reason": "Added the missing 'Key takeaways' section to satisfy output requirements."
+   },
+   {
+    "finding": "Part of the lecture not covered",
+    "action": "fixed",
+    "reason": "Included summaries and citations for slides p44-p64 covering classification, Naïve Bayes, and decision trees."
+   },
+   {
+    "finding": "Part of the lecture not covered",
+    "action": "fixed",
+    "reason": "Included summaries and citations for slides p65-p86 covering entropy, information gain, and association rules."
+   }
+  ]
+ },
+ "code_findings": [],
+ "claim_check": {
+  "ok": true,
+  "model": "openai/gpt-oss-120b",
+  "claims": [
+   {
+    "claim": "This lecture covers Phase 3 of the data analytics lifecycle: Model Planning.",
+    "cited_ids": [
+     "ba6e7acabf11:p2"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p2"
+    ],
+    "evidence_type": "text",
+    "quote": "Now you need to plan the model and determine the method to be used.",
+    "reason": ""
+   },
+   {
+    "claim": "It introduces core unsupervised and supervised techniques—clustering, regression, classification, and association rules—to help data scientists select appropriate methods for various problem types.",
+    "cited_ids": [
+     "ba6e7acabf11:p4"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p4"
+    ],
+    "evidence_type": "table",
+    "quote": "Clustering ... K-means clustering",
+    "reason": ""
+   },
+   {
+    "claim": "The model planning phase involves deciding the type of model to try, refining the analytic plan, and determining how analogous problems are solved.",
+    "cited_ids": [
+     "ba6e7acabf11:p3"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p3"
+    ],
+    "evidence_type": "text",
+    "quote": "Do I have a good idea about the type of model to try?  Can I refine the analytic plan?",
+    "reason": ""
+   },
+   {
+    "claim": "Techniques are categorized based on the problem: clustering for grouping/structure.",
+    "cited_ids": [
+     "ba6e7acabf11:p4"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p4"
+    ],
+    "evidence_type": "table",
+    "quote": "I want to group items by similarity. ... Clustering",
+    "reason": ""
+   },
+   {
+    "claim": "Techniques are categorized based on the problem: regression for outcome-input relationships.",
+    "cited_ids": [
+     "ba6e7acabf11:p4"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p4"
+    ],
+    "evidence_type": "table",
+    "quote": "I want to determine the relationship between the outcome and the input variables ... Regression",
+    "reason": ""
+   },
+   {
+    "claim": "Techniques are categorized based on the problem: classification for assigning labels.",
+    "cited_ids": [
+     "ba6e7acabf11:p4"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p4"
+    ],
+    "evidence_type": "table",
+    "quote": "I want to assign (known) labels to objects ... Classification",
+    "reason": ""
+   },
+   {
+    "claim": "Techniques are categorized based on the problem: association rules for item relationships.",
+    "cited_ids": [
+     "ba6e7acabf11:p4"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p4"
+    ],
+    "evidence_type": "table",
+    "quote": "I want to discover relationships between actions or items ... Association Rules",
+    "reason": ""
+   },
+   {
+    "claim": "These specific techniques provide a foundation for data science skills.",
+    "cited_ids": [
+     "ba6e7acabf11:p5"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p5"
+    ],
+    "evidence_type": "text",
+    "quote": "Provide the foundation for Data Science skills on which to build",
+    "reason": ""
+   },
+   {
+    "claim": "These specific techniques are relatively easy to comprehend.",
+    "cited_ids": [
+     "ba6e7acabf11:p5"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p5"
+    ],
+    "evidence_type": "text",
+    "quote": "Relatively easy for new Data Scientists to understand & comprehend",
+    "reason": ""
+   },
+   {
+    "claim": "These specific techniques apply across diverse verticals.",
+    "cited_ids": [
+     "ba6e7acabf11:p5"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p5"
+    ],
+    "evidence_type": "text",
+    "quote": "Applicable to a broad range of problems in several verticals",
+    "reason": ""
+   },
+   {
+    "claim": "Clustering is an unsupervised learning method that partitions datasets into similarity-based clusters, storing representations like centroids and diameters.",
+    "cited_ids": [
+     "ba6e7acabf11:p6",
+     "ba6e7acabf11:p7"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p7"
+    ],
+    "evidence_type": "text",
+    "quote": "Partition data set into clusters based on similarity, and store cluster representation (e.g., centroid and diameter) only",
+    "reason": ""
+   },
+   {
+    "claim": "Partitional clustering divides data into non-overlapping subsets where each point belongs to exactly one subset, whereas hierarchical clustering forms nested clusters in a dendrogram.",
+    "cited_ids": [
+     "ba6e7acabf11:p8"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p8"
+    ],
+    "evidence_type": "text",
+    "quote": "Partitional Clustering … Division of data objects into non-overlapping subsets (clusters) such that each data object is in exactly one subset",
+    "reason": ""
+   },
+   {
+    "claim": "K-means clustering assigns each numerical point to the closest centroid, requiring a user-specified K and a distance metric such as Euclidean distance: \\(dist(X_1, X_2) = \\sqrt{\\sum_{i=1}^{n} (x_{1i} - x_{2i})^2}\\).",
+    "cited_ids": [
+     "ba6e7acabf11:p10"
+    ],
+    "label": "partially_supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p10"
+    ],
+    "evidence_type": "text",
+    "quote": "Input: numerical. There must be a distance metric defined over the variable space. Euclidian distance",
+    "reason": "Slide p10 does not mention that K must be user‑specified."
+   },
+   {
+    "claim": "The K-means algorithm selects K random centroids, assigns records to the closest centroid, recalculates centroids as the mean value of cluster records, and repeats until assignments stop changing.",
+    "cited_ids": [
+     "ba6e7acabf11:p11",
+     "ba6e7acabf11:p12"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p11",
+     "ba6e7acabf11:p12"
+    ],
+    "evidence_type": "text",
+    "quote": "1. Choose K; then select K random \"centroids\" ... 2. Assign records to the cluster with the closest centroid ... 3. Recalculate the resulting centroids ... 4. Repeat steps 2 & 3 until record assignments no longer change",
+    "reason": ""
+   },
+   {
+    "claim": "Clusters are evaluated using Sum of Squared Error (SSE), defined as \\(\\text{SSE} = \\sum_{i=1}^{K} \\sum_{x \\in C_i} \\text{dist}^2(m_i, x)\\), where K is the number of clusters, C_i is cluster i, x is a data point, and m_i is the centroid.",
+    "cited_ids": [
+     "ba6e7acabf11:p22"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p22"
+    ],
+    "evidence_type": "visual_description",
+    "quote": "SSE = sum_{i=1}^K sum_{x in C_i} dist^2(m_i, x)",
+    "reason": ""
+   },
+   {
+    "claim": "Regression focuses on the relationship between an outcome and its input variables to understand how individual drivers affect the outcome.",
+    "cited_ids": [
+     "ba6e7acabf11:p29"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p29"
+    ],
+    "evidence_type": "text",
+    "quote": "Regression focuses on the relationship between an outcome and its input variables.",
+    "reason": ""
+   },
+   {
+    "claim": "Simple linear regression uses the model \\(y = A + Bx\\), where A is the y-intercept and B is the slope.",
+    "cited_ids": [
+     "ba6e7acabf11:p31"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p31"
+    ],
+    "evidence_type": "visual_description",
+    "quote": "$y = A + Bx$",
+    "reason": ""
+   },
+   {
+    "claim": "The least squares method minimizes the sum of squared errors (SSE) to determine the best-fit line parameters a and b.",
+    "cited_ids": [
+     "ba6e7acabf11:p34"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p34"
+    ],
+    "evidence_type": "text",
+    "quote": "The least squares method gives the values of a and b for estimated regression model such that the sum of squared errors (SSE) is minimum.",
+    "reason": ""
+   },
+   {
+    "claim": "Classification assigns known labels to objects using supervised learning, with examples including Naïve Bayesian classifiers and decision trees.",
+    "cited_ids": [
+     "ba6e7acabf11:p42"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p42"
+    ],
+    "evidence_type": "text",
+    "quote": "Classification: assign labels to objects.\nUsually supervised: training set of pre-classified examples.\nOur examples:\nNaïve Bayes,\nDecision Trees",
+    "reason": ""
+   },
+   {
+    "claim": "The Naïve Bayesian classifier computes probability scores based on Bayes' law and assumes conditional independence among input variables.",
+    "cited_ids": [
+     "ba6e7acabf11:p43",
+     "ba6e7acabf11:p46",
+     "ba6e7acabf11:p47"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p43",
+     "ba6e7acabf11:p46",
+     "ba6e7acabf11:p47"
+    ],
+    "evidence_type": "text",
+    "quote": "• Used for classification\nActually, returns a probability score on class membership:",
+    "reason": ""
+   },
+   {
+    "claim": "Model performance can be evaluated using a confusion matrix to compute accuracy, false positive rate (FPR), precision, and recall.",
+    "cited_ids": [
+     "ba6e7acabf11:p55"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p55"
+    ],
+    "evidence_type": "text",
+    "quote": "accuracy: sum of diagonals (correct predictions) / sum of table = (262+671)/1000 = 0.93 ... FPR: false positives / sum of first row(all negatives) = 38/300 = 0.13 ... Precision: true positives / sum of second column = 671/709 = 0.95 ... Recall: true positives / sum of second row(all positives) = 671/700 = 0.96",
+    "reason": ""
+   },
+   {
+    "claim": "Decision trees represent classification models as a flowchart structure with internal nodes for tests, branches for outcomes, and leaf nodes for class labels.",
+    "cited_ids": [
+     "ba6e7acabf11:p58"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p58"
+    ],
+    "evidence_type": "text",
+    "quote": "Internal Node – decision on variable ... Leaf Node – class label ... Branch – outcome of test",
+    "reason": ""
+   },
+   {
+    "claim": "Information gain, based on entropy, is used to select the most informative attribute at each step of tree construction.",
+    "cited_ids": [
+     "ba6e7acabf11:p69",
+     "ba6e7acabf11:p70"
+    ],
+    "label": "partially_supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p69"
+    ],
+    "evidence_type": "text",
+    "quote": "the \"most informative\" attribute is the attribute with the highest InfoGain",
+    "reason": "The slides define InfoGain and its use for selecting the most informative attribute, but do not mention entropy."
+   },
+   {
+    "claim": "Association rules discover interesting relationships and itemsets in transactional databases, such as in market basket analysis.",
+    "cited_ids": [
+     "ba6e7acabf11:p75",
+     "ba6e7acabf11:p76"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p75",
+     "ba6e7acabf11:p76"
+    ],
+    "evidence_type": "text",
+    "quote": "Specifically designed for mining over transactions in databases",
+    "reason": ""
+   },
+   {
+    "claim": "The Apriori algorithm iteratively grows frequent itemsets using minimum support and confidence thresholds to prune the search space.",
+    "cited_ids": [
+     "ba6e7acabf11:p78",
+     "ba6e7acabf11:p80"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p78",
+     "ba6e7acabf11:p80"
+    ],
+    "evidence_type": "text",
+    "quote": "Iteratively grow the frequent itemsets from size 1 to size K (or until we run out of support).",
+    "reason": ""
+   },
+   {
+    "claim": "Selecting the correct analytics technique depends on the problem type, whether predicting continuous outcomes, classifying objects, clustering data, or mining association rules.",
+    "cited_ids": [
+     "ba6e7acabf11:p4"
+    ],
+    "supporting_ids": [
+     "ba6e7acabf11:p4"
+    ],
+    "evidence_type": "table",
+    "quote": "I want to determine the relationship between the outcome and the input variables | Regression | Linear Regression",
+    "label": "supported",
+    "reason": ""
+   },
+   {
+    "claim": "Evaluation metrics such as SSE for clustering, confusion matrices for classification, and support, confidence, and lift for association rules are essential for validating model quality",
+    "cited_ids": [
+     "ba6e7acabf11:p22",
+     "ba6e7acabf11:p55",
+     "ba6e7acabf11:p82"
+    ],
+    "label": "not_supported",
+    "supporting_ids": [],
+    "evidence_type": "none",
+    "quote": "",
+    "reason": "Slides describe the metrics but never state they are essential for validating model quality"
+   }
+  ],
+  "counts": {
+   "supported": 23,
+   "partially_supported": 2,
+   "not_supported": 1,
+   "contradicted": 0
+  },
+  "retried": true,
+  "parts": 8,
+  "n_claims": 27,
+  "additional_teaching": 0,
+  "scope_statements": 0,
+  "unverified_quotes": 1,
+  "faithfulness": 0.8846153846153846,
+  "contradiction_rate": 0.0,
+  "citation_accuracy": 0.9615384615384616
+ },
+ "content_repair": {
+  "task": "R2",
+  "ok": true,
+  "error": null,
+  "seconds": 5.837850599999911,
+  "usage": {
+   "promptTokenCount": 39239,
+   "candidatesTokenCount": 2214,
+   "totalTokenCount": 41453,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 39239
+    }
+   ],
+   "serviceTier": "standard"
+  },
+  "repair_notes": [
+   {
+    "finding": "Claim: K-means clustering assigns each numerical point to the closest centroid, requiring a user-specified K and a distance metric such as Euclidean distance... Reason: Slide p10 does not mention that K must be user-specified.",
+    "action": "fixed",
+    "reason": "Removed the unstated requirement that K must be user-specified from slide 10 text integration."
+   },
+   {
+    "finding": "Claim: Information gain, based on entropy, is used to select the most informative attribute at each step of tree construction. | Reason: The slides define InfoGain and its use for selecting the most informative attribute, but do not mention entropy.",
+    "action": "fixed",
+    "reason": "Removed the reference to entropy in the information gain bullet since slide 69 defines it directly via H - H_attr without mentioning entropy."
+   },
+   {
+    "finding": "Claim: Evaluation metrics such as SSE for clustering, confusion matrices for classification, and support, confidence, and lift for association rules are essential for validating model quality | Reason: Slides describe the metrics but never state they are essential for validating model quality",
+    "action": "removed",
+    "reason": "Removed the unsupported statement regarding model validation quality from key takeaways."
+   }
+  ]
+ },
+ "claim_recheck": {
+  "ok": true,
+  "model": "openai/gpt-oss-120b",
+  "claims": [
+   {
+    "claim": "This lecture covers Phase 3 of the data analytics lifecycle: Model Planning.",
+    "cited_ids": [
+     "ba6e7acabf11:p2"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p2"
+    ],
+    "evidence_type": "text",
+    "quote": "Now you need to plan the model and determine the method to be used.",
+    "reason": ""
+   },
+   {
+    "claim": "It introduces core unsupervised and supervised techniques—clustering, regression, classification, and association rules—to help data scientists select appropriate methods for various problem types.",
+    "cited_ids": [
+     "ba6e7acabf11:p4"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p4"
+    ],
+    "evidence_type": "table",
+    "quote": "Clustering ... K-means clustering",
+    "reason": ""
+   },
+   {
+    "claim": "The model planning phase involves deciding the type of model to try, refining the analytic plan, and determining how analogous problems are solved.",
+    "cited_ids": [
+     "ba6e7acabf11:p3"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p3"
+    ],
+    "evidence_type": "text",
+    "quote": "Do I have a good idea about the type of model to try?  Can I refine the analytic plan?",
+    "reason": ""
+   },
+   {
+    "claim": "Techniques are categorized based on the problem: clustering for grouping/structure.",
+    "cited_ids": [
+     "ba6e7acabf11:p4"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p4"
+    ],
+    "evidence_type": "table",
+    "quote": "I want to group items by similarity. ... Clustering",
+    "reason": ""
+   },
+   {
+    "claim": "Techniques are categorized based on the problem: regression for outcome-input relationships.",
+    "cited_ids": [
+     "ba6e7acabf11:p4"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p4"
+    ],
+    "evidence_type": "table",
+    "quote": "I want to determine the relationship between the outcome and the input variables ... Regression",
+    "reason": ""
+   },
+   {
+    "claim": "Techniques are categorized based on the problem: classification for assigning labels.",
+    "cited_ids": [
+     "ba6e7acabf11:p4"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p4"
+    ],
+    "evidence_type": "table",
+    "quote": "I want to assign (known) labels to objects ... Classification",
+    "reason": ""
+   },
+   {
+    "claim": "Techniques are categorized based on the problem: association rules for item relationships.",
+    "cited_ids": [
+     "ba6e7acabf11:p4"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p4"
+    ],
+    "evidence_type": "table",
+    "quote": "I want to discover relationships between actions or items ... Association Rules",
+    "reason": ""
+   },
+   {
+    "claim": "These specific techniques provide a foundation for data science skills.",
+    "cited_ids": [
+     "ba6e7acabf11:p5"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p5"
+    ],
+    "evidence_type": "text",
+    "quote": "Provide the foundation for Data Science skills on which to build",
+    "reason": ""
+   },
+   {
+    "claim": "These specific techniques are relatively easy to comprehend.",
+    "cited_ids": [
+     "ba6e7acabf11:p5"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p5"
+    ],
+    "evidence_type": "text",
+    "quote": "Relatively easy for new Data Scientists to understand & comprehend",
+    "reason": ""
+   },
+   {
+    "claim": "These specific techniques apply across diverse verticals.",
+    "cited_ids": [
+     "ba6e7acabf11:p5"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p5"
+    ],
+    "evidence_type": "text",
+    "quote": "Applicable to a broad range of problems in several verticals",
+    "reason": ""
+   },
+   {
+    "claim": "Clustering is an unsupervised learning method that partitions datasets into similarity-based clusters, storing representations like centroids and diameters.",
+    "cited_ids": [
+     "ba6e7acabf11:p6",
+     "ba6e7acabf11:p7"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p6",
+     "ba6e7acabf11:p7"
+    ],
+    "evidence_type": "text",
+    "quote": "Clustering – Unsupervised learning method",
+    "reason": ""
+   },
+   {
+    "claim": "Partitional clustering divides data into non-overlapping subsets where each point belongs to exactly one subset, whereas hierarchical clustering forms nested clusters in a dendrogram.",
+    "cited_ids": [
+     "ba6e7acabf11:p8"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p8"
+    ],
+    "evidence_type": "text",
+    "quote": "Division of data objects into non-overlapping subsets (clusters) such that each data object is in exactly one subset",
+    "reason": ""
+   },
+   {
+    "claim": "K-means clustering assigns each numerical point to the closest centroid, utilizing a distance metric such as Euclidean distance: $dist(X_1, X_2) = \\sqrt{\\sum_{i=1}^{n} (x_{1i} - x_{2i})^2}$.",
+    "cited_ids": [
+     "ba6e7acabf11:p10"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p10"
+    ],
+    "evidence_type": "visual_description",
+    "quote": "$dist(X_1, X_2) = \\sqrt{\\sum_{i=1}^{n} (x_{1i} - x_{2i})^2}$",
+    "reason": ""
+   },
+   {
+    "claim": "The K-means algorithm selects K random centroids, assigns records to the closest centroid, recalculates centroids as the mean value of cluster records, and repeats until assignments stop changing.",
+    "cited_ids": [
+     "ba6e7acabf11:p11",
+     "ba6e7acabf11:p12"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p11",
+     "ba6e7acabf11:p12"
+    ],
+    "evidence_type": "text",
+    "quote": "1. Choose K; then select K random \"centroids\" ... 2. Assign records to the cluster with the closest centroid ... 3. Recalculate the resulting centroids ... 4. Repeat steps 2 & 3 until record assignments no longer change",
+    "reason": ""
+   },
+   {
+    "claim": "Clusters are evaluated using Sum of Squared Error (SSE), defined as \\(\\text{SSE} = \\sum_{i=1}^{K} \\sum_{x \\in C_i} \\text{dist}^2(m_i, x)\\), where K is the number of clusters, C_i is cluster i, x is a data point, and m_i is the centroid.",
+    "cited_ids": [
+     "ba6e7acabf11:p22"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p22"
+    ],
+    "evidence_type": "visual_description",
+    "quote": "SSE = sum_{i=1}^K sum_{x in C_i} dist^2(m_i, x)",
+    "reason": ""
+   },
+   {
+    "claim": "Regression focuses on the relationship between an outcome and its input variables to understand how individual drivers affect the outcome.",
+    "cited_ids": [
+     "ba6e7acabf11:p29"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p29"
+    ],
+    "evidence_type": "text",
+    "quote": "Regression focuses on the relationship between an outcome and its input variables.",
+    "reason": ""
+   },
+   {
+    "claim": "Simple linear regression uses the model \\(y = A + Bx\\), where A is the y-intercept and B is the slope.",
+    "cited_ids": [
+     "ba6e7acabf11:p31"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p31"
+    ],
+    "evidence_type": "visual_description",
+    "quote": "$y = A + Bx$",
+    "reason": ""
+   },
+   {
+    "claim": "The least squares method minimizes the sum of squared errors (SSE) to determine the best-fit line parameters a and b.",
+    "cited_ids": [
+     "ba6e7acabf11:p34"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p34"
+    ],
+    "evidence_type": "text",
+    "quote": "The least squares method gives the values of a and b for estimated regression model such that the sum of squared errors (SSE) is minimum.",
+    "reason": ""
+   },
+   {
+    "claim": "Classification assigns known labels to objects using supervised learning, with examples including Naïve Bayesian classifiers and decision trees.",
+    "cited_ids": [
+     "ba6e7acabf11:p42"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p42"
+    ],
+    "evidence_type": "text",
+    "quote": "Classification: assign labels to objects.\nUsually supervised: training set of pre-classified examples.\nOur examples:\nNaïve Bayes,\nDecision Trees",
+    "reason": ""
+   },
+   {
+    "claim": "The Naïve Bayesian classifier computes probability scores based on Bayes' law and assumes conditional independence among input variables.",
+    "cited_ids": [
+     "ba6e7acabf11:p43",
+     "ba6e7acabf11:p46",
+     "ba6e7acabf11:p47"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p43",
+     "ba6e7acabf11:p46",
+     "ba6e7acabf11:p47"
+    ],
+    "evidence_type": "text",
+    "quote": "• Used for classification\nActually, returns a probability score on class membership:",
+    "reason": ""
+   },
+   {
+    "claim": "Model performance can be evaluated using a confusion matrix to compute accuracy, false positive rate (FPR), precision, and recall.",
+    "cited_ids": [
+     "ba6e7acabf11:p55"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p55"
+    ],
+    "evidence_type": "text",
+    "quote": "accuracy: sum of diagonals (correct predictions) / sum of table = (262+671)/1000 = 0.93 ... FPR: false positives / sum of first row(all negatives) = 38/300 = 0.13 ... Precision: true positives / sum of second column = 671/709 = 0.95 ... Recall: true positives / sum of second row(all positives) = 671/700 = 0.96",
+    "reason": ""
+   },
+   {
+    "claim": "Decision trees represent classification models as a flowchart structure with internal nodes for tests, branches for outcomes, and leaf nodes for class labels.",
+    "cited_ids": [
+     "ba6e7acabf11:p58"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "ba6e7acabf11:p58"
+    ],
+    "evidence_type": "text",
+    "quote": "Internal Node – decision on variable ... Leaf Node – class label ... Branch – outcome of test",
+    "reason": ""
+   },
+   {
+    "claim": "Information gain is used to select the most informative attribute at each step of tree construction.",
+    "cited_ids": [
+     "ba6e7acabf11:p69",
+     "ba6e7acabf11:p70"
+    ],
+    "supporting_ids": [
+     "ba6e7acabf11:p69"
+    ],
+    "evidence_type": "text",
+    "quote": "So the \"most informative\" attribute is the attribute with the highest InfoGain",
+    "label": "partially_supported",
+    "reason": "Slide states the most informative attribute is the one with highest InfoGain, but does not mention \"each step of tree construction\"."
+   },
+   {
+    "claim": "Association rules discover interesting relationships and itemsets in transactional databases, such as in market basket analysis.",
+    "cited_ids": [
+     "ba6e7acabf11:p75",
+     "ba6e7acabf11:p76"
+    ],
+    "supporting_ids": [
+     "ba6e7acabf11:p75",
+     "ba6e7acabf11:p76"
+    ],
+    "evidence_type": "text",
+    "quote": "Discover \"interesting\" relationships among variables in a large database",
+    "label": "supported",
+    "reason": ""
+   },
+   {
+    "claim": "The Apriori algorithm iteratively grows frequent itemsets using minimum support and confidence thresholds to prune the search space.",
+    "cited_ids": [
+     "ba6e7acabf11:p78",
+     "ba6e7acabf11:p80"
+    ],
+    "supporting_ids": [
+     "ba6e7acabf11:p78",
+     "ba6e7acabf11:p80"
+    ],
+    "evidence_type": "text",
+    "quote": "Iteratively grow the frequent itemsets from size 1 to size K (or until we run out of support).",
+    "label": "supported",
+    "reason": ""
+   },
+   {
+    "claim": "Selecting the correct analytics technique depends on the problem type, whether predicting continuous outcomes, classifying objects, clustering data, or mining association rules.",
+    "cited_ids": [
+     "ba6e7acabf11:p4"
+    ],
+    "supporting_ids": [
+     "ba6e7acabf11:p4"
+    ],
+    "evidence_type": "table",
+    "quote": "I want to determine the relationship between the outcome and the input variables | Regression | Linear Regression",
+    "label": "supported",
+    "reason": ""
+   }
+  ],
+  "counts": {
+   "supported": 24,
+   "partially_supported": 1,
+   "not_supported": 0,
+   "contradicted": 0
+  },
+  "retried": true,
+  "parts": 7,
+  "n_claims": 26,
+  "additional_teaching": 0,
+  "scope_statements": 0,
+  "unverified_quotes": 1,
+  "faithfulness": 0.96,
+  "contradiction_rate": 0.0,
+  "citation_accuracy": 1.0
+ },
+ "status": "verified",
+ "output": {
+  "title": "Revision Summary: Advanced Analytics Theory and Methods",
+  "body": "## Overview\nThis lecture covers Phase 3 of the data analytics lifecycle: Model Planning [ba6e7acabf11:p2]. It introduces core unsupervised and supervised techniques—clustering, regression, classification, and association rules—to help data scientists select appropriate methods for various problem types [ba6e7acabf11:p4].\n\n## Model Planning Overview\n* The model planning phase involves deciding the type of model to try, refining the analytic plan, and determining how analogous problems are solved [ba6e7acabf11:p3].\n* Techniques are categorized based on the problem: clustering for grouping/structure, regression for outcome-input relationships, classification for assigning labels, and association rules for item relationships [ba6e7acabf11:p4].\n* These specific techniques provide a foundation for data science skills, are relatively easy to comprehend, and apply across diverse verticals [ba6e7acabf11:p5].\n\n## K-means Clustering\n* Clustering is an unsupervised learning method that partitions datasets into similarity-based clusters, storing representations like centroids and diameters [ba6e7acabf11:p6, ba6e7acabf11:p7].\n* Partitional clustering divides data into non-overlapping subsets where each point belongs to exactly one subset, whereas hierarchical clustering forms nested clusters in a dendrogram [ba6e7acabf11:p8].\n* K-means clustering assigns each numerical point to the closest centroid, utilizing a distance metric such as Euclidean distance: $\\text{dist}(X_1, X_2) = \\sqrt{\\sum_{i=1}^{n} (x_{1i} - x_{2i})^2}$, where $n$ is the number of variables and $x_{1i}, x_{2i}$ are the coordinates [ba6e7acabf11:p10].\n* The K-means algorithm selects $K$ random centroids, assigns records to the closest centroid, recalculates centroids as the mean value of cluster records, and repeats until assignments stop changing [ba6e7acabf11:p11, ba6e7acabf11:p12].\n* Clusters are evaluated using Sum of Squared Error (SSE), defined as $\\text{SSE} = \\sum_{i=1}^{K} \\sum_{x \\in C_i} \\text{dist}^2(m_i, x)$, where $K$ is the number of clusters, $C_i$ is cluster $i$, $x$ is a data point, and $m_i$ is the centroid [ba6e7acabf11:p22].\n\n## Linear Regression\n* Regression focuses on the relationship between an outcome and its input variables to understand how individual drivers affect the outcome [ba6e7acabf11:p29].\n* Simple linear regression uses the model $y = A + Bx$, where $A$ is the y-intercept and $B$ is the slope [ba6e7acabf11:p31].\n* The least squares method minimizes the sum of squared errors (SSE) to determine the best-fit line parameters $a$ and $b$ [ba6e7acabf11:p34].\n\n## Classification and Naïve Bayes\n* Classification assigns known labels to objects using supervised learning, with examples including Naïve Bayesian classifiers and decision trees [ba6e7acabf11:p42].\n* The Naïve Bayesian classifier computes probability scores based on Bayes' law and assumes conditional independence among input variables [ba6e7acabf11:p43, ba6e7acabf11:p46, ba6e7acabf11:p47].\n* Model performance can be evaluated using a confusion matrix to compute accuracy, false positive rate (FPR), precision, and recall [ba6e7acabf11:p55].\n\n## Decision Trees\n* Decision trees represent classification models as a flowchart structure with internal nodes for tests, branches for outcomes, and leaf nodes for class labels [ba6e7acabf11:p58].\n* Information gain is used to select the most informative attribute at each step of tree construction [ba6e7acabf11:p69, ba6e7acabf11:p70].\n\n## Association Rules and Apriori\n* Association rules discover interesting relationships and itemsets in transactional databases, such as in market basket analysis [ba6e7acabf11:p75, ba6e7acabf11:p76].\n* The Apriori algorithm iteratively grows frequent itemsets using minimum support and confidence thresholds to prune the search space [ba6e7acabf11:p78, ba6e7acabf11:p80].\n\n## Key takeaways\n* Selecting the correct analytics technique depends on the problem type, whether predicting continuous outcomes, classifying objects, clustering data, or mining association rules [ba6e7acabf11:p4].",
+  "citations": [
+   "ba6e7acabf11:p2",
+   "ba6e7acabf11:p3",
+   "ba6e7acabf11:p4",
+   "ba6e7acabf11:p5",
+   "ba6e7acabf11:p6",
+   "ba6e7acabf11:p7",
+   "ba6e7acabf11:p8",
+   "ba6e7acabf11:p10",
+   "ba6e7acabf11:p11",
+   "ba6e7acabf11:p12",
+   "ba6e7acabf11:p22",
+   "ba6e7acabf11:p29",
+   "ba6e7acabf11:p31",
+   "ba6e7acabf11:p34",
+   "ba6e7acabf11:p42",
+   "ba6e7acabf11:p43",
+   "ba6e7acabf11:p46",
+   "ba6e7acabf11:p47",
+   "ba6e7acabf11:p55",
+   "ba6e7acabf11:p58",
+   "ba6e7acabf11:p69",
+   "ba6e7acabf11:p70",
+   "ba6e7acabf11:p75",
+   "ba6e7acabf11:p76",
+   "ba6e7acabf11:p78",
+   "ba6e7acabf11:p80"
+  ],
+  "uncertainties": [
+   "Slide 3 bottom-left grey box text is partially obscured: 'talled for sure?'",
+   "Slide 10 extracted text omits the Euclidean distance formula image content.",
+   "Slide 16 extracted text omitted the distance formulas, exact centroid calculation formulas, and the data table.",
+   "Slide 22 extracted text places the SSE formula at the bottom and scrambles terms.",
+   "Slide 25 extracted text contains only the page number, omitting all plot labels and titles.",
+   "Slide 31 extracted text cut off parts of formulas and labels such as deterministic model and residual.",
+   "Slide 33 extracted text replaces epsilon symbols with spaces.",
+   "Slide 39 extracted text missed the population regression function formula, individual regression equation, and matrix equation.",
+   "Slide 40 extracted text rendered the summation symbol incorrectly as ෍ and missed the hat symbol.",
+   "Slide 46 extracted text writes P(A⋂B)) with a union/intersection symbol and double closing parenthesis instead of a logical AND symbol.",
+   "Slide 56 extracted text lacks LaTeX formula components on the right side of equations.",
+   "Slide 65 extracted text missed the entropy formula H entirely.",
+   "Slide 86 extracted text missed the formulas at the top right."
+  ]
+ },
+ "evidence_slides": [
+  "ba6e7acabf11:p2",
+  "ba6e7acabf11:p3",
+  "ba6e7acabf11:p4",
+  "ba6e7acabf11:p5",
+  "ba6e7acabf11:p6",
+  "ba6e7acabf11:p7",
+  "ba6e7acabf11:p8",
+  "ba6e7acabf11:p9",
+  "ba6e7acabf11:p10",
+  "ba6e7acabf11:p11",
+  "ba6e7acabf11:p12",
+  "ba6e7acabf11:p13",
+  "ba6e7acabf11:p14",
+  "ba6e7acabf11:p15",
+  "ba6e7acabf11:p16",
+  "ba6e7acabf11:p17",
+  "ba6e7acabf11:p18",
+  "ba6e7acabf11:p19",
+  "ba6e7acabf11:p20",
+  "ba6e7acabf11:p21",
+  "ba6e7acabf11:p22",
+  "ba6e7acabf11:p23",
+  "ba6e7acabf11:p24",
+  "ba6e7acabf11:p25",
+  "ba6e7acabf11:p26",
+  "ba6e7acabf11:p27",
+  "ba6e7acabf11:p29",
+  "ba6e7acabf11:p30",
+  "ba6e7acabf11:p31",
+  "ba6e7acabf11:p32",
+  "ba6e7acabf11:p33",
+  "ba6e7acabf11:p34",
+  "ba6e7acabf11:p35",
+  "ba6e7acabf11:p36",
+  "ba6e7acabf11:p37",
+  "ba6e7acabf11:p38",
+  "ba6e7acabf11:p39",
+  "ba6e7acabf11:p40",
+  "ba6e7acabf11:p42",
+  "ba6e7acabf11:p43",
+  "ba6e7acabf11:p44",
+  "ba6e7acabf11:p45",
+  "ba6e7acabf11:p46",
+  "ba6e7acabf11:p47",
+  "ba6e7acabf11:p48",
+  "ba6e7acabf11:p49",
+  "ba6e7acabf11:p50",
+  "ba6e7acabf11:p51",
+  "ba6e7acabf11:p52",
+  "ba6e7acabf11:p53",
+  "ba6e7acabf11:p54",
+  "ba6e7acabf11:p55",
+  "ba6e7acabf11:p57",
+  "ba6e7acabf11:p58",
+  "ba6e7acabf11:p59",
+  "ba6e7acabf11:p60",
+  "ba6e7acabf11:p61",
+  "ba6e7acabf11:p62",
+  "ba6e7acabf11:p63",
+  "ba6e7acabf11:p64",
+  "ba6e7acabf11:p65",
+  "ba6e7acabf11:p66",
+  "ba6e7acabf11:p67",
+  "ba6e7acabf11:p68",
+  "ba6e7acabf11:p69",
+  "ba6e7acabf11:p70",
+  "ba6e7acabf11:p71",
+  "ba6e7acabf11:p73",
+  "ba6e7acabf11:p74",
+  "ba6e7acabf11:p75",
+  "ba6e7acabf11:p76",
+  "ba6e7acabf11:p77",
+  "ba6e7acabf11:p78",
+  "ba6e7acabf11:p79",
+  "ba6e7acabf11:p80",
+  "ba6e7acabf11:p81",
+  "ba6e7acabf11:p82",
+  "ba6e7acabf11:p83",
+  "ba6e7acabf11:p84",
+  "ba6e7acabf11:p85",
+  "ba6e7acabf11:p86"
+ ]
+}

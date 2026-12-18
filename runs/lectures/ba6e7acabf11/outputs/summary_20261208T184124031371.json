@@ -1,0 +1,22 @@
+{
+ "feature": "summary",
+ "version": "A",
+ "model": "claude-haiku-5-5",
+ "trimmed_evidence": false,
+ "skipped_non_content": [
+  "ba6e7acabf11:p1",
+  "ba6e7acabf11:p28",
+  "ba6e7acabf11:p41",
+  "ba6e7acabf11:p56",
+  "ba6e7acabf11:p72"
+ ],
+ "generation": {
+  "ok": false,
+  "error": "HTTP 400: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011ChpkQATQpgqHFjgfpAYk9, path: /v1/messages, type: invalid_request_error)",
+  "seconds": 0.7574395999999979,
+  "usage": {},
+  "cached": false
+ },
+ "status": "error",
+ "output": null
+}

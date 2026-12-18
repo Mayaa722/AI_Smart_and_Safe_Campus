@@ -1,0 +1,374 @@
+{
+ "feature": "summary",
+ "version": "B",
+ "model": "gemini-3.5-flash-lite",
+ "trimmed_evidence": false,
+ "skipped_non_content": [
+  "411548657528:p1",
+  "411548657528:p2",
+  "411548657528:p9",
+  "411548657528:p27",
+  "411548657528:p28",
+  "411548657528:p39",
+  "411548657528:p45"
+ ],
+ "generation": {
+  "ok": true,
+  "error": null,
+  "seconds": 9.250855099999171,
+  "usage": {
+   "promptTokenCount": 28005,
+   "candidatesTokenCount": 3613,
+   "totalTokenCount": 31618,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 28005
+    }
+   ],
+   "serviceTier": "standard"
+  },
+  "cached": true
+ },
+ "raw_output": {
+  "outline": [
+   {
+    "heading": "Organizing Data in Spreadsheets",
+    "slide_ids": [
+     "411548657528:p3",
+     "411548657528:p4"
+    ],
+    "key_points": [
+     "Spreadsheets arrange data in rows and columns to facilitate analysis.",
+     "Stacked data (long format) places each observation for a single variable in its own row, which is ideal for time-series data or repeated measures.",
+     "Unstacked data (wide format) spreads data so each row contains all observations for a single entity across multiple variables.",
+     "Format choice depends on analysis needs, data complexity, and tools used."
+    ]
+   },
+   {
+    "heading": "Exploratory Data Analysis and Data Types",
+    "slide_ids": [
+     "411548657528:p5",
+     "411548657528:p6",
+     "411548657528:p7",
+     "411548657528:p8"
+    ],
+    "key_points": [
+     "Exploratory Data Analysis (EDA) explores trends and patterns without formal hypothesis testing and precedes Confirmatory Data Analysis (CDA).",
+     "The purpose of EDA is to understand data structure, extract key variables, uncover patterns, detect outliers, and validate assumptions.",
+     "Data types include Categorical (Nominal scales with no order, Ordinal scales with clear order) and Quantitative (Interval scales without a true zero, Ratio scales with a true zero).",
+     "The four levels of measurement are Nominal, Ordinal, Interval, and Ratio, building cumulatively from categorization to a true zero."
+    ]
+   },
+   {
+    "heading": "Descriptive Statistics",
+    "slide_ids": [
+     "411548657528:p10",
+     "411548657528:p11",
+     "411548657528:p12",
+     "411548657528:p13",
+     "411548657528:p14",
+     "411548657528:p15",
+     "411548657528:p16",
+     "411548657528:p17",
+     "411548657528:p18",
+     "411548657528:p19",
+     "411548657528:p20",
+     "411548657528:p21",
+     "411548657528:p22",
+     "411548657528:p23",
+     "411548657528:p24",
+     "411548657528:p25",
+     "411548657528:p26"
+    ],
+    "key_points": [
+     "Descriptive statistics cover indices of central tendency (mean, median, mode) and indices of variability (variance, standard deviation, standard error).",
+     "Bessel's correction uses $n-1$ degrees of freedom instead of $n$ for sample variance and standard deviation to ensure estimates are unbiased.",
+     "A Normal (Gaussian) distribution is symmetric about the mean where central values are more frequent.",
+     "The Central Limit Theorem states that sample means from sufficiently large samples are approximately normally distributed regardless of the source population distribution.",
+     "Standardized $z$-scores convert scores into standard deviation units using the formula $Z = \\frac{X - \\text{mean}}{\\text{SD}}$.",
+     "Violations of normality include skewness (asymmetry) and kurtosis (peakness), which can be addressed using transformations like square root, log, or squaring."
+    ]
+   },
+   {
+    "heading": "Univariate Data",
+    "slide_ids": [
+     "411548657528:p29",
+     "411548657528:p30",
+     "411548657528:p31",
+     "411548657528:p32",
+     "411548657528:p33",
+     "411548657528:p34",
+     "411548657528:p35",
+     "411548657528:p36",
+     "411548657528:p37",
+     "411548657528:p38"
+    ],
+    "key_points": [
+     "Univariate data consists of observations on a single characteristic, attribute, or variable.",
+     "Visual displays for univariate data include histograms, stem-and-leaf plots, boxplots, and Q-Q plots.",
+     "Boxplots use the 25th and 75th percentiles for bounds, show the median inside the box, and flag outliers beyond $1.5 \\times \\text{IQR}$.",
+     "Q-Q plots compare sample quantiles to theoretical normal distribution quantiles to check for normality."
+    ]
+   },
+   {
+    "heading": "Bivariate and Multivariate Data",
+    "slide_ids": [
+     "411548657528:p40",
+     "411548657528:p41",
+     "411548657528:p42",
+     "411548657528:p43",
+     "411548657528:p44",
+     "411548657528:p46",
+     "411548657528:p47",
+     "411548657528:p48",
+     "411548657528:p49",
+     "411548657528:p50",
+     "411548657528:p51",
+     "411548657528:p52",
+     "411548657528:p53",
+     "411548657528:p54",
+     "411548657528:p55",
+     "411548657528:p56",
+     "411548657528:p57",
+     "411548657528:p58",
+     "411548657528:p59"
+    ],
+    "key_points": [
+     "Bivariate analysis examines relationships between two variables using crosstabs for categorical pairs, boxplots and bar plots for categorical-continuous pairs, and scatter plots for continuous pairs.",
+     "Multivariate analysis handles more than two variables using pairwise scatterplots, parallel coordinates, and network graphs.",
+     "Parallel coordinates plot multiple continuous variables along vertical axes, connecting observations with polylines.",
+     "Best practices require examining all variables thoroughly, utilizing visual displays, and transforming data to handle outliers and non-normal distributions before analysis."
+    ]
+   }
+  ],
+  "skipped_slides": [],
+  "title": "Data Analysis for Testing Revision Summary",
+  "body": "## Overview\nThis lecture covers the fundamental principles of organizing, exploring, and summarizing data in statistical analysis. It outlines data formats, descriptive statistics, distribution characteristics, and visualization techniques for univariate, bivariate, and multivariate datasets.\n\n## Organizing Data in Spreadsheets\n- Spreadsheets arrange data in rows and columns to facilitate analysis [411548657528:p3].\n- Stacked data (long format) places each observation for a single variable in a separate row, making it ideal for time-series and repeated measures [411548657528:p3].\n- Unstacked data (wide format) spreads observations so each row contains all values for a single entity across multiple variables, which is useful for small datasets and reports [411548657528:p4].\n\n## Exploratory Data Analysis and Data Types\n- Exploratory Data Analysis (EDA) investigates underlying trends and patterns without formal hypothesis testing and precedes Confirmatory Data Analysis (CDA) [411548657528:p5].\n- Categorical data includes Nominal scales (unordered categories) and Ordinal scales (ordered categories) [411548657528:p7].\n- Quantitative data includes Interval scales (numeric without a true zero) and Ratio scales (numeric with a true zero) [411548657528:p7].\n\n| Level of Measurement | Categorizes / Labels | Ranks in Order | Known Equal Intervals | True / Meaningful Zero |\n| :--- | :---: | :---: | :---: | :---: |\n| **Nominal** | ✓ | | | |\n| **Ordinal** | ✓ | ✓ | | |\n| **Interval** | ✓ | ✓ | ✓ | |\n| **Ratio** | ✓ | ✓ | ✓ | ✓ |\n\n## Descriptive Statistics\n- Indices of central tendency include the mean, median, and mode, while variability is described by variance, standard deviation, and standard error [411548657528:p10].\n- Sample variance uses Bessel's correction by dividing by $n-1$ instead of $n$ to provide an unbiased estimate of the population parameter [411548657528:p11].\n- The standardized $z$-score formula is $Z = \\frac{X - \\text{mean}}{\\text{SD}}$, where $X$ is an individual score and $\\text{SD}$ is the standard deviation [411548657528:p20].\n- Skewness measures asymmetry (zero for a normal distribution), while kurtosis describes the peakness or tailedness of a distribution relative to a normal curve [411548657528:p17].\n\n## Univariate Data\n- Univariate data consists of observations on a single variable [411548657528:p29].\n- Univariate distributions can be visualized using histograms, stem-and-leaf plots, boxplots, and Q-Q plots [411548657528:p31].\n- Boxplots display the 25th and 75th percentiles as box bounds, the median as an internal line, and flag outliers beyond $1.5 \\times \\text{IQR}$ [411548657528:p34].\n- Quantile-Quantile (Q-Q) plots compare data quantiles to theoretical normal distribution quantiles to evaluate normality [411548657528:p35].\n\n## Bivariate and Multivariate Data\n- Bivariate displays depend on variable types: crosstabs for categorical-categorical, box and bar plots for categorical-continuous, and scatter plots for continuous-continuous [411548657528:p41].\n- Multivariate data involving more than two variables can be explored using pairwise scatterplots, parallel coordinates, and network graphs [411548657528:p47, 411548657528:p52, 411548657528:p56].\n- Parallel coordinates represent multiple continuous variables as parallel vertical axes, allowing multivariate observations to be traced as polylines [411548657528:p52].\n\n## Key takeaways\n- Thoroughly examine and clean all variables before beginning any formal analysis [411548657528:p59].\n- Use visual displays such as histograms, boxplots, and scatter plots to understand data distributions and relationships [411548657528:p31, 411548657528:p41].\n- Apply data transformations like square roots, logs, or squaring to correct skewed distributions and handle outliers [411548657528:p22, 411548657528:p26].\n- Choose appropriate summary metrics and visualizations based on whether variables are categorical or quantitative [411548657528:p7, 411548657528:p41].",
+  "citations": [
+   "411548657528:p3",
+   "411548657528:p4",
+   "411548657528:p5",
+   "411548657528:p7",
+   "411548657528:p8",
+   "411548657528:p10",
+   "411548657528:p11",
+   "411548657528:p17",
+   "411548657528:p20",
+   "411548657528:p22",
+   "411548657528:p26",
+   "411548657528:p29",
+   "411548657528:p31",
+   "411548657528:p34",
+   "411548657528:p35",
+   "411548657528:p41",
+   "411548657528:p47",
+   "411548657528:p52",
+   "411548657528:p56",
+   "411548657528:p59"
+  ],
+  "uncertainties": [
+   "Slide 7 has a minor duplication in text labeling Quantitative as (Quantitative) and includes an unformatted line 'Discrete counting no.'",
+   "Slide 11 and slide 13 omit rendered formula images in the text extraction layer.",
+   "Slide 24 and slide 37 contain minor text extraction omissions for plot labels and axis values."
+  ]
+ },
+ "status": "unchecked",
+ "output": {
+  "outline": [
+   {
+    "heading": "Organizing Data in Spreadsheets",
+    "slide_ids": [
+     "411548657528:p3",
+     "411548657528:p4"
+    ],
+    "key_points": [
+     "Spreadsheets arrange data in rows and columns to facilitate analysis.",
+     "Stacked data (long format) places each observation for a single variable in its own row, which is ideal for time-series data or repeated measures.",
+     "Unstacked data (wide format) spreads data so each row contains all observations for a single entity across multiple variables.",
+     "Format choice depends on analysis needs, data complexity, and tools used."
+    ]
+   },
+   {
+    "heading": "Exploratory Data Analysis and Data Types",
+    "slide_ids": [
+     "411548657528:p5",
+     "411548657528:p6",
+     "411548657528:p7",
+     "411548657528:p8"
+    ],
+    "key_points": [
+     "Exploratory Data Analysis (EDA) explores trends and patterns without formal hypothesis testing and precedes Confirmatory Data Analysis (CDA).",
+     "The purpose of EDA is to understand data structure, extract key variables, uncover patterns, detect outliers, and validate assumptions.",
+     "Data types include Categorical (Nominal scales with no order, Ordinal scales with clear order) and Quantitative (Interval scales without a true zero, Ratio scales with a true zero).",
+     "The four levels of measurement are Nominal, Ordinal, Interval, and Ratio, building cumulatively from categorization to a true zero."
+    ]
+   },
+   {
+    "heading": "Descriptive Statistics",
+    "slide_ids": [
+     "411548657528:p10",
+     "411548657528:p11",
+     "411548657528:p12",
+     "411548657528:p13",
+     "411548657528:p14",
+     "411548657528:p15",
+     "411548657528:p16",
+     "411548657528:p17",
+     "411548657528:p18",
+     "411548657528:p19",
+     "411548657528:p20",
+     "411548657528:p21",
+     "411548657528:p22",
+     "411548657528:p23",
+     "411548657528:p24",
+     "411548657528:p25",
+     "411548657528:p26"
+    ],
+    "key_points": [
+     "Descriptive statistics cover indices of central tendency (mean, median, mode) and indices of variability (variance, standard deviation, standard error).",
+     "Bessel's correction uses $n-1$ degrees of freedom instead of $n$ for sample variance and standard deviation to ensure estimates are unbiased.",
+     "A Normal (Gaussian) distribution is symmetric about the mean where central values are more frequent.",
+     "The Central Limit Theorem states that sample means from sufficiently large samples are approximately normally distributed regardless of the source population distribution.",
+     "Standardized $z$-scores convert scores into standard deviation units using the formula $Z = \\frac{X - \\text{mean}}{\\text{SD}}$.",
+     "Violations of normality include skewness (asymmetry) and kurtosis (peakness), which can be addressed using transformations like square root, log, or squaring."
+    ]
+   },
+   {
+    "heading": "Univariate Data",
+    "slide_ids": [
+     "411548657528:p29",
+     "411548657528:p30",
+     "411548657528:p31",
+     "411548657528:p32",
+     "411548657528:p33",
+     "411548657528:p34",
+     "411548657528:p35",
+     "411548657528:p36",
+     "411548657528:p37",
+     "411548657528:p38"
+    ],
+    "key_points": [
+     "Univariate data consists of observations on a single characteristic, attribute, or variable.",
+     "Visual displays for univariate data include histograms, stem-and-leaf plots, boxplots, and Q-Q plots.",
+     "Boxplots use the 25th and 75th percentiles for bounds, show the median inside the box, and flag outliers beyond $1.5 \\times \\text{IQR}$.",
+     "Q-Q plots compare sample quantiles to theoretical normal distribution quantiles to check for normality."
+    ]
+   },
+   {
+    "heading": "Bivariate and Multivariate Data",
+    "slide_ids": [
+     "411548657528:p40",
+     "411548657528:p41",
+     "411548657528:p42",
+     "411548657528:p43",
+     "411548657528:p44",
+     "411548657528:p46",
+     "411548657528:p47",
+     "411548657528:p48",
+     "411548657528:p49",
+     "411548657528:p50",
+     "411548657528:p51",
+     "411548657528:p52",
+     "411548657528:p53",
+     "411548657528:p54",
+     "411548657528:p55",
+     "411548657528:p56",
+     "411548657528:p57",
+     "411548657528:p58",
+     "411548657528:p59"
+    ],
+    "key_points": [
+     "Bivariate analysis examines relationships between two variables using crosstabs for categorical pairs, boxplots and bar plots for categorical-continuous pairs, and scatter plots for continuous pairs.",
+     "Multivariate analysis handles more than two variables using pairwise scatterplots, parallel coordinates, and network graphs.",
+     "Parallel coordinates plot multiple continuous variables along vertical axes, connecting observations with polylines.",
+     "Best practices require examining all variables thoroughly, utilizing visual displays, and transforming data to handle outliers and non-normal distributions before analysis."
+    ]
+   }
+  ],
+  "skipped_slides": [],
+  "title": "Data Analysis for Testing Revision Summary",
+  "body": "## Overview\nThis lecture covers the fundamental principles of organizing, exploring, and summarizing data in statistical analysis. It outlines data formats, descriptive statistics, distribution characteristics, and visualization techniques for univariate, bivariate, and multivariate datasets.\n\n## Organizing Data in Spreadsheets\n- Spreadsheets arrange data in rows and columns to facilitate analysis [411548657528:p3].\n- Stacked data (long format) places each observation for a single variable in a separate row, making it ideal for time-series and repeated measures [411548657528:p3].\n- Unstacked data (wide format) spreads observations so each row contains all values for a single entity across multiple variables, which is useful for small datasets and reports [411548657528:p4].\n\n## Exploratory Data Analysis and Data Types\n- Exploratory Data Analysis (EDA) investigates underlying trends and patterns without formal hypothesis testing and precedes Confirmatory Data Analysis (CDA) [411548657528:p5].\n- Categorical data includes Nominal scales (unordered categories) and Ordinal scales (ordered categories) [411548657528:p7].\n- Quantitative data includes Interval scales (numeric without a true zero) and Ratio scales (numeric with a true zero) [411548657528:p7].\n\n| Level of Measurement | Categorizes / Labels | Ranks in Order | Known Equal Intervals | True / Meaningful Zero |\n| :--- | :---: | :---: | :---: | :---: |\n| **Nominal** | ✓ | | | |\n| **Ordinal** | ✓ | ✓ | | |\n| **Interval** | ✓ | ✓ | ✓ | |\n| **Ratio** | ✓ | ✓ | ✓ | ✓ |\n\n## Descriptive Statistics\n- Indices of central tendency include the mean, median, and mode, while variability is described by variance, standard deviation, and standard error [411548657528:p10].\n- Sample variance uses Bessel's correction by dividing by $n-1$ instead of $n$ to provide an unbiased estimate of the population parameter [411548657528:p11].\n- The standardized $z$-score formula is $Z = \\frac{X - \\text{mean}}{\\text{SD}}$, where $X$ is an individual score and $\\text{SD}$ is the standard deviation [411548657528:p20].\n- Skewness measures asymmetry (zero for a normal distribution), while kurtosis describes the peakness or tailedness of a distribution relative to a normal curve [411548657528:p17].\n\n## Univariate Data\n- Univariate data consists of observations on a single variable [411548657528:p29].\n- Univariate distributions can be visualized using histograms, stem-and-leaf plots, boxplots, and Q-Q plots [411548657528:p31].\n- Boxplots display the 25th and 75th percentiles as box bounds, the median as an internal line, and flag outliers beyond $1.5 \\times \\text{IQR}$ [411548657528:p34].\n- Quantile-Quantile (Q-Q) plots compare data quantiles to theoretical normal distribution quantiles to evaluate normality [411548657528:p35].\n\n## Bivariate and Multivariate Data\n- Bivariate displays depend on variable types: crosstabs for categorical-categorical, box and bar plots for categorical-continuous, and scatter plots for continuous-continuous [411548657528:p41].\n- Multivariate data involving more than two variables can be explored using pairwise scatterplots, parallel coordinates, and network graphs [411548657528:p47, 411548657528:p52, 411548657528:p56].\n- Parallel coordinates represent multiple continuous variables as parallel vertical axes, allowing multivariate observations to be traced as polylines [411548657528:p52].\n\n## Key takeaways\n- Thoroughly examine and clean all variables before beginning any formal analysis [411548657528:p59].\n- Use visual displays such as histograms, boxplots, and scatter plots to understand data distributions and relationships [411548657528:p31, 411548657528:p41].\n- Apply data transformations like square roots, logs, or squaring to correct skewed distributions and handle outliers [411548657528:p22, 411548657528:p26].\n- Choose appropriate summary metrics and visualizations based on whether variables are categorical or quantitative [411548657528:p7, 411548657528:p41].",
+  "citations": [
+   "411548657528:p3",
+   "411548657528:p4",
+   "411548657528:p5",
+   "411548657528:p7",
+   "411548657528:p8",
+   "411548657528:p10",
+   "411548657528:p11",
+   "411548657528:p17",
+   "411548657528:p20",
+   "411548657528:p22",
+   "411548657528:p26",
+   "411548657528:p29",
+   "411548657528:p31",
+   "411548657528:p34",
+   "411548657528:p35",
+   "411548657528:p41",
+   "411548657528:p47",
+   "411548657528:p52",
+   "411548657528:p56",
+   "411548657528:p59"
+  ],
+  "uncertainties": [
+   "Slide 7 has a minor duplication in text labeling Quantitative as (Quantitative) and includes an unformatted line 'Discrete counting no.'",
+   "Slide 11 and slide 13 omit rendered formula images in the text extraction layer.",
+   "Slide 24 and slide 37 contain minor text extraction omissions for plot labels and axis values."
+  ]
+ },
+ "evidence_slides": [
+  "411548657528:p3",
+  "411548657528:p4",
+  "411548657528:p5",
+  "411548657528:p6",
+  "411548657528:p7",
+  "411548657528:p8",
+  "411548657528:p10",
+  "411548657528:p11",
+  "411548657528:p12",
+  "411548657528:p13",
+  "411548657528:p14",
+  "411548657528:p15",
+  "411548657528:p16",
+  "411548657528:p17",
+  "411548657528:p18",
+  "411548657528:p19",
+  "411548657528:p20",
+  "411548657528:p21",
+  "411548657528:p22",
+  "411548657528:p23",
+  "411548657528:p24",
+  "411548657528:p25",
+  "411548657528:p26",
+  "411548657528:p29",
+  "411548657528:p30",
+  "411548657528:p31",
+  "411548657528:p32",
+  "411548657528:p33",
+  "411548657528:p34",
+  "411548657528:p35",
+  "411548657528:p36",
+  "411548657528:p37",
+  "411548657528:p38",
+  "411548657528:p40",
+  "411548657528:p41",
+  "411548657528:p42",
+  "411548657528:p43",
+  "411548657528:p44",
+  "411548657528:p46",
+  "411548657528:p47",
+  "411548657528:p48",
+  "411548657528:p49",
+  "411548657528:p50",
+  "411548657528:p51",
+  "411548657528:p52",
+  "411548657528:p53",
+  "411548657528:p54",
+  "411548657528:p55",
+  "411548657528:p56",
+  "411548657528:p57",
+  "411548657528:p58",
+  "411548657528:p59"
+ ]
+}

@@ -1,0 +1,349 @@
+{
+ "feature": "summary",
+ "version": "B",
+ "model": "gemini-3.5-flash-lite",
+ "trimmed_evidence": false,
+ "skipped_non_content": [
+  "acc50e4530db:p1",
+  "acc50e4530db:p2",
+  "acc50e4530db:p24"
+ ],
+ "generation": {
+  "ok": true,
+  "error": null,
+  "seconds": 7.649343099999896,
+  "usage": {
+   "promptTokenCount": 15908,
+   "candidatesTokenCount": 3059,
+   "totalTokenCount": 18967,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 15908
+    }
+   ],
+   "serviceTier": "standard"
+  },
+  "cached": false
+ },
+ "raw_output": {
+  "outline": [
+   {
+    "heading": "Requirements Engineering Basics",
+    "slide_ids": [
+     "acc50e4530db:p3",
+     "acc50e4530db:p4",
+     "acc50e4530db:p5",
+     "acc50e4530db:p6",
+     "acc50e4530db:p7"
+    ],
+    "key_points": [
+     "Requirements engineering is the process of establishing required services and operational constraints.",
+     "Requirements range from high-level abstract statements to detailed mathematical functional specifications.",
+     "User requirements are natural language descriptions for customers, whereas system requirements are structured documents for implementation.",
+     "Both user requirement definitions and system requirement specifications can be applied to practical systems like the MHC-PMS."
+    ]
+   },
+   {
+    "heading": "Functional and Non-Functional Requirements",
+    "slide_ids": [
+     "acc50e4530db:p8",
+     "acc50e4530db:p9",
+     "acc50e4530db:p10",
+     "acc50e4530db:p11",
+     "acc50e4530db:p12",
+     "acc50e4530db:p13",
+     "acc50e4530db:p14",
+     "acc50e4530db:p15",
+     "acc50e4530db:p16",
+     "acc50e4530db:p17",
+     "acc50e4530db:p18",
+     "acc50e4530db:p19",
+     "acc50e4530db:p20"
+    ],
+    "key_points": [
+     "Functional requirements state system services, reactions to inputs, and specific behaviors.",
+     "Imprecise requirements lead to ambiguity between user intentions and developer interpretations.",
+     "Non-functional requirements define system properties, constraints, and process requirements.",
+     "Non-functional classifications include product, organizational, and external requirements.",
+     "Verifiable non-functional requirements use objective measures such as training time and response speed."
+    ]
+   },
+   {
+    "heading": "Domain Requirements",
+    "slide_ids": [
+     "acc50e4530db:p21",
+     "acc50e4530db:p22",
+     "acc50e4530db:p23"
+    ],
+    "key_points": [
+     "Domain requirements arise from the system's operational domain and can impose new functional requirements or constraints.",
+     "Train deceleration is computed as $D_{train} = D_{control} + D_{gradient}$, where $D_{gradient} = 9.81 \\text{ms}^2 \\times \\text{compensated gradient} / \\alpha$, with specific terms defined for different train types.",
+     "Domain requirements suffer from problems of understandability and implicitness."
+    ]
+   },
+   {
+    "heading": "The Software Requirements Document",
+    "slide_ids": [
+     "acc50e4530db:p25",
+     "acc50e4530db:p26",
+     "acc50e4530db:p27",
+     "acc50e4530db:p28",
+     "acc50e4530db:p29",
+     "acc50e4530db:p30",
+     "acc50e4530db:p31",
+     "acc50e4530db:p32",
+     "acc50e4530db:p33",
+     "acc50e4530db:p34",
+     "acc50e4530db:p35",
+     "acc50e4530db:p36",
+     "acc50e4530db:p37",
+     "acc50e4530db:p38",
+     "acc50e4530db:p39"
+    ],
+    "key_points": [
+     "The software requirements document is the official statement of what developers must build, focusing on what rather than how.",
+     "Agile methods prefer user stories and incremental requirements, which can be problematic for critical systems.",
+     "Documents follow structures including a preface, introduction, user requirements, system architecture, models, and appendices.",
+     "Specifications can use natural language, structured natural language, design description languages, graphical notations, or mathematical specifications.",
+     "Tabular specifications define alternative courses of action, such as insulin pump computations where $\\text{CompDose} = 0$ or $\\text{round}((r_2 - r_1)/4)$ based on blood sugar readings $r_0, r_1, r_2$."
+    ]
+   },
+   {
+    "heading": "Requirements Engineering Processes",
+    "slide_ids": [
+     "acc50e4530db:p40",
+     "acc50e4530db:p41",
+     "acc50e4530db:p42",
+     "acc50e4530db:p43",
+     "acc50e4530db:p44",
+     "acc50e4530db:p45",
+     "acc50e4530db:p46"
+    ],
+    "key_points": [
+     "Generic activities include requirements elicitation, analysis, validation, and management.",
+     "Scenarios describe real-life usage including starting situations, normal flows, and exceptions.",
+     "Use cases are UML scenario-based techniques that identify actors and interactions.",
+     "UML use case diagrams map system actors like nurses, doctors, managers, and receptionists to specific actions."
+    ]
+   }
+  ],
+  "skipped_slides": [
+   "acc50e4530db:p2",
+   "acc50e4530db:p24"
+  ],
+  "title": "Revision Summary: Requirements Engineering",
+  "body": "## Overview\nThis lecture covers the fundamentals of requirements engineering, detailing how software requirements are elicited, analyzed, specified, and managed. It highlights the differences between functional, non-functional, and domain requirements, alongside documentation structures and agile alternatives.\n\n## Requirements Engineering Basics\n- Requirements engineering establishes the services a customer requires from a system and its operational constraints [acc50e4530db:p3].\n- Requirements serve a dual function: they act as a basis for contract bids requiring interpretation, and as the actual contract requiring detailed definitions [acc50e4530db:p4].\n- User requirements consist of natural language and diagrams written for customers, while system requirements are structured documents defining implementations [acc50e4530db:p6].\n- Specific examples like the MHC-PMS demonstrate high-level user requirements and detailed system specifications [acc50e4530db:p7].\n\n## Functional and Non-Functional Requirements\n- Functional requirements describe system services, reactions to inputs, and specific behaviors [acc50e4530db:p8].\n- Imprecise requirements cause ambiguity, such as differing interpretations of the term 'search' between users and developers [acc50e4530db:p11].\n- Non-functional requirements constrain system services and often apply system-wide, categorized into product, organizational, and external requirements [acc50e4530db:p8, acc50e4530db:p16].\n- Goals express general user intentions, whereas verifiable non-functional requirements use objective measures like training time or response speed [acc50e4530db:p18, acc50e4530db:p20].\n\n## Domain Requirements\n- Domain requirements originate from the operational domain and can introduce new functional constraints or specific computations [acc50e4530db:p21].\n- Train deceleration is calculated via the formula $$D_{train} = D_{control} + D_{gradient}$$, where $D_{gradient} = 9.81 \\text{ms}^2 \\times \\text{compensated gradient} / \\alpha$ represents the gradient component based on train type [acc50e4530db:p22].\n- Domain requirements present challenges due to specialized language and implicit assumptions by domain experts [acc50e4530db:p23].\n\n## The Software Requirements Document\n- The software requirements document is the official statement of system requirements, focusing strictly on what the system should do rather than design details [acc50e4530db:p25].\n- Agile methods replace heavy documentation with incremental requirements and user stories, which is difficult for critical systems [acc50e4530db:p26].\n- Specifications can be written using natural language, structured forms, design description languages, graphical notations, or mathematical specifications [acc50e4530db:p30].\n- Tabular specifications define alternative actions for insulin pumps, where $\\text{CompDose} = 0$ for falling or stable sugar levels, and $\\text{CompDose} = \\text{round}((r_2 - r_1)/4)$ for increasing levels based on readings $r_0, r_1,$ and $r_2$ [acc50e4530db:p39].\n\n## Requirements Engineering Processes\n- The requirements engineering process consists of four generic activities: elicitation, analysis, validation, and management [acc50e4530db:p40].\n- Scenarios provide real-life usage examples containing starting situations, normal flows, exception handling, and final states [acc50e4530db:p42].\n- Use cases use UML to identify system actors and model their interactions with the system [acc50e4530db:p45].\n\n## Key takeaways\n- Requirements engineering bridges customer needs and software implementation through structured processes [acc50e4530db:p3, acc50e4530db:p40].\n- Requirements are divided into functional services, non-functional constraints, and operational domain rules [acc50e4530db:p8, acc50e4530db:p21].\n- Natural language requirements risk ambiguity, which is mitigated by structured templates and tabular specifications [acc50e4530db:p30, acc50e4530db:p32].\n- Requirements documents guide development but vary based on system type and agile adoption [acc50e4530db:p26, acc50e4530db:p27].\n- Elicitation relies on stakeholders, scenarios, and UML use cases [acc50e4530db:p41, acc50e4530db:p45].",
+  "citations": [
+   "acc50e4530db:p3",
+   "acc50e4530db:p4",
+   "acc50e4530db:p6",
+   "acc50e4530db:p7",
+   "acc50e4530db:p8",
+   "acc50e4530db:p11",
+   "acc50e4530db:p16",
+   "acc50e4530db:p18",
+   "acc50e4530db:p20",
+   "acc50e4530db:p21",
+   "acc50e4530db:p22",
+   "acc50e4530db:p23",
+   "acc50e4530db:p25",
+   "acc50e4530db:p26",
+   "acc50e4530db:p27",
+   "acc50e4530db:p30",
+   "acc50e4530db:p32",
+   "acc50e4530db:p39",
+   "acc50e4530db:p40",
+   "acc50e4530db:p41",
+   "acc50e4530db:p42",
+   "acc50e4530db:p45"
+  ],
+  "uncertainties": [
+   "Slide 22 contains a plain text formula representation rather than proper mathematical typesetting for $D_{train}$, which is transcribed with subscript notation.",
+   "Several slides (e.g., slide 25 and 34) contain minor textual typos in the source evidence such as 'set of' instead of 'set out'."
+  ]
+ },
+ "status": "unchecked",
+ "output": {
+  "outline": [
+   {
+    "heading": "Requirements Engineering Basics",
+    "slide_ids": [
+     "acc50e4530db:p3",
+     "acc50e4530db:p4",
+     "acc50e4530db:p5",
+     "acc50e4530db:p6",
+     "acc50e4530db:p7"
+    ],
+    "key_points": [
+     "Requirements engineering is the process of establishing required services and operational constraints.",
+     "Requirements range from high-level abstract statements to detailed mathematical functional specifications.",
+     "User requirements are natural language descriptions for customers, whereas system requirements are structured documents for implementation.",
+     "Both user requirement definitions and system requirement specifications can be applied to practical systems like the MHC-PMS."
+    ]
+   },
+   {
+    "heading": "Functional and Non-Functional Requirements",
+    "slide_ids": [
+     "acc50e4530db:p8",
+     "acc50e4530db:p9",
+     "acc50e4530db:p10",
+     "acc50e4530db:p11",
+     "acc50e4530db:p12",
+     "acc50e4530db:p13",
+     "acc50e4530db:p14",
+     "acc50e4530db:p15",
+     "acc50e4530db:p16",
+     "acc50e4530db:p17",
+     "acc50e4530db:p18",
+     "acc50e4530db:p19",
+     "acc50e4530db:p20"
+    ],
+    "key_points": [
+     "Functional requirements state system services, reactions to inputs, and specific behaviors.",
+     "Imprecise requirements lead to ambiguity between user intentions and developer interpretations.",
+     "Non-functional requirements define system properties, constraints, and process requirements.",
+     "Non-functional classifications include product, organizational, and external requirements.",
+     "Verifiable non-functional requirements use objective measures such as training time and response speed."
+    ]
+   },
+   {
+    "heading": "Domain Requirements",
+    "slide_ids": [
+     "acc50e4530db:p21",
+     "acc50e4530db:p22",
+     "acc50e4530db:p23"
+    ],
+    "key_points": [
+     "Domain requirements arise from the system's operational domain and can impose new functional requirements or constraints.",
+     "Train deceleration is computed as $D_{train} = D_{control} + D_{gradient}$, where $D_{gradient} = 9.81 \\text{ms}^2 \\times \\text{compensated gradient} / \\alpha$, with specific terms defined for different train types.",
+     "Domain requirements suffer from problems of understandability and implicitness."
+    ]
+   },
+   {
+    "heading": "The Software Requirements Document",
+    "slide_ids": [
+     "acc50e4530db:p25",
+     "acc50e4530db:p26",
+     "acc50e4530db:p27",
+     "acc50e4530db:p28",
+     "acc50e4530db:p29",
+     "acc50e4530db:p30",
+     "acc50e4530db:p31",
+     "acc50e4530db:p32",
+     "acc50e4530db:p33",
+     "acc50e4530db:p34",
+     "acc50e4530db:p35",
+     "acc50e4530db:p36",
+     "acc50e4530db:p37",
+     "acc50e4530db:p38",
+     "acc50e4530db:p39"
+    ],
+    "key_points": [
+     "The software requirements document is the official statement of what developers must build, focusing on what rather than how.",
+     "Agile methods prefer user stories and incremental requirements, which can be problematic for critical systems.",
+     "Documents follow structures including a preface, introduction, user requirements, system architecture, models, and appendices.",
+     "Specifications can use natural language, structured natural language, design description languages, graphical notations, or mathematical specifications.",
+     "Tabular specifications define alternative courses of action, such as insulin pump computations where $\\text{CompDose} = 0$ or $\\text{round}((r_2 - r_1)/4)$ based on blood sugar readings $r_0, r_1, r_2$."
+    ]
+   },
+   {
+    "heading": "Requirements Engineering Processes",
+    "slide_ids": [
+     "acc50e4530db:p40",
+     "acc50e4530db:p41",
+     "acc50e4530db:p42",
+     "acc50e4530db:p43",
+     "acc50e4530db:p44",
+     "acc50e4530db:p45",
+     "acc50e4530db:p46"
+    ],
+    "key_points": [
+     "Generic activities include requirements elicitation, analysis, validation, and management.",
+     "Scenarios describe real-life usage including starting situations, normal flows, and exceptions.",
+     "Use cases are UML scenario-based techniques that identify actors and interactions.",
+     "UML use case diagrams map system actors like nurses, doctors, managers, and receptionists to specific actions."
+    ]
+   }
+  ],
+  "skipped_slides": [
+   "acc50e4530db:p2",
+   "acc50e4530db:p24"
+  ],
+  "title": "Revision Summary: Requirements Engineering",
+  "body": "## Overview\nThis lecture covers the fundamentals of requirements engineering, detailing how software requirements are elicited, analyzed, specified, and managed. It highlights the differences between functional, non-functional, and domain requirements, alongside documentation structures and agile alternatives.\n\n## Requirements Engineering Basics\n- Requirements engineering establishes the services a customer requires from a system and its operational constraints [acc50e4530db:p3].\n- Requirements serve a dual function: they act as a basis for contract bids requiring interpretation, and as the actual contract requiring detailed definitions [acc50e4530db:p4].\n- User requirements consist of natural language and diagrams written for customers, while system requirements are structured documents defining implementations [acc50e4530db:p6].\n- Specific examples like the MHC-PMS demonstrate high-level user requirements and detailed system specifications [acc50e4530db:p7].\n\n## Functional and Non-Functional Requirements\n- Functional requirements describe system services, reactions to inputs, and specific behaviors [acc50e4530db:p8].\n- Imprecise requirements cause ambiguity, such as differing interpretations of the term 'search' between users and developers [acc50e4530db:p11].\n- Non-functional requirements constrain system services and often apply system-wide, categorized into product, organizational, and external requirements [acc50e4530db:p8, acc50e4530db:p16].\n- Goals express general user intentions, whereas verifiable non-functional requirements use objective measures like training time or response speed [acc50e4530db:p18, acc50e4530db:p20].\n\n## Domain Requirements\n- Domain requirements originate from the operational domain and can introduce new functional constraints or specific computations [acc50e4530db:p21].\n- Train deceleration is calculated via the formula $$D_{train} = D_{control} + D_{gradient}$$, where $D_{gradient} = 9.81 \\text{ms}^2 \\times \\text{compensated gradient} / \\alpha$ represents the gradient component based on train type [acc50e4530db:p22].\n- Domain requirements present challenges due to specialized language and implicit assumptions by domain experts [acc50e4530db:p23].\n\n## The Software Requirements Document\n- The software requirements document is the official statement of system requirements, focusing strictly on what the system should do rather than design details [acc50e4530db:p25].\n- Agile methods replace heavy documentation with incremental requirements and user stories, which is difficult for critical systems [acc50e4530db:p26].\n- Specifications can be written using natural language, structured forms, design description languages, graphical notations, or mathematical specifications [acc50e4530db:p30].\n- Tabular specifications define alternative actions for insulin pumps, where $\\text{CompDose} = 0$ for falling or stable sugar levels, and $\\text{CompDose} = \\text{round}((r_2 - r_1)/4)$ for increasing levels based on readings $r_0, r_1,$ and $r_2$ [acc50e4530db:p39].\n\n## Requirements Engineering Processes\n- The requirements engineering process consists of four generic activities: elicitation, analysis, validation, and management [acc50e4530db:p40].\n- Scenarios provide real-life usage examples containing starting situations, normal flows, exception handling, and final states [acc50e4530db:p42].\n- Use cases use UML to identify system actors and model their interactions with the system [acc50e4530db:p45].\n\n## Key takeaways\n- Requirements engineering bridges customer needs and software implementation through structured processes [acc50e4530db:p3, acc50e4530db:p40].\n- Requirements are divided into functional services, non-functional constraints, and operational domain rules [acc50e4530db:p8, acc50e4530db:p21].\n- Natural language requirements risk ambiguity, which is mitigated by structured templates and tabular specifications [acc50e4530db:p30, acc50e4530db:p32].\n- Requirements documents guide development but vary based on system type and agile adoption [acc50e4530db:p26, acc50e4530db:p27].\n- Elicitation relies on stakeholders, scenarios, and UML use cases [acc50e4530db:p41, acc50e4530db:p45].",
+  "citations": [
+   "acc50e4530db:p3",
+   "acc50e4530db:p4",
+   "acc50e4530db:p6",
+   "acc50e4530db:p7",
+   "acc50e4530db:p8",
+   "acc50e4530db:p11",
+   "acc50e4530db:p16",
+   "acc50e4530db:p18",
+   "acc50e4530db:p20",
+   "acc50e4530db:p21",
+   "acc50e4530db:p22",
+   "acc50e4530db:p23",
+   "acc50e4530db:p25",
+   "acc50e4530db:p26",
+   "acc50e4530db:p27",
+   "acc50e4530db:p30",
+   "acc50e4530db:p32",
+   "acc50e4530db:p39",
+   "acc50e4530db:p40",
+   "acc50e4530db:p41",
+   "acc50e4530db:p42",
+   "acc50e4530db:p45"
+  ],
+  "uncertainties": [
+   "Slide 22 contains a plain text formula representation rather than proper mathematical typesetting for $D_{train}$, which is transcribed with subscript notation.",
+   "Several slides (e.g., slide 25 and 34) contain minor textual typos in the source evidence such as 'set of' instead of 'set out'."
+  ]
+ },
+ "evidence_slides": [
+  "acc50e4530db:p3",
+  "acc50e4530db:p4",
+  "acc50e4530db:p5",
+  "acc50e4530db:p6",
+  "acc50e4530db:p7",
+  "acc50e4530db:p8",
+  "acc50e4530db:p9",
+  "acc50e4530db:p10",
+  "acc50e4530db:p11",
+  "acc50e4530db:p12",
+  "acc50e4530db:p13",
+  "acc50e4530db:p14",
+  "acc50e4530db:p15",
+  "acc50e4530db:p16",
+  "acc50e4530db:p17",
+  "acc50e4530db:p18",
+  "acc50e4530db:p19",
+  "acc50e4530db:p20",
+  "acc50e4530db:p21",
+  "acc50e4530db:p22",
+  "acc50e4530db:p23",
+  "acc50e4530db:p25",
+  "acc50e4530db:p26",
+  "acc50e4530db:p27",
+  "acc50e4530db:p28",
+  "acc50e4530db:p29",
+  "acc50e4530db:p30",
+  "acc50e4530db:p31",
+  "acc50e4530db:p32",
+  "acc50e4530db:p33",
+  "acc50e4530db:p34",
+  "acc50e4530db:p35",
+  "acc50e4530db:p36",
+  "acc50e4530db:p37",
+  "acc50e4530db:p38",
+  "acc50e4530db:p39",
+  "acc50e4530db:p40",
+  "acc50e4530db:p41",
+  "acc50e4530db:p42",
+  "acc50e4530db:p43",
+  "acc50e4530db:p44",
+  "acc50e4530db:p45",
+  "acc50e4530db:p46"
+ ]
+}

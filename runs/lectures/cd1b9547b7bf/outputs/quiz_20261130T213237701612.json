@@ -1,0 +1,352 @@
+{
+ "quiz_id": "81bf7b76a7a9",
+ "feature": "quiz",
+ "version": "A",
+ "model": "gemini-3.5-flash-lite",
+ "topic": null,
+ "requested": 5,
+ "questions": [
+  {
+   "stem": "What core principle of MLOps ensures that every trained model can be completely rebuilt from versioned code, data, and configuration?",
+   "options": [
+    "Automation",
+    "Monitoring",
+    "Collaboration",
+    "Reproducibility"
+   ],
+   "answer_index": 3,
+   "bloom_level": "understand",
+   "difficulty": "easy",
+   "explanation": "Reproducibility is defined as the core principle ensuring that every model must be rebuildable from versioned code, data, and configuration [cd1b9547b7bf:p1].",
+   "distractor_rationales": [
+    "Automation refers to training, testing, and deployment running through CI/CD pipelines rather than by hand.",
+    "Monitoring refers to watching deployed models for data drift, latency, and accuracy decay.",
+    "Collaboration refers to data scientists and engineers sharing one model registry and review process."
+   ],
+   "citations": [
+    "cd1b9547b7bf:p1"
+   ]
+  },
+  {
+   "stem": "Which quality gate requirement must a model satisfy before it is permitted to move from the Validation stage to the Deployment stage?",
+   "options": [
+    "A fairness check showing no subgroup error rate exceeding the overall error rate",
+    "An accuracy at least 2 percentage points above the current production model",
+    "Sign-off from a single reviewer in the Platform Engineering team",
+    "A p95 latency under 100 ms with single-replica deployment"
+   ],
+   "answer_index": 1,
+   "bloom_level": "apply",
+   "difficulty": "medium",
+   "explanation": "A model may only move from Validation to Deployment after it passes the quality gate requiring an accuracy at least 2 percentage points above the current production model [cd1b9547b7bf:p1].",
+   "distractor_rationales": [
+    "The fairness check specifies that no subgroup error rate can be more than 1.5 times the overall error rate, not equal to it.",
+    "Approval requires sign-off from two reviewers, with at least one coming from the Platform Engineering team.",
+    "The required p95 latency is under 250 ms rather than 100 ms, and serving requires a minimum of 2 replicas."
+   ],
+   "citations": [
+    "cd1b9547b7bf:p1"
+   ]
+  },
+  {
+   "stem": "Which tool is designated in the standard tool stack for tracking machine learning experiments by logging parameters, metrics, and artifacts for every run?",
+   "options": [
+    "Evidently",
+    "DVC",
+    "MLflow",
+    "Ollama"
+   ],
+   "answer_index": 2,
+   "bloom_level": "remember",
+   "difficulty": "easy",
+   "explanation": "MLflow is used for experiment tracking, where every run logs parameters, metrics, and artifacts [cd1b9547b7bf:p1].",
+   "distractor_rationales": [
+    "Evidently is used alongside Prometheus and Grafana for generating drift reports.",
+    "DVC is used for data versioning with remote storage on an S3-compatible bucket.",
+    "Ollama is used for local LLM inference in internal RAG prototypes."
+   ],
+   "citations": [
+    "cd1b9547b7bf:p1"
+   ]
+  },
+  {
+   "stem": "What action is automatically triggered when the Population Stability Index exceeds 0.25 on any top-10 feature in production?",
+   "options": [
+    "An automatic retraining job runs.",
+    "The on-call engineer is paged immediately.",
+    "A shadow model is deployed for 72 hours.",
+    "Traffic is throttled by a canary release."
+   ],
+   "answer_index": 0,
+   "bloom_level": "remember",
+   "difficulty": "easy",
+   "explanation": "According to the monitoring policy, a PSI above 0.25 on any top-10 feature triggers an automatic retraining job [cd1b9547b7bf:p2].",
+   "distractor_rationales": [
+    "Paging the on-call engineer happens when accuracy falls more than 5% below the deployment value, not due to a high PSI threshold [cd1b9547b7bf:p2].",
+    "Deploying a shadow model is part of the retraining policy lifecycle, not a direct response triggered by reaching a PSI of 0.25 [cd1b9547b7bf:p2].",
+    "A canary release follows the shadow period, rather than being directly triggered by crossing the PSI threshold [cd1b9547b7bf:p2]."
+   ],
+   "citations": [
+    "cd1b9547b7bf:p2"
+   ]
+  },
+  {
+   "stem": "During the release process for a retrained model, what is the purpose of the initial 72-hour shadow period?",
+   "options": [
+    "To receive copies of live traffic without affecting users while testing the new model",
+    "To allow manual rollback to the previous registry version within 15 minutes",
+    "To limit drift-triggered retraining runs to ensure stability",
+    "To route 10% of live user traffic to the new model version for evaluation"
+   ],
+   "answer_index": 0,
+   "bloom_level": "understand",
+   "difficulty": "medium",
+   "explanation": "Each retrained model is first deployed as a shadow model for 72 hours, receiving copies of live traffic without affecting users [cd1b9547b7bf:p2].",
+   "distractor_rationales": [
+    "Rolling back within 15 minutes is a separate deployment requirement for the registry version, not the definition of the shadow period [cd1b9547b7bf:p2].",
+    "Limiting drift-triggered retraining to twice per week is a constraint to avoid unstable model churn, distinct from shadow deployment [cd1b9547b7bf:p2].",
+    "Routing 10% of traffic describes the canary release phase that occurs after the shadow period, not the shadow period itself [cd1b9547b7bf:p2]."
+   ],
+   "citations": [
+    "cd1b9547b7bf:p2"
+   ]
+  }
+ ],
+ "item_status": [
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked"
+ ],
+ "withheld": [],
+ "items": [
+  {
+   "question": {
+    "stem": "What core principle of MLOps ensures that every trained model can be completely rebuilt from versioned code, data, and configuration?",
+    "options": [
+     "Automation",
+     "Monitoring",
+     "Collaboration",
+     "Reproducibility"
+    ],
+    "answer_index": 3,
+    "bloom_level": "understand",
+    "difficulty": "easy",
+    "explanation": "Reproducibility is defined as the core principle ensuring that every model must be rebuildable from versioned code, data, and configuration [cd1b9547b7bf:p1].",
+    "distractor_rationales": [
+     "Automation refers to training, testing, and deployment running through CI/CD pipelines rather than by hand.",
+     "Monitoring refers to watching deployed models for data drift, latency, and accuracy decay.",
+     "Collaboration refers to data scientists and engineers sharing one model registry and review process."
+    ],
+    "citations": [
+     "cd1b9547b7bf:p1"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "cd1b9547b7bf:p1"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "Which quality gate requirement must a model satisfy before it is permitted to move from the Validation stage to the Deployment stage?",
+    "options": [
+     "A fairness check showing no subgroup error rate exceeding the overall error rate",
+     "An accuracy at least 2 percentage points above the current production model",
+     "Sign-off from a single reviewer in the Platform Engineering team",
+     "A p95 latency under 100 ms with single-replica deployment"
+    ],
+    "answer_index": 1,
+    "bloom_level": "apply",
+    "difficulty": "medium",
+    "explanation": "A model may only move from Validation to Deployment after it passes the quality gate requiring an accuracy at least 2 percentage points above the current production model [cd1b9547b7bf:p1].",
+    "distractor_rationales": [
+     "The fairness check specifies that no subgroup error rate can be more than 1.5 times the overall error rate, not equal to it.",
+     "Approval requires sign-off from two reviewers, with at least one coming from the Platform Engineering team.",
+     "The required p95 latency is under 250 ms rather than 100 ms, and serving requires a minimum of 2 replicas."
+    ],
+    "citations": [
+     "cd1b9547b7bf:p1"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "cd1b9547b7bf:p1"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "Which tool is designated in the standard tool stack for tracking machine learning experiments by logging parameters, metrics, and artifacts for every run?",
+    "options": [
+     "Evidently",
+     "DVC",
+     "MLflow",
+     "Ollama"
+    ],
+    "answer_index": 2,
+    "bloom_level": "remember",
+    "difficulty": "easy",
+    "explanation": "MLflow is used for experiment tracking, where every run logs parameters, metrics, and artifacts [cd1b9547b7bf:p1].",
+    "distractor_rationales": [
+     "Evidently is used alongside Prometheus and Grafana for generating drift reports.",
+     "DVC is used for data versioning with remote storage on an S3-compatible bucket.",
+     "Ollama is used for local LLM inference in internal RAG prototypes."
+    ],
+    "citations": [
+     "cd1b9547b7bf:p1"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "cd1b9547b7bf:p1"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "What action is automatically triggered when the Population Stability Index exceeds 0.25 on any top-10 feature in production?",
+    "options": [
+     "An automatic retraining job runs.",
+     "The on-call engineer is paged immediately.",
+     "A shadow model is deployed for 72 hours.",
+     "Traffic is throttled by a canary release."
+    ],
+    "answer_index": 0,
+    "bloom_level": "remember",
+    "difficulty": "easy",
+    "explanation": "According to the monitoring policy, a PSI above 0.25 on any top-10 feature triggers an automatic retraining job [cd1b9547b7bf:p2].",
+    "distractor_rationales": [
+     "Paging the on-call engineer happens when accuracy falls more than 5% below the deployment value, not due to a high PSI threshold [cd1b9547b7bf:p2].",
+     "Deploying a shadow model is part of the retraining policy lifecycle, not a direct response triggered by reaching a PSI of 0.25 [cd1b9547b7bf:p2].",
+     "A canary release follows the shadow period, rather than being directly triggered by crossing the PSI threshold [cd1b9547b7bf:p2]."
+    ],
+    "citations": [
+     "cd1b9547b7bf:p2"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "cd1b9547b7bf:p2"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "During the release process for a retrained model, what is the purpose of the initial 72-hour shadow period?",
+    "options": [
+     "To receive copies of live traffic without affecting users while testing the new model",
+     "To allow manual rollback to the previous registry version within 15 minutes",
+     "To limit drift-triggered retraining runs to ensure stability",
+     "To route 10% of live user traffic to the new model version for evaluation"
+    ],
+    "answer_index": 0,
+    "bloom_level": "understand",
+    "difficulty": "medium",
+    "explanation": "Each retrained model is first deployed as a shadow model for 72 hours, receiving copies of live traffic without affecting users [cd1b9547b7bf:p2].",
+    "distractor_rationales": [
+     "Rolling back within 15 minutes is a separate deployment requirement for the registry version, not the definition of the shadow period [cd1b9547b7bf:p2].",
+     "Limiting drift-triggered retraining to twice per week is a constraint to avoid unstable model churn, distinct from shadow deployment [cd1b9547b7bf:p2].",
+     "Routing 10% of traffic describes the canary release phase that occurs after the shadow period, not the shadow period itself [cd1b9547b7bf:p2]."
+    ],
+    "citations": [
+     "cd1b9547b7bf:p2"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "cd1b9547b7bf:p2"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  }
+ ],
+ "parts": [
+  {
+   "slides": [
+    "cd1b9547b7bf:p1"
+   ],
+   "requested": 3,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 3.0285528999993403,
+    "usage": {
+     "promptTokenCount": 1870,
+     "candidatesTokenCount": 833,
+     "totalTokenCount": 2703,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 1870
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": false
+   },
+   "notes": "All three questions are fully supported by the single-page lecture evidence provided."
+  },
+  {
+   "slides": [
+    "cd1b9547b7bf:p2"
+   ],
+   "requested": 2,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 3.2703437999989546,
+    "usage": {
+     "promptTokenCount": 1586,
+     "candidatesTokenCount": 849,
+     "totalTokenCount": 2435,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 1586
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": false
+   },
+   "format_repair": {
+    "task": "R0",
+    "ok": true,
+    "error": null,
+    "seconds": 2.9215077000008023,
+    "usage": {
+     "promptTokenCount": 2252,
+     "candidatesTokenCount": 865,
+     "totalTokenCount": 3117,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 2252
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "repair_notes": [
+     {
+      "finding": "Question 1: Slide ids inside the stem or options",
+      "action": "fixed",
+      "reason": "Removed slide citations from the answer options so that citations only appear in the explanation and citations array."
+     },
+     {
+      "finding": "Question 2: Slide ids inside the stem or options",
+      "action": "fixed",
+      "reason": "Removed slide citations from the answer options so that citations only appear in the explanation and citations array."
+     }
+    ]
+   },
+   "notes": "Generated two questions covering monitoring drift thresholds and model rollout procedures based on the provided slide, removing citations from stems and options."
+  }
+ ]
+}

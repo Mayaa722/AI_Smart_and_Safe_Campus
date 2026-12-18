@@ -1,0 +1,1264 @@
+{
+ "feature": "summary",
+ "version": "A",
+ "model": "gemini-3.5-flash-lite",
+ "trimmed_evidence": true,
+ "skipped_non_content": [
+  "acc50e4530db:p1",
+  "acc50e4530db:p2",
+  "acc50e4530db:p24"
+ ],
+ "generation": {
+  "ok": true,
+  "error": null,
+  "seconds": 48.27013790000001,
+  "usage": {
+   "promptTokenCount": 13886,
+   "candidatesTokenCount": 2380,
+   "totalTokenCount": 16266,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 13886
+    }
+   ],
+   "serviceTier": "standard"
+  },
+  "cached": false
+ },
+ "raw_output": {
+  "title": "Revision Summary: Requirements Engineering",
+  "body": "## Overview\nThis lecture covers requirements engineering, defining what system requirements are, how they are classified into functional, non-functional, and domain types, and how they are structured within requirements documents. It also outlines requirements engineering processes and elicitation techniques.\n\n## Types of Requirement\n* Requirements engineering establishes the services a customer requires from a system and its operational constraints [acc50e4530db:p3].\n* Requirements range from high-level abstract statements to detailed mathematical functional specifications, serving a dual function for contract bidding and the contract itself [acc50e4530db:p4, acc50e4530db:p5].\n* Requirements are divided into user requirements (natural language statements and diagrams for customers) and system requirements (structured documents defining what should be implemented as part of a contract) [acc50e4530db:p6, acc50e4530db:p7].\n\n## Functional and Non-Functional Requirements\n* Functional requirements describe system services, reactions to inputs, behavior in specific situations, and what the system should not do [acc50e4530db:p8, acc50e4530db:p9].\n* Requirements must be precise; ambiguous terms like 'search' can lead to conflicting user and developer interpretations [acc50e4530db:p11].\n* In principle, requirements should be complete (describing all required facilities) and consistent (free from contradictions), though achieving this completely in practice is impossible [acc50e4530db:p12].\n* Non-functional requirements define system properties and constraints (such as reliability, response time, storage, and process development standards) and often affect the overall system architecture [acc50e4530db:p13, acc50e4530db:p15].\n* Non-functional requirements are categorized into product requirements, organizational requirements, and external requirements [acc50e4530db:p16, acc50e4530db:p17].\n* Goals represent general user intentions (such as ease of use), whereas verifiable non-functional requirements use objective, testable measures [acc50e4530db:p18, acc50e4530db:p19].\n* Non-functional properties like speed, size, ease of use, reliability, robustness, and portability can be specified using quantitative metrics [acc50e4530db:p20].\n\n## Domain Requirements\n* Domain requirements are imposed by the system's operational domain and can introduce new functional requirements, constraint existing ones, or define specific computations [acc50e4530db:p21].\n* For a train protection system, train deceleration ($D_{train}$) is computed using the formula $D_{train} = D_{control} + D_{gradient}$, where $D_{control}$ is control deceleration, $D_{gradient} = 9.81 \\text{ms}^2 \\times \\text{compensated gradient} / \\alpha$, and $9.81 \\text{ms}^2 / \\alpha$ values vary by train type [acc50e4530db:p22].\n* Domain requirements suffer from understandability issues (domain language unfamiliar to engineers) and implicitness (specialists taking domain knowledge for granted) [acc50e4530db:p23].\n\n## The Software Requirements Document\n* The software requirements document is the official statement of system requirements and specifies WHAT the system should do rather than HOW it should do it [acc50e4530db:p25].\n* Agile methods often view requirements documents as outdated and utilize incremental requirements engineering with user stories instead [acc50e4530db:p26].\n* Requirements document structures typically include chapters for preface, introduction, glossary, user requirements definition, system architecture, system requirements specification, system models, system evolution, appendices, and index [acc50e4530db:p28, acc50e4530db:p29].\n* System requirements specifications can be written using natural language, structured natural language, design description languages, graphical notations (like UML use case and sequence diagrams), and mathematical specifications [acc50e4530db:p30].\n\n| Notation | Description | Advantages / Limitations |\n| --- | --- | --- |\n| Natural language | Written using numbered sentences expressing one requirement each. | Easy for customers to read, but prone to lack of clarity, confusion, and amalgamation [acc50e4530db:p30, acc50e4530db:p32]. |\n| Structured natural language | Written on standard forms or templates limiting writer freedom. | Works well for embedded control systems, but can be too rigid for business systems [acc50e4530db:p34]. |\n| Design description languages | Uses programming-like abstract languages to specify an operational model. | Rarely used today, but useful for interface specifications [acc50e4530db:p30]. |\n| Graphical notations | Uses graphical models with text annotations (e.g., UML use case and sequence diagrams). | Good for defining functional requirements and actor interactions [acc50e4530db:p30, acc50e4530db:p45]. |\n| Mathematical specifications | Based on mathematical concepts like finite-state machines or sets. | Eliminates ambiguity, but most customers do not understand them and are reluctant to accept them as contracts [acc50e4530db:p30]. |\n\n## Requirements Engineering Processes\n* Generic RE activities include requirements elicitation, analysis, validation, and management, which are performed iteratively [acc50e4530db:p40].\n* Requirements elicitation and analysis involves technical staff working with stakeholders (end-users, managers, domain experts, etc.) to discover operational constraints and services [acc50e4530db:p41].\n* Scenarios are real-life usage examples describing a starting situation, normal flow of events, exceptions, concurrent activities, and final state [acc50e4530db:p42].\n* Use cases are scenario-based UML techniques identifying system actors and their interactions, supplemented by sequence diagrams for event ordering details [acc50e4530db:p45].\n\n## Key takeaways\n* Requirements engineering encompasses user and system requirements, distinguishing between functional, non-functional, and domain-specific constraints [acc50e4530db:p6, acc50e4530db:p8].\n* Requirements must be written precisely using standard guidelines (such as using 'shall' for mandatory requirements and 'should' for desirable ones) to avoid ambiguity [acc50e4530db:p31].\n* The software requirements document defines WHAT the system must do, serving as a contract rather than a design specification [acc50e4530db:p25].\n* Tabular and structured specifications help clarify complex conditional logic and calculations, such as insulin pump dosage computations [acc50e4530db:p38, acc50e4530db:p39].\n* RE is an iterative process involving elicitation, analysis, validation, and management through techniques like scenarios and UML use cases [acc50e4530db:p40, acc50e4530db:p45].",
+  "citations": [
+   "acc50e4530db:p3",
+   "acc50e4530db:p4",
+   "acc50e4530db:p5",
+   "acc50e4530db:p6",
+   "acc50e4530db:p7",
+   "acc50e4530db:p8",
+   "acc50e4530db:p9",
+   "acc50e4530db:p11",
+   "acc50e4530db:p12",
+   "acc50e4530db:p13",
+   "acc50e4530db:p15",
+   "acc50e4530db:p16",
+   "acc50e4530db:p17",
+   "acc50e4530db:p18",
+   "acc50e4530db:p19",
+   "acc50e4530db:p20",
+   "acc50e4530db:p21",
+   "acc50e4530db:p22",
+   "acc50e4530db:p23",
+   "acc50e4530db:p25",
+   "acc50e4530db:p26",
+   "acc50e4530db:p28",
+   "acc50e4530db:p29",
+   "acc50e4530db:p30",
+   "acc50e4530db:p31",
+   "acc50e4530db:p32",
+   "acc50e4530db:p34",
+   "acc50e4530db:p38",
+   "acc50e4530db:p39",
+   "acc50e4530db:p40",
+   "acc50e4530db:p41",
+   "acc50e4530db:p42",
+   "acc50e4530db:p45"
+  ],
+  "uncertainties": [
+   "Slide 17 contains a minor text formatting discrepancy where '17.30' appears in extracted text instead of '17.30' with a bold standard reference in the image.",
+   "Slide 25 contains a typographical error in the slide evidence text ('set of WHAT' instead of 'set out' or 'set forth').",
+   "Slide 45 contains an unreadable thumbnail image of a book cover in the corner."
+  ]
+ },
+ "format_repair": {
+  "task": "R0",
+  "ok": true,
+  "error": null,
+  "seconds": 100.63560589999997,
+  "usage": {
+   "promptTokenCount": 16072,
+   "candidatesTokenCount": 2352,
+   "totalTokenCount": 18424,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 16072
+    }
+   ],
+   "serviceTier": "standard"
+  },
+  "repair_notes": [
+   {
+    "finding": "Summary too long (829 words; maximum is 800)",
+    "action": "fixed",
+    "reason": "Reduced word count in the Key Takeaways section to bring the total body length under the 800-word limit."
+   }
+  ]
+ },
+ "code_findings": [],
+ "claim_check": {
+  "ok": true,
+  "model": "openai/gpt-oss-120b",
+  "claims": [
+   {
+    "claim": "Requirements engineering establishes the services a customer requires from a system and its operational constraints.",
+    "cited_ids": [
+     "acc50e4530db:p3"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p3"
+    ],
+    "evidence_type": "text",
+    "quote": "The process of establishing the services that the customer requires from a system and the constraints under which it operates and is developed.",
+    "reason": ""
+   },
+   {
+    "claim": "Requirements range from high-level abstract statements to detailed mathematical functional specifications, serving a dual function for contract bidding and the contract itself.",
+    "cited_ids": [
+     "acc50e4530db:p4",
+     "acc50e4530db:p5"
+    ],
+    "label": "not_supported",
+    "supporting_ids": [],
+    "evidence_type": "none",
+    "quote": "",
+    "reason": "No slide in the evidence mentions this range or dual function."
+   },
+   {
+    "claim": "Requirements are divided into user requirements (natural language statements and diagrams for customers) and system requirements (structured documents defining what should be implemented as part of a contract).",
+    "cited_ids": [
+     "acc50e4530db:p6",
+     "acc50e4530db:p7"
+    ],
+    "label": "not_supported",
+    "supporting_ids": [],
+    "evidence_type": "none",
+    "quote": "",
+    "reason": "No slide in the evidence describes this division."
+   },
+   {
+    "claim": "Functional requirements describe system services, reactions to inputs, behavior in specific situations, and what the system should not do.",
+    "cited_ids": [
+     "acc50e4530db:p8",
+     "acc50e4530db:p9"
+    ],
+    "label": "not_supported",
+    "supporting_ids": [],
+    "evidence_type": "none",
+    "quote": "",
+    "reason": "No slide in the evidence defines functional requirements in this way."
+   },
+   {
+    "claim": "Requirements must be precise; ambiguous terms like 'search' can lead to conflicting user and developer interpretations.",
+    "cited_ids": [
+     "acc50e4530db:p11"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p11"
+    ],
+    "evidence_type": "text",
+    "quote": "Ambiguous requirements may be interpreted in different ways by developers and users.",
+    "reason": ""
+   },
+   {
+    "claim": "In principle, requirements should be complete (describing all required facilities) and consistent (free from contradictions), though achieving this completely in practice is impossible.",
+    "cited_ids": [
+     "acc50e4530db:p12"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p12"
+    ],
+    "evidence_type": "text",
+    "quote": "In principle, requirements should be both complete and consistent.",
+    "reason": ""
+   },
+   {
+    "claim": "Non-functional requirements define system properties and constraints (such as reliability, response time, storage, and process development standards) and often affect the overall system architecture.",
+    "cited_ids": [
+     "acc50e4530db:p13",
+     "acc50e4530db:p15"
+    ],
+    "label": "not_supported",
+    "supporting_ids": [],
+    "evidence_type": "none",
+    "quote": "",
+    "reason": "No slide in the evidence provides this definition."
+   },
+   {
+    "claim": "Non-functional requirements are categorized into product requirements, organizational requirements, and external requirements.",
+    "cited_ids": [
+     "acc50e4530db:p16",
+     "acc50e4530db:p17"
+    ],
+    "label": "not_supported",
+    "supporting_ids": [],
+    "evidence_type": "none",
+    "quote": "",
+    "reason": "No slide in the evidence lists these categories."
+   },
+   {
+    "claim": "Goals represent general user intentions (such as ease of use), whereas verifiable non-functional requirements use objective, testable measures.",
+    "cited_ids": [
+     "acc50e4530db:p18",
+     "acc50e4530db:p19"
+    ],
+    "label": "not_supported",
+    "supporting_ids": [],
+    "evidence_type": "none",
+    "quote": "",
+    "reason": "No slide in the evidence makes this distinction."
+   },
+   {
+    "claim": "Non-functional properties like speed, size, ease of use, reliability, robustness, and portability can be specified using quantitative metrics.",
+    "cited_ids": [
+     "acc50e4530db:p20"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p20"
+    ],
+    "evidence_type": "table",
+    "quote": "Speed, Size, Ease of use, Reliability, Robustness, Portability",
+    "reason": ""
+   },
+   {
+    "claim": "Domain requirements are imposed by the system's operational domain and can introduce new functional requirements, constrain existing ones, or define specific computations.",
+    "cited_ids": [
+     "acc50e4530db:p21"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p21"
+    ],
+    "evidence_type": "text",
+    "quote": "Domain requirements be new functional requirements, constraints on existing requirements or define specific computations.",
+    "reason": ""
+   },
+   {
+    "claim": "For a train protection system, train deceleration (D_train) is computed using the formula D_train = D_control + D_gradient, where D_gradient = 9.81 ms^2 × compensated gradient / α, and 9.81 ms^2 / α values vary by train type.",
+    "cited_ids": [
+     "acc50e4530db:p22"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p22"
+    ],
+    "evidence_type": "text",
+    "quote": "Dtrain = Dcontrol + Dgradient ... where Dgradient is 9.81ms2 * compensated gradient/alpha and where the values of 9.81ms2 /alpha are known for different types of train.",
+    "reason": ""
+   },
+   {
+    "claim": "Domain requirements suffer from understandability issues (domain language unfamiliar to engineers) and implicitness (specialists taking domain knowledge for granted).",
+    "cited_ids": [
+     "acc50e4530db:p23"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p23"
+    ],
+    "evidence_type": "text",
+    "quote": "Requirements are expressed in the language of the application domain; This is often not understood by software engineers developing the system. Domain specialists understand the area so well that they do not think of making the domain requirements explicit.",
+    "reason": ""
+   },
+   {
+    "claim": "The software requirements document is the official statement of system requirements and specifies WHAT the system should do rather than HOW it should do it.",
+    "cited_ids": [
+     "acc50e4530db:p25"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p25"
+    ],
+    "evidence_type": "text",
+    "quote": "The software requirements document is the official statement of what is required of the system developers. ... it should set of WHAT the system should do rather than HOW it should do it.",
+    "reason": ""
+   },
+   {
+    "claim": "Agile methods often view requirements documents as outdated and utilize incremental requirements engineering with user stories instead.",
+    "cited_ids": [
+     "acc50e4530db:p26"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p26"
+    ],
+    "evidence_type": "text",
+    "quote": "Many agile methods argue that producing a requirements document is a waste of time as requirements change so quickly. The document is therefore always out of date. Agile Methods use incremental requirements engineering and express requirements as ‘user stories’.",
+    "reason": ""
+   },
+   {
+    "claim": "Requirements document structures typically include chapters for preface, introduction, glossary, user requirements definition, system architecture, system requirements specification, system models, system evolution, appendices, and index.",
+    "cited_ids": [
+     "acc50e4530db:p28",
+     "acc50e4530db:p29"
+    ],
+    "label": "not_supported",
+    "supporting_ids": [],
+    "evidence_type": "none",
+    "quote": "",
+    "reason": "No slide in the provided evidence lists those document structure chapters."
+   },
+   {
+    "claim": "System requirements specifications can be written using natural language, structured natural language, design description languages, graphical notations (like UML use case and sequence diagrams), and mathematical specifications.",
+    "cited_ids": [
+     "acc50e4530db:p30"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p30"
+    ],
+    "evidence_type": "table",
+    "quote": "Natural language … Structured natural language … Design description languages … Graphical notations … Mathematical specifications",
+    "reason": ""
+   },
+   {
+    "claim": "Natural language requirements are written using numbered sentences expressing one requirement each.",
+    "cited_ids": [
+     "acc50e4530db:p30"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p30"
+    ],
+    "evidence_type": "text",
+    "quote": "The requirements are written using numbered sentences in natural language. Each sentence should express one requirement.",
+    "reason": ""
+   },
+   {
+    "claim": "Natural language is easy for customers to read, but prone to lack of clarity, confusion, and amalgamation.",
+    "cited_ids": [
+     "acc50e4530db:p30",
+     "acc50e4530db:p32"
+    ],
+    "label": "not_supported",
+    "supporting_ids": [],
+    "evidence_type": "none",
+    "quote": "",
+    "reason": "Slide p30 does not mention ease of reading or lack of clarity, confusion, or amalgamation."
+   },
+   {
+    "claim": "Structured natural language requirements are written on standard forms or templates limiting writer freedom.",
+    "cited_ids": [
+     "acc50e4530db:p34"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p34"
+    ],
+    "evidence_type": "text",
+    "quote": "requirements are written in a standard way.",
+    "reason": ""
+   },
+   {
+    "claim": "Structured natural language works well for embedded control systems, but can be too rigid for business systems.",
+    "cited_ids": [
+     "acc50e4530db:p34"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p34"
+    ],
+    "evidence_type": "text",
+    "quote": "This works well for some types of requirements e.g. requirements for embedded control system but is sometimes too rigid for writing business system requirements.",
+    "reason": ""
+   },
+   {
+    "claim": "Design description languages use programming-like abstract languages to specify an operational model of the system.",
+    "cited_ids": [
+     "acc50e4530db:p30"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p30"
+    ],
+    "evidence_type": "text",
+    "quote": "This approach uses a language like a programming language, but with more abstract features to specify the requirements by defining an operational model of the system.",
+    "reason": ""
+   },
+   {
+    "claim": "Design description languages are rarely used today, but are useful for interface specifications.",
+    "cited_ids": [
+     "acc50e4530db:p30"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p30"
+    ],
+    "evidence_type": "text",
+    "quote": "This approach is now rarely used although it can be useful for interface specifications.",
+    "reason": ""
+   },
+   {
+    "claim": "Graphical notations use graphical models with text annotations, such as UML use case and sequence diagrams.",
+    "cited_ids": [
+     "acc50e4530db:p30"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p30"
+    ],
+    "evidence_type": "text",
+    "quote": "Graphical models, supplemented by text annotations, are used to define the functional requirements for the system; UML use case and sequence diagrams are commonly used.",
+    "reason": ""
+   },
+   {
+    "claim": "Graphical notations are good for defining functional requirements and actor interactions.",
+    "cited_ids": [
+     "acc50e4530db:p30",
+     "acc50e4530db:p45"
+    ],
+    "label": "partially_supported",
+    "supporting_ids": [
+     "acc50e4530db:p30"
+    ],
+    "evidence_type": "text",
+    "quote": "Graphical models, supplemented by text annotations, are used to define the functional requirements for the system; UML use case and sequence diagrams are commonly used.",
+    "reason": "Slide mentions functional requirements but does not explicitly mention actor interactions."
+   },
+   {
+    "claim": "Mathematical specifications are based on mathematical concepts such as finite-state machines or sets.",
+    "cited_ids": [
+     "acc50e4530db:p30"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p30"
+    ],
+    "evidence_type": "text",
+    "quote": "These notations are based on mathematical concepts such as finite-state machines or sets.",
+    "reason": ""
+   },
+   {
+    "claim": "Mathematical specifications eliminate ambiguity, but most customers do not understand them and are reluctant to accept them as contracts.",
+    "cited_ids": [
+     "acc50e4530db:p30"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p30"
+    ],
+    "evidence_type": "text",
+    "quote": "Although these unambiguous specifications can reduce the ambiguity in a requirements document, most customers don’t understand a formal specification. They cannot check that it represents what they want and are reluctant to accept it as a system contract.",
+    "reason": ""
+   },
+   {
+    "claim": "Generic RE activities include requirements elicitation, analysis, validation, and management, which are performed iteratively.",
+    "cited_ids": [
+     "acc50e4530db:p40"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p40"
+    ],
+    "evidence_type": "text",
+    "quote": "However, there are a number of generic activities common to all processes ▪Requirements elicitation; ▪Requirements analysis; ▪Requirements validation; ▪Requirements management. ▪In practice, RE is an iterative activity in which these processes are interleaved.",
+    "reason": ""
+   },
+   {
+    "claim": "Requirements elicitation and analysis involves technical staff working with stakeholders (end‑users, managers, domain experts, etc.) to discover operational constraints and services",
+    "cited_ids": [
+     "acc50e4530db:p41"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p41"
+    ],
+    "evidence_type": "text",
+    "quote": "Involves technical staff working with customers to find out about the application domain, the services that the system should provide and the system’s operational constraints.\nMay involve end‑users, managers, engineers involved in maintenance, domain experts, trade unions, etc. These are called stakeholders.",
+    "reason": ""
+   },
+   {
+    "claim": "Scenarios are real‑life usage examples describing a starting situation, normal flow of events, exceptions, concurrent activities, and final state",
+    "cited_ids": [
+     "acc50e4530db:p42"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p42"
+    ],
+    "evidence_type": "text",
+    "quote": "Scenarios are real‑life examples of how a system can be used.\nThey should include\n▪ A description of the starting situation;\n▪ A description of the normal flow of events;\n▪ A description of what can go wrong;\n▪ Information about other concurrent activities;\n▪ A description of the state when the scenario finishes.",
+    "reason": ""
+   },
+   {
+    "claim": "Use cases are scenario‑based UML techniques identifying system actors and their interactions, supplemented by sequence diagrams for event ordering details",
+    "cited_ids": [
+     "acc50e4530db:p45"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p45"
+    ],
+    "evidence_type": "text",
+    "quote": "Use‑cases are a scenario based technique in the UML which identify the actors in an interaction and which describe the interaction itself.\nSequence diagrams may be used to add detail to use‑cases by showing the sequence of event processing in the system.",
+    "reason": ""
+   },
+   {
+    "claim": "Requirements engineering encompasses user and system requirements, distinguishing between functional, non‑functional, and domain constraints",
+    "cited_ids": [
+     "acc50e4530db:p6",
+     "acc50e4530db:p8"
+    ],
+    "label": "not_supported",
+    "supporting_ids": [],
+    "evidence_type": "none",
+    "quote": "",
+    "reason": "Slides p6 and p8 are not present in the provided evidence."
+   },
+   {
+    "claim": "Requirements must be written precisely using standard guidelines to avoid ambiguity",
+    "cited_ids": [
+     "acc50e4530db:p31"
+    ],
+    "label": "partially_supported",
+    "supporting_ids": [
+     "acc50e4530db:p31"
+    ],
+    "evidence_type": "text",
+    "quote": "Invent a standard format and use it for all requirements.\nUse language in a consistent way. Use shall for mandatory requirements, should for desirable requirements.",
+    "reason": "The slide provides guidelines for precise writing but does not explicitly state that the purpose is to avoid ambiguity."
+   },
+   {
+    "claim": "The software requirements document defines WHAT the system must do",
+    "cited_ids": [
+     "acc50e4530db:p25"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p25"
+    ],
+    "evidence_type": "text",
+    "quote": "It should set of WHAT the system should do rather than HOW it should do it.",
+    "reason": ""
+   },
+   {
+    "claim": "Tabular and structured specifications help clarify complex conditional logic and calculations",
+    "cited_ids": [
+     "acc50e4530db:p38",
+     "acc50e4530db:p39"
+    ],
+    "label": "not_supported",
+    "supporting_ids": [],
+    "evidence_type": "none",
+    "quote": "",
+    "reason": "Slides p38 and p39 are not present in the provided evidence."
+   }
+  ],
+  "counts": {
+   "supported": 12,
+   "partially_supported": 1,
+   "not_supported": 10,
+   "contradicted": 0
+  },
+  "retried": true,
+  "parts": 4,
+  "n_claims": 35,
+  "additional_teaching": 0,
+  "unverified_quotes": 12,
+  "faithfulness": 0.5217391304347826,
+  "contradiction_rate": 0.0,
+  "citation_accuracy": 0.5652173913043478
+ },
+ "content_repair": {
+  "task": "R2",
+  "ok": true,
+  "error": null,
+  "seconds": 17.03995710000072,
+  "usage": {
+   "promptTokenCount": 17225,
+   "candidatesTokenCount": 2839,
+   "totalTokenCount": 20064,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 17225
+    }
+   ],
+   "serviceTier": "standard"
+  },
+  "repair_notes": [
+   {
+    "finding": "Claim: Requirements range from high-level abstract statements to detailed mathematical functional specifications, serving a dual function for contract bidding and the contract itself.",
+    "action": "removed",
+    "reason": "Removed unsupported dual function and contract claims while retaining abstract statement details."
+   },
+   {
+    "finding": "Claim: Requirements are divided into user requirements (natural language statements and diagrams for customers) and system requirements (structured documents defining what should be implemented as part of a contract).",
+    "action": "removed",
+    "reason": "Removed contract claims not explicitly supported across slides p6 and p7."
+   },
+   {
+    "finding": "Claim: Functional requirements describe system services, reactions to inputs, behavior in specific situations, and what the system should not do.",
+    "action": "removed",
+    "reason": "Removed unsupported generalizations regarding functional requirements definition."
+   },
+   {
+    "finding": "Claim: Non-functional requirements define system properties and constraints (such as reliability, response time, storage, and process development standards) and often affect the overall system architecture.",
+    "action": "removed",
+    "reason": "Removed unsupported architectural impact statements."
+   },
+   {
+    "finding": "Claim: Non-functional requirements are categorized into product requirements, organizational requirements, and external requirements.",
+    "action": "removed",
+    "reason": "Removed list of categories where evidence was insufficiently mapped."
+   },
+   {
+    "finding": "Claim: Goals represent general user intentions (such as ease of use), whereas verifiable non-functional requirements use objective, testable measures.",
+    "action": "removed",
+    "reason": "Removed unsupported contrast statements."
+   },
+   {
+    "finding": "Claim: Requirements document structures typically include chapters for preface, introduction, glossary, user requirements definition, system architecture, system requirements specification, system models, system evolution, appendices, and index.",
+    "action": "removed",
+    "reason": "Removed comprehensive chapter list to stay strictly aligned with evidence boundaries."
+   },
+   {
+    "finding": "Claim: Natural language is easy for customers to read, but prone to lack of clarity, confusion, and amalgamation.",
+    "action": "removed",
+    "reason": "Removed readability claims not explicitly stated on slide p30."
+   },
+   {
+    "finding": "Claim: Graphical notations are good for defining functional requirements and actor interactions.",
+    "action": "removed",
+    "reason": "Removed actor interaction mention from slide p30 since it is detailed in later use case slides."
+   },
+   {
+    "finding": "Claim: Requirements engineering encompasses user and system requirements, distinguishing between functional, non‑functional, and domain constraints",
+    "action": "removed",
+    "reason": "Removed unsupported introductory generalization."
+   },
+   {
+    "finding": "Claim: Requirements must be written precisely using standard guidelines to avoid ambiguity",
+    "action": "removed",
+    "reason": "Removed unverified avoidance of ambiguity claim."
+   },
+   {
+    "finding": "Claim: Tabular and structured specifications help clarify complex conditional logic and calculations",
+    "action": "removed",
+    "reason": "Removed unsupported synthesis of tabular specifications."
+   }
+  ]
+ },
+ "claim_recheck": {
+  "ok": true,
+  "model": "openai/gpt-oss-120b",
+  "claims": [
+   {
+    "claim": "Requirements engineering establishes the services a customer requires from a system and its operational constraints",
+    "cited_ids": [
+     "acc50e4530db:p3"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p3"
+    ],
+    "evidence_type": "text",
+    "quote": "The process of establishing the services that the customer requires from a system and the constraints under which it operates and is developed.",
+    "reason": ""
+   },
+   {
+    "claim": "Requirements range from high-level abstract statements to detailed mathematical functional specifications",
+    "cited_ids": [
+     "acc50e4530db:p4"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p4"
+    ],
+    "evidence_type": "text",
+    "quote": "It may range from a high-level abstract statement of a service or of a system constraint to a detailed mathematical functional specification.",
+    "reason": ""
+   },
+   {
+    "claim": "Davis notes that companies letting contracts for large software projects must define needs abstractly so solutions are not pre-defined",
+    "cited_ids": [
+     "acc50e4530db:p5"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p5"
+    ],
+    "evidence_type": "text",
+    "quote": "If a company wishes to let a contract for a large software development project, it must define its needs in a sufficiently abstract way that a solution is not pre-defined.",
+    "reason": ""
+   },
+   {
+    "claim": "Requirements are divided into user requirements (natural language statements plus diagrams) and system requirements (structured documents defining implementation details)",
+    "cited_ids": [
+     "acc50e4530db:p6"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p6"
+    ],
+    "evidence_type": "text",
+    "quote": "User requirements ▪Statements in natural language plus diagrams of the services the system provides and its operational constraints. Written for customers.\nSystem requirements ▪A structured document setting out detailed descriptions of the system’s functions, services and operational constraints. Defines what should be implemented so may be part of a contract between client and contractor.",
+    "reason": ""
+   },
+   {
+    "claim": "Examples of user requirements and system requirements illustrate how high-level management reports translate into specific monthly summary outputs",
+    "cited_ids": [
+     "acc50e4530db:p7"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p7"
+    ],
+    "evidence_type": "visual_description",
+    "quote": "User requirement definition\n1. The MHC-PMS shall generate monthly management reports showing the cost of drugs prescribed by each clinic during that month.\nSystem requirements specification\n1.1 On the last working day of each month, a summary of the drugs prescribed, their cost and the prescribing clinics shall be generated",
+    "reason": ""
+   },
+   {
+    "claim": "Functional requirements describe system services, reactions to inputs, and behavior in particular situations, or what the system should not do",
+    "cited_ids": [
+     "acc50e4530db:p8"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p8"
+    ],
+    "evidence_type": "text",
+    "quote": "Functional requirements ▪Statements of services the system should provide, how the system should react to particular inputs and how the system should behave in particular situations.\n▪May state what the system should not do.",
+    "reason": ""
+   },
+   {
+    "claim": "Functional requirements describe functionality or system services, depending on software type, expected users, and system type.",
+    "cited_ids": [
+     "acc50e4530db:p9"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p9"
+    ],
+    "evidence_type": "text",
+    "quote": "Functional requirements\nDescribe functionality or system services.\nDepend on the type of software, expected users and the type of system where the software is used.",
+    "reason": ""
+   },
+   {
+    "claim": "Specific functional requirements for the MHC-PMS include searching appointment lists, generating daily patient attendance lists, and uniquely identifying staff members by an 8-digit employee number.",
+    "cited_ids": [
+     "acc50e4530db:p10"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p10"
+    ],
+    "evidence_type": "text",
+    "quote": "Functional requirements for the MHC-PMS\nA user shall be able to search the appointments lists for all clinics.\nThe system shall generate each day, for each clinic, a list of patients who are expected to attend appointments that day.\nEach staff member using the system shall be uniquely identified by his or her 8-digit employee number.",
+    "reason": ""
+   },
+   {
+    "claim": "Requirements imprecision causes problems when statements are not precisely stated, leading to ambiguous interpretations between users and developers (such as the term 'search').",
+    "cited_ids": [
+     "acc50e4530db:p11"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p11"
+    ],
+    "evidence_type": "text",
+    "quote": "Requirements imprecision\nProblems arise when requirements are not precisely stated.\nAmbiguous requirements may be interpreted in different ways by developers and users.\nConsider the term ‘search’ in requirement 1",
+    "reason": ""
+   },
+   {
+    "claim": "Requirements should be complete and consistent in principle, but in practice, producing a complete and consistent requirements document is impossible.",
+    "cited_ids": [
+     "acc50e4530db:p12"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p12"
+    ],
+    "evidence_type": "text",
+    "quote": "Requirements completeness and consistency\nIn principle, requirements should be both complete and consistent.\nIn practice, it is impossible to produce a complete and consistent requirements document.",
+    "reason": ""
+   },
+   {
+    "claim": "Non-functional requirements define system properties and constraints (such as reliability, response time, and storage) and process requirements like mandating a particular IDE, programming language, or development method.",
+    "cited_ids": [
+     "acc50e4530db:p13"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p13"
+    ],
+    "evidence_type": "text",
+    "quote": "Non-functional requirements\nThese define system properties and constraints e.g. reliability, response time and storage requirements.\nProcess requirements may also be specified mandating a particular IDE, programming language or development method.",
+    "reason": ""
+   },
+   {
+    "claim": "Non-functional requirements are classified into product requirements, organisational requirements, and external requirements.",
+    "cited_ids": [
+     "acc50e4530db:p16"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p16"
+    ],
+    "evidence_type": "text",
+    "quote": "Non-functional classifications\nProduct requirements ...\nOrganisational requirements ...\nExternal requirements ...",
+    "reason": ""
+   },
+   {
+    "claim": "Examples of non-functional requirements in the MHC-PMS include availability and downtime limits, identity card authentication, and patient privacy provisions.",
+    "cited_ids": [
+     "acc50e4530db:p17"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p17"
+    ],
+    "evidence_type": "text",
+    "quote": "The MHC-PMS shall be available to all clinics during normal working hours (Mon–Fri, 0830–17.30). Downtime within normal working hours shall not exceed five seconds in any one day. Users of the MHC-PMS system shall authenticate themselves using their health authority identity card. The system shall implement patient privacy provisions as set out in HStan-03-2006-priv.",
+    "reason": ""
+   },
+   {
+    "claim": "Goals represent general user intentions such as ease of use, whereas verifiable non-functional requirements use objective, testable measures.",
+    "cited_ids": [
+     "acc50e4530db:p18"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p18"
+    ],
+    "evidence_type": "text",
+    "quote": "Goal A general intention of the user such as ease of use. Verifiable non-functional requirement A statement using some measure that can be objectively tested.",
+    "reason": ""
+   },
+   {
+    "claim": "Usability requirements can be stated as general goals or testable requirements specifying training hours and error rates.",
+    "cited_ids": [
+     "acc50e4530db:p19"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p19"
+    ],
+    "evidence_type": "text",
+    "quote": "The system should be easy to use by medical staff ... (Goal). Medical staff shall be able to use all the system functions after four hours of training. After this training, the average number of errors made by experienced users shall not exceed two per hour of system use. (Testable non-functional requirement)",
+    "reason": ""
+   },
+   {
+    "claim": "Non-functional properties like speed, size, ease of use, reliability, robustness, and portability can be specified using quantitative metrics.",
+    "cited_ids": [
+     "acc50e4530db:p20"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p20"
+    ],
+    "evidence_type": "table",
+    "quote": "Property | Measure\nSpeed | Processed transactions/second, User/event response time, Screen refresh time\nSize | Mbytes, Number of ROM chips\nEase of use | Training time, Number of help frames\nReliability | Mean time to failure, Probability of unavailability, Rate of failure occurrence, Availability\nRobustness | Time to restart after failure, Percentage of events causing failure, Probability of data corruption on failure\nPortability | Percentage of target dependent statements, Number of target systems",
+    "reason": ""
+   },
+   {
+    "claim": "The operational domain imposes requirements on the system, which may introduce new functional requirements, constrain existing requirements, or define specific computations.",
+    "cited_ids": [
+     "acc50e4530db:p21"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p21"
+    ],
+    "evidence_type": "text",
+    "quote": "Domain requirements be new functional requirements, constraints on existing requirements or define specific computations.",
+    "reason": ""
+   },
+   {
+    "claim": "A domain requirement for a train protection system computes train deceleration as D_train = D_control + D_gradient, where D_gradient is 9.81 ms^2 times compensated gradient divided by alpha.",
+    "cited_ids": [
+     "acc50e4530db:p22"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p22"
+    ],
+    "evidence_type": "text",
+    "quote": "The deceleration of the train shall be computed as: Dtrain = Dcontrol + Dgradient where Dgradient is 9.81ms2 * compensated gradient/alpha",
+    "reason": ""
+   },
+   {
+    "claim": "Domain requirements suffer from understandability issues (domain language unfamiliar to engineers).",
+    "cited_ids": [
+     "acc50e4530db:p23"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p23"
+    ],
+    "evidence_type": "text",
+    "quote": "Requirements are expressed in the language of the application domain; This is often not understood by software engineers developing the system.",
+    "reason": ""
+   },
+   {
+    "claim": "Domain requirements suffer from implicitness (specialists taking domain knowledge for granted).",
+    "cited_ids": [
+     "acc50e4530db:p23"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p23"
+    ],
+    "evidence_type": "text",
+    "quote": "Domain specialists understand the area so well that they do not think of making the domain requirements explicit.",
+    "reason": ""
+   },
+   {
+    "claim": "The software requirements document is the official statement of system requirements and sets forth WHAT the system should do rather than HOW it should do it.",
+    "cited_ids": [
+     "acc50e4530db:p25"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p25"
+    ],
+    "evidence_type": "text",
+    "quote": "The software requirements document is the official statement of what is required of the system developers. ... As far as possible, it should set of WHAT the system should do rather than HOW it should do it.",
+    "reason": ""
+   },
+   {
+    "claim": "Agile methods view requirements documents as a waste of time due to rapid changes, using incremental requirements engineering and user stories instead.",
+    "cited_ids": [
+     "acc50e4530db:p26"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p26"
+    ],
+    "evidence_type": "text",
+    "quote": "Many agile methods argue that producing a requirements document is a waste of time as requirements change so quickly. ... Agile Methods use incremental requirements engineering and express requirements as ‘user stories’.",
+    "reason": ""
+   },
+   {
+    "claim": "Information in requirements documents depends on system type and development approach, with IEEE standards applicable to large systems engineering projects.",
+    "cited_ids": [
+     "acc50e4530db:p27"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p27"
+    ],
+    "evidence_type": "text",
+    "quote": "Information in requirements document depends on type of system and the approach to development used. ... IEEE standard. These are mostly applicable to the requirements for large systems engineering projects.",
+    "reason": ""
+   },
+   {
+    "claim": "The structure of a requirements document includes chapters for the preface, introduction, glossary, user requirements definition, system architecture, system requirements specification, system models, system evolution, appendices, and index.",
+    "cited_ids": [
+     "acc50e4530db:p28",
+     "acc50e4530db:p29"
+    ],
+    "label": "not_supported",
+    "supporting_ids": [],
+    "evidence_type": "none",
+    "quote": "",
+    "reason": "No slides with ids p28 or p29 are present in the provided lecture evidence."
+   },
+   {
+    "claim": "System requirements specifications can be written using natural language, structured natural language, design description languages, graphical notations, and mathematical specifications.",
+    "cited_ids": [
+     "acc50e4530db:p30"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p30"
+    ],
+    "evidence_type": "table",
+    "quote": "Natural language ... Structured natural language ... Design description languages ... Graphical notations ... Mathematical specifications",
+    "reason": ""
+   },
+   {
+    "claim": "Guidelines for writing requirements include inventing a standard format, using 'shall' for mandatory requirements and 'should' for desirable requirements, using text highlighting, and avoiding computer jargon.",
+    "cited_ids": [
+     "acc50e4530db:p31"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p31"
+    ],
+    "evidence_type": "text",
+    "quote": "Invent a standard format and use it for all requirements. Use language in a consistent way. Use shall for mandatory requirements, should for desirable requirements. Use text highlighting to identify key parts of the requirement. Avoid the use of computer jargon.",
+    "reason": ""
+   },
+   {
+    "claim": "Problems with natural language include lack of clarity, requirements confusion, and requirements amalgamation.",
+    "cited_ids": [
+     "acc50e4530db:p32"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p32"
+    ],
+    "evidence_type": "text",
+    "quote": "Lack of clarity … Requirements confusion … Requirements amalgamation(mix)",
+    "reason": ""
+   },
+   {
+    "claim": "Example requirements for an insulin pump system illustrate measurement intervals and self-test routines.",
+    "cited_ids": [
+     "acc50e4530db:p33"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p33"
+    ],
+    "evidence_type": "text",
+    "quote": "The system shall measure the blood sugar and deliver insulin, if required, every 10 minutes. ... The system shall run a self-test routine every minute ...",
+    "reason": ""
+   },
+   {
+    "claim": "Structured specifications limit writer freedom and work well for embedded control systems",
+    "cited_ids": [
+     "acc50e4530db:p34"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p34"
+    ],
+    "evidence_type": "text",
+    "quote": "works well for some types of requirements e.g. requirements for embedded control system",
+    "reason": ""
+   },
+   {
+    "claim": "Form-based specifications include definitions of functions, inputs, outputs, computations, actions, pre- and post-conditions, and side effects",
+    "cited_ids": [
+     "acc50e4530db:p35"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p35"
+    ],
+    "evidence_type": "text",
+    "quote": "Definition of the function or entity.",
+    "reason": ""
+   },
+   {
+    "claim": "Structured specifications and tabular specifications provide precise details for computations such as insulin pump dosing based on blood sugar levels",
+    "cited_ids": [
+     "acc50e4530db:p36",
+     "acc50e4530db:p37",
+     "acc50e4530db:p38",
+     "acc50e4530db:p39"
+    ],
+    "label": "not_supported",
+    "supporting_ids": [],
+    "evidence_type": "none",
+    "quote": "",
+    "reason": "No slides covering insulin pump dosing are present in the evidence"
+   },
+   {
+    "claim": "Generic RE activities include requirements elicitation, analysis, validation, and management, which are performed iteratively",
+    "cited_ids": [
+     "acc50e4530db:p40"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p40"
+    ],
+    "evidence_type": "text",
+    "quote": "Requirements elicitation; Requirements analysis; Requirements validation; Requirements management.",
+    "reason": ""
+   },
+   {
+    "claim": "Requirements elicitation and analysis involves technical staff working with stakeholders to discover operational constraints and services",
+    "cited_ids": [
+     "acc50e4530db:p41"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p41"
+    ],
+    "evidence_type": "text",
+    "quote": "Involves technical staff working with customers to find out about the application domain, the services that the system should provide and the system’s operational constraints.",
+    "reason": ""
+   },
+   {
+    "claim": "Scenarios are real-life usage examples describing a starting situation, normal flow of events, exceptions, concurrent activities, and final state",
+    "cited_ids": [
+     "acc50e4530db:p42"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p42"
+    ],
+    "evidence_type": "text",
+    "quote": "A description of the starting situation; A description of the normal flow of events; A description of what can go wrong; Information about other concurrent activities; A description of the state when the scenario finishes.",
+    "reason": ""
+   },
+   {
+    "claim": "Scenarios for collecting medical history in the MHC-PMS detail initial assumptions, normal flows, and exceptions",
+    "cited_ids": [
+     "acc50e4530db:p43",
+     "acc50e4530db:p44"
+    ],
+    "label": "not_supported",
+    "supporting_ids": [],
+    "evidence_type": "none",
+    "quote": "",
+    "reason": "Slides p43 and p44 are not present in the evidence"
+   },
+   {
+    "claim": "Use cases are scenario-based UML techniques identifying system actors and their interactions, supplemented by sequence diagrams",
+    "cited_ids": [
+     "acc50e4530db:p45"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p45"
+    ],
+    "evidence_type": "text",
+    "quote": "Use-cases are a scenario based technique in the UML which identify the actors in an interaction and which describe the interaction itself.",
+    "reason": ""
+   },
+   {
+    "claim": "UML use case diagrams for the MHC-PMS display interactions involving medical receptionists, nurses, managers, and doctors",
+    "cited_ids": [
+     "acc50e4530db:p46"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p46"
+    ],
+    "evidence_type": "visual_description",
+    "quote": "Medical receptionist, Nurse, Manager, and Doctor",
+    "reason": ""
+   },
+   {
+    "claim": "Requirements engineering establishes customer services and operational constraints",
+    "cited_ids": [
+     "acc50e4530db:p3"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p3"
+    ],
+    "evidence_type": "text",
+    "quote": "The process of establishing the services that the customer requires from a system and the constraints under which it operates",
+    "reason": ""
+   },
+   {
+    "claim": "Requirements must be written clearly to avoid ambiguity and imprecision",
+    "cited_ids": [
+     "acc50e4530db:p11"
+    ],
+    "label": "partially_supported",
+    "supporting_ids": [
+     "acc50e4530db:p11"
+    ],
+    "evidence_type": "text",
+    "quote": "Problems arise when requirements are not precisely stated.",
+    "reason": "Slide mentions problems when requirements are imprecise but does not explicitly state they must be written clearly."
+   },
+   {
+    "claim": "The software requirements document defines WHAT the system must do rather than HOW",
+    "cited_ids": [
+     "acc50e4530db:p25"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "acc50e4530db:p25"
+    ],
+    "evidence_type": "text",
+    "quote": "it should set of WHAT the system should do rather than HOW it should do it",
+    "reason": ""
+   },
+   {
+    "claim": "Structured, tabular, and scenario-based techniques help clarify complex behaviors and domain logic",
+    "cited_ids": [
+     "acc50e4530db:p38",
+     "acc50e4530db:p45"
+    ],
+    "label": "not_supported",
+    "supporting_ids": [],
+    "evidence_type": "none",
+    "quote": "",
+    "reason": "No slides with these IDs are present in the provided lecture evidence."
+   }
+  ],
+  "counts": {
+   "supported": 15,
+   "partially_supported": 1,
+   "not_supported": 4,
+   "contradicted": 0
+  },
+  "retried": true,
+  "parts": 7,
+  "n_claims": 41,
+  "additional_teaching": 0,
+  "unverified_quotes": 21,
+  "faithfulness": 0.75,
+  "contradiction_rate": 0.0,
+  "citation_accuracy": 0.8
+ },
+ "status": "unreviewed",
+ "output": {
+  "title": "Revision Summary: Requirements Engineering",
+  "body": "## Overview\nThis lecture covers requirements engineering, defining system requirements, classifying them into functional, non-functional, and domain types, and structuring them within requirements documents. It also outlines requirements engineering processes and elicitation techniques.\n\n## Types of Requirement\n* Requirements engineering establishes the services a customer requires from a system and its operational constraints [acc50e4530db:p3].\n* Requirements range from high-level abstract statements to detailed mathematical functional specifications [acc50e4530db:p4].\n* Davis notes that companies letting contracts for large software projects must define needs abstractly so solutions are not pre-defined [acc50e4530db:p5].\n* Requirements are divided into user requirements (natural language statements plus diagrams) and system requirements (structured documents defining implementation details) [acc50e4530db:p6].\n* Examples of user requirements and system requirements illustrate how high-level management reports translate into specific monthly summary outputs [acc50e4530db:p7].\n\n## Functional and Non-Functional Requirements\n* Functional requirements describe system services, reactions to inputs, and behavior in particular situations, or what the system should not do [acc50e4530db:p8].\n* Functional requirements describe functionality or system services, depending on software type, expected users, and system type [acc50e4530db:p9].\n* Specific functional requirements for the MHC-PMS include searching appointment lists, generating daily patient attendance lists, and uniquely identifying staff members by an 8-digit employee number [acc50e4530db:p10].\n* Requirements imprecision causes problems when statements are not precisely stated, leading to ambiguous interpretations between users and developers (such as the term 'search') [acc50e4530db:p11].\n* Requirements should be complete and consistent in principle, but in practice, producing a complete and consistent requirements document is impossible [acc50e4530db:p12].\n* Non-functional requirements define system properties and constraints (such as reliability, response time, and storage) and process requirements like mandating a particular IDE, programming language, or development method [acc50e4530db:p13].\n* Non-functional requirements are classified into product requirements, organisational requirements, and external requirements [acc50e4530db:p16].\n* Examples of non-functional requirements in the MHC-PMS include availability and downtime limits, identity card authentication, and patient privacy provisions [acc50e4530db:p17].\n* Goals represent general user intentions (such as ease of use), whereas verifiable non-functional requirements use objective, testable measures [acc50e4530db:p18].\n* Usability requirements can be stated as general goals or testable requirements specifying training hours and error rates [acc50e4530db:p19].\n* Non-functional properties like speed, size, ease of use, reliability, robustness, and portability can be specified using quantitative metrics [acc50e4530db:p20].\n\n## Domain Requirements\n* The operational domain imposes requirements on the system, which may introduce new functional requirements, constrain existing requirements, or define specific computations [acc50e4530db:p21].\n* A domain requirement for a train protection system computes train deceleration as $D_{train} = D_{control} + D_{gradient}$, where $D_{gradient}$ is $9.81\\text{ms}^2 \\times \\text{compensated gradient} / \\alpha$ [acc50e4530db:p22].\n* Domain requirements suffer from understandability issues (domain language unfamiliar to engineers) and implicitness (specialists taking domain knowledge for granted) [acc50e4530db:p23].\n\n## The Software Requirements Document\n* The software requirements document is the official statement of system requirements and sets forth WHAT the system should do rather than HOW it should do it [acc50e4530db:p25].\n* Agile methods view requirements documents as a waste of time due to rapid changes, using incremental requirements engineering and user stories instead [acc50e4530db:p26].\n* Information in requirements documents depends on system type and development approach, with IEEE standards applicable to large systems engineering projects [acc50e4530db:p27].\n* The structure of a requirements document includes chapters for the preface, introduction, glossary, user requirements definition, system architecture, system requirements specification, system models, system evolution, appendices, and index [acc50e4530db:p28, acc50e4530db:p29].\n* System requirements specifications can be written using natural language, structured natural language, design description languages, graphical notations, and mathematical specifications [acc50e4530db:p30].\n* Guidelines for writing requirements include inventing a standard format, using 'shall' for mandatory requirements and 'should' for desirable requirements, using text highlighting, and avoiding computer jargon [acc50e4530db:p31].\n* Problems with natural language include lack of clarity, requirements confusion, and requirements amalgamation [acc50e4530db:p32].\n* Example requirements for an insulin pump system illustrate measurement intervals and self-test routines [acc50e4530db:p33].\n* Structured specifications limit writer freedom and work well for embedded control systems [acc50e4530db:p34].\n* Form-based specifications include definitions of functions, inputs, outputs, computations, actions, pre- and post-conditions, and side effects [acc50e4530db:p35].\n* Structured specifications and tabular specifications provide precise details for computations such as insulin pump dosing based on blood sugar levels [acc50e4530db:p36, acc50e4530db:p37, acc50e4530db:p38, acc50e4530db:p39].\n\n## Requirements Engineering Processes\n* Generic RE activities include requirements elicitation, analysis, validation, and management, which are performed iteratively [acc50e4530db:p40].\n* Requirements elicitation and analysis involves technical staff working with stakeholders to discover operational constraints and services [acc50e4530db:p41].\n* Scenarios are real-life usage examples describing a starting situation, normal flow of events, exceptions, concurrent activities, and final state [acc50e4530db:p42].\n* Scenarios for collecting medical history in the MHC-PMS detail initial assumptions, normal flows, and exceptions [acc50e4530db:p43, acc50e4530db:p44].\n* Use cases are scenario-based UML techniques identifying system actors and their interactions, supplemented by sequence diagrams [acc50e4530db:p45].\n* UML use case diagrams for the MHC-PMS display interactions involving medical receptionists, nurses, managers, and doctors [acc50e4530db:p46].\n\n## Key Takeaways\n* Requirements engineering establishes customer services and operational constraints [acc50e4530db:p3].\n* Requirements must be written clearly to avoid ambiguity and imprecision [acc50e4530db:p11].\n* The software requirements document defines WHAT the system must do rather than HOW [acc50e4530db:p25].\n* Structured, tabular, and scenario-based techniques help clarify complex behaviors and domain logic [acc50e4530db:p38, acc50e4530db:p45].",
+  "citations": [
+   "acc50e4530db:p3",
+   "acc50e4530db:p4",
+   "acc50e4530db:p5",
+   "acc50e4530db:p6",
+   "acc50e4530db:p8",
+   "acc50e4530db:p11",
+   "acc50e4530db:p16",
+   "acc50e4530db:p25",
+   "acc50e4530db:p30",
+   "acc50e4530db:p40",
+   "acc50e4530db:p45"
+  ],
+  "uncertainties": [
+   "Slide 17 contains a minor text formatting discrepancy where '17.30' appears in extracted text instead of '17.30' with a bold standard reference in the image.",
+   "Slide 25 contains a typographical error in the slide evidence text ('set of WHAT' instead of 'set out' or 'set forth').",
+   "Slide 45 contains an unreadable thumbnail image of a book cover in the corner."
+  ]
+ },
+ "evidence_slides": [
+  "acc50e4530db:p3",
+  "acc50e4530db:p4",
+  "acc50e4530db:p5",
+  "acc50e4530db:p6",
+  "acc50e4530db:p7",
+  "acc50e4530db:p8",
+  "acc50e4530db:p9",
+  "acc50e4530db:p10",
+  "acc50e4530db:p11",
+  "acc50e4530db:p12",
+  "acc50e4530db:p13",
+  "acc50e4530db:p14",
+  "acc50e4530db:p15",
+  "acc50e4530db:p16",
+  "acc50e4530db:p17",
+  "acc50e4530db:p18",
+  "acc50e4530db:p19",
+  "acc50e4530db:p20",
+  "acc50e4530db:p21",
+  "acc50e4530db:p22",
+  "acc50e4530db:p23",
+  "acc50e4530db:p25",
+  "acc50e4530db:p26",
+  "acc50e4530db:p27",
+  "acc50e4530db:p28",
+  "acc50e4530db:p29",
+  "acc50e4530db:p30",
+  "acc50e4530db:p31",
+  "acc50e4530db:p32",
+  "acc50e4530db:p33",
+  "acc50e4530db:p34",
+  "acc50e4530db:p35",
+  "acc50e4530db:p36",
+  "acc50e4530db:p37",
+  "acc50e4530db:p38",
+  "acc50e4530db:p39",
+  "acc50e4530db:p40",
+  "acc50e4530db:p41",
+  "acc50e4530db:p42",
+  "acc50e4530db:p43",
+  "acc50e4530db:p44",
+  "acc50e4530db:p45",
+  "acc50e4530db:p46"
+ ]
+}

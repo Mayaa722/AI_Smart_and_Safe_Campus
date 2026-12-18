@@ -1,0 +1,74 @@
+{
+ "doc_id": "790f99fbc0fc",
+ "sha256": "790f99fbc0fc0c45de45a2ae98dfc55424975a490541aa8e22d5630fce604034",
+ "name": "Solar_PV_Lecture_Test_Document.pdf",
+ "type": "pdf",
+ "page_count": 2,
+ "has_images": true,
+ "warnings": [],
+ "pages": [
+  {
+   "page": 1,
+   "source_id": "790f99fbc0fc:p1",
+   "doc_id": "790f99fbc0fc",
+   "title": "Lecture 5: Solar Photovoltaic Energy",
+   "text": "ENR 214 - Renewable Energy Systems - Lecture 5 notes (sample test document)\nPage 1 of 2\nLecture 5: Solar Photovoltaic Energy\nENR 214 Renewable Energy Systems · Instructor: Dr. Karim Haddad · Fall 2026 · Week 5\n1. Learning Objectives\n•\nExplain how a photovoltaic (PV) cell converts sunlight into electricity.\n•\nCompare the main PV technologies by efficiency, cost and lifespan.\n•\nEstimate the daily energy output of a small rooftop system.\n•\nIdentify the main factors that reduce real-world PV performance.\n2. How a PV Cell Works\nA PV cell is made of a semiconductor, usually silicon, with two layers: an n-type layer doped with\nphosphorus (extra electrons) and a p-type layer doped with boron (extra holes). Where they meet, a\np-n junction forms an internal electric field. When a photon with enough energy hits the cell, it frees\nan electron, creating an electron-hole pair. The electric field pushes electrons toward the n-side and\nholes toward the p-side, producing a direct current (DC). Because homes and the grid use alternating\ncurrent (AC), an inverter converts the DC output to AC. A single silicon cell produces about 0.5 to 0.6\nvolts, so cells are wired in series inside a module (panel) to reach useful voltages.\nThe energy needed to free an electron is called the band gap. For crystalline silicon it is about 1.1\nelectron-volts (eV). Photons below the band gap pass through without generating current, and the\nextra energy of high-energy photons is lost as heat. This is why a single-junction cell has a theoretical\nmaximum efficiency, known as the Shockley-Queisser limit, of roughly 33%.\n3. Comparison of PV Technologies\nTechnology\nEfficiency\nCost\nNotes\nMonocrystalline silicon\n20 - 23%\nMedium\nMost common rooftop choice; dark color\nPolycrystalline silicon\n15 - 18%\nLow\nBluish speckled look; losing market share\nThin-film (CdTe)\n17 - 19%\nLow\nBetter in high heat; used in large solar farms\nPerovskite (research)\n~26% (lab cells)\nUnknown\nPromising but stability is still a problem\nNote: efficiency ranges are typical classroom values for commercial modules; exact figures vary by manufacturer and year.",
+   "tables": [
+    "|Technology|Efficiency|Cost|Notes|\n|---|---|---|---|\n|Monocrystalline silicon|20 - 23%|Medium|Most common rooftop choice; dark color|\n|Polycrystalline silicon|15 - 18%|Low|Bluish speckled look; losing market share|\n|Thin-film (CdTe)|17 - 19%|Low|Better in high heat; used in large solar farms|\n|Perovskite (research)|~26% (lab cells)|Unknown|Promising but stability is still a problem|"
+   ],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\790f99fbc0fc\\pages\\p0001.png",
+   "has_images": false,
+   "n_drawings": 16,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "Lecture 5: Solar Photovoltaic Energy",
+   "description": {
+    "slide_id": "790f99fbc0fc:p1",
+    "slide_type": "content",
+    "visual_elements": [
+     {
+      "type": "table",
+      "informative": true
+     }
+    ],
+    "description": "The slide contains lecture notes for Lecture 5 on Solar Photovoltaic Energy. It covers three main sections: Learning Objectives, How a PV Cell Works, and a Comparison of PV Technologies. A table compares monocrystalline silicon, polycrystalline silicon, thin-film (CdTe), and perovskite technologies in terms of efficiency, cost, and notes.",
+    "transcription": "ENR 214 - Renewable Energy Systems - Lecture 5 notes (sample test document)\nPage 1 of 2\nLecture 5: Solar Photovoltaic Energy\nENR 214 Renewable Energy Systems · Instructor: Dr. Karim Haddad · Fall 2026 · Week 5\n1. Learning Objectives\n• Explain how a photovoltaic (PV) cell converts sunlight into electricity.\n• Compare the main PV technologies by efficiency, cost and lifespan.\n• Estimate the daily energy output of a small rooftop system.\n• Identify the main factors that reduce real-world PV performance.\n2. How a PV Cell Works\nA PV cell is made of a semiconductor, usually silicon, with two layers: an n-type layer doped with phosphorus (extra electrons) and a p-type layer doped with boron (extra holes). Where they meet, a p-n junction forms an internal electric field. When a photon with enough energy hits the cell, it frees an electron, creating an electron-hole pair. The electric field pushes electrons toward the n-side and holes toward the p-side, producing a direct current (DC). Because homes and the grid use alternating current (AC), an inverter converts the DC output to AC. A single silicon cell produces about 0.5 to 0.6 volts, so cells are wired in series inside a module (panel) to reach useful voltages.\nThe energy needed to free an electron is called the band gap. For crystalline silicon it is about 1.1 electron-volts (eV). Photons below the band gap pass through without generating current, and the extra energy of high-energy photons is lost as heat. This is why a single-junction cell has a theoretical maximum efficiency, known as the Shockley-Queisser limit, of roughly 33%.\n3. Comparison of PV Technologies\nNote: efficiency ranges are typical classroom values for commercial modules; exact figures vary by manufacturer and year.",
+    "tables": [
+     {
+      "caption": "Comparison of PV Technologies",
+      "markdown": "| Technology | Efficiency | Cost | Notes |\n| :--- | :--- | :--- | :--- |\n| Monocrystalline silicon | 20 - 23% | Medium | Most common rooftop choice; dark color |\n| Polycrystalline silicon | 15 - 18% | Low | Bluish speckled look; losing market share |\n| Thin-film (CdTe) | 17 - 19% | Low | Better in high heat; used in large solar farms |\n| Perovskite (research) | ~26% (lab cells) | Unknown | Promising but stability is still a problem |"
+     }
+    ],
+    "search_terms": [
+     "Solar Photovoltaic Energy",
+     "PV cell",
+     "p-n junction",
+     "Shockley-Queisser limit",
+     "Monocrystalline silicon",
+     "Polycrystalline silicon",
+     "Thin-film",
+     "Perovskite"
+    ],
+    "text_conflicts": [],
+    "unreadable": []
+   }
+  },
+  {
+   "page": 2,
+   "source_id": "790f99fbc0fc:p2",
+   "doc_id": "790f99fbc0fc",
+   "title": "4. Key Terms 5. Worked Example: Sizing a Rooftop System 6. Factors That Reduce Output",
+   "text": "ENR 214 - Renewable Energy Systems - Lecture 5 notes (sample test document)\nPage 2 of 2\n4. Key Terms\n•\nIrradiance - solar power arriving per unit area, measured in W/m2. Panels are rated at 1000 W/m2\n(Standard Test Conditions, STC, at 25 °C cell temperature).\n•\nPeak Sun Hours (PSH) - the number of hours per day that would deliver the day's total solar\nenergy at 1000 W/m2. In this course we use 5.5 PSH for Cairo.\n•\nPerformance Ratio (PR) - the share of rated energy actually delivered after losses. We assume\nPR = 0.80.\n•\nTemperature coefficient - power loss per degree above 25 °C; about -0.4% per °C for silicon\nmodules.\n5. Worked Example: Sizing a Rooftop System\nA family in Cairo installs 10 monocrystalline panels rated at 450 W each. The system size is 10 ×\n450 W = 4.5 kW. Daily energy = system size × PSH × PR = 4.5 kW × 5.5 h × 0.80 = 19.8 kWh per\nday. Over a year this is about 19.8 × 365 = 7,227 kWh. If the household uses 600 kWh per month\n(7,200 kWh per year), the system covers roughly 100% of its annual consumption, although summer\nmonths will produce a surplus and winter months a shortfall.\nTemperature effect: on a summer day the cells may reach 65 °C, which is 40 °C above STC. With a\ncoefficient of -0.4% per °C the output falls by 40 × 0.4% = 16%, so a 450 W panel delivers about 378\nW at that moment.\n6. Factors That Reduce Output\n•\nDust and soiling: in desert climates, uncleaned panels can lose 15-25% of output within a few\nweeks; cleaning every two weeks is recommended.\n•\nShading: because cells are in series, shading one cell can cut the output of a whole string. Bypass\ndiodes limit this loss.\n•\nHeat: see the temperature coefficient above.\n•\nInverter losses: modern inverters are about 96-98% efficient.\n•\nDegradation: modules lose about 0.5% of capacity per year; most warranties guarantee 80-87%\noutput after 25 years.\n7. Orientation and Tilt\nIn the Northern Hemisphere, panels should face south. A simple rule is to set the tilt angle close to\nthe site's latitude; Cairo is at about 30° N, so a fixed tilt of around 30° gives good year-round output.\nSingle-axis trackers that follow the sun from east to west can raise annual energy by roughly 15-25%\nbut add cost and maintenance.\n8. Assignment\nProblem Set 3 is due on Sunday 13 December 2026 at 11:59 pm on the course portal. It counts for\n8% of the final grade. Late submissions lose 10% per day and are not accepted after 3 days.",
+   "tables": [],
+   "notes": "",
+   "image": "D:\\Maya_Educational\\AI_Smart_and_Safe_Campus\\runs\\lectures\\790f99fbc0fc\\pages\\p0002.png",
+   "has_images": false,
+   "n_drawings": 0,
+   "garbled": false,
+   "slide_type": "content",
+   "section": "4. Key Terms 5. Worked Example: Sizing a Rooftop System 6. Factors That Reduce Output"
+  }
+ ],
+ "undescribed": []
+}

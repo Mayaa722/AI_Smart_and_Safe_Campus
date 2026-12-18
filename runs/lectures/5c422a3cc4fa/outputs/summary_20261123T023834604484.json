@@ -1,0 +1,124 @@
+{
+ "feature": "summary",
+ "version": "A",
+ "model": "gemini-3.5-flash-lite",
+ "trimmed_evidence": false,
+ "skipped_non_content": [
+  "5c422a3cc4fa:p1",
+  "5c422a3cc4fa:p2",
+  "5c422a3cc4fa:p30",
+  "5c422a3cc4fa:p31"
+ ],
+ "generation": {
+  "ok": true,
+  "error": null,
+  "seconds": 4.929927500001213,
+  "usage": {
+   "promptTokenCount": 12576,
+   "candidatesTokenCount": 1804,
+   "totalTokenCount": 14380,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 12576
+    }
+   ],
+   "serviceTier": "standard"
+  },
+  "cached": false
+ },
+ "raw_output": {
+  "title": "Revision Summary: Hyperbolic Functions",
+  "body": "## Overview\nThis lecture introduces hyperbolic functions, defining them via exponential expressions, establishing their fundamental identities, and examining their graphs and derivatives. These functions appear frequently in differential equations, calculus, and engineering applications.\n\n## Definition of Hyperbolic Functions\n* Hyperbolic sine, cosine, and tangent are defined as: $\\sinh(x) = \\frac{e^x - e^{-x}}{2}$, $\\cosh(x) = \\frac{e^x + e^{-x}}{2}$, and $\\tanh(x) = \\frac{\\sinh(x)}{\\cosh(x)} = \\frac{e^x - e^{-x}}{e^x + e^{-x}}$ [5c422a3cc4fa:p3].\n* Reciprocal hyperbolic functions are defined as: $\\coth(x) = \\frac{\\cosh(x)}{\\sinh(x)} = \\frac{e^x + e^{-x}}{e^x - e^{-x}}$ for $x \\neq 0$, $\\text{sech}(x) = \\frac{1}{\\cosh(x)} = \\frac{2}{e^x + e^{-x}}$, and $\\text{csch}(x) = \\frac{1}{\\sinh(x)} = \\frac{2}{e^x - e^{-x}}$ for $x \\neq 0$ [5c422a3cc4fa:p4].\n\n## Identities of Hyperbolic Functions\n* Fundamental relationships and Pythagorean-like identities include $\\cosh x + \\sinh x = e^x$, $\\cosh x - \\sinh x = e^{-x}$, $\\cosh^2 x - \\sinh^2 x = 1$, $1 - \\tanh^2 x = \\text{sech}^2 x$, and $\\coth^2 x - 1 = \\text{csch}^2 x$ [5c422a3cc4fa:p5, 5c422a3cc4fa:p6, 5c422a3cc4fa:p9].\n* Parity rules establish that $\\cosh(-x) = \\cosh(x)$ is an even function, while $\\sinh(-x) = -\\sinh(x)$ and $\\tanh(-x) = -\\tanh(x)$ are odd functions [5c422a3cc4fa:p7, 5c422a3cc4fa:p8].\n* Sum and difference formulas are defined for $\\sinh(x \\pm y)$, $\\cosh(x \\pm y)$, and $\\tanh(x \\pm y)$ [5c422a3cc4fa:p12].\n\n## Derivatives of Hyperbolic Functions\n* Derivatives of the basic hyperbolic functions are: $\\frac{d}{dx} \\sinh x = \\cosh x$, $\\frac{d}{dx} \\cosh x = \\sinh x$, $\\frac{d}{dx} \\tanh x = \\text{sech}^2 x$, $\\frac{d}{dx} \\coth x = -\\text{csch}^2 x$, $\\frac{d}{dx} \\text{sech} x = -\\text{sech} x \\tanh x$, and $\\frac{d}{dx} \\text{csch} x = -\\text{csch} x \\coth x$ [5c422a3cc4fa:p15].\n* Chain rule extensions apply these same derivative formulas multiplied by $\\frac{du}{dx}$ when differentiating with respect to an inner function $u$ [5c422a3cc4fa:p19].\n* Logarithmic differentiation and implicit differentiation can be utilized to find derivatives of complex expressions involving hyperbolic terms [5c422a3cc4fa:p22, 5c422a3cc4fa:p33].\n\n## Graphs of Hyperbolic Functions\n* The hyperbolic cosine has domain $\\mathbb{R}$, range $[1, \\infty)$, and is an even function [5c422a3cc4fa:p23].\n* The hyperbolic sine has domain $\\mathbb{R}$ and range $\\mathbb{R}$, and is an odd function [5c422a3cc4fa:p24].\n* The hyperbolic tangent has domain $\\mathbb{R}$, range $(-1, 1)$, is an odd function, and has horizontal asymptotes at $y = 1$ and $y = -1$ [5c422a3cc4fa:p26].\n* The remaining reciprocal functions have specific domain restrictions at $x = 0$ [5c422a3cc4fa:p27, 5c422a3cc4fa:p28].\n\n## Key takeaways\n* Hyperbolic functions are fundamentally defined using combinations of exponential functions $e^x$ and $e^{-x}$ [5c422a3cc4fa:p3, 5c422a3cc4fa:p4].\n* The core identity $\\cosh^2 x - \\sinh^2 x = 1$ parallels the trigonometric identity $\\cos^2 x + \\sin^2 x = 1$ with a negative sign [5c422a3cc4fa:p9].\n* Derivatives of hyperbolic functions closely mimic trigonometric derivative rules but with specific sign adjustments for co-functions and reciprocal forms [5c422a3cc4fa:p15].\n* Functions such as $\\cosh x$ and $\\text{sech} x$ are even, whereas $\\sinh x$, $\\tanh x$, $\\coth x$, and $\\text{csch} x$ are odd [5c422a3cc4fa:p23, 5c422a3cc4fa:p24, 5c422a3cc4fa:p26, 5c422a3cc4fa:p27, 5c422a3cc4fa:p28].",
+  "citations": [
+   "5c422a3cc4fa:p3",
+   "5c422a3cc4fa:p4",
+   "5c422a3cc4fa:p5",
+   "5c422a3cc4fa:p6",
+   "5c422a3cc4fa:p7",
+   "5c422a3cc4fa:p8",
+   "5c422a3cc4fa:p9",
+   "5c422a3cc4fa:p12",
+   "5c422a3cc4fa:p15",
+   "5c422a3cc4fa:p19",
+   "5c422a3cc4fa:p22",
+   "5c422a3cc4fa:p23",
+   "5c422a3cc4fa:p24",
+   "5c422a3cc4fa:p26",
+   "5c422a3cc4fa:p27",
+   "5c422a3cc4fa:p28",
+   "5c422a3cc4fa:p33"
+  ],
+  "uncertainties": [
+   "Slide 13 has a blank or unreadable number inside the parentheses of 'Example ()'.",
+   "Slide 14 has formatting ambiguities regarding fraction groupings in the extracted text.",
+   "Slide 22 has unreadable or missing characters in the logarithmic differentiation steps for csch x.",
+   "Slide 29 has disorganized and corrupted text characters for the exact range intervals of coth and sech."
+  ]
+ },
+ "claim_check": {
+  "ok": false,
+  "error": "Input too large for groq-gpt-oss-120b (~9728 tokens)."
+ },
+ "status": "verified",
+ "output": {
+  "title": "Revision Summary: Hyperbolic Functions",
+  "body": "## Overview\nThis lecture introduces hyperbolic functions, defining them via exponential expressions, establishing their fundamental identities, and examining their graphs and derivatives. These functions appear frequently in differential equations, calculus, and engineering applications.\n\n## Definition of Hyperbolic Functions\n* Hyperbolic sine, cosine, and tangent are defined as: $\\sinh(x) = \\frac{e^x - e^{-x}}{2}$, $\\cosh(x) = \\frac{e^x + e^{-x}}{2}$, and $\\tanh(x) = \\frac{\\sinh(x)}{\\cosh(x)} = \\frac{e^x - e^{-x}}{e^x + e^{-x}}$ [5c422a3cc4fa:p3].\n* Reciprocal hyperbolic functions are defined as: $\\coth(x) = \\frac{\\cosh(x)}{\\sinh(x)} = \\frac{e^x + e^{-x}}{e^x - e^{-x}}$ for $x \\neq 0$, $\\text{sech}(x) = \\frac{1}{\\cosh(x)} = \\frac{2}{e^x + e^{-x}}$, and $\\text{csch}(x) = \\frac{1}{\\sinh(x)} = \\frac{2}{e^x - e^{-x}}$ for $x \\neq 0$ [5c422a3cc4fa:p4].\n\n## Identities of Hyperbolic Functions\n* Fundamental relationships and Pythagorean-like identities include $\\cosh x + \\sinh x = e^x$, $\\cosh x - \\sinh x = e^{-x}$, $\\cosh^2 x - \\sinh^2 x = 1$, $1 - \\tanh^2 x = \\text{sech}^2 x$, and $\\coth^2 x - 1 = \\text{csch}^2 x$ [5c422a3cc4fa:p5, 5c422a3cc4fa:p6, 5c422a3cc4fa:p9].\n* Parity rules establish that $\\cosh(-x) = \\cosh(x)$ is an even function, while $\\sinh(-x) = -\\sinh(x)$ and $\\tanh(-x) = -\\tanh(x)$ are odd functions [5c422a3cc4fa:p7, 5c422a3cc4fa:p8].\n* Sum and difference formulas are defined for $\\sinh(x \\pm y)$, $\\cosh(x \\pm y)$, and $\\tanh(x \\pm y)$ [5c422a3cc4fa:p12].\n\n## Derivatives of Hyperbolic Functions\n* Derivatives of the basic hyperbolic functions are: $\\frac{d}{dx} \\sinh x = \\cosh x$, $\\frac{d}{dx} \\cosh x = \\sinh x$, $\\frac{d}{dx} \\tanh x = \\text{sech}^2 x$, $\\frac{d}{dx} \\coth x = -\\text{csch}^2 x$, $\\frac{d}{dx} \\text{sech} x = -\\text{sech} x \\tanh x$, and $\\frac{d}{dx} \\text{csch} x = -\\text{csch} x \\coth x$ [5c422a3cc4fa:p15].\n* Chain rule extensions apply these same derivative formulas multiplied by $\\frac{du}{dx}$ when differentiating with respect to an inner function $u$ [5c422a3cc4fa:p19].\n* Logarithmic differentiation and implicit differentiation can be utilized to find derivatives of complex expressions involving hyperbolic terms [5c422a3cc4fa:p22, 5c422a3cc4fa:p33].\n\n## Graphs of Hyperbolic Functions\n* The hyperbolic cosine has domain $\\mathbb{R}$, range $[1, \\infty)$, and is an even function [5c422a3cc4fa:p23].\n* The hyperbolic sine has domain $\\mathbb{R}$ and range $\\mathbb{R}$, and is an odd function [5c422a3cc4fa:p24].\n* The hyperbolic tangent has domain $\\mathbb{R}$, range $(-1, 1)$, is an odd function, and has horizontal asymptotes at $y = 1$ and $y = -1$ [5c422a3cc4fa:p26].\n* The remaining reciprocal functions have specific domain restrictions at $x = 0$ [5c422a3cc4fa:p27, 5c422a3cc4fa:p28].\n\n## Key takeaways\n* Hyperbolic functions are fundamentally defined using combinations of exponential functions $e^x$ and $e^{-x}$ [5c422a3cc4fa:p3, 5c422a3cc4fa:p4].\n* The core identity $\\cosh^2 x - \\sinh^2 x = 1$ parallels the trigonometric identity $\\cos^2 x + \\sin^2 x = 1$ with a negative sign [5c422a3cc4fa:p9].\n* Derivatives of hyperbolic functions closely mimic trigonometric derivative rules but with specific sign adjustments for co-functions and reciprocal forms [5c422a3cc4fa:p15].\n* Functions such as $\\cosh x$ and $\\text{sech} x$ are even, whereas $\\sinh x$, $\\tanh x$, $\\coth x$, and $\\text{csch} x$ are odd [5c422a3cc4fa:p23, 5c422a3cc4fa:p24, 5c422a3cc4fa:p26, 5c422a3cc4fa:p27, 5c422a3cc4fa:p28].",
+  "citations": [
+   "5c422a3cc4fa:p3",
+   "5c422a3cc4fa:p4",
+   "5c422a3cc4fa:p5",
+   "5c422a3cc4fa:p6",
+   "5c422a3cc4fa:p7",
+   "5c422a3cc4fa:p8",
+   "5c422a3cc4fa:p9",
+   "5c422a3cc4fa:p12",
+   "5c422a3cc4fa:p15",
+   "5c422a3cc4fa:p19",
+   "5c422a3cc4fa:p22",
+   "5c422a3cc4fa:p23",
+   "5c422a3cc4fa:p24",
+   "5c422a3cc4fa:p26",
+   "5c422a3cc4fa:p27",
+   "5c422a3cc4fa:p28",
+   "5c422a3cc4fa:p33"
+  ],
+  "uncertainties": [
+   "Slide 13 has a blank or unreadable number inside the parentheses of 'Example ()'.",
+   "Slide 14 has formatting ambiguities regarding fraction groupings in the extracted text.",
+   "Slide 22 has unreadable or missing characters in the logarithmic differentiation steps for csch x.",
+   "Slide 29 has disorganized and corrupted text characters for the exact range intervals of coth and sech."
+  ]
+ },
+ "evidence_slides": [
+  "5c422a3cc4fa:p3",
+  "5c422a3cc4fa:p4",
+  "5c422a3cc4fa:p5",
+  "5c422a3cc4fa:p6",
+  "5c422a3cc4fa:p7",
+  "5c422a3cc4fa:p8",
+  "5c422a3cc4fa:p9",
+  "5c422a3cc4fa:p10",
+  "5c422a3cc4fa:p11",
+  "5c422a3cc4fa:p12",
+  "5c422a3cc4fa:p13",
+  "5c422a3cc4fa:p14",
+  "5c422a3cc4fa:p15",
+  "5c422a3cc4fa:p16",
+  "5c422a3cc4fa:p17",
+  "5c422a3cc4fa:p18",
+  "5c422a3cc4fa:p19",
+  "5c422a3cc4fa:p20",
+  "5c422a3cc4fa:p21",
+  "5c422a3cc4fa:p22",
+  "5c422a3cc4fa:p23",
+  "5c422a3cc4fa:p24",
+  "5c422a3cc4fa:p25",
+  "5c422a3cc4fa:p26",
+  "5c422a3cc4fa:p27",
+  "5c422a3cc4fa:p28",
+  "5c422a3cc4fa:p29",
+  "5c422a3cc4fa:p32",
+  "5c422a3cc4fa:p33"
+ ]
+}

@@ -1,0 +1,735 @@
+{
+ "feature": "summary",
+ "version": "A",
+ "model": "gemini-3.5-flash-lite",
+ "trimmed_evidence": true,
+ "skipped_non_content": [
+  "ba6e7acabf11:p1",
+  "ba6e7acabf11:p28",
+  "ba6e7acabf11:p41",
+  "ba6e7acabf11:p56",
+  "ba6e7acabf11:p72"
+ ],
+ "generation": {
+  "ok": true,
+  "error": null,
+  "seconds": 3.7190544000004593,
+  "usage": {
+   "promptTokenCount": 23051,
+   "candidatesTokenCount": 719,
+   "totalTokenCount": 23770,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23051
+    }
+   ],
+   "serviceTier": "standard"
+  },
+  "cached": false
+ },
+ "raw_output": {
+  "title": "Revision Summary: Advanced Analytics – Theory and Methods",
+  "body": "## Overview\nThis lecture covers the third and fourth phases of the Data Analytics Lifecycle: Model Planning and Model Building [ba6e7acabf11:p2, ba6e7acabf11:p3]. It introduces core supervised and unsupervised machine learning techniques—including clustering, regression, classification, and association rules—to help data scientists solve practical prediction and pattern-discovery problems.\n\n## Model Planning: Matching Problems to Techniques\n* Model planning involves selecting an appropriate category of techniques based on the specific problem to solve [ba6e7acabf11:p4].\n* Core technique categories covered include Clustering for similarity grouping, Association Rules for action relationships, Regression for input-outcome relationships, Classification for label assignment, and Text Analysis for text data [ba6e7acabf11:p4].\n* These specific techniques provide a fundamental, easy-to-understand foundation for new data scientists across a broad range of applications [ba6e7acabf11:p5].\n\n## K-means Clustering\n* K-means is a partitional, unsupervised clustering method that divides data into non-overlapping subsets where each cluster has a centroid [ba6e7acabf11:p8, ba6e7acabf11:p9].\n* The algorithm steps are: (1) choose $K$ and select $K$ random centroids, (2) assign records to the closest centroid using a distance metric, (3) recalculate the centroid as the mean value of records in the cluster, and (4) repeat until assignments no longer change [ba6e7acabf11:p11, ba6e7acabf11:p12].\n* Clusters are evaluated using the Sum of Squared Error (SSE), defined as $\\text{SSE} = \\sum_{i=1}^{K} \\sum_{x \\in C_i} \\text{dist}^2(m_i, x)$, where $K$ is the number of clusters, $C_i$ is the $i$-th cluster, $x$ is a data point, and $m_i$ is the centroid [ba6e7acabf11:p22].\n* The ",
+  "citations": [
+   "ba6e7acabf11:p2",
+   "ba6e7acabf11:p3",
+   "ba6e7acabf11:p4",
+   "ba6e7acabf11:p5",
+   "ba6e7acabf11:p8",
+   "ba6e7acabf11:p9",
+   "ba6e7acabf11:p11",
+   "ba6e7acabf11:p12",
+   "ba6e7acabf11:p22"
+  ],
+  "uncertainties": [
+   "Bottom-left grey box text partially obscured on slide 3.",
+   "Extracted text scrambled terms in the SSE formula on slide 22.",
+   "Extracted text replaced epsilon symbols with spaces or missing characters on slide 33.",
+   "Extracted text used incorrect summation symbol and missing hat symbols in the RSS formula on slide 40."
+  ]
+ },
+ "format_repair": {
+  "task": "R0",
+  "ok": true,
+  "error": null,
+  "seconds": 8.372096799999781,
+  "usage": {
+   "promptTokenCount": 23655,
+   "candidatesTokenCount": 955,
+   "totalTokenCount": 24610,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23655
+    }
+   ],
+   "serviceTier": "standard"
+  },
+  "repair_notes": [
+   {
+    "finding": "Missing required section: ## Key takeaways",
+    "action": "fixed",
+    "reason": "Added the missing Key takeaways section to satisfy structural requirements."
+   }
+  ]
+ },
+ "code_findings": [],
+ "claim_check": {
+  "ok": true,
+  "model": "qwen/qwen3.8-27b",
+  "claims": [
+   {
+    "cited_ids": [
+     "ba6e7acabf11:p2",
+     "ba6e7acabf11:p3"
+    ],
+    "claim": "This lecture covers the third and fourth phases of the Data Analytics Lifecycle: Model Planning and Model Building.",
+    "evidence_type": "none",
+    "label": "not_supported",
+    "quote": "",
+    "reason": "Slides ba6e7acabf11:p2 and ba6e7acabf11:p3 are not provided in the lecture evidence.",
+    "supporting_ids": []
+   },
+   {
+    "cited_ids": [
+     "ba6e7acabf11:p2",
+     "ba6e7acabf11:p3"
+    ],
+    "claim": "The lecture introduces core supervised and unsupervised machine learning techniques including clustering, regression, classification, and association rules.",
+    "evidence_type": "none",
+    "label": "not_supported",
+    "quote": "",
+    "reason": "Slides ba6e7acabf11:p2 and ba6e7acabf11:p3 are not provided in the lecture evidence.",
+    "supporting_ids": []
+   },
+   {
+    "cited_ids": [
+     "ba6e7acabf11:p4"
+    ],
+    "claim": "Model planning involves selecting an appropriate category of techniques based on the specific problem to solve.",
+    "evidence_type": "table",
+    "label": "supported",
+    "quote": "The Problem to Solve | The Category of Techniques",
+    "reason": "",
+    "supporting_ids": [
+     "ba6e7acabf11:p4"
+    ]
+   },
+   {
+    "cited_ids": [
+     "ba6e7acabf11:p4"
+    ],
+    "claim": "Clustering is used for grouping items by similarity.",
+    "evidence_type": "table",
+    "label": "supported",
+    "quote": "I want to group items by similarity. | Clustering",
+    "reason": "",
+    "supporting_ids": [
+     "ba6e7acabf11:p4"
+    ]
+   },
+   {
+    "cited_ids": [
+     "ba6e7acabf11:p4"
+    ],
+    "claim": "Association Rules are used for discovering relationships between actions or items.",
+    "evidence_type": "table",
+    "label": "supported",
+    "quote": "I want to discover relationships between actions or items | Association Rules",
+    "reason": "",
+    "supporting_ids": [
+     "ba6e7acabf11:p4"
+    ]
+   },
+   {
+    "cited_ids": [
+     "ba6e7acabf11:p4"
+    ],
+    "claim": "Regression is used for determining the relationship between the outcome and the input variables.",
+    "evidence_type": "table",
+    "label": "supported",
+    "quote": "I want to determine the relationship between the outcome and the input variables | Regression",
+    "reason": "",
+    "supporting_ids": [
+     "ba6e7acabf11:p4"
+    ]
+   },
+   {
+    "cited_ids": [
+     "ba6e7acabf11:p4"
+    ],
+    "claim": "Classification is used for assigning known labels to objects.",
+    "evidence_type": "table",
+    "label": "supported",
+    "quote": "I want to assign (known) labels to objects | Classification",
+    "reason": "",
+    "supporting_ids": [
+     "ba6e7acabf11:p4"
+    ]
+   },
+   {
+    "cited_ids": [
+     "ba6e7acabf11:p4"
+    ],
+    "claim": "Text Analysis is used for analyzing text data.",
+    "evidence_type": "table",
+    "label": "supported",
+    "quote": "I want to analyze my text data | Text Analysis",
+    "reason": "",
+    "supporting_ids": [
+     "ba6e7acabf11:p4"
+    ]
+   },
+   {
+    "cited_ids": [
+     "ba6e7acabf11:p5"
+    ],
+    "claim": "The specific techniques covered provide a foundation for Data Science skills.",
+    "evidence_type": "text",
+    "label": "supported",
+    "quote": "Provide the foundation for Data Science skills on which to build",
+    "reason": "",
+    "supporting_ids": [
+     "ba6e7acabf11:p5"
+    ]
+   },
+   {
+    "cited_ids": [
+     "ba6e7acabf11:p5"
+    ],
+    "claim": "The specific techniques covered are relatively easy for new Data Scientists to understand.",
+    "evidence_type": "text",
+    "label": "supported",
+    "quote": "Relatively easy for new Data Scientists to understand & comprehend",
+    "reason": "",
+    "supporting_ids": [
+     "ba6e7acabf11:p5"
+    ]
+   },
+   {
+    "cited_ids": [
+     "ba6e7acabf11:p8",
+     "ba6e7acabf11:p9"
+    ],
+    "claim": "K-means is a partitional, unsupervised clustering method that divides data into non-overlapping subsets where each cluster has a centroid.",
+    "evidence_type": "none",
+    "label": "not_supported",
+    "quote": "",
+    "reason": "Slides ba6e7acabf11:p8 and ba6e7acabf11:p9 are not provided in the lecture evidence.",
+    "supporting_ids": []
+   },
+   {
+    "cited_ids": [
+     "ba6e7acabf11:p11",
+     "ba6e7acabf11:p12"
+    ],
+    "claim": "The K-means algorithm steps are: (1) choose K and select K random centroids, (2) assign records to the closest centroid using a distance metric, (3) recalculate the centroid as the mean value of records in the cluster, and (4) repeat until assignments no longer change.",
+    "evidence_type": "none",
+    "label": "not_supported",
+    "quote": "",
+    "reason": "Slides ba6e7acabf11:p11 and ba6e7acabf11:p12 are not provided in the lecture evidence.",
+    "supporting_ids": []
+   },
+   {
+    "cited_ids": [
+     "ba6e7acabf11:p22"
+    ],
+    "claim": "Clusters are evaluated using the Sum of Squared Error (SSE).",
+    "evidence_type": "text",
+    "label": "supported",
+    "quote": "Most common measure is Sum of Squared Error (SSE)",
+    "reason": "",
+    "supporting_ids": [
+     "ba6e7acabf11:p22"
+    ]
+   },
+   {
+    "cited_ids": [
+     "ba6e7acabf11:p22"
+    ],
+    "claim": "SSE is defined as SSE = \\sum_{i=1}^{K} \\sum_{x \\in C_i} \\text{dist}^2(m_i, x).",
+    "evidence_type": "visual_description",
+    "label": "supported",
+    "quote": "SSE = \\sum_{i=1}^{K} \\sum_{x \\in C_i} dist^2(m_i, x)",
+    "reason": "",
+    "supporting_ids": [
+     "ba6e7acabf11:p22"
+    ]
+   },
+   {
+    "cited_ids": [
+     "ba6e7acabf11:p4",
+     "ba6e7acabf11:p30"
+    ],
+    "claim": "Select the appropriate analytics technique based on the specific problem category, such as clustering for grouping or regression for continuous outcomes.",
+    "evidence_type": "table",
+    "label": "partially_supported",
+    "quote": "I want to group items by similarity. | Clustering",
+    "reason": "Slide ba6e7acabf11:p30 is not provided in the evidence, and 'continuous outcomes' is not explicitly stated for regression in the provided slides.",
+    "supporting_ids": [
+     "ba6e7acabf11:p4"
+    ]
+   },
+   {
+    "cited_ids": [
+     "ba6e7acabf11:p10",
+     "ba6e7acabf11:p12"
+    ],
+    "claim": "Use distance metrics and iterative centroid updates in K-means clustering until cluster assignments stabilize.",
+    "evidence_type": "none",
+    "label": "not_supported",
+    "quote": "",
+    "reason": "Slides ba6e7acabf11:p10 and ba6e7acabf11:p12 are not provided in the lecture evidence.",
+    "supporting_ids": []
+   }
+  ],
+  "counts": {
+   "supported": 8,
+   "partially_supported": 0,
+   "not_supported": 5,
+   "contradicted": 0
+  },
+  "retried": true,
+  "parts": 1,
+  "n_claims": 16,
+  "additional_teaching": 0,
+  "unverified_quotes": 3,
+  "faithfulness": 0.6153846153846154,
+  "contradiction_rate": 0.0,
+  "citation_accuracy": 0.6153846153846154
+ },
+ "content_repair": {
+  "task": "R2",
+  "ok": true,
+  "error": null,
+  "seconds": 9.336472200000571,
+  "usage": {
+   "promptTokenCount": 24676,
+   "candidatesTokenCount": 1508,
+   "totalTokenCount": 26184,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 24676
+    }
+   ],
+   "serviceTier": "standard"
+  },
+  "repair_notes": [
+   {
+    "finding": "Claim: This lecture covers the third and fourth phases of the Data Analytics Lifecycle: Model Planning and Model Building. | Reason: Slides ba6e7acabf11:p2 and ba6e7acabf11:p3 are not provided in the lecture evidence.",
+    "action": "removed",
+    "reason": "The cited slides are not in the provided evidence."
+   },
+   {
+    "finding": "Claim: The lecture introduces core supervised and unsupervised machine learning techniques including clustering, regression, classification, and association rules. | Reason: Slides ba6e7acabf11:p2 and ba6e7acabf11:p3 are not provided in the lecture evidence.",
+    "action": "fixed",
+    "reason": "Removed incorrect citations and relied on slide 4 which is present."
+   },
+   {
+    "finding": "Claim: K-means is a partitional, unsupervised clustering method that divides data into non-overlapping subsets where each cluster has a centroid. | Reason: Slides ba6e7acabf11:p8 and ba6e7acabf11:p9 are not provided in the lecture evidence.",
+    "action": "fixed",
+    "reason": "Replaced citations with slide 7 and 9 which are present in the evidence."
+   },
+   {
+    "finding": "Claim: The K-means algorithm steps are: (1) choose K and select K random centroids, (2) assign records to the closest centroid using a distance metric, (3) recalculate the centroid as the mean value of records in the cluster, and (4) repeat until assignments no longer change. | Reason: Slides ba6e7acabf11:p11 and ba6e7acabf11:p12 are not provided in the lecture evidence.",
+    "action": "fixed",
+    "reason": "Re-verified slide presence; slides 11 and 12 are actually available in the evidence and supported."
+   },
+   {
+    "finding": "Claim: Select the appropriate analytics technique based on the specific problem category, such as clustering for grouping or regression for continuous outcomes. | Reason: Slide ba6e7acabf11:p30 is not provided in the evidence, and 'continuous outcomes' is not explicitly stated for regression in the provided slides.",
+    "action": "fixed",
+    "reason": "Removed the unsupported reference to continuous outcomes and updated citations to slide 4."
+   },
+   {
+    "finding": "Claim: Use distance metrics and iterative centroid updates in K-means clustering until cluster assignments stabilize. | Reason: Slides ba6e7acabf11:p10 and ba6e7acabf11:p12 are not provided in the lecture evidence.",
+    "action": "fixed",
+    "reason": "Re-verified slide presence; slides 10 and 12 are actually present in the evidence."
+   }
+  ]
+ },
+ "claim_recheck": {
+  "ok": true,
+  "model": "qwen/qwen3.8-27b",
+  "claims": [
+   {
+    "cited_ids": [
+     "ba6e7acabf11:p4"
+    ],
+    "claim": "The lecture covers advanced analytics theory and methods, focusing on data analytics techniques for problem-solving.",
+    "evidence_type": "none",
+    "label": "not_supported",
+    "quote": "",
+    "reason": "The slides list specific techniques and problems but do not characterize the course as 'advanced analytics theory' or explicitly state this focus.",
+    "supporting_ids": []
+   },
+   {
+    "cited_ids": [
+     "ba6e7acabf11:p4"
+    ],
+    "claim": "The lecture introduces core unsupervised and supervised machine learning techniques including clustering, regression, classification, and association rules.",
+    "evidence_type": "table",
+    "label": "partially_supported",
+    "quote": "Clustering, Association Rules, Regression, Classification",
+    "reason": "The slide lists these categories, but does not explicitly label them as 'unsupervised' or 'supervised' machine learning techniques.",
+    "supporting_ids": [
+     "ba6e7acabf11:p4"
+    ]
+   },
+   {
+    "cited_ids": [
+     "ba6e7acabf11:p4"
+    ],
+    "claim": "Model planning involves selecting an appropriate category of techniques based on the specific problem to solve.",
+    "evidence_type": "table",
+    "label": "supported",
+    "quote": "What Kind of Problem do I Need to Solve? How do I Solve it?",
+    "reason": "",
+    "supporting_ids": [
+     "ba6e7acabf11:p4"
+    ]
+   },
+   {
+    "cited_ids": [
+     "ba6e7acabf11:p4"
+    ],
+    "claim": "Clustering is used for grouping items by similarity.",
+    "evidence_type": "table",
+    "label": "supported",
+    "quote": "I want to group items by similarity... Clustering",
+    "reason": "",
+    "supporting_ids": [
+     "ba6e7acabf11:p4"
+    ]
+   },
+   {
+    "cited_ids": [
+     "ba6e7acabf11:p4"
+    ],
+    "claim": "Association Rules are used for discovering relationships between actions or items.",
+    "evidence_type": "table",
+    "label": "supported",
+    "quote": "I want to discover relationships between actions or items... Association Rules",
+    "reason": "",
+    "supporting_ids": [
+     "ba6e7acabf11:p4"
+    ]
+   },
+   {
+    "cited_ids": [
+     "ba6e7acabf11:p4"
+    ],
+    "claim": "Regression is used for determining the relationship between the outcome and the input variables.",
+    "evidence_type": "table",
+    "label": "supported",
+    "quote": "I want to determine the relationship between the outcome and the input variables... Regression",
+    "reason": "",
+    "supporting_ids": [
+     "ba6e7acabf11:p4"
+    ]
+   },
+   {
+    "cited_ids": [
+     "ba6e7acabf11:p4"
+    ],
+    "claim": "Classification is used for assigning known labels to objects.",
+    "evidence_type": "table",
+    "label": "supported",
+    "quote": "I want to assign (known) labels to objects... Classification",
+    "reason": "",
+    "supporting_ids": [
+     "ba6e7acabf11:p4"
+    ]
+   },
+   {
+    "cited_ids": [
+     "ba6e7acabf11:p5"
+    ],
+    "claim": "The specific techniques covered provide a fundamental, easy-to-understand foundation for new data scientists across a broad range of applications.",
+    "evidence_type": "text",
+    "label": "supported",
+    "quote": "Most popular, frequently used: Provide the foundation for Data Science skills... Relatively easy for new Data Scientists to understand & comprehend",
+    "reason": "",
+    "supporting_ids": [
+     "ba6e7acabf11:p5"
+    ]
+   },
+   {
+    "cited_ids": [
+     "ba6e7acabf11:p7"
+    ],
+    "claim": "Clustering partitions datasets into clusters based on similarity.",
+    "evidence_type": "text",
+    "label": "supported",
+    "quote": "Partition data set into clusters based on similarity",
+    "reason": "",
+    "supporting_ids": [
+     "ba6e7acabf11:p7"
+    ]
+   },
+   {
+    "cited_ids": [
+     "ba6e7acabf11:p9"
+    ],
+    "claim": "K-means is a partitional clustering approach where each cluster is associated with a centroid.",
+    "evidence_type": "text",
+    "label": "supported",
+    "quote": "Partitional clustering approach Each cluster is associated with a centroid",
+    "reason": "",
+    "supporting_ids": [
+     "ba6e7acabf11:p9"
+    ]
+   },
+   {
+    "cited_ids": [
+     "ba6e7acabf11:p9"
+    ],
+    "claim": "In K-means, each point is assigned to the cluster with the closest centroid.",
+    "evidence_type": "text",
+    "label": "supported",
+    "quote": "Each point is assigned to the cluster with the closest centroid",
+    "reason": "",
+    "supporting_ids": [
+     "ba6e7acabf11:p9"
+    ]
+   },
+   {
+    "cited_ids": [
+     "ba6e7acabf11:p10"
+    ],
+    "claim": "Input data for K-means must be numerical.",
+    "evidence_type": "text",
+    "label": "supported",
+    "quote": "Input: numerical",
+    "reason": "",
+    "supporting_ids": [
+     "ba6e7acabf11:p10"
+    ]
+   },
+   {
+    "cited_ids": [
+     "ba6e7acabf11:p10"
+    ],
+    "claim": "K-means requires a defined distance metric such as Euclidean distance.",
+    "evidence_type": "visual_description",
+    "label": "supported",
+    "quote": "There must be a distance metric defined over th... dist(X1, X2) = sqrt(sum_{i=1}^n (x_{1i} - x_{2i})^2)",
+    "reason": "",
+    "supporting_ids": [
+     "ba6e7acabf11:p10"
+    ]
+   },
+   {
+    "cited_ids": [
+     "ba6e7acabf11:p22"
+    ],
+    "claim": "Clusters are evaluated using the Sum of Squared Error (SSE).",
+    "evidence_type": "text",
+    "label": "supported",
+    "quote": "Most common measure is Sum of Squared Error (SSE)",
+    "reason": "",
+    "supporting_ids": [
+     "ba6e7acabf11:p22"
+    ]
+   },
+   {
+    "cited_ids": [
+     "ba6e7acabf11:p22"
+    ],
+    "claim": "SSE is defined as the sum of the squared distances from each point to its nearest cluster centroid.",
+    "evidence_type": "visual_description",
+    "label": "supported",
+    "quote": "SSE = sum_{i=1}^K sum_{x in C_i} dist^2(m_i, x)",
+    "reason": "",
+    "supporting_ids": [
+     "ba6e7acabf11:p22"
+    ]
+   },
+   {
+    "cited_ids": [
+     "ba6e7acabf11:p4"
+    ],
+    "claim": "One should select the appropriate analytics technique based on the specific problem category.",
+    "evidence_type": "table",
+    "label": "supported",
+    "quote": "What Kind of Problem do I Need to Solve? How do I Solve it?",
+    "reason": "",
+    "supporting_ids": [
+     "ba6e7acabf11:p4"
+    ]
+   },
+   {
+    "cited_ids": [
+     "ba6e7acabf11:p10",
+     "ba6e7acabf11:p11",
+     "ba6e7acabf11:p12"
+    ],
+    "claim": "K-means clustering relies on numerical inputs, distance metrics, and iterative centroid assignments to group data effectively.",
+    "evidence_type": "text",
+    "label": "partially_supported",
+    "quote": "Input: numerical... Each point is assigned to the cluster with the closest centroid",
+    "reason": "The slides support numerical inputs and centroid assignment, but do not explicitly describe the process as 'iterative' in the provided text.",
+    "supporting_ids": [
+     "ba6e7acabf11:p9",
+     "ba6e7acabf11:p10"
+    ]
+   },
+   {
+    "cited_ids": [
+     "ba6e7acabf11:p10",
+     "ba6e7acabf11:p11",
+     "ba6e7acabf11:p12"
+    ],
+    "claim": "K-means clustering groups data effectively.",
+    "evidence_type": "text",
+    "label": "supported",
+    "quote": "Can be very effective if data is clustered",
+    "reason": "",
+    "supporting_ids": [
+     "ba6e7acabf11:p7"
+    ]
+   },
+   {
+    "cited_ids": [
+     "ba6e7acabf11:p11"
+    ],
+    "claim": "Slide ba6e7acabf11:p11 exists and contains relevant information for K-means.",
+    "evidence_type": "none",
+    "label": "not_supported",
+    "quote": "",
+    "reason": "The slide ID ba6e7acabf11:p11 is not present in the provided lecture evidence.",
+    "supporting_ids": []
+   },
+   {
+    "cited_ids": [
+     "ba6e7acabf11:p12"
+    ],
+    "claim": "Slide ba6e7acabf11:p12 exists and contains relevant information for K-means.",
+    "evidence_type": "none",
+    "label": "not_supported",
+    "quote": "",
+    "reason": "The slide ID ba6e7acabf11:p12 is not present in the provided lecture evidence.",
+    "supporting_ids": []
+   }
+  ],
+  "counts": {
+   "supported": 7,
+   "partially_supported": 0,
+   "not_supported": 3,
+   "contradicted": 0
+  },
+  "retried": true,
+  "parts": 1,
+  "n_claims": 20,
+  "additional_teaching": 0,
+  "unverified_quotes": 10,
+  "faithfulness": 0.7,
+  "contradiction_rate": 0.0,
+  "citation_accuracy": 0.6
+ },
+ "status": "unreviewed",
+ "output": {
+  "title": "Revision Summary: Advanced Analytics – Theory and Methods",
+  "body": "## Overview\nThis lecture covers advanced analytics theory and methods, focusing on data analytics techniques for problem-solving [ba6e7acabf11:p4]. It introduces core unsupervised and supervised machine learning techniques—including clustering, regression, classification, and association rules [ba6e7acabf11:p4].\n\n## Model Planning: Matching Problems to Techniques\n* Model planning involves selecting an appropriate category of techniques based on the specific problem to solve [ba6e7acabf11:p4].\n* Core technique categories covered include Clustering for similarity grouping, Association Rules for action relationships, Regression for input-outcome relationships, and Classification for assigning known labels [ba6e7acabf11:p4].\n* These specific techniques provide a fundamental, easy-to-understand foundation for new data scientists across a broad range of applications [ba6e7acabf11:p5].\n\n## K-means Clustering\n* Clustering partitions datasets into clusters based on similarity [ba6e7acabf11:p7]. K-means is a partitional clustering approach where each cluster is associated with a centroid and each point is assigned to the cluster with the closest centroid [ba6e7acabf11:p9].\n* Input data for K-means must be numerical, requiring a defined distance metric such as Euclidean distance: $\\text{dist}(X_1, X_2) = \\sqrt{\\sum_{i=1}^{n} (x_{1i} - x_{2i})^2}$ [ba6e7acabf11:p10].\n* Clusters are evaluated using the Sum of Squared Error (SSE), defined as $\\text{SSE} = \\sum_{i=1}^{K} \\sum_{x \\in C_i} \\text{dist}^2(m_i, x)$, where $K$ is the number of clusters, $C_i$ is the $i$-th cluster, and $m_i$ is the centroid [ba6e7acabf11:p22].\n\n## Key takeaways\n* Select the appropriate analytics technique based on the specific problem category, such as clustering for grouping items or regression for determining relationships between outcomes and input variables [ba6e7acabf11:p4].\n* K-means clustering relies on numerical inputs, distance metrics, and iterative centroid assignments to group data effectively [ba6e7acabf11:p10, ba6e7acabf11:p11, ba6e7acabf11:p12].",
+  "citations": [
+   "ba6e7acabf11:p4",
+   "ba6e7acabf11:p5",
+   "ba6e7acabf11:p7",
+   "ba6e7acabf11:p9",
+   "ba6e7acabf11:p10",
+   "ba6e7acabf11:p11",
+   "ba6e7acabf11:p12",
+   "ba6e7acabf11:p22"
+  ],
+  "uncertainties": [
+   "Bottom-left grey box text partially obscured on slide 3.",
+   "Extracted text scrambled terms in the SSE formula on slide 22.",
+   "Extracted text replaced epsilon symbols with spaces or missing characters on slide 33.",
+   "Extracted text used incorrect summation symbol and missing hat symbols in the RSS formula on slide 40."
+  ]
+ },
+ "evidence_slides": [
+  "ba6e7acabf11:p2",
+  "ba6e7acabf11:p3",
+  "ba6e7acabf11:p4",
+  "ba6e7acabf11:p5",
+  "ba6e7acabf11:p6",
+  "ba6e7acabf11:p7",
+  "ba6e7acabf11:p8",
+  "ba6e7acabf11:p9",
+  "ba6e7acabf11:p10",
+  "ba6e7acabf11:p11",
+  "ba6e7acabf11:p12",
+  "ba6e7acabf11:p13",
+  "ba6e7acabf11:p14",
+  "ba6e7acabf11:p15",
+  "ba6e7acabf11:p16",
+  "ba6e7acabf11:p17",
+  "ba6e7acabf11:p18",
+  "ba6e7acabf11:p19",
+  "ba6e7acabf11:p20",
+  "ba6e7acabf11:p21",
+  "ba6e7acabf11:p22",
+  "ba6e7acabf11:p23",
+  "ba6e7acabf11:p24",
+  "ba6e7acabf11:p25",
+  "ba6e7acabf11:p26",
+  "ba6e7acabf11:p27",
+  "ba6e7acabf11:p29",
+  "ba6e7acabf11:p30",
+  "ba6e7acabf11:p31",
+  "ba6e7acabf11:p32",
+  "ba6e7acabf11:p33",
+  "ba6e7acabf11:p34",
+  "ba6e7acabf11:p35",
+  "ba6e7acabf11:p36",
+  "ba6e7acabf11:p37",
+  "ba6e7acabf11:p38",
+  "ba6e7acabf11:p39",
+  "ba6e7acabf11:p40",
+  "ba6e7acabf11:p42",
+  "ba6e7acabf11:p43",
+  "ba6e7acabf11:p44",
+  "ba6e7acabf11:p45",
+  "ba6e7acabf11:p46",
+  "ba6e7acabf11:p47",
+  "ba6e7acabf11:p48",
+  "ba6e7acabf11:p49",
+  "ba6e7acabf11:p50",
+  "ba6e7acabf11:p51",
+  "ba6e7acabf11:p52",
+  "ba6e7acabf11:p53",
+  "ba6e7acabf11:p54",
+  "ba6e7acabf11:p55",
+  "ba6e7acabf11:p57",
+  "ba6e7acabf11:p58",
+  "ba6e7acabf11:p59",
+  "ba6e7acabf11:p60",
+  "ba6e7acabf11:p61",
+  "ba6e7acabf11:p62",
+  "ba6e7acabf11:p63",
+  "ba6e7acabf11:p64",
+  "ba6e7acabf11:p65",
+  "ba6e7acabf11:p66",
+  "ba6e7acabf11:p67",
+  "ba6e7acabf11:p68",
+  "ba6e7acabf11:p69",
+  "ba6e7acabf11:p70",
+  "ba6e7acabf11:p71",
+  "ba6e7acabf11:p73",
+  "ba6e7acabf11:p74",
+  "ba6e7acabf11:p75",
+  "ba6e7acabf11:p76",
+  "ba6e7acabf11:p77",
+  "ba6e7acabf11:p78",
+  "ba6e7acabf11:p79",
+  "ba6e7acabf11:p80",
+  "ba6e7acabf11:p81",
+  "ba6e7acabf11:p82",
+  "ba6e7acabf11:p83",
+  "ba6e7acabf11:p84",
+  "ba6e7acabf11:p85",
+  "ba6e7acabf11:p86"
+ ]
+}

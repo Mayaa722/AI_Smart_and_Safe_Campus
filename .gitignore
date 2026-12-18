@@ -6,7 +6,10 @@ __pycache__/
 .pytest_cache/
 
 # Generated workspace (caches, indexes, page images, model outputs)
-runs/
+runs/*
+# Except the processed lectures (slide descriptions, index, page images), shared so every
+# writer run reuses the same evidence and nobody re-describes the slides
+!runs/lectures/
 
 # Lecture files are course material: keep them local, not in git
 data/lectures/*

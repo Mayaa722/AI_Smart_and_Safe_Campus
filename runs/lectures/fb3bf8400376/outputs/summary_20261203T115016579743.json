@@ -1,0 +1,52 @@
+{
+ "feature": "summary",
+ "version": "A",
+ "model": "gemini-3.5-flash-lite",
+ "trimmed_evidence": false,
+ "skipped_non_content": [],
+ "generation": {
+  "ok": true,
+  "error": null,
+  "seconds": 4.352786500000093,
+  "usage": {
+   "promptTokenCount": 2532,
+   "candidatesTokenCount": 1537,
+   "totalTokenCount": 4069,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2532
+    }
+   ],
+   "serviceTier": "standard"
+  },
+  "cached": false
+ },
+ "raw_output": {
+  "title": "Revision Summary: Supply, Demand and Market Equilibrium",
+  "body": "## Overview\nThis lecture introduces the core microeconomic principles of supply and demand, explaining how market equilibrium is determined and how external factors shift prices and quantities [fb3bf8400376:p1]. It also covers government price controls, price elasticity of demand, and practical applications in market analysis [fb3bf8400376:p2].\n\n## 1. The Law of Demand\n* The law of demand states that, other things being equal (ceteris paribus), when the price of a good rises, the quantity demanded falls [fb3bf8400376:p1].\n* A change in the good's own price causes a movement along the demand curve, while a change in any other factor shifts the entire curve [fb3bf8400376:p1].\n* Main demand shifters include consumer income, prices of related goods (substitutes and complements), tastes, expectations about future prices, and the number of buyers [fb3bf8400376:p1].\n* Substitutes are goods used in place of another (e.g., tea and coffee), whereas complements are used together (e.g., cars and petrol) [fb3bf8400376:p1].\n* For normal goods, demand rises with income, while for inferior goods, demand falls when income rises [fb3bf8400376:p1].\n\n## 2. The Law of Supply\n* The law of supply states that, other things being equal, a higher price leads producers to supply a larger quantity [fb3bf8400376:p1].\n* Supply shifters include input costs, technology, taxes and subsidies, expectations, and the number of sellers [fb3bf8400376:p1].\n* An increase in input costs (such as a rise in fertilizer prices) increases production costs and shifts the supply curve of tomatoes to the left [fb3bf8400376:p1].\n\n## 3. Demand and Supply Schedule (Tomato Market)\n* At a price of $10$ EGP/kg, the quantity demanded is $80$ thousand kg/week and the quantity supplied is $40$ thousand kg/week, resulting in a shortage of $40$ [fb3bf8400376:p1].\n* At a price of $20$ EGP/kg, both quantity demanded and quantity supplied equal $60$ thousand kg/week, establishing the market equilibrium [fb3bf8400376:p1].\n* At a price of $30$ EGP/kg, quantity demanded is $40$ and quantity supplied is $80$ thousand kg/week, resulting in a surplus of $40$ [fb3bf8400376:p1].\n\n## 4. Finding the Equilibrium\n* Equilibrium occurs where quantity demanded ($Q_d$) equals quantity supplied ($Q_s$) [fb3bf8400376:p2].\n* Using the equations $Q_d = 100 - 2P$ and $Q_s = 20 + 2P$, where $P$ is the price, setting them equal gives $100 - 2P = 20 + 2P$, resulting in an equilibrium price of $20$ EGP per kg and an equilibrium quantity of $60$ thousand kg per week [fb3bf8400376:p2].\n* Total spending by consumers at equilibrium is calculated as $20 \\times 60,000 = 1.2$ million EGP per week [fb3bf8400376:p2].\n\n## 5. Price Controls\n* A price ceiling is a legal maximum price that only has an effect if it is set below the equilibrium price [fb3bf8400376:p2].\n* A government ceiling of $15$ EGP yields a quantity demanded of $70$ and a quantity supplied of $50$, creating a shortage of $20$ thousand kg per week and often leading to queues and black markets [fb3bf8400376:p2].\n* A price floor is a legal minimum price (such as a minimum wage) that only has an effect if set above the equilibrium, causing a surplus [fb3bf8400376:p2].\n\n## 6. Price Elasticity of Demand\n* Price elasticity of demand measures how strongly quantity demanded responds to price: $\\text{PED} = \\frac{\\text{\\% change in quantity demanded}}{\\text{\\% change in price}}$ [fb3bf8400376:p2].\n* If $|\\text{PED}| > 1$, demand is elastic; if $|\\text{PED}| < 1$, demand is inelastic [fb3bf8400376:p2].\n* For example, a cinema ticket price rise from $100$ to $110$ EGP ($+10\\%$) causing ticket sales to fall from $500$ to $425$ per day ($-15\\%$) yields $\\text{PED} = -1.5$, which is elastic [fb3bf8400376:p2].\n* Goods with few substitutes, such as insulin or salt, tend to have inelastic demand [fb3bf8400376:p2].\n\n## Key takeaways\n* Price changes move you along a demand or supply curve, whereas other factors shift the entire curve [fb3bf8400376:p2].\n* An increase in demand raises both the equilibrium price and the equilibrium quantity [fb3bf8400376:p2].\n* An increase in supply lowers the equilibrium price but raises the equilibrium quantity [fb3bf8400376:p2].\n* Price ceilings create shortages when set below equilibrium, while price floors create surpluses when set above equilibrium [fb3bf8400376:p2].\n* Price elasticity of demand ($\\text{PED}$) determines the responsiveness of quantity demanded to price changes [fb3bf8400376:p2].",
+  "citations": [
+   "fb3bf8400376:p1",
+   "fb3bf8400376:p2"
+  ],
+  "uncertainties": [
+   "The visual description notes that extracted text omits the figure title and plot labels visible in the image for Figure 1."
+  ]
+ },
+ "status": "unchecked",
+ "output": {
+  "title": "Revision Summary: Supply, Demand and Market Equilibrium",
+  "body": "## Overview\nThis lecture introduces the core microeconomic principles of supply and demand, explaining how market equilibrium is determined and how external factors shift prices and quantities [fb3bf8400376:p1]. It also covers government price controls, price elasticity of demand, and practical applications in market analysis [fb3bf8400376:p2].\n\n## 1. The Law of Demand\n* The law of demand states that, other things being equal (ceteris paribus), when the price of a good rises, the quantity demanded falls [fb3bf8400376:p1].\n* A change in the good's own price causes a movement along the demand curve, while a change in any other factor shifts the entire curve [fb3bf8400376:p1].\n* Main demand shifters include consumer income, prices of related goods (substitutes and complements), tastes, expectations about future prices, and the number of buyers [fb3bf8400376:p1].\n* Substitutes are goods used in place of another (e.g., tea and coffee), whereas complements are used together (e.g., cars and petrol) [fb3bf8400376:p1].\n* For normal goods, demand rises with income, while for inferior goods, demand falls when income rises [fb3bf8400376:p1].\n\n## 2. The Law of Supply\n* The law of supply states that, other things being equal, a higher price leads producers to supply a larger quantity [fb3bf8400376:p1].\n* Supply shifters include input costs, technology, taxes and subsidies, expectations, and the number of sellers [fb3bf8400376:p1].\n* An increase in input costs (such as a rise in fertilizer prices) increases production costs and shifts the supply curve of tomatoes to the left [fb3bf8400376:p1].\n\n## 3. Demand and Supply Schedule (Tomato Market)\n* At a price of $10$ EGP/kg, the quantity demanded is $80$ thousand kg/week and the quantity supplied is $40$ thousand kg/week, resulting in a shortage of $40$ [fb3bf8400376:p1].\n* At a price of $20$ EGP/kg, both quantity demanded and quantity supplied equal $60$ thousand kg/week, establishing the market equilibrium [fb3bf8400376:p1].\n* At a price of $30$ EGP/kg, quantity demanded is $40$ and quantity supplied is $80$ thousand kg/week, resulting in a surplus of $40$ [fb3bf8400376:p1].\n\n## 4. Finding the Equilibrium\n* Equilibrium occurs where quantity demanded ($Q_d$) equals quantity supplied ($Q_s$) [fb3bf8400376:p2].\n* Using the equations $Q_d = 100 - 2P$ and $Q_s = 20 + 2P$, where $P$ is the price, setting them equal gives $100 - 2P = 20 + 2P$, resulting in an equilibrium price of $20$ EGP per kg and an equilibrium quantity of $60$ thousand kg per week [fb3bf8400376:p2].\n* Total spending by consumers at equilibrium is calculated as $20 \\times 60,000 = 1.2$ million EGP per week [fb3bf8400376:p2].\n\n## 5. Price Controls\n* A price ceiling is a legal maximum price that only has an effect if it is set below the equilibrium price [fb3bf8400376:p2].\n* A government ceiling of $15$ EGP yields a quantity demanded of $70$ and a quantity supplied of $50$, creating a shortage of $20$ thousand kg per week and often leading to queues and black markets [fb3bf8400376:p2].\n* A price floor is a legal minimum price (such as a minimum wage) that only has an effect if set above the equilibrium, causing a surplus [fb3bf8400376:p2].\n\n## 6. Price Elasticity of Demand\n* Price elasticity of demand measures how strongly quantity demanded responds to price: $\\text{PED} = \\frac{\\text{\\% change in quantity demanded}}{\\text{\\% change in price}}$ [fb3bf8400376:p2].\n* If $|\\text{PED}| > 1$, demand is elastic; if $|\\text{PED}| < 1$, demand is inelastic [fb3bf8400376:p2].\n* For example, a cinema ticket price rise from $100$ to $110$ EGP ($+10\\%$) causing ticket sales to fall from $500$ to $425$ per day ($-15\\%$) yields $\\text{PED} = -1.5$, which is elastic [fb3bf8400376:p2].\n* Goods with few substitutes, such as insulin or salt, tend to have inelastic demand [fb3bf8400376:p2].\n\n## Key takeaways\n* Price changes move you along a demand or supply curve, whereas other factors shift the entire curve [fb3bf8400376:p2].\n* An increase in demand raises both the equilibrium price and the equilibrium quantity [fb3bf8400376:p2].\n* An increase in supply lowers the equilibrium price but raises the equilibrium quantity [fb3bf8400376:p2].\n* Price ceilings create shortages when set below equilibrium, while price floors create surpluses when set above equilibrium [fb3bf8400376:p2].\n* Price elasticity of demand ($\\text{PED}$) determines the responsiveness of quantity demanded to price changes [fb3bf8400376:p2].",
+  "citations": [
+   "fb3bf8400376:p1",
+   "fb3bf8400376:p2"
+  ],
+  "uncertainties": [
+   "The visual description notes that extracted text omits the figure title and plot labels visible in the image for Figure 1."
+  ]
+ },
+ "evidence_slides": [
+  "fb3bf8400376:p1",
+  "fb3bf8400376:p2"
+ ]
+}

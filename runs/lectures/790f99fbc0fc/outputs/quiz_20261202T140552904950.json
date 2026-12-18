@@ -1,0 +1,352 @@
+{
+ "quiz_id": "14d033e349f6",
+ "feature": "quiz",
+ "version": "A",
+ "model": "gemini-3.5-flash-lite",
+ "topic": null,
+ "requested": 5,
+ "questions": [
+  {
+   "stem": "What is the primary function of the internal electric field formed at the p-n junction of a photovoltaic cell?",
+   "options": [
+    "To provide the 0.5 to 0.6 volts required to power individual silicon cells",
+    "To absorb photons below the band gap and prevent them from passing through",
+    "To convert the generated direct current into alternating current for home use",
+    "To push freed electrons toward the n-side and holes toward the p-side"
+   ],
+   "answer_index": 3,
+   "bloom_level": "understand",
+   "difficulty": "medium",
+   "explanation": "When an electron-hole pair is created by a photon, the internal electric field at the p-n junction pushes electrons toward the n-side and holes toward the p-side to produce direct current [790f99fbc0fc:p1].",
+   "distractor_rationales": [
+    "The voltage is a characteristic of individual cells wired in series, rather than being provided directly as a fixed power source by the field.",
+    "Photons below the band gap actually pass through the cell without generating current, rather than being absorbed by the field.",
+    "An inverter, not the electric field, is responsible for converting direct current into alternating current."
+   ],
+   "citations": [
+    "790f99fbc0fc:p1"
+   ]
+  },
+  {
+   "stem": "Why does a single-junction solar cell have a theoretical maximum efficiency limit known as the Shockley-Queisser limit?",
+   "options": [
+    "Because low-cost manufacturing processes introduce structural instabilities into the semiconductor layers",
+    "Because photons below the band gap pass through and high-energy photon excess energy is lost as heat",
+    "Because wiring multiple silicon cells in series restricts the total voltage output of the module",
+    "Because commercial modules vary by manufacturer and year in their exact production figures"
+   ],
+   "answer_index": 1,
+   "bloom_level": "analyze",
+   "difficulty": "hard",
+   "explanation": "The Shockley-Queisser limit of roughly 33% exists because photons below the band gap pass through without generating current and the extra energy of high-energy photons is lost as heat [790f99fbc0fc:p1].",
+   "distractor_rationales": [
+    "Structural stability issues are specifically noted for experimental research cells like perovskites rather than defining the fundamental single-junction limit.",
+    "Wiring cells in series is used to reach useful voltages rather than capping the fundamental thermodynamic efficiency of a single junction.",
+    "Manufacturer and year variations are practical classroom module differences, not the physical cause of the theoretical efficiency limit."
+   ],
+   "citations": [
+    "790f99fbc0fc:p1"
+   ]
+  },
+  {
+   "stem": "Which photovoltaic technology is characterized by a bluish speckled look and is currently losing market share?",
+   "options": [
+    "Monocrystalline silicon",
+    "Thin-film (CdTe)",
+    "Polycrystalline silicon",
+    "Perovskite (research)"
+   ],
+   "answer_index": 2,
+   "bloom_level": "remember",
+   "difficulty": "easy",
+   "explanation": "Polycrystalline silicon is described as having a bluish speckled look and losing market share [790f99fbc0fc:p1].",
+   "distractor_rationales": [
+    "Monocrystalline silicon is the most common rooftop choice and has a dark color.",
+    "Thin-film (CdTe) is used in large solar farms and performs better in high heat rather than having a bluish speckled look.",
+    "Perovskite is a research technology with laboratory cell efficiency around 26% and stability problems."
+   ],
+   "citations": [
+    "790f99fbc0fc:p1"
+   ]
+  },
+  {
+   "stem": "What does the Performance Ratio (PR) represent in a photovoltaic system calculation?",
+   "options": [
+    "The share of rated energy actually delivered after losses",
+    "The ratio of peak sun hours to total daylight hours on a given day",
+    "The percentage of power loss per degree Celsius above standard test conditions",
+    "The efficiency rating of modern inverters operating under standard test conditions"
+   ],
+   "answer_index": 0,
+   "bloom_level": "remember",
+   "difficulty": "easy",
+   "explanation": "The Performance Ratio (PR) is defined as the share of rated energy actually delivered after accounting for various system losses [790f99fbc0fc:p2].",
+   "distractor_rationales": [
+    "This confuses PR with peak sun hours, which measure daily solar energy delivery [790f99fbc0fc:p2].",
+    "This describes the temperature coefficient rather than the Performance Ratio [790f99fbc0fc:p2].",
+    "This confuses PR with inverter efficiency losses, which are a separate factor [790f99fbc0fc:p2]."
+   ],
+   "citations": [
+    "790f99fbc0fc:p2"
+   ]
+  },
+  {
+   "stem": "A rooftop solar system has a total rated size of $4.5\\text{ kW}$, operates with $5.5$ Peak Sun Hours per day, and assumes a Performance Ratio of $0.80$. What is the estimated daily energy production of this system?",
+   "options": [
+    "$\\text{19.8 kWh per day}$",
+    "$\\text{24.75 kWh per day}$",
+    "$\\text{31.68 kWh per day}$",
+    "$\\text{14.25 kWh per day}$"
+   ],
+   "answer_index": 0,
+   "bloom_level": "apply",
+   "difficulty": "medium",
+   "explanation": "Daily energy is calculated as system size multiplied by Peak Sun Hours (PSH) and the Performance Ratio (PR): $4.5\\text{ kW} \\times 5.5\\text{ h} \\times 0.80 = 19.8\\text{ kWh per day}$ [790f99fbc0fc:p2].",
+   "distractor_rationales": [
+    "This results from multiplying system size by PSH without applying the Performance Ratio reduction [790f99fbc0fc:p2].",
+    "This results from adding or incorrectly scaling the variables instead of multiplying them directly [790f99fbc0fc:p2].",
+    "This results from incorrectly omitting the Performance Ratio or using incorrect multiplication steps."
+   ],
+   "citations": [
+    "790f99fbc0fc:p2"
+   ]
+  }
+ ],
+ "item_status": [
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked"
+ ],
+ "withheld": [],
+ "items": [
+  {
+   "question": {
+    "stem": "What is the primary function of the internal electric field formed at the p-n junction of a photovoltaic cell?",
+    "options": [
+     "To provide the 0.5 to 0.6 volts required to power individual silicon cells",
+     "To absorb photons below the band gap and prevent them from passing through",
+     "To convert the generated direct current into alternating current for home use",
+     "To push freed electrons toward the n-side and holes toward the p-side"
+    ],
+    "answer_index": 3,
+    "bloom_level": "understand",
+    "difficulty": "medium",
+    "explanation": "When an electron-hole pair is created by a photon, the internal electric field at the p-n junction pushes electrons toward the n-side and holes toward the p-side to produce direct current [790f99fbc0fc:p1].",
+    "distractor_rationales": [
+     "The voltage is a characteristic of individual cells wired in series, rather than being provided directly as a fixed power source by the field.",
+     "Photons below the band gap actually pass through the cell without generating current, rather than being absorbed by the field.",
+     "An inverter, not the electric field, is responsible for converting direct current into alternating current."
+    ],
+    "citations": [
+     "790f99fbc0fc:p1"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "790f99fbc0fc:p1"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "Why does a single-junction solar cell have a theoretical maximum efficiency limit known as the Shockley-Queisser limit?",
+    "options": [
+     "Because low-cost manufacturing processes introduce structural instabilities into the semiconductor layers",
+     "Because photons below the band gap pass through and high-energy photon excess energy is lost as heat",
+     "Because wiring multiple silicon cells in series restricts the total voltage output of the module",
+     "Because commercial modules vary by manufacturer and year in their exact production figures"
+    ],
+    "answer_index": 1,
+    "bloom_level": "analyze",
+    "difficulty": "hard",
+    "explanation": "The Shockley-Queisser limit of roughly 33% exists because photons below the band gap pass through without generating current and the extra energy of high-energy photons is lost as heat [790f99fbc0fc:p1].",
+    "distractor_rationales": [
+     "Structural stability issues are specifically noted for experimental research cells like perovskites rather than defining the fundamental single-junction limit.",
+     "Wiring cells in series is used to reach useful voltages rather than capping the fundamental thermodynamic efficiency of a single junction.",
+     "Manufacturer and year variations are practical classroom module differences, not the physical cause of the theoretical efficiency limit."
+    ],
+    "citations": [
+     "790f99fbc0fc:p1"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "790f99fbc0fc:p1"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "Which photovoltaic technology is characterized by a bluish speckled look and is currently losing market share?",
+    "options": [
+     "Monocrystalline silicon",
+     "Thin-film (CdTe)",
+     "Polycrystalline silicon",
+     "Perovskite (research)"
+    ],
+    "answer_index": 2,
+    "bloom_level": "remember",
+    "difficulty": "easy",
+    "explanation": "Polycrystalline silicon is described as having a bluish speckled look and losing market share [790f99fbc0fc:p1].",
+    "distractor_rationales": [
+     "Monocrystalline silicon is the most common rooftop choice and has a dark color.",
+     "Thin-film (CdTe) is used in large solar farms and performs better in high heat rather than having a bluish speckled look.",
+     "Perovskite is a research technology with laboratory cell efficiency around 26% and stability problems."
+    ],
+    "citations": [
+     "790f99fbc0fc:p1"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "790f99fbc0fc:p1"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "What does the Performance Ratio (PR) represent in a photovoltaic system calculation?",
+    "options": [
+     "The share of rated energy actually delivered after losses",
+     "The ratio of peak sun hours to total daylight hours on a given day",
+     "The percentage of power loss per degree Celsius above standard test conditions",
+     "The efficiency rating of modern inverters operating under standard test conditions"
+    ],
+    "answer_index": 0,
+    "bloom_level": "remember",
+    "difficulty": "easy",
+    "explanation": "The Performance Ratio (PR) is defined as the share of rated energy actually delivered after accounting for various system losses [790f99fbc0fc:p2].",
+    "distractor_rationales": [
+     "This confuses PR with peak sun hours, which measure daily solar energy delivery [790f99fbc0fc:p2].",
+     "This describes the temperature coefficient rather than the Performance Ratio [790f99fbc0fc:p2].",
+     "This confuses PR with inverter efficiency losses, which are a separate factor [790f99fbc0fc:p2]."
+    ],
+    "citations": [
+     "790f99fbc0fc:p2"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "790f99fbc0fc:p2"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "A rooftop solar system has a total rated size of $4.5\\text{ kW}$, operates with $5.5$ Peak Sun Hours per day, and assumes a Performance Ratio of $0.80$. What is the estimated daily energy production of this system?",
+    "options": [
+     "$\\text{19.8 kWh per day}$",
+     "$\\text{24.75 kWh per day}$",
+     "$\\text{31.68 kWh per day}$",
+     "$\\text{14.25 kWh per day}$"
+    ],
+    "answer_index": 0,
+    "bloom_level": "apply",
+    "difficulty": "medium",
+    "explanation": "Daily energy is calculated as system size multiplied by Peak Sun Hours (PSH) and the Performance Ratio (PR): $4.5\\text{ kW} \\times 5.5\\text{ h} \\times 0.80 = 19.8\\text{ kWh per day}$ [790f99fbc0fc:p2].",
+    "distractor_rationales": [
+     "This results from multiplying system size by PSH without applying the Performance Ratio reduction [790f99fbc0fc:p2].",
+     "This results from adding or incorrectly scaling the variables instead of multiplying them directly [790f99fbc0fc:p2].",
+     "This results from incorrectly omitting the Performance Ratio or using incorrect multiplication steps."
+    ],
+    "citations": [
+     "790f99fbc0fc:p2"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "790f99fbc0fc:p2"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  }
+ ],
+ "parts": [
+  {
+   "slides": [
+    "790f99fbc0fc:p1"
+   ],
+   "requested": 3,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 4.18342830000006,
+    "usage": {
+     "promptTokenCount": 2230,
+     "candidatesTokenCount": 936,
+     "totalTokenCount": 3166,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 2230
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": false
+   },
+   "notes": "All questions are successfully derived from the single provided lecture slide covering learning objectives, semiconductor physics, and technology comparisons."
+  },
+  {
+   "slides": [
+    "790f99fbc0fc:p2"
+   ],
+   "requested": 2,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 3.682940900000176,
+    "usage": {
+     "promptTokenCount": 1679,
+     "candidatesTokenCount": 808,
+     "totalTokenCount": 2487,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 1679
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": false
+   },
+   "format_repair": {
+    "task": "R0",
+    "ok": true,
+    "error": null,
+    "seconds": 3.9514612999998917,
+    "usage": {
+     "promptTokenCount": 2314,
+     "candidatesTokenCount": 844,
+     "totalTokenCount": 3158,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 2314
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "repair_notes": [
+     {
+      "finding": "Question 1: Slide ids inside the stem or options",
+      "action": "fixed",
+      "reason": "Removed the slide id strings from the multiple-choice option texts."
+     },
+     {
+      "finding": "Question 2: Needs one distractor rationale per wrong option",
+      "action": "fixed",
+      "reason": "Corrected the array of distractor rationales so it contains exactly 3 entries matching the 3 incorrect options."
+     }
+    ]
+   },
+   "notes": "The generated questions successfully cover key concepts from the provided slide text, including definitions and applied calculations, with proper grounding and citations."
+  }
+ ]
+}

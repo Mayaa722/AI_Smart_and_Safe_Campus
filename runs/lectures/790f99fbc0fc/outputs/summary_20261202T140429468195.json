@@ -1,0 +1,48 @@
+{
+ "feature": "summary",
+ "version": "A",
+ "model": "gemini-3.5-flash-lite",
+ "trimmed_evidence": false,
+ "skipped_non_content": [],
+ "generation": {
+  "ok": true,
+  "error": null,
+  "seconds": 4.767361400000027,
+  "usage": {
+   "promptTokenCount": 2962,
+   "candidatesTokenCount": 1340,
+   "totalTokenCount": 4302,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2962
+    }
+   ],
+   "serviceTier": "standard"
+  },
+  "cached": false
+ },
+ "raw_output": {
+  "title": "Revision Summary: Solar Photovoltaic Energy",
+  "body": "## Overview\nThis lecture covers the fundamentals of solar photovoltaic (PV) energy, focusing on how semiconductor cells convert sunlight into electricity [790f99fbc0fc:p1]. It explores different PV technologies, methods for sizing rooftop systems, and the various real-world factors that impact operational performance [790f99fbc0fc:p1, 790f99fbc0fc:p2].\n\n## How a PV Cell Works\n* A PV cell consists of a semiconductor (typically silicon) with an n-type layer doped with phosphorus and a p-type layer doped with boron, forming a p-n junction with an internal electric field [790f99fbc0fc:p1].\n* Photons with energy meeting or exceeding the band gap (about $1.1\\text{ eV}$ for crystalline silicon) free electrons to create electron-hole pairs, which the electric field separates to produce direct current (DC) [790f99fbc0fc:p1].\n* An inverter converts the DC output to alternating current (AC) for homes and the grid, while individual cells producing about $0.5\\text{ to }0.6\\text{ volts}$ are wired in series inside modules to reach useful voltages [790f99fbc0fc:p1].\n* Sub-band gap photons pass through without generating current, and high-energy photon excess energy is lost as heat, capping single-junction cell theoretical maximum efficiency at the Shockley-Queisser limit of roughly $33\\%$ [790f99fbc0fc:p1].\n\n## Comparison of PV Technologies\n* Commercial module technologies include monocrystalline silicon, polycrystalline silicon, thin-film (CdTe), and experimental perovskite cells [790f99fbc0fc:p1].\n* Efficiencies range from $15\\%$ for polycrystalline up to $\\sim 26\\%$ for lab-scale perovskite cells, with varying costs and operational applications such as rooftop installations or large solar farms [790f99fbc0fc:p1].\n\n| Technology | Efficiency | Cost | Notes |\n| :--- | :--- | :--- | :--- |\n| Monocrystalline silicon | 20 - 23% | Medium | Most common rooftop choice; dark color |\n| Polycrystalline silicon | 15 - 18% | Low | Bluish speckled look; losing market share |\n| Thin-film (CdTe) | 17 - 19% | Low | Better in high heat; used in large solar farms |\n| Perovskite (research) | ~26% (lab cells) | Unknown | Promising but stability is still a problem |\n\n## Key Terms and Sizing a Rooftop System\n* Irradiance is solar power arriving per unit area ($W/m^2$), with panels rated at $1000\\text{ W/m}^2$ under Standard Test Conditions (STC) at $25\\;^{\\circ}\\text{C}$ cell temperature [790f99fbc0fc:p2].\n* Peak Sun Hours (PSH) represent daily hours delivering total solar energy at $1000\\text{ W/m}^2$, with $5.5\\text{ PSH}$ used for Cairo [790f99fbc0fc:p2].\n* Performance Ratio (PR) is the share of rated energy actually delivered after losses, assumed here as $\\text{PR} = 0.80$ [790f99fbc0fc:p2].\n* Daily energy output is estimated using the formula: $\\text{Daily energy} = \\text{system size} \\times \\text{PSH} \\times \\text{PR}$ [790f99fbc0fc:p2].\n\n## Factors That Reduce Output, Orientation and Tilt\n* Real-world performance is degraded by dust and soiling, shading on series cells, inverter losses, and module degradation of about $0.5\\%$ per year [790f99fbc0fc:p2].\n* Temperature increases reduce power output based on a temperature coefficient of about $-0.4\\%\\text{ per }^\\circ\\text{C}$ for silicon modules when cell temperature exceeds $25\\;^{\\circ}\\text{C}$ [790f99fbc0fc:p2].\n* In the Northern Hemisphere, panels should face south with a fixed tilt angle close to the site's latitude (e.g., $30^{\\circ}$ for Cairo), while single-axis east-west trackers can raise annual energy by $15-25\\%$ [790f99fbc0fc:p2].\n\n## Key takeaways\n* PV cells utilize semiconductor p-n junctions and the band gap principle to convert photon energy into DC electricity [790f99fbc0fc:p1].\n* Different semiconductor materials offer varying efficiencies, costs, and physical attributes suited for rooftops or large farms [790f99fbc0fc:p1].\n* Rooftop energy generation depends directly on system size, local Peak Sun Hours, and the Performance Ratio [790f99fbc0fc:p2].\n* Elevated temperatures, dust, shading, and aging cause measurable losses in real-world PV panel performance [790f99fbc0fc:p2].\n* Proper south-facing orientation and matching tilt angles to local latitude optimize fixed solar installations [790f99fbc0fc:p2].",
+  "citations": [
+   "790f99fbc0fc:p1",
+   "790f99fbc0fc:p2"
+  ],
+  "uncertainties": []
+ },
+ "status": "unchecked",
+ "output": {
+  "title": "Revision Summary: Solar Photovoltaic Energy",
+  "body": "## Overview\nThis lecture covers the fundamentals of solar photovoltaic (PV) energy, focusing on how semiconductor cells convert sunlight into electricity [790f99fbc0fc:p1]. It explores different PV technologies, methods for sizing rooftop systems, and the various real-world factors that impact operational performance [790f99fbc0fc:p1, 790f99fbc0fc:p2].\n\n## How a PV Cell Works\n* A PV cell consists of a semiconductor (typically silicon) with an n-type layer doped with phosphorus and a p-type layer doped with boron, forming a p-n junction with an internal electric field [790f99fbc0fc:p1].\n* Photons with energy meeting or exceeding the band gap (about $1.1\\text{ eV}$ for crystalline silicon) free electrons to create electron-hole pairs, which the electric field separates to produce direct current (DC) [790f99fbc0fc:p1].\n* An inverter converts the DC output to alternating current (AC) for homes and the grid, while individual cells producing about $0.5\\text{ to }0.6\\text{ volts}$ are wired in series inside modules to reach useful voltages [790f99fbc0fc:p1].\n* Sub-band gap photons pass through without generating current, and high-energy photon excess energy is lost as heat, capping single-junction cell theoretical maximum efficiency at the Shockley-Queisser limit of roughly $33\\%$ [790f99fbc0fc:p1].\n\n## Comparison of PV Technologies\n* Commercial module technologies include monocrystalline silicon, polycrystalline silicon, thin-film (CdTe), and experimental perovskite cells [790f99fbc0fc:p1].\n* Efficiencies range from $15\\%$ for polycrystalline up to $\\sim 26\\%$ for lab-scale perovskite cells, with varying costs and operational applications such as rooftop installations or large solar farms [790f99fbc0fc:p1].\n\n| Technology | Efficiency | Cost | Notes |\n| :--- | :--- | :--- | :--- |\n| Monocrystalline silicon | 20 - 23% | Medium | Most common rooftop choice; dark color |\n| Polycrystalline silicon | 15 - 18% | Low | Bluish speckled look; losing market share |\n| Thin-film (CdTe) | 17 - 19% | Low | Better in high heat; used in large solar farms |\n| Perovskite (research) | ~26% (lab cells) | Unknown | Promising but stability is still a problem |\n\n## Key Terms and Sizing a Rooftop System\n* Irradiance is solar power arriving per unit area ($W/m^2$), with panels rated at $1000\\text{ W/m}^2$ under Standard Test Conditions (STC) at $25\\;^{\\circ}\\text{C}$ cell temperature [790f99fbc0fc:p2].\n* Peak Sun Hours (PSH) represent daily hours delivering total solar energy at $1000\\text{ W/m}^2$, with $5.5\\text{ PSH}$ used for Cairo [790f99fbc0fc:p2].\n* Performance Ratio (PR) is the share of rated energy actually delivered after losses, assumed here as $\\text{PR} = 0.80$ [790f99fbc0fc:p2].\n* Daily energy output is estimated using the formula: $\\text{Daily energy} = \\text{system size} \\times \\text{PSH} \\times \\text{PR}$ [790f99fbc0fc:p2].\n\n## Factors That Reduce Output, Orientation and Tilt\n* Real-world performance is degraded by dust and soiling, shading on series cells, inverter losses, and module degradation of about $0.5\\%$ per year [790f99fbc0fc:p2].\n* Temperature increases reduce power output based on a temperature coefficient of about $-0.4\\%\\text{ per }^\\circ\\text{C}$ for silicon modules when cell temperature exceeds $25\\;^{\\circ}\\text{C}$ [790f99fbc0fc:p2].\n* In the Northern Hemisphere, panels should face south with a fixed tilt angle close to the site's latitude (e.g., $30^{\\circ}$ for Cairo), while single-axis east-west trackers can raise annual energy by $15-25\\%$ [790f99fbc0fc:p2].\n\n## Key takeaways\n* PV cells utilize semiconductor p-n junctions and the band gap principle to convert photon energy into DC electricity [790f99fbc0fc:p1].\n* Different semiconductor materials offer varying efficiencies, costs, and physical attributes suited for rooftops or large farms [790f99fbc0fc:p1].\n* Rooftop energy generation depends directly on system size, local Peak Sun Hours, and the Performance Ratio [790f99fbc0fc:p2].\n* Elevated temperatures, dust, shading, and aging cause measurable losses in real-world PV panel performance [790f99fbc0fc:p2].\n* Proper south-facing orientation and matching tilt angles to local latitude optimize fixed solar installations [790f99fbc0fc:p2].",
+  "citations": [
+   "790f99fbc0fc:p1",
+   "790f99fbc0fc:p2"
+  ],
+  "uncertainties": []
+ },
+ "evidence_slides": [
+  "790f99fbc0fc:p1",
+  "790f99fbc0fc:p2"
+ ]
+}

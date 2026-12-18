@@ -1,0 +1,6 @@
+# Binary files: never convert line endings (it corrupts them)
+*.pdf binary
+*.png binary
+*.jpg binary
+*.bin binary
+*.sqlite3 binary

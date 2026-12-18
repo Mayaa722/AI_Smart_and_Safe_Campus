@@ -1,0 +1,33 @@
+{
+ "feature": "summary",
+ "version": "B",
+ "model": "gemini-3.5-flash-lite",
+ "trimmed_evidence": false,
+ "skipped_non_content": [
+  "ba6e7acabf11:p1",
+  "ba6e7acabf11:p28",
+  "ba6e7acabf11:p41",
+  "ba6e7acabf11:p56",
+  "ba6e7acabf11:p72"
+ ],
+ "generation": {
+  "ok": false,
+  "error": "Incomplete output (finish reason: MAX_TOKENS)",
+  "seconds": 49.5717537999999,
+  "usage": {
+   "promptTokenCount": 36867,
+   "candidatesTokenCount": 4081,
+   "totalTokenCount": 40948,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 36867
+    }
+   ],
+   "serviceTier": "standard"
+  },
+  "cached": false
+ },
+ "status": "error",
+ "output": null
+}

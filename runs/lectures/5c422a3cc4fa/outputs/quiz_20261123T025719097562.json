@@ -1,0 +1,615 @@
+{
+ "quiz_id": "795bae1d2dad",
+ "feature": "quiz",
+ "version": "A",
+ "model": "gemini-3.5-flash-lite",
+ "topic": null,
+ "requested": 8,
+ "questions": [
+  {
+   "stem": "What is the definition of the hyperbolic cosecant function in terms of exponential functions?",
+   "options": [
+    "$\\frac{e^x - e^{-x}}{2}$",
+    "$\\frac{e^x + e^{-x}}{2}$",
+    "$\\frac{2}{e^x + e^{-x}}$",
+    "$\\frac{2}{e^x - e^{-x}}$"
+   ],
+   "answer_index": 3,
+   "bloom_level": "remember",
+   "difficulty": "easy",
+   "explanation": "The hyperbolic cosecant function is defined as the reciprocal of the hyperbolic sine, $\\text{csch}(x) = \\frac{1}{\\sinh(x)} = \\frac{2}{e^x - e^{-x}}$ [5c422a3cc4fa:p4].",
+   "distractor_rationales": [
+    "This is the definition of the hyperbolic sine function.",
+    "This is the definition of the hyperbolic cosine function.",
+    "This is the definition of the hyperbolic secant function."
+   ],
+   "citations": [
+    "5c422a3cc4fa:p4"
+   ]
+  },
+  {
+   "stem": "Which of the following hyperbolic functions is classified as an even function?",
+   "options": [
+    "Hyperbolic cosine",
+    "Hyperbolic tangent",
+    "Hyperbolic sine",
+    "Hyperbolic cosecant"
+   ],
+   "answer_index": 0,
+   "bloom_level": "understand",
+   "difficulty": "medium",
+   "explanation": "Hyperbolic cosine satisfies $\\text{cosh}(-x) = \\text{cosh}(x)$, making it an even function [5c422a3cc4fa:p7].",
+   "distractor_rationales": [
+    "Hyperbolic tangent is an odd function because $\\tanh(-x) = -\\tanh(x)$ [5c422a3cc4fa:p7].",
+    "Hyperbolic sine is an odd function because $\\sinh(-x) = -\\sinh(x)$ [5c422a3cc4fa:p8].",
+    "Hyperbolic cosecant is a reciprocal of hyperbolic sine and is also an odd function."
+   ],
+   "citations": [
+    "5c422a3cc4fa:p7",
+    "5c422a3cc4fa:p8"
+   ]
+  },
+  {
+   "stem": "Which fundamental trigonometric-like identity holds true for hyperbolic functions?",
+   "options": [
+    "$\\sinh^2 x - \\cosh^2 x = 1$",
+    "$1 - \\cosh^2 x = \\sinh^2 x$",
+    "$\\cosh^2 x - \\sinh^2 x = 1$",
+    "$1 + \\sinh^2 x = \\text{sech}^2 x$"
+   ],
+   "answer_index": 2,
+   "bloom_level": "apply",
+   "difficulty": "medium",
+   "explanation": "Using the exponential definitions for $\\cosh x$ and $\\sinh x$, the subtraction simplifies to $\\frac{4}{4} = 1$, confirming that $\\cosh^2 x - \\sinh^2 x = 1$ [5c422a3cc4fa:p9].",
+   "distractor_rationales": [
+    "This incorrectly reverses the terms, which would result in $-1$.",
+    "This mixes up the signs of the standard hyperbolic identity.",
+    "This incorrectly relates sine to secant instead of tangent."
+   ],
+   "citations": [
+    "5c422a3cc4fa:p9"
+   ]
+  },
+  {
+   "stem": "What is the derivative of the hyperbolic tangent function, $\\tanh x$?",
+   "options": [
+    "$\\text{csch}^2 x$",
+    "$-\\text{csch}^2 x$",
+    "$-\\text{sech}^2 x$",
+    "$\\text{sech}^2 x$"
+   ],
+   "answer_index": 3,
+   "bloom_level": "remember",
+   "difficulty": "easy",
+   "explanation": "Using the quotient rule on $\\tanh x = \\frac{\\sinh x}{\\cosh x}$, the derivative simplifies to $\\frac{1}{\\cosh^2 x}$, which is defined as $\\text{sech}^2 x$ [5c422a3cc4fa:p17].",
+   "distractor_rationales": [
+    "This is the derivative of $\\coth x$, not $\\tanh x$ [5c422a3cc4fa:p15].",
+    "This is a sign error for the derivative of $\\coth x$ [5c422a3cc4fa:p15].",
+    "This is a sign error; the derivative of $\\tanh x$ is positive $\\text{sech}^2 x$ [5c422a3cc4fa:p15]."
+   ],
+   "citations": [
+    "5c422a3cc4fa:p15",
+    "5c422a3cc4fa:p17"
+   ]
+  },
+  {
+   "stem": "Which of the following expressions is equivalent to $\\cosh(\\ln x)$ for $x > 0$?",
+   "options": [
+    "$\\frac{x - 1}{2x}$",
+    "$\\frac{x + 1}{2x}$",
+    "$\\frac{x^2 + 1}{2x}$",
+    "$\\frac{x^2 - 1}{2x}$"
+   ],
+   "answer_index": 2,
+   "bloom_level": "apply",
+   "difficulty": "medium",
+   "explanation": "By definition, $\\cosh(\\ln x) = \\frac{e^{\\ln x} + e^{-\\ln x}}{2} = \\frac{x + \\frac{1}{x}}{2} = \\frac{x^2 + 1}{2x}$ [5c422a3cc4fa:p14].",
+   "distractor_rationales": [
+    "This confuses the argument by dropping the exponent on the $x$ term in the numerator [5c422a3cc4fa:p14].",
+    "This mixes up the algebraic simplification after converting the negative exponential [5c422a3cc4fa:p14].",
+    "This corresponds to the numerator of the hyperbolic sine equivalent, $\\sinh(\\ln x)$, which features a minus sign instead of a plus [5c422a3cc4fa:p14]."
+   ],
+   "citations": [
+    "5c422a3cc4fa:p14"
+   ]
+  },
+  {
+   "stem": "What is the derivative of the hyperbolic function $\\tanh(u)$ with respect to $x$?",
+   "options": [
+    "$-\\text{csch}^2(u) \\frac{du}{dx}$",
+    "$\\text{sech}^2(u) \\frac{du}{dx}$",
+    "$-\\text{sech}(u)\\tanh(u) \\frac{du}{dx}$",
+    "$\\cosh(u) \\frac{du}{dx}$"
+   ],
+   "answer_index": 1,
+   "bloom_level": "remember",
+   "difficulty": "easy",
+   "explanation": "According to the rules of differentiation for hyperbolic functions, the derivative of $\\tanh(u)$ is $\\text{sech}^2(u) \\frac{du}{dx}$ [5c422a3cc4fa:p19].",
+   "distractor_rationales": [
+    "This is the derivative formula for $\\coth(u)$, which includes a negative sign.",
+    "This is the derivative formula for $\\text{sech}(u)$ instead of $\\tanh(u)$.",
+    "This is the derivative formula for $\\sinh(u)$ rather than $\\tanh(u)$."
+   ],
+   "citations": [
+    "5c422a3cc4fa:p19"
+   ]
+  },
+  {
+   "stem": "What is the range of the hyperbolic tangent function, $\\tanh(x)$?",
+   "options": [
+    "$(-1, 1)$",
+    "$R$",
+    "$[1, \\infty)$",
+    "$[0, 1]$"
+   ],
+   "answer_index": 0,
+   "bloom_level": "remember",
+   "difficulty": "easy",
+   "explanation": "The range of the hyperbolic tangent function is given as $(-1, 1)$ [5c422a3cc4fa:p26].",
+   "distractor_rationales": [
+    "This is the range of the hyperbolic sine function, $\\sinh(x)$, which spans all real numbers [5c422a3cc4fa:p24].",
+    "This interval represents the range of the hyperbolic cosine function, $\\cosh(x)$ [5c422a3cc4fa:p23].",
+    "This is an incorrect subset that does not capture the negative values reached by $\\tanh(x)$ as $x$ approaches negative infinity [5c422a3cc4fa:p25]."
+   ],
+   "citations": [
+    "5c422a3cc4fa:p26"
+   ]
+  },
+  {
+   "stem": "What is the correct range of the hyperbolic secant function, $\\text{sech}(x)$?",
+   "options": [
+    "$-\\infty < x < \\infty$",
+    "$(0, 1]$",
+    "$[1, \\infty)$",
+    "$(-1, 1)$"
+   ],
+   "answer_index": 1,
+   "bloom_level": "remember",
+   "difficulty": "easy",
+   "explanation": "The hyperbolic secant function is defined as $\\text{sech}(x) = \\frac{1}{\\cosh(x)}$. Since $\\cosh(x) \\ge 1$ for all real numbers, its reciprocal $\\text{sech}(x)$ takes values strictly greater than 0 and up to 1 inclusive, giving a range of $(0, 1]$ [5c422a3cc4fa:p27].",
+   "distractor_rationales": [
+    "This is the domain of $\\text{sech}(x)$, not its range [5c422a3cc4fa:p27].",
+    "This is the range of $\\cosh(x)$, not $\\text{sech}(x)$ [5c422a3cc4fa:p29].",
+    "This is the range of $\\tanh(x)$, not $\\text{sech}(x)$ [5c422a3cc4fa:p29]."
+   ],
+   "citations": [
+    "5c422a3cc4fa:p27"
+   ]
+  }
+ ],
+ "item_status": [
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked"
+ ],
+ "withheld": [],
+ "items": [
+  {
+   "question": {
+    "stem": "What is the definition of the hyperbolic cosecant function in terms of exponential functions?",
+    "options": [
+     "$\\frac{e^x - e^{-x}}{2}$",
+     "$\\frac{e^x + e^{-x}}{2}$",
+     "$\\frac{2}{e^x + e^{-x}}$",
+     "$\\frac{2}{e^x - e^{-x}}$"
+    ],
+    "answer_index": 3,
+    "bloom_level": "remember",
+    "difficulty": "easy",
+    "explanation": "The hyperbolic cosecant function is defined as the reciprocal of the hyperbolic sine, $\\text{csch}(x) = \\frac{1}{\\sinh(x)} = \\frac{2}{e^x - e^{-x}}$ [5c422a3cc4fa:p4].",
+    "distractor_rationales": [
+     "This is the definition of the hyperbolic sine function.",
+     "This is the definition of the hyperbolic cosine function.",
+     "This is the definition of the hyperbolic secant function."
+    ],
+    "citations": [
+     "5c422a3cc4fa:p4"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "5c422a3cc4fa:p3",
+    "5c422a3cc4fa:p4",
+    "5c422a3cc4fa:p5",
+    "5c422a3cc4fa:p6",
+    "5c422a3cc4fa:p7",
+    "5c422a3cc4fa:p8",
+    "5c422a3cc4fa:p9",
+    "5c422a3cc4fa:p10"
+   ],
+   "code_issues": [],
+   "status": "unchecked",
+   "check_error": "Provider daily quota reached: {\"message\": \"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01ky7fn27nfwa89jtz8yx55j7f` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198964, Requested 4855. Please try again in 27m29.808s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", \"type\": \"tokens\", \"code\": \"rate_limit_exceeded\"}"
+  },
+  {
+   "question": {
+    "stem": "Which of the following hyperbolic functions is classified as an even function?",
+    "options": [
+     "Hyperbolic cosine",
+     "Hyperbolic tangent",
+     "Hyperbolic sine",
+     "Hyperbolic cosecant"
+    ],
+    "answer_index": 0,
+    "bloom_level": "understand",
+    "difficulty": "medium",
+    "explanation": "Hyperbolic cosine satisfies $\\text{cosh}(-x) = \\text{cosh}(x)$, making it an even function [5c422a3cc4fa:p7].",
+    "distractor_rationales": [
+     "Hyperbolic tangent is an odd function because $\\tanh(-x) = -\\tanh(x)$ [5c422a3cc4fa:p7].",
+     "Hyperbolic sine is an odd function because $\\sinh(-x) = -\\sinh(x)$ [5c422a3cc4fa:p8].",
+     "Hyperbolic cosecant is a reciprocal of hyperbolic sine and is also an odd function."
+    ],
+    "citations": [
+     "5c422a3cc4fa:p7",
+     "5c422a3cc4fa:p8"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "5c422a3cc4fa:p3",
+    "5c422a3cc4fa:p4",
+    "5c422a3cc4fa:p5",
+    "5c422a3cc4fa:p6",
+    "5c422a3cc4fa:p7",
+    "5c422a3cc4fa:p8",
+    "5c422a3cc4fa:p9",
+    "5c422a3cc4fa:p10"
+   ],
+   "code_issues": [],
+   "status": "unchecked",
+   "check_error": "Provider daily quota reached: {\"message\": \"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01ky7fn27nfwa89jtz8yx55j7f` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198964, Requested 4855. Please try again in 27m29.808s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", \"type\": \"tokens\", \"code\": \"rate_limit_exceeded\"}"
+  },
+  {
+   "question": {
+    "stem": "Which fundamental trigonometric-like identity holds true for hyperbolic functions?",
+    "options": [
+     "$\\sinh^2 x - \\cosh^2 x = 1$",
+     "$1 - \\cosh^2 x = \\sinh^2 x$",
+     "$\\cosh^2 x - \\sinh^2 x = 1$",
+     "$1 + \\sinh^2 x = \\text{sech}^2 x$"
+    ],
+    "answer_index": 2,
+    "bloom_level": "apply",
+    "difficulty": "medium",
+    "explanation": "Using the exponential definitions for $\\cosh x$ and $\\sinh x$, the subtraction simplifies to $\\frac{4}{4} = 1$, confirming that $\\cosh^2 x - \\sinh^2 x = 1$ [5c422a3cc4fa:p9].",
+    "distractor_rationales": [
+     "This incorrectly reverses the terms, which would result in $-1$.",
+     "This mixes up the signs of the standard hyperbolic identity.",
+     "This incorrectly relates sine to secant instead of tangent."
+    ],
+    "citations": [
+     "5c422a3cc4fa:p9"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "5c422a3cc4fa:p3",
+    "5c422a3cc4fa:p4",
+    "5c422a3cc4fa:p5",
+    "5c422a3cc4fa:p6",
+    "5c422a3cc4fa:p7",
+    "5c422a3cc4fa:p8",
+    "5c422a3cc4fa:p9",
+    "5c422a3cc4fa:p10"
+   ],
+   "code_issues": [],
+   "status": "unchecked",
+   "check_error": "Provider daily quota reached: {\"message\": \"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01ky7fn27nfwa89jtz8yx55j7f` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198964, Requested 4855. Please try again in 27m29.808s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", \"type\": \"tokens\", \"code\": \"rate_limit_exceeded\"}"
+  },
+  {
+   "question": {
+    "stem": "What is the derivative of the hyperbolic tangent function, $\\tanh x$?",
+    "options": [
+     "$\\text{csch}^2 x$",
+     "$-\\text{csch}^2 x$",
+     "$-\\text{sech}^2 x$",
+     "$\\text{sech}^2 x$"
+    ],
+    "answer_index": 3,
+    "bloom_level": "remember",
+    "difficulty": "easy",
+    "explanation": "Using the quotient rule on $\\tanh x = \\frac{\\sinh x}{\\cosh x}$, the derivative simplifies to $\\frac{1}{\\cosh^2 x}$, which is defined as $\\text{sech}^2 x$ [5c422a3cc4fa:p17].",
+    "distractor_rationales": [
+     "This is the derivative of $\\coth x$, not $\\tanh x$ [5c422a3cc4fa:p15].",
+     "This is a sign error for the derivative of $\\coth x$ [5c422a3cc4fa:p15].",
+     "This is a sign error; the derivative of $\\tanh x$ is positive $\\text{sech}^2 x$ [5c422a3cc4fa:p15]."
+    ],
+    "citations": [
+     "5c422a3cc4fa:p15",
+     "5c422a3cc4fa:p17"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "5c422a3cc4fa:p11",
+    "5c422a3cc4fa:p12",
+    "5c422a3cc4fa:p13",
+    "5c422a3cc4fa:p14",
+    "5c422a3cc4fa:p15",
+    "5c422a3cc4fa:p16",
+    "5c422a3cc4fa:p17",
+    "5c422a3cc4fa:p18"
+   ],
+   "code_issues": [],
+   "status": "unchecked",
+   "check_error": "Provider daily quota reached: {\"message\": \"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01ky7fn27nfwa89jtz8yx55j7f` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198964, Requested 4855. Please try again in 27m29.808s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", \"type\": \"tokens\", \"code\": \"rate_limit_exceeded\"}"
+  },
+  {
+   "question": {
+    "stem": "Which of the following expressions is equivalent to $\\cosh(\\ln x)$ for $x > 0$?",
+    "options": [
+     "$\\frac{x - 1}{2x}$",
+     "$\\frac{x + 1}{2x}$",
+     "$\\frac{x^2 + 1}{2x}$",
+     "$\\frac{x^2 - 1}{2x}$"
+    ],
+    "answer_index": 2,
+    "bloom_level": "apply",
+    "difficulty": "medium",
+    "explanation": "By definition, $\\cosh(\\ln x) = \\frac{e^{\\ln x} + e^{-\\ln x}}{2} = \\frac{x + \\frac{1}{x}}{2} = \\frac{x^2 + 1}{2x}$ [5c422a3cc4fa:p14].",
+    "distractor_rationales": [
+     "This confuses the argument by dropping the exponent on the $x$ term in the numerator [5c422a3cc4fa:p14].",
+     "This mixes up the algebraic simplification after converting the negative exponential [5c422a3cc4fa:p14].",
+     "This corresponds to the numerator of the hyperbolic sine equivalent, $\\sinh(\\ln x)$, which features a minus sign instead of a plus [5c422a3cc4fa:p14]."
+    ],
+    "citations": [
+     "5c422a3cc4fa:p14"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "5c422a3cc4fa:p11",
+    "5c422a3cc4fa:p12",
+    "5c422a3cc4fa:p13",
+    "5c422a3cc4fa:p14",
+    "5c422a3cc4fa:p15",
+    "5c422a3cc4fa:p16",
+    "5c422a3cc4fa:p17",
+    "5c422a3cc4fa:p18"
+   ],
+   "code_issues": [],
+   "status": "unchecked",
+   "check_error": "Provider daily quota reached: {\"message\": \"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01ky7fn27nfwa89jtz8yx55j7f` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198964, Requested 4855. Please try again in 27m29.808s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", \"type\": \"tokens\", \"code\": \"rate_limit_exceeded\"}"
+  },
+  {
+   "question": {
+    "stem": "What is the derivative of the hyperbolic function $\\tanh(u)$ with respect to $x$?",
+    "options": [
+     "$-\\text{csch}^2(u) \\frac{du}{dx}$",
+     "$\\text{sech}^2(u) \\frac{du}{dx}$",
+     "$-\\text{sech}(u)\\tanh(u) \\frac{du}{dx}$",
+     "$\\cosh(u) \\frac{du}{dx}$"
+    ],
+    "answer_index": 1,
+    "bloom_level": "remember",
+    "difficulty": "easy",
+    "explanation": "According to the rules of differentiation for hyperbolic functions, the derivative of $\\tanh(u)$ is $\\text{sech}^2(u) \\frac{du}{dx}$ [5c422a3cc4fa:p19].",
+    "distractor_rationales": [
+     "This is the derivative formula for $\\coth(u)$, which includes a negative sign.",
+     "This is the derivative formula for $\\text{sech}(u)$ instead of $\\tanh(u)$.",
+     "This is the derivative formula for $\\sinh(u)$ rather than $\\tanh(u)$."
+    ],
+    "citations": [
+     "5c422a3cc4fa:p19"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "5c422a3cc4fa:p19",
+    "5c422a3cc4fa:p20",
+    "5c422a3cc4fa:p21",
+    "5c422a3cc4fa:p22",
+    "5c422a3cc4fa:p23",
+    "5c422a3cc4fa:p24",
+    "5c422a3cc4fa:p25",
+    "5c422a3cc4fa:p26"
+   ],
+   "code_issues": [],
+   "status": "unchecked",
+   "check_error": "Provider daily quota reached: {\"message\": \"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01ky7fn27nfwa89jtz8yx55j7f` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198964, Requested 4855. Please try again in 27m29.808s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", \"type\": \"tokens\", \"code\": \"rate_limit_exceeded\"}"
+  },
+  {
+   "question": {
+    "stem": "What is the range of the hyperbolic tangent function, $\\tanh(x)$?",
+    "options": [
+     "$(-1, 1)$",
+     "$R$",
+     "$[1, \\infty)$",
+     "$[0, 1]$"
+    ],
+    "answer_index": 0,
+    "bloom_level": "remember",
+    "difficulty": "easy",
+    "explanation": "The range of the hyperbolic tangent function is given as $(-1, 1)$ [5c422a3cc4fa:p26].",
+    "distractor_rationales": [
+     "This is the range of the hyperbolic sine function, $\\sinh(x)$, which spans all real numbers [5c422a3cc4fa:p24].",
+     "This interval represents the range of the hyperbolic cosine function, $\\cosh(x)$ [5c422a3cc4fa:p23].",
+     "This is an incorrect subset that does not capture the negative values reached by $\\tanh(x)$ as $x$ approaches negative infinity [5c422a3cc4fa:p25]."
+    ],
+    "citations": [
+     "5c422a3cc4fa:p26"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "5c422a3cc4fa:p19",
+    "5c422a3cc4fa:p20",
+    "5c422a3cc4fa:p21",
+    "5c422a3cc4fa:p22",
+    "5c422a3cc4fa:p23",
+    "5c422a3cc4fa:p24",
+    "5c422a3cc4fa:p25",
+    "5c422a3cc4fa:p26"
+   ],
+   "code_issues": [],
+   "status": "unchecked",
+   "check_error": "Provider daily quota reached: {\"message\": \"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01ky7fn27nfwa89jtz8yx55j7f` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198964, Requested 4855. Please try again in 27m29.808s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", \"type\": \"tokens\", \"code\": \"rate_limit_exceeded\"}"
+  },
+  {
+   "question": {
+    "stem": "What is the correct range of the hyperbolic secant function, $\\text{sech}(x)$?",
+    "options": [
+     "$-\\infty < x < \\infty$",
+     "$(0, 1]$",
+     "$[1, \\infty)$",
+     "$(-1, 1)$"
+    ],
+    "answer_index": 1,
+    "bloom_level": "remember",
+    "difficulty": "easy",
+    "explanation": "The hyperbolic secant function is defined as $\\text{sech}(x) = \\frac{1}{\\cosh(x)}$. Since $\\cosh(x) \\ge 1$ for all real numbers, its reciprocal $\\text{sech}(x)$ takes values strictly greater than 0 and up to 1 inclusive, giving a range of $(0, 1]$ [5c422a3cc4fa:p27].",
+    "distractor_rationales": [
+     "This is the domain of $\\text{sech}(x)$, not its range [5c422a3cc4fa:p27].",
+     "This is the range of $\\cosh(x)$, not $\\text{sech}(x)$ [5c422a3cc4fa:p29].",
+     "This is the range of $\\tanh(x)$, not $\\text{sech}(x)$ [5c422a3cc4fa:p29]."
+    ],
+    "citations": [
+     "5c422a3cc4fa:p27"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "5c422a3cc4fa:p27",
+    "5c422a3cc4fa:p28",
+    "5c422a3cc4fa:p29",
+    "5c422a3cc4fa:p32",
+    "5c422a3cc4fa:p33"
+   ],
+   "code_issues": [],
+   "status": "unchecked",
+   "check_error": "Provider daily quota reached: {\"message\": \"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01ky7fn27nfwa89jtz8yx55j7f` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198964, Requested 4855. Please try again in 27m29.808s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", \"type\": \"tokens\", \"code\": \"rate_limit_exceeded\"}"
+  }
+ ],
+ "parts": [
+  {
+   "slides": [
+    "5c422a3cc4fa:p3",
+    "5c422a3cc4fa:p4",
+    "5c422a3cc4fa:p5",
+    "5c422a3cc4fa:p6",
+    "5c422a3cc4fa:p7",
+    "5c422a3cc4fa:p8",
+    "5c422a3cc4fa:p9",
+    "5c422a3cc4fa:p10"
+   ],
+   "requested": 3,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 3.4209359000014956,
+    "usage": {
+     "promptTokenCount": 4108,
+     "candidatesTokenCount": 904,
+     "totalTokenCount": 5012,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 4108
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": true
+   },
+   "notes": "All three questions are derived directly from the provided lecture slides on hyperbolic functions and their identities."
+  },
+  {
+   "slides": [
+    "5c422a3cc4fa:p11",
+    "5c422a3cc4fa:p12",
+    "5c422a3cc4fa:p13",
+    "5c422a3cc4fa:p14",
+    "5c422a3cc4fa:p15",
+    "5c422a3cc4fa:p16",
+    "5c422a3cc4fa:p17",
+    "5c422a3cc4fa:p18"
+   ],
+   "requested": 2,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 2.741414900003292,
+    "usage": {
+     "promptTokenCount": 3677,
+     "candidatesTokenCount": 775,
+     "totalTokenCount": 4452,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 3677
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": true
+   },
+   "notes": "Generated two high-quality multiple-choice questions covering hyperbolic derivatives and logarithmic hyperbolic identities based strictly on the provided lecture slides."
+  },
+  {
+   "slides": [
+    "5c422a3cc4fa:p19",
+    "5c422a3cc4fa:p20",
+    "5c422a3cc4fa:p21",
+    "5c422a3cc4fa:p22",
+    "5c422a3cc4fa:p23",
+    "5c422a3cc4fa:p24",
+    "5c422a3cc4fa:p25",
+    "5c422a3cc4fa:p26"
+   ],
+   "requested": 2,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 3.336625699994329,
+    "usage": {
+     "promptTokenCount": 4407,
+     "candidatesTokenCount": 665,
+     "totalTokenCount": 5072,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 4407
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": true
+   },
+   "notes": "Generated two multiple-choice questions covering derivative formulas and function properties from the provided slides."
+  },
+  {
+   "slides": [
+    "5c422a3cc4fa:p27",
+    "5c422a3cc4fa:p28",
+    "5c422a3cc4fa:p29",
+    "5c422a3cc4fa:p32",
+    "5c422a3cc4fa:p33"
+   ],
+   "requested": 1,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 3.0388791000004858,
+    "usage": {
+     "promptTokenCount": 3050,
+     "candidatesTokenCount": 413,
+     "totalTokenCount": 3463,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 3050
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": true
+   },
+   "notes": "Generated one high-quality multiple-choice question testing the properties of hyperbolic functions based on the provided slide evidence."
+  }
+ ]
+}

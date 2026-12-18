@@ -1,0 +1,686 @@
+{
+ "quiz_id": "cbd99fa5febb",
+ "feature": "quiz",
+ "version": "A",
+ "model": "gemini-3.5-flash-lite",
+ "topic": null,
+ "requested": 8,
+ "questions": [
+  {
+   "stem": "Which level of measurement is appropriate for temperature recorded in Celsius, where there is no true zero point and negative values are permitted?",
+   "options": [
+    "Ordinal",
+    "Nominal",
+    "Ratio",
+    "Interval"
+   ],
+   "answer_index": 3,
+   "bloom_level": "apply",
+   "difficulty": "medium",
+   "explanation": "Temperature measured in Celsius or Fahrenheit represents an interval scale because it has numerical data without a true zero, allowing negative numbers and meaningful differences between measurements [411548657528:p7].",
+   "distractor_rationales": [
+    "Ordinal scale is incorrect because it involves categories with an order rather than continuous numerical data with equal intervals [411548657528:p7, 411548657528:p8].",
+    "Nominal scale is incorrect because it is only used for categorical data without any inherent order or numerical meaning [411548657528:p7, 411548657528:p8].",
+    "Ratio scale is incorrect because ratio data requires a true or meaningful zero and does not allow negative values [411548657528:p7, 411548657528:p8]."
+   ],
+   "citations": [
+    "411548657528:p7",
+    "411548657528:p8"
+   ]
+  },
+  {
+   "stem": "When calculating variance and standard deviation for a dataset, why do we divide by $n - 1$ instead of $n$?",
+   "options": [
+    "To account for the loss of degrees of freedom when estimating a population parameter from a sample",
+    "To convert the raw variance units directly into a standardized z-score",
+    "To ensure the formula works only for datasets that have an odd number of observations",
+    "To eliminate the positive skewness found in non-normal probability distributions"
+   ],
+   "answer_index": 0,
+   "bloom_level": "understand",
+   "difficulty": "medium",
+   "explanation": "When dealing with a sample of a population, we divide by $n - 1$ (known as Bessel's correction) to ensure that the sample estimate is unbiased and as close as possible to the true population parameter [411548657528:p11].",
+   "distractor_rationales": [
+    "Z-scores are calculated by subtracting the mean and dividing by the standard deviation, not by changing the variance divisor [411548657528:p20].",
+    "The number of observations being odd or even affects how the median is calculated, not the divisor for variance [411548657528:p11].",
+    "Transformations like square roots or logs are used to address skewness, not Bessel's correction [411548657528:p22, 411548657528:p26]."
+   ],
+   "citations": [
+    "411548657528:p11"
+   ]
+  },
+  {
+   "stem": "If a dataset has a mean of 50 and a standard deviation of 1, what does a data value of 55 represent in terms of standard deviation units?",
+   "options": [
+    "0.5 standard deviation units from the mean, indicating a normal score",
+    "55 standard deviation units from the mean, indicating a platykurtic peak",
+    "5 standard deviation units from the mean, indicating a potential outlier",
+    "50 standard deviation units from the mean, indicating a negative skew"
+   ],
+   "answer_index": 2,
+   "bloom_level": "apply",
+   "difficulty": "easy",
+   "explanation": "Using the z-score formula $Z = \\frac{X - \\text{mean}}{\\text{SD}}$, a score of 55 with a mean of 50 and an SD of 1 gives $\\frac{55 - 50}{1} = 5$ standard deviation units from the mean, which is a lot and suggests an outlier [411548657528:p21].",
+   "distractor_rationales": [
+    "A value of 0.5 standard deviation units occurs when the standard deviation is 10 instead of 1 [411548657528:p21].",
+    "The value 55 is the raw data point, not the result of the standardized z-score calculation [411548657528:p20, 411548657528:p21].",
+    "The mean value is 50, but it is not the resulting z-score unit for a score of 55 [411548657528:p21]."
+   ],
+   "citations": [
+    "411548657528:p21"
+   ]
+  },
+  {
+   "stem": "What is the recommended data adjustment to reduce a positive skewness in a distribution?",
+   "options": [
+    "Dividing every score by $n - 1$",
+    "Converting each value into a z-score",
+    "Squaring the data values",
+    "Using the square root or log"
+   ],
+   "answer_index": 3,
+   "bloom_level": "remember",
+   "difficulty": "easy",
+   "explanation": "Positive skew in a distribution can be reduced by using transformations such as the square root or log [411548657528:p22, 411548657528:p26].",
+   "distractor_rationales": [
+    "Dividing by $n - 1$ is Bessel's correction used to make sample variance unbiased, not a transformation for skewness [411548657528:p11].",
+    "Converting scores into z-scores standardizes the distribution around a mean of 0 and SD of 1 rather than fixing positive skew [411548657528:p19, 411548657528:p20].",
+    "Squaring the data values is the recommended strategy to reduce a negative skew, not a positive skew [411548657528:p26]."
+   ],
+   "citations": [
+    "411548657528:p22",
+    "411548657528:p26"
+   ]
+  },
+  {
+   "stem": "Which of the following visual displays is recommended when analyzing the relationship between two categorical variables?",
+   "options": [
+    "Scatter plots",
+    "Histograms",
+    "Crosstabs",
+    "Boxplots"
+   ],
+   "answer_index": 2,
+   "bloom_level": "understand",
+   "difficulty": "easy",
+   "explanation": "Crosstabs are specifically used to display and analyze the relationship or association between two categorical variables [411548657528:p41, 411548657528:p42].",
+   "distractor_rationales": [
+    "Scatter plots are used when both variables are continuous.",
+    "Histograms are univariate displays used to summarize a single continuous variable rather than the relationship between two categorical variables.",
+    "Boxplots are used alongside bar plots when one variable is categorical and the other is continuous."
+   ],
+   "citations": [
+    "411548657528:p41",
+    "411548657528:p42"
+   ]
+  },
+  {
+   "stem": "According to the rules for boxplots, what criterion defines an outlier that is plotted individually beyond the whiskers?",
+   "options": [
+    "A value that exceeds 2 standard deviations away from the mean of the distribution",
+    "A value located beyond 1.5 times the interquartile range from the nearest quartile",
+    "A value that falls outside the 95th percentile of a theoretical normal distribution",
+    "A value below the minimum or above the maximum recorded observation in the dataset"
+   ],
+   "answer_index": 1,
+   "bloom_level": "remember",
+   "difficulty": "medium",
+   "explanation": "An outlier in a boxplot is defined as a point beyond 1.5 times the interquartile range (IQR), meaning it lies below $Q_1 - 1.5 \\times \\text{IQR}$ or above $Q_3 + 1.5 \\times \\text{IQR}$ [411548657528:p34].",
+   "distractor_rationales": [
+    "Standard deviation is used in histograms and normal distribution parameters rather than defining the specific whisker and outlier bounds of a standard boxplot.",
+    "Percentiles of a theoretical normal distribution are used in Q-Q plots rather than the empirical IQR multiplier rule that defines boxplot outliers.",
+    "Whiskers already extend to the furthest points not considered outliers, so outliers lie beyond specific calculated bounds rather than simply being the absolute minimum or maximum."
+   ],
+   "citations": [
+    "411548657528:p34"
+   ]
+  },
+  {
+   "stem": "When creating a parallel coordinates plot with many intersecting lines that obscure patterns, which technique is recommended in the lecture to make the visualization more effective?",
+   "options": [
+    "Applying alpha blending to adjust the transparency of the lines",
+    "Converting the parallel axes into a three-dimensional pie chart",
+    "Removing all categorical axes and retaining only numerical variables",
+    "Replacing the lines with separate vertical histograms for each point"
+   ],
+   "answer_index": 0,
+   "bloom_level": "understand",
+   "difficulty": "medium",
+   "explanation": "The lecture notes that alpha blending can be effective when using parallel coordinates for multivariate data visualization [411548657528:p54].",
+   "distractor_rationales": [
+    "Pie charts are not used as an alternative layout for parallel coordinates and are noted elsewhere as poorly suited complex graphics.",
+    "Categorical variables and axes are frequently evaluated together in multivariate displays, and removing them does not solve line overcrowding.",
+    "Histograms are used on diagonal panels of pairplots rather than as a replacement for lines in a parallel coordinates layout."
+   ],
+   "citations": [
+    "411548657528:p54"
+   ]
+  },
+  {
+   "stem": "According to the summary guidelines provided at the conclusion of the multivariate data lecture, what is recommended regarding each variable before beginning analysis?",
+   "options": [
+    "Discarding all variables that contain any outliers without further inspection",
+    "Examining all variables thoroughly and carefully",
+    "Converting every variable exclusively into a categorical data type",
+    "Averaging all numerical parameters into a single summary dimension"
+   ],
+   "answer_index": 1,
+   "bloom_level": "remember",
+   "difficulty": "easy",
+   "explanation": "The lecture summary explicitly advises to examine all your variables thoroughly and carefully before you begin analysis [411548657528:p59].",
+   "distractor_rationales": [
+    "Outliers are handled by transforming variables as necessary rather than automatically discarding them.",
+    "Variables are transformed to deal with distributions and mistakes rather than forcing everything into a categorical format.",
+    "Multivariate analysis specifically preserves multiple parameters rather than collapsing them into a single average dimension."
+   ],
+   "citations": [
+    "411548657528:p59"
+   ]
+  }
+ ],
+ "item_status": [
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked",
+  "unchecked"
+ ],
+ "withheld": [],
+ "items": [
+  {
+   "question": {
+    "stem": "Which level of measurement is appropriate for temperature recorded in Celsius, where there is no true zero point and negative values are permitted?",
+    "options": [
+     "Ordinal",
+     "Nominal",
+     "Ratio",
+     "Interval"
+    ],
+    "answer_index": 3,
+    "bloom_level": "apply",
+    "difficulty": "medium",
+    "explanation": "Temperature measured in Celsius or Fahrenheit represents an interval scale because it has numerical data without a true zero, allowing negative numbers and meaningful differences between measurements [411548657528:p7].",
+    "distractor_rationales": [
+     "Ordinal scale is incorrect because it involves categories with an order rather than continuous numerical data with equal intervals [411548657528:p7, 411548657528:p8].",
+     "Nominal scale is incorrect because it is only used for categorical data without any inherent order or numerical meaning [411548657528:p7, 411548657528:p8].",
+     "Ratio scale is incorrect because ratio data requires a true or meaningful zero and does not allow negative values [411548657528:p7, 411548657528:p8]."
+    ],
+    "citations": [
+     "411548657528:p7",
+     "411548657528:p8"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "411548657528:p3",
+    "411548657528:p4",
+    "411548657528:p5",
+    "411548657528:p6",
+    "411548657528:p7",
+    "411548657528:p8"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "When calculating variance and standard deviation for a dataset, why do we divide by $n - 1$ instead of $n$?",
+    "options": [
+     "To account for the loss of degrees of freedom when estimating a population parameter from a sample",
+     "To convert the raw variance units directly into a standardized z-score",
+     "To ensure the formula works only for datasets that have an odd number of observations",
+     "To eliminate the positive skewness found in non-normal probability distributions"
+    ],
+    "answer_index": 0,
+    "bloom_level": "understand",
+    "difficulty": "medium",
+    "explanation": "When dealing with a sample of a population, we divide by $n - 1$ (known as Bessel's correction) to ensure that the sample estimate is unbiased and as close as possible to the true population parameter [411548657528:p11].",
+    "distractor_rationales": [
+     "Z-scores are calculated by subtracting the mean and dividing by the standard deviation, not by changing the variance divisor [411548657528:p20].",
+     "The number of observations being odd or even affects how the median is calculated, not the divisor for variance [411548657528:p11].",
+     "Transformations like square roots or logs are used to address skewness, not Bessel's correction [411548657528:p22, 411548657528:p26]."
+    ],
+    "citations": [
+     "411548657528:p11"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "411548657528:p10",
+    "411548657528:p11",
+    "411548657528:p12",
+    "411548657528:p13",
+    "411548657528:p14",
+    "411548657528:p15",
+    "411548657528:p16",
+    "411548657528:p17",
+    "411548657528:p18",
+    "411548657528:p19",
+    "411548657528:p20",
+    "411548657528:p21",
+    "411548657528:p22",
+    "411548657528:p23",
+    "411548657528:p24",
+    "411548657528:p25",
+    "411548657528:p26"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "If a dataset has a mean of 50 and a standard deviation of 1, what does a data value of 55 represent in terms of standard deviation units?",
+    "options": [
+     "0.5 standard deviation units from the mean, indicating a normal score",
+     "55 standard deviation units from the mean, indicating a platykurtic peak",
+     "5 standard deviation units from the mean, indicating a potential outlier",
+     "50 standard deviation units from the mean, indicating a negative skew"
+    ],
+    "answer_index": 2,
+    "bloom_level": "apply",
+    "difficulty": "easy",
+    "explanation": "Using the z-score formula $Z = \\frac{X - \\text{mean}}{\\text{SD}}$, a score of 55 with a mean of 50 and an SD of 1 gives $\\frac{55 - 50}{1} = 5$ standard deviation units from the mean, which is a lot and suggests an outlier [411548657528:p21].",
+    "distractor_rationales": [
+     "A value of 0.5 standard deviation units occurs when the standard deviation is 10 instead of 1 [411548657528:p21].",
+     "The value 55 is the raw data point, not the result of the standardized z-score calculation [411548657528:p20, 411548657528:p21].",
+     "The mean value is 50, but it is not the resulting z-score unit for a score of 55 [411548657528:p21]."
+    ],
+    "citations": [
+     "411548657528:p21"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "411548657528:p10",
+    "411548657528:p11",
+    "411548657528:p12",
+    "411548657528:p13",
+    "411548657528:p14",
+    "411548657528:p15",
+    "411548657528:p16",
+    "411548657528:p17",
+    "411548657528:p18",
+    "411548657528:p19",
+    "411548657528:p20",
+    "411548657528:p21",
+    "411548657528:p22",
+    "411548657528:p23",
+    "411548657528:p24",
+    "411548657528:p25",
+    "411548657528:p26"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "What is the recommended data adjustment to reduce a positive skewness in a distribution?",
+    "options": [
+     "Dividing every score by $n - 1$",
+     "Converting each value into a z-score",
+     "Squaring the data values",
+     "Using the square root or log"
+    ],
+    "answer_index": 3,
+    "bloom_level": "remember",
+    "difficulty": "easy",
+    "explanation": "Positive skew in a distribution can be reduced by using transformations such as the square root or log [411548657528:p22, 411548657528:p26].",
+    "distractor_rationales": [
+     "Dividing by $n - 1$ is Bessel's correction used to make sample variance unbiased, not a transformation for skewness [411548657528:p11].",
+     "Converting scores into z-scores standardizes the distribution around a mean of 0 and SD of 1 rather than fixing positive skew [411548657528:p19, 411548657528:p20].",
+     "Squaring the data values is the recommended strategy to reduce a negative skew, not a positive skew [411548657528:p26]."
+    ],
+    "citations": [
+     "411548657528:p22",
+     "411548657528:p26"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "411548657528:p10",
+    "411548657528:p11",
+    "411548657528:p12",
+    "411548657528:p13",
+    "411548657528:p14",
+    "411548657528:p15",
+    "411548657528:p16",
+    "411548657528:p17",
+    "411548657528:p18",
+    "411548657528:p19",
+    "411548657528:p20",
+    "411548657528:p21",
+    "411548657528:p22",
+    "411548657528:p23",
+    "411548657528:p24",
+    "411548657528:p25",
+    "411548657528:p26"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "Which of the following visual displays is recommended when analyzing the relationship between two categorical variables?",
+    "options": [
+     "Scatter plots",
+     "Histograms",
+     "Crosstabs",
+     "Boxplots"
+    ],
+    "answer_index": 2,
+    "bloom_level": "understand",
+    "difficulty": "easy",
+    "explanation": "Crosstabs are specifically used to display and analyze the relationship or association between two categorical variables [411548657528:p41, 411548657528:p42].",
+    "distractor_rationales": [
+     "Scatter plots are used when both variables are continuous.",
+     "Histograms are univariate displays used to summarize a single continuous variable rather than the relationship between two categorical variables.",
+     "Boxplots are used alongside bar plots when one variable is categorical and the other is continuous."
+    ],
+    "citations": [
+     "411548657528:p41",
+     "411548657528:p42"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "411548657528:p29",
+    "411548657528:p30",
+    "411548657528:p31",
+    "411548657528:p32",
+    "411548657528:p33",
+    "411548657528:p34",
+    "411548657528:p35",
+    "411548657528:p36",
+    "411548657528:p37",
+    "411548657528:p38",
+    "411548657528:p40",
+    "411548657528:p41",
+    "411548657528:p42",
+    "411548657528:p43",
+    "411548657528:p44"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "According to the rules for boxplots, what criterion defines an outlier that is plotted individually beyond the whiskers?",
+    "options": [
+     "A value that exceeds 2 standard deviations away from the mean of the distribution",
+     "A value located beyond 1.5 times the interquartile range from the nearest quartile",
+     "A value that falls outside the 95th percentile of a theoretical normal distribution",
+     "A value below the minimum or above the maximum recorded observation in the dataset"
+    ],
+    "answer_index": 1,
+    "bloom_level": "remember",
+    "difficulty": "medium",
+    "explanation": "An outlier in a boxplot is defined as a point beyond 1.5 times the interquartile range (IQR), meaning it lies below $Q_1 - 1.5 \\times \\text{IQR}$ or above $Q_3 + 1.5 \\times \\text{IQR}$ [411548657528:p34].",
+    "distractor_rationales": [
+     "Standard deviation is used in histograms and normal distribution parameters rather than defining the specific whisker and outlier bounds of a standard boxplot.",
+     "Percentiles of a theoretical normal distribution are used in Q-Q plots rather than the empirical IQR multiplier rule that defines boxplot outliers.",
+     "Whiskers already extend to the furthest points not considered outliers, so outliers lie beyond specific calculated bounds rather than simply being the absolute minimum or maximum."
+    ],
+    "citations": [
+     "411548657528:p34"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "411548657528:p29",
+    "411548657528:p30",
+    "411548657528:p31",
+    "411548657528:p32",
+    "411548657528:p33",
+    "411548657528:p34",
+    "411548657528:p35",
+    "411548657528:p36",
+    "411548657528:p37",
+    "411548657528:p38",
+    "411548657528:p40",
+    "411548657528:p41",
+    "411548657528:p42",
+    "411548657528:p43",
+    "411548657528:p44"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "When creating a parallel coordinates plot with many intersecting lines that obscure patterns, which technique is recommended in the lecture to make the visualization more effective?",
+    "options": [
+     "Applying alpha blending to adjust the transparency of the lines",
+     "Converting the parallel axes into a three-dimensional pie chart",
+     "Removing all categorical axes and retaining only numerical variables",
+     "Replacing the lines with separate vertical histograms for each point"
+    ],
+    "answer_index": 0,
+    "bloom_level": "understand",
+    "difficulty": "medium",
+    "explanation": "The lecture notes that alpha blending can be effective when using parallel coordinates for multivariate data visualization [411548657528:p54].",
+    "distractor_rationales": [
+     "Pie charts are not used as an alternative layout for parallel coordinates and are noted elsewhere as poorly suited complex graphics.",
+     "Categorical variables and axes are frequently evaluated together in multivariate displays, and removing them does not solve line overcrowding.",
+     "Histograms are used on diagonal panels of pairplots rather than as a replacement for lines in a parallel coordinates layout."
+    ],
+    "citations": [
+     "411548657528:p54"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "411548657528:p46",
+    "411548657528:p47",
+    "411548657528:p48",
+    "411548657528:p49",
+    "411548657528:p50",
+    "411548657528:p51",
+    "411548657528:p52",
+    "411548657528:p53",
+    "411548657528:p54",
+    "411548657528:p55",
+    "411548657528:p56",
+    "411548657528:p57",
+    "411548657528:p58",
+    "411548657528:p59"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  },
+  {
+   "question": {
+    "stem": "According to the summary guidelines provided at the conclusion of the multivariate data lecture, what is recommended regarding each variable before beginning analysis?",
+    "options": [
+     "Discarding all variables that contain any outliers without further inspection",
+     "Examining all variables thoroughly and carefully",
+     "Converting every variable exclusively into a categorical data type",
+     "Averaging all numerical parameters into a single summary dimension"
+    ],
+    "answer_index": 1,
+    "bloom_level": "remember",
+    "difficulty": "easy",
+    "explanation": "The lecture summary explicitly advises to examine all your variables thoroughly and carefully before you begin analysis [411548657528:p59].",
+    "distractor_rationales": [
+     "Outliers are handled by transforming variables as necessary rather than automatically discarding them.",
+     "Variables are transformed to deal with distributions and mistakes rather than forcing everything into a categorical format.",
+     "Multivariate analysis specifically preserves multiple parameters rather than collapsing them into a single average dimension."
+    ],
+    "citations": [
+     "411548657528:p59"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "411548657528:p46",
+    "411548657528:p47",
+    "411548657528:p48",
+    "411548657528:p49",
+    "411548657528:p50",
+    "411548657528:p51",
+    "411548657528:p52",
+    "411548657528:p53",
+    "411548657528:p54",
+    "411548657528:p55",
+    "411548657528:p56",
+    "411548657528:p57",
+    "411548657528:p58",
+    "411548657528:p59"
+   ],
+   "code_issues": [],
+   "status": "unchecked"
+  }
+ ],
+ "parts": [
+  {
+   "slides": [
+    "411548657528:p3",
+    "411548657528:p4",
+    "411548657528:p5",
+    "411548657528:p6",
+    "411548657528:p7",
+    "411548657528:p8"
+   ],
+   "requested": 1,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 2.3297277000001486,
+    "usage": {
+     "promptTokenCount": 4134,
+     "candidatesTokenCount": 417,
+     "totalTokenCount": 4551,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 4134
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": false
+   },
+   "notes": "Generated one high-quality multiple-choice question testing the application of measurement scales from the provided lecture slides."
+  },
+  {
+   "slides": [
+    "411548657528:p10",
+    "411548657528:p11",
+    "411548657528:p12",
+    "411548657528:p13",
+    "411548657528:p14",
+    "411548657528:p15",
+    "411548657528:p16",
+    "411548657528:p17",
+    "411548657528:p18",
+    "411548657528:p19",
+    "411548657528:p20",
+    "411548657528:p21",
+    "411548657528:p22",
+    "411548657528:p23",
+    "411548657528:p24",
+    "411548657528:p25",
+    "411548657528:p26"
+   ],
+   "requested": 3,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 4.538974200000666,
+    "usage": {
+     "promptTokenCount": 12176,
+     "candidatesTokenCount": 1287,
+     "totalTokenCount": 13463,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 12176
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": false
+   },
+   "notes": "Generated three questions covering core lecture concepts including Bessel's correction, z-score calculations and interpretation, and dealing with skewed distributions."
+  },
+  {
+   "slides": [
+    "411548657528:p29",
+    "411548657528:p30",
+    "411548657528:p31",
+    "411548657528:p32",
+    "411548657528:p33",
+    "411548657528:p34",
+    "411548657528:p35",
+    "411548657528:p36",
+    "411548657528:p37",
+    "411548657528:p38",
+    "411548657528:p40",
+    "411548657528:p41",
+    "411548657528:p42",
+    "411548657528:p43",
+    "411548657528:p44"
+   ],
+   "requested": 2,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 3.26842089999991,
+    "usage": {
+     "promptTokenCount": 9864,
+     "candidatesTokenCount": 681,
+     "totalTokenCount": 10545,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 9864
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": false
+   },
+   "notes": "The generated questions successfully cover univariate and bivariate data visualization concepts directly supported by the lecture evidence."
+  },
+  {
+   "slides": [
+    "411548657528:p46",
+    "411548657528:p47",
+    "411548657528:p48",
+    "411548657528:p49",
+    "411548657528:p50",
+    "411548657528:p51",
+    "411548657528:p52",
+    "411548657528:p53",
+    "411548657528:p54",
+    "411548657528:p55",
+    "411548657528:p56",
+    "411548657528:p57",
+    "411548657528:p58",
+    "411548657528:p59"
+   ],
+   "requested": 2,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 3.3799034999992728,
+    "usage": {
+     "promptTokenCount": 4516,
+     "candidatesTokenCount": 604,
+     "totalTokenCount": 5120,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 4516
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": false
+   },
+   "notes": "The generated questions successfully cover concepts from the multivariate data section of the slides, meeting all formatting and grounding requirements."
+  }
+ ]
+}

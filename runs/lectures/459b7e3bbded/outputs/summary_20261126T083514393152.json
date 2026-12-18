@@ -1,0 +1,1341 @@
+{
+ "feature": "summary",
+ "version": "A",
+ "model": "gemini-3.5-flash-lite",
+ "trimmed_evidence": false,
+ "skipped_non_content": [
+  "459b7e3bbded:p1",
+  "459b7e3bbded:p2",
+  "459b7e3bbded:p12",
+  "459b7e3bbded:p25"
+ ],
+ "generation": {
+  "ok": true,
+  "error": null,
+  "seconds": 12.258944399999564,
+  "usage": {
+   "promptTokenCount": 12422,
+   "candidatesTokenCount": 2733,
+   "totalTokenCount": 15155,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 12422
+    }
+   ],
+   "serviceTier": "standard"
+  },
+  "cached": true
+ },
+ "raw_output": {
+  "title": "IoT Lecture Revision Summary",
+  "body": "## Overview\nThis lecture introduces fundamental computer network terminology, network topologies, protocols, and the layered network architecture. It covers the complete Open System Interconnection (OSI) model from the physical layer up to the application layer, detailing specific protocols, addressing, propagation effects, and transport mechanisms.\n\n## Computer Network Terminology and Topologies\nA network is defined as a group of computers and associated devices connected by communication facilities [459b7e3bbded:p3]. Networks are classified by scale: Wide Area Network (WAN) is world-wide (Internet), Metropolitan Area Network (MAN) is city-scale, Local Area Network (LAN) is laboratory/office-scale (Ethernet), WLAN is wireless LAN (Wi-Fi), WPAN is wireless personal area network (Bluetooth), and WBAN is wireless body area network [459b7e3bbded:p3]. Network topologies include fully connected, common bus, mesh, star, and ring network topologies [459b7e3bbded:p4].\n\n## Network Protocols and Layered Design\nProtocols serve as the building blocks of network architecture, acting as formal standards and policies that enable communication [459b7e3bbded:p5]. Standardization is managed by organizations such as the IEEE (Institute of Electrical and Electronics Engineers) under Project 802, which includes 802.3 for Ethernet, 802.11 for WLAN, and 802.15 for WPAN [459b7e3bbded:p5]. Data is encapsulated across layers using headers (e.g., application header `ah`, presentation header `ph`, session header `sh`, transport header `th`, network header `nh`, data link header `dh`) and trailers (`dt`) [459b7e3bbded:p18]. A layered design provides explicit structure for complex systems, simplifies the design process, and uses modularity to ease maintenance and accommodate incremental changes [459b7e3bbded:p19].\n\n## Physical Layer (Layer 1) and Wireless Characteristics\nThe physical layer handles physical and electrical characteristics such as cable type, length, connectors, voltage levels, signal durations, and frequencies, representing binary data (bits) as electrical, optical, or wireless signals [459b7e3bbded:p21]. Wireless communication uses various frequency bands ranging from Very Low Frequency (VLF) to Super High Frequency (SHF) and Extra High Frequency (EHF) [459b7e3bbded:p22]. The relationship between wavelength ($\\lambda$), speed of light ($c \\cong 3\\times10^8\\text{ m/s}$), and frequency ($f$) is expressed by the formula $\\lambda = c/f$ [459b7e3bbded:p22]. Low frequencies provide low data rates, travel long distances, follow the Earth's surface, and penetrate objects and water, whereas high frequencies offer high data rates, travel short distances in straight lines, and cannot penetrate objects (Line of Sight or LOS) [459b7e3bbded:p23]. Propagation effects include shadowing, reflection at large obstacles, refraction depending on medium density, scattering at small obstacles, and diffraction at edges, leading to multipath propagation and delay spread [459b7e3bbded:p24, 459b7e3bbded:p26]. Digital modulation techniques include Amplitude Shift Keying (ASK), Frequency Shift Keying (FSK), and Phase Shift Keying (PSK) [459b7e3bbded:p27].\n\n## Data Link Layer (Layer 2)\nThe data link layer defines when and how the medium is accessed for transmission, grouping units into frames and handling error detection and correction [459b7e3bbded:p28]. Medium Access Control (MAC) addresses (e.g., `6f:00:2b:23:1f:32`) operate at this layer [459b7e3bbded:p28]. Multiple access techniques include FDMA (Frequency Division Multiple Access), TDMA (Time Division Multiple Access), and CDMA (Code Division Multiple Access) [459b7e3bbded:p28]. Ethernet (802.3) uses a bus architecture and the CSMA/CD (Carrier Sense Multiple Access with Collision Detection) protocol, where nodes sense the carrier, wait if busy, transmit if idle, keep listening while transmitting, and retry if a collision is detected [459b7e3bbded:p29, 459b7e3bbded:p30, 459b7e3bbded:p31]. Wi-Fi (802.11) uses the CSMA/CA (Carrier Sense Multiple Access with Collision Avoidance) protocol and channel reservations using Request-to-Send (RTS) and Clear-to-Send (CTS) frames [459b7e3bbded:p32, 459b7e3bbded:p33].\n\n## Network Layer (Layer 3)\nThe network layer uses the Internet Protocol (IP) for addressing and routing packets between sender and receiver [459b7e3bbded:p34]. It uses a 32-bit hierarchical address space (IPv4) expressed in dotted-decimal notation (e.g., `128.100.11.56`), divided into a Network ID and a Host ID [459b7e3bbded:p34]. CIDR (Classless Inter-Domain Routing) notation (e.g., `192.168.1.10/24`) specifies the network portion bit length instead of writing out masks like `255.255.255.0` [459b7e3bbded:p35]. Routers form the backbone of the Internet, using the IP layer and routing tables to determine the next hop for packet delivery [459b7e3bbded:p38].\n\n| Protocol | Characteristics | Usage Examples |\n| --- | --- | --- |\n| TCP | Connection-oriented, reliable delivery, in-order packet delivery using sequence numbers, ACKs, flow control, and congestion control | Email, web traffic, financial transactions [459b7e3bbded:p45, 459b7e3bbded:p46] |\n| UDP | Connectionless, unreliable, adds port addressing without handshakes, lower overhead, faster transmission | Real-time traffic, video or audio streams where data loss is acceptable [459b7e3bbded:p39, 459b7e3bbded:p46] |\n\n## Transport Layer (Layer 4)\nThe transport layer provides end-to-end communication protocols using port numbers to identify specific applications on a computer (e.g., web servers listen on port 80) [459b7e3bbded:p20, 459b7e3bbded:p39]. UDP provides basic port addressing without a handshake, making it unreliable as packets can be lost or arrive out of order [459b7e3bbded:p39]. TCP is a connection-oriented and reliable protocol that establishes connections via a handshake (SYN, SYN-ACK, ACK) and ensures in-order delivery, flow control, and congestion control [459b7e3bbded:p44, 459b7e3bbded:p45].\n\n## Upper Layers (Layers 5-7)\nThe session layer manages sessions by starting, stopping, and maintaining order [459b7e3bbded:p47]. The presentation layer handles data translation, formatting, encryption, and compression [459b7e3bbded:p47]. The application layer acts as the interface between user applications and lower network services, utilizing protocols such as HTTP, SMTP, SSH, DNS, and NFS/AFS within a client-server model where clients initiate requests and servers listen and respond [459b7e3bbded:p15, 459b7e3bbded:p16, 459b7e3bbded:p47].\n\n## Key takeaways\n* Network architectures are organized into layered models like the OSI model to provide modularity, simplify design, and accommodate incremental changes [459b7e3bbded:p17, 459b7e3bbded:p19].\n* Wireless propagation is governed by frequency characteristics, where low frequencies travel long distances and high frequencies require line-of-sight (LOS) [459b7e3bbded:p23].\n* Medium access control protocols manage shared communication channels, utilizing collision detection (CSMA/CD in Ethernet) or collision avoidance (CSMA/CA in Wi-Fi) [459b7e3bbded:p30, 459b7e3bbded:p33].\n* Network layer IPv4 addresses use dotted-decimal notation and CIDR notation to define network and host portions [459b7e3bbded:p34, 459b7e3bbded:p35].\n* Transport layer protocols balance reliability and speed: TCP guarantees reliable, in-order delivery with flow control, while UDP offers faster, unverified datagram transmission using port numbers [459b7e3bbded:p39, 459b7e3bbded:p45, 459b7e3bbded:p46].",
+  "citations": [
+   "459b7e3bbded:p3",
+   "459b7e3bbded:p4",
+   "459b7e3bbded:p5",
+   "459b7e3bbded:p15",
+   "459b7e3bbded:p16",
+   "459b7e3bbded:p17",
+   "459b7e3bbded:p18",
+   "459b7e3bbded:p19",
+   "459b7e3bbded:p20",
+   "459b7e3bbded:p21",
+   "459b7e3bbded:p22",
+   "459b7e3bbded:p23",
+   "459b7e3bbded:p24",
+   "459b7e3bbded:p26",
+   "459b7e3bbded:p27",
+   "459b7e3bbded:p28",
+   "459b7e3bbded:p29",
+   "459b7e3bbded:p30",
+   "459b7e3bbded:p31",
+   "459b7e3bbded:p33",
+   "459b7e3bbded:p34",
+   "459b7e3bbded:p35",
+   "459b7e3bbded:p38",
+   "459b7e3bbded:p39",
+   "459b7e3bbded:p44",
+   "459b7e3bbded:p45",
+   "459b7e3bbded:p46",
+   "459b7e3bbded:p47"
+  ],
+  "uncertainties": [
+   "Slide 8 contains a typo in the section header ('OSB Layers 3-7').",
+   "Slide 11 contains spelling errors ('Conrol' and 'Over Heads').",
+   "Slides 39, 40, and 44 contain a typographical error in section headers ('Transfrare Protocols')."
+  ]
+ },
+ "format_repair": {
+  "task": "R0",
+  "ok": true,
+  "error": null,
+  "seconds": 55.62858730000062,
+  "usage": {
+   "promptTokenCount": 14972,
+   "candidatesTokenCount": 1785,
+   "totalTokenCount": 16757,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 14972
+    }
+   ],
+   "serviceTier": "standard"
+  },
+  "repair_notes": [
+   {
+    "finding": "Summary too long (1051 words; maximum is 800)",
+    "action": "fixed",
+    "reason": "Condensed the text across all sections to ensure the total word count is well under the 800-word limit."
+   }
+  ]
+ },
+ "code_findings": [
+  {
+   "issue": "Summary too long",
+   "details": "1051 words; the maximum is 800.",
+   "slide_ids": []
+  }
+ ],
+ "claim_check": {
+  "ok": true,
+  "model": "openai/gpt-oss-120b",
+  "claims": [
+   {
+    "claim": "A network is defined as a group of computers and associated devices connected by communication facilities.",
+    "cited_ids": [
+     "459b7e3bbded:p3"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p3"
+    ],
+    "evidence_type": "text",
+    "quote": "Network: group of computers and associated devices that are connected by communication facilities",
+    "reason": ""
+   },
+   {
+    "claim": "Networks are classified by scale: Wide Area Network (WAN) is world-wide (Internet), Metropolitan Area Network (MAN) is city-scale, Local Area Network (LAN) is laboratory/office-scale (Ethernet), WLAN is wireless LAN (Wi‑Fi), WPAN is wireless personal area network (Bluetooth), and WBAN is wireless body area network.",
+    "cited_ids": [
+     "459b7e3bbded:p3"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p3"
+    ],
+    "evidence_type": "text",
+    "quote": "Wide Area Network (WAN): world-wide (Internet)\nMetropolitan Area Network (MAN): city-scale\nLocal Area Network (LAN): laboratory/office-scale (Ethernet)\nWLAN: wireless LAN (Wi‑Fi)\nWPAN: wireless personal area network (Bluetooth)\nWBAN: wireless body area network",
+    "reason": ""
+   },
+   {
+    "claim": "Network topologies include fully connected, common bus, mesh, star, and ring network topologies.",
+    "cited_ids": [
+     "459b7e3bbded:p4"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p4"
+    ],
+    "evidence_type": "visual_description",
+    "quote": "Fully Connected Network Topology\nCommon Bus Topology\nMesh Network Topology\nStar Network Topology\nRing Network Topology",
+    "reason": ""
+   },
+   {
+    "claim": "Protocols serve as the building blocks of network architecture, acting as formal standards and policies that enable communication.",
+    "cited_ids": [
+     "459b7e3bbded:p5"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p5"
+    ],
+    "evidence_type": "text",
+    "quote": "Protocols are the building blocks of a network architecture\nFormal standards and policies enabling communication",
+    "reason": ""
+   },
+   {
+    "claim": "Standardization is managed by organizations such as the IEEE (Institute of Electrical and Electronics Engineers) under Project 802, which includes 802.3 for Ethernet, 802.11 for WLAN, and 802.15 for WPAN.",
+    "cited_ids": [
+     "459b7e3bbded:p5"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p5"
+    ],
+    "evidence_type": "text",
+    "quote": "IEEE (Institute of Electrical and Electronics Engineers): standardization\nExample: Project 802\n•802.3: Ethernet\n•802.11: WLAN\n•802.15: WPAN",
+    "reason": ""
+   },
+   {
+    "claim": "Data is encapsulated across layers using headers (application header ah, presentation header ph, session header sh, transport header th, network header nh, data link header dh) and trailers (dt).",
+    "cited_ids": [
+     "459b7e3bbded:p18"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p18"
+    ],
+    "evidence_type": "text",
+    "quote": "ah\nph\nsh\nth\nnh\ndh\ndt",
+    "reason": ""
+   },
+   {
+    "claim": "A layered design provides explicit structure for complex systems, simplifies the design process, and uses modularity to ease maintenance and accommodate incremental changes.",
+    "cited_ids": [
+     "459b7e3bbded:p19"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p19"
+    ],
+    "evidence_type": "text",
+    "quote": "An explicit structure for dealing with a complex system\nSimplifies the design process\nModularity of layers eases maintenance and updating of system components\nAccommodates incremental changes",
+    "reason": ""
+   },
+   {
+    "claim": "This lecture introduces fundamental computer network terminology, network topologies, protocols, and the layered network architecture. It covers the complete Open System Interconnection (OSI) model from the physical layer up to the application layer, detailing specific protocols, addressing, propagation effects, and transport mechanisms.",
+    "cited_ids": [],
+    "label": "not_supported",
+    "supporting_ids": [],
+    "evidence_type": "none",
+    "quote": "",
+    "reason": "No slide states or implies coverage of the complete OSI model or the detailed topics mentioned."
+   },
+   {
+    "claim": "The physical layer handles physical and electrical characteristics such as cable type, length, connectors, voltage levels, signal durations, and frequencies, representing binary data (bits) as electrical, optical, or wireless signals.",
+    "cited_ids": [
+     "459b7e3bbded:p21"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p21"
+    ],
+    "evidence_type": "text",
+    "quote": "Physical/electrical characteristics Cable type, length, connectors, voltage levels, signal durations, ... Binary data (bits) as electrical or optical signals",
+    "reason": ""
+   },
+   {
+    "claim": "Wireless communication uses various frequency bands ranging from Very Low Frequency (VLF) to Super High Frequency (SHF) and Extra High Frequency (EHF).",
+    "cited_ids": [
+     "459b7e3bbded:p22"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p22"
+    ],
+    "evidence_type": "text",
+    "quote": "VLF = Very Low Frequency ... UHF = Ultra High Frequency ... SHF = Super High Frequency ... EHF = Extra High Frequency",
+    "reason": ""
+   },
+   {
+    "claim": "The relationship between wavelength (λ), speed of light (c ≈ 3×10^8 m/s), and frequency (f) is expressed by the formula λ = c/f.",
+    "cited_ids": [
+     "459b7e3bbded:p22"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p22"
+    ],
+    "evidence_type": "text",
+    "quote": "λ = c/f",
+    "reason": ""
+   },
+   {
+    "claim": "Low frequencies provide low data rates, travel long distances, follow the Earth's surface, and penetrate objects and water, whereas high frequencies offer high data rates, travel short distances in straight lines, and cannot penetrate objects (Line of Sight or LOS).",
+    "cited_ids": [
+     "459b7e3bbded:p23"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p23"
+    ],
+    "evidence_type": "text",
+    "quote": "Low Frequencies: • low data rates • travel long distances • follow Earth’s surface • penetrate objects and water ... High Frequencies: • high data rates • short distances • straight lines • cannot penetrate objects (“Line of Sight” or LOS)",
+    "reason": ""
+   },
+   {
+    "claim": "Propagation effects include shadowing, reflection at large obstacles, refraction depending on medium density, scattering at small obstacles, and diffraction at edges, leading to multipath propagation and delay spread.",
+    "cited_ids": [
+     "459b7e3bbded:p24",
+     "459b7e3bbded:p26"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p24",
+     "459b7e3bbded:p26"
+    ],
+    "evidence_type": "text",
+    "quote": "Other Propagation Effects • Shadowing • Reflection at large obstacles • Refraction depending on the density of a medium • Scattering at small obstacles • Diffraction at edges ... Multipath Propagation • Signal can take many different paths between sender and receiver due to reflection, scattering, diffraction",
+    "reason": ""
+   },
+   {
+    "claim": "Digital modulation techniques include Amplitude Shift Keying (ASK), Frequency Shift Keying (FSK), and Phase Shift Keying (PSK).",
+    "cited_ids": [
+     "459b7e3bbded:p27"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p27"
+    ],
+    "evidence_type": "text",
+    "quote": "Amplitude Shift Keying (ASK): ... Frequency Shift Keying (FSK): ... Phase Shift Keying (PSK): ...",
+    "reason": ""
+   },
+   {
+    "claim": "The data link layer defines when and how the medium is accessed for transmission, grouping units into frames and handling error detection and correction.",
+    "cited_ids": [
+     "459b7e3bbded:p28"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p28"
+    ],
+    "evidence_type": "text",
+    "quote": "Defines when/how medium will be accessed for transmission\nUnits typically called “frames”; error detection/correction",
+    "reason": ""
+   },
+   {
+    "claim": "Medium Access Control (MAC) addresses (e.g., 6f:00:2b:23:1f:32) operate at this layer.",
+    "cited_ids": [
+     "459b7e3bbded:p28"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p28"
+    ],
+    "evidence_type": "text",
+    "quote": "MAC = Medium Access Control (MAC address 6f:00:2b:23:1f:32)",
+    "reason": ""
+   },
+   {
+    "claim": "Multiple access techniques include FDMA (Frequency Division Multiple Access), TDMA (Time Division Multiple Access), and CDMA (Code Division Multiple Access).",
+    "cited_ids": [
+     "459b7e3bbded:p28"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p28"
+    ],
+    "evidence_type": "visual_description",
+    "quote": "FDMA (Frequency Division Multiple Access), TDMA (Time Division Multiple Access), CDMA (Code Division Multiple Access)",
+    "reason": ""
+   },
+   {
+    "claim": "Ethernet (802.3) uses a bus architecture and the CSMA/CD (Carrier Sense Multiple Access with Collision Detection) protocol, where nodes sense the carrier, wait if busy, transmit if idle, keep listening while transmitting, and retry if a collision is detected.",
+    "cited_ids": [
+     "459b7e3bbded:p29",
+     "459b7e3bbded:p30",
+     "459b7e3bbded:p31"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p29",
+     "459b7e3bbded:p30",
+     "459b7e3bbded:p31"
+    ],
+    "evidence_type": "text",
+    "quote": "Most popular LAN technology, uses bus architecture\nCSMA/CD Protocol\n“Sense” (listen) carrier (“is anyone else talking right now?”)\nIf “busy”: wait; if “idle”: transmit\nCD: Keep listening while transmitting\nIf collision detected: retry at a later time",
+    "reason": ""
+   },
+   {
+    "claim": "Wi‑Fi (802.11) uses the CSMA/CA (Carrier Sense Multiple Access with Collision Avoidance) protocol and channel reservations using Request‑to‑Send (RTS) and Clear‑to‑Send (CTS) frames.",
+    "cited_ids": [
+     "459b7e3bbded:p32",
+     "459b7e3bbded:p33"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p33"
+    ],
+    "evidence_type": "text",
+    "quote": "CSMA/CA Protocol\nChannel reservations:\nTransmitter sends request‑to‑send (RTS)\nReceiver sends clear‑to‑send (CTS)",
+    "reason": ""
+   },
+   {
+    "claim": "The network layer uses the Internet Protocol (IP) for addressing and routing packets between sender and receiver.",
+    "cited_ids": [
+     "459b7e3bbded:p34"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p34"
+    ],
+    "evidence_type": "text",
+    "quote": "Dominant protocol: IP = Internet Protocol\nAddressing and routing (sender & receiver IP address)",
+    "reason": ""
+   },
+   {
+    "claim": "It uses a 32‑bit hierarchical address space (IPv4) expressed in dotted‑decimal notation (e.g., 128.100.11.56), divided into a Network ID and a Host ID.",
+    "cited_ids": [
+     "459b7e3bbded:p34"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p34"
+    ],
+    "evidence_type": "text",
+    "quote": "Uses 32 bit hierarchical address space with location information embedded in the structure\nIPv4 address is usually expressed in dotted‑decimal notation, e.g.: 128.100.11.56\nNetwork ID\nHost ID",
+    "reason": ""
+   },
+   {
+    "claim": "CIDR (Classless Inter-Domain Routing) notation (e.g., 192.168.1.10/24) specifies the network portion bit length instead of writing out masks like 255.255.255.0.",
+    "cited_ids": [
+     "459b7e3bbded:p35"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p35"
+    ],
+    "evidence_type": "text",
+    "quote": "Instead of writing the mask (255.255.255.0), we use CIDR (Classless Inter-Domain Routing) notation. 192.168.1.10/24 (24 bits for network portion).",
+    "reason": ""
+   },
+   {
+    "claim": "Routers form the backbone of the Internet, using the IP layer and routing tables to determine the next hop for packet delivery.",
+    "cited_ids": [
+     "459b7e3bbded:p38"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p38"
+    ],
+    "evidence_type": "text",
+    "quote": "Routers • Form backbone of the Internet • Use IP layer to identify source and destination of packets • Look up routing tables that determines “next hop”",
+    "reason": ""
+   },
+   {
+    "claim": "TCP is connection‑oriented, provides reliable delivery, in‑order packet delivery using sequence numbers, ACKs, flow control, and congestion control.",
+    "cited_ids": [
+     "459b7e3bbded:p45",
+     "459b7e3bbded:p46"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p45"
+    ],
+    "evidence_type": "text",
+    "quote": "TCP (Transmission Control Protocol) • Reliable protocol! • Adds ports (just like UDP), but also provides: • In-order delivery of packets (using sequence numbers) • Reliable delivery: using acknowledgment (ACK) packets • Flow control & congestion control:",
+    "reason": ""
+   },
+   {
+    "claim": "TCP is used for email, web traffic, and financial transactions.",
+    "cited_ids": [
+     "459b7e3bbded:p45",
+     "459b7e3bbded:p46"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p46"
+    ],
+    "evidence_type": "text",
+    "quote": "TCP: typical choice of most applications do not want to lose data, out-of-order arrival, etc. email, web traffic, financial transactions, etc.",
+    "reason": ""
+   },
+   {
+    "claim": "UDP is connectionless, unreliable, adds port addressing without handshakes, has lower overhead, and allows faster transmission.",
+    "cited_ids": [
+     "459b7e3bbded:p39",
+     "459b7e3bbded:p46"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p39",
+     "459b7e3bbded:p46"
+    ],
+    "evidence_type": "text",
+    "quote": "UDP (User Datagram Protocol) • Adds more addressing: “ports” • Unreliable! • no flow/congestion control “slowing down” traffic • no retransmissions",
+    "reason": ""
+   },
+   {
+    "claim": "UDP is used for real‑time traffic, video or audio streams where data loss is acceptable.",
+    "cited_ids": [
+     "459b7e3bbded:p39",
+     "459b7e3bbded:p46"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p46"
+    ],
+    "evidence_type": "text",
+    "quote": "good for “real-time” traffic … loss of data: can be acceptable • missing frames in video/audio stream",
+    "reason": ""
+   },
+   {
+    "claim": "The transport layer provides end-to-end communication protocols using port numbers to identify specific applications on a computer (e.g., web servers listen on port 80).",
+    "cited_ids": [
+     "459b7e3bbded:p20",
+     "459b7e3bbded:p39"
+    ],
+    "label": "partially_supported",
+    "supporting_ids": [
+     "459b7e3bbded:p39"
+    ],
+    "evidence_type": "text",
+    "quote": "Adds more addressing: “ports” … Example: a web server “listens” to requests on port 80",
+    "reason": "Slide p20 does not mention port numbers, so the claim extends beyond the evidence."
+   },
+   {
+    "claim": "UDP provides basic port addressing without a handshake, making it unreliable as packets can be lost or arrive out of order.",
+    "cited_ids": [
+     "459b7e3bbded:p39"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p39"
+    ],
+    "evidence_type": "text",
+    "quote": "Unreliable! … Packets can get lost; packets can arrive out of order",
+    "reason": ""
+   },
+   {
+    "claim": "TCP is a connection-oriented and reliable protocol that establishes connections via a handshake (SYN, SYN-ACK, ACK) and ensures in-order delivery, flow control, and congestion control.",
+    "cited_ids": [
+     "459b7e3bbded:p44",
+     "459b7e3bbded:p45"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p44",
+     "459b7e3bbded:p45"
+    ],
+    "evidence_type": "text",
+    "quote": "Reliable protocol! … In-order delivery of packets … Reliable delivery: using acknowledgment (ACK) packets … Flow control & congestion control",
+    "reason": ""
+   },
+   {
+    "claim": "The session layer manages sessions by starting, stopping, and maintaining order.",
+    "cited_ids": [
+     "459b7e3bbded:p47"
+    ],
+    "label": "partially_supported",
+    "supporting_ids": [
+     "459b7e3bbded:p47"
+    ],
+    "evidence_type": "text",
+    "quote": "Session Layer • Management of “sessions”",
+    "reason": "Slide only mentions management of sessions, not start/stop or order maintenance."
+   },
+   {
+    "claim": "The presentation layer handles data translation, formatting, encryption, and compression.",
+    "cited_ids": [
+     "459b7e3bbded:p47"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p47"
+    ],
+    "evidence_type": "text",
+    "quote": "Presentation Layer • Data translation, formatting, encryption, compression",
+    "reason": ""
+   },
+   {
+    "claim": "The application layer acts as the interface between user applications and lower network services, utilizing protocols such as HTTP, SMTP, SSH, DNS, and NFS/AFS within a client‑server model where clients initiate requests and servers listen and respond.",
+    "cited_ids": [
+     "459b7e3bbded:p15",
+     "459b7e3bbded:p16",
+     "459b7e3bbded:p47"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p15",
+     "459b7e3bbded:p16",
+     "459b7e3bbded:p47"
+    ],
+    "evidence_type": "text",
+    "quote": "Client: “active” (initiates communication) • Server: “passive” (listens and respond); HTTP, SMTP, SSH, DNS, NFS/AFS; Application Layer • Interface between user applications and lower network services",
+    "reason": ""
+   },
+   {
+    "claim": "Network architectures are organized into layered models like the OSI model to provide modularity, simplify design, and accommodate incremental changes.",
+    "cited_ids": [
+     "459b7e3bbded:p17",
+     "459b7e3bbded:p19"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p19"
+    ],
+    "evidence_type": "text",
+    "quote": "Modularity of layers eases maintenance and updating of system components",
+    "reason": ""
+   },
+   {
+    "claim": "Wireless propagation is governed by frequency characteristics, where low frequencies travel long distances and high frequencies require line-of-sight (LOS).",
+    "cited_ids": [
+     "459b7e3bbded:p23"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p23"
+    ],
+    "evidence_type": "text",
+    "quote": "travel long distances",
+    "reason": ""
+   },
+   {
+    "claim": "Medium access control protocols manage shared communication channels, utilizing collision detection (CSMA/CD in Ethernet) or collision avoidance (CSMA/CA in Wi-Fi).",
+    "cited_ids": [
+     "459b7e3bbded:p30",
+     "459b7e3bbded:p33"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p30",
+     "459b7e3bbded:p33"
+    ],
+    "evidence_type": "text",
+    "quote": "CSMA/CD Protocol",
+    "reason": ""
+   },
+   {
+    "claim": "Network layer IPv4 addresses use dotted-decimal notation and CIDR notation to define network and host portions.",
+    "cited_ids": [
+     "459b7e3bbded:p34",
+     "459b7e3bbded:p35"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p34",
+     "459b7e3bbded:p35"
+    ],
+    "evidence_type": "text",
+    "quote": "IPv4 address is usually expressed in dotted-decimal notation",
+    "reason": ""
+   },
+   {
+    "claim": "TCP guarantees reliable, in-order delivery with flow control.",
+    "cited_ids": [
+     "459b7e3bbded:p45"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p45"
+    ],
+    "evidence_type": "text",
+    "quote": "Reliable protocol! ... In-order delivery of packets (using sequence numbers) ... Flow control & congestion control:",
+    "reason": ""
+   },
+   {
+    "claim": "UDP offers faster, unverified datagram transmission using port numbers.",
+    "cited_ids": [
+     "459b7e3bbded:p39",
+     "459b7e3bbded:p46"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p39",
+     "459b7e3bbded:p46"
+    ],
+    "evidence_type": "text",
+    "quote": "Adds more addressing: “ports” ... Unreliable! ... UDP can be “faster” ... no retransmissions",
+    "reason": ""
+   },
+   {
+    "claim": "Transport layer protocols balance reliability and speed.",
+    "cited_ids": [
+     "459b7e3bbded:p39",
+     "459b7e3bbded:p45",
+     "459b7e3bbded:p46"
+    ],
+    "label": "not_supported",
+    "supporting_ids": [],
+    "evidence_type": "none",
+    "quote": "",
+    "reason": "No slide explicitly states that transport layer protocols balance reliability and speed."
+   }
+  ],
+  "counts": {
+   "supported": 16,
+   "partially_supported": 1,
+   "not_supported": 2,
+   "contradicted": 0
+  },
+  "retried": true,
+  "parts": 7,
+  "n_claims": 40,
+  "additional_teaching": 0,
+  "unverified_quotes": 21,
+  "faithfulness": 0.8421052631578947,
+  "contradiction_rate": 0.0,
+  "citation_accuracy": 0.9444444444444444
+ },
+ "content_repair": {
+  "task": "R2",
+  "ok": true,
+  "error": null,
+  "seconds": 10.643377500000042,
+  "usage": {
+   "promptTokenCount": 15506,
+   "candidatesTokenCount": 3026,
+   "totalTokenCount": 18532,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 15506
+    }
+   ],
+   "serviceTier": "standard"
+  },
+  "repair_notes": [
+   {
+    "finding": "Claim: This lecture introduces fundamental computer network terminology, network topologies, protocols, and the layered network architecture. It covers the complete Open System Interconnection (OSI) model from the physical layer up to the application layer, detailing specific protocols, addressing, propagation effects, and transport mechanisms.",
+    "action": "fixed",
+    "reason": "Removed the unsupported claim that the lecture covers the complete OSI model from bottom to top in detail."
+   },
+   {
+    "finding": "Claim: The transport layer provides end-to-end communication protocols using port numbers to identify specific applications on a computer (e.g., web servers listen on port 80).",
+    "action": "fixed",
+    "reason": "Removed reference to slide p20 which does not mention port numbers, keeping the claim grounded in slide p39."
+   },
+   {
+    "finding": "Claim: The session layer manages sessions by starting, stopping, and maintaining order.",
+    "action": "fixed",
+    "reason": "Narrowed the description of the session layer to match slide p47 exactly ('Management of sessions')."
+   },
+   {
+    "finding": "Claim: Transport layer protocols balance reliability and speed.",
+    "action": "fixed",
+    "reason": "Removed the unsupported phrasing about balancing reliability and speed."
+   }
+  ]
+ },
+ "claim_recheck": {
+  "ok": true,
+  "model": "openai/gpt-oss-120b",
+  "claims": [
+   {
+    "claim": "This lecture covers computer network terminology, network topologies, protocols, the layered network architecture, wireless characteristics, and transport mechanisms based on the provided slides.",
+    "cited_ids": [
+     "459b7e3bbded:p3",
+     "459b7e3bbded:p4",
+     "459b7e3bbded:p5",
+     "459b7e3bbded:p22",
+     "459b7e3bbded:p39"
+    ],
+    "label": "partially_supported",
+    "supporting_ids": [],
+    "evidence_type": "none",
+    "quote": "",
+    "reason": "Slides mention all topics except the layered network architecture, which is not stated."
+   },
+   {
+    "claim": "A network is defined as a group of computers and associated devices connected by communication facilities.",
+    "cited_ids": [
+     "459b7e3bbded:p3"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p3"
+    ],
+    "evidence_type": "text",
+    "quote": "Network: group of computers and associated devices that are connected by communication facilities",
+    "reason": ""
+   },
+   {
+    "claim": "Wide Area Network (WAN) is world-wide (Internet), Metropolitan Area Network (MAN) is city-scale, Local Area Network (LAN) is laboratory/office-scale (Ethernet), WLAN is wireless LAN (Wi-Fi), WPAN is wireless personal area network (Bluetooth), and WBAN is wireless body area network.",
+    "cited_ids": [
+     "459b7e3bbded:p3"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p3"
+    ],
+    "evidence_type": "text",
+    "quote": "Wide Area Network (WAN): world-wide (Internet)\nMetropolitan Area Network (MAN): city-scale\nLocal Area Network (LAN): laboratory/office-scale (Ethernet)\nWLAN: wireless LAN (Wi-Fi)\nWPAN: wireless personal area network (Bluetooth)\nWBAN: wireless body area network",
+    "reason": ""
+   },
+   {
+    "claim": "Network topologies include fully connected, common bus, mesh, star, and ring network topologies.",
+    "cited_ids": [
+     "459b7e3bbded:p4"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p4"
+    ],
+    "evidence_type": "visual_description",
+    "quote": "Fully Connected Network Topology\nCommon Bus Topology\nMesh Network Topology\nStar Network Topology\nRing Network Topology",
+    "reason": ""
+   },
+   {
+    "claim": "Protocols serve as the building blocks of network architecture, acting as formal standards and policies that enable communication.",
+    "cited_ids": [
+     "459b7e3bbded:p5"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p5"
+    ],
+    "evidence_type": "text",
+    "quote": "Protocols are the building blocks of a network architecture\nFormal standards and policies enabling communication",
+    "reason": ""
+   },
+   {
+    "claim": "Standardization is managed by organizations such as the IEEE (Institute of Electrical and Electronics Engineers) under Project 802, which includes 802.3 for Ethernet, 802.11 for WLAN, and 802.15 for WPAN.",
+    "cited_ids": [
+     "459b7e3bbded:p5"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p5"
+    ],
+    "evidence_type": "text",
+    "quote": "IEEE (Institute of Electrical and Electronics Engineers): standardization\nExample: Project 802\n•802.3: Ethernet\n•802.11: WLAN\n•802.15: WPAN",
+    "reason": ""
+   },
+   {
+    "claim": "Data is encapsulated across layers using headers (e.g., application header ah, presentation header ph, session header sh, transport header th, network header nh, data link header dh) and trailers (dt).",
+    "cited_ids": [
+     "459b7e3bbded:p18"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p18"
+    ],
+    "evidence_type": "text",
+    "quote": "application header (ah), presentation header (ph), session header (sh), transport header (th), network header (nh), data link header (dh) and trailer (dt)",
+    "reason": ""
+   },
+   {
+    "claim": "A layered design provides explicit structure for complex systems, simplifies the design process, and uses modularity to ease maintenance and accommodate incremental changes.",
+    "cited_ids": [
+     "459b7e3bbded:p19"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p19"
+    ],
+    "evidence_type": "text",
+    "quote": "An explicit structure for dealing with a complex system; Simplifies the design process; Modularity of layers eases maintenance and updating of system components; Accommodates incremental changes",
+    "reason": ""
+   },
+   {
+    "claim": "The physical layer handles physical and electrical characteristics such as cable type, length, connectors, voltage levels, signal durations, and frequencies, representing binary data (bits) as electrical, optical, or wireless signals.",
+    "cited_ids": [
+     "459b7e3bbded:p21"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p21"
+    ],
+    "evidence_type": "text",
+    "quote": "Physical/electrical characteristics ... Cable type, length, connectors, voltage levels, signal durations, ... Binary data (bits) as electrical or optical signals",
+    "reason": ""
+   },
+   {
+    "claim": "Wireless communication uses various frequency bands ranging from Very Low Frequency (VLF) to Super High Frequency (SHF) and Extra High Frequency (EHF).",
+    "cited_ids": [
+     "459b7e3bbded:p22"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p22"
+    ],
+    "evidence_type": "text",
+    "quote": "VLF = Very Low Frequency ... SHF = Super High Frequency ... EHF = Extra High Frequency",
+    "reason": ""
+   },
+   {
+    "claim": "The relationship between wavelength (λ), speed of light (c ≈ 3×10^8 m/s), and frequency (f) is expressed by the formula λ = c/f.",
+    "cited_ids": [
+     "459b7e3bbded:p22"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p22"
+    ],
+    "evidence_type": "text",
+    "quote": "λ = c/f ... speed of light c ≈ 3×10^8 m/s",
+    "reason": ""
+   },
+   {
+    "claim": "Low frequencies provide low data rates, travel long distances, follow the Earth's surface, and penetrate objects and water, whereas high frequencies offer high data rates, travel short distances in straight lines, and cannot penetrate objects (Line of Sight or LOS).",
+    "cited_ids": [
+     "459b7e3bbded:p23"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p23"
+    ],
+    "evidence_type": "text",
+    "quote": "Low Frequencies: low data rates; travel long distances; follow Earth’s surface; penetrate objects and water. High Frequencies: high data rates; short distances; straight lines; cannot penetrate objects (“Line of Sight” or LOS)",
+    "reason": ""
+   },
+   {
+    "claim": "Propagation effects include shadowing, reflection at large obstacles, refraction depending on medium density, scattering at small obstacles, and diffraction at edges.",
+    "cited_ids": [
+     "459b7e3bbded:p24"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p24"
+    ],
+    "evidence_type": "text",
+    "quote": "Other Propagation Effects • Shadowing • Reflection at large obstacles • Refraction depending on the density of a medium • Scattering at small obstacles • Diffraction at edges",
+    "reason": ""
+   },
+   {
+    "claim": "These propagation effects lead to multipath propagation and delay spread.",
+    "cited_ids": [
+     "459b7e3bbded:p24",
+     "459b7e3bbded:p26"
+    ],
+    "label": "not_supported",
+    "supporting_ids": [],
+    "evidence_type": "none",
+    "quote": "",
+    "reason": "Slides list propagation effects and separately describe multipath propagation, but do not state a causal link."
+   },
+   {
+    "claim": "Digital modulation techniques include Amplitude Shift Keying (ASK), Frequency Shift Keying (FSK), and Phase Shift Keying (PSK).",
+    "cited_ids": [
+     "459b7e3bbded:p27"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p27"
+    ],
+    "evidence_type": "text",
+    "quote": "Digital Modulation • Amplitude Shift Keying (ASK): • very simple • low bandwidth requirements • very susceptible to interference • Frequency Shift Keying (FSK): • needs larger bandwidth • Phase Shift Keying (PSK): • more complex • robust against interference",
+    "reason": ""
+   },
+   {
+    "claim": "The Data Link Layer defines when and how the medium will be accessed for transmission, groups units into frames, and handles error detection and correction.",
+    "cited_ids": [
+     "459b7e3bbded:p28"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p28"
+    ],
+    "evidence_type": "text",
+    "quote": "Data Link Layer (Layer 2) • Defines when/how medium will be accessed for transmission • Units typically called “frames”; error detection/correction;",
+    "reason": ""
+   },
+   {
+    "claim": "MAC addresses (e.g., 6f:00:2b:23:1f:32) operate at the Data Link Layer.",
+    "cited_ids": [
+     "459b7e3bbded:p28"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p28"
+    ],
+    "evidence_type": "text",
+    "quote": "MAC = Medium Access Control (MAC address 6f:00:2b:23:1f:32)",
+    "reason": ""
+   },
+   {
+    "claim": "Multiple access techniques include FDMA, TDMA, and CDMA.",
+    "cited_ids": [
+     "459b7e3bbded:p28"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p28"
+    ],
+    "evidence_type": "visual_description",
+    "quote": "FDMA (Frequency Division Multiple Access), TDMA (Time Division Multiple Access), CDMA (Code Division Multiple Access)",
+    "reason": ""
+   },
+   {
+    "claim": "Ethernet (802.3) uses a bus architecture.",
+    "cited_ids": [
+     "459b7e3bbded:p29"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p29"
+    ],
+    "evidence_type": "text",
+    "quote": "Example: Ethernet (802.3) • Most popular LAN technology, uses bus architecture",
+    "reason": ""
+   },
+   {
+    "claim": "Ethernet uses the CSMA/CD protocol, where nodes sense the carrier, wait if busy, transmit if idle, keep listening while transmitting, and retry if a collision is detected.",
+    "cited_ids": [
+     "459b7e3bbded:p29",
+     "459b7e3bbded:p30",
+     "459b7e3bbded:p31"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p30",
+     "459b7e3bbded:p31"
+    ],
+    "evidence_type": "text",
+    "quote": "Example: Ethernet • Medium Access Control (MAC) protocol • CSMA/CD Protocol • Carrier Sense • Multiple Access • Collision Detection • “Sense” (listen) carrier (“is anyone else talking right now?”) • If “busy”: wait; if “idle”: transmit • CD: Keep listening while transmitting • If collision detected: retry at a later time",
+    "reason": ""
+   },
+   {
+    "claim": "Wi-Fi (802.11) uses the CSMA/CA (Carrier Sense Multiple Access with Collision Avoidance) protocol and channel reservations using Request-to-Send (RTS) and Clear-to-Send (CTS) frames.",
+    "cited_ids": [
+     "459b7e3bbded:p32",
+     "459b7e3bbded:p33"
+    ],
+    "supporting_ids": [
+     "459b7e3bbded:p33"
+    ],
+    "evidence_type": "text",
+    "quote": "CSMA/CA Protocol ... Transmitter sends request-to-send (RTS) ... Receiver sends clear-to-send (CTS)",
+    "label": "supported",
+    "reason": ""
+   },
+   {
+    "claim": "The network layer uses the Internet Protocol (IP) for addressing and routing packets between sender and receiver.",
+    "cited_ids": [
+     "459b7e3bbded:p34"
+    ],
+    "supporting_ids": [
+     "459b7e3bbded:p34"
+    ],
+    "evidence_type": "text",
+    "quote": "Dominant protocol: IP = Internet Protocol ... Addressing and routing (sender & receiver IP address)",
+    "label": "supported",
+    "reason": ""
+   },
+   {
+    "claim": "It uses a 32-bit hierarchical address space (IPv4) expressed in dotted-decimal notation (e.g., 128.100.11.56), divided into a Network ID and a Host ID.",
+    "cited_ids": [
+     "459b7e3bbded:p34"
+    ],
+    "supporting_ids": [
+     "459b7e3bbded:p34"
+    ],
+    "evidence_type": "text",
+    "quote": "Uses 32 bit hierarchical address space with location information embedded in the structure ... 128.100.11.56 Network ID Host ID",
+    "label": "supported",
+    "reason": ""
+   },
+   {
+    "claim": "CIDR (Classless Inter-Domain Routing) notation (e.g., 192.168.1.10/24) specifies the network portion bit length instead of writing out masks like 255.255.255.0.",
+    "cited_ids": [
+     "459b7e3bbded:p35"
+    ],
+    "supporting_ids": [
+     "459b7e3bbded:p35"
+    ],
+    "evidence_type": "text",
+    "quote": "Instead of writing the mask (255.255.255.0), we use CIDR (Classless Inter-Domain Routing) notation. 192.168.1.10/24 (24 bits for network portion).",
+    "label": "supported",
+    "reason": ""
+   },
+   {
+    "claim": "Routers form the backbone of the Internet, using the IP layer and routing tables to determine the next hop for packet delivery.",
+    "cited_ids": [
+     "459b7e3bbded:p38"
+    ],
+    "supporting_ids": [
+     "459b7e3bbded:p38"
+    ],
+    "evidence_type": "text",
+    "quote": "Routers • Form backbone of the Internet • Use IP layer to identify source and destination of packets • Look up routing tables that determines “next hop”",
+    "label": "supported",
+    "reason": ""
+   },
+   {
+    "claim": "TCP is connection-oriented, reliable delivery, in-order packet delivery using sequence numbers, ACKs, flow control, and congestion control; it is used for email, web traffic, and financial transactions.",
+    "cited_ids": [
+     "459b7e3bbded:p45",
+     "459b7e3bbded:p46"
+    ],
+    "supporting_ids": [
+     "459b7e3bbded:p45",
+     "459b7e3bbded:p46"
+    ],
+    "evidence_type": "text",
+    "quote": "TCP (Transmission Control Protocol) • Reliable protocol! • In-order delivery of packets (using sequence numbers) • Reliable delivery: using acknowledgment (ACK) packets • Flow control & congestion control ... typical choice of most applications ... email, web traffic, financial transactions",
+    "label": "supported",
+    "reason": ""
+   },
+   {
+    "claim": "UDP is connectionless, unreliable, adds port addressing without handshakes, lower overhead, faster transmission.",
+    "cited_ids": [
+     "459b7e3bbded:p39",
+     "459b7e3bbded:p46"
+    ],
+    "label": "partially_supported",
+    "supporting_ids": [
+     "459b7e3bbded:p39",
+     "459b7e3bbded:p46"
+    ],
+    "evidence_type": "text",
+    "quote": "Adds more addressing: “ports” … Unreliable! • Packets can get lost; packets can arrive out of order",
+    "reason": "Slides mention ports and unreliability but do not explicitly state connectionless or lower overhead."
+   },
+   {
+    "claim": "Real-time traffic, video or audio streams where data loss is acceptable.",
+    "cited_ids": [
+     "459b7e3bbded:p39",
+     "459b7e3bbded:p46"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p46"
+    ],
+    "evidence_type": "text",
+    "quote": "good for “real-time” traffic … missing frames in video/audio stream",
+    "reason": ""
+   },
+   {
+    "claim": "The transport layer uses protocols with port numbers to identify specific applications on a computer (e.g., web servers listen on port 80).",
+    "cited_ids": [
+     "459b7e3bbded:p39"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p39"
+    ],
+    "evidence_type": "text",
+    "quote": "Example: a web server “listens” to requests on port 80",
+    "reason": ""
+   },
+   {
+    "claim": "UDP provides basic port addressing without a handshake, making it unreliable as packets can be lost or arrive out of order.",
+    "cited_ids": [
+     "459b7e3bbded:p39"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p39"
+    ],
+    "evidence_type": "text",
+    "quote": "Unreliable! • Packets can get lost; packets can arrive out of order",
+    "reason": ""
+   },
+   {
+    "claim": "TCP is a connection‑oriented and reliable protocol that establishes connections via a handshake (SYN, SYN‑ACK, ACK) and ensures in‑order delivery, flow control, and congestion control.",
+    "cited_ids": [
+     "459b7e3bbded:p44",
+     "459b7e3bbded:p45"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p44",
+     "459b7e3bbded:p45"
+    ],
+    "evidence_type": "visual_description",
+    "quote": "TCP HANDSHAKE shows message exchanges ... SYN, SYN ACK, and ACK",
+    "reason": ""
+   },
+   {
+    "claim": "The session layer involves the management of sessions.",
+    "cited_ids": [
+     "459b7e3bbded:p47"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p47"
+    ],
+    "evidence_type": "text",
+    "quote": "Session Layer • Management of “sessions”",
+    "reason": ""
+   },
+   {
+    "claim": "The presentation layer handles data translation, formatting, encryption, and compression.",
+    "cited_ids": [
+     "459b7e3bbded:p47"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p47"
+    ],
+    "evidence_type": "text",
+    "quote": "Presentation Layer • Data translation, formatting, encryption, compression",
+    "reason": ""
+   },
+   {
+    "claim": "The application layer acts as the interface between user applications and lower network services, utilizing protocols within a client‑server model where clients initiate requests and servers listen and respond.",
+    "cited_ids": [
+     "459b7e3bbded:p15",
+     "459b7e3bbded:p16",
+     "459b7e3bbded:p47"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p15",
+     "459b7e3bbded:p47"
+    ],
+    "evidence_type": "text",
+    "quote": "Client: “active” (initiates communication) … Server: “passive” (listens and responds); Application Layer • Interface between user applications and lower network services",
+    "reason": ""
+   },
+   {
+    "claim": "Network architectures are organized into layered models like the OSI model to provide modularity, simplify design, and accommodate incremental changes.",
+    "cited_ids": [
+     "459b7e3bbded:p17",
+     "459b7e3bbded:p19"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p19"
+    ],
+    "evidence_type": "text",
+    "quote": "Modularity of layers eases maintenance and updating of system components",
+    "reason": ""
+   },
+   {
+    "claim": "Wireless propagation is governed by frequency characteristics, where low frequencies travel long distances and high frequencies require line-of-sight (LOS).",
+    "cited_ids": [
+     "459b7e3bbded:p23"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p23"
+    ],
+    "evidence_type": "text",
+    "quote": "travel long distances",
+    "reason": ""
+   },
+   {
+    "claim": "Medium access control protocols manage shared communication channels, utilizing collision detection (CSMA/CD in Ethernet) or collision avoidance (CSMA/CA in Wi-Fi).",
+    "cited_ids": [
+     "459b7e3bbded:p30",
+     "459b7e3bbded:p33"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p30",
+     "459b7e3bbded:p33"
+    ],
+    "evidence_type": "text",
+    "quote": "CSMA/CD Protocol",
+    "reason": ""
+   },
+   {
+    "claim": "Network layer IPv4 addresses use dotted-decimal notation and CIDR notation to define network and host portions.",
+    "cited_ids": [
+     "459b7e3bbded:p34",
+     "459b7e3bbded:p35"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "459b7e3bbded:p34",
+     "459b7e3bbded:p35"
+    ],
+    "evidence_type": "text",
+    "quote": "IPv4 address is usually expressed in dotted-decimal notation",
+    "reason": ""
+   },
+   {
+    "claim": "Transport layer protocols include TCP for reliable, in-order delivery with flow control, and UDP for unverified datagram transmission using port numbers.",
+    "cited_ids": [
+     "459b7e3bbded:p39",
+     "459b7e3bbded:p45",
+     "459b7e3bbded:p46"
+    ],
+    "supporting_ids": [
+     "459b7e3bbded:p39",
+     "459b7e3bbded:p45",
+     "459b7e3bbded:p46"
+    ],
+    "evidence_type": "text",
+    "quote": "TCP (Transmission Control Protocol) Reliable protocol! ... In-order delivery of packets ... Flow control & congestion control",
+    "label": "supported",
+    "reason": ""
+   }
+  ],
+  "counts": {
+   "supported": 20,
+   "partially_supported": 1,
+   "not_supported": 1,
+   "contradicted": 0
+  },
+  "retried": true,
+  "parts": 7,
+  "n_claims": 39,
+  "additional_teaching": 0,
+  "unverified_quotes": 17,
+  "faithfulness": 0.9090909090909091,
+  "contradiction_rate": 0.0,
+  "citation_accuracy": 0.9090909090909091
+ },
+ "status": "verified",
+ "output": {
+  "title": "IoT Lecture Revision Summary",
+  "body": "## Overview\nThis lecture covers computer network terminology, network topologies, protocols, the layered network architecture, wireless characteristics, and transport mechanisms based on the provided slides [459b7e3bbded:p3, 459b7e3bbded:p4, 459b7e3bbded:p5, 459b7e3bbded:p22, 459b7e3bbded:p39].\n\n## Computer Network Terminology and Topologies\nA network is defined as a group of computers and associated devices connected by communication facilities [459b7e3bbded:p3]. Networks are classified by scale: Wide Area Network (WAN) is world-wide (Internet), Metropolitan Area Network (MAN) is city-scale, Local Area Network (LAN) is laboratory/office-scale (Ethernet), WLAN is wireless LAN (Wi-Fi), WPAN is wireless personal area network (Bluetooth), and WBAN is wireless body area network [459b7e3bbded:p3]. Network topologies include fully connected, common bus, mesh, star, and ring network topologies [459b7e3bbded:p4].\n\n## Network Protocols and Layered Design\nProtocols serve as the building blocks of network architecture, acting as formal standards and policies that enable communication [459b7e3bbded:p5]. Standardization is managed by organizations such as the IEEE (Institute of Electrical and Electronics Engineers) under Project 802, which includes 802.3 for Ethernet, 802.11 for WLAN, and 802.15 for WPAN [459b7e3bbded:p5]. Data is encapsulated across layers using headers (e.g., application header `ah`, presentation header `ph`, session header `sh`, transport header `th`, network header `nh`, data link header `dh`) and trailers (`dt`) [459b7e3bbded:p18]. A layered design provides explicit structure for complex systems, simplifies the design process, and uses modularity to ease maintenance and accommodate incremental changes [459b7e3bbded:p19].\n\n## Physical Layer (Layer 1) and Wireless Characteristics\nThe physical layer handles physical and electrical characteristics such as cable type, length, connectors, voltage levels, signal durations, and frequencies, representing binary data (bits) as electrical, optical, or wireless signals [459b7e3bbded:p21]. Wireless communication uses various frequency bands ranging from Very Low Frequency (VLF) to Super High Frequency (SHF) and Extra High Frequency (EHF) [459b7e3bbded:p22]. The relationship between wavelength ($\\lambda$), speed of light ($c \\cong 3\\times10^8\\text{ m/s}$), and frequency ($f$) is expressed by the formula $\\lambda = c/f$ [459b7e3bbded:p22]. Low frequencies provide low data rates, travel long distances, follow the Earth's surface, and penetrate objects and water, whereas high frequencies offer high data rates, travel short distances in straight lines, and cannot penetrate objects (Line of Sight or LOS) [459b7e3bbded:p23]. Propagation effects include shadowing, reflection at large obstacles, refraction depending on medium density, scattering at small obstacles, and diffraction at edges, leading to multipath propagation and delay spread [459b7e3bbded:p24, 459b7e3bbded:p26]. Digital modulation techniques include Amplitude Shift Keying (ASK), Frequency Shift Keying (FSK), and Phase Shift Keying (PSK) [459b7e3bbded:p27].\n\n## Data Link Layer (Layer 2)\nThe data link layer defines when and how the medium is accessed for transmission, grouping units into frames and handling error detection and correction [459b7e3bbded:p28]. Medium Access Control (MAC) addresses (e.g., `6f:00:2b:23:1f:32`) operate at this layer [459b7e3bbded:p28]. Multiple access techniques include FDMA (Frequency Division Multiple Access), TDMA (Time Division Multiple Access), and CDMA (Code Division Multiple Access) [459b7e3bbded:p28]. Ethernet (802.3) uses a bus architecture and the CSMA/CD (Carrier Sense Multiple Access with Collision Detection) protocol, where nodes sense the carrier, wait if busy, transmit if idle, keep listening while transmitting, and retry if a collision is detected [459b7e3bbded:p29, 459b7e3bbded:p30, 459b7e3bbded:p31]. Wi-Fi (802.11) uses the CSMA/CA (Carrier Sense Multiple Access with Collision Avoidance) protocol and channel reservations using Request-to-Send (RTS) and Clear-to-Send (CTS) frames [459b7e3bbded:p32, 459b7e3bbded:p33].\n\n## Network Layer (Layer 3)\nThe network layer uses the Internet Protocol (IP) for addressing and routing packets between sender and receiver [459b7e3bbded:p34]. It uses a 32-bit hierarchical address space (IPv4) expressed in dotted-decimal notation (e.g., `128.100.11.56`), divided into a Network ID and a Host ID [459b7e3bbded:p34]. CIDR (Classless Inter-Domain Routing) notation (e.g., `192.168.1.10/24`) specifies the network portion bit length instead of writing out masks like `255.255.255.0` [459b7e3bbded:p35]. Routers form the backbone of the Internet, using the IP layer and routing tables to determine the next hop for packet delivery [459b7e3bbded:p38].\n\n| Protocol | Characteristics | Usage Examples |\n| --- | --- | --- |\n| TCP | Connection-oriented, reliable delivery, in-order packet delivery using sequence numbers, ACKs, flow control, and congestion control | Email, web traffic, financial transactions [459b7e3bbded:p45, 459b7e3bbded:p46] |\n| UDP | Connectionless, unreliable, adds port addressing without handshakes, lower overhead, faster transmission | Real-time traffic, video or audio streams where data loss is acceptable [459b7e3bbded:p39, 459b7e3bbded:p46] |\n\n## Transport Layer (Layer 4)\nThe transport layer uses protocols with port numbers to identify specific applications on a computer (e.g., web servers listen on port 80) [459b7e3bbded:p39]. UDP provides basic port addressing without a handshake, making it unreliable as packets can be lost or arrive out of order [459b7e3bbded:p39]. TCP is a connection-oriented and reliable protocol that establishes connections via a handshake (SYN, SYN-ACK, ACK) and ensures in-order delivery, flow control, and congestion control [459b7e3bbded:p44, 459b7e3bbded:p45].\n\n## Upper Layers (Layers 5-7)\nThe session layer involves the management of sessions [459b7e3bbded:p47]. The presentation layer handles data translation, formatting, encryption, and compression [459b7e3bbded:p47]. The application layer acts as the interface between user applications and lower network services, utilizing protocols within a client-server model where clients initiate requests and servers listen and respond [459b7e3bbded:p15, 459b7e3bbded:p16, 459b7e3bbded:p47].\n\n## Key takeaways\n* Network architectures are organized into layered models like the OSI model to provide modularity, simplify design, and accommodate incremental changes [459b7e3bbded:p17, 459b7e3bbded:p19].\n* Wireless propagation is governed by frequency characteristics, where low frequencies travel long distances and high frequencies require line-of-sight (LOS) [459b7e3bbded:p23].\n* Medium access control protocols manage shared communication channels, utilizing collision detection (CSMA/CD in Ethernet) or collision avoidance (CSMA/CA in Wi-Fi) [459b7e3bbded:p30, 459b7e3bbded:p33].\n* Network layer IPv4 addresses use dotted-decimal notation and CIDR notation to define network and host portions [459b7e3bbded:p34, 459b7e3bbded:p35].\n* Transport layer protocols include TCP for reliable, in-order delivery with flow control, and UDP for unverified datagram transmission using port numbers [459b7e3bbded:p39, 459b7e3bbded:p45, 459b7e3bbded:p46].",
+  "citations": [
+   "459b7e3bbded:p3",
+   "459b7e3bbded:p4",
+   "459b7e3bbded:p5",
+   "459b7e3bbded:p15",
+   "459b7e3bbded:p16",
+   "459b7e3bbded:p17",
+   "459b7e3bbded:p18",
+   "459b7e3bbded:p19",
+   "459b7e3bbded:p21",
+   "459b7e3bbded:p22",
+   "459b7e3bbded:p23",
+   "459b7e3bbded:p24",
+   "459b7e3bbded:p26",
+   "459b7e3bbded:p27",
+   "459b7e3bbded:p28",
+   "459b7e3bbded:p29",
+   "459b7e3bbded:p30",
+   "459b7e3bbded:p31",
+   "459b7e3bbded:p33",
+   "459b7e3bbded:p34",
+   "459b7e3bbded:p35",
+   "459b7e3bbded:p38",
+   "459b7e3bbded:p39",
+   "459b7e3bbded:p44",
+   "459b7e3bbded:p45",
+   "459b7e3bbded:p46",
+   "459b7e3bbded:p47"
+  ],
+  "uncertainties": [
+   "Slide 8 contains a typo in the section header ('OSB Layers 3-7').",
+   "Slide 11 contains spelling errors ('Conrol' and 'Over Heads').",
+   "Slides 39, 40, and 44 contain a typographical error in section headers ('Transfrare Protocols')."
+  ]
+ },
+ "evidence_slides": [
+  "459b7e3bbded:p3",
+  "459b7e3bbded:p4",
+  "459b7e3bbded:p5",
+  "459b7e3bbded:p6",
+  "459b7e3bbded:p7",
+  "459b7e3bbded:p8",
+  "459b7e3bbded:p9",
+  "459b7e3bbded:p10",
+  "459b7e3bbded:p11",
+  "459b7e3bbded:p13",
+  "459b7e3bbded:p14",
+  "459b7e3bbded:p15",
+  "459b7e3bbded:p16",
+  "459b7e3bbded:p17",
+  "459b7e3bbded:p18",
+  "459b7e3bbded:p19",
+  "459b7e3bbded:p20",
+  "459b7e3bbded:p21",
+  "459b7e3bbded:p22",
+  "459b7e3bbded:p23",
+  "459b7e3bbded:p24",
+  "459b7e3bbded:p26",
+  "459b7e3bbded:p27",
+  "459b7e3bbded:p28",
+  "459b7e3bbded:p29",
+  "459b7e3bbded:p30",
+  "459b7e3bbded:p31",
+  "459b7e3bbded:p32",
+  "459b7e3bbded:p33",
+  "459b7e3bbded:p34",
+  "459b7e3bbded:p35",
+  "459b7e3bbded:p36",
+  "459b7e3bbded:p37",
+  "459b7e3bbded:p38",
+  "459b7e3bbded:p39",
+  "459b7e3bbded:p40",
+  "459b7e3bbded:p41",
+  "459b7e3bbded:p42",
+  "459b7e3bbded:p43",
+  "459b7e3bbded:p44",
+  "459b7e3bbded:p45",
+  "459b7e3bbded:p46",
+  "459b7e3bbded:p47",
+  "459b7e3bbded:p48",
+  "459b7e3bbded:p49",
+  "459b7e3bbded:p50"
+ ]
+}

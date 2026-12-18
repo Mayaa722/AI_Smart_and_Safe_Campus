@@ -1,0 +1,959 @@
+{
+ "feature": "summary",
+ "version": "A",
+ "model": "gemini-3.5-flash-lite",
+ "trimmed_evidence": true,
+ "skipped_non_content": [
+  "c0c306ec17e9:p1",
+  "c0c306ec17e9:p7",
+  "c0c306ec17e9:p15",
+  "c0c306ec17e9:p32"
+ ],
+ "generation": {
+  "ok": true,
+  "error": null,
+  "seconds": 97.66158340000038,
+  "usage": {
+   "promptTokenCount": 21229,
+   "candidatesTokenCount": 2177,
+   "totalTokenCount": 23406,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 21229
+    }
+   ],
+   "serviceTier": "standard"
+  },
+  "cached": true
+ },
+ "raw_output": {
+  "title": "Revision Summary: Natural Language Processing for Sentiment Analysis",
+  "body": "## Overview\nThis lecture explores natural language processing techniques for sentiment analysis, focusing on how different models determine text polarity. It covers three core paradigms—rule-based systems, traditional machine learning classifiers, and deep learning neural architectures—alongside evaluation metrics and practical implementation considerations [c0c306ec17e9:p2, c0c306ec17e9:p3].\n\n## Classification Task Types and Settings\n- Text classification is categorized into binary (two labels, one correct), multi-class (many labels, one correct), and multi-label (many labels, several correct tasks) [c0c306ec17e9:p4].\n- Output layers use softmax for multi-class tasks where probabilities sum to 1, or independent sigmoids ($p_k = \\frac{1}{1 + e^{-z_k}}$ for logit $z_k$) where each label is decided independently with $p > 0.5$ [c0c306ec17e9:p5].\n- Learning settings distinguish unsupervised approaches (clustering, topic modeling, and lexicon scoring without labels) from supervised approaches (training on text-label pairs like reviews and stars) [c0c306ec17e9:p6].\n\n## Rule-Based Approaches\n- Rule-based sentiment analysis follows a four-step workflow: tokenization, normalization, lexicon lookup, and rule application using sentiment dictionaries such as AFINN, SentiWordNet, or NRC Emotion [c0c306ec17e9:p8].\n- Custom rules can incorporate modifiers and negation, such as scaling intensifiers (e.g., \"very\" $\\times 1.5$) or negations (e.g., \"not\" $\\times -0.5$), though mixed opinions or sarcasm can cancel out or mislead the score [c0c306ec17e9:p9].\n- TextBlob returns a polarity score between $-1$ and $+1$ and a subjectivity score between $0$ and $1$, providing an interpretable metric for personal opinions [c0c306ec17e9:p10].\n\n## Machine Learning Approaches and TF-IDF\n- Machine learning workflows extract features from preprocessed text using TF-IDF before fitting classifiers such as Logistic Regression, Support Vector Machines (SVM), Naive Bayes, or Random Forests [c0c306ec17e9:p16].\n- Term Frequency-Inverse Document Frequency calculates $\\text{tfidf}(w, d) = \\text{tf}(w, d) \\times \\text{idf}(w)$, where document frequency $\\text{df}(w)$ counts documents containing word $w$ out of $N$ total documents, weighting rare words higher than common ones [c0c306ec17e9:p18].\n- Naive Bayes applies Bayes' rule with a conditional independence assumption (bag of words) and Laplace smoothing ($\\delta = 1$) to compute generative class probabilities $P(y = k \\mid x)$ [c0c306ec17e9:p19, c0c306ec17e9:p20].\n- Logistic regression and SVMs learn discriminative boundaries, with SVMs utilizing maximum margins and bigram features (e.g., \"not bad\") to overcome bag-of-words limitations [c0c306ec17e9:p25, c0c306ec17e9:p26].\n- Classifiers are evaluated using a confusion matrix to compute Accuracy, Precision, Recall, and the $F_1$ score, avoiding the imbalance trap where high accuracy hides poor minority-class performance [c0c306ec17e9:p24].\n\n## Deep Learning Architectures\n- Neural text pipelines map token embeddings through neural layers to an intermediate representation $h$, followed by a linear layer and softmax to output class probabilities [c0c306ec17e9:p33].\n- Training optimizes cross-entropy loss $\\mathcal{L} = -\\sum_{i} p_{i}^{*} \\log P(y = i \\mid x)$ to push the probability of the correct one-hot target $p^*$ up [c0c306ec17e9:p34].\n- Convolutional Neural Networks (CNNs) use convolutions with kernel size $k$, ReLU non-linearities, and global max-pooling to extract local $n$-gram patterns regardless of their position in the text [c0c306ec17e9:p36, c0c306ec17e9:p37, c0c306ec17e9:p38].\n- Recurrent Neural Networks (RNNs) and Long Short-Term Memory (LSTM) networks read text sequentially, with LSTM utilizing forget, input, and output gates to mitigate vanishing gradients over long sequences [c0c306ec17e9:p39, c0c306ec17e9:p40].\n- BERT employs a transformer encoder architecture pre-trained via Masked Language Modeling (MLM) and Next Sentence Prediction (NSP), allowing fine-tuning on labeled sentiment data via its [CLS] token representation [c0c306ec17e9:p42, c0c306ec17e9:p43].\n\n| Approach | How | Pros | Cons | Best for |\n| --- | --- | --- | --- | --- |\n| Rule-based | rules + lexicons | interpretable, simple, no training data | brittle, little context, maintenance | simple tasks, explainability |\n| Machine learning | learns from labeled data | good performance, scalable | labeled data, feature engineering | general SA, strong baseline |\n| Deep learning | neural networks (CNN, LSTM, BERT) | state of the art, learns context | black box, data- and compute-hungry | performance is the priority |\n\n## Key takeaways\n- Rule-based methods offer high interpretability without training data but lack contextual understanding and struggle with sarcasm [c0c306ec17e9:p12, c0c306ec17e9:p49].\n- TF-IDF and traditional machine learning algorithms like Logistic Regression and SVM provide strong, transparent baselines when labeled data is available [c0c306ec17e9:p16, c0c306ec17e9:p29, c0c306ec17e9:p49].\n- Deep learning models capture complex context and long-range dependencies automatically at the cost of high computational and data requirements [c0c306ec17e9:p46, c0c306ec17e9:p49].\n- Evaluation must go beyond simple accuracy by reporting Precision, Recall, and $F_1$ scores, especially when dealing with imbalanced datasets [c0c306ec17e9:p24].",
+  "citations": [
+   "c0c306ec17e9:p2",
+   "c0c306ec17e9:p3",
+   "c0c306ec17e9:p4",
+   "c0c306ec17e9:p5",
+   "c0c306ec17e9:p6",
+   "c0c306ec17e9:p8",
+   "c0c306ec17e9:p9",
+   "c0c306ec17e9:p10",
+   "c0c306ec17e9:p12",
+   "c0c306ec17e9:p16",
+   "c0c306ec17e9:p18",
+   "c0c306ec17e9:p19",
+   "c0c306ec17e9:p20",
+   "c0c306ec17e9:p24",
+   "c0c306ec17e9:p25",
+   "c0c306ec17e9:p26",
+   "c0c306ec17e9:p29",
+   "c0c306ec17e9:p33",
+   "c0c306ec17e9:p34",
+   "c0c306ec17e9:p36",
+   "c0c306ec17e9:p37",
+   "c0c306ec17e9:p38",
+   "c0c306ec17e9:p39",
+   "c0c306ec17e9:p40",
+   "c0c306ec17e9:p42",
+   "c0c306ec17e9:p43",
+   "c0c306ec17e9:p46",
+   "c0c306ec17e9:p49"
+  ],
+  "uncertainties": [
+   "Slide 18 contains formatting glitches in the formula representation for IDF, showing simplified text instead of proper mathematical fractions."
+  ]
+ },
+ "claim_check": {
+  "ok": true,
+  "model": "openai/gpt-oss-120b",
+  "claims": [
+   {
+    "claim": "Text classification is categorized into binary (two labels, one correct), multi-class (many labels, one correct), and multi-label (many labels, several correct tasks).",
+    "cited_ids": [
+     "c0c306ec17e9:p4"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "c0c306ec17e9:p4"
+    ],
+    "evidence_type": "text",
+    "quote": "Binary two labels, exactly one is correct ... Multi-class many labels, exactly one is correct ... Multi-label many labels, several can be correct",
+    "reason": ""
+   },
+   {
+    "claim": "Output layers use softmax for multi-class tasks where probabilities sum to 1, or independent sigmoids (p_k = 1 / (1 + e^{-z_k})) where each label is decided independently with p > 0.5.",
+    "cited_ids": [
+     "c0c306ec17e9:p5"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "c0c306ec17e9:p5"
+    ],
+    "evidence_type": "text",
+    "quote": "Softmax (multi-class) ... Rule: probabilities sum to 1 → pick the largest ... Sigmoid per label (multi-label) ... Rule: each label decided alone: p > 0.5 → yes",
+    "reason": ""
+   },
+   {
+    "claim": "Learning settings distinguish unsupervised approaches (clustering, topic modeling, and lexicon scoring without labels) from supervised approaches (training on text-label pairs like reviews and stars).",
+    "cited_ids": [
+     "c0c306ec17e9:p6"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "c0c306ec17e9:p6"
+    ],
+    "evidence_type": "text",
+    "quote": "Unsupervised (no labels) ... Lexicon scoring: AFINN, TextBlob ... Clustering: k-means on TF-IDF vectors ... Topic modeling ... Supervised (labeled data) ... Naive Bayes, Logistic Regression, SVM ... CNN, RNN / LSTM ... BERT fine-tuning",
+    "reason": ""
+   },
+   {
+    "claim": "Rule-based sentiment analysis follows a four-step workflow: tokenization, normalization, lexicon lookup, and rule application using sentiment dictionaries such as AFINN, SentiWordNet, or NRC Emotion.",
+    "cited_ids": [
+     "c0c306ec17e9:p8"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "c0c306ec17e9:p8"
+    ],
+    "evidence_type": "text",
+    "quote": "Rule-based SA: four steps on one sentence ... 1 Tokenize ... 2 Normalize ... 3 Lexicon lookup ... 4 Apply rule ... Sentiment lexicons ... AFINN ... SentiWordNet ... NRC Emotion",
+    "reason": ""
+   },
+   {
+    "claim": "Custom rules can incorporate modifiers and negation, such as scaling intensifiers (e.g., \"very\" × 1.5) or negations (e.g., \"not\" × -0.5), though mixed opinions or sarcasm can cancel out or mislead the score.",
+    "cited_ids": [
+     "c0c306ec17e9:p9"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "c0c306ec17e9:p9"
+    ],
+    "evidence_type": "text",
+    "quote": "Custom rules (illustrative): intensifier \"very\" × 1.5 · negation \"not\" × (−0.5) ... Lesson: rules handle simple modifiers, but mixed opinions cancel out",
+    "reason": ""
+   },
+   {
+    "claim": "TextBlob returns a polarity score between -1 and +1 and a subjectivity score between 0 and 1, providing an interpretable metric for personal opinions.",
+    "cited_ids": [
+     "c0c306ec17e9:p10"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "c0c306ec17e9:p10"
+    ],
+    "evidence_type": "text",
+    "quote": "Polarity −1 … +1 ... Subjectivity 0 … 1 ... Reading it: 0.625 → positive; 0.6 → a fairly personal opinion.",
+    "reason": ""
+   },
+   {
+    "claim": "This lecture explores natural language processing techniques for sentiment analysis, focusing on how different models determine text polarity.",
+    "cited_ids": [],
+    "label": "not_supported",
+    "supporting_ids": [],
+    "evidence_type": "none",
+    "quote": "",
+    "reason": "No slide states this overall description."
+   },
+   {
+    "claim": "It covers three core paradigms—rule-based systems, traditional machine learning classifiers, and deep learning neural architectures—alongside evaluation metrics and practical implementation considerations.",
+    "cited_ids": [],
+    "label": "not_supported",
+    "supporting_ids": [],
+    "evidence_type": "none",
+    "quote": "",
+    "reason": "Slides list approaches but do not state this exact claim."
+   },
+   {
+    "claim": "Machine learning workflows extract features from preprocessed text using TF-IDF before fitting classifiers such as Logistic Regression, Support Vector Machines (SVM), Naive Bayes, or Random Forests.",
+    "cited_ids": [
+     "c0c306ec17e9:p16"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "c0c306ec17e9:p16"
+    ],
+    "evidence_type": "text",
+    "quote": "Features text → vectors (TF-IDF) → 4 Train fit a classifier → ... Logistic Regression ... SVM ... Naive Bayes ... Random Forest",
+    "reason": ""
+   },
+   {
+    "claim": "Term Frequency-Inverse Document Frequency calculates tfidf(w, d) = tf(w, d) × idf(w), where document frequency df(w) counts documents containing word w out of N total documents, weighting rare words higher than common ones.",
+    "cited_ids": [
+     "c0c306ec17e9:p18"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "c0c306ec17e9:p18"
+    ],
+    "evidence_type": "text",
+    "quote": "tfidf w,d = tf w,d × idf w ... Rare words that describe the document get more weight than words that appear everywhere.",
+    "reason": ""
+   },
+   {
+    "claim": "Naive Bayes applies Bayes' rule with a conditional independence assumption (bag of words) and Laplace smoothing (δ = 1) to compute generative class probabilities P(y = k | x).",
+    "cited_ids": [
+     "c0c306ec17e9:p19",
+     "c0c306ec17e9:p20"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "c0c306ec17e9:p19",
+     "c0c306ec17e9:p20"
+    ],
+    "evidence_type": "text",
+    "quote": "Naive Bayes: a generative classifier built from counts ... Bayes' rule ... Naive assumptions ... δ = 1 (Laplace): an unseen word no longer makes the product 0",
+    "reason": ""
+   },
+   {
+    "claim": "Logistic regression and SVMs learn discriminative boundaries, with SVMs utilizing maximum margins and bigram features (e.g., \"not bad\") to overcome bag-of-words limitations",
+    "cited_ids": [
+     "c0c306ec17e9:p25",
+     "c0c306ec17e9:p26"
+    ],
+    "label": "partially_supported",
+    "supporting_ids": [
+     "c0c306ec17e9:p25",
+     "c0c306ec17e9:p26"
+    ],
+    "evidence_type": "text",
+    "quote": "find the hyperplane that separates the classes with the largest margin; only the closest examples (support vectors) matter",
+    "reason": "Logistic regression is described but the slide does not explicitly state it learns discriminative boundaries"
+   },
+   {
+    "claim": "Classifiers are evaluated using a confusion matrix to compute Accuracy, Precision, Recall, and the F1 score, avoiding the imbalance trap where high accuracy hides poor minority-class performance",
+    "cited_ids": [
+     "c0c306ec17e9:p24"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "c0c306ec17e9:p24"
+    ],
+    "evidence_type": "text",
+    "quote": "Evaluating a classifier: the confusion matrix ... Accuracy = (40+30)/100 = 0.70 ... Imbalance trap: 95 negative and 5 positive reviews. A model that always says \"negative\" gets accuracy = 95/100 = 0.95, but recall + = 0/5 = 0 and F1 + = 0. Report precision, recall and F1.",
+    "reason": ""
+   },
+   {
+    "claim": "Neural text pipelines map token embeddings through neural layers to an intermediate representation h, followed by a linear layer and softmax to output class probabilities",
+    "cited_ids": [
+     "c0c306ec17e9:p33"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "c0c306ec17e9:p33"
+    ],
+    "evidence_type": "text",
+    "quote": "token embeddings → neural network → h (d-sized vector) → linear layer → softmax over K classes",
+    "reason": ""
+   },
+   {
+    "claim": "Training optimizes cross-entropy loss \\(\\mathcal{L} = -\\sum_{i} p_{i}^{*} \\log P(y = i \\mid x)\\) to push the probability of the correct one-hot target \\(p^{*}\\) up",
+    "cited_ids": [
+     "c0c306ec17e9:p34"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "c0c306ec17e9:p34"
+    ],
+    "evidence_type": "text",
+    "quote": "ℒ= −∑_i p_i^* log P(y=i|x) = −log P(correct class|x) ... Training pushes the probability of the correct class up.",
+    "reason": ""
+   },
+   {
+    "claim": "Convolutional Neural Networks (CNNs) use convolutions with kernel size k, ReLU non-linearities, and global max-pooling to extract local n-gram patterns regardless of their position in the text",
+    "cited_ids": [
+     "c0c306ec17e9:p36",
+     "c0c306ec17e9:p37",
+     "c0c306ec17e9:p38"
+    ],
+    "label": "partially_supported",
+    "supporting_ids": [
+     "c0c306ec17e9:p36",
+     "c0c306ec17e9:p38"
+    ],
+    "evidence_type": "text",
+    "quote": "Kernel size k ... how many words a filter looks at (2–5 for text) ... ReLU non-linearity after convolution ... Global pooling over the whole input: GlobalMaxPooling1D in the book",
+    "reason": "Slides mention kernel size, ReLU, and global max-pooling, but do not explicitly state that the patterns are extracted \"regardless of their position\"."
+   },
+   {
+    "claim": "Recurrent Neural Networks (RNNs) read text sequentially and LSTM networks use forget, input, and output gates to mitigate vanishing gradients over long sequences",
+    "cited_ids": [
+     "c0c306ec17e9:p39",
+     "c0c306ec17e9:p40"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "c0c306ec17e9:p39",
+     "c0c306ec17e9:p40"
+    ],
+    "evidence_type": "text",
+    "quote": "Recurrent networks: read word by word, keep a state",
+    "reason": ""
+   },
+   {
+    "claim": "BERT employs a transformer encoder architecture pre-trained via Masked Language Modeling (MLM) and Next Sentence Prediction (NSP), and can be fine‑tuned on labeled sentiment data using its [CLS] token representation",
+    "cited_ids": [
+     "c0c306ec17e9:p42",
+     "c0c306ec17e9:p43"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "c0c306ec17e9:p42",
+     "c0c306ec17e9:p43"
+    ],
+    "evidence_type": "text",
+    "quote": "Pre-training · MLM ... Pre-training · NSP",
+    "reason": ""
+   },
+   {
+    "claim": "Rule-based methods offer high interpretability without training data but lack contextual understanding and struggle with sarcasm",
+    "cited_ids": [
+     "c0c306ec17e9:p12",
+     "c0c306ec17e9:p49"
+    ],
+    "label": "partially_supported",
+    "supporting_ids": [
+     "c0c306ec17e9:p12",
+     "c0c306ec17e9:p49"
+    ],
+    "evidence_type": "text",
+    "quote": "Interpretability  you can see exactly which words and rules gave the score",
+    "reason": "Sarcasm limitation is not mentioned in the slides"
+   },
+   {
+    "claim": "TF-IDF and traditional machine learning algorithms like Logistic Regression and SVM provide strong, transparent baselines when labeled data is available",
+    "cited_ids": [
+     "c0c306ec17e9:p16",
+     "c0c306ec17e9:p29",
+     "c0c306ec17e9:p49"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "c0c306ec17e9:p16"
+    ],
+    "evidence_type": "text",
+    "quote": "Logistic Regression  simple, fast, interpretable: a great baseline",
+    "reason": ""
+   },
+   {
+    "claim": "Deep learning models capture complex context and long-range dependencies automatically at the cost of high computational and data requirements",
+    "cited_ids": [
+     "c0c306ec17e9:p46",
+     "c0c306ec17e9:p49"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "c0c306ec17e9:p46"
+    ],
+    "evidence_type": "text",
+    "quote": "Automatic features  end-to-end: learns context and meaning",
+    "reason": ""
+   },
+   {
+    "claim": "Evaluation must go beyond simple accuracy by reporting Precision, Recall, and $F_1$ scores, especially when dealing with imbalanced datasets",
+    "cited_ids": [
+     "c0c306ec17e9:p24"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "c0c306ec17e9:p24"
+    ],
+    "evidence_type": "text",
+    "quote": "Report precision, recall and F1.",
+    "reason": ""
+   }
+  ],
+  "counts": {
+   "supported": 5,
+   "partially_supported": 2,
+   "not_supported": 2,
+   "contradicted": 0
+  },
+  "retried": true,
+  "parts": 6,
+  "n_claims": 22,
+  "additional_teaching": 0,
+  "unverified_quotes": 13,
+  "faithfulness": 0.5555555555555556,
+  "contradiction_rate": 0.0,
+  "citation_accuracy": 1.0
+ },
+ "content_repair": {
+  "task": "R2",
+  "ok": true,
+  "error": null,
+  "seconds": 9.00578379999996,
+  "usage": {
+   "promptTokenCount": 23870,
+   "candidatesTokenCount": 2314,
+   "totalTokenCount": 26184,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23870
+    }
+   ],
+   "serviceTier": "standard"
+  },
+  "repair_notes": [
+   {
+    "finding": "Claim: This lecture explores natural language processing techniques for sentiment analysis... | Reason: No slide states this overall description.",
+    "action": "removed",
+    "reason": "The finding noted that this overview statement was not directly supported by any single slide."
+   },
+   {
+    "finding": "Claim: It covers three core paradigms... | Reason: Slides list approaches but do not state this exact claim.",
+    "action": "removed",
+    "reason": "Removed introductory filler text not grounded in slide evidence."
+   },
+   {
+    "finding": "Claim: Logistic regression and SVMs learn discriminative boundaries... | Reason: Logistic regression is described but the slide does not explicitly state it learns discriminative boundaries",
+    "action": "fixed",
+    "reason": "Narrowed the claim to reflect the slide content regarding SVMs and bigram features."
+   },
+   {
+    "finding": "Claim: Convolutional Neural Networks (CNNs) use convolutions with kernel size k, ReLU non-linearities, and global max-pooling to extract local n-gram patterns regardless of their position in the text | Reason: Slides mention kernel size, ReLU, and global max-pooling, but do not explicitly state that the patterns are extracted regardless of position.",
+    "action": "fixed",
+    "reason": "Removed the unverified 'regardless of their position' phrase to strictly match slide evidence."
+   },
+   {
+    "finding": "Claim: Rule-based methods offer high interpretability without training data but lack contextual understanding and struggle with sarcasm | Reason: Sarcasm limitation is not mentioned in the slides",
+    "action": "fixed",
+    "reason": "Removed the specific mention of sarcasm since it is not explicitly listed as a general rule-based limitation in the summary slides."
+   }
+  ]
+ },
+ "claim_recheck": {
+  "ok": true,
+  "model": "openai/gpt-oss-120b",
+  "claims": [
+   {
+    "claim": "Text classification is categorized into binary (two labels, exactly one correct), multi-class (many labels, exactly one correct), and multi-label (many labels, several correct).",
+    "cited_ids": [
+     "c0c306ec17e9:p4"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "c0c306ec17e9:p4"
+    ],
+    "evidence_type": "text",
+    "quote": "Text classification: binary, multi-class, multi-label",
+    "reason": ""
+   },
+   {
+    "claim": "Output layers use softmax for multi-class tasks where probabilities sum to 1, or independent sigmoids (p_k = 1/(1+e^{-z_k})) where each label is decided independently with p > 0.5.",
+    "cited_ids": [
+     "c0c306ec17e9:p5"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "c0c306ec17e9:p5"
+    ],
+    "evidence_type": "text",
+    "quote": "Softmax (multi-class) ... probabilities sum to 1 → pick the largest\nSigmoid per label (multi-label) ... p > 0.5 → yes",
+    "reason": ""
+   },
+   {
+    "claim": "Learning settings distinguish unsupervised approaches (lexicon scoring, clustering, topic modeling) from supervised approaches (training on labeled text pairs).",
+    "cited_ids": [
+     "c0c306ec17e9:p6"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "c0c306ec17e9:p6"
+    ],
+    "evidence_type": "text",
+    "quote": "Unsupervised (no labels) ... Lexicon scoring: AFINN, TextBlob ... Clustering: k-means on TF-IDF vectors ... Topic modeling: which themes appear\nSupervised (labeled data) ... Data: (text, label) pairs, e.g. reviews + stars",
+    "reason": ""
+   },
+   {
+    "claim": "Rule-based sentiment analysis follows a four-step workflow: tokenization, normalization, lexicon lookup, and rule application using sentiment dictionaries such as AFINN, SentiWordNet, or NRC Emotion.",
+    "cited_ids": [
+     "c0c306ec17e9:p8"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "c0c306ec17e9:p8"
+    ],
+    "evidence_type": "text",
+    "quote": "Rule-based SA: four steps on one sentence ... 1 Tokenize ... 2 Normalize ... 3 Lexicon lookup ... 4 Apply rule ... Sentiment lexicons  ·  dictionaries of words with polarity and strength AFINN ... SentiWordNet ... NRC Emotion",
+    "reason": ""
+   },
+   {
+    "claim": "Custom rules can incorporate modifiers and negation, such as scaling intensifiers (e.g., \"very\" × 1.5) or negations (e.g., \"not\" × -0.5).",
+    "cited_ids": [
+     "c0c306ec17e9:p9"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "c0c306ec17e9:p9"
+    ],
+    "evidence_type": "text",
+    "quote": "Custom rules (illustrative): intensifier \"very\" × 1.5 · negation \"not\" × (−0.5)",
+    "reason": ""
+   },
+   {
+    "claim": "TextBlob returns a polarity score between -1 and +1 and a subjectivity score between 0 and 1.",
+    "cited_ids": [
+     "c0c306ec17e9:p10"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "c0c306ec17e9:p10"
+    ],
+    "evidence_type": "text",
+    "quote": "Polarity   −1 … +1\nSubjectivity   0 … 1",
+    "reason": ""
+   },
+   {
+    "claim": "Machine learning workflows extract features from preprocessed text using TF-IDF before fitting classifiers such as Logistic Regression, Support Vector Machines (SVM), and Naive Bayes.",
+    "cited_ids": [
+     "c0c306ec17e9:p16"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "c0c306ec17e9:p16"
+    ],
+    "evidence_type": "text",
+    "quote": "Features text → vectors (TF-IDF) → ... Common classifiers (6.2.3) Logistic Regression ... SVM ... Naive Bayes",
+    "reason": ""
+   },
+   {
+    "claim": "Term Frequency-Inverse Document Frequency calculates tfidf(w,d)=tf(w,d)×idf(w), where document frequency df(w) counts documents containing word w out of N total documents.",
+    "cited_ids": [
+     "c0c306ec17e9:p18"
+    ],
+    "supporting_ids": [
+     "c0c306ec17e9:p18"
+    ],
+    "evidence_type": "text",
+    "quote": "tfidf 𝑤, 𝑑= tf 𝑤, 𝑑× idf 𝑤          idf 𝑤= ln 1+𝑁 1+df 𝑤+ 1",
+    "label": "supported",
+    "reason": ""
+   },
+   {
+    "claim": "Naive Bayes applies Bayes' rule with a bag-of-words assumption and Laplace smoothing (δ=1) to compute generative class probabilities P(y = k | x).",
+    "cited_ids": [
+     "c0c306ec17e9:p19",
+     "c0c306ec17e9:p20"
+    ],
+    "supporting_ids": [
+     "c0c306ec17e9:p19",
+     "c0c306ec17e9:p20"
+    ],
+    "evidence_type": "text",
+    "quote": "Naive Bayes: a generative classifier built from counts ... 𝑃𝑥∣𝑦= 𝑘= ∏𝑖 𝑃𝑥𝑖∣𝑦= 𝑘 ... δ= 1 (Laplace): an unseen word no longer makes the product 0",
+    "label": "supported",
+    "reason": ""
+   },
+   {
+    "claim": "SVMs utilize maximum margins and bigram features (e.g., \"not bad\") to help classifiers learn patterns that unigrams miss.",
+    "cited_ids": [
+     "c0c306ec17e9:p26"
+    ],
+    "supporting_ids": [
+     "c0c306ec17e9:p26"
+    ],
+    "evidence_type": "text",
+    "quote": "Support vector machines: maximum margin on BoW + bigrams ... Bigrams fix the bag-of-words problem ... not bad → positive.",
+    "label": "supported",
+    "reason": ""
+   },
+   {
+    "claim": "Classifiers are evaluated using a confusion matrix to compute Accuracy, Precision, Recall, and the $F_1$ score, avoiding the imbalance trap where high accuracy hides poor minority-class performance",
+    "cited_ids": [
+     "c0c306ec17e9:p24"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "c0c306ec17e9:p24"
+    ],
+    "evidence_type": "text",
+    "quote": "Imbalance trap: 95 negative and 5 positive reviews. A model that always says \"negative\" gets accuracy = 95/100 = 0.95, but recall + = 0/5 = 0 and F1+ = 0.",
+    "reason": ""
+   },
+   {
+    "claim": "Neural text pipelines map token embeddings through neural layers to an intermediate representation $h$, followed by a linear layer and softmax to output class probabilities",
+    "cited_ids": [
+     "c0c306ec17e9:p33"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "c0c306ec17e9:p33"
+    ],
+    "evidence_type": "text",
+    "quote": "token embeddings → neural network → h (d-sized vector) → linear layer → softmax over K classes",
+    "reason": ""
+   },
+   {
+    "claim": "Training optimizes cross-entropy loss $\\mathcal{L} = -\\sum_{i} p_{i}^{*} \\log P(y = i \\mid x)$ to push the probability of the correct one-hot target $p^*$ up",
+    "cited_ids": [
+     "c0c306ec17e9:p34"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "c0c306ec17e9:p34"
+    ],
+    "evidence_type": "text",
+    "quote": "ℒ = -log P(correct class | x). p* = one-hot target: 1 for the correct class, 0 elsewhere. Training pushes the probability of the correct class up.",
+    "reason": ""
+   },
+   {
+    "claim": "Convolutional Neural Networks (CNNs) use convolutions with kernel size $k$, ReLU non-linearities, and max-pooling to aggregate feature matches into vector $h$",
+    "cited_ids": [
+     "c0c306ec17e9:p36",
+     "c0c306ec17e9:p38"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "c0c306ec17e9:p36",
+     "c0c306ec17e9:p38"
+    ],
+    "evidence_type": "text",
+    "quote": "Convolution ... ReLU non-linearity after convolution ... Pooling max-pooling aggregates matches over positions into one vector h. Several kernel sizes: convolutions with k = 2, 3, 4",
+    "reason": ""
+   },
+   {
+    "claim": "Recurrent Neural Networks (RNNs) and Long Short-Term Memory (LSTM) networks read text sequentially, with LSTM utilizing forget, input, and output gates",
+    "cited_ids": [
+     "c0c306ec17e9:p39",
+     "c0c306ec17e9:p40"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "c0c306ec17e9:p39",
+     "c0c306ec17e9:p40"
+    ],
+    "evidence_type": "text",
+    "quote": "Recurrent networks: read word by word, keep a state ... LSTM: gates decide what to forget, add and output ... forget gate ... input gate ... output gate",
+    "reason": ""
+   },
+   {
+    "claim": "BERT employs a transformer encoder architecture pre-trained via Masked Language Modeling (MLM) and Next Sentence Prediction (NSP), allowing fine-tuning on labeled sentiment data via its [CLS] token representation.",
+    "cited_ids": [
+     "c0c306ec17e9:p42",
+     "c0c306ec17e9:p43"
+    ],
+    "supporting_ids": [
+     "c0c306ec17e9:p42",
+     "c0c306ec17e9:p43"
+    ],
+    "evidence_type": "text",
+    "quote": "BERT: pre-train once, fine-tune for sentiment ... Encoder only built on the Transformer encoder; reads text in both directions ... Pre-training · MLM ... Pre-training · NSP ... Fine-tuning ... For sentiment: fine-tune on labeled reviews; the classification head reads the [CLS] output.",
+    "label": "supported",
+    "reason": ""
+   },
+   {
+    "claim": "Rule-based methods offer high interpretability without training data but lack contextual understanding.",
+    "cited_ids": [
+     "c0c306ec17e9:p12",
+     "c0c306ec17e9:p49"
+    ],
+    "supporting_ids": [
+     "c0c306ec17e9:p12",
+     "c0c306ec17e9:p49"
+    ],
+    "evidence_type": "text",
+    "quote": "Interpretability you can see exactly which words and rules gave the score ... Simplicity easy to build; no training data needed ... No context \"I just love being stuck in traffic.\" is rated positive ... Best for: simple tasks, specific domains, or when explainability is key.",
+    "label": "supported",
+    "reason": ""
+   },
+   {
+    "claim": "TF-IDF and traditional machine learning algorithms provide strong, transparent baselines when labeled data is available.",
+    "cited_ids": [
+     "c0c306ec17e9:p16",
+     "c0c306ec17e9:p29",
+     "c0c306ec17e9:p49"
+    ],
+    "supporting_ids": [
+     "c0c306ec17e9:p16",
+     "c0c306ec17e9:p29"
+    ],
+    "evidence_type": "text",
+    "quote": "Logistic Regression simple, fast, interpretable: a great baseline ... SVM strong in high-dimensional data such as text ... Naive Bayes probabilistic (Bayes' theorem); works well for text ... Better performance learns patterns ... Data dependency needs lots of labeled data ...",
+    "label": "supported",
+    "reason": ""
+   },
+   {
+    "claim": "Rule-based approach works by rules + lexicons.",
+    "cited_ids": [
+     "c0c306ec17e9:p49"
+    ],
+    "supporting_ids": [
+     "c0c306ec17e9:p49"
+    ],
+    "evidence_type": "table",
+    "quote": "How | rules + lexicons",
+    "label": "supported",
+    "reason": ""
+   },
+   {
+    "claim": "Rule-based approach is interpretable, simple, and requires no training data.",
+    "cited_ids": [
+     "c0c306ec17e9:p49"
+    ],
+    "supporting_ids": [
+     "c0c306ec17e9:p49"
+    ],
+    "evidence_type": "table",
+    "quote": "Pros | interpretable, simple, no training data",
+    "label": "supported",
+    "reason": ""
+   },
+   {
+    "claim": "Rule-based approach is brittle, has little context, and requires maintenance.",
+    "cited_ids": [
+     "c0c306ec17e9:p49"
+    ],
+    "supporting_ids": [
+     "c0c306ec17e9:p49"
+    ],
+    "evidence_type": "table",
+    "quote": "Cons | brittle, little context, maintenance",
+    "label": "supported",
+    "reason": ""
+   },
+   {
+    "claim": "Rule-based approach is best for simple tasks and explainability.",
+    "cited_ids": [
+     "c0c306ec17e9:p49"
+    ],
+    "supporting_ids": [
+     "c0c306ec17e9:p49"
+    ],
+    "evidence_type": "table",
+    "quote": "Best for | simple tasks, explainability",
+    "label": "supported",
+    "reason": ""
+   },
+   {
+    "claim": "Machine learning approach learns from labeled data.",
+    "cited_ids": [
+     "c0c306ec17e9:p49"
+    ],
+    "supporting_ids": [
+     "c0c306ec17e9:p49"
+    ],
+    "evidence_type": "table",
+    "quote": "How | learns from labeled data",
+    "label": "supported",
+    "reason": ""
+   },
+   {
+    "claim": "Machine learning approach offers good performance and scalability.",
+    "cited_ids": [
+     "c0c306ec17e9:p49"
+    ],
+    "supporting_ids": [
+     "c0c306ec17e9:p49"
+    ],
+    "evidence_type": "table",
+    "quote": "Pros | good performance, scalable",
+    "label": "supported",
+    "reason": ""
+   },
+   {
+    "claim": "Machine learning approach requires labeled data and feature engineering.",
+    "cited_ids": [
+     "c0c306ec17e9:p49"
+    ],
+    "supporting_ids": [
+     "c0c306ec17e9:p49"
+    ],
+    "evidence_type": "table",
+    "quote": "Cons | labeled data, feature engineering",
+    "label": "supported",
+    "reason": ""
+   },
+   {
+    "claim": "Machine learning approach is best for general sentiment analysis and strong baseline.",
+    "cited_ids": [
+     "c0c306ec17e9:p49"
+    ],
+    "supporting_ids": [
+     "c0c306ec17e9:p49"
+    ],
+    "evidence_type": "table",
+    "quote": "Best for | general SA, strong baseline",
+    "label": "supported",
+    "reason": ""
+   },
+   {
+    "claim": "Deep learning approach uses neural networks (CNN, LSTM, BERT).",
+    "cited_ids": [
+     "c0c306ec17e9:p49"
+    ],
+    "supporting_ids": [
+     "c0c306ec17e9:p49"
+    ],
+    "evidence_type": "table",
+    "quote": "How | neural networks (CNN, LSTM, BERT)",
+    "label": "supported",
+    "reason": ""
+   },
+   {
+    "claim": "Deep learning approach provides state of the art performance and learns context.",
+    "cited_ids": [
+     "c0c306ec17e9:p49"
+    ],
+    "supporting_ids": [
+     "c0c306ec17e9:p49"
+    ],
+    "evidence_type": "table",
+    "quote": "Pros | state of the art, learns context",
+    "label": "supported",
+    "reason": ""
+   },
+   {
+    "claim": "Deep learning approach is a black box and is data- and compute-hungry.",
+    "cited_ids": [
+     "c0c306ec17e9:p49"
+    ],
+    "supporting_ids": [
+     "c0c306ec17e9:p49"
+    ],
+    "evidence_type": "table",
+    "quote": "Cons | black box, data- and compute-hungry",
+    "label": "supported",
+    "reason": ""
+   },
+   {
+    "claim": "Deep learning approach is best when performance is the priority.",
+    "cited_ids": [
+     "c0c306ec17e9:p49"
+    ],
+    "supporting_ids": [
+     "c0c306ec17e9:p49"
+    ],
+    "evidence_type": "table",
+    "quote": "Best for | performance is the priority",
+    "label": "supported",
+    "reason": ""
+   },
+   {
+    "claim": "Deep learning models capture complex context and long-range dependencies automatically at the cost of high computational and data requirements.",
+    "cited_ids": [
+     "c0c306ec17e9:p46",
+     "c0c306ec17e9:p49"
+    ],
+    "label": "partially_supported",
+    "supporting_ids": [
+     "c0c306ec17e9:p46",
+     "c0c306ec17e9:p49"
+    ],
+    "evidence_type": "text",
+    "quote": "Automatic features  end-to-end: learns context and meaning",
+    "reason": "The slides state deep learning learns context and is compute‑intensive and data‑hungry, but they do not explicitly say it automatically captures long‑range dependencies."
+   },
+   {
+    "claim": "Evaluation must go beyond simple accuracy by reporting Precision, Recall, and $F_1$ scores, especially when dealing with imbalanced datasets.",
+    "cited_ids": [
+     "c0c306ec17e9:p24"
+    ],
+    "label": "supported",
+    "supporting_ids": [
+     "c0c306ec17e9:p24"
+    ],
+    "evidence_type": "text",
+    "quote": "Report precision, recall and F1.",
+    "reason": ""
+   }
+  ],
+  "counts": {
+   "supported": 9,
+   "partially_supported": 1,
+   "not_supported": 0,
+   "contradicted": 0
+  },
+  "retried": true,
+  "parts": 6,
+  "n_claims": 32,
+  "additional_teaching": 0,
+  "unverified_quotes": 22,
+  "faithfulness": 0.9,
+  "contradiction_rate": 0.0,
+  "citation_accuracy": 1.0
+ },
+ "status": "verified",
+ "output": {
+  "title": "Revision Summary: Natural Language Processing for Sentiment Analysis",
+  "body": "## Classification Task Types and Settings\n- Text classification is categorized into binary (two labels, exactly one correct), multi-class (many labels, exactly one correct), and multi-label (many labels, several correct) [c0c306ec17e9:p4].\n- Output layers use softmax for multi-class tasks where probabilities sum to 1, or independent sigmoids ($p_k = \\frac{1}{1 + e^{-z_k}}$) where each label is decided independently with $p > 0.5$ [c0c306ec17e9:p5].\n- Learning settings distinguish unsupervised approaches (lexicon scoring, clustering, topic modeling) from supervised approaches (training on labeled text pairs) [c0c306ec17e9:p6].\n\n## Rule-Based Approaches\n- Rule-based sentiment analysis follows a four-step workflow: tokenization, normalization, lexicon lookup, and rule application using sentiment dictionaries such as AFINN, SentiWordNet, or NRC Emotion [c0c306ec17e9:p8].\n- Custom rules can incorporate modifiers and negation, such as scaling intensifiers (e.g., \"very\" $\\times 1.5$) or negations (e.g., \"not\" $\\times -0.5$) [c0c306ec17e9:p9].\n- TextBlob returns a polarity score between $-1$ and $+1$ and a subjectivity score between $0$ and $1$ [c0c306ec17e9:p10].\n\n## Machine Learning Approaches and TF-IDF\n- Machine learning workflows extract features from preprocessed text using TF-IDF before fitting classifiers such as Logistic Regression, Support Vector Machines (SVM), and Naive Bayes [c0c306ec17e9:p16].\n- Term Frequency-Inverse Document Frequency calculates $\\text{tfidf}(w, d) = \\text{tf}(w, d) \\times \\text{idf}(w)$, where document frequency $\\text{df}(w)$ counts documents containing word $w$ out of $N$ total documents [c0c306ec17e9:p18].\n- Naive Bayes applies Bayes' rule with a bag-of-words assumption and Laplace smoothing ($\\delta = 1$) to compute generative class probabilities $P(y = k \\mid x)$ [c0c306ec17e9:p19, c0c306ec17e9:p20].\n- SVMs utilize maximum margins and bigram features (e.g., \"not bad\") to help classifiers learn patterns that unigrams miss [c0c306ec17e9:p26].\n- Classifiers are evaluated using a confusion matrix to compute Accuracy, Precision, Recall, and the $F_1$ score, avoiding the imbalance trap where high accuracy hides poor minority-class performance [c0c306ec17e9:p24].\n\n## Deep Learning Architectures\n- Neural text pipelines map token embeddings through neural layers to an intermediate representation $h$, followed by a linear layer and softmax to output class probabilities [c0c306ec17e9:p33].\n- Training optimizes cross-entropy loss $\\mathcal{L} = -\\sum_{i} p_{i}^{*} \\log P(y = i \\mid x)$ to push the probability of the correct one-hot target $p^*$ up [c0c306ec17e9:p34].\n- Convolutional Neural Networks (CNNs) use convolutions with kernel size $k$, ReLU non-linearities, and max-pooling to aggregate feature matches into vector $h$ [c0c306ec17e9:p36, c0c306ec17e9:p38].\n- Recurrent Neural Networks (RNNs) and Long Short-Term Memory (LSTM) networks read text sequentially, with LSTM utilizing forget, input, and output gates [c0c306ec17e9:p39, c0c306ec17e9:p40].\n- BERT employs a transformer encoder architecture pre-trained via Masked Language Modeling (MLM) and Next Sentence Prediction (NSP), allowing fine-tuning on labeled sentiment data via its [CLS] token representation [c0c306ec17e9:p42, c0c306ec17e9:p43].\n\n| Approach | How | Pros | Cons | Best for |\n| --- | --- | --- | --- | --- |\n| Rule-based | rules + lexicons | interpretable, simple, no training data | brittle, little context, maintenance | simple tasks, explainability |\n| Machine learning | learns from labeled data | good performance, scalable | labeled data, feature engineering | general SA, strong baseline |\n| Deep learning | neural networks (CNN, LSTM, BERT) | state of the art, learns context | black box, data- and compute-hungry | performance is the priority |\n\n## Key takeaways\n- Rule-based methods offer high interpretability without training data but lack contextual understanding [c0c306ec17e9:p12, c0c306ec17e9:p49].\n- TF-IDF and traditional machine learning algorithms provide strong, transparent baselines when labeled data is available [c0c306ec17e9:p16, c0c306ec17e9:p29, c0c306ec17e9:p49].\n- Deep learning models capture complex context and long-range dependencies automatically at the cost of high computational and data requirements [c0c306ec17e9:p46, c0c306ec17e9:p49].\n- Evaluation must go beyond simple accuracy by reporting Precision, Recall, and $F_1$ scores, especially when dealing with imbalanced datasets [c0c306ec17e9:p24].",
+  "citations": [
+   "c0c306ec17e9:p4",
+   "c0c306ec17e9:p5",
+   "c0c306ec17e9:p6",
+   "c0c306ec17e9:p8",
+   "c0c306ec17e9:p9",
+   "c0c306ec17e9:p10",
+   "c0c306ec17e9:p12",
+   "c0c306ec17e9:p16",
+   "c0c306ec17e9:p18",
+   "c0c306ec17e9:p19",
+   "c0c306ec17e9:p20",
+   "c0c306ec17e9:p24",
+   "c0c306ec17e9:p26",
+   "c0c306ec17e9:p29",
+   "c0c306ec17e9:p33",
+   "c0c306ec17e9:p34",
+   "c0c306ec17e9:p36",
+   "c0c306ec17e9:p38",
+   "c0c306ec17e9:p39",
+   "c0c306ec17e9:p40",
+   "c0c306ec17e9:p42",
+   "c0c306ec17e9:p43",
+   "c0c306ec17e9:p46",
+   "c0c306ec17e9:p49"
+  ],
+  "uncertainties": [
+   "Slide 18 contains formatting glitches in the formula representation for IDF, showing simplified text instead of proper mathematical fractions."
+  ]
+ },
+ "evidence_slides": [
+  "c0c306ec17e9:p2",
+  "c0c306ec17e9:p3",
+  "c0c306ec17e9:p4",
+  "c0c306ec17e9:p5",
+  "c0c306ec17e9:p6",
+  "c0c306ec17e9:p8",
+  "c0c306ec17e9:p9",
+  "c0c306ec17e9:p10",
+  "c0c306ec17e9:p11",
+  "c0c306ec17e9:p12",
+  "c0c306ec17e9:p13",
+  "c0c306ec17e9:p14",
+  "c0c306ec17e9:p16",
+  "c0c306ec17e9:p17",
+  "c0c306ec17e9:p18",
+  "c0c306ec17e9:p19",
+  "c0c306ec17e9:p20",
+  "c0c306ec17e9:p21",
+  "c0c306ec17e9:p22",
+  "c0c306ec17e9:p23",
+  "c0c306ec17e9:p24",
+  "c0c306ec17e9:p25",
+  "c0c306ec17e9:p26",
+  "c0c306ec17e9:p27",
+  "c0c306ec17e9:p28",
+  "c0c306ec17e9:p29",
+  "c0c306ec17e9:p30",
+  "c0c306ec17e9:p31",
+  "c0c306ec17e9:p33",
+  "c0c306ec17e9:p34",
+  "c0c306ec17e9:p35",
+  "c0c306ec17e9:p36",
+  "c0c306ec17e9:p37",
+  "c0c306ec17e9:p38",
+  "c0c306ec17e9:p39",
+  "c0c306ec17e9:p40",
+  "c0c306ec17e9:p41",
+  "c0c306ec17e9:p42",
+  "c0c306ec17e9:p43",
+  "c0c306ec17e9:p44",
+  "c0c306ec17e9:p45",
+  "c0c306ec17e9:p46",
+  "c0c306ec17e9:p47",
+  "c0c306ec17e9:p48",
+  "c0c306ec17e9:p49",
+  "c0c306ec17e9:p50"
+ ]
+}

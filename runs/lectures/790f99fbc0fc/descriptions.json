@@ -1,0 +1,32 @@
+{
+ "790f99fbc0fc:p1|09f2c4d4fb9aefeeae4e4814b1baa5270f4c28a0522a07862ea2b1f7dc05b389|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "790f99fbc0fc:p1",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "table",
+    "informative": true
+   }
+  ],
+  "description": "The slide contains lecture notes for Lecture 5 on Solar Photovoltaic Energy. It covers three main sections: Learning Objectives, How a PV Cell Works, and a Comparison of PV Technologies. A table compares monocrystalline silicon, polycrystalline silicon, thin-film (CdTe), and perovskite technologies in terms of efficiency, cost, and notes.",
+  "transcription": "ENR 214 - Renewable Energy Systems - Lecture 5 notes (sample test document)\nPage 1 of 2\nLecture 5: Solar Photovoltaic Energy\nENR 214 Renewable Energy Systems · Instructor: Dr. Karim Haddad · Fall 2026 · Week 5\n1. Learning Objectives\n• Explain how a photovoltaic (PV) cell converts sunlight into electricity.\n• Compare the main PV technologies by efficiency, cost and lifespan.\n• Estimate the daily energy output of a small rooftop system.\n• Identify the main factors that reduce real-world PV performance.\n2. How a PV Cell Works\nA PV cell is made of a semiconductor, usually silicon, with two layers: an n-type layer doped with phosphorus (extra electrons) and a p-type layer doped with boron (extra holes). Where they meet, a p-n junction forms an internal electric field. When a photon with enough energy hits the cell, it frees an electron, creating an electron-hole pair. The electric field pushes electrons toward the n-side and holes toward the p-side, producing a direct current (DC). Because homes and the grid use alternating current (AC), an inverter converts the DC output to AC. A single silicon cell produces about 0.5 to 0.6 volts, so cells are wired in series inside a module (panel) to reach useful voltages.\nThe energy needed to free an electron is called the band gap. For crystalline silicon it is about 1.1 electron-volts (eV). Photons below the band gap pass through without generating current, and the extra energy of high-energy photons is lost as heat. This is why a single-junction cell has a theoretical maximum efficiency, known as the Shockley-Queisser limit, of roughly 33%.\n3. Comparison of PV Technologies\nNote: efficiency ranges are typical classroom values for commercial modules; exact figures vary by manufacturer and year.",
+  "tables": [
+   {
+    "caption": "Comparison of PV Technologies",
+    "markdown": "| Technology | Efficiency | Cost | Notes |\n| :--- | :--- | :--- | :--- |\n| Monocrystalline silicon | 20 - 23% | Medium | Most common rooftop choice; dark color |\n| Polycrystalline silicon | 15 - 18% | Low | Bluish speckled look; losing market share |\n| Thin-film (CdTe) | 17 - 19% | Low | Better in high heat; used in large solar farms |\n| Perovskite (research) | ~26% (lab cells) | Unknown | Promising but stability is still a problem |"
+   }
+  ],
+  "search_terms": [
+   "Solar Photovoltaic Energy",
+   "PV cell",
+   "p-n junction",
+   "Shockley-Queisser limit",
+   "Monocrystalline silicon",
+   "Polycrystalline silicon",
+   "Thin-film",
+   "Perovskite"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ }
+}

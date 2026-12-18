@@ -1,0 +1,1 @@
+invalid type: string "Example ()   Find  𝑦′ if  𝑦coth 3𝑥= 4𝑥+ 𝑦6\n𝑦′ coth 3𝑥+ 𝑦−3 csch2 3𝑥= 4 + 6𝑦5𝑦′\ncoth 3𝑥−6𝑦5 𝑦′ = 4 + 3𝑦csch2 3𝑥\n𝑦′ = 4+3𝑦csch2 3𝑥\ncoth 3𝑥−6𝑦5\n33\nDerivatives of Hyperbolic Functions", expected f64oolean𝑥−𝑦\n4\n+ 𝑒𝑥+𝑦−𝑒𝑥−𝑦+ 𝑒−𝑥+𝑦−𝑒−𝑥−𝑦\n4\n

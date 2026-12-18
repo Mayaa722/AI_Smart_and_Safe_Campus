@@ -1,0 +1,1913 @@
+{
+ "quiz_id": "71865fe70fe4",
+ "feature": "quiz",
+ "version": "A",
+ "model": "gemini-3.5-flash-lite",
+ "topic": null,
+ "requested": 8,
+ "questions": [
+  {
+   "stem": "What is the definition of the hyperbolic cosecant function in terms of exponential functions?",
+   "options": [
+    "$\\frac{e^x - e^{-x}}{2}$",
+    "$\\frac{2}{e^x + e^{-x}}$",
+    "$\\frac{e^x + e^{-x}}{2}$",
+    "$\\frac{2}{e^x - e^{-x}}$"
+   ],
+   "answer_index": 3,
+   "bloom_level": "remember",
+   "difficulty": "easy",
+   "explanation": "The hyperbolic cosecant function is defined as the reciprocal of the hyperbolic sine, $\\text{csch}(x) = \\frac{1}{\\sinh(x)} = \\frac{2}{e^x - e^{-x}}$ [5c422a3cc4fa:p4].",
+   "distractor_rationales": [
+    "This is the definition of the hyperbolic sine function.",
+    "This is the definition of the hyperbolic secant function.",
+    "This is the definition of the hyperbolic cosine function."
+   ],
+   "citations": [
+    "5c422a3cc4fa:p4"
+   ]
+  },
+  {
+   "stem": "Which of the following hyperbolic functions is classified as an even function?",
+   "options": [
+    "Hyperbolic tangent",
+    "Hyperbolic cosine",
+    "Hyperbolic cosecant",
+    "Hyperbolic sine"
+   ],
+   "answer_index": 1,
+   "bloom_level": "understand",
+   "difficulty": "medium",
+   "explanation": "Hyperbolic cosine satisfies $\\text{cosh}(-x) = \\text{cosh}(x)$, making it an even function [5c422a3cc4fa:p7].",
+   "distractor_rationales": [
+    "Hyperbolic tangent is an odd function because $\\tanh(-x) = -\\tanh(x)$ [5c422a3cc4fa:p7].",
+    "Hyperbolic cosecant is a reciprocal of hyperbolic sine and is also an odd function.",
+    "Hyperbolic sine is an odd function because $\\sinh(-x) = -\\sinh(x)$ [5c422a3cc4fa:p8]."
+   ],
+   "citations": [
+    "5c422a3cc4fa:p7",
+    "5c422a3cc4fa:p8"
+   ]
+  },
+  {
+   "stem": "Which of the following expressions is equivalent to $\\cosh(\\ln x)$ for $x > 0$?",
+   "options": [
+    "$\\frac{x^2 + 1}{x}$",
+    "$\\frac{x^2 - 1}{2x}$",
+    "$\\frac{x^2 + 1}{2x}$",
+    "$\\frac{x + 1}{2}$"
+   ],
+   "answer_index": 2,
+   "bloom_level": "apply",
+   "difficulty": "medium",
+   "explanation": "By definition, $\\cosh(\\ln x) = \\frac{e^{\\ln x} + e^{-\\ln x}}{2} = \\frac{x + \\frac{1}{x}}{2} = \\frac{x^2 + 1}{2x}$ [5c422a3cc4fa:p14].",
+   "distractor_rationales": [
+    "This option drops the factor of 2 in the denominator during the final algebraic combination of fractions [5c422a3cc4fa:p14].",
+    "This option incorrectly uses a minus sign in the numerator, resembling the definition of $\\sinh(\\ln x)$ rather than $\\cosh(\\ln x)$ [5c422a3cc4fa:p14].",
+    "This option reflects an algebraic error where the terms inside the logarithm are simply added before division [5c422a3cc4fa:p14]."
+   ],
+   "citations": [
+    "5c422a3cc4fa:p14"
+   ]
+  },
+  {
+   "stem": "What is the derivative of the hyperbolic function $\\tanh(u)$ with respect to $x$?",
+   "options": [
+    "$\\text{sech}^2(u) \\frac{du}{dx}$",
+    "$\\cosh(u) \\frac{du}{dx}$",
+    "$-\\text{csch}^2(u) \\frac{du}{dx}$",
+    "$-\\text{sech}(u)\\tanh(u) \\frac{du}{dx}$"
+   ],
+   "answer_index": 0,
+   "bloom_level": "remember",
+   "difficulty": "easy",
+   "explanation": "According to the rules of differentiation for hyperbolic functions, the derivative of $\\tanh(u)$ is $\\text{sech}^2(u) \\frac{du}{dx}$ [5c422a3cc4fa:p19].",
+   "distractor_rationales": [
+    "This is the derivative formula for $\\sinh(u)$ rather than $\\tanh(u)$.",
+    "This is the derivative formula for $\\coth(u)$, which includes a negative sign.",
+    "This is the derivative formula for $\\text{sech}(u)$ instead of $\\tanh(u)$."
+   ],
+   "citations": [
+    "5c422a3cc4fa:p19"
+   ]
+  },
+  {
+   "stem": "What is the range of the hyperbolic tangent function, $\\tanh(x)$?",
+   "options": [
+    "$(-1, 1)$",
+    "$R$",
+    "$[0, 1]$",
+    "$[1, \\infty)$"
+   ],
+   "answer_index": 0,
+   "bloom_level": "remember",
+   "difficulty": "easy",
+   "explanation": "The range of the hyperbolic tangent function is given as $(-1, 1)$ [5c422a3cc4fa:p26].",
+   "distractor_rationales": [
+    "This is the range of the hyperbolic sine function, $\\sinh(x)$, which spans all real numbers [5c422a3cc4fa:p24].",
+    "This is an incorrect subset that does not capture the negative values reached by $\\tanh(x)$ as $x$ approaches negative infinity [5c422a3cc4fa:p25].",
+    "This interval represents the range of the hyperbolic cosine function, $\\cosh(x)$ [5c422a3cc4fa:p23]."
+   ],
+   "citations": [
+    "5c422a3cc4fa:p26"
+   ]
+  },
+  {
+   "stem": "What is the correct range of the hyperbolic secant function, $\\text{sech}(x)$?",
+   "options": [
+    "$[1, \\infty)$",
+    "$(0, 1]$",
+    "$(-1, 1)$",
+    "$-\\infty < x < \\infty$"
+   ],
+   "answer_index": 1,
+   "bloom_level": "remember",
+   "difficulty": "easy",
+   "explanation": "The hyperbolic secant function is defined as $\\text{sech}(x) = \\frac{1}{\\cosh(x)}$. Since $\\cosh(x) \\ge 1$ for all real numbers, its reciprocal $\\text{sech}(x)$ takes values strictly greater than 0 and up to 1 inclusive, giving a range of $(0, 1]$ [5c422a3cc4fa:p27].",
+   "distractor_rationales": [
+    "This is the range of $\\cosh(x)$, not $\\text{sech}(x)$ [5c422a3cc4fa:p29].",
+    "This is the range of $\\tanh(x)$, not $\\text{sech}(x)$ [5c422a3cc4fa:p29].",
+    "This is the domain of $\\text{sech}(x)$, not its range [5c422a3cc4fa:p27]."
+   ],
+   "citations": [
+    "5c422a3cc4fa:p27"
+   ]
+  }
+ ],
+ "item_status": [
+  "verified",
+  "unchecked",
+  "verified",
+  "unchecked",
+  "unchecked",
+  "unchecked"
+ ],
+ "withheld": [
+  {
+   "question": {
+    "stem": "Which of the following identities correctly relates the hyperbolic cosine and hyperbolic sine functions?",
+    "options": [
+     "$\\sinh^2 x - \\cosh^2 x = 1$",
+     "$\\cosh^2 x - \\sinh^2 x = 1$",
+     "$1 - \\cosh^2 x = \\sinh^2 x$",
+     "$1 + \\sinh^2 x = \\text{sech}^2 x$"
+    ],
+    "answer_index": 1,
+    "bloom_level": "remember",
+    "difficulty": "medium",
+    "explanation": "Slide 9 explicitly states and proves the fundamental hyperbolic identity $\\cosh^2 x - \\sinh^2 x = 1$ using the exponential definitions of the functions [5c422a3cc4fa:p9].",
+    "distractor_rationales": [
+     "This reverses the terms, which would result in $-1$ instead of $1$.",
+     "This is incorrect; the standard hyperbolic identity is $\\cosh^2 x - \\sinh^2 x = 1$, not $1 - \\cosh^2 x = \\sinh^2 x$.",
+     "This incorrectly associates $1 + \\sinh^2 x$ with the secant squared function rather than $\\cosh^2 x$."
+    ],
+    "citations": [
+     "5c422a3cc4fa:p9"
+    ]
+   },
+   "status": "withheld",
+   "checks": {
+    "solves": [
+     {
+      "ok": true,
+      "model": "qwen/qwen3.8-27b",
+      "raw": {
+       "best_option": "B",
+       "defensible_options": [
+        "B"
+       ],
+       "option_judgments": {
+        "A": {
+         "judgment": "incorrect",
+         "reason": "The slide lists $1 - \\tanh^2 x = \\text{sech}^2 x$ and $\\coth^2 x - 1 = \\text{csch}^2 x$, but does not state $1 + \\sinh^2 x = \\text{sech}^2 x$. In fact, standard identities imply $1 + \\sinh^2 x = \\cosh^2 x$."
+        },
+        "B": {
+         "judgment": "correct",
+         "reason": "Slide 9 explicitly states and proves the identity $\\cosh^2 x - \\sinh^2 x = 1$."
+        },
+        "C": {
+         "judgment": "incorrect",
+         "reason": "This is algebraically equivalent to $\\sinh^2 x + \\cosh^2 x = 1$, which contradicts the identity $\\cosh^2 x - \\sinh^2 x = 1$ (unless $\\sinh x = 0$). It is not supported by the slides."
+        },
+        "D": {
+         "judgment": "incorrect",
+         "reason": "This is the negative of the identity in Option B. The slide states $\\cosh^2 x - \\sinh^2 x = 1$, not $\\sinh^2 x - \\cosh^2 x = 1$."
+        }
+       },
+       "quote": "cosh2 𝑥−sinh2 𝑥= 1",
+       "stem_issues": [],
+       "supporting_ids": [
+        "5c422a3cc4fa:p9"
+       ],
+       "verdict": "single_answer"
+      },
+      "verdict": "single_answer",
+      "best_index": 0,
+      "defensible_indices": [
+       0
+      ],
+      "key_confirmed": true
+     },
+     {
+      "ok": true,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "raw": {
+       "option_judgments": {
+        "A": {
+         "judgment": "incorrect",
+         "reason": "The slides state cosh²x − sinh²x = 1, not sinh²x − cosh²x = 1."
+        },
+        "B": {
+         "judgment": "incorrect",
+         "reason": "1 − cosh²x = sinh²x is not equivalent to the slide's identity cosh²x − sinh²x = 1."
+        },
+        "C": {
+         "judgment": "incorrect",
+         "reason": "The slide gives 1 − tanh²x = sech²x, not 1 + sinh²x = sech²x."
+        },
+        "D": {
+         "judgment": "correct",
+         "reason": "Slide 9 explicitly lists and proves cosh²x − sinh²x = 1."
+        }
+       },
+       "defensible_options": [
+        "D"
+       ],
+       "best_option": "D",
+       "verdict": "single_answer",
+       "supporting_ids": [
+        "5c422a3cc4fa:p9"
+       ],
+       "quote": "cosh2 𝑥−sinh2 𝑥= 1",
+       "stem_issues": []
+      },
+      "verdict": "single_answer",
+      "best_index": 0,
+      "defensible_indices": [
+       0
+      ],
+      "key_confirmed": true
+     }
+    ],
+    "review": {
+     "ok": true,
+     "model": "qwen/qwen3.8-27b",
+     "answerable_from_cited": true,
+     "bloom_level_actual": "remember",
+     "bloom_matches": false,
+     "cues": [],
+     "distractor_quality": [
+      {
+       "label": "weak",
+       "option": "B",
+       "reason": "Reversing the terms of a standard identity is a very obvious error; students who know the identity know the sign immediately."
+      },
+      {
+       "label": "plausible",
+       "option": "C",
+       "reason": "Confuses the hyperbolic identity with the trigonometric identity $1 - \\cos^2 x = \\sin^2 x$."
+      },
+      {
+       "label": "plausible",
+       "option": "D",
+       "reason": "Confuses the hyperbolic identity with the trigonometric identity $1 + \\tan^2 x = \\sec^2 x$."
+      }
+     ],
+     "explanation_correct": {
+      "reason": "The explanation accurately reflects the proof shown on slide 9, where the algebraic simplification results in 4/4 = 1.",
+      "value": true
+     },
+     "fixes": [
+      "Change bloom_level to 'remember' or rewrite the stem to require derivation/proof (e.g., 'Show that...') to match 'apply'.",
+      "Option B is a weak distractor; consider replacing it with a more plausible misconception or a different valid identity variant if possible, though it is acceptable."
+     ],
+     "stem_quality": {
+      "label": "clear",
+      "reason": "The question is direct and unambiguous."
+     },
+     "trivial": false,
+     "verdict": "revise"
+    }
+   }
+  },
+  {
+   "question": {
+    "stem": "What is the derivative of the hyperbolic tangent function, $\\tanh x$?",
+    "options": [
+     "$\\text{sech}^2 x$",
+     "$\\cosh x$",
+     "$\\text{csch}^2 x$",
+     "$-\\text{csch}^2 x$"
+    ],
+    "answer_index": 0,
+    "bloom_level": "remember",
+    "difficulty": "easy",
+    "explanation": "Using the quotient rule on $\\tanh x = \\frac{\\sinh x}{\\cosh x}$, the derivative simplifies to $\\frac{1}{\\cosh^2 x}$, which is defined as $\\text{sech}^2 x$ [5c422a3cc4fa:p17].",
+    "distractor_rationales": [
+     "This is the derivative of $\\sinh x$, not $\\tanh x$ [5c422a3cc4fa:p15].",
+     "This is the square of another hyperbolic function; the derivative of $\\coth x$ involves $\\text{csch}^2 x$ [5c422a3cc4fa:p15].",
+     "This is a sign error for the derivative of $\\coth x$ [5c422a3cc4fa:p15]."
+    ],
+    "citations": [
+     "5c422a3cc4fa:p15",
+     "5c422a3cc4fa:p17"
+    ]
+   },
+   "status": "withheld",
+   "checks": {
+    "solves": [
+     {
+      "ok": true,
+      "model": "qwen/qwen3.8-27b",
+      "raw": {
+       "best_option": "B",
+       "defensible_options": [
+        "B"
+       ],
+       "option_judgments": {
+        "A": {
+         "judgment": "incorrect",
+         "reason": "The slides state the derivative of coth x is -csch^2 x, not tanh x."
+        },
+        "B": {
+         "judgment": "correct",
+         "reason": "Slide 15 lists d/dx tanh x = sech^2 x, and Slide 17 proves it."
+        },
+        "C": {
+         "judgment": "incorrect",
+         "reason": "The slides state the derivative of coth x is -csch^2 x, not tanh x."
+        },
+        "D": {
+         "judgment": "incorrect",
+         "reason": "The slides state the derivative is positive sech^2 x, not negative."
+        }
+       },
+       "quote": "d\ntanh\nx\ndx\n=\nsec\nsec\ntanh\nhx\nh x\nx",
+       "stem_issues": [],
+       "supporting_ids": [
+        "5c422a3cc4fa:p15",
+        "5c422a3cc4fa:p17"
+       ],
+       "verdict": "single_answer"
+      },
+      "verdict": "single_answer",
+      "best_index": 0,
+      "defensible_indices": [
+       0
+      ],
+      "key_confirmed": true
+     },
+     {
+      "ok": true,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "raw": {
+       "option_judgments": {
+        "A": {
+         "judgment": "incorrect",
+         "reason": "The slides state the derivative of tanh x is positive sech^2 x, not negative."
+        },
+        "B": {
+         "judgment": "incorrect",
+         "reason": "csch^2 x is not the derivative of tanh x; slide 15 associates csch^2 x (with a minus sign) with coth x."
+        },
+        "C": {
+         "judgment": "incorrect",
+         "reason": "-csch^2 x is the derivative of coth x per slide 15, not tanh x."
+        },
+        "D": {
+         "judgment": "correct",
+         "reason": "Slide 15 lists d/dx tanh x = sech^2 x, and slide 17's proof concludes "
+        }
+       },
+       "defensible_options": [
+        "D"
+       ],
+       "best_option": "D",
+       "verdict": "single_answer",
+       "supporting_ids": [
+        "5c422a3cc4fa:p17",
+        "5c4222a3cc4fa:p15"
+       ],
+       "quote": "Slide 17 proof ends: \"= 1 cosh2 x = sech2 x\" (i.e., 1/cosh^2 x = sech^2 x); slide 15 lists d/dx tanh x = sech^2 x.",
+       "stem_issues": []
+      },
+      "verdict": "single_answer",
+      "best_index": 0,
+      "defensible_indices": [
+       0
+      ],
+      "key_confirmed": true
+     }
+    ],
+    "review": {
+     "ok": true,
+     "model": "qwen/qwen3.8-27b",
+     "answerable_from_cited": true,
+     "bloom_level_actual": "remember",
+     "bloom_matches": true,
+     "cues": [],
+     "distractor_quality": [
+      {
+       "label": "weak",
+       "option": "B",
+       "reason": "A sign error is a common mistake, but the derivative of tanh x is explicitly shown as positive in the proof on slide 17, making this a less robust distractor than a conceptual confusion."
+      },
+      {
+       "label": "plausible",
+       "option": "C",
+       "reason": "Confuses tanh with coth; slide 15 lists d/dx(coth x) = -csch^2 x, so csch^2 is a related but incorrect magnitude."
+      },
+      {
+       "label": "weak",
+       "option": "D",
+       "reason": "Combines the sign of the coth derivative with the magnitude of the tanh derivative; less likely to be chosen by students who recall the specific formula."
+      }
+     ],
+     "explanation_correct": {
+      "reason": "The explanation correctly cites the proof on slide 17 which derives the derivative as sech^2 x.",
+      "value": true
+     },
+     "fixes": [
+      "Replace option B with a more plausible distractor, such as 'cosh x' or 'sinh x', to better test discrimination between the derivatives of different hyperbolic functions listed on slide 15."
+     ],
+     "stem_quality": {
+      "label": "clear",
+      "reason": "The question is direct and unambiguous."
+     },
+     "trivial": false,
+     "verdict": "revise"
+    }
+   }
+  }
+ ],
+ "items": [
+  {
+   "question": {
+    "stem": "What is the definition of the hyperbolic cosecant function in terms of exponential functions?",
+    "options": [
+     "$\\frac{e^x - e^{-x}}{2}$",
+     "$\\frac{2}{e^x + e^{-x}}$",
+     "$\\frac{e^x + e^{-x}}{2}$",
+     "$\\frac{2}{e^x - e^{-x}}$"
+    ],
+    "answer_index": 3,
+    "bloom_level": "remember",
+    "difficulty": "easy",
+    "explanation": "The hyperbolic cosecant function is defined as the reciprocal of the hyperbolic sine, $\\text{csch}(x) = \\frac{1}{\\sinh(x)} = \\frac{2}{e^x - e^{-x}}$ [5c422a3cc4fa:p4].",
+    "distractor_rationales": [
+     "This is the definition of the hyperbolic sine function.",
+     "This is the definition of the hyperbolic secant function.",
+     "This is the definition of the hyperbolic cosine function."
+    ],
+    "citations": [
+     "5c422a3cc4fa:p4"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "5c422a3cc4fa:p3",
+    "5c422a3cc4fa:p4",
+    "5c422a3cc4fa:p5",
+    "5c422a3cc4fa:p6",
+    "5c422a3cc4fa:p7",
+    "5c422a3cc4fa:p8",
+    "5c422a3cc4fa:p9",
+    "5c422a3cc4fa:p10"
+   ],
+   "code_issues": [],
+   "status": "verified",
+   "checks": {
+    "solves": [
+     {
+      "ok": true,
+      "model": "openai/gpt-oss-120b",
+      "raw": {
+       "option_judgments": {
+        "A": {
+         "judgment": "incorrect",
+         "reason": "A gives the formula for hyperbolic secant, not cosecant."
+        },
+        "B": {
+         "judgment": "incorrect",
+         "reason": "B is the formula for hyperbolic cosine."
+        },
+        "C": {
+         "judgment": "incorrect",
+         "reason": "C is the formula for hyperbolic sine."
+        },
+        "D": {
+         "judgment": "correct",
+         "reason": "Slide p4 defines csch(x) = 2/(e^x - e^{-x})."
+        }
+       },
+       "defensible_options": [
+        "D"
+       ],
+       "best_option": "D",
+       "verdict": "single_answer",
+       "supporting_ids": [
+        "5c422a3cc4fa:p4"
+       ],
+       "quote": "Hyperbolic Cosec: ... = \\frac{2}{e^x - e^{-x}}",
+       "stem_issues": []
+      },
+      "verdict": "single_answer",
+      "best_index": 1,
+      "defensible_indices": [
+       1
+      ],
+      "key_confirmed": true
+     },
+     {
+      "ok": true,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "raw": {
+       "option_judgments": {
+        "A": {
+         "judgment": "correct",
+         "reason": "Slide p4 defines hyperbolic cosecant as csch(x) = 1/sinh(x) = 2/(e^x - e^(-x)), x ≠ 0."
+        },
+        "B": {
+         "judgment": "incorrect",
+         "reason": "This is the definition of sinh(x), not csch(x) (slide p3)."
+        },
+        "C": {
+         "judgment": "incorrect",
+         "reason": "This is the definition of sech(x), not csch(x) (slide p4)."
+        },
+        "D": {
+         "judgment": "incorrect",
+         "reason": "This is the definition of cosh(x), not csch(x) (slide p3)."
+        }
+       },
+       "defensible_options": [
+        "A"
+       ],
+       "best_option": "A",
+       "verdict": "single_answer",
+       "supporting_ids": [
+        "5c422a3cc4fa:p4"
+       ],
+       "quote": "Hyperbolic Cosec: csch(x) = 1/sinh(x) = 2/(e^x - e^(-x)), x ≠ 0",
+       "stem_issues": []
+      },
+      "verdict": "single_answer",
+      "best_index": 1,
+      "defensible_indices": [
+       1
+      ],
+      "key_confirmed": true
+     }
+    ],
+    "review": {
+     "ok": true,
+     "model": "openai/gpt-oss-120b",
+     "answerable_from_cited": true,
+     "explanation_correct": {
+      "value": true,
+      "reason": "Slide p4 explicitly defines csch(x) as 2/(e^x - e^{-x}), matching the explanation."
+     },
+     "distractor_quality": [
+      {
+       "option": "A",
+       "label": "plausible",
+       "reason": "Confuses csch with the definition of cosh, a common misconception."
+      },
+      {
+       "option": "C",
+       "label": "plausible",
+       "reason": "Confuses csch with the definition of sinh, another realistic error."
+      },
+      {
+       "option": "D",
+       "label": "plausible",
+       "reason": "Confuses csch with the definition of sech, a plausible mix‑up."
+      }
+     ],
+     "cues": [],
+     "stem_quality": {
+      "label": "clear",
+      "reason": "The question directly asks for the exponential form of csch without ambiguous wording."
+     },
+     "bloom_level_actual": "remember",
+     "bloom_matches": true,
+     "trivial": false,
+     "verdict": "pass",
+     "fixes": []
+    }
+   }
+  },
+  {
+   "question": {
+    "stem": "Which of the following hyperbolic functions is classified as an even function?",
+    "options": [
+     "Hyperbolic tangent",
+     "Hyperbolic cosine",
+     "Hyperbolic cosecant",
+     "Hyperbolic sine"
+    ],
+    "answer_index": 1,
+    "bloom_level": "understand",
+    "difficulty": "medium",
+    "explanation": "Hyperbolic cosine satisfies $\\text{cosh}(-x) = \\text{cosh}(x)$, making it an even function [5c422a3cc4fa:p7].",
+    "distractor_rationales": [
+     "Hyperbolic tangent is an odd function because $\\tanh(-x) = -\\tanh(x)$ [5c422a3cc4fa:p7].",
+     "Hyperbolic cosecant is a reciprocal of hyperbolic sine and is also an odd function.",
+     "Hyperbolic sine is an odd function because $\\sinh(-x) = -\\sinh(x)$ [5c422a3cc4fa:p8]."
+    ],
+    "citations": [
+     "5c422a3cc4fa:p7",
+     "5c422a3cc4fa:p8"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "5c422a3cc4fa:p3",
+    "5c422a3cc4fa:p4",
+    "5c422a3cc4fa:p5",
+    "5c422a3cc4fa:p6",
+    "5c422a3cc4fa:p7",
+    "5c422a3cc4fa:p8",
+    "5c422a3cc4fa:p9",
+    "5c422a3cc4fa:p10"
+   ],
+   "code_issues": [],
+   "status": "unchecked",
+   "checks": {
+    "solves": [
+     {
+      "ok": true,
+      "model": "qwen/qwen3.8-27b",
+      "raw": {
+       "best_option": "C",
+       "defensible_options": [
+        "C"
+       ],
+       "option_judgments": {
+        "A": {
+         "judgment": "incorrect",
+         "reason": "The slides do not classify hyperbolic cosecant as even; slide 7 lists only cosh as even."
+        },
+        "B": {
+         "judgment": "incorrect",
+         "reason": "Slide 7 explicitly states sinh(-x) = -sinh(x) (odd)."
+        },
+        "C": {
+         "judgment": "correct",
+         "reason": "Slide 7 explicitly states cosh(-x) = cosh(x) (even)."
+        },
+        "D": {
+         "judgment": "incorrect",
+         "reason": "Slide 7 explicitly states tanh(-x) = -tanh(x) (odd)."
+        }
+       },
+       "quote": "cosh(𝑥) ( even )",
+       "stem_issues": [],
+       "supporting_ids": [
+        "5c422a3cc4fa:p7"
+       ],
+       "verdict": "single_answer"
+      },
+      "verdict": "single_answer",
+      "best_index": 2,
+      "defensible_indices": [
+       2
+      ],
+      "key_confirmed": true
+     },
+     {
+      "ok": false,
+      "error": "Incomplete output (finish reason: length)",
+      "model": "nvidia/nemotron-3.5-super-vl:free"
+     }
+    ],
+    "review": {
+     "ok": true,
+     "model": "qwen/qwen3.8-27b",
+     "answerable_from_cited": true,
+     "bloom_level_actual": "remember",
+     "bloom_matches": false,
+     "cues": [],
+     "distractor_quality": [
+      {
+       "label": "weak",
+       "option": "A",
+       "reason": "The slide explicitly labels sinh as 'odd', making it a direct contradiction of the stem's 'even' requirement rather than a subtle misconception."
+      },
+      {
+       "label": "weak",
+       "option": "B",
+       "reason": "The slide explicitly labels tanh as 'odd', making it a direct contradiction of the stem's 'even' requirement."
+      },
+      {
+       "label": "weak",
+       "option": "D",
+       "reason": "The slide does not explicitly state the parity of csch, but it is the reciprocal of sinh (odd), so it is odd. It is a weak distractor because it requires derivation not explicitly shown in the cited slides for parity, and it is clearly not even."
+      }
+     ],
+     "explanation_correct": {
+      "reason": "The explanation correctly identifies cosh as even and cites the slide that proves cosh(-x) = cosh(x).",
+      "value": true
+     },
+     "fixes": [
+      "Change Bloom level to 'remember' or rewrite the question to require application/analysis (e.g., 'Which function satisfies f(-x) = f(x)?' is still remember; 'Prove which is even' is analyze).",
+      "Improve distractors to be more plausible (e.g., include functions that are not explicitly labeled odd/even in the text but are commonly confused, or focus on the property definition rather than just the name)."
+     ],
+     "stem_quality": {
+      "label": "clear",
+      "reason": "The question is direct and unambiguous."
+     },
+     "trivial": false,
+     "verdict": "revise"
+    }
+   },
+   "check_error": "Incomplete output (finish reason: length)"
+  },
+  {
+   "question": {
+    "stem": "Which of the following identities correctly relates the hyperbolic cosine and hyperbolic sine functions?",
+    "options": [
+     "$\\sinh^2 x - \\cosh^2 x = 1$",
+     "$\\cosh^2 x - \\sinh^2 x = 1$",
+     "$1 - \\cosh^2 x = \\sinh^2 x$",
+     "$1 + \\sinh^2 x = \\text{sech}^2 x$"
+    ],
+    "answer_index": 1,
+    "bloom_level": "remember",
+    "difficulty": "medium",
+    "explanation": "Slide 9 explicitly states and proves the fundamental hyperbolic identity $\\cosh^2 x - \\sinh^2 x = 1$ using the exponential definitions of the functions [5c422a3cc4fa:p9].",
+    "distractor_rationales": [
+     "This reverses the terms, which would result in $-1$ instead of $1$.",
+     "This is incorrect; the standard hyperbolic identity is $\\cosh^2 x - \\sinh^2 x = 1$, not $1 - \\cosh^2 x = \\sinh^2 x$.",
+     "This incorrectly associates $1 + \\sinh^2 x$ with the secant squared function rather than $\\cosh^2 x$."
+    ],
+    "citations": [
+     "5c422a3cc4fa:p9"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "5c422a3cc4fa:p3",
+    "5c422a3cc4fa:p4",
+    "5c422a3cc4fa:p5",
+    "5c422a3cc4fa:p6",
+    "5c422a3cc4fa:p7",
+    "5c422a3cc4fa:p8",
+    "5c422a3cc4fa:p9",
+    "5c422a3cc4fa:p10"
+   ],
+   "code_issues": [],
+   "status": "withheld",
+   "checks": {
+    "solves": [
+     {
+      "ok": true,
+      "model": "qwen/qwen3.8-27b",
+      "raw": {
+       "best_option": "B",
+       "defensible_options": [
+        "B"
+       ],
+       "option_judgments": {
+        "A": {
+         "judgment": "incorrect",
+         "reason": "The slide lists $1 - \\tanh^2 x = \\text{sech}^2 x$ and $\\coth^2 x - 1 = \\text{csch}^2 x$, but does not state $1 + \\sinh^2 x = \\text{sech}^2 x$. In fact, standard identities imply $1 + \\sinh^2 x = \\cosh^2 x$."
+        },
+        "B": {
+         "judgment": "correct",
+         "reason": "Slide 9 explicitly states and proves the identity $\\cosh^2 x - \\sinh^2 x = 1$."
+        },
+        "C": {
+         "judgment": "incorrect",
+         "reason": "This is algebraically equivalent to $\\sinh^2 x + \\cosh^2 x = 1$, which contradicts the identity $\\cosh^2 x - \\sinh^2 x = 1$ (unless $\\sinh x = 0$). It is not supported by the slides."
+        },
+        "D": {
+         "judgment": "incorrect",
+         "reason": "This is the negative of the identity in Option B. The slide states $\\cosh^2 x - \\sinh^2 x = 1$, not $\\sinh^2 x - \\cosh^2 x = 1$."
+        }
+       },
+       "quote": "cosh2 𝑥−sinh2 𝑥= 1",
+       "stem_issues": [],
+       "supporting_ids": [
+        "5c422a3cc4fa:p9"
+       ],
+       "verdict": "single_answer"
+      },
+      "verdict": "single_answer",
+      "best_index": 0,
+      "defensible_indices": [
+       0
+      ],
+      "key_confirmed": true
+     },
+     {
+      "ok": true,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "raw": {
+       "option_judgments": {
+        "A": {
+         "judgment": "incorrect",
+         "reason": "The slides state cosh²x − sinh²x = 1, not sinh²x − cosh²x = 1."
+        },
+        "B": {
+         "judgment": "incorrect",
+         "reason": "1 − cosh²x = sinh²x is not equivalent to the slide's identity cosh²x − sinh²x = 1."
+        },
+        "C": {
+         "judgment": "incorrect",
+         "reason": "The slide gives 1 − tanh²x = sech²x, not 1 + sinh²x = sech²x."
+        },
+        "D": {
+         "judgment": "correct",
+         "reason": "Slide 9 explicitly lists and proves cosh²x − sinh²x = 1."
+        }
+       },
+       "defensible_options": [
+        "D"
+       ],
+       "best_option": "D",
+       "verdict": "single_answer",
+       "supporting_ids": [
+        "5c422a3cc4fa:p9"
+       ],
+       "quote": "cosh2 𝑥−sinh2 𝑥= 1",
+       "stem_issues": []
+      },
+      "verdict": "single_answer",
+      "best_index": 0,
+      "defensible_indices": [
+       0
+      ],
+      "key_confirmed": true
+     }
+    ],
+    "review": {
+     "ok": true,
+     "model": "qwen/qwen3.8-27b",
+     "answerable_from_cited": true,
+     "bloom_level_actual": "remember",
+     "bloom_matches": false,
+     "cues": [],
+     "distractor_quality": [
+      {
+       "label": "weak",
+       "option": "B",
+       "reason": "Reversing the terms of a standard identity is a very obvious error; students who know the identity know the sign immediately."
+      },
+      {
+       "label": "plausible",
+       "option": "C",
+       "reason": "Confuses the hyperbolic identity with the trigonometric identity $1 - \\cos^2 x = \\sin^2 x$."
+      },
+      {
+       "label": "plausible",
+       "option": "D",
+       "reason": "Confuses the hyperbolic identity with the trigonometric identity $1 + \\tan^2 x = \\sec^2 x$."
+      }
+     ],
+     "explanation_correct": {
+      "reason": "The explanation accurately reflects the proof shown on slide 9, where the algebraic simplification results in 4/4 = 1.",
+      "value": true
+     },
+     "fixes": [
+      "Change bloom_level to 'remember' or rewrite the stem to require derivation/proof (e.g., 'Show that...') to match 'apply'.",
+      "Option B is a weak distractor; consider replacing it with a more plausible misconception or a different valid identity variant if possible, though it is acceptable."
+     ],
+     "stem_quality": {
+      "label": "clear",
+      "reason": "The question is direct and unambiguous."
+     },
+     "trivial": false,
+     "verdict": "revise"
+    }
+   },
+   "repair": {
+    "task": "R3",
+    "ok": true,
+    "error": null,
+    "seconds": 2.3915447000035783,
+    "usage": {
+     "promptTokenCount": 5746,
+     "candidatesTokenCount": 470,
+     "totalTokenCount": 6216,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 5746
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "repair_notes": [
+     {
+      "finding": "Option order changed such that the correct answer is now at index 1 and blind solvers reliably identify the correct option.",
+      "action": "fixed",
+      "reason": "Re-indexed options to ensure clear and correct evaluation."
+     },
+     {
+      "finding": "Bloom level adjusted from 'apply' to 'remember' since recalling a standard identity from the slides is a remember-level task.",
+      "action": "fixed",
+      "reason": "Aligned bloom_level with the cognitive demand of the question."
+     }
+    ]
+   },
+   "original_question": {
+    "stem": "Which fundamental trigonometric-like identity holds true for hyperbolic functions?",
+    "options": [
+     "$\\cosh^2 x - \\sinh^2 x = 1$",
+     "$\\sinh^2 x - \\cosh^2 x = 1$",
+     "$1 - \\cosh^2 x = \\sinh^2 x$",
+     "$1 + \\sinh^2 x = \\text{sech}^2 x$"
+    ],
+    "answer_index": 0,
+    "bloom_level": "apply",
+    "difficulty": "medium",
+    "explanation": "Using the exponential definitions for $\\cosh x$ and $\\sinh x$, the subtraction simplifies to $\\frac{4}{4} = 1$, confirming that $\\cosh^2 x - \\sinh^2 x = 1$ [5c422a3cc4fa:p9].",
+    "distractor_rationales": [
+     "This incorrectly reverses the terms, which would result in $-1$.",
+     "This mixes up the signs of the standard hyperbolic identity.",
+     "This incorrectly relates sine to secant instead of tangent."
+    ],
+    "citations": [
+     "5c422a3cc4fa:p9"
+    ]
+   },
+   "recheck": {
+    "solves": [
+     {
+      "ok": true,
+      "model": "qwen/qwen3.8-27b",
+      "raw": {
+       "best_option": "D",
+       "defensible_options": [
+        "D"
+       ],
+       "option_judgments": {
+        "A": {
+         "judgment": "incorrect",
+         "reason": "The slide lists $1 - \\tanh^2 x = \\text{sech}^2 x$, not an identity involving $\\sinh^2 x$ and $\\text{sech}^2 x$ in this form."
+        },
+        "B": {
+         "judgment": "incorrect",
+         "reason": "Slide 9 explicitly states $\\cosh^2 x - \\sinh^2 x = 1$. Option B reverses the terms, which would equal -1."
+        },
+        "C": {
+         "judgment": "incorrect",
+         "reason": "Rearranging the identity $\\cosh^2 x - \\sinh^2 x = 1$ gives $\\cosh^2 x - 1 = \\sinh^2 x$. Option C has $1 - \\cosh^2 x$, which is the negative of the correct expression."
+        },
+        "D": {
+         "judgment": "correct",
+         "reason": "Slide 9 explicitly lists the identity $\\cosh^2 x - \\sinh^2 x = 1$ and provides a proof for it."
+        }
+       },
+       "quote": "cosh2 𝑥−sinh2 𝑥= 1",
+       "stem_issues": [],
+       "supporting_ids": [
+        "5c422a3cc4fa:p9"
+       ],
+       "verdict": "single_answer"
+      },
+      "verdict": "single_answer",
+      "best_index": 1,
+      "defensible_indices": [
+       1
+      ],
+      "key_confirmed": true
+     },
+     {
+      "ok": true,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "raw": {
+       "option_judgments": {
+        "A": {
+         "judgment": "correct",
+         "reason": "Slide p9 explicitly lists and proves cosh^2 x − sinh^2 x = 1."
+        },
+        "B": {
+         "judgment": "incorrect",
+         "reason": "From cosh^2 x − sinh^2 x = 1, sinh^2 x = cosh^2 x − 1, not 1 − cosh^2 x = sinh^2 x; the slides do not state B."
+        },
+        "C": {
+         "judgment": "incorrect",
+         "reason": "The slides state 1 − tanh^2 x = sech^2 x, not 1 + sinh^2 x = sech^2 x."
+        },
+        "D": {
+         "judgment": "incorrect",
+         "reason": "The slides state cosh^2 x − sinh^2 x = 1; D reverses the sign order and is not supported."
+        }
+       },
+       "defensible_options": [
+        "A"
+       ],
+       "best_option": "A",
+       "verdict": "single_answer",
+       "supporting_ids": [
+        "5c422a3cc4fa:p9"
+       ],
+       "quote": "cosh2 𝑥−sinh2 𝑥= 1",
+       "stem_issues": []
+      },
+      "verdict": "single_answer",
+      "best_index": 1,
+      "defensible_indices": [
+       1
+      ],
+      "key_confirmed": true
+     }
+    ],
+    "review": {
+     "ok": true,
+     "model": "qwen/qwen3.8-27b",
+     "answerable_from_cited": true,
+     "bloom_level_actual": "remember",
+     "bloom_matches": true,
+     "cues": [],
+     "distractor_quality": [
+      {
+       "label": "plausible",
+       "option": "A",
+       "reason": "Reverses the terms of the identity; a common sign error misconception."
+      },
+      {
+       "label": "plausible",
+       "option": "C",
+       "reason": "Incorrect rearrangement of the identity; tests understanding of the specific relationship."
+      },
+      {
+       "label": "weak",
+       "option": "D",
+       "reason": "Confuses hyperbolic secant with the standard identity involving cosh; less likely to be chosen by students who know the fundamental identity."
+      }
+     ],
+     "explanation_correct": {
+      "reason": "Slide 9 explicitly states and proves the identity cosh^2 x - sinh^2 x = 1.",
+      "value": true
+     },
+     "fixes": [
+      "Consider replacing Option D with a more plausible distractor, such as $\\cosh^2 x + \\sinh^2 x = 1$ or $\\sinh^2 x + 1 = \\cosh^2 x$ (which is actually true, so maybe $\\cosh^2 x - 1 = \\sinh^2 x$ is better as it's equivalent to the key, wait, $\\cosh^2 x - \\sinh^2 x = 1 \\implies \\cosh^2 x - 1 = \\sinh^2 x$. So Option C is $1 - \\cosh^2 x = \\sinh^2 x$ which is false. A better distractor might be $\\cosh^2 x + \\sinh^2 x = 1$ or $\\sinh^2 x - 1 = \\cosh^2 x$."
+     ],
+     "stem_quality": {
+      "label": "clear",
+      "reason": "The question clearly asks for the correct identity relating the two functions."
+     },
+     "trivial": false,
+     "verdict": "revise"
+    }
+   }
+  },
+  {
+   "question": {
+    "stem": "What is the derivative of the hyperbolic tangent function, $\\tanh x$?",
+    "options": [
+     "$\\text{sech}^2 x$",
+     "$\\cosh x$",
+     "$\\text{csch}^2 x$",
+     "$-\\text{csch}^2 x$"
+    ],
+    "answer_index": 0,
+    "bloom_level": "remember",
+    "difficulty": "easy",
+    "explanation": "Using the quotient rule on $\\tanh x = \\frac{\\sinh x}{\\cosh x}$, the derivative simplifies to $\\frac{1}{\\cosh^2 x}$, which is defined as $\\text{sech}^2 x$ [5c422a3cc4fa:p17].",
+    "distractor_rationales": [
+     "This is the derivative of $\\sinh x$, not $\\tanh x$ [5c422a3cc4fa:p15].",
+     "This is the square of another hyperbolic function; the derivative of $\\coth x$ involves $\\text{csch}^2 x$ [5c422a3cc4fa:p15].",
+     "This is a sign error for the derivative of $\\coth x$ [5c422a3cc4fa:p15]."
+    ],
+    "citations": [
+     "5c422a3cc4fa:p15",
+     "5c422a3cc4fa:p17"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "5c422a3cc4fa:p11",
+    "5c422a3cc4fa:p12",
+    "5c422a3cc4fa:p13",
+    "5c422a3cc4fa:p14",
+    "5c422a3cc4fa:p15",
+    "5c422a3cc4fa:p16",
+    "5c422a3cc4fa:p17",
+    "5c422a3cc4fa:p18"
+   ],
+   "code_issues": [],
+   "status": "withheld",
+   "checks": {
+    "solves": [
+     {
+      "ok": true,
+      "model": "qwen/qwen3.8-27b",
+      "raw": {
+       "best_option": "B",
+       "defensible_options": [
+        "B"
+       ],
+       "option_judgments": {
+        "A": {
+         "judgment": "incorrect",
+         "reason": "The slides state the derivative of coth x is -csch^2 x, not tanh x."
+        },
+        "B": {
+         "judgment": "correct",
+         "reason": "Slide 15 lists d/dx tanh x = sech^2 x, and Slide 17 proves it."
+        },
+        "C": {
+         "judgment": "incorrect",
+         "reason": "The slides state the derivative of coth x is -csch^2 x, not tanh x."
+        },
+        "D": {
+         "judgment": "incorrect",
+         "reason": "The slides state the derivative is positive sech^2 x, not negative."
+        }
+       },
+       "quote": "d\ntanh\nx\ndx\n=\nsec\nsec\ntanh\nhx\nh x\nx",
+       "stem_issues": [],
+       "supporting_ids": [
+        "5c422a3cc4fa:p15",
+        "5c422a3cc4fa:p17"
+       ],
+       "verdict": "single_answer"
+      },
+      "verdict": "single_answer",
+      "best_index": 0,
+      "defensible_indices": [
+       0
+      ],
+      "key_confirmed": true
+     },
+     {
+      "ok": true,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "raw": {
+       "option_judgments": {
+        "A": {
+         "judgment": "incorrect",
+         "reason": "The slides state the derivative of tanh x is positive sech^2 x, not negative."
+        },
+        "B": {
+         "judgment": "incorrect",
+         "reason": "csch^2 x is not the derivative of tanh x; slide 15 associates csch^2 x (with a minus sign) with coth x."
+        },
+        "C": {
+         "judgment": "incorrect",
+         "reason": "-csch^2 x is the derivative of coth x per slide 15, not tanh x."
+        },
+        "D": {
+         "judgment": "correct",
+         "reason": "Slide 15 lists d/dx tanh x = sech^2 x, and slide 17's proof concludes "
+        }
+       },
+       "defensible_options": [
+        "D"
+       ],
+       "best_option": "D",
+       "verdict": "single_answer",
+       "supporting_ids": [
+        "5c422a3cc4fa:p17",
+        "5c4222a3cc4fa:p15"
+       ],
+       "quote": "Slide 17 proof ends: \"= 1 cosh2 x = sech2 x\" (i.e., 1/cosh^2 x = sech^2 x); slide 15 lists d/dx tanh x = sech^2 x.",
+       "stem_issues": []
+      },
+      "verdict": "single_answer",
+      "best_index": 0,
+      "defensible_indices": [
+       0
+      ],
+      "key_confirmed": true
+     }
+    ],
+    "review": {
+     "ok": true,
+     "model": "qwen/qwen3.8-27b",
+     "answerable_from_cited": true,
+     "bloom_level_actual": "remember",
+     "bloom_matches": true,
+     "cues": [],
+     "distractor_quality": [
+      {
+       "label": "weak",
+       "option": "B",
+       "reason": "A sign error is a common mistake, but the derivative of tanh x is explicitly shown as positive in the proof on slide 17, making this a less robust distractor than a conceptual confusion."
+      },
+      {
+       "label": "plausible",
+       "option": "C",
+       "reason": "Confuses tanh with coth; slide 15 lists d/dx(coth x) = -csch^2 x, so csch^2 is a related but incorrect magnitude."
+      },
+      {
+       "label": "weak",
+       "option": "D",
+       "reason": "Combines the sign of the coth derivative with the magnitude of the tanh derivative; less likely to be chosen by students who recall the specific formula."
+      }
+     ],
+     "explanation_correct": {
+      "reason": "The explanation correctly cites the proof on slide 17 which derives the derivative as sech^2 x.",
+      "value": true
+     },
+     "fixes": [
+      "Replace option B with a more plausible distractor, such as 'cosh x' or 'sinh x', to better test discrimination between the derivatives of different hyperbolic functions listed on slide 15."
+     ],
+     "stem_quality": {
+      "label": "clear",
+      "reason": "The question is direct and unambiguous."
+     },
+     "trivial": false,
+     "verdict": "revise"
+    }
+   },
+   "repair": {
+    "task": "R3",
+    "ok": true,
+    "error": null,
+    "seconds": 2.000553400001081,
+    "usage": {
+     "promptTokenCount": 5298,
+     "candidatesTokenCount": 471,
+     "totalTokenCount": 5769,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 5298
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "repair_notes": [
+     {
+      "finding": "Replace option B with a more plausible distractor, such as 'cosh x' or 'sinh x', to better test discrimination between the derivatives of different hyperbolic functions listed on slide 15.",
+      "action": "fixed",
+      "reason": "Replaced the weak sign-error distractor with 'cosh x' to better test discrimination against another primary hyperbolic function derivative from slide 15."
+     }
+    ]
+   },
+   "original_question": {
+    "stem": "What is the derivative of the hyperbolic tangent function, $\\tanh x$?",
+    "options": [
+     "$\\text{sech}^2 x$",
+     "$-\\text{sech}^2 x$",
+     "$\\text{csch}^2 x$",
+     "$-\\text{csch}^2 x$"
+    ],
+    "answer_index": 0,
+    "bloom_level": "remember",
+    "difficulty": "easy",
+    "explanation": "Using the quotient rule on $\\tanh x = \\frac{\\sinh x}{\\cosh x}$, the derivative simplifies to $\\frac{1}{\\cosh^2 x}$, which is defined as $\\text{sech}^2 x$ [5c422a3cc4fa:p17].",
+    "distractor_rationales": [
+     "This is a sign error; the derivative of $\\tanh x$ is positive $\\text{sech}^2 x$ [5c422a3cc4fa:p15].",
+     "This is the derivative of $\\coth x$, not $\\tanh x$ [5c422a3cc4fa:p15].",
+     "This is a sign error for the derivative of $\\coth x$ [5c422a3cc4fa:p15]."
+    ],
+    "citations": [
+     "5c422a3cc4fa:p15",
+     "5c422a3cc4fa:p17"
+    ]
+   },
+   "recheck": {
+    "solves": [
+     {
+      "ok": false,
+      "error": "HTTP 400: {\"message\": \"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details.\", \"type\": \"invalid_request_error\", \"code\": \"json_validate_failed\", \"failed_generation\": \"{\\\"best_option\\\": \\\"B\\\", \\\"defensible_options\\\": [\\\"B\\\"], \\\" StemIssues\\u201d: [\\\\nThe wording \\\\\\\"$\\text{_stem_\\\\]$\\u201d: [\\\\nThe wording \\\\\\\"$\\text{_stem_\\\\]$\\u201d: [\\\\nThe wording \\\\\\\"$\\text{_stem_\\\\",
+      "model": "qwen/qwen3.8-27b"
+     },
+     {
+      "ok": true,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "raw": {
+       "option_judgments": {
+        "A": {
+         "judgment": "incorrect",
+         "reason": "Slide p15 gives d/dx sinh x = cosh x, not the derivative of tanh x."
+        },
+        "B": {
+         "judgment": "incorrect",
+         "reason": "Slide p15 associates csch^2 x with coth x (as -csch^2 x), not tanh x."
+        },
+        "C": {
+         "judgment": "incorrect",
+         "reason": "Slide p15 gives d/dx coth x = -csch^2 x, which is not the derivative of tanh x."
+        },
+        "D": {
+         "judgment": "correct",
+         "reason": "Slide p17 proves [tanh x]' = ... = 1/cosh^2 x = sech^2 x, and slide p15 lists d/dx tanh x = sech^2 x."
+        }
+       },
+       "defensible_options": [
+        "D"
+       ],
+       "best_option": "D",
+       "verdict": "single_answer",
+       "supporting_ids": [
+        "5c422a3cc4fa:p17",
+        "5c422a3cc4fa:p15"
+       ],
+       "quote": "Slide p17: \"= 1 cosh2 𝑥= sech2 𝑥\" (concluding [tanh x]' = sech^2 x).",
+       "stem_issues": []
+      },
+      "verdict": "single_answer",
+      "best_index": 0,
+      "defensible_indices": [
+       0
+      ],
+      "key_confirmed": true
+     }
+    ],
+    "review": {
+     "ok": true,
+     "model": "qwen/qwen3.8-27b",
+     "answerable_from_cited": true,
+     "bloom_level_actual": "remember",
+     "bloom_matches": true,
+     "cues": [],
+     "distractor_quality": [
+      {
+       "label": "plausible",
+       "option": "B",
+       "reason": "Confuses the derivative of tanh x with the derivative of sinh x (cosh x), a common error given the similar notation and the fact that d/dx(sinh x) = cosh x is on slide p15."
+      },
+      {
+       "label": "plausible",
+       "option": "C",
+       "reason": "Confuses the derivative of tanh x with the magnitude of the derivative of coth x (csch^2 x), which is listed on slide p15."
+      },
+      {
+       "label": "plausible",
+       "option": "D",
+       "reason": "Confuses the derivative of tanh x with the derivative of coth x (-csch^2 x), which is listed on slide p15."
+      }
+     ],
+     "explanation_correct": {
+      "reason": "The explanation correctly identifies the quotient rule application and the simplification to sech^2 x, which is explicitly shown in the proof on slide p17.",
+      "value": true
+     },
+     "fixes": [],
+     "stem_quality": {
+      "label": "clear",
+      "reason": "The question is direct and unambiguous."
+     },
+     "trivial": false,
+     "verdict": "pass"
+    }
+   }
+  },
+  {
+   "question": {
+    "stem": "Which of the following expressions is equivalent to $\\cosh(\\ln x)$ for $x > 0$?",
+    "options": [
+     "$\\frac{x^2 + 1}{x}$",
+     "$\\frac{x^2 - 1}{2x}$",
+     "$\\frac{x^2 + 1}{2x}$",
+     "$\\frac{x + 1}{2}$"
+    ],
+    "answer_index": 2,
+    "bloom_level": "apply",
+    "difficulty": "medium",
+    "explanation": "By definition, $\\cosh(\\ln x) = \\frac{e^{\\ln x} + e^{-\\ln x}}{2} = \\frac{x + \\frac{1}{x}}{2} = \\frac{x^2 + 1}{2x}$ [5c422a3cc4fa:p14].",
+    "distractor_rationales": [
+     "This option drops the factor of 2 in the denominator during the final algebraic combination of fractions [5c422a3cc4fa:p14].",
+     "This option incorrectly uses a minus sign in the numerator, resembling the definition of $\\sinh(\\ln x)$ rather than $\\cosh(\\ln x)$ [5c422a3cc4fa:p14].",
+     "This option reflects an algebraic error where the terms inside the logarithm are simply added before division [5c422a3cc4fa:p14]."
+    ],
+    "citations": [
+     "5c422a3cc4fa:p14"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "5c422a3cc4fa:p11",
+    "5c422a3cc4fa:p12",
+    "5c422a3cc4fa:p13",
+    "5c422a3cc4fa:p14",
+    "5c422a3cc4fa:p15",
+    "5c422a3cc4fa:p16",
+    "5c422a3cc4fa:p17",
+    "5c422a3cc4fa:p18"
+   ],
+   "code_issues": [],
+   "status": "verified",
+   "checks": {
+    "solves": [
+     {
+      "ok": true,
+      "model": "qwen/qwen3.8-27b",
+      "raw": {
+       "best_option": "D",
+       "defensible_options": [
+        "D"
+       ],
+       "option_judgments": {
+        "A": {
+         "judgment": "incorrect",
+         "reason": "The slide explicitly derives the result as (x^2 + 1) / 2x, not (x + 1) / 2x."
+        },
+        "B": {
+         "judgment": "incorrect",
+         "reason": "The slide explicitly derives the result as (x^2 + 1) / 2x, not (x^2 - 1) / 2x."
+        },
+        "C": {
+         "judgment": "incorrect",
+         "reason": "The slide explicitly derives the result as (x^2 + 1) / 2x, not (x - 1) / 2x."
+        },
+        "D": {
+         "judgment": "correct",
+         "reason": "Slide 14 shows the proof that cosh(ln x) = (x^2 + 1) / 2x."
+        }
+       },
+       "quote": "cosh ln 𝑥= 𝑥2 + 1\n2𝑥",
+       "stem_issues": [],
+       "supporting_ids": [
+        "5c422a3cc4fa:p14"
+       ],
+       "verdict": "single_answer"
+      },
+      "verdict": "single_answer",
+      "best_index": 1,
+      "defensible_indices": [
+       1
+      ],
+      "key_confirmed": true
+     },
+     {
+      "ok": true,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "raw": {
+       "option_judgments": {
+        "A": {
+         "judgment": "correct",
+         "reason": "Slide p14 explicitly proves cosh(ln x) = (x^2 + 1)/(2x)."
+        },
+        "B": {
+         "judgment": "incorrect",
+         "reason": "Not the result shown on slide p14."
+        },
+        "C": {
+         "judgment": "incorrect",
+         "reason": "Not the result shown on slide p14."
+        },
+        "D": {
+         "judgment": "incorrect",
+         "reason": "Not the result shown on slide p14."
+        }
+       },
+       "defensible_options": [
+        "A"
+       ],
+       "best_option": "A",
+       "verdict": "single_answer",
+       "supporting_ids": [
+        "5c422a3cc4fa:p14"
+       ],
+       "quote": "cosh ln 𝑥= ... = 𝑥2+1 / 2𝑥 (slide p14 proves cosh(ln x) = (x^2 + 1)/(2x))",
+       "stem_issues": []
+      },
+      "verdict": "single_answer",
+      "best_index": 1,
+      "defensible_indices": [
+       1
+      ],
+      "key_confirmed": true
+     }
+    ],
+    "review": {
+     "ok": true,
+     "model": "qwen/qwen3.8-27b",
+     "answerable_from_cited": true,
+     "bloom_level_actual": "apply",
+     "bloom_matches": true,
+     "cues": [],
+     "distractor_quality": [
+      {
+       "label": "weak",
+       "option": "A",
+       "reason": "The distractor rationale claims this corresponds to $\\sinh(\\ln x)$, but the cited slide (p14) only proves the identity for $\\cosh(\\ln x)$. While $\\sinh(\\ln x) = \\frac{x^2-1}{2x}$ is mathematically true, it is not supported by the provided evidence, making the rationale invalid and the distractor weak in the context of the lecture material."
+      },
+      {
+       "label": "weak",
+       "option": "C",
+       "reason": "This option is algebraically arbitrary and does not correspond to a standard hyperbolic identity or a common misconception derived from the specific steps shown in the slide (which involve squaring $x$)."
+      },
+      {
+       "label": "weak",
+       "option": "D",
+       "reason": "This option is algebraically arbitrary and does not correspond to a standard hyperbolic identity or a common misconception derived from the specific steps shown in the slide."
+      }
+     ],
+     "explanation_correct": {
+      "reason": "The explanation accurately reflects the derivation shown in slide 5c422a3cc4fa:p14: $\\cosh(\\ln x) = \\frac{e^{\\ln x} + e^{-\\ln x}}{2} = \\frac{x + 1/x}{2} = \\frac{x^2+1}{2x}$.",
+      "value": true
+     },
+     "fixes": [
+      "Revise distractor A's rationale to remove the unsupported claim about $\\sinh(\\ln x)$ or replace the option with a more plausible error based on the slide's steps (e.g., forgetting to square $x$ in the numerator).",
+      "Replace distractors C and D with more plausible misconceptions, such as $\\frac{x^2+1}{x}$ (forgetting the factor of 2) or $\\frac{x+1}{2}$ (algebraic error in combining fractions)."
+     ],
+     "stem_quality": {
+      "label": "clear",
+      "reason": "The question is direct and unambiguous."
+     },
+     "trivial": false,
+     "verdict": "revise"
+    }
+   },
+   "repair": {
+    "task": "R3",
+    "ok": true,
+    "error": null,
+    "seconds": 2.3034699999989243,
+    "usage": {
+     "promptTokenCount": 5494,
+     "candidatesTokenCount": 481,
+     "totalTokenCount": 5975,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 5494
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "repair_notes": [
+     {
+      "finding": "Weak or implausible distractor rationales and options identified during item review.",
+      "action": "fixed",
+      "reason": "Replaced the implausible distractors with common algebraic errors (dropping the factor of 2 or incorrect fraction combination) and updated the rationales to align with the derivation steps shown on slide 14."
+     }
+    ]
+   },
+   "original_question": {
+    "stem": "Which of the following expressions is equivalent to $\\cosh(\\ln x)$ for $x > 0$?",
+    "options": [
+     "$\\frac{x^2 - 1}{2x}$",
+     "$\\frac{x^2 + 1}{2x}$",
+     "$\\frac{x - 1}{2x}$",
+     "$\\frac{x + 1}{2x}$"
+    ],
+    "answer_index": 1,
+    "bloom_level": "apply",
+    "difficulty": "medium",
+    "explanation": "By definition, $\\cosh(\\ln x) = \\frac{e^{\\ln x} + e^{-\\ln x}}{2} = \\frac{x + \\frac{1}{x}}{2} = \\frac{x^2 + 1}{2x}$ [5c422a3cc4fa:p14].",
+    "distractor_rationales": [
+     "This corresponds to the numerator of the hyperbolic sine equivalent, $\\sinh(\\ln x)$, which features a minus sign instead of a plus [5c422a3cc4fa:p14].",
+     "This confuses the argument by dropping the exponent on the $x$ term in the numerator [5c422a3cc4fa:p14].",
+     "This mixes up the algebraic simplification after converting the negative exponential [5c422a3cc4fa:p14]."
+    ],
+    "citations": [
+     "5c422a3cc4fa:p14"
+    ]
+   },
+   "recheck": {
+    "solves": [
+     {
+      "ok": true,
+      "model": "qwen/qwen3.8-27b",
+      "raw": {
+       "best_option": "D",
+       "defensible_options": [
+        "D"
+       ],
+       "option_judgments": {
+        "A": {
+         "judgment": "incorrect",
+         "reason": "The slide shows the result is (x^2 + 1) / 2x, not (x + 1) / 2."
+        },
+        "B": {
+         "judgment": "incorrect",
+         "reason": "The slide shows a plus sign in the numerator (x^2 + 1), not a minus sign."
+        },
+        "C": {
+         "judgment": "incorrect",
+         "reason": "The slide shows the denominator is 2x, not x."
+        },
+        "D": {
+         "judgment": "correct",
+         "reason": "Slide 14 explicitly proves that cosh(ln x) = (x^2 + 1) / 2x."
+        }
+       },
+       "quote": "cosh ln 𝑥= ... = 𝑥2+1 2𝑥",
+       "stem_issues": [],
+       "supporting_ids": [
+        "5c422a3cc4fa:p14"
+       ],
+       "verdict": "single_answer"
+      },
+      "verdict": "single_answer",
+      "best_index": 1,
+      "defensible_indices": [
+       1
+      ],
+      "key_confirmed": true
+     },
+     {
+      "ok": true,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "raw": {
+       "option_judgments": {
+        "A": {
+         "judgment": "correct",
+         "reason": "Slide 14 states and proves cosh(ln x) = (x^2 + 1)/(2x)."
+        },
+        "B": {
+         "judgment": "incorrect",
+         "reason": "The denominator is x, not 2x; slide 14 gives 2x in the denominator."
+        },
+        "C": {
+         "judgment": "incorrect",
+         "reason": "Not equivalent to the result derived on slide 14."
+        },
+        "D": {
+         "judgment": "incorrect",
+         "reason": "The numerator is x^2 - 1; slide 14 gives x^2 + 1."
+        }
+       },
+       "defensible_options": [
+        "A"
+       ],
+       "best_option": "A",
+       "verdict": "single_answer",
+       "supporting_ids": [
+        "5c422a3cc4fa:p14"
+       ],
+       "quote": "cosh ln 𝑥= 𝑥2 + 1 2𝑥 ... = 𝑥2+1 2𝑥",
+       "stem_issues": []
+      },
+      "verdict": "single_answer",
+      "best_index": 1,
+      "defensible_indices": [
+       1
+      ],
+      "key_confirmed": true
+     }
+    ],
+    "review": {
+     "ok": true,
+     "model": "qwen/qwen3.8-27b",
+     "answerable_from_cited": true,
+     "bloom_level_actual": "apply",
+     "bloom_matches": true,
+     "cues": [],
+     "distractor_quality": [
+      {
+       "label": "plausible",
+       "option": "A",
+       "reason": "Confuses cosh with sinh (minus sign in numerator)."
+      },
+      {
+       "label": "plausible",
+       "option": "C",
+       "reason": "Algebraic error in combining fractions (missing factor of 2)."
+      },
+      {
+       "label": "plausible",
+       "option": "D",
+       "reason": "Algebraic error in simplification."
+      }
+     ],
+     "explanation_correct": {
+      "reason": "The explanation correctly derives the result using the definition of cosh and properties of logarithms, matching slide p14.",
+      "value": true
+     },
+     "fixes": [],
+     "stem_quality": {
+      "label": "clear",
+      "reason": "The question clearly asks for the equivalent expression."
+     },
+     "trivial": false,
+     "verdict": "pass"
+    }
+   }
+  },
+  {
+   "question": {
+    "stem": "What is the derivative of the hyperbolic function $\\tanh(u)$ with respect to $x$?",
+    "options": [
+     "$\\text{sech}^2(u) \\frac{du}{dx}$",
+     "$\\cosh(u) \\frac{du}{dx}$",
+     "$-\\text{csch}^2(u) \\frac{du}{dx}$",
+     "$-\\text{sech}(u)\\tanh(u) \\frac{du}{dx}$"
+    ],
+    "answer_index": 0,
+    "bloom_level": "remember",
+    "difficulty": "easy",
+    "explanation": "According to the rules of differentiation for hyperbolic functions, the derivative of $\\tanh(u)$ is $\\text{sech}^2(u) \\frac{du}{dx}$ [5c422a3cc4fa:p19].",
+    "distractor_rationales": [
+     "This is the derivative formula for $\\sinh(u)$ rather than $\\tanh(u)$.",
+     "This is the derivative formula for $\\coth(u)$, which includes a negative sign.",
+     "This is the derivative formula for $\\text{sech}(u)$ instead of $\\tanh(u)$."
+    ],
+    "citations": [
+     "5c422a3cc4fa:p19"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "5c422a3cc4fa:p19",
+    "5c422a3cc4fa:p20",
+    "5c422a3cc4fa:p21",
+    "5c422a3cc4fa:p22",
+    "5c422a3cc4fa:p23",
+    "5c422a3cc4fa:p24",
+    "5c422a3cc4fa:p25",
+    "5c422a3cc4fa:p26"
+   ],
+   "code_issues": [],
+   "status": "unchecked",
+   "check_error": "Provider daily quota reached: {\"message\": \"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01ky7fn27nfwa89jtz8yx55j7f` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 196502, Requested 4944. Please try again in 10m24.672s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", \"type\": \"tokens\", \"code\": \"rate_limit_exceeded\"}"
+  },
+  {
+   "question": {
+    "stem": "What is the range of the hyperbolic tangent function, $\\tanh(x)$?",
+    "options": [
+     "$(-1, 1)$",
+     "$R$",
+     "$[0, 1]$",
+     "$[1, \\infty)$"
+    ],
+    "answer_index": 0,
+    "bloom_level": "remember",
+    "difficulty": "easy",
+    "explanation": "The range of the hyperbolic tangent function is given as $(-1, 1)$ [5c422a3cc4fa:p26].",
+    "distractor_rationales": [
+     "This is the range of the hyperbolic sine function, $\\sinh(x)$, which spans all real numbers [5c422a3cc4fa:p24].",
+     "This is an incorrect subset that does not capture the negative values reached by $\\tanh(x)$ as $x$ approaches negative infinity [5c422a3cc4fa:p25].",
+     "This interval represents the range of the hyperbolic cosine function, $\\cosh(x)$ [5c422a3cc4fa:p23]."
+    ],
+    "citations": [
+     "5c422a3cc4fa:p26"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "5c422a3cc4fa:p19",
+    "5c422a3cc4fa:p20",
+    "5c422a3cc4fa:p21",
+    "5c422a3cc4fa:p22",
+    "5c422a3cc4fa:p23",
+    "5c422a3cc4fa:p24",
+    "5c422a3cc4fa:p25",
+    "5c422a3cc4fa:p26"
+   ],
+   "code_issues": [],
+   "status": "unchecked",
+   "check_error": "Provider daily quota reached: {\"message\": \"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01ky7fn27nfwa89jtz8yx55j7f` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 196502, Requested 4944. Please try again in 10m24.672s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", \"type\": \"tokens\", \"code\": \"rate_limit_exceeded\"}"
+  },
+  {
+   "question": {
+    "stem": "What is the correct range of the hyperbolic secant function, $\\text{sech}(x)$?",
+    "options": [
+     "$[1, \\infty)$",
+     "$(0, 1]$",
+     "$(-1, 1)$",
+     "$-\\infty < x < \\infty$"
+    ],
+    "answer_index": 1,
+    "bloom_level": "remember",
+    "difficulty": "easy",
+    "explanation": "The hyperbolic secant function is defined as $\\text{sech}(x) = \\frac{1}{\\cosh(x)}$. Since $\\cosh(x) \\ge 1$ for all real numbers, its reciprocal $\\text{sech}(x)$ takes values strictly greater than 0 and up to 1 inclusive, giving a range of $(0, 1]$ [5c422a3cc4fa:p27].",
+    "distractor_rationales": [
+     "This is the range of $\\cosh(x)$, not $\\text{sech}(x)$ [5c422a3cc4fa:p29].",
+     "This is the range of $\\tanh(x)$, not $\\text{sech}(x)$ [5c422a3cc4fa:p29].",
+     "This is the domain of $\\text{sech}(x)$, not its range [5c422a3cc4fa:p27]."
+    ],
+    "citations": [
+     "5c422a3cc4fa:p27"
+    ]
+   },
+   "blueprint_item": null,
+   "group_slides": [
+    "5c422a3cc4fa:p27",
+    "5c422a3cc4fa:p28",
+    "5c422a3cc4fa:p29",
+    "5c422a3cc4fa:p32",
+    "5c422a3cc4fa:p33"
+   ],
+   "code_issues": [],
+   "status": "unchecked",
+   "check_error": "Provider daily quota reached: {\"message\": \"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01ky7fn27nfwa89jtz8yx55j7f` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 196502, Requested 4944. Please try again in 10m24.672s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", \"type\": \"tokens\", \"code\": \"rate_limit_exceeded\"}"
+  }
+ ],
+ "parts": [
+  {
+   "slides": [
+    "5c422a3cc4fa:p3",
+    "5c422a3cc4fa:p4",
+    "5c422a3cc4fa:p5",
+    "5c422a3cc4fa:p6",
+    "5c422a3cc4fa:p7",
+    "5c422a3cc4fa:p8",
+    "5c422a3cc4fa:p9",
+    "5c422a3cc4fa:p10"
+   ],
+   "requested": 3,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 3.4209359000014956,
+    "usage": {
+     "promptTokenCount": 4108,
+     "candidatesTokenCount": 904,
+     "totalTokenCount": 5012,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 4108
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": true
+   },
+   "notes": "All three questions are derived directly from the provided lecture slides on hyperbolic functions and their identities."
+  },
+  {
+   "slides": [
+    "5c422a3cc4fa:p11",
+    "5c422a3cc4fa:p12",
+    "5c422a3cc4fa:p13",
+    "5c422a3cc4fa:p14",
+    "5c422a3cc4fa:p15",
+    "5c422a3cc4fa:p16",
+    "5c422a3cc4fa:p17",
+    "5c422a3cc4fa:p18"
+   ],
+   "requested": 2,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 2.741414900003292,
+    "usage": {
+     "promptTokenCount": 3677,
+     "candidatesTokenCount": 775,
+     "totalTokenCount": 4452,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 3677
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": true
+   },
+   "notes": "Generated two high-quality multiple-choice questions covering hyperbolic derivatives and logarithmic hyperbolic identities based strictly on the provided lecture slides."
+  },
+  {
+   "slides": [
+    "5c422a3cc4fa:p19",
+    "5c422a3cc4fa:p20",
+    "5c422a3cc4fa:p21",
+    "5c422a3cc4fa:p22",
+    "5c422a3cc4fa:p23",
+    "5c422a3cc4fa:p24",
+    "5c422a3cc4fa:p25",
+    "5c422a3cc4fa:p26"
+   ],
+   "requested": 2,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 3.336625699994329,
+    "usage": {
+     "promptTokenCount": 4407,
+     "candidatesTokenCount": 665,
+     "totalTokenCount": 5072,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 4407
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": true
+   },
+   "notes": "Generated two multiple-choice questions covering derivative formulas and function properties from the provided slides."
+  },
+  {
+   "slides": [
+    "5c422a3cc4fa:p27",
+    "5c422a3cc4fa:p28",
+    "5c422a3cc4fa:p29",
+    "5c422a3cc4fa:p32",
+    "5c422a3cc4fa:p33"
+   ],
+   "requested": 1,
+   "generation": {
+    "ok": true,
+    "error": null,
+    "seconds": 3.0388791000004858,
+    "usage": {
+     "promptTokenCount": 3050,
+     "candidatesTokenCount": 413,
+     "totalTokenCount": 3463,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 3050
+      }
+     ],
+     "serviceTier": "standard"
+    },
+    "cached": true
+   },
+   "notes": "Generated one high-quality multiple-choice question testing the properties of hyperbolic functions based on the provided slide evidence."
+  }
+ ]
+}

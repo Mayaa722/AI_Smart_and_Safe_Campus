@@ -1,0 +1,905 @@
+{
+ "67330f138075:p1|63d2a3b539f41768a91469d02657698c608fb549a400115f03527e96ff4706b3|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "67330f138075:p1",
+  "slide_type": "title",
+  "visual_elements": [
+   {
+    "type": "photo",
+    "informative": false
+   }
+  ],
+  "description": "This is a title slide for a presentation titled 'AWS Public Cloud Overview', presented by Dr. Mohamed ElGazzar. It features a decorative black and white photo of clouds on the left side, separated by a curved border.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "AWS Public Cloud Overview",
+   "Dr. Mohamed ElGazzar",
+   "Amazon Web Services"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "67330f138075:p3|3bd088edd515313e7197dec28708c8972575b208fa5208804858322c579b1808|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "67330f138075:p3",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "photo",
+    "informative": false
+   }
+  ],
+  "description": "This slide features a title 'AWS Global Infrastructure' at the top and a single bullet point detailing that AWS operates in multiple regions and availability zones to ensure high availability, scalability, and redundancy. On the left side of the slide, there is a decorative photo showing an aerial view of a city at dusk with glowing overlaid light arcs representing global connections.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "AWS Global Infrastructure",
+   "Regions",
+   "Availability Zones",
+   "High availability",
+   "Scalability",
+   "Redundancy"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "67330f138075:p5|57cc7a811cf20cae86f69ce64460325ce00574a212b0361aeb14062ebd9bfa06|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "67330f138075:p5",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "photo",
+    "informative": false
+   }
+  ],
+  "description": "The slide features a title 'AWS Storage Services' at the top right with a single bullet point detailing that Amazon S3, Amazon EBS, Amazon EFS, and AWS Backup ensure secure, scalable, and cost-effective storage solutions. On the left side of the slide, there is a decorative, blurred photo of stacked server racks with glowing lights.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "AWS Storage Services",
+   "Amazon S3",
+   "Amazon EBS",
+   "Amazon EFS",
+   "AWS Backup",
+   "cloud storage solutions"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "67330f138075:p6|ae5fdf2c611198300146948c086163961cb2c6d0085f70dd44694a7e043c9960|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "67330f138075:p6",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "photo",
+    "informative": false
+   }
+  ],
+  "description": "This slide features a decorative photograph of server racks on the left side with blue and yellow lights. On the right side, there is a heading titled AWS Database Services followed by a bullet point explaining that Amazon RDS and DynamoDB offer managed database solutions for diverse data needs.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "AWS Database Services",
+   "Amazon RDS",
+   "DynamoDB",
+   "managed database solutions"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "67330f138075:p7|975494e937baca26620d0a0aff5b8159cbd22c169bf8aae597cb2e4b87c3e182|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "67330f138075:p7",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "photo",
+    "informative": false
+   }
+  ],
+  "description": "This slide introduces AWS EC2 on the left side with a two-item bulleted list explaining that Amazon Elastic Compute Cloud (EC2) provides resizable compute capacity in the cloud and allows users to run virtual servers (instances) on demand. The right half of the slide features a decorative black and white photograph of clouds.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Introduction to AWS EC2",
+   "Amazon Elastic Compute Cloud",
+   "EC2",
+   "virtual servers",
+   "instances",
+   "compute capacity"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "67330f138075:p8|4b43086de23d8294cf3b3b338b34b10299cc4bf5d6c9582ca52d620a3459577b|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "67330f138075:p8",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "icon",
+    "informative": true
+   },
+   {
+    "type": "icon",
+    "informative": true
+   },
+   {
+    "type": "icon",
+    "informative": true
+   },
+   {
+    "type": "icon",
+    "informative": true
+   }
+  ],
+  "description": "The slide is titled \"Benefits of AWS EC2\" on the left side, separated by a vertical line from four horizontal content boxes on the right. Each box contains a descriptive text point accompanied by an informative icon on its left: a pair of red gears for scalability and flexibility, a green dollar sign for cost-effective pricing models, a purple padlock for secure and reliable, and a blue document icon for various instance types for different workloads.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Benefits of AWS EC2",
+   "Scalability and flexibility",
+   "Cost-effective pricing models",
+   "Secure and reliable",
+   "Various instance types for different workloads",
+   "AWS EC2 benefits"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "67330f138075:p9|7e740ec7e99b1273deb480acf96e8a28be98e3d3feaa7a9005cb52c602e0c0e2|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "67330f138075:p9",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "other",
+    "informative": true
+   }
+  ],
+  "description": "The slide titled 'EC2 Instance Types' lists five categories of Amazon EC2 instance types on the right side within colored horizontal rectangular blocks. Each category includes example instance families: General Purpose (e.g., t3, m5), Compute Optimized (e.g., c5), Memory Optimized (e.g., r5), Storage Optimized (e.g., i3), and Accelerated Computing (e.g., p4).",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "EC2 Instance Types",
+   "General Purpose",
+   "Compute Optimized",
+   "Memory Optimized",
+   "Storage Optimized",
+   "Accelerated Computing",
+   "AWS EC2"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "67330f138075:p11|17582d673f2ddc9db4a6b932bdaf21eb5da6a1c15f42302bc3f346f621aa5e7c|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "67330f138075:p11",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "photo",
+    "informative": false
+   }
+  ],
+  "description": "The slide is titled \"Launching an EC2 Instance\" and lists five sequential steps for the process using bullet points: 1. Select an Amazon Machine Image (AMI), 2. Choose an instance type, 3. Configure instance details, 4. Add storage, and 5. Configure security settings. On the right side, there is a decorative photo showing a film projector.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Launching an EC2 Instance",
+   "Amazon Machine Image",
+   "AMI",
+   "instance type",
+   "storage",
+   "security settings"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "67330f138075:p12|abb692a2f27e12cbf17bb67dbbb196c34fd1911d2771dbceabc1a551643414aa|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "67330f138075:p12",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "icon",
+    "informative": true
+   },
+   {
+    "type": "icon",
+    "informative": true
+   },
+   {
+    "type": "icon",
+    "informative": true
+   }
+  ],
+  "description": "The slide features a main heading 'Amazon Machine Images (AMI)' at the top. Below the heading, there are three horizontal point items, each preceded by a circular icon. The first icon shows a red database symbol next to the text 'AMIs are pre-configured templates for EC2 instances.' The second icon displays a green checkmark next to the text 'They include OS, applications, and configurations.' The third icon depicts a purple network hierarchy or configuration tree next to the text 'Users can create custom AMIs for their workloads.'",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Amazon Machine Images",
+   "AMI",
+   "EC2 instances",
+   "pre-configured templates",
+   "custom AMIs"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "67330f138075:p13|b8eeb86fe872ea76756fe6bd4996dad508862241ba00bcc21d9fd53d2bcd6c37|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "67330f138075:p13",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "diagram",
+    "informative": true
+   }
+  ],
+  "description": "The slide presents Elastic Load Balancing (ELB) using three rectangular content cards placed side by side against a white background with a dark blue header area. The first card states that ELB distributes incoming traffic across multiple EC2 instances. The second card notes that it improves fault tolerance and availability. The third card indicates that it supports Application, Network, and Classic Load Balancers.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Elastic Load Balancing",
+   "ELB",
+   "EC2 instances",
+   "fault tolerance",
+   "availability",
+   "Application Load Balancer",
+   "Network Load Balancer",
+   "Classic Load Balancer"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "67330f138075:p15|241d0fcc8719ede6154cf47091acf02a937bb711a2a8bb8d98c5cb68d4dae30b|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "67330f138075:p15",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "other",
+    "informative": true
+   }
+  ],
+  "description": "The slide features a dark blue section on the left displaying the main title \"Amazon EBS (Elastic Block Store)\". On the right side, against a white background, four rounded rectangular text boxes stacked vertically present the key points: the first box (blue) states \"- Block storage for EC2\", the second box (green) states \"- Persistent storage volumes\", the third box (light green) states \"- Suitable for databases and applications requiring frequent updates\", and the fourth box (orange) states \"- Types: General Purpose (gp3), Provisioned IOPS (io2), etc.\".",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Amazon EBS",
+   "Elastic Block Store",
+   "Block storage for EC2",
+   "Persistent storage volumes",
+   "General Purpose gp3",
+   "Provisioned IOPS io2"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "67330f138075:p16|ad28f783b047791a856f89dd49a26cabcbc1574222e5d996c70d000ae944cd5d|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "67330f138075:p16",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "icon",
+    "informative": true
+   },
+   {
+    "type": "icon",
+    "informative": true
+   },
+   {
+    "type": "icon",
+    "informative": true
+   },
+   {
+    "type": "icon",
+    "informative": true
+   }
+  ],
+  "description": "The slide presents Amazon EFS (Elastic File System) using four key points, each paired with a blue circular icon on the left. The first point describes file storage for AWS Cloud and on-premises, accompanied by a cloud sync icon. The second point highlights scalable, fully managed NFS file system capabilities, shown next to a stacked server icon. The third point explains shared access for multiple EC2 instances, represented by a branching flowchart icon. The fourth point lists use cases such as content management and web serving, accompanied by a computer monitor icon.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Amazon EFS",
+   "Elastic File System",
+   "AWS Cloud services",
+   "NFS file system",
+   "EC2 instances",
+   "shared access",
+   "content management",
+   "web serving"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "67330f138075:p17|0b89ca74d73db57626c73fa060dbcab35b4175d529335198d4dcc9c148809e6c|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "67330f138075:p17",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "photo",
+    "informative": false
+   }
+  ],
+  "description": "This slide is titled 'Amazon Glacier / S3 Glacier'. On the left, it contains a bulleted list describing the service's features and use cases: low-cost archival storage, long-term backup and data archiving, retrieval times from minutes to hours, and use cases such as compliance archives and digital preservation. On the right side, there is a decorative photo showing a glacier landscape under a cloudy, sunset-toned sky.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Amazon Glacier",
+   "S3 Glacier",
+   "archival storage",
+   "long-term backup",
+   "data archiving",
+   "retrieval times",
+   "compliance archives"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "67330f138075:p18|d6cc2f9e076ac4754919d9ba62b524674ec4a1bbb5b2be27d0da0e73963001bc|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "67330f138075:p18",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "icon",
+    "informative": true
+   },
+   {
+    "type": "icon",
+    "informative": true
+   },
+   {
+    "type": "icon",
+    "informative": true
+   },
+   {
+    "type": "icon",
+    "informative": true
+   }
+  ],
+  "description": "The slide is titled \"Comparison Summary\" on the left side. On the right side, four horizontal light-gray boxes list four types of storage with a corresponding icon on the left of each box: S3 with a server rack icon, described as object storage, scalable, general purpose; EBS with a droplet icon, described as block storage, persistent, fast access; EFS with a folder icon, described as file storage, shared access; and Glacier with a landscape/mountain icon, described as archival storage.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Comparison Summary",
+   "S3 object storage",
+   "EBS block storage",
+   "EFS file storage",
+   "Glacier archival storage",
+   "AWS storage services"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "67330f138075:p19|0911a17cb21a144f91cc4ff1c1e6d5d305e553e4da4888d6388b17006838e7bb|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "67330f138075:p19",
+  "slide_type": "section_divider",
+  "visual_elements": [
+   {
+    "type": "other",
+    "informative": true
+   }
+  ],
+  "description": "The slide features a section divider design with a large dark red circle on the left containing the white text 'AWS Auto Scaling' and a small blue circle at its bottom left edge. To the right, a bullet point states: 'Automatically adjust capacity to maintain steady, predictable performance at the lowest possible cost.' A purple dashed curved line appears near the top right.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "AWS Auto Scaling",
+   "maintain steady predictable performance",
+   "lowest possible cost"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "67330f138075:p20|decb4275b697c4479723be19abe1c4f89c87e9b504860ae08078950cc4e3455d|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "67330f138075:p20",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "other",
+    "informative": true
+   },
+   {
+    "type": "icon",
+    "informative": false
+   },
+   {
+    "type": "other",
+    "informative": false
+   }
+  ],
+  "description": "This slide features a large reddish-brown circular shape on the left with white text reading \"What is AWS Auto Scaling?\". To the right, a bulleted list details three key points about AWS Auto Scaling: it monitors applications, automatically adjusts capacity to maintain performance and cost, and supports multiple AWS services such as ECS, DynamoDB, and Aurora. There is a small teal circle overlapping the bottom left of the red circle, and a curved dashed purple line in the upper right corner.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "AWS Auto Scaling",
+   "Monitors your applications",
+   "Automatically adjusts capacity",
+   "ECS",
+   "DynamoDB",
+   "Aurora"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "67330f138075:p22|0768fbb354fb682022951657fb45ce04b3ef73d6df9a2cecbe36b3863b8a55eb|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "67330f138075:p22",
+  "slide_type": "content",
+  "visual_elements": [],
+  "description": "The slide is titled \"Auto Scaling (EC2)\" on the left side, separated by a vertical red line from three bullet points on the right. The bullet points explain that it automatically adjusts the EC2 instance count based on demand, ensures availability and cost efficiency, and works with scaling policies and health checks.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Auto Scaling",
+   "EC2",
+   "instance count",
+   "scaling policies",
+   "health checks"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "67330f138075:p23|f054a628d93ef3b71e2d2f8c491ba61a9c7f08540012c147cddd44bf455e35a3|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "67330f138075:p23",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "icon",
+    "informative": true
+   },
+   {
+    "type": "icon",
+    "informative": true
+   },
+   {
+    "type": "icon",
+    "informative": true
+   },
+   {
+    "type": "other",
+    "informative": false
+   }
+  ],
+  "description": "The slide features a black left panel titled 'Components of Auto Scaling' with decorative zig-zag lines at the top, a small circle, and a striped circle at the bottom right. The right side has three light grey horizontal container boxes, each paired with an icon on the left. The top box contains a hierarchical node icon and describes the Auto Scaling Group (ASG) as a logical grouping of EC2 instances. The middle box contains a user-with-laptop icon and details the Launch Configuration/Template, which defines instance configuration. The bottom box contains a computer chip icon and outlines Scaling Policies, which provide rules for scaling in and out.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Components of Auto Scaling",
+   "Auto Scaling Group",
+   "ASG",
+   "EC2 instances",
+   "Launch Configuration",
+   "Launch Template",
+   "Scaling Policies",
+   "scaling in and out"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "67330f138075:p24|21cc618b8b91715fb09b71aafb4990d8a972ec40bf6696a314b2e6d61ff7c89b|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "67330f138075:p24",
+  "slide_type": "content",
+  "visual_elements": [],
+  "description": "The slide is titled \"Scaling Types\" and lists three different methods of scaling separated by horizontal lines. The first is Dynamic Scaling, which responds to demand changes automatically. The second is Predictive Scaling, which forecasts future traffic and scales in advance. The third is Scheduled Scaling, which scales based on a schedule.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Scaling Types",
+   "Dynamic Scaling",
+   "Predictive Scaling",
+   "Scheduled Scaling"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "67330f138075:p25|e3ee4aca936351bcefa0d74f624422a16b297a7846c363ce593db8f010bf8519|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "67330f138075:p25",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "other",
+    "informative": true
+   }
+  ],
+  "description": "The slide is titled \"Use Cases\" and presents three distinct application scenarios arranged vertically inside rounded colored boxes. The first box is red and lists \"Web applications with variable traffic\". The second box is brownish-yellow and lists \"Batch processing\". The third box is green and lists \"E-commerce websites during sales/events\". A vertical red line separates the title on the left from the three list items on the right.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Use Cases",
+   "Web applications with variable traffic",
+   "Batch processing",
+   "E-commerce websites during sales/events"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "67330f138075:p26|9db8b7999f63bca44ba6c298a8cb724989f8bcc843186f1b005d6efcc56a9fc1|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "67330f138075:p26",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "icon",
+    "informative": true
+   },
+   {
+    "type": "icon",
+    "informative": true
+   },
+   {
+    "type": "icon",
+    "informative": true
+   },
+   {
+    "type": "icon",
+    "informative": true
+   }
+  ],
+  "description": "The slide titled Best Practices presents four key recommendations laid out in a grid with corresponding icons. The first point, accompanied by a bowl of fruit icon, is to use health checks to replace unhealthy instances. The second point, with opposing horizontal arrows, is to combine with Elastic Load Balancer (ELB). The third point, featuring a surveillance camera warning sign icon, is to use CloudWatch for monitoring. The fourth point, marked by a checkmark icon, is to test scaling policies regularly.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Best Practices",
+   "Health Checks",
+   "Elastic Load Balancer",
+   "ELB",
+   "CloudWatch",
+   "Monitoring",
+   "Scaling Policies"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "67330f138075:p28|0dff3d813b571ee84f4fbc4bbc282487e378e6aed663b9a57d5c5870b7a80d21|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "67330f138075:p28",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "other",
+    "informative": false
+   }
+  ],
+  "description": "The slide features a large reddish-brown circle on the left containing the white text \"Amazon CloudWatch\" and a small blue dot at its bottom-left edge. To the right, a bullet point states: \"Monitoring and observability service for AWS resources and applications.\"",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Amazon CloudWatch",
+   "Monitoring and observability service",
+   "AWS resources and applications"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "67330f138075:p29|bc60f278e294e492d40a8e22495fa6b52e64fded1ce35429229cf5e634e8d593|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "67330f138075:p29",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "icon",
+    "informative": true
+   },
+   {
+    "type": "icon",
+    "informative": true
+   },
+   {
+    "type": "icon",
+    "informative": true
+   }
+  ],
+  "description": "The slide features the title 'What is Amazon CloudWatch?' on the left side over a light brush stroke background. On the right side, there are three horizontal rounded rectangular containers, each containing an icon and a bullet point. The first container has a red microchip icon and states that it collects monitoring and operational data. The second container has a green line chart icon and states that it provides metrics, logs, and events. The third container has a purple robot icon and states that it enables automated responses to changes.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Amazon CloudWatch",
+   "Collects monitoring and operational data",
+   "Provides metrics, logs, and events",
+   "Enables automated responses to changes",
+   "CloudWatch features"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "67330f138075:p30|e720b47413bc2ef08f53ca008871aa9d6f89fee1942936235058c204086298b0|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "67330f138075:p30",
+  "slide_type": "content",
+  "visual_elements": [],
+  "description": "The slide lists five key features of Amazon CloudWatch within horizontal colored bars arranged in a vertical stack. Each feature is presented with a hyphen and a short description: Metrics for real-time monitoring, Logs for centralized logging, Alarms for automated alerts and actions, Dashboards for customizable visualizations, and Events to detect and react to changes.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Key Features",
+   "Metrics",
+   "Logs",
+   "Alarms",
+   "Dashboards",
+   "Events",
+   "Amazon CloudWatch"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "67330f138075:p31|a8ba542ea0cbb611d6b2362e5e655b0f1aeca625f07b13f7f439ddfa208377d0|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "67330f138075:p31",
+  "slide_type": "content",
+  "visual_elements": [],
+  "description": "The slide is titled CloudWatch Metrics and presents three key points in colored rectangular blocks. The top blue block notes that it supports standard and custom metrics. The middle green block states that it tracks resource utilization and performance. The bottom orange block lists examples including CPUUtilization, NetworkIn/Out, and DiskReadOps.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "CloudWatch Metrics",
+   "Standard and custom metrics",
+   "resource utilization",
+   "performance",
+   "CPUUtilization",
+   "NetworkIn/Out",
+   "DiskReadOps"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "67330f138075:p32|95f0167565435ef188d486b3dc636acce9ddd65b56e911f9be174d51137c2126|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "67330f138075:p32",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "icon",
+    "informative": true
+   },
+   {
+    "type": "icon",
+    "informative": true
+   },
+   {
+    "type": "icon",
+    "informative": true
+   }
+  ],
+  "description": "The slide features the title \"CloudWatch Logs\" on the left side against a light brushstroke background. On the right, three horizontal content boxes display features of CloudWatch Logs with corresponding icons. The top box contains a red floppy disk icon and states it collects, monitors, and store log files. The middle box shows a green cloud icon indicating support for logs from AWS services and custom applications. The bottom box shows a purple question mark icon and mentions usage with CloudWatch Logs Insights for querying.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "CloudWatch Logs",
+   "Collect log files",
+   "Monitor log files",
+   "Store log files",
+   "AWS services logs",
+   "Custom applications logs",
+   "CloudWatch Logs Insights"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "67330f138075:p33|82e32d7f4cb59ffbc72e946412e6b9ee2d45120db24cea5f35a416a5a50330c9|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "67330f138075:p33",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "icon",
+    "informative": true
+   },
+   {
+    "type": "icon",
+    "informative": true
+   },
+   {
+    "type": "icon",
+    "informative": true
+   }
+  ],
+  "description": "The slide features the title 'CloudWatch Alarms' on the left side over a light brush stroke background. On the right, three horizontal container boxes each display an informative icon followed by bullet points detailing key features: the first box shows a red gauge icon and the text '- Set thresholds on metrics', the second box shows a green processor/chip icon and the text '- Trigger notifications or actions (e.g., Auto Scaling)', and the third box shows a purple connected nodes/network icon and the text '- Integrated with Amazon SNS for alerts'.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "CloudWatch Alarms",
+   "Set thresholds on metrics",
+   "Auto Scaling",
+   "Amazon SNS"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "67330f138075:p35|5fe9ff0ae0a1951119ec962a922e29d038ba68cc18cf00ac4f30c33ff8232a69|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "67330f138075:p35",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "other",
+    "informative": true
+   }
+  ],
+  "description": "The slide titled Use Cases features four horizontal rounded rectangular text boxes stacked vertically against a white background, each containing a specific use case listed with a hyphen. The first box is light blue and reads Monitoring EC2 instances. The second box is green and reads Application performance tracking. The third box is yellowish-green and reads Log analysis and troubleshooting. The fourth box is orange and reads Automation and scaling.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Use Cases",
+   "Monitoring EC2 instances",
+   "Application performance tracking",
+   "Log analysis and troubleshooting",
+   "Automation and scaling"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "67330f138075:p36|949bde0dff714a8766aa80cc063a21147939d4cd6e3b22c8bb1f6d04ae08c59f|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "67330f138075:p36",
+  "slide_type": "content",
+  "visual_elements": [],
+  "description": "The slide features a dark blue banner on the left side with the word 'Summary' displayed vertically. On the right side against a white background, there are three horizontal rounded rectangular callout boxes stacked vertically, each containing bullet point text summarizing key aspects of CloudWatch in AWS.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Summary",
+   "CloudWatch",
+   "unified monitoring",
+   "observability in AWS",
+   "performance optimization",
+   "incident response"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "67330f138075:p2|13519f767a72a306b05ff4580c8615956e7735aab107230d21b8a38ad7cc7c5d|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "67330f138075:p2",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "photo",
+    "informative": false
+   }
+  ],
+  "description": "The slide features the title 'Introduction to AWS Public Cloud' on the left side, followed by a bullet point explaining that Amazon Web Services (AWS) is a comprehensive and widely adopted cloud platform with over 200 fully featured services globally. On the right side of the slide is a decorative abstract photo showing interconnected nodes represented as white rings on a blue surface.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Introduction to AWS Public Cloud",
+   "Amazon Web Services",
+   "AWS",
+   "cloud platform",
+   "200 fully featured services"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "67330f138075:p4|d3e851ec756c5c6876f8230ee99137e422388ffe0a17d991681415ab52d783e3|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "67330f138075:p4",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "photo",
+    "informative": false
+   }
+  ],
+  "description": "The slide features a decorative photo of server racks on the left side. On the right side, the title \"AWS Compute Services\" is displayed above a bullet point stating that Amazon EC2 and AWS Lambda provide scalable computing resources for various workloads.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "AWS Compute Services",
+   "Amazon EC2",
+   "AWS Lambda",
+   "scalable computing resources",
+   "workloads"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "67330f138075:p10|ee664dc7d2aae3b6bb3b28c2e16003e671c3fc36b7086d751c1d497812cdf830|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "67330f138075:p10",
+  "slide_type": "content",
+  "visual_elements": [],
+  "description": "The slide presents a numbered list of five EC2 pricing models used in cloud computing. On the left, the main title reads \"EC2 Pricing Models\". On the right, separated by a vertical line, five pricing options are listed vertically: On-Demand Instances, Reserved Instances, Spot Instances, Savings Plans, and Dedicated Hosts.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "EC2 Pricing Models",
+   "On-Demand Instances",
+   "Reserved Instances",
+   "Spot Instances",
+   "Savings Plans",
+   "Dedicated Hosts"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "67330f138075:p14|373cbf20107f5c7b9859da2398857f130c57ef6248b60dafab08bd251e49a3b4|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "67330f138075:p14",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "icon",
+    "informative": true
+   },
+   {
+    "type": "icon",
+    "informative": true
+   },
+   {
+    "type": "icon",
+    "informative": true
+   },
+   {
+    "type": "icon",
+    "informative": true
+   }
+  ],
+  "description": "The slide features the title \"Amazon S3 (Simple Storage Service)\" on the left side. On the right side, four bullet points are displayed inside individual light grey horizontal cards, each accompanied by an illustrative icon on the left. The first card has a reddish-brown database icon and states \"Object storage service\". The second card has a green floppy disk icon and states \"Ideal for backup, archive, and big data\". The third card has a purple server/shield icon and states \"Scalable and durable\". The fourth card has a blue cloud and landscape icon and states \"Common use: hosting static websites, data lakes\".",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Amazon S3",
+   "Simple Storage Service",
+   "Object storage service",
+   "backup archive and big data",
+   "scalable and durable",
+   "hosting static websites",
+   "data lakes"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "67330f138075:p21|cdb1d55f6d076db3833f14a49f94e15c3281a3950a3c28c046df47bd19326def|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "67330f138075:p21",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "icon",
+    "informative": true
+   },
+   {
+    "type": "icon",
+    "informative": true
+   },
+   {
+    "type": "icon",
+    "informative": true
+   },
+   {
+    "type": "icon",
+    "informative": true
+   }
+  ],
+  "description": "The slide presents four key benefits arranged horizontally, each paired with a colored circular icon. From left to right: a red circle containing a computer processor icon corresponds to 'IMPROVED APPLICATION AVAILABILITY'; a green circle containing a checkmark corresponds to 'BETTER FAULT TOLERANCE'; a purple circle containing a bank note/money icon corresponds to 'COST MANAGEMENT'; and a blue circle containing a rising line chart corresponds to 'SCALABLE BASED ON DEMAND'.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Key Benefits",
+   "IMPROVED APPLICATION AVAILABILITY",
+   "BETTER FAULT TOLERANCE",
+   "COST MANAGEMENT",
+   "SCALABLE BASED ON DEMAND"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "67330f138075:p27|c7ebd7cadfb3cfdb9dbb7463ffcf9f700aaad8b602f913b685dd65cec3312877|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "67330f138075:p27",
+  "slide_type": "content",
+  "visual_elements": [],
+  "description": "The slide presents a summary of AWS Auto Scaling on a white background with a light brush-stroke design on the left side bearing the title 'Summary'. On the right side, three rounded rectangular text boxes appear stacked vertically. The top box is blue and states that AWS Auto Scaling ensures performance and cost efficiency. The middle box is green and notes that it works across various services. The bottom box is orange and highlights that it is essential for building resilient and scalable applications.",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "Summary",
+   "AWS Auto Scaling",
+   "performance and cost efficiency",
+   "resilient and scalable applications"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ },
+ "67330f138075:p34|75dc9d933cf99d801f35b39b477cc07a1132a4b5e575e83b47e80fc068c53f4d|985520bcf8d22d85|gemini-3.5-flash-lite": {
+  "slide_id": "67330f138075:p34",
+  "slide_type": "content",
+  "visual_elements": [
+   {
+    "type": "flowchart",
+    "informative": true
+   }
+  ],
+  "description": "The slide features the title \"CloudWatch Dashboards\" on the left and a flowchart on the right consisting of three rectangular boxes connected by arrows. The top-left red box contains the text \"- Create customized views of metrics\". An arrow points right to a gold box on the top-right containing \"- Visualize application and infrastructure health\". A green arrow points down and left from the gold box to a bottom green box containing \"- Share dashboards across teams\".",
+  "transcription": "",
+  "tables": [],
+  "search_terms": [
+   "CloudWatch Dashboards",
+   "Create customized views of metrics",
+   "Visualize application and infrastructure health",
+   "Share dashboards across teams",
+   "flowchart"
+  ],
+  "text_conflicts": [],
+  "unreadable": []
+ }
+}
