@@ -1,0 +1,107 @@
+{
+  "model_name": "S3D Kinetics-400 Pretrained RGB-Only Violence Detector",
+  "architecture": "torchvision.models.video.s3d(weights=None) with classifier=Sequential(Dropout(0.3), Conv3d(1024, 1, 1))",
+  "s3d_checkpoint_file": "models/s3d_kinetics_violence_best.pth",
+  "s3d_checkpoint_sha256": "11c8c02f0ea9873a1b6703a95fd08d6c913415f9844c2d0e3f4a114fccaa4b4a",
+  "s3d_size_bytes": 31898446,
+  "yolo_detector_file": "models/yolo11n.pt",
+  "yolo_detector_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+  "input_tensor": {
+    "name": "rgb",
+    "shape": [
+      1,
+      3,
+      16,
+      224,
+      224
+    ],
+    "dtype": "float32",
+    "fps": 7.5,
+    "optical_flow": false,
+    "roi_crop": false
+  },
+  "normalization": {
+    "scale": "pixel / 255.0",
+    "mean": [
+      0.43216,
+      0.394666,
+      0.37645
+    ],
+    "std": [
+      0.22803,
+      0.22145,
+      0.216989
+    ]
+  },
+  "calibration": {
+    "temperature_T": 1.341072,
+    "tau_raw": 0.4331,
+    "tau_cal": 0.45,
+    "borderline_margin": 0.08,
+    "alert_threshold_sym": 0.53,
+    "normal_floor_sym": 0.37,
+    "fast_alert_high_conf": 0.8
+  },
+  "stage1_depth_aware_multigroup": {
+    "detector": "yolo11n.pt",
+    "conf": 0.25,
+    "iou": 0.5,
+    "imgsz": 640,
+    "classes": [
+      0
+    ],
+    "min_group_size": 3,
+    "eps_foot_h": 1.0,
+    "min_height_ratio": 0.55,
+    "vert_depth_weight": 1.3,
+    "min_pack_density": 0.42,
+    "min_avg_degree": 1.6,
+    "bystander_pruning_ratio": 0.35
+  },
+  "golden_4_demo_clips_parity": [
+    {
+      "demo_video": "01_fight_clear_TP__file_001601.avi",
+      "s3d_gpu_fp16_p_cal": 0.9092,
+      "s3d_cpu_fp32_p_cal": 0.9092,
+      "abs_diff": 2.3e-05,
+      "persons_med": 1.5,
+      "dbscan_cluster": 1.0,
+      "close_pair": true,
+      "final_state": "F",
+      "guard_reason": "alert_above_sym_threshold"
+    },
+    {
+      "demo_video": "02_nonfight_clear_TN__file_001808.avi",
+      "s3d_gpu_fp16_p_cal": 0.0616,
+      "s3d_cpu_fp32_p_cal": 0.0618,
+      "abs_diff": 0.000123,
+      "persons_med": 2.0,
+      "dbscan_cluster": 1.0,
+      "close_pair": true,
+      "final_state": "N",
+      "guard_reason": "normal_below_sym_floor"
+    },
+    {
+      "demo_video": "03_borderline_uncertain__file_001772.avi",
+      "s3d_gpu_fp16_p_cal": 0.1152,
+      "s3d_cpu_fp32_p_cal": 0.115,
+      "abs_diff": 0.000211,
+      "persons_med": 2.5,
+      "dbscan_cluster": 2.0,
+      "close_pair": true,
+      "final_state": "N",
+      "guard_reason": "normal_below_sym_floor"
+    },
+    {
+      "demo_video": "04_hard_fight_FN_failure__file_001609.avi",
+      "s3d_gpu_fp16_p_cal": 0.0619,
+      "s3d_cpu_fp32_p_cal": 0.0619,
+      "abs_diff": 2.8e-05,
+      "persons_med": 0.5,
+      "dbscan_cluster": 0.5,
+      "close_pair": false,
+      "final_state": "N",
+      "guard_reason": "suppressed_1_person_low_conf"
+    }
+  ]
+}

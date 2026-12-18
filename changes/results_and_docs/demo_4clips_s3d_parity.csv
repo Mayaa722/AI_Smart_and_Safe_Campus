@@ -1,0 +1,5 @@
+demo_video,s3d_gpu_fp16_p_cal,s3d_cpu_fp32_p_cal,abs_diff,persons_med,dbscan_cluster,close_pair,final_state,guard_reason
+01_fight_clear_TP__file_001601.avi,0.9092,0.9092,2.3e-05,1.5,1.0,True,F,alert_above_sym_threshold
+02_nonfight_clear_TN__file_001808.avi,0.0616,0.0618,0.000123,2.0,1.0,True,N,normal_below_sym_floor
+03_borderline_uncertain__file_001772.avi,0.1152,0.115,0.000211,2.5,2.0,True,N,normal_below_sym_floor
+04_hard_fight_FN_failure__file_001609.avi,0.0619,0.0619,2.8e-05,0.5,0.5,False,N,suppressed_1_person_low_conf

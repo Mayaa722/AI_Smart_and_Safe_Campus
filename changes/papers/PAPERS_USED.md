@@ -1,0 +1,8 @@
+# Free 2024-2026 Research Papers Supporting the Revised Architecture
+
+1. **Vi-SAFE (Chang et al., Sep 2025)** — *Vi-SAFE: A Spatial-Temporal Framework for Efficient Violence Detection in Public Surveillance* ([arXiv:2509.13210](https://arxiv.org/abs/2509.13210)) -> `Vi-SAFE_2025_arXiv2509.13210.pdf`
+2. **Short-Window Sliding CCTV Violence Detection (Jung et al., Nov 2025 / Rev. Sep 2026)** — *Short-Window Sliding Learning for Real-Time Violence Detection via LLM-based Auto-Labeling* ([arXiv:2511.10866](https://arxiv.org/abs/2511.10866)) -> `ShortWindow_Sliding_Violence_2025_arXiv2511.10866.pdf`
+3. **CUE-Net (2024)** — *CUE-Net: Violence Detection Video Analytics with Spatial Cropping, Enhanced UniformerV2 and Modified Efficient Additive Attention* ([arXiv:2404.18952](https://arxiv.org/abs/2404.18952)) -> `CUE-Net_2024_arXiv2404.18952.pdf`
+4. **FuseMamba-VD (Jun 2025)** — *Dual Branch VideoMamba with Gated Class Token Fusion for Violence Detection* ([arXiv:2506.03162](https://arxiv.org/abs/2506.03162)) -> `FuseMamba-VD_2025_arXiv2506.03162.pdf`
+5. **Lightweight 3D CNN vs. VLM Violence Detection (Thuau et al., Nov 2025)** — *Federated Learning for Video Violence Detection: Complementary Roles of Lightweight CNNs and Vision-Language Models for Energy-Efficient Use* ([arXiv:2511.07171](https://arxiv.org/abs/2511.07171)) -> `Federated_3DCNN_vs_VLM_Violence_2025_arXiv2511.07171.pdf`
+6. **YOLO + Improved DBSCAN Dense Crowd Detection (Yuan & Ma, Dec 2024)** — *Research on Dense Crowd Area Detection Method Based on Improved YOLOv5 and Improved DBSCAN Clustering Algorithm*, J. Applied Math. & Physics 12(12):4206-4212 ([DOI: 10.4236/jamp.2024.1212259](https://doi.org/10.4236/jamp.2024.1212259)) -> `Yuan_Ma_2024_YOLO_DBSCAN_Dense_Crowd.pdf`

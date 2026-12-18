@@ -1,0 +1,12 @@
+Benchmark / Metric,OLD Baseline Exp C (FGN+Flow),OLD HardNeg Exp C v4 (FGN+Flow),NEW S3D RGB-Only (Stage 2),NEW Full 3-Stage Pipeline
+RWF-400 Official Test — ROC-AUC,0.8889,0.891,0.9289,0.9289
+RWF-400 Official Test — PR-AUC,0.8653,0.8886,0.9057,0.9057
+RWF-400 Official Test — Accuracy (%),80.75,79.75,87.75,87.75
+RWF-400 Official Test — Fight Recall (%),84.0,83.5,88.0,85.5
+RWF-400 Official Test — Specificity (%),77.5,76.0,87.5,90.0
+RLVS-399 Zero-Shot — ROC-AUC,0.8413,0.6573,0.7811,0.7811
+RLVS-399 Zero-Shot — Accuracy (%),65.91,59.15,68.17,66.67
+RLVS-399 Zero-Shot — NonFight False-Alarm Rate (% ↓),66.5,55.5,10.5,8.5
+Fight(200) vs HardNeg(213) — Separation ROC-AUC,0.5492,0.7845,0.9845,0.9845
+Unseen Sports/Running/Fire (N=213) — Alert FP (% ↓),69.48,40.38,0.47,0.0
+"Unseen Peaceful Crowds (6 Seqs, N=92) — Violent FP (% ↓)",Not Evaluated,Not Evaluated,0.0,0.0
