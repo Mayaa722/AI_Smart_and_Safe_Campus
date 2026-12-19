@@ -1,0 +1,98 @@
+export type CampusRole = 'STUDENT' | 'PROFESSOR' | 'THERAPIST';
+
+export interface User {
+  user_id: string;
+  name: string;
+  email: string;
+  role: CampusRole;
+}
+
+export interface LoginResponse {
+  access_token: string;
+  token_type: string;
+  idle_timeout_minutes: number;
+  user: User;
+}
+
+export interface CampusAlert {
+  alert_id: string;
+  incident_id?: string;
+  action_type: string;
+  instructions: string;
+  location?: string;
+  sent_at: string;
+  acknowledged?: boolean;
+}
+
+export interface Course {
+  course_id: string;
+  code: string;
+  title: string;
+}
+
+export interface LectureSummary {
+  lecture_id: string;
+  course_id?: string;
+  title: string;
+  sequence?: number;
+  published_count?: number;
+}
+
+export interface LectureMaterial {
+  material_id: string;
+  file_name: string;
+  media_type?: string;
+  status: string;
+  error?: string | null;
+  uploaded_at?: string;
+}
+
+export interface GeneratedContent {
+  content_id: string;
+  content_type: 'SUMMARY' | 'EXPLANATION';
+  topic?: string | null;
+  status: string;
+  body?: string;
+  text?: string;
+  citations?: unknown[];
+  created_at?: string;
+}
+
+export interface ConsentState {
+  analysis: boolean;
+  trends: boolean;
+  chat: boolean;
+  therapist: boolean;
+  academic: boolean;
+  updated_at?: string | null;
+}
+
+export interface CheckIn {
+  check_in_id: string;
+  mood: number;
+  stress: number;
+  submitted_at: string;
+}
+
+export interface BloomChatSummary {
+  conversation_id: string;
+  started_at: string;
+  ended_at?: string | null;
+  saved?: boolean;
+}
+
+export interface TherapistAlert {
+  alert_id: string;
+  student_id?: string;
+  student_name?: string;
+  alert_type: string;
+  risk_level: number;
+  status: 'OPEN' | 'IN_REVIEW' | 'CLOSED';
+  summary?: string;
+  created_at: string;
+  decision?: {
+    type: 'FOLLOW_UP' | 'NO_ACTION';
+    note?: string | null;
+    decided_at?: string;
+  } | null;
+}

@@ -1,0 +1,186 @@
+:root {
+  /* Security Dark Ops (Figma 16:4012) */
+  --ops-bg: #0f172a;
+  --ops-surface: #111c30;
+  --ops-card: #1e293b;
+  --ops-border: #334155;
+  --ops-text: #f1f5f9;
+  --ops-muted: #94a3b8;
+  --ops-emerald: #43d5a0;
+  --ops-danger: #ef545d;
+  --ops-warning: #f6b85a;
+  --ops-blue: #2563eb;
+
+  /* Clinic Light Medical (Figma 16:6500) */
+  --clinic-bg: #f3f5f8;
+  --clinic-surface: #ffffff;
+  --clinic-border: #cbd3df;
+  --clinic-text: #152033;
+  --clinic-muted: #536175;
+  --clinic-emerald: #06734f;
+  --clinic-emerald-bright: #10b981;
+  --clinic-violet: #7c3aed;
+  --clinic-violet-soft: #f3eeff;
+  --clinic-danger: #b91c32;
+  --clinic-danger-soft: #fff1f2;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--ops-bg);
+  color: var(--ops-text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mono {
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input, select, textarea {
+  font-family: inherit;
+}
+
+/* Badges */
+.coming-soon-badge {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.coming-soon-dark {
+  color: #94a3b8;
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid #334155;
+}
+
+.coming-soon-light {
+  color: #536175;
+  background: #e8edf3;
+  border: 1px solid #cbd3df;
+}
+
+/* Dark Ops Cards & Controls */
+.ops-card {
+  position: relative;
+  background: var(--ops-surface);
+  border: 1px solid var(--ops-border);
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.ops-card-static {
+  position: relative;
+  background: rgba(17, 28, 48, 0.7);
+  border: 1px dashed var(--ops-border);
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.ops-input, .ops-select, .ops-textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--ops-border);
+  background: var(--ops-bg);
+  color: var(--ops-text);
+  font-size: 13.5px;
+  outline: none;
+}
+
+.ops-input:focus, .ops-select:focus, .ops-textarea:focus {
+  border-color: var(--ops-blue);
+}
+
+/* Clinic Light Cards & Controls */
+.clinic-card {
+  position: relative;
+  background: var(--clinic-surface);
+  border: 1px solid var(--clinic-border);
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.clinic-card-static {
+  position: relative;
+  background: #ffffff;
+  border: 1px dashed var(--clinic-border);
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.clinic-input, .clinic-select, .clinic-textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--clinic-border);
+  background: #fff;
+  color: var(--clinic-text);
+  font-size: 13.5px;
+  outline: none;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  transition: all 0.15s;
+}
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-sm { padding: 5px 10px; font-size: 12px; }
+.btn-blue { background: #2563eb; color: #fff; }
+.btn-blue:hover:not(:disabled) { background: #1d4ed8; }
+.btn-danger { background: #dc2626; color: #fff; }
+.btn-danger:hover:not(:disabled) { background: #b91c1c; }
+.btn-emerald { background: #06734f; color: #fff; }
+.btn-emerald:hover:not(:disabled) { background: #045d3f; }
+.btn-violet { background: #7c3aed; color: #fff; }
+.btn-violet:hover:not(:disabled) { background: #6d28d9; }
+.btn-ops-outline { background: transparent; color: var(--ops-text); border-color: var(--ops-border); }
+.btn-ops-outline:hover:not(:disabled) { background: var(--ops-card); }
+.btn-clinic-outline { background: #fff; color: var(--clinic-text); border-color: var(--clinic-border); }
+.btn-clinic-outline:hover:not(:disabled) { background: #e8edf3; }
+
+/* Pills */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.pill-red { background: rgba(239, 84, 93, 0.18); color: #fda4af; }
+.pill-amber { background: rgba(246, 184, 90, 0.18); color: #fcd34d; }
+.pill-emerald { background: rgba(67, 213, 160, 0.16); color: #43d5a0; }
+.pill-slate { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; }
+.pill-clinic-red { background: var(--clinic-danger-soft); color: var(--clinic-danger); }
+.pill-clinic-violet { background: var(--clinic-violet-soft); color: var(--clinic-violet); }
+.pill-clinic-emerald { background: #ecfdf5; color: var(--clinic-emerald); }
