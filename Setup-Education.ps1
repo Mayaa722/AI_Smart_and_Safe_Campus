@@ -52,4 +52,3 @@ try {
         Write-Warning "Kept existing .env. Check SEARCH_EMBED, SEARCH_RANK and SEARCH_ASSETS_DIR ($Assets)."
     }
 } finally { Pop-Location }
-

@@ -15,4 +15,3 @@ if __name__ == "__main__":
         if not (folder / weights).is_file():
             raise FileNotFoundError(weights)
         (folder / "revision.txt").write_text(revision, encoding="ascii")
-

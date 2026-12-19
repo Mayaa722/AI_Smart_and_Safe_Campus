@@ -44,4 +44,3 @@ try {
     if ($search -and !$search.HasExited) { taskkill.exe /PID $search.Id /T /F | Out-Null }
     Pop-Location
 }
-

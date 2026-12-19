@@ -19,4 +19,3 @@ try {
     $env:PYTHONPATH = $oldPath
     Pop-Location
 }
-

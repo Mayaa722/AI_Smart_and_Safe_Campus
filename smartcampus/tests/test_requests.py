@@ -189,3 +189,128 @@ def test_bad_override(tmp_path):
         with pytest.raises(ValueError):
             managed.profile(path)
 
+
+def test_offline_resolution_keeps_attempts(transport):
+    from smartcampus.reconcile import reconcile
+    build, sent, queue = transport
+    c = build()
+    queue.append(requests.ReadTimeout())
+    with pytest.raises(DispatchBlocked):
+        ask(c)
+    path = c.journal.path
+    key = reconcile(path)[0][0]
+    with pytest.raises(ValueError):
+        reconcile(path, release=key)
+    assert not reconcile(path, release=key, confirmed=True)
+    queue.append((402, "credit", {}))
+    with pytest.raises(DispatchBlocked):
+        ask(c)
+    assert not reconcile(path, billing="gemini", confirmed=True)
+    assert ask(c).ok and len(sent) == 3
+    with c.journal.transaction() as db:
+        assert db.execute("SELECT count(*) FROM events").fetchone()[0] == 3
+        assert db.execute("SELECT count(*) FROM resolutions").fetchone()[0] == 2
+
+
+def test_atomic_failure_preserves_previous(tmp_path):
+    from smartcampus.atomic import write_json
+    path = tmp_path / "document.json"
+    write_json(path, {"v": 1})
+    with pytest.raises(ValueError):
+        write_json(path, {"v": float("nan")})
+    assert json.loads(path.read_text()) == {"v": 1} and not list(tmp_path.glob("*.tmp"))
+
+
+def test_window_and_exhaustion(transport):
+    from datetime import datetime, timezone
+    start, end = llm.daily_window("pacific", datetime(2026, 3, 8, 16, tzinfo=timezone.utc).timestamp())
+    assert end - start == 23 * 3600
+    build, sent, queue = transport
+    queue.append((429, "daily", {"X-RateLimit-Reset": "1800000060000"}))
+    with pytest.raises(llm.QuotaExceeded) as exc:
+        ask(build())
+    assert exc.value.retry_at == 1800000060
+    with pytest.raises(llm.QuotaExceeded):
+        ask(build())
+    assert len(sent) == 1
+
+
+def test_bounded_rate_and_persisted_delay(transport):
+    build, sent, queue = transport
+    queue.extend([(429, '{"retryDelay":"3s"}', {})] * 4)
+    with pytest.raises(DispatchBlocked):
+        ask(build())
+    assert len(sent) == 3 and sent[2][0] - sent[0][0] == 6
+    with pytest.raises(DispatchBlocked):
+        ask(build(max_wait_seconds=0))
+    assert len(sent) == 3
+
+
+def test_estimate_guard_unknown_usage(transport):
+    build, sent, queue = transport
+    queue.append(requests.ReadTimeout())
+    with pytest.raises(DispatchBlocked):
+        ask(build())
+    with pytest.raises(DispatchBlocked, match="Spending guard"):
+        ask(build(daily_usd_estimate_limit=1), "another")
+    assert len(sent) == 1
+
+
+def test_simultaneous_duplicate(transport, monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Event
+    build, sent, _ = transport
+    first, second = build(), build()
+    entered, resume = Event(), Event()
+    post = llm.requests.post
+
+    def slow(*args, **kwargs):
+        entered.set()
+        assert resume.wait(10)
+        return post(*args, **kwargs)
+
+    def worker():
+        with job_scope("a", False):
+            return ask(first)
+
+    monkeypatch.setattr(llm.requests, "post", slow)
+    with ThreadPoolExecutor(1) as pool:
+        future = pool.submit(worker)
+        try:
+            assert entered.wait(10)
+            with pytest.raises(DispatchBlocked, match="Reconcile"):
+                ask(second)
+        finally:
+            resume.set()
+        assert future.result().ok and ask(second).cached
+    assert len(sent) == 1
+
+
+def test_missing_receipt(transport, monkeypatch):
+    build, sent, _ = transport
+    post = llm.requests.post
+
+    def no_receipt(*args, **kwargs):
+        response = post(*args, **kwargs)
+        del response.headers["x-request-id"]
+        return response
+
+    monkeypatch.setattr(llm.requests, "post", no_receipt)
+    with pytest.raises(DispatchBlocked, match="Reconcile"):
+        ask(build(O, host="Fixture", record_host=True))
+    assert len(sent) == 1
+
+
+def test_separate_verifiers():
+    from smartcampus.verify import independent_quiz_valid, validate_review
+    a = dict(ok=True, key_confirmed=True, model="first")
+    review = dict(ok=True, verdict="pass")
+    assert not independent_quiz_valid([a, a], review)
+    assert independent_quiz_valid([a, dict(a, model="second")], review)
+    assert not validate_review({"answer_index": 0}, {"distractor_quality": []}, "checker")["ok"]
+
+
+def test_shipped_profile():
+    from pathlib import Path
+    roles, specs = managed.profile(Path(__file__).resolve().parents[2] / "education.example.json")
+    assert specs[roles["describer"]]["vision"] and specs[roles["generator"]]["daily_reset"] == "pacific"

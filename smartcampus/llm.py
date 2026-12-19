@@ -1,8 +1,7 @@
-"""One client for every model: Gemini (native REST) and OpenAI-compatible APIs (Groq, OpenRouter).
+"""Shared adapter and request fields for Gemini, Anthropic, OpenAI, Groq and OpenRouter.
 
-Features: structured JSON output + schema validation, a persistent response cache (identical
-requests never cost quota twice), a persistent per-model request ledger enforcing RPM/RPD/TPM,
-bounded retries for temporary errors, and timing/usage records for the benchmark.
+Education uses ManagedClient.dispatch before the standalone ledger/cache path.
+See request_journal.py for the backend retry and privacy policy.
 """
 from __future__ import annotations
 

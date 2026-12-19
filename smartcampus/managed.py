@@ -191,4 +191,3 @@ class ManagedClient(llm.LLMClient):
                     result.error = "Invalid JSON output from provider"
             finish("done" if result.ok else "invalid")
             return result
-

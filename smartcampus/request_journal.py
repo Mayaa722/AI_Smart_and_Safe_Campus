@@ -179,4 +179,3 @@ class Journal:
                 db.execute("""INSERT INTO cooldowns VALUES(?,?,?) ON CONFLICT(bucket) DO UPDATE
                     SET reason=excluded.reason,until=excluded.until WHERE excluded.until>cooldowns.until""",
                            (name, state, until))
-
