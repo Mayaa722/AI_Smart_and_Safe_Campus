@@ -90,7 +90,7 @@ class Settings(BaseSettings):
     cloudflare_model: str = "@cf/openai/gpt-oss-20b"           # writes Bloom's replies
     cloudflare_risk_model: str = "@cf/google/gemma-4-26b-a4b-it"  # checks every message
     chat_timeout_seconds: float = Field(default=60, gt=0)
-    risk_check_timeout_seconds: float = Field(default=30, gt=0)  # short: a student may be waiting for help
+    risk_check_timeout_seconds: float = Field(default=30, gt=0)  # one try of at most two, a student is waiting
     # Our own stop for Bloom's replies in 24 hours (0 = no limit). The risk check is counted but never stopped.
     chat_daily_call_limit: int = Field(default=500, ge=0)
     wellbeing_dir: Path = Path.home() / ".smart_campus" / "wellbeing"  # the AI call log only

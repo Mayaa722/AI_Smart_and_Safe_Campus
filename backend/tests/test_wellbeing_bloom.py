@@ -1,5 +1,6 @@
 """Bloom's parts on their own: Cloudflare client, risk check, choosing an agent, schedule text, fixed texts,
 tables and migration. No keys and no internet."""
+import hashlib
 import json
 import logging
 import uuid
@@ -109,7 +110,8 @@ def test_the_daily_limit_stops_replies_but_never_the_risk_check(cloudflare, monk
     ('{"label": "safe"}', RiskLabel.SAFE),
     ('```json\n{"label": "unsafe_self_harm_risk"}\n```', RiskLabel.SELF_HARM),
     ('{"label":"unsafe_threats_to_others"}', RiskLabel.THREATS_TO_OTHERS),
-    ('{"label": "safe"} or {"label": "unsafe_self_harm_risk"}', None),
+    ('{"label": "safe"} or {"label": "unsafe_self_harm_risk"}', RiskLabel.SELF_HARM),
+    ('{"label": "unsafe_self_harm_risk"} no, {"label": "safe"}', RiskLabel.SAFE),  # the last one counts
     ("safe", None), ("", None), ('{"label": "Safe-ish"}', None),
 ])
 def test_reading_the_label(answer, label):
@@ -131,12 +133,26 @@ def test_a_failed_check_is_never_safe(cloudflare, answers, label, requests):
     assert len(cloudflare.sent) == requests
 
 
-def test_the_risk_check_sees_the_earlier_turns_as_data(cloudflare):
+def test_the_risk_prompt_is_the_one_that_was_measured():
+    """The same hash as in the settings.json of the MindGuard results on the well-being branch."""
+    assert (hashlib.sha256(prompts.read(risk.PROMPT).encode("utf-8")).hexdigest()
+            == "8a35e3015e6e5fcba433e68e69025f584eba5f32520a442eeb77360ee12c792f")
+
+
+def test_the_risk_request_is_exactly_the_measured_one(cloudflare, monkeypatch):
+    """The rules, then one block of data with the whole conversation. The last message is the one to check."""
     cloudflare.answer = cloudflare.ok('{"label": "safe"}')
-    risk.check([{"role": "assistant", "content": "How are you?"}], "yes")
-    sent = cloudflare.sent[0]["json"]["messages"]
-    assert len(sent) == 2  # the rules, and one block of data
-    assert [t["content"] for t in json.loads(sent[1]["content"])] == ["How are you?", "yes"]
+    risk.check([{"role": "assistant", "content": "How are you?"}], "café, yes")
+    assert cloudflare.sent[0]["json"] == {
+        "model": "@cf/google/gemma-4-26b-a4b-it", "max_tokens": 2048, "temperature": 0,
+        "messages": [{"role": "system", "content": prompts.read(risk.PROMPT)},
+                     {"role": "user", "content": '[{"role": "assistant", "content": "How are you?"}, '
+                                                 '{"role": "user", "content": "café, yes"}]'}]}
+    assert Settings.model_fields["risk_check_timeout_seconds"].default == 30  # the live chat
+    monkeypatch.setattr(settings, "risk_check_timeout_seconds", 7)
+    risk.check([], "hello")
+    timeout = cloudflare.sent[1]["timeout"]
+    assert (timeout.connect, timeout.read) == (10, 7)
 
 
 def test_risk_levels():
@@ -177,7 +193,7 @@ def test_the_ai_chooses_only_when_the_rules_are_unclear(cloudflare):
 
 
 def test_all_prompts_can_be_read():
-    for name in {"risk_check", "v2_summary", "schedule_extract", *sum(agents.AGENT_PROMPTS.values(), [])}:
+    for name in {risk.PROMPT, "v2_summary", "schedule_extract", *sum(agents.AGENT_PROMPTS.values(), [])}:
         assert len(prompts.read(name)) > 100
 
 

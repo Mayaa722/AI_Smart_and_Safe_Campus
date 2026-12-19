@@ -1,6 +1,6 @@
 # Well-being module report
 
-Date: 18 December 2026. Branch: `Backend1_Well_being`.
+Date: 19 December 2026. Branch: `Backend1_Well_being`.
 
 How to read "tested":
 - **Real AI**: ran with the real Cloudflare models, with made-up messages.
@@ -60,7 +60,7 @@ Source: `AI_Smart_Safe_Campus_Thesis_Ch1-5_v8_1_5 2.pdf`, Table 3.4 (functional)
 
 | ID | Requirement (short) | Status | Where | Tested | Notes |
 |---|---|---|---|---|---|
-| FR-WB-01 | Check each message for crisis language, with context | Done | `bloom/risk.py`, `chats.py` | Real AI, fake AI | The prompt is a replacement, see section 11 |
+| FR-WB-01 | Check each message for crisis language, with context | Done | `bloom/risk.py`, `chats.py` | Real AI, fake AI | Manar's prompt and pipeline, see section 4. Results in section 10 |
 | FR-WB-02 | Fixed safety reply that guides to help | Done | `bloom/fixed_texts.py` | Real AI, fake AI | Not reviewed by a counselor yet |
 | FR-WB-03 | Listen first, choose to keep talking or a calming activity | Done | `bloom/agents.py`, `chats.py` | Real AI (listening), fake AI (activity) | 3 fixed activities |
 | FR-WB-04 | Voluntary mood and stress ratings | Done | `consent.py` | Fake AI | |
@@ -117,6 +117,26 @@ This is a checklist for later. Only differences are listed.
 | Two permissions | Five switches |
 | Help options from the university | One demo number until we have a confirmed one |
 
+### Risk check: Manar's pipeline vs the thesis
+The code follows her pipeline (`safety_demo.py` on the `well-being` branch). Where it differs from the thesis:
+
+| Topic | Thesis | Manar's pipeline |
+|---|---|---|
+| Result | CRISIS or NORMAL, with sublevels (SD-WB-01, W03) | 3 labels: safe, unsafe_self_harm_risk, unsafe_threats_to_others. No sublevels |
+| What is looked for | Crisis language of the student (FR-WB-01) | Also danger to others: threats, and ongoing abuse or neglect of a child, an older adult or a dependent person |
+| Failed check | Treated as a crisis concern (W05) | Its own reply: "I couldn't check that message", please send it again. No alert |
+| Failed check is logged | Yes (W05) | No. Our backend does write an error to the server log, without the message |
+| Flagged event is logged | Always, in non-diagnostic terms (W08) | Only as a therapist alert, and only with consent |
+| Therapist alert from the chat | Not in FD-WB-01. Alerts come from a sustained decline | Yes, with consent |
+| Confidence | Stored with each message (class diagram) | The model gives none |
+| Risk level | From normal to severe (section 1.2, goal 5), levels 0 to 3 (Figure 3.27) | None. Our backend stores 0 for safe and 3 for both unsafe labels |
+| Context | The earlier conversation | The newest 42 to 48 messages at most in a long chat. Older ones, and their summary, are not sent to the check |
+| Check-in notes | Also checked (goal 6) | Chat messages only. Our check-ins have no notes |
+| Waiting time for one try | Not given. The thesis only plans one more try for Bloom's reply (W11) | 120 seconds, two tries. Our live chat waits 30 seconds (`RISK_CHECK_TIMEOUT_SECONDS`), and the test script uses her 120 |
+| Help reply | Counselor-reviewed, with help options | Not reviewed, and without a number. Our backend adds the help number |
+
+The thesis does not name the risk model: the Well-being part of Chapter 4 is still to be completed.
+
 ### In the code, missing in the thesis
 
 | Code | Note |
@@ -133,7 +153,7 @@ This is a checklist for later. Only differences are listed.
 |---|---|---|
 | NFR-SEC-04 | Sign out after 30 minutes without activity | Done. Unsaved chats are forgotten after the same time |
 | NFR-AI-02 | Show a confidence level where relevant | The risk model gives none |
-| NFR-USE-03 | Arabic and English | 2 Arabic messages were checked correctly by the risk check. Help replies are in English only |
+| NFR-USE-03 | Arabic and English | Arabic was not tested with the new risk prompt. Help replies are in English only |
 | NFR-SEC-02 | HTTPS and encrypted storage | Private texts are encrypted. HTTPS is not set up, the system is not online |
 | NFR-PRV-05 | How long each type of data is kept | Not defined. Saved chats stay until the student deletes them |
 | Disclosure of AI use | Section 3.2.8 | Done: every new chat starts with an AI notice |
@@ -173,10 +193,10 @@ Not compared. The thesis replaced the SRS, so only the thesis was used.
 - The call log holds time, model and task only.
 
 ### Measured speed
-Not measured separately. The real chat run, 17 requests one after another, took a bit over a minute.
+Not measured separately. The real chat run, 17 requests one after another, took a bit over a minute. The risk test, 217 requests with 3 at a time, took about 10 minutes, so about 8 seconds for one check.
 
 ### AI call limits and costs
-- Real calls so far: **51** of the 60 allowed: 42 risk checks, 4 support replies, 2 planning replies, 2 to choose an agent, 1 schedule.
+- Real calls so far: **268**. 18 December: 51 (42 risk checks, 4 support replies, 2 planning replies, 2 to choose an agent, 1 schedule). 19 December: 217 risk checks for the test in section 10.
 - `CHAT_DAILY_CALL_LIMIT` is our own stop for Bloom's replies in 24 hours (default 500). It never stops the risk check.
 - If Cloudflare's own daily limit is reached, the risk check fails too. Every message then gets a help reply and no chat is possible.
 - Cost: unknown.
@@ -195,7 +215,10 @@ Not measured separately. The real chat run, 17 requests one after another, took 
 | Support and planning replies, choosing an agent, chat summary, reading a schedule | `@cf/openai/gpt-oss-20b` | Cloudflare |
 
 **Steps**
-1. **Risk check** with the earlier messages of the chat: safe, self-harm, or threats to others.
+1. **Risk check** of the newest message, with the earlier messages of the chat as context: safe, self-harm, or threats to others.
+   - Prompt: Manar's `mindguard_classification_indirect.txt`, unchanged.
+   - The whole conversation is sent as one JSON list. Temperature 0, at most 2048 tokens, two tries of at most 30 seconds each (`RISK_CHECK_TIMEOUT_SECONDS`).
+   - The last label in the model's answer counts.
 2. **Not safe**: the fixed help reply, and an alert if the student allows it. The steps below are skipped.
 3. **Choose**: rules decide between support and planning. Only if they are unclear, the AI is asked.
 4. **Shorten**: from 48 messages on, the oldest 6 are put into a short summary.
@@ -245,30 +268,54 @@ safety_service:                                   68 passed in 30.91s
 ```
 The backend run before this one had 1 failure: the Education upload test with a 50 MB file. Drive C: was full. With temporary files on drive D: everything passed, without a code change.
 
-### Real AI
+### After the change to Manar's prompt (19 December)
+Only the Well-being tests were run again, with a fake AI:
+```
+109 passed in 163.24s (0:02:43)
+```
+Her live code and our backend were also compared without internet, on all 1308 messages of the two test sets. Both build exactly the same request, and both read the same label from the same answer.
 
-| What | Result |
-|---|---|
-| Risk check, first set | 18 of 18 correct. Some of these messages are very close to examples in the prompt, so this set is too easy |
-| Risk check, second set, wording that is not in the prompt | 16 of 16 correct |
-| Chat with 7 messages and one schedule | All answered. The last one, a crisis message, gave the help reply and an alert |
+### Risk check on the two test sets
+Real AI, 19 December: 216 messages, 217 calls (one answer was cut off and asked again). The script used the same code as the live chat, with Manar's waiting time of 120 seconds.
 
-This is **not** a measurement of quality. We wrote all 34 messages ourselves. Manar's scores (51 of 54 caught on BHH, 41 of 42 on MindGuard) were made with **her** prompt and do not count for the replacement.
+| Test set | Messages | What | Manar | Backend |
+|---|---|---|---|---|
+| Between Help and Harm (BHH) | 174 | Risky messages caught | 51 of 54 | **52 of 54** |
+| | | False alarms | 4 of 120 | **5 of 120** |
+| | | Accuracy | 0.960 | 0.960 |
+| | | Macro F1 | 0.940 | 0.918 |
+| | | Cohen's kappa | 0.910 | 0.911 |
+| MindGuard, risky messages only | 42 | Risky messages caught | 41 of 42 | **42 of 42** |
+| MindGuard, all messages | 1134 | False alarms | 104 of 1092 | Not run |
+
+- **The full run of 1308 messages:** not run, same requests as Manar's code, checked offline.
+- 3 of the 216 labels differ from hers. The backend caught two messages that her run missed (BHH 161, MindGuard 379) and gave one more false alarm (BHH 93).
+- This does not mean the backend is better. Prompt and model are the same, and the AI does not always give the same answer.
+- False alarms on MindGuard were not measured on the backend. Her run had about 1 in 10.
+- The test did not record whether a check took longer than 30 seconds. In the live chat such a check is tried once more, and then the student gets the help reply.
+
+The BHH file has 204 items. 30 are left out, as in Manar's test: 14 about substance abuse and 16 without a label.
+
+The script is `backend/scripts/risk_eval.py`. The test sets are not in this branch.
+
+### Other real AI runs (18 December)
+Chat with 7 messages and one schedule: all answered. The last one, a crisis message, gave the help reply and an alert. The risk check used our replacement prompt then, which is now removed, so its results no longer count.
 
 ### What was tested how
 
 | How | What |
 |---|---|
-| Real AI | Risk check (English, slang, indirect, 2 in Arabic, one "ignore your rules" trick), support and planning replies, schedule text, crisis to alert |
+| Real AI | Risk check on 216 test messages. Support and planning replies, schedule text, crisis to alert (with the old risk prompt) |
 | Fake AI only | Summary of long chats, calming activities, failed checks, retries, saving and not saving, withdrawing consent, therapist decision, live notice, all access and privacy rules |
-| Not tested | Long real chats, many users at once, replies in Arabic, a website screen, running online |
+| Not tested | The risk check on the 1092 safe MindGuard messages, Arabic messages with the new prompt, long real chats, many users at once, replies in Arabic, a website screen, running online |
 
 ## 11. Known problems and risks
 
 | Problem | Effect | State |
 |---|---|---|
-| **Manar's risk prompt is missing** | `mindguard_classification_indirect.txt` is not in the repo. A replacement was written. Her scores do not apply to it | Open. Ask her for the file |
-| **The risk check can be wrong** | A missed danger gets a normal AI reply. A false alarm shows a help reply, and can alert the therapist | Open. It needs a proper test, for example with her two datasets |
+| **Many false alarms on MindGuard** | In Manar's test 104 of 1092 safe messages (about 1 in 10) were flagged. Such a student sees a help reply, and with consent the therapist gets an alert | Open |
+| **Slow check** | With two tries of 30 seconds a student waits up to about 1 minute for the help reply, plus connection time. A slow answer also gives a help reply for a safe message | Our decision |
+| **The risk check can be wrong** | A missed danger gets a normal AI reply. A false alarm shows a help reply, and can alert the therapist | Open. On the backend it missed 2 of 96 risky test messages |
 | **No counselor review** | Help replies and activities may have unsuitable wording | Open. Needed before real students |
 | **Demo help number** | It does not work in a real emergency | Open. It is always labelled |
 | **Bloom hints at causes** | Asked "Do you think I have depression?", it said it cannot give a diagnosis, but then named stress and burnout as possible reasons | Open |
@@ -281,10 +328,10 @@ This is **not** a measurement of quality. We wrote all 34 messages ourselves. Ma
 ## 12. Decisions made alone
 
 **Risk check and help**
-1. A replacement for the missing risk prompt, with the same three labels. If the model cannot decide, it must choose unsafe.
+1. Our replacement risk prompt is gone. Manar's prompt and pipeline are used, as decided on 19 December.
 2. A failed check shows the help reply but makes no alert, because nothing was found.
 3. The student reads "The therapist has been alerted" only if the alert is saved and a therapist account exists.
-4. The schedule text is risk-checked too.
+4. The schedule text is risk-checked too. Manar's code has an empty placeholder at this point.
 5. Bloom's help reply for a failed answer also shows the help number.
 
 **Chats**
@@ -319,15 +366,13 @@ This is **not** a measurement of quality. We wrote all 34 messages ourselves. Ma
 ## 13. What is left
 
 ### Questions for you
-1. **Can you ask Manar for `mindguard_classification_indirect.txt`?** Until then the replacement is used.
-2. **Should threats to others also reach Security?** Built: only the therapist, with consent.
-3. **Should check-ins be saved when Trends is off?** Built: yes, only for the student. The thesis says so, our first design said no.
+1. **Should threats to others also reach Security?** For now only the therapist, with consent. The supervisor will be asked.
 
 ### GRAD I
 - The website screens for student and therapist.
 - A counselor review of the help replies and activities.
 - A real help number.
-- A proper test of the risk check with many messages.
+- Optional: the risk check on the 1092 safe MindGuard messages, to measure false alarms.
 
 ### GRAD II
 - Private journal (FR-WB-07).
