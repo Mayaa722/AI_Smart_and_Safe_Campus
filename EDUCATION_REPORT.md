@@ -1,3 +1,5 @@
+> Historical Backend1_Education report. For this release use README.md and FINAL_TEST_RESULTS.md.
+
 # Education module report
 
 Date: 18 December 2026. Branch: `Backend1_Education`.

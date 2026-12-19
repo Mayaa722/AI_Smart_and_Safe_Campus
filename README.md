@@ -7,43 +7,35 @@ One FastAPI backend for two websites:
 
 So far: project setup, login and roles (step 1), the Safety module: incidents, campus alerts, clinic requests (step 2A), uploaded videos with the fire/smoke model (step 2B), the live browser camera (step 2C) and EXPERIMENTAL violence detection on uploaded videos (step 2D). The Education module: lectures, AI summaries and explanations, tutor and practice quizzes.
 
-## What you need (Windows)
+## Education release on Windows
 
-- Python 3.12
-- Docker Desktop (it runs PostgreSQL 16.16 for us)
+Use 64-bit Python 3.13, Git, PowerShell 7 and Docker Desktop with Linux containers. For GPU mode use an NVIDIA driver compatible with CUDA 12.6. The reference laptop has 6 GiB VRAM and 16 GB RAM. Leave room for the packages, two full models (~4.5 GB) and indexes. After the branch is published, use the first two lines to clone into a short path. With the source ZIP, open the extracted repository root and start at python --version.
 
-## First-time setup
+~~~powershell
+git clone --branch Education_Final_Optimized https://github.com/Mayaa722/AI_Smart_and_Safe_Campus.git campus
+Set-Location campus
+python --version
+.\Setup-Education.ps1
+.\Test-Education.ps1
+.\Start-Education.ps1 -SeedDemo
+~~~
 
-Run these in PowerShell from the project folder.
+Setup creates .venv-education, installs torch and both requirements files, runs pip check and downloads pinned BAAI snapshots into $HOME\.smart_campus\models\education. For an existing copy pass -Assets with the parent of embedding and reranker. Use -Wheelhouse with local wheel directories for offline pip. Setup generates random database, service and demo secrets on first run. Keep .env private. Existing files are preserved, so merge missing settings from .env.example on upgrades. Keep DB passwords URL-safe. **Generation starts disabled.** Follow [TEAM_HANDOFF.md](TEAM_HANDOFF.md) to choose providers and explicitly enable it.
 
-```powershell
-# 1. Settings: copy the example and fill in every value
-Copy-Item .env.example .env
-notepad .env            # set POSTGRES_PASSWORD and the five DEMO_PASSWORD_* values
+- **CPU fallback**. Use .\Setup-Education.ps1 -Cpu instead on a new installation. If .env exists, set both SEARCH_EMBED and SEARCH_RANK to cpu. A CUDA build can also run in CPU mode. Expect higher RAM use and slower searches.
+- **GPU**. Set both values to cuda16, SEARCH_DEPTH=30, SEARCH_THREADS=0, SEARCH_DOCUMENTS=3 and SEARCH_LOW_MEMORY=false. Leave the result cache off. Use one search worker and one API worker. Avoid reload and multiple instances.
+- **Database**. Start runs docker compose up -d --wait db, then runs python -m alembic upgrade head in backend. The first empty volume creates campus and campus_test. For your own PostgreSQL 16 create both databases with the configured owner and pass -ExternalPostgres. Verify DB_PORT if port 5432 is busy. SeedDemo adds missing demo accounts and course DEMO101. It leaves existing passwords intact.
+- **Services**. Start launches loopback search on 8200, waits for health and runs the backend on 8000. Stop with Ctrl+C. For separate terminals use .\Start-Education.ps1 -SearchOnly and .\Start-Education.ps1 -BackendOnly -SeedDemo. Check education-search.log for startup errors. If port 8200 is in use, stop your previous worker or use -BackendOnly with your existing configured service. Stop the database with docker compose stop db.
+- **Checks**. From another terminal run the commands below. The optional PostgreSQL tests migrate and clear the separate test database. Only use a disposable POSTGRES_TEST_DB. Provider HTTP is mocked in tests.
 
-# 2. Start the database (Docker Desktop must be running)
-docker compose up -d
+~~~powershell
+Invoke-RestMethod http://127.0.0.1:8200/health
+Invoke-RestMethod http://127.0.0.1:8000/health
+.\Test-Education.ps1 -Postgres
+~~~
 
-# 3. Python environment
-cd backend
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+Open [API docs](http://127.0.0.1:8000/docs). See [Education workflows](#education-workflows), [request integration](ABDULLAH_REQUEST_INTEGRATION.md) and [test results](FINAL_TEST_RESULTS.md). Safety services are optional for Education.
 
-# 4. Create the tables, then the demo users
-alembic upgrade head
-python -m scripts.seed_demo_users
-```
-
-## Run the backend
-
-```powershell
-cd backend
-.\.venv\Scripts\Activate.ps1
-uvicorn app.main:app --reload
-```
-
-The API docs open at http://127.0.0.1:8000/docs.
 
 Demo users (passwords are the `DEMO_PASSWORD_*` values in your `.env`):
 
@@ -55,15 +47,16 @@ Demo users (passwords are the `DEMO_PASSWORD_*` values in your `.env`):
 | Security | security@campus.test | safety |
 | Clinic | clinic@campus.test | safety |
 
-## Run the tests
+## Education workflows
 
-```powershell
-cd backend
-.\.venv\Scripts\Activate.ps1
-pytest
-```
+Use a synthetic lecture for a demo. Real generation can cost money. A live provider receives relevant lecture material and requests. Confirm permission before using student data.
 
-The tests use the separate database `campus_test`. They empty it on every run and never touch your demo data in `campus`.
+1. POST /auth/campus/login with the professor email and password. Use the returned bearer token. Under /education/professor, GET /courses and POST /courses/{course_id}/lectures with a title. Upload a PDF, PPTX or DOCX up to 50 MB via POST /lectures/{lecture_id}/materials.
+2. Read job_id from the response (job.job_id for uploads). If an upload returns a null job because the professor is busy, start /materials/{material_id}/process when free. For each queued job poll GET /education/jobs/{job_id} as the same user. QUEUED and RUNNING precede DONE with result IDs or FAILED with an error. Wait for the material to be READY.
+3. POST /lectures/{lecture_id}/content with {"content_type":"SUMMARY"} or {"content_type":"EXPLANATION","topic":"TCP"}. Check the claims and citations via GET /content/{content_id}. POST /content/{content_id}/approve then /publish on that content. Use /reject to withdraw it. Serve the published version for repeat reads.
+4. Log in as the enrolled student. Under /education/student, GET /courses/{course_id}/lectures and /lectures/{lecture_id}. POST /lectures/{lecture_id}/tutor with {"mode":"DIRECT"} then POST /tutor/{session_id}/messages with {"text":"What is TCP?"}. For practice POST /lectures/{lecture_id}/quizzes with {"questions":3}. Retrieve /quizzes/{quiz_id}, POST /quizzes/{quiz_id}/attempts and submit once at POST /attempts/{attempt_id}/submit. See the API schemas for answer format.
+5. For earlier uploads, back up the database and files first. Inspect originals for sensitive material, then POST /education/professor/materials/{material_id}/process. For changes upload a new version. Regenerate and review official content before publishing. Check student visibility against the published version. Keep private storage outside the web root. Scan complex documents manually for embedded objects or sensitive metadata.
+
 
 ## Safety AI service (uploaded videos)
 
@@ -203,66 +196,6 @@ Security can use the browser's camera for live fire and smoke detection. The bro
 3. Set it back to `false` when you finish. When it is off, the page answers 404.
 
 Browsers only allow the camera on `127.0.0.1`, `localhost` or HTTPS, so the online version needs HTTPS.
-
-## Education module (Website 1)
-
-Professors upload a lecture (PDF, PPTX or DOCX), and the AI writes a summary or explains a topic from it. Nothing reaches students until the professor approves and publishes it. Students read published content, ask the tutor and make practice quizzes.
-
-Three parts work together:
-
-| Part | Folder | What it does |
-|---|---|---|
-| Backend | `backend/app/education` | access rules, database, review and publishing, grading |
-| Lecture AI | `smartcampus` | reads slides, writes summaries, explanations, tutor answers and quizzes, checks them |
-| Search service | `search_service` | finds the slides that match a question: bge-m3 + keyword search, then a reranker |
-
-**Settings in `.env`:** `GEMINI_API_KEY`, `GROQ_API_KEY`, `OPENROUTER_API_KEY` (free keys) and `SEARCH_SERVICE_KEY` (any long random text). `AI_DAILY_CALL_LIMIT` is our own stop for real AI calls in 24 hours, retries included. Every real call is logged with its time, provider, model and task in `ai_calls.jsonl` in the `runs` folder of `EDUCATION_DIR`, never with a key or a question.
-
-| Job | Model | Provider |
-|---|---|---|
-| Write, describe slide images, find concepts | gemini-3.5-flash-lite | Gemini |
-| Check facts against the slides | openai/gpt-oss-120b | Groq |
-| Solve quiz questions a second time | nvidia/nemotron-3.5-super-vl:free | OpenRouter |
-
-**One-time setup of the search service.** It has its own Python environment. The two search models (about 4.5 GB) download by themselves the first time it starts. Set `SEARCH_MODELS_DIR` first if they should go to another disk:
-
-```powershell
-$v = "$env:USERPROFILE\.smart_campus\venvs\search_service"
-py -3.12 -m venv $v
-& "$v\Scripts\python.exe" -m pip install --extra-index-url https://download.pytorch.org/whl/cpu -r search_service\requirements.txt
-```
-
-**Run it** in its own PowerShell window while the backend is running. It needs about 5 GB of free memory, or about half with `SEARCH_LOW_MEMORY=true`, which loads the same models in half precision. Both are slow on a laptop with little free memory: in our test one search of a 4-page lecture took 147 seconds in half precision, and 63 to 78 seconds at full precision with a special test start that reads the models straight from disk. The normal start at full precision ran out of memory there. Close other programs first:
-
-```powershell
-cd search_service
-& "$env:USERPROFILE\.smart_campus\venvs\search_service\Scripts\Activate.ps1"
-uvicorn main:app --host 127.0.0.1 --port 8200
-```
-
-**How it works:**
-1. `python -m scripts.seed_demo_users` also creates the course DEMO101 with the demo professor and student in it.
-2. Requests that use AI answer at once with a `job_id`. Ask `GET /education/jobs/{job_id}` until its state is DONE or FAILED. One AI request runs at a time.
-3. The professor uploads a file of at most 50 MB (`POST /education/professor/lectures/{id}/materials`). When it is READY, they ask for a SUMMARY, or an EXPLANATION of a topic they type. A second AI model checks the text against the slides. Text that fails the check is not saved.
-4. `approve`, then `publish`. `reject` also takes published content back.
-   Enrolled students can then open the lecture file too (`GET /education/student/files/{id}`), but only the file the published content was made from. They get a copy without speaker notes, hidden slides and comments (PPTX) or comments (DOCX). A PDF is sent as it is. The stored original never changes. The AI does not read speaker notes or hidden slides either, and counts slides as students see them.
-5. The tutor has four modes: DIRECT, HINT, SOCRATIC and PRACTICE. A chat is private to the student, who can delete it.
-6. A practice quiz is sent without its answers. After submitting, the student sees the correct answers and explanations of their own quiz only. Concepts with less than 60% correct answers are shown as weak, each with the section of the published summary or explanation to read again, or a note that nothing published covers it.
-
-**Known limits:**
-- The extra AI checks are off for practice quizzes (`PRACTICE_AI_CHECKS`) and the tutor (`TUTOR_AI_CHECKS`), because each check uses free calls. A practice question can therefore be wrong.
-- PPTX and DOCX files are read as text only. Images in them are not described yet. PDF images are.
-- Checking facts is slow: Groq's free tier takes small requests only, so a text is checked in pieces, about one per minute. Sentences about the same slides share one request. A summary of 4 dense pages needs 6 requests, plus one more for each request where a quote was not word for word. In our test that made 10 requests in 8 minutes.
-- The fact check can miss a mistake, so the professor must read the text before publishing. In our test it accepted "human review" where the slide describes an AI reviewer.
-- Not removed from the students' copy: tracked changes and hidden text in DOCX, data behind charts, embedded files, and comments in PDF.
-- AI requests are kept in memory. After a backend restart an unfinished request must be started again.
-
-**Tests** use a fake AI and a fake search, so they need no keys, models or internet. The Education tests run with the backend tests. The search service and lecture AI tests run with:
-
-```powershell
-cd search_service
-& "$env:USERPROFILE\.smart_campus\venvs\search_service\Scripts\python.exe" -m pytest
-```
 
 ## Database commands
 
