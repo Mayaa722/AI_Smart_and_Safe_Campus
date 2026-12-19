@@ -28,6 +28,8 @@ try {
             if ($LASTEXITCODE) { throw "Search stopped with errors" }
             return
         }
+        $port = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback,8200)
+        try { $port.Start() } finally { $port.Stop() }
         $search = Start-Process -FilePath $py -ArgumentList $params -WorkingDirectory (Get-Location).Path -WindowStyle Hidden -PassThru -RedirectStandardError (Join-Path $PSScriptRoot "education-search.log")
         $deadline = (Get-Date).AddMinutes(6)
         while ($true) {
@@ -41,6 +43,13 @@ try {
     & $py -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1 --no-access-log
     if ($LASTEXITCODE) { throw "Backend stopped with errors" }
 } finally {
-    if ($search -and !$search.HasExited) { taskkill.exe /PID $search.Id /T /F | Out-Null }
+    if ($search -and !$search.HasExited) {
+        if ($PSVersionTable.PSVersion.Major -ge 7) {
+            $search.Kill($true)
+        } else {
+            taskkill.exe /PID $search.Id /T /F | Out-Null
+            if ($LASTEXITCODE) { Write-Warning "Check the search process and port 8200 before restarting." }
+        }
+    }
     Pop-Location
 }
