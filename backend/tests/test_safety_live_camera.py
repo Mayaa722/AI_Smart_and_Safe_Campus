@@ -100,6 +100,21 @@ def test_security_sends_frames_and_gets_boxes(client, db, camera, security, ai):
     assert ai.closed == 1
 
 
+def test_a_cut_off_connection_still_finishes_its_cleanup(client, db, camera, security, ai, monkeypatch):
+    """The test client cancels the connection right after closing it, here in the middle of the cleanup."""
+    @asynccontextmanager
+    async def slow_to_close(camera_id):
+        yield ai
+        await asyncio.sleep(0.2)
+
+    monkeypatch.setattr(live_camera, "service_link", slow_to_close)
+    with client.websocket_connect(URL) as socket:
+        start(socket, security[1], camera.camera_id)
+    assert len(_audits(db, "LIVE_CAMERA_STOPPED")) == 1
+    with client.websocket_connect(URL) as socket:  # and the camera is free again
+        assert start(socket, security[1], camera.camera_id)["type"] == "READY"
+
+
 def test_old_frames_are_dropped_when_the_model_is_slow(client, camera, security, ai):
     with client.websocket_connect(URL) as socket:
         start(socket, security[1], camera.camera_id)

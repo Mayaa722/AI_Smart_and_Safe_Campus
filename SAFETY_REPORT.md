@@ -306,7 +306,7 @@ From his report. **We did not measure these.**
 | **Incident pictures are never deleted** | They can show people | Open |
 | **No campus camera** | Only uploads and the browser camera | Open |
 | **Drive C: is almost full** | Uploads can fail and the database could stop | Open. Free some space before a demo |
-| **Random test failure** | The live camera tests sometimes failed with `CancelledError` when the laptop was busy | Cause not proven |
+| **Random camera test failure** | The live camera tests sometimes failed with `CancelledError`. If a connection was cut off during its cleanup, "camera stopped" was not logged | Fixed on 19 December, with a test that triggers it every time |
 
 ## 12. Decisions made alone
 

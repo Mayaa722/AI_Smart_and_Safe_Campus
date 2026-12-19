@@ -21,6 +21,7 @@ import time
 import uuid
 from contextlib import asynccontextmanager
 
+import anyio
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 from starlette.concurrency import run_in_threadpool
 from websockets.asyncio.client import connect
@@ -209,8 +210,10 @@ async def _stream(ws: WebSocket, token: str, user_id: uuid.UUID, camera_id: uuid
         except (RuntimeError, WebSocketDisconnect):
             pass  # the browser is already gone
     finally:
-        for task in tasks:
-            task.cancel()
-        await asyncio.gather(*tasks, return_exceptions=True)
-        if started:
-            await run_in_threadpool(_audit, "LIVE_CAMERA_STOPPED", user_id, camera_id)
+        # Shielded: also when the server cuts this connection off, the tasks end and the stop is logged.
+        with anyio.CancelScope(shield=True):
+            for task in tasks:
+                task.cancel()
+            await asyncio.gather(*tasks, return_exceptions=True)
+            if started:
+                await run_in_threadpool(_audit, "LIVE_CAMERA_STOPPED", user_id, camera_id)
