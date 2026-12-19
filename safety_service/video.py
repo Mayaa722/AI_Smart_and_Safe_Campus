@@ -98,8 +98,8 @@ def process(path, find, send, progress=lambda percent, duration: None,
                     result.smoke_confidences.append(round(confidence, 3))
             best_in_second.clear()
 
-        def send_violence(confidence, image, offset, people):
-            send("VIOLENCE", confidence, image, offset, people_count=people)
+        def send_violence(confidence, image, offset, **more):
+            send("VIOLENCE", confidence, image, offset, **more)
             result.detections_sent += 1
             result.best["VIOLENCE"] = max(result.best.get("VIOLENCE", 0), confidence)
 

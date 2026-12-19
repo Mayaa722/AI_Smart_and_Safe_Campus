@@ -1,5 +1,5 @@
-"""Violence on uploaded videos: sliding windows, borderline scores, people count, calibration and
-the score script, with a fake model. The last tests use the real model and are skipped without it."""
+"""Violence on uploaded videos: sliding windows, the score rules, people and groups, preprocessing and
+the score script, with a fake model. The last tests use the real models and are skipped without them."""
 import csv
 import sys
 import uuid
@@ -8,23 +8,30 @@ from pathlib import Path
 import cv2
 import numpy as np
 import pytest
-import torch
 
 import jobs
 import main
 import violence
-import violence_notebook as notebook
+import violence_expc as expc
+import violence_s3d as s3d
 from config import Settings, settings
 from video import process
 from violence import Score, ViolenceScan, window_indices
+from violence_rules import Confirmation, Rules
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import violence_scores  # noqa: E402
 
-TAU, MARGIN = 0.49306, 0.08
+FLOOR, ALERT, FAST = 0.37, 0.53, 0.80
 REAL = Settings.model_fields["violence_model_dir"].default
-needs_model = pytest.mark.skipif(not (REAL / violence.MODEL_FILE).is_file() or not (REAL / violence.PEOPLE_FILE).is_file(),
-                                 reason="violence model files are not on this computer")
+
+
+def needs(*files):
+    return pytest.mark.skipif(not all((REAL / f).is_file() for f in files), reason="model files are not on this computer")
+
+
+needs_s3d = needs(violence.OPENVINO_FILE, violence.CHECKPOINT_FILE, violence.PEOPLE_FILE)
+needs_expc = needs(violence.EXPC_FILE, violence.EXPC_PEOPLE_FILE)
 
 
 def make_video(path, seconds, fps=30, size=(320, 240)):
@@ -40,14 +47,16 @@ def make_video(path, seconds, fps=30, size=(320, 240)):
 
 class FakeViolence:
     """Gives the k-th window the k-th score, and remembers the frames it received."""
+    full_frames, evidence = (0, 5, 9, 10, 15), 10
 
-    def __init__(self, scores=(0.1,), people=(0,)):
-        self.scores, self.people, self.windows = scores, people, []
+    def __init__(self, scores=(0.1,), people=(0,), close=False):
+        self.scores, self.people, self.close, self.windows = scores, people, close, []
 
-    def score_window(self, frames, keys):
+    def score_window(self, frames, full):
         k = len(self.windows)
-        self.windows.append((frames, keys))
-        return Score(0.5, self.scores[k % len(self.scores)], self.people[k % len(self.people)], 1.0, [[5, 5, 50, 90]])
+        self.windows.append((frames, full))
+        return Score(0.5, self.scores[k % len(self.scores)], self.people[k % len(self.people)], 1.0, [[5, 5, 50, 90]],
+                     people_close=self.close)
 
 
 class FakeBackend:
@@ -66,7 +75,7 @@ class FakeBackend:
 
 def job(clip, model, find=lambda frame: []):
     backend = FakeBackend(clip)
-    outcome = jobs.run_job(str(uuid.uuid4()), 600, find, backend, violence=model, violence_min_score=TAU - MARGIN)
+    outcome = jobs.run_job(str(uuid.uuid4()), 600, find, backend, violence=model)
     return outcome, backend
 
 
@@ -85,7 +94,7 @@ def test_the_end_of_the_video_is_checked_too():
 
 def test_a_short_video_gives_one_window_with_the_notebooks_frames():
     [window] = window_indices(25, 20)
-    assert window.tolist() == notebook.compute_adaptive_indices(20, 25).tolist()
+    assert window.tolist() == expc.compute_adaptive_indices(20, 25).tolist()
 
 
 @pytest.mark.parametrize("fps", [5, 12, 25, 29.97, 60])
@@ -100,10 +109,11 @@ def test_every_window_is_scored_while_the_video_is_read(tmp_path):
     seen = []
     result = process(make_video(tmp_path / "a.avi", 7), lambda f: [], None,
                      start_violence=lambda fps, total, send: ViolenceScan(model, fps, total, lambda s, f: seen.append(s.offset)))
-    assert result.violence_windows == 4 and seen == [1.07, 3.07, 5.07, 6.03]
-    for frames, keys in model.windows:
+    assert result.violence_windows == 4 and seen == [1.33, 3.33, 5.33, 6.3]
+    for frames, full in model.windows:
         assert len(frames) == 16 and frames[0].shape == (224, 224, 3)
-        assert [k.shape for k in keys] == [(240, 320, 3)] * 3  # people are counted on full frames
+        assert list(full) == [0, 5, 9, 10, 15]
+        assert {f.shape for f in full.values()} == {(240, 320, 3)}  # people are counted on full frames
 
 
 @pytest.mark.parametrize("total", [0, 500])
@@ -120,13 +130,51 @@ def test_wrong_or_unknown_length_still_scores_the_video(total):
 # ---------- what is sent to the backend ----------
 
 def test_scores_from_borderline_up_are_sent_with_evidence_and_time(tmp_path):
-    model = FakeViolence(scores=(0.90, TAU - MARGIN - 0.001, TAU - MARGIN + 0.001, TAU), people=(0, 4, 1, 3))
+    model = FakeViolence(scores=(0.90, FLOOR - 0.001, FLOOR, ALERT), people=(0, 4, 1, 3), close=True)
     outcome, backend = job(make_video(tmp_path / "a.avi", 8.1), model)
     assert outcome["status"] == "DONE" and outcome["result"].violence_windows == 4
     sent = [(d["event_type"], d["confidence"], d["video_offset_seconds"]) for d in backend.detections]
-    assert sent == [("VIOLENCE", 0.9, 1.07), ("VIOLENCE", 0.41406, 5.07), ("VIOLENCE", 0.49306, 7.07)]
-    assert [d["people_count"] for d in backend.detections] == [0, 1, 3]  # the backend applies the minimum
-    assert all(d["source_type"] == "UPLOAD" and d["image_base64"] for d in backend.detections)
+    assert sent == [("VIOLENCE", 0.9, 1.33), ("VIOLENCE", FLOOR, 5.33), ("VIOLENCE", ALERT, 7.33)]
+    assert [d["people_count"] for d in backend.detections] == [0, 1, 3]  # the backend applies the people rule
+    assert [d["confirmed"] for d in backend.detections] == [True, False, False]
+    assert all(d["source_type"] == "UPLOAD" and d["image_base64"] and d["people_close"] for d in backend.detections)
+
+
+def test_the_second_window_in_a_row_is_confirmed(tmp_path):
+    model = FakeViolence(scores=(0.6, 0.6, 0.2, 0.6, 0.45, 0.6), people=(2,))
+    _, backend = job(make_video(tmp_path / "a.avi", 12.1), model)
+    assert [(d["confidence"], d["confirmed"]) for d in backend.detections] == [
+        (0.6, False), (0.6, True), (0.6, False), (0.45, False), (0.6, False)]
+
+
+# ---------- the score rules ----------
+
+def test_the_default_rules_are_the_handoffs_numbers():
+    assert Rules.of(Settings(_env_file=None)) == Rules() == Rules(0.37, 0.53, 0.80, 0.80, 0.59)
+
+
+@pytest.mark.parametrize("score, people, confirmed, state", [
+    (0.3699, 5, False, "No violence"), (0.37, 2, False, "Borderline, needs review"),
+    (0.5299, 2, False, "Borderline, needs review"), (0.53, 2, False, "Borderline, needs review"),
+    (0.53, 2, True, "Violence"), (0.58, 1, False, "Too few people, only logged"),
+    (0.59, 1, True, "Violence"), (0.79, 0, False, "Too few people, only logged"), (0.80, 0, True, "Violence")])
+def test_state(score, people, confirmed, state):
+    assert Rules().state(score, people, confirmed) == state
+
+
+@pytest.mark.parametrize("windows, expected", [
+    ([(0.80, 2, 1)], [True]),                                        # very high: at once
+    ([(0.79, 2, 1)], [False]),
+    ([(0.53, 2, 1), (0.53, 2, 3)], [False, True]),
+    ([(0.6, 2, 1), (0.52, 2, 3), (0.6, 2, 5)], [False, False, False]),  # not in a row
+    ([(0.55, 1, 1), (0.6, 2, 3)], [False, False]),                   # 1 person needs 0.59, so it does not count
+    ([(0.59, 1, 1), (0.6, 2, 3)], [False, True]),
+    ([(0.80, 0, 1), (0.55, 2, 3)], [True, True]),
+    ([(0.6, 2, 1), (0.6, 2, 1.4)], [False, False]),                  # almost the same moment
+    ([(0.6, 2, 1), (0.6, 2, 3), (0.6, 2, 3.2)], [False, True, True])])
+def test_confirmation(windows, expected):
+    confirmation = Confirmation(Rules())
+    assert [confirmation.add(*w) for w in windows] == expected
 
 
 def test_fire_and_violence_are_found_in_the_same_pass(tmp_path):
@@ -148,7 +196,7 @@ def test_without_the_violence_model_nothing_about_people_is_sent(tmp_path):
     assert not any("max_people_count" in s for s in backend.statuses)
 
 
-def test_the_service_gives_the_worker_the_borderline_limit(monkeypatch):
+def test_the_service_gives_the_worker_the_rules(monkeypatch):
     from fastapi.testclient import TestClient
     monkeypatch.setattr(settings, "safety_service_key", "k")
     model = FakeViolence()
@@ -157,91 +205,134 @@ def test_the_service_gives_the_worker_the_borderline_limit(monkeypatch):
     with TestClient(main.app):
         worker = main.app.state.worker
         assert worker.violence is model
-        assert worker.violence_min_score == pytest.approx(settings.violence_threshold - settings.violence_borderline_margin)
+        assert worker.rules == Rules.of(settings)
 
 
-# ---------- calibration and the copied notebook code ----------
+# ---------- preprocessing, groups and bystanders ----------
 
-def test_calibrated_threshold_is_the_notebooks():
-    assert round(violence.calibrated_tau(), 5) == 0.49306 == Settings.model_fields["violence_threshold"].default
-
-
-@pytest.mark.parametrize("score, state", [
-    (0.95, "Violence"), (TAU, "Violence"), (TAU - 0.0001, "Borderline, needs review"),
-    (TAU - MARGIN, "Borderline, needs review"), (TAU - MARGIN - 0.0001, "No violence"), (0.0, "No violence")])
-def test_final_state(score, state):
-    assert violence.final_state(score, TAU, MARGIN) == state
+def test_s3d_preprocessing():
+    frames = [np.full((120, 160, 3), (255, 0, 51), np.uint8)] * 16
+    x = s3d.preprocess_16_rgb_for_s3d(frames)
+    assert x.shape == (1, 3, 16, 224, 224) and x.dtype == np.float32
+    expected = (np.array([1, 0, 0.2]) - [0.43216, 0.394666, 0.37645]) / [0.22803, 0.22145, 0.216989]
+    assert x[0, :, 7, 100, 100] == pytest.approx(expected, abs=1e-5)  # RGB order, the whole frame
 
 
-def test_preprocessing_shapes_and_z_score():
-    frames = [np.random.default_rng(n).integers(0, 255, (120, 160, 3), np.uint8) for n in range(16)]
-    core = notebook._compute_flow_and_roi_from_16_rgb(frames)
-    rgb, flow = notebook.prepare_model_tensors_canonical(core["rgb_u8"], core["flow_fp16"])
-    assert rgb.shape == (1, 3, 16, 224, 224) and flow.shape == (1, 2, 16, 224, 224)
-    for x in (rgb, flow):
-        assert abs(float(x.mean())) < 1e-3 and abs(float(x.std()) - 1) < 1e-3
-    again = notebook._compute_flow_and_roi_from_16_rgb(frames)
-    assert (core["roi_cx"], core["roi_cy"]) == (again["roi_cx"], again["roi_cy"])  # fixed seed 42
+def test_calibration_gives_the_handoffs_threshold():
+    logit = np.log(0.4331 / (1 - 0.4331))
+    raw, calibrated = s3d.calibrate_logit(logit)
+    assert raw == pytest.approx(0.4331) and calibrated == pytest.approx(0.45, abs=1e-3)
 
+
+def people(*xs, height=200, y=300):
+    return np.array([[x, y - height, x + 80, y] for x in xs], np.float32)
+
+
+def test_three_people_close_together_are_a_group():
+    found = s3d.detect_depth_aware_groups(people(0, 100, 200))
+    assert [g["size"] for g in found["groups"]] == [3] and found["has_close_pair"]
+
+
+@pytest.mark.parametrize("boxes, close", [
+    (people(), False), (people(0), False), (people(0, 100), True), (people(0, 500, 1000), False)])
+def test_no_group(boxes, close):
+    found = s3d.detect_depth_aware_groups(boxes)
+    assert found["groups"] == [] and found["has_close_pair"] is close and found["n_persons"] == len(boxes)
+
+
+def test_someone_far_in_the_background_is_not_in_the_group():
+    boxes = np.concatenate([people(0, 100, 200), people(120, height=60, y=160)])
+    [group] = s3d.detect_depth_aware_groups(boxes)["groups"]
+    assert group["member_idxs"] == [0, 1, 2]
+
+
+def test_two_separate_groups_are_found_from_left_to_right():
+    found = s3d.detect_depth_aware_groups(people(1000, 1100, 1200, 0, 100, 200))
+    assert [g["member_idxs"] for g in found["groups"]] == [[3, 4, 5], [0, 1, 2]]
+
+
+def moving(boxes, who, size=(340, 560)):
+    """Two frames in which only these people change."""
+    before, now_ = np.zeros((*size, 3), np.uint8), np.zeros((*size, 3), np.uint8)
+    for i in who:
+        x1, y1, x2, y2 = boxes[i].astype(int)
+        now_[y1:y2, x1:x2] = 120
+    return now_, before
+
+
+def test_a_calm_bystander_leaves_a_group_of_four():
+    boxes = people(0, 100, 200, 300)
+    [group] = s3d.detect_depth_aware_groups(boxes)["groups"]
+    kept = s3d.without_calm_bystanders(group, boxes, *moving(boxes, [0, 1, 2]))
+    assert (group["size"], kept["size"], kept["member_idxs"]) == (4, 3, [0, 1, 2])
+    assert kept["hull"][:, 0, 0].max() == 280
+
+
+def test_the_group_stays_when_nobody_moves_or_it_has_only_three_people():
+    boxes = people(0, 100, 200, 300)
+    [group] = s3d.detect_depth_aware_groups(boxes)["groups"]
+    assert s3d.without_calm_bystanders(group, boxes, *moving(boxes, []))["size"] == 4
+    three = people(0, 100, 200)
+    [group] = s3d.detect_depth_aware_groups(three)["groups"]
+    assert s3d.without_calm_bystanders(group, three, *moving(three, [0, 1]))["size"] == 3
+
+
+def test_evidence_shows_people_and_groups():
+    boxes = people(0, 100, 200, 470)
+    score = Score(0.9, 0.9, 4, 4, boxes.tolist(), groups=s3d.detect_depth_aware_groups(boxes)["groups"], violent=True)
+    image = violence.draw_people(np.zeros((340, 560, 3), np.uint8), score)
+    colors = {tuple(int(v) for v in c) for c in image.reshape(-1, 3)}
+    assert violence.VIOLENT_COLOR in colors and violence.PERSON_COLOR in colors
+
+
+# ---------- model files ----------
 
 def test_missing_model_files_stop_with_a_clear_message(tmp_path):
-    with pytest.raises(SystemExit, match="Model not found"):
-        violence.ViolenceModel(tmp_path)
+    for name in ("s3d", "expC"):
+        with pytest.raises(SystemExit, match="Model not found"):
+            violence.load_model(name, tmp_path)
 
 
-def test_a_checkpoint_of_another_architecture_is_refused(tmp_path):
-    (tmp_path / violence.PEOPLE_FILE).touch()
-    torch.save({"model_state_dict": torch.nn.Linear(2, 2).state_dict()}, tmp_path / violence.MODEL_FILE)
-    with pytest.raises(RuntimeError, match="Missing key"):
-        violence.ViolenceModel(tmp_path)
+def test_another_checkpoint_is_refused(tmp_path):
+    (tmp_path / violence.CHECKPOINT_FILE).write_bytes(b"something else")
+    with pytest.raises(SystemExit, match="wrong SHA-256"):
+        violence.load_checkpoint(tmp_path / violence.CHECKPOINT_FILE)
 
 
 # ---------- the script for comparing scores ----------
 
-class ScriptModel(FakeViolence):
-    def __init__(self, *_):
-        super().__init__(scores=(0.2, 0.7), people=(8, 2))
+@pytest.fixture
+def script(monkeypatch, capsys):
+    def run(folder, model, *options):
+        monkeypatch.setattr(violence_scores, "load_model", lambda *_: model)
+        violence_scores.main([str(folder), *options])
+        return capsys.readouterr().out
+    return run
 
-    def score_center(self, path):
-        if path.name == "broken.mp4":
-            raise IOError("Cannot open video")
-        return Score(0.45, 0.45, 7, 6.0, [], 1.5)
 
-
-def test_score_script_prints_and_saves_the_table(tmp_path, monkeypatch, capsys):
-    monkeypatch.setattr(violence_scores, "ViolenceModel", ScriptModel)
+def test_score_script_prints_and_saves_the_table(tmp_path, script):
     make_video(tmp_path / "a.avi", 1)
     (tmp_path / "broken.mp4").write_bytes(b"x")
     (tmp_path / "notes.txt").write_text("ignored")
-    violence_scores.main([str(tmp_path), "--csv", str(tmp_path / "out.csv")])
-    printed = capsys.readouterr().out
-    assert "Borderline, needs review (crowded)" in printed and "could not be read" in printed
+    printed = script(tmp_path, FakeViolence(scores=(0.45,), people=(7,)), "--csv", str(tmp_path / "out.csv"))
+    assert "could not be read" in printed and "Final state, 1 videos: Borderline, needs review 1" in printed
     rows = list(csv.reader((tmp_path / "out.csv").open(encoding="utf-8-sig")))
     assert rows[0] == violence_scores.COLUMNS and len(rows) == 3
-    assert rows[1] == ["a.avi", "0.4500", "0.4500", "7", "Borderline, needs review (crowded)", "UNKNOWN", "1.50"]
+    assert rows[1] == ["a.avi", "0.5000", "0.4500", "7", "Borderline, needs review (crowded)",
+                       "Borderline, needs review", "UNKNOWN", "0.97"]
 
 
-def test_score_script_windows_option_shows_the_highest_window(tmp_path, monkeypatch, capsys):
-    monkeypatch.setattr(violence_scores, "ViolenceModel", ScriptModel)
+@pytest.mark.parametrize("scores, people, score, state, alone", [
+    ((0.2, 0.9), (8, 2), "0.9000", "Violence (crowded)", "Violence"),
+    ((0.6, 0.6), (2,), "0.6000", "Violence", "Violence"),                              # two in a row
+    ((0.2, 0.6), (2,), "0.6000", "Borderline, needs review", "Violence"),
+    ((0.79, 0.4), (0, 2), "0.4000", "Borderline, needs review", "Borderline, needs review"),  # strongest result first
+    ((0.79, 0.2), (0,), "0.7900", "Too few people, only logged", "Violence")])
+def test_score_script_with_all_windows_follows_the_rules(tmp_path, script, scores, people, score, state, alone):
     make_video(tmp_path / "a.avi", 4.1)
-    violence_scores.main([str(tmp_path), "--windows"])
-    line = capsys.readouterr().out.splitlines()[-1]
-    assert "0.7000" in line and "Violence (crowded)" in line and line.split()[3] == "8"
-
-
-def test_score_script_marks_videos_with_too_few_people(tmp_path, monkeypatch, capsys):
-    monkeypatch.setattr(violence_scores, "ViolenceModel", lambda *_: FakeViolence(scores=(0.9,), people=(1,)))
-    make_video(tmp_path / "a.avi", 1)
-    violence_scores.main([str(tmp_path), "--windows"])
-    assert "Violence (too few people, only logged)" in capsys.readouterr().out
-
-
-def test_score_script_prefers_a_window_with_enough_people(tmp_path, monkeypatch, capsys):
-    monkeypatch.setattr(violence_scores, "ViolenceModel", lambda *_: FakeViolence(scores=(0.9, 0.6), people=(1, 2)))
-    make_video(tmp_path / "a.avi", 4.1)
-    violence_scores.main([str(tmp_path), "--windows"])
-    line = capsys.readouterr().out.splitlines()[-1]
-    assert "0.6000" in line and "too few" not in line
+    printed = script(tmp_path, FakeViolence(scores=scores, people=people), "--windows", "--csv", str(tmp_path / "o.csv"))
+    row = list(csv.reader((tmp_path / "o.csv").open(encoding="utf-8-sig")))[1]
+    assert (row[2], row[4], row[5]) == (score, state, alone) and state.split(" (")[0] in printed
 
 
 def test_score_script_needs_a_folder_with_videos(tmp_path):
@@ -251,38 +342,47 @@ def test_score_script_needs_a_folder_with_videos(tmp_path):
         violence_scores.main([str(tmp_path / "missing")])
 
 
-# ---------- the real model (skipped when its files are missing) ----------
+# ---------- the real models (skipped when their files are missing) ----------
 
 @pytest.fixture(scope="module")
 def real():
-    return violence.ViolenceModel(REAL)
+    return violence.load_model("s3d", REAL)
 
 
-@needs_model
-def test_real_checkpoint_matches_the_notebooks_architecture(real):
-    assert sum(p.numel() for p in real.model.parameters()) == notebook.PARAMETERS  # loaded with strict=True
+@needs_s3d
+def test_the_model_files_are_the_ones_from_the_handoff():
+    assert violence.sha256(REAL / violence.CHECKPOINT_FILE) == s3d.S3D_SHA256
+    assert violence.sha256(REAL / violence.PEOPLE_FILE) == s3d.YOLO_SHA256
 
 
-@needs_model
-def test_real_openvino_scores_equal_pytorch(real):
+@needs_s3d
+def test_openvino_scores_equal_pytorch(real, tmp_path):
+    model = violence.load_checkpoint(REAL / violence.CHECKPOINT_FILE)  # strict=True
     for seed in range(3):
-        rng = np.random.default_rng(seed)
-        rgb = rng.integers(0, 255, (3, 16, 112, 112), np.uint8)
-        flow = rng.normal(0, 2, (2, 16, 224, 224)).astype(np.float16)
-        with torch.no_grad():
-            expected = real.model(*notebook.prepare_model_tensors_canonical(rgb, flow)).item()
-        assert real.logit(rgb, flow) == pytest.approx(expected, abs=1e-4)
+        frames = list(np.random.default_rng(seed).integers(0, 255, (16, 90, 160, 3), np.uint8))
+        x = s3d.preprocess_16_rgb_for_s3d(frames)
+        assert real.logit(x) == pytest.approx(violence.torch_logit(model, x), abs=1e-3)
 
 
-@needs_model
-def test_our_window_gives_the_same_score_as_the_notebook(real, tmp_path):
-    """On a video of exactly one window, our sliding window and the notebook's own function agree."""
+@needs_s3d
+def test_the_app_and_the_middle_window_give_the_same_score(real, tmp_path):
+    """On a video of exactly one window."""
     clip = make_video(tmp_path / "a.avi", 61 / 30, size=(640, 360))
     ours = []
     process(clip, lambda f: [], None,
             start_violence=lambda fps, total, send: ViolenceScan(real, fps, total, lambda s, f: ours.append(s)))
-    theirs = real.score_center(clip)
-    [ours] = ours
-    # multi-threaded maths rounds differently in the 7th decimal
-    assert (ours.raw, ours.calibrated) == pytest.approx((theirs.raw, theirs.calibrated), abs=1e-5)
-    assert (ours.people, ours.offset) == (theirs.people, theirs.offset)
+    [ours], middle = ours, violence.score_center(real, clip)
+    assert ours.calibrated == pytest.approx(middle.calibrated, abs=1e-5)
+    assert (ours.people, ours.offset) == (middle.people, middle.offset)
+
+
+@needs_expc
+def test_the_old_model_still_works_as_a_backup(tmp_path):
+    old = violence.load_model("expC", REAL, alert=0.49306)
+    assert sum(p.numel() for p in old.model.parameters()) == expc.PARAMETERS
+    clip = make_video(tmp_path / "a.avi", 3, size=(640, 360))
+    notebook = expc.extract_clip_rgb_and_flow_canonical(clip, "center", expc.SEED)
+    raw, calibrated = s3d.calibrate_logit(old.logit(notebook["rgb_u8"], notebook["flow_fp16"]), expc.FROZEN_TEMPERATURE)
+    score = violence.score_center(old, clip)
+    assert (score.raw, score.calibrated) == pytest.approx((raw, calibrated), abs=1e-5)
+    assert violence_scores.EXPC_RULES.alert == pytest.approx(s3d.calibrate_logit(np.log(0.492 / 0.508), 1.1525)[1], abs=1e-5)

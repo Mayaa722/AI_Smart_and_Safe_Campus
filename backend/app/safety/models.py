@@ -178,6 +178,8 @@ class Incident(Base):
     evidence_uri: Mapped[str | None] = mapped_column(String(500), nullable=True)
     # Uploads only: where in the video the evidence frame is (not in the ERD).
     video_offset_seconds: Mapped[float | None] = mapped_column(Float, nullable=True)
+    # VIOLENCE only: not sure enough, Security sees "Borderline, needs review" (not in the ERD).
+    borderline: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
     reviewed_by: Mapped[uuid.UUID | None] = mapped_column(
         UUID(as_uuid=True), ForeignKey("core.security_personnel.user_id"), nullable=True)
     reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)

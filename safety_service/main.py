@@ -17,6 +17,7 @@ from starlette.concurrency import run_in_threadpool
 from config import settings
 from jobs import Backend, Worker
 from live import LiveCamera
+from violence_rules import Rules
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 
@@ -33,9 +34,11 @@ async def lifespan(app: FastAPI):
         app.state.model_info = {"model": detector.sel["name"], "preset": detector.sel["preset"],
                                 "device": detector.device,
                                 "thresholds": {"fire": detector.sel["thr"][1], "smoke": detector.sel["thr"][0]},
-                                "violence_model": "expC", "violence_threshold": settings.violence_threshold}
-        from violence import ViolenceModel
-        app.state.violence = ViolenceModel(settings.violence_model_dir)
+                                "violence_model": settings.violence_model,
+                                "violence_threshold": settings.violence_alert_threshold}
+        from violence import load_model
+        app.state.violence = load_model(settings.violence_model, settings.violence_model_dir,
+                                        alert=settings.violence_alert_threshold)
     backend = getattr(app.state, "backend", None) or Backend(settings.backend_url, settings.safety_service_key)
     # A video job and the live camera share one model: one frame at a time.
     model_lock, find = threading.Lock(), app.state.find
@@ -46,7 +49,7 @@ async def lifespan(app: FastAPI):
 
     app.state.live_find, app.state.live_backend = one_at_a_time, backend
     app.state.worker = Worker(one_at_a_time, backend, settings.sample_fps, getattr(app.state, "violence", None),
-                              settings.violence_threshold - settings.violence_borderline_margin)
+                              Rules.of(settings))
     yield
 
 

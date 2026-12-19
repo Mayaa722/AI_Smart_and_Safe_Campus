@@ -1,6 +1,9 @@
 """Settings of the Safety AI service, read from the .env file in the project root."""
 from pathlib import Path
 
+from typing import Literal
+
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ROOT = Path(__file__).resolve().parents[1]  # project root (where .env lives)
@@ -18,11 +21,14 @@ class Settings(BaseSettings):
     model_preset: str = ""   # empty = default_preset of config.json (fa_5)
     ov_device: str = "auto"  # auto = Intel GPU if there is one, else CPU (same as the demo)
     sample_fps: float = 5
-    # Violence model (step 2D). The backend reads the same numbers from .env.
+    # Violence model. The backend reads the same numbers from .env (explained in .env.example).
     violence_model_dir: Path = Path.home() / ".smart_campus" / "models" / "violence"
-    violence_threshold: float = 0.49306
-    violence_borderline_margin: float = 0.08
-    violence_min_persons: int = 2
+    violence_model: Literal["s3d", "expC"] = "s3d"  # expC = the old model, kept as a backup
+    violence_normal_floor: float = Field(default=0.37, ge=0, le=1)
+    violence_alert_threshold: float = Field(default=0.53, ge=0, le=1)
+    violence_fast_alert: float = Field(default=0.80, ge=0, le=1)
+    violence_0person_override: float = Field(default=0.80, ge=0, le=1)
+    violence_1person_override: float = Field(default=0.59, ge=0, le=1)
     crowd_threshold: int = 6
 
 

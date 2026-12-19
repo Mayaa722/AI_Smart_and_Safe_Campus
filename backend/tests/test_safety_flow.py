@@ -240,7 +240,7 @@ def test_alert_drafts_follow_the_event_type(client, detect, security):
 
 def test_incidents_not_reviewed_in_time_become_urgent(db, detect):
     old = detect("FIRE", 0.9)["incident_id"]
-    fresh = detect("VIOLENCE", 0.9)["incident_id"]
+    fresh = detect("VIOLENCE", 0.9, people_close=True)["incident_id"]  # otherwise the open fire hides it
     db.execute(update(Incident).where(Incident.incident_id == old)
                .values(detected_at=now() - timedelta(seconds=61)))
     db.commit()

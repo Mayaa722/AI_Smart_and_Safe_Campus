@@ -119,7 +119,7 @@ def test_repeated_detections_update_one_incident_with_the_highest_confidence(det
 
 def test_violence_is_a_separate_incident_from_fire(detect, db):
     fire = detect("FIRE", 0.80)
-    violence = detect("VIOLENCE", 0.90)
+    violence = detect("VIOLENCE", 0.90, people_close=True)  # otherwise the open fire hides it
     assert violence["result"] == "created"
     assert violence["incident_id"] != fire["incident_id"]
 

@@ -1,4 +1,4 @@
-"""Violence model Exp C and its preprocessing, copied from the research notebook
+"""BACKUP, only used with VIOLENCE_MODEL=expC. Violence model Exp C and its preprocessing, copied from the research notebook
 Final_Notebook/00_SMART_CAMPUS_COMPLETE_RESEARCH_EXECUTED.ipynb (branch violence-and-crowd),
 chapters 7, 8, 17, 22 and 23. The code is copied exactly, so please do not tidy it.
 

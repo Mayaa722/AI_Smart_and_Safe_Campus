@@ -14,6 +14,7 @@ from pathlib import Path
 import httpx2
 
 from video import VideoError, jpeg, process, shrink
+from violence_rules import Confirmation, Rules
 
 logger = logging.getLogger("safety_service")
 
@@ -45,7 +46,7 @@ class Backend:
 
 
 def run_job(upload_id: str, max_seconds: float, find, backend, sample_fps: float = 5,
-            violence=None, violence_min_score: float = 0.0) -> dict:
+            violence=None, rules: Rules = Rules()) -> dict:
     """Processes one uploaded video from start to end. Returns a short summary.
     violence is the loaded ViolenceModel, or None to check fire and smoke only."""
     started = time.perf_counter()
@@ -66,11 +67,14 @@ def run_job(upload_id: str, max_seconds: float, find, backend, sample_fps: float
             def start_violence(fps, total, send_violence):
                 nonlocal scan
                 from violence import ViolenceScan, draw_people
+                confirmation = Confirmation(rules)
 
-                def on_window(score, middle_frame):
-                    if score.calibrated >= violence_min_score:
-                        image = jpeg(shrink(draw_people(middle_frame, score.people_boxes)))
-                        send_violence(score.calibrated, image, score.offset, score.people)
+                def on_window(score, frame):
+                    confirmed = confirmation.add(score.calibrated, score.people, score.offset)
+                    if score.calibrated >= rules.floor:
+                        send_violence(score.calibrated, jpeg(shrink(draw_people(frame, score))), score.offset,
+                                      people_count=score.people, people_close=score.people_close,
+                                      confirmed=confirmed)
 
                 scan = ViolenceScan(violence, fps, total, on_window)
                 return scan
@@ -108,9 +112,9 @@ def _report_failure(backend, upload_id: str, reason: str) -> None:
 class Worker:
     """One background thread, one video at a time (the model is not shared between threads)."""
 
-    def __init__(self, find, backend, sample_fps: float, violence=None, violence_min_score: float = 0.0):
+    def __init__(self, find, backend, sample_fps: float, violence=None, rules: Rules = Rules()):
         self.find, self.backend, self.sample_fps = find, backend, sample_fps
-        self.violence, self.violence_min_score = violence, violence_min_score
+        self.violence, self.rules = violence, rules
         self.queue: queue.Queue = queue.Queue()
         self.busy = False
         self.thread = threading.Thread(target=self._loop, daemon=True)
@@ -128,7 +132,7 @@ class Worker:
             self.busy = True
             try:
                 outcome = run_job(upload_id, max_seconds, self.find, self.backend, self.sample_fps,
-                                  self.violence, self.violence_min_score)
+                                  self.violence, self.rules)
                 result = outcome.get("result")
                 details = (f"{result.frames_checked} frames checked, {result.violence_windows} violence windows, "
                            f"most people {result.max_people}, best {result.best or 'none'}, "

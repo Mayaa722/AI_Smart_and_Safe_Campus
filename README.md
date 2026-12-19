@@ -98,7 +98,7 @@ cd safety_service
 uvicorn main:app --host 127.0.0.1 --port 8100
 ```
 
-It also needs the violence model files (see "Violence on uploaded videos" below). It stops with a clear message if `SAFETY_SERVICE_KEY` is empty or model files are missing. Check it at http://127.0.0.1:8100/health.
+It also needs the converted violence model (see "Violence on uploaded videos" below). It stops with a clear message if `SAFETY_SERVICE_KEY` is empty or model files are missing. Check it at http://127.0.0.1:8100/health.
 
 **How an upload works:**
 1. Security uploads a video (`POST /safety/uploads`) and enters where it was filmed. The limits are settings: 500 MB, mp4/avi/mov/mkv, 10 minutes.
@@ -122,41 +122,61 @@ cd safety_service
 
 ## Violence on uploaded videos (EXPERIMENTAL)
 
-> **EXPERIMENTAL: do not rely on it.** Violence detection gives many false alarms, and we have not tested it on real fights yet. Security must check every violence incident. See "Known limit" below.
+> **EXPERIMENTAL: do not rely on it.** We have not tested it on real fights ourselves yet, and it can give false alarms. Security must check every violence incident. See "Known limits" below.
 
-Every uploaded video is also checked for violence, in the same pass as fire and smoke. The model is Exp C from the `violence-and-crowd` branch, with the YOLOv8n people counter.
+Every uploaded video is also checked for violence, in the same pass as fire and smoke. The live camera is not. The model is S3D from the `violence-and-crowd-changes` branch: it looks at the whole picture, 16 frames at a time. YOLO11n counts the people and finds groups of 3 or more people standing close together.
 
-**One-time setup.** Copy the two model files into a folder outside the project (the default `VIOLENCE_MODEL_DIR`). Run this from the project folder:
+**One-time setup.** Copy the two model files into a folder outside the project (the default `VIOLENCE_MODEL_DIR`), then convert the violence model once for fast use on a CPU. Run this from the project folder:
 
 ```powershell
 $v = "$env:USERPROFILE\.smart_campus\models\violence"
 New-Item -ItemType Directory -Force $v | Out-Null
-git fetch origin violence-and-crowd
-cmd /c "git show origin/violence-and-crowd:Models/FGN_VICREG_RUCF101/expC_ssl_rucf101_finetune_best.pth > `"$v\expC_ssl_rucf101_finetune_best.pth`""
-cmd /c "git show origin/violence-and-crowd:Models/YOLO_PERSON_DETECTION/yolov8n_spatial_gate_ultralytics2023_104fps.pt > `"$v\yolov8n_spatial_gate_ultralytics2023_104fps.pt`""
+git fetch origin violence-and-crowd-changes
+foreach ($f in "s3d_kinetics_violence_best.pth", "yolo11n.pt") { cmd /c "git show origin/violence-and-crowd-changes:changes/models/$f > `"$v\$f`"" }
+cd safety_service
+& "$env:USERPROFILE\.smart_campus\venvs\safety_service\Scripts\python.exe" scripts\export_violence_model.py
 ```
+
+The last command checks the SHA-256 of both files, writes about 32 MB, and compares the converted model with the original.
+
+If you already have a database, run `alembic upgrade head` in the `backend` folder: incidents have a new `borderline` column.
 
 **What happens with a score** (calibrated, from 0 to 1):
 
 | Score | Result |
 |---|---|
-| 0.493 or higher | Violence incident with HIGH severity, sent to Security |
-| from 0.413 up to 0.493 | Incident with MEDIUM severity, marked "Borderline, needs review", sent to Security |
+| 0.80 or higher | Violence incident with HIGH severity, at once |
+| from 0.53 up to 0.80 | The first window: MEDIUM severity, "Borderline, needs review". The next window in a row: violence, HIGH severity |
+| from 0.37 up to 0.53 | MEDIUM severity, "Borderline, needs review" |
 | lower | Nothing |
 
-If a later part of the video scores 0.493 or higher, a borderline incident that is still waiting for review becomes a normal one with HIGH severity. A severity that Security changed by hand is kept.
+A borderline incident that is still waiting for review becomes a normal one when a later part of the video is sure. A severity that Security changed by hand is kept.
 
-**At least 2 people.** If fewer than `VIOLENCE_MIN_PERSONS` (default 2) people are seen in the scored window, no violence incident is created and an open one is not changed. The score, people count and time are only saved in the audit log (`VIOLENCE_TOO_FEW_PEOPLE`). The people counter can miss someone, so a real fight can be missed too. 0 turns this rule off.
+**Few people.** With 1 person in the window only scores from 0.59 count, with 0 people only scores from 0.80. Lower scores create no incident and do not change an open one. They are only saved in the audit log (`VIOLENCE_TOO_FEW_PEOPLE`).
 
-The highest people count of the video is stored. From 6 people (`CROWD_THRESHOLD`) the video is shown as crowded. A crowd is never an incident.
+**Fire.** While a FIRE incident is open for the same video or camera, violence is only saved in the audit log (`VIOLENCE_SUPPRESSED_FIRE_ACTIVE`), because flames can look like fighting. Exception: two people close together and a score of 0.80 or higher.
+
+**Crowd.** The highest people count of the video is stored. From 6 people (`CROWD_THRESHOLD`) the video is shown as crowded. A crowd is never an incident.
+
+All these numbers are settings in `.env.example`.
+
+**The old model (Exp C) is kept as a backup.** It needs its own two files from the `violence-and-crowd` branch in the same folder:
+
+```powershell
+git fetch origin violence-and-crowd
+cmd /c "git show origin/violence-and-crowd:Models/FGN_VICREG_RUCF101/expC_ssl_rucf101_finetune_best.pth > `"$v\expC_ssl_rucf101_finetune_best.pth`""
+cmd /c "git show origin/violence-and-crowd:Models/YOLO_PERSON_DETECTION/yolov8n_spatial_gate_ultralytics2023_104fps.pt > `"$v\yolov8n_spatial_gate_ultralytics2023_104fps.pt`""
+```
+
+Then set `VIOLENCE_MODEL=expC` in `.env` **and** the five numbers shown as "expC" in `.env.example`. Its scores mean something else, so the new numbers do not fit it.
 
 ### Compare the scores with the research notebook
 
 `violence_scores.py` scores a folder of videos and prints the video name, raw score, calibrated score, people count and final state. It only reads the videos and needs no database, backend or `.env`.
 
-1. Get the branch: `git clone -b Backend1_Safety https://github.com/Mayaa722/AI_Smart_and_Safe_Campus.git`, then `cd AI_Smart_and_Safe_Campus`.
+1. Get the branch: `git clone -b Backend1_ALL https://github.com/Mayaa722/AI_Smart_and_Safe_Campus.git`, then `cd AI_Smart_and_Safe_Campus`.
 2. Create the service's Python environment (see "Safety AI service" above).
-3. Copy the two violence model files (the commands above).
+3. Copy and convert the violence model (the commands above).
 4. Run the script:
 
 ```powershell
@@ -165,28 +185,29 @@ $py = "$env:USERPROFILE\.smart_campus\venvs\safety_service\Scripts\python.exe"
 & $py scripts\violence_scores.py D:\path\to\videos --csv scores.csv
 ```
 
-- By default it scores one window from the middle of each video, exactly like the notebook, so these are the numbers to compare.
-- `--windows` shows the highest of all windows, which is what the app uses.
+- By default it scores one window from the middle of each video, like the notebook, so these are the numbers to compare.
+- `--windows` scores all windows with the rules of the app. The fire rule needs the backend, so it is not included.
+- `--model expC` uses the old model with its old rules.
 - `--device cuda` uses the GPU in half precision like the notebook. It needs a CUDA build of torch.
-- Small differences (about 0.01 or less) are expected between CPU and GPU. The notebook's saved evaluation also used a different ROI seed for each clip (guess 2), which can change a score more.
-- "notebook state" is the notebook's own rule (N, F, LPG, LVG, UNKNOWN). "final state" is what the app does with that window.
+- "model alone" ignores the people rule. "notebook state" is N, F, LPG, LVG or UNKNOWN. "final state" is what the app does.
 
-### Known limit: false alarms on other scenes
+### Known limits
 
-Exp C was trained on fight videos. On our 50 fire test videos it gave "Violence" for 30 and "Borderline" for 1, scoring only the middle window. The 3 violence alarms we looked at closely (a burning bus, a bin lorry, a campfire) showed no fight. So expect many false alarms on scenes with strong movement or flames. The rule of at least 2 people would leave 10 of those 30, plus the borderline one. In the full app, which checks every window, 2 of the 3 videos above still gave a violence incident. Security reviews every incident before any alert is sent. No threshold was changed to hide this.
+- **False alarms.** On our 50 fire test videos, checking every window as the app does, 17 videos reach a violence alert before the fire rule, and 7 after it (plus 1 borderline). We looked at those 7: one shows a wrestling fight, the other 6 show no fight, for example a press interview and a rescue team.
+- **The middle window looks better than the app.** Scoring only the middle window, the new model gives violence for 1 of the 50 videos, the old model for 30. More windows mean more chances of a false alarm, so long videos are worse.
+- **Not tested on real fights by us.** The accuracy numbers on the `violence-and-crowd-changes` branch are the model author's own.
+- **Fights can be missed.** In those numbers, one of the two fight test sets has fewer than half of its fights found.
 
-### Guesses to check
+### Choices to check
 
-The model and preprocessing are copied exactly from `00_SMART_CAMPUS_COMPLETE_RESEARCH_EXECUTED.ipynb` into `safety_service/violence_notebook.py`. These choices are ours, not the notebook's:
+The model, the preprocessing and the group rule are copied into `safety_service/violence_s3d.py`. These choices are ours:
 
-1. **Sliding windows.** The notebook scores one window from the middle of a short clip, and its timeline option only looks at an early, a middle and a late one. We score a 16-frame window (about 2 seconds) every 2 seconds, plus a last one that ends on the last frame. More windows mean more chances of a false alarm on a long video.
-2. **ROI seed.** The crop position uses random samples. The notebook's evaluation used seed 42 plus the clip number. We always use 42.
-3. **CPU instead of GPU.** The notebook ran on a GPU in half precision. We run on the CPU in full precision, through OpenVINO for speed. A test checks that OpenVINO and PyTorch agree to 0.0001.
-4. **Two notebooks, two architectures.** The "Clean" notebook defines a different `CorrectedFGN_v2`. We use the research notebook's version. The checkpoint loads with `strict=True` and has exactly 274,449 parameters.
-5. **Borderline.** The notebook calls scores within 0.08 on either side of the threshold UNKNOWN. We mark only the lower side as borderline. From the threshold up it is violence.
-6. **People count.** We store the highest count of 3 frames per window and compare it with 6. The notebook compares the median of the 3 frames with 6, so we show "crowded" a little more easily.
-7. **Length unknown or wrong.** If a video ends inside a window, missing frames repeat the last one, as the notebook does, and the window counts only if at least half of its frames were read.
-8. **At least 2 people.** This rule is ours. It uses the highest count of the window's 3 frames.
+1. **A new window every 2 seconds**, plus a last one that ends on the last frame. The notebook moves its window by about half a second or less. So the second window in a row comes about 2 seconds later.
+2. **One window from 0.53 up to 0.80 is sent as borderline**, not dropped. Security sees it, clearly marked.
+3. **People are counted on full-size frames** (frames 1, 6, 11 and 16 of the window), using the highest count. The notebook uses smaller frames.
+4. **The last window can overlap the one before it.** If they are less than half a second apart, they do not count as two windows.
+5. **Length unknown or wrong.** If a video ends inside a window, missing frames repeat the last one, and the window counts only if at least half of its frames were read.
+6. **Converting the model** uses `torch.export`, because new PyTorch versions cannot trace models any more. The result is the same model.
 
 ## Live browser camera
 
