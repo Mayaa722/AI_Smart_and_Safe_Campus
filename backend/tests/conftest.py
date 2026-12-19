@@ -10,7 +10,9 @@ os.environ["EVIDENCE_DIR"] = tempfile.mkdtemp(prefix="campus-test-evidence-")
 os.environ["UPLOAD_DIR"] = tempfile.mkdtemp(prefix="campus-test-uploads-")
 os.environ["EDUCATION_DIR"] = tempfile.mkdtemp(prefix="campus-test-education-")
 # Empty keys: even by mistake, a test can never make a real AI call.
-for key in ("GEMINI_API_KEY", "GROQ_API_KEY", "OPENROUTER_API_KEY", "SEARCH_SERVICE_KEY"):
+os.environ["EDUCATION_AI_ENABLED"] = "false"
+os.environ.pop("EDUCATION_AI_CONFIG", None)
+for key in ("OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GEMINI_API_KEY", "GROQ_API_KEY", "OPENROUTER_API_KEY", "SEARCH_SERVICE_KEY"):
     os.environ[key] = ""
 
 import itertools

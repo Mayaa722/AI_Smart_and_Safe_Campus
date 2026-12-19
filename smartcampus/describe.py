@@ -6,6 +6,7 @@ generator model so the benchmark compares models on identical evidence.
 from __future__ import annotations
 
 import hashlib
+from .atomic import write_json
 import json
 from pathlib import Path
 
@@ -77,6 +78,9 @@ def describe_document(document: dict, llm, progress=None) -> dict:
     for n, page in enumerate(todo, 1):
         image_sha = hashlib.sha256(Path(page["image"]).read_bytes()).hexdigest()
         key = f"{page['source_id']}|{image_sha}|{version}|{llm.spec['model']}"
+        if getattr(llm, "managed", False):
+            key += "|" + llm.journal.digest([llm.spec["provider"], llm.spec.get("revision"),
+                                             llm.spec.get("extra_body"), llm.spec.get("host")])
         if key not in cache:
             if progress:
                 progress(f"Describing slide {page['page']} ({n}/{len(todo)})")
@@ -85,7 +89,7 @@ def describe_document(document: dict, llm, progress=None) -> dict:
             if description is None:
                 continue
             cache[key] = description
-            cache_path.write_text(json.dumps(cache, ensure_ascii=False, indent=1), encoding="utf-8")
+            write_json(cache_path, cache)
         page["description"] = cache[key]
     # Never report a lecture as complete while slides that need a description have none
     # (e.g. the provider was overloaded). They stay out of the cache, so the next run retries only them.
@@ -97,14 +101,14 @@ def describe_document(document: dict, llm, progress=None) -> dict:
                                     f"(pages {', '.join(m.split(':p')[1] for m in missing)}). Process the lecture "
                                     "again later to retry only these.")
     annotate(document)  # final slide types and sections
-    (folder / "document.json").write_text(json.dumps(document, ensure_ascii=False, indent=1), encoding="utf-8")
+    write_json(folder / "document.json", document)
     if logs:
         with (folder / "describe_log.jsonl").open("a", encoding="utf-8") as stream:
             for log in logs:
-                stream.write(json.dumps(log, ensure_ascii=False) + "\n")
+                stream.write(json.dumps({k: v for k, v in log.items() if k != "findings"}, ensure_ascii=False) + "\n")
     return {"described": len(todo) - len(missing), "needed": len(todo), "failed": missing}
 
 
 def _log(response) -> dict:
-    return {"ok": response.ok, "error": response.error, "seconds": response.seconds,
+    return {"ok": response.ok, "error": bool(response.error), "seconds": response.seconds,
             "usage": response.usage, "cached": response.cached, "model": response.model}

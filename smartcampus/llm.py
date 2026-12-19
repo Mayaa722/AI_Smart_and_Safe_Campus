@@ -24,8 +24,26 @@ from .config import RUNS_DIR, api_key as read_api_key, load_models
 from .text import restore_latex_in
 
 
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
+from email.utils import parsedate_to_datetime
+import math
+
+
 class QuotaExceeded(RuntimeError):
     """Daily limit reached (locally or reported by the provider). Do not retry today."""
+
+    def __init__(self, message: str, retry_at: float | None = None):
+        super().__init__(message)
+        self.retry_at = retry_at
+
+
+def daily_window(mode: str, now: float) -> tuple[float, float]:
+    if mode == "rolling":
+        return now - 86400, now + 3600  # No calendar reset. Poll hourly if the provider gives no hint.
+    zone = ZoneInfo("America/Los_Angeles") if mode == "pacific" else timezone.utc
+    start = datetime.fromtimestamp(now, zone).replace(hour=0, minute=0, second=0, microsecond=0)
+    return start.timestamp(), (start + timedelta(days=1)).timestamp()
 
 
 @dataclass
@@ -202,6 +220,8 @@ class LLMClient:
             "max_out": max_out, "schema_mode": self.spec.get("schema_mode")}
         if self.spec.get("extra_body"):  # e.g. reasoning effort changes the output
             key_fields["extra_body"] = self.spec["extra_body"]
+        if getattr(self, "managed", False):
+            return self.dispatch(key_fields, images, task)
         key = hashlib.sha256(json.dumps(key_fields, sort_keys=True).encode()).hexdigest()
         cache_path = self.cache_dir / f"{key}.json"
         if self.cache and cache_path.exists():
@@ -230,7 +250,9 @@ class LLMClient:
                 self.ledger.release(self.ledger.last_stamp)
                 raise QuotaExceeded(str(exc)) from None
             try:
-                if self.spec["provider"] == "gemini":
+                if self.spec["provider"] == "anthropic":
+                    text, finish, usage = self._anthropic(api_key, system, user, schema, images, temperature, max_out)
+                elif self.spec["provider"] == "gemini":
                     text, finish, usage = self._gemini(api_key, system, user, schema, images, temperature, max_out)
                 else:
                     text, finish, usage = self._openai(api_key, system, user, schema, images, temperature, max_out)
@@ -283,10 +305,16 @@ class LLMClient:
                 result.parsed = {"text": result.text}
         if result.ok and self.cache:
             self.cache_dir.mkdir(parents=True, exist_ok=True)
-            cache_path.write_text(json.dumps(result.to_dict(), ensure_ascii=False), encoding="utf-8")
+            from .atomic import write_json
+            write_json(cache_path, result.to_dict())
         return result
 
     # ----- providers -----
+    def _post(self, *args, **kwargs):
+        if getattr(self, "managed", False):
+            kwargs["allow_redirects"] = False
+        return requests.post(*args, **kwargs)
+
     def _gemini(self, api_key, system, user, schema, images, temperature, max_out):
         parts = [{"text": user}]
         for source_id, path in images:
@@ -300,21 +328,48 @@ class LLMClient:
         payload = {"systemInstruction": {"parts": [{"text": system}]},
                    "contents": [{"role": "user", "parts": parts}], "generationConfig": config}
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.spec['model']}:generateContent"
-        response = requests.post(url, headers={"x-goog-api-key": api_key}, json=payload,
+        response = self._post(url, headers={"x-goog-api-key": api_key}, json=payload,
                                  timeout=(UPLOAD_SECONDS, self.timeout))
+        self.receipt = response.headers.get("x-request-id") or response.headers.get("request-id", "")
         _raise_for_status(response, api_key)
         data = response.json()
+        self.receipt = self.receipt or data.get("id") or data.get("responseId")
+        self.served_by = data.get("provider")
         candidate = (data.get("candidates") or [{}])[0]
         text = "".join(p.get("text", "") for p in candidate.get("content", {}).get("parts", [])
                        if not p.get("thought"))
         return text, candidate.get("finishReason"), data.get("usageMetadata", {})
+
+    def _anthropic(self, api_key, system, user, schema, images, temperature, max_out):
+        content = []
+        for sid, path in images:
+            content.extend([{"type": "text", "text": f"Image for slide [{sid}]:"},
+                            {"type": "image", "source": {"type": "base64",
+                             "media_type": _mime(path), "data": _b64(path)}}])
+        content.append({"type":"text","text":user})
+        payload = dict(model=self.spec["model"], system=system, max_tokens=max_out,
+                       messages=[dict(role="user", content=content)])
+        if schema:
+            payload["output_config"] = {"format": {"type": "json_schema", "schema": schema}}
+        response = self._post("https://api.anthropic.com/v1/messages",
+                                 headers={"x-api-key": api_key, "anthropic-version": "2023-06-01"},
+                                 json=payload, timeout=(UPLOAD_SECONDS, self.timeout))
+        self.receipt = response.headers.get("x-request-id") or response.headers.get("request-id", "")
+        _raise_for_status(response, api_key)
+        data = response.json()
+        self.receipt = self.receipt or data.get("id") or data.get("responseId")
+        self.served_by = data.get("provider")
+        text = "".join(p["text"] for p in data["content"] if p["type"] == "text")
+        reason = data["stop_reason"]
+        return text, "stop" if reason == "end_turn" else reason, data.get("usage", {})
 
     def _openai(self, api_key, system, user, schema, images, temperature, max_out):
         content = [{"type": "text", "text": user}]
         for source_id, path in images:
             content += [{"type": "text", "text": f"Image for slide [{source_id}]:"},
                         {"type": "image_url", "image_url": {"url": f"data:{_mime(path)};base64,{_b64(path)}"}}]
-        payload = {"model": self.spec["model"], "temperature": temperature, "max_tokens": max_out,
+        length_field = "max_completion_tokens" if self.spec["provider"] == "openai" else "max_tokens"
+        payload = {"model": self.spec["model"], "temperature": temperature, length_field: max_out,
                    "messages": [{"role": "system", "content": system},
                                 {"role": "user", "content": content if images else user}]}
         if schema is not None:
@@ -322,11 +377,22 @@ class LLMClient:
                 {"type": "json_schema", "json_schema": {"name": "output", "strict": True, "schema": schema}}
                 if self.spec.get("schema_mode") == "json_schema" else {"type": "json_object"})
         payload.update(self.spec.get("extra_body", {}))
-        response = requests.post(self.spec["base_url"].rstrip("/") + "/chat/completions",
+        if self.spec.get("omit_temperature"):
+            payload.pop("temperature", None)
+        if self.spec["key_env"] == "OPENROUTER_API_KEY":
+            payload.setdefault("provider", {}).update(allow_fallbacks=False)
+            if self.spec.get("host"):
+                payload["provider"]["only"] = [self.spec["host"]]
+        response = self._post(self.spec["base_url"].rstrip("/") + "/chat/completions",
                                  headers={"Authorization": f"Bearer {api_key}"}, json=payload,
                                  timeout=(UPLOAD_SECONDS, self.timeout))
+        self.receipt = response.headers.get("x-request-id") or response.headers.get("request-id", "")
         _raise_for_status(response, api_key)
         data = response.json()
+        self.receipt = self.receipt or data.get("id") or data.get("responseId")
+        self.served_by = data.get("provider")
+        if self.spec.get("record_host") and (not data.get("provider") or not data.get("usage") or not self.receipt):
+            raise ValueError("Missing provider receipt")
         choice = data["choices"][0]
         return choice["message"].get("content") or "", choice.get("finish_reason"), data.get("usage", {})
 
@@ -339,6 +405,14 @@ class _Retryable(RuntimeError):
 
 
 class _Fatal(RuntimeError):
+    pass
+
+
+class BillingError(_Fatal):
+    pass
+
+
+class AuthenticationError(_Fatal):
     pass
 
 
@@ -387,28 +461,57 @@ def _raise_for_status(response: requests.Response, api_key: str) -> None:
     if response.status_code == 200:
         if "json" not in response.headers.get("content-type", "json").lower():
             # e.g. a proxy or a retired endpoint answering "OK" in plain text: retrying will not help
-            raise _Fatal(f"Provider returned a non-JSON response ({response.headers.get('content-type')}): "
-                         f"{response.text[:120]!r}")
+            raise _Fatal("Provider returned a non-JSON response")
         return
-    try:
-        message = json.dumps(response.json().get("error", response.json()))[:400]
-    except ValueError:
-        message = response.text[:400]
-    message = message.replace(api_key, "[REDACTED]")
+    message = "Provider rejected the request"
+    if response.status_code == 402 or (response.status_code in (400, 403, 429) and re.search(
+            r"insufficient[_ ](?:credits?|quota|balance)|credit balance|billing[_ ](?:hard|limit)|out of credits|spend limit",
+            response.text, re.I)):
+        raise BillingError("Billing or credits exhausted")
+    if response.status_code in (401, 403):
+        raise AuthenticationError("Provider authentication or permission denied")
+    if response.status_code == 429 and re.search(
+        r'"code"\s*:\s*"(?:credit_balance_exhausted|insufficient_quota|'
+        r'(?:organization|project|api_key)_spend_limit_exceeded|organization_usage_limit_exceeded)"',
+        response.text,
+    ):
+        raise BillingError("API credits or spend limit reached. Check billing and usage limits before restarting.")
     retry_after = None
     try:
         retry_after = float(response.headers.get("Retry-After", ""))
-    except ValueError:
-        pass
+    except (ValueError, TypeError):
+        try:
+            retry_after = parsedate_to_datetime(response.headers["Retry-After"]).timestamp() - time.time()
+        except (KeyError, ValueError, TypeError, OverflowError):
+            pass
+    if retry_after is not None and (not math.isfinite(retry_after) or retry_after < 0):
+        retry_after = None
+    reset_header = response.headers.get("X-RateLimit-Reset", "")
+    if reset_header.isdigit() and len(reset_header) <= 14:
+        epoch = int(reset_header)
+        epoch = epoch / 1000 if epoch > 10**11 else epoch
+        if epoch > time.time():
+            retry_after = max(retry_after or 0, epoch - time.time())
+    delay = re.search(r'"retryDelay"\s*:\s*"(\d+(?:\.\d+)?)s"', response.text)
+    if delay:
+        retry_after = max(retry_after or 0, float(delay.group(1)))
     # search the full body: Gemini names its daily quota ("...PerDay...") after the first 400 characters
-    if response.status_code == 429 and re.search(r"per[ -]day|PerDay|RPD|TPD|daily", response.text, re.I):
-        raise QuotaExceeded(f"Provider daily quota reached: {message}")
+    if response.status_code == 429 and re.search(r'per[ -]day|PerDay|RPD|TPD|daily|"code"\s*:\s*3036', response.text, re.I):
+        now = time.time()
+        reset = now + retry_after if retry_after and retry_after > 0 else None
+        header = response.headers.get("X-RateLimit-Reset", "")
+        if header.isdigit():
+            stamp = int(header)
+            stamp = stamp / 1000 if stamp > 10**11 else stamp
+            if stamp > now:
+                reset = max(reset or 0, stamp)
+        raise QuotaExceeded(f"Provider daily quota reached: {message}", reset)
     if response.status_code == 400 and "json_validate_failed" in response.text:  # message may be truncated
         try:
             failed = (response.json().get("error") or {}).get("failed_generation")
         except (ValueError, AttributeError):
             failed = None
-        raise _FormatError(f"HTTP 400: {message}", failed if isinstance(failed, str) else None)
+        raise _FormatError("HTTP 400: json_validate_failed", failed if isinstance(failed, str) else None)
     if response.status_code in (429, 500, 502, 503, 504):
         raise _Retryable(f"HTTP {response.status_code}: {message}", retry_after, response.status_code)
     raise _Fatal(f"HTTP {response.status_code}: {message}")

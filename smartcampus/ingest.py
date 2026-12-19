@@ -86,7 +86,8 @@ def ingest(path: str | Path, settings: dict, name: str | None = None) -> dict:
     document = {"render_policy": 3, "doc_id": doc_id, "sha256": sha, "name": name or path.name, "type": suffix[1:],
                 "page_count": len(pages), "has_images": any(p["image"] for p in pages),
                 "warnings": warnings, "pages": pages}
-    manifest.write_text(json.dumps(document, ensure_ascii=False, indent=1), encoding="utf-8")
+    from .atomic import write_json
+    write_json(manifest, document)
     return document
 
 

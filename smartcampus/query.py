@@ -48,6 +48,8 @@ def prepare_queries(llm, document: dict, message: str, history: list[dict],
     try:
         response = llm.generate(prompts.get("query_system"), user, schema=schemas.QUERY, task="query")
     except Exception as exc:  # never block the student on this step
+        if getattr(llm, "managed", False):
+            raise
         return {**fallback, "error": type(exc).__name__}
     if not response.ok:
         return {**fallback, "error": response.error}

@@ -172,6 +172,7 @@ def _ask(session_id, material_id, text, attempt_id, question_id, progress) -> di
         _current_access(db, session.student_id, material)
         lecture = ai.open_lecture(doc_id(material), material.file_name)
         lecture.private_request = True
+        lecture.session_scope = session_id
         lecture.feature = "tutor"
         mode = session.mode.lower()
         chat = _question_context(db, attempt_id, question_id) if question_id else ExplanationSession()
@@ -248,6 +249,10 @@ def _new_quiz(student_id, material_id, count: int, topic: str | None, progress) 
         progress("Writing questions from the slides")
         made = generate_quiz(lecture, count, topic=topic, verify=settings.practice_ai_checks)
         questions = made["questions"][:count]
+        if settings.practice_ai_checks:
+            questions = [q for q, state in zip(made["questions"], made["item_status"]) if state == "verified"][:count]
+            if not questions:
+                raise ai.AIError("No questions passed both independent checks.")
         if not questions:
             errors = [p["generation"]["error"] for p in made["parts"] if p["generation"]["error"]]
             raise ai.AIError(ai.friendly(errors[0] if errors else "no usable question"))

@@ -23,6 +23,7 @@ from smartcampus.checks import CITATION, SLIDE_ID, inline_citations  # noqa: E40
 from smartcampus.config import load_settings  # noqa: E402
 from smartcampus.ingest import ingest, load_document  # noqa: E402
 from smartcampus.lecture import Lecture as AILecture  # noqa: E402
+from smartcampus.managed import ManagedClient, profile, DispatchBlocked
 from smartcampus.llm import QuotaExceeded  # noqa: E402
 
 logger = logging.getLogger(__name__)
@@ -33,13 +34,13 @@ class AIError(Exception):
     """Something the user can be told: limit reached, service not running, answer not usable."""
 
 
-LIMIT_REACHED = "The free daily AI limit is reached. Please try again tomorrow."
+LIMIT_REACHED = "The daily AI limit is reached. Try again after the quota resets."
 
 
 def friendly(error: str | None) -> str:
     """Turns a provider error into a message for the user. The details only go to the server log."""
     error = error or "no answer"
-    logger.warning("AI request failed: %s", error[:120])
+    logger.warning("AI request failed or validation rejected the output")
     if re.search(r"daily|quota|limit of \d+", error, re.I):
         return LIMIT_REACHED
     if "Missing API key" in error:
@@ -98,6 +99,27 @@ class RemoteRetriever:
 # ---------- lectures ----------
 
 class CampusLecture(AILecture):
+    def llm(self, role):
+        if role in self._llms:
+            return self._llms[role]
+        if not settings.education_ai_enabled:
+            raise DispatchBlocked("External Education AI is disabled. Configure the server first.")
+        path = settings.education_ai_config
+        roles, catalog = profile(ROOT / path if path else None)
+        feature = getattr(self, "feature", "")
+        selected = {**self.settings["models"],
+                    **self.settings.get("feature_models", {}).get(feature, {}), **roles}
+        name = selected[role]
+        if role in ("checker", "solver_2"):
+            names = [selected[k] for k in ("generator", "checker")]
+            if role == "solver_2":
+                names.append(name)
+            if len({catalog[n]["model"] for n in names}) != len(names):
+                raise DispatchBlocked("Select distinct writing and verification models.")
+        scope_id = [self.doc_id, feature, str(getattr(self, "session_scope", ""))]
+        self._llms[role] = ManagedClient(name, catalog[name], role, scope_id)
+        return self._llms[role]
+
     def save_output(self, kind: str, record: dict) -> Path:
         """Results live in the database only: no copies of answer keys or private answers on disk."""
         return Path("not-saved")

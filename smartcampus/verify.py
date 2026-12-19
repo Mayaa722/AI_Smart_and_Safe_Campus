@@ -273,6 +273,18 @@ def blind_solve(llm, lecture_name: str, slides: list[dict], question: dict, seed
     out = response.parsed
     to_original = lambda letter: None if letter == "none" else order[LETTERS.index(letter)]
     best = to_original(out["best_option"])
+    if getattr(llm, "managed", False):
+        if out["verdict"] == "single_answer":
+            letter = out["best_option"]
+            consistent = (letter in LETTERS and out["defensible_options"] == [letter]
+                          and all(out["option_judgments"][k]["judgment"] ==
+                                  ("correct" if k == letter else "incorrect") for k in LETTERS))
+            support = set(out["supporting_ids"])
+            if not support <= {s["source_id"] for s in slides} or not any(
+                    s["source_id"] in support and quote_in_slide(out["quote"], s, True) for s in slides):
+                return dict(ok=False, model=response.model, raw=out, error="Missing C3 evidence")
+            if not consistent:
+                return dict(ok=False, model=response.model, raw=out, error="Contradictory C3 judgment")
     return {"ok": True, "model": response.model, "raw": out, "verdict": out["verdict"],
             "best_index": best, "defensible_indices": sorted(to_original(x) for x in out["defensible_options"]),
             "key_confirmed": out["verdict"] == "single_answer" and best == question["answer_index"]}
@@ -288,7 +300,26 @@ def review_item(llm, lecture_name: str, slides: list[dict], question: dict) -> d
     response = llm.generate(_system(), _user(lecture_name, slides, [block], prompts.get("C4")), schema=schemas.C4, task="C4")
     if not response.ok:
         return {"ok": False, "error": response.error}
+    if getattr(llm, "managed", False):
+        return validate_review(question, response.parsed, response.model)
     return {"ok": True, "model": response.model, **response.parsed}
+
+
+def validate_review(question, result, model):
+    expected = sorted(set(LETTERS) - {LETTERS[question["answer_index"]]})
+    distractors = result["distractor_quality"]
+    if sorted(d["option"] for d in distractors) != expected or (
+            result["verdict"] == "pass" and (
+                not result["answerable_from_cited"] or not result["explanation_correct"]["value"]
+                or any(d["label"] == "also_correct" for d in distractors))):
+        return dict(ok=False, error="Inconsistent C4 review", raw=result, model=model)
+    return {"ok": True, "model": model, **result}
+
+
+def independent_quiz_valid(solves: list[dict], review: dict) -> bool:
+    return (len(solves) == 2 and all(s.get("ok") and s.get("key_confirmed") for s in solves)
+            and all(s.get("model") for s in solves) and solves[0]["model"] != solves[1]["model"]
+            and review.get("ok") and review["verdict"] == "pass")
 
 
 def quiz_item_valid(solves: list[dict], review: dict) -> bool:

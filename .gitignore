@@ -46,3 +46,11 @@ chroma_db/
 
 # Intel GPU driver logs (written when OpenVINO compiles the model)
 kernel.errors.txt
+education.local.json
+.venv-*/
+.education/
+*.sqlite3-*
+checkpoint.key
+ai_calls.jsonl
+ai_usage.jsonl
+*.log

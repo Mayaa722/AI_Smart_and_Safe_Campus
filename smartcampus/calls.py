@@ -46,8 +46,8 @@ def record(provider: str, model: str, task: str) -> None:
 
 def usage_row(spec, usage, task):
     """USD estimate for standard uncached billing. Unknown prices stay null."""
-    inp = usage.get("promptTokenCount", usage.get("prompt_tokens"))
-    out = usage.get("completion_tokens")
+    inp = usage.get("promptTokenCount", usage.get("prompt_tokens", usage.get("input_tokens")))
+    out = usage.get("completion_tokens", usage.get("output_tokens"))
     if "candidatesTokenCount" in usage:
         out = usage["candidatesTokenCount"] + (usage.get("thoughtsTokenCount") or 0)
     rates = spec.get("usd_per_million")

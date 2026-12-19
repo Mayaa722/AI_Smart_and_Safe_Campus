@@ -77,6 +77,8 @@ class Settings(BaseSettings):
     lecture_max_mb: int = Field(default=50, gt=0, le=50)
     search_service_url: str = "http://127.0.0.1:8200"
     search_service_key: str = ""
+    education_ai_enabled: bool = False
+    education_ai_config: Path | None = None
     ai_daily_call_limit: int = Field(default=200, ge=0)  # our own stop, retries included; 0 = no limit
     # Extra AI checks. Always on for content a professor publishes. About 3 more calls per quiz question.
     practice_ai_checks: bool = False

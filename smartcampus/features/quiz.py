@@ -19,7 +19,7 @@ from ..llm import QuotaExceeded
 from ..repair import format_repair, repair_question, replacement_question
 from ..structure import topic_groups
 from ..text import squash
-from ..verify import blind_solve, quiz_item_valid, review_item
+from ..verify import blind_solve, independent_quiz_valid, quiz_item_valid, review_item
 
 LETTERS = "ABCD"
 
@@ -224,6 +224,8 @@ def _verify_item(lecture, item: dict, items: list[dict], version: str) -> None:
     checker, solver2, generator = lecture.llm("checker"), lecture.llm("solver_2"), lecture.llm("generator")
     allowed = set(item["group_slides"]) | set(item["question"]["citations"])  # what the generator could cite
 
+    valid = independent_quiz_valid if getattr(checker, "managed", False) else quiz_item_valid
+
     def run_checks(question):
         slides = _check_slides(lecture, item, question)
         solves = [blind_solve(checker, lecture.name, slides, question, seed=1),
@@ -241,7 +243,7 @@ def _verify_item(lecture, item: dict, items: list[dict], version: str) -> None:
     if failed:  # a checker errored (not a verdict): do not repair on missing evidence
         item["check_error"] = "; ".join(failed)
         return
-    if quiz_item_valid(solves, review):
+    if valid(solves, review):
         item["status"] = "verified"
         return
     findings =[{"issue": "key not confirmed by blind solver", "details": f"{s.get('model')}: verdict {s.get('verdict')}, "
@@ -267,7 +269,7 @@ def _verify_item(lecture, item: dict, items: list[dict], version: str) -> None:
         item["check_error"] = "; ".join(failed)
         item["status"] = "unchecked"
         return
-    item["status"] = "verified" if quiz_item_valid(solves, review) else "withheld"
+    item["status"] = "verified" if valid(solves, review) else "withheld"
 
 
 def _balance_positions(items: list[dict], seed: int) -> None:

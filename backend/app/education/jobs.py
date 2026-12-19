@@ -11,6 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 
 from app.education import ai
+from smartcampus.request_journal import DispatchBlocked, job_scope
 
 logger = logging.getLogger(__name__)
 KEEP = 500
@@ -60,10 +61,11 @@ def _run(job: Job, work, on_error) -> None:
 
     job.state = "RUNNING"
     try:
-        job.result = work(progress)
+        with job_scope(job.user_id, job.kind in ("TUTOR", "PRACTICE_QUIZ")):
+            job.result = work(progress)
         job.state = "DONE"
         return
-    except ai.AIError as error:
+    except (ai.AIError, DispatchBlocked) as error:
         reason = str(error)
     except ai.QuotaExceeded as error:
         reason = ai.friendly(f"daily limit: {error}")
