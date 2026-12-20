@@ -30,16 +30,23 @@
   "second_solver": {
     "provider": "openai_compat",
     "model": "qwen/qwen3.8-27b",
-    "key_env": "GROQ_API_KEY",
-    "base_url": "https://api.groq.com/openai/v1",
+    "key_env": "BENCHMARK_JUDGE_KEY",
+    "base_url": "https://openrouter.ai/api/v1",
     "vision": false,
     "schema_mode": "json_schema",
     "temperature": 0.3,
-    "rpm": 1,
-    "rpd": 100,
-    "tpm": 8000,
+    "rpm": 10,
+    "rpd": 450,
+    "tpm": 100000,
     "max_input_tokens": 6000,
-    "max_output_tokens": 1000
+    "max_output_tokens": 1000,
+    "timeout_seconds": 180,
+    "record_host": true,
+    "extra_body": {
+      "reasoning": {
+        "enabled": false
+      }
+    }
   },
   "judge_host": "darkbloom",
   "usd_per_million_input_output": {
@@ -54,6 +61,10 @@
     "claude-haiku-5-5": [
       0.1,
       0.5
+    ],
+    "qwen/qwen3.8-27b": [
+      0.13,
+      1.4
     ]
   },
   "request_and_usd_caps": {
@@ -75,7 +86,9 @@
     ],
     "qwen/qwen3.8-27b": [
       450,
-      0
+      5
     ]
-  }
+  },
+  "solver_host": "tenstorrent",
+  "openrouter_shared_usd": 5
 }

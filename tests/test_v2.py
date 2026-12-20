@@ -270,3 +270,30 @@ def test_groq_disabled_even_with_credentials(monkeypatch):
     monkeypatch.setenv("GROQ_API_KEY","fictional")
     with pytest.raises(QuotaExceeded, match="Groq disabled"):
         LLMClient("groq-gpt-oss-120b").generate("test","test")
+
+
+def test_shared_openrouter_guard(tmp_path):
+    from smartcampus.evaluation.benchmark import clients, guard, J, S, RATES
+    from smartcampus.evaluation.journal import estimate_cost
+    models = clients()
+    solver = models[S].spec
+    assert solver["key_env"] == models[J].spec["key_env"] == "BENCHMARK_JUDGE_KEY"
+    assert solver["base_url"] == "https://openrouter.ai/api/v1"
+    route = solver["extra_body"]["provider"]
+    assert route["only"] == ["tenstorrent"] and not route["allow_fallbacks"]
+    assert route["max_price"] == {"prompt":0.13, "completion":1.4}
+    assert estimate_cost(dict(prompt_tokens=50,completion_tokens=5,cost=.02), RATES[S]) == .02
+    journal = Journal(tmp_path/"pool.db", {})
+    for name in [J,S]:
+        guard(journal.db, models[name].spec, None, RATES[name])
+        journal.db.execute("INSERT INTO requests(id,spec,state,cost) VALUES(?,?,'done',2.5)",
+                           (name,json.dumps(models[name].spec)))
+    for name in [J,S]:
+        with pytest.raises(StopRun, match="spending"):
+            guard(journal.db, models[name].spec, None, RATES[name])
+    other = models["gpt-6-luna"].spec
+    guard(journal.db,other,None,RATES[other["model"]])
+    journal.db.execute("UPDATE requests SET cost=NULL WHERE id=?", (S,))
+    with pytest.raises(StopRun, match="receipt"):
+        guard(journal.db,models[J].spec,None,RATES[J])
+    journal.db.close()

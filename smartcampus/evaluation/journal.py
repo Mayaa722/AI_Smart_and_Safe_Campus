@@ -57,7 +57,10 @@ def estimate_cost(usage, rates):
         outputs = usage["candidatesTokenCount"] + usage.get("thoughtsTokenCount", 0)
     if inputs is None or outputs is None:
         return None
-    return (inputs*rates[0] + outputs*rates[1])/1_000_000
+    estimate = (inputs*rates[0] + outputs*rates[1])/1_000_000
+    # Count the higher figure when the OpenRouter receipt includes billed USD.
+    billed = usage.get("cost")
+    return max(estimate, billed) if isinstance(billed, (int, float)) else estimate
 
 
 class Recorded:

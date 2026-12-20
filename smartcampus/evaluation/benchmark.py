@@ -28,14 +28,19 @@ def guard(db, spec, output, rates):
     if calls >= count:
         raise StopRun('Request limit reached for '+model)
     if dollars:
+        # Both OpenRouter roles draw from one balance in this experiment.
+        shared = model in (J, S)
+        pool = (J, S) if shared else (model, model)
+        if shared:
+            dollars = min(dollars, CFG["openrouter_shared_usd"])
         used, missing = db.execute("""SELECT coalesce(sum(cost),0), count(*)-count(cost)
-            FROM requests WHERE state!='quota' AND json_extract(spec,'$.model')=?""",(model,)).fetchone()
+            FROM requests WHERE state!='quota' AND json_extract(spec,'$.model') IN (?,?)""",pool).fetchone()
         reserve = (spec['max_input_tokens']*rates[0]+(output or spec['max_output_tokens'])*rates[1])/1e6
-        if model == J:
+        if shared:
             hosts = db.execute("""SELECT DISTINCT json_extract(response,'$.usage.served_by')
-                FROM requests WHERE json_extract(spec,'$.model')=? AND response IS NOT NULL""",(J,)).fetchall()
+                FROM requests WHERE json_extract(spec,'$.model')=? AND response IS NOT NULL""",(model,)).fetchall()
             if len(hosts)>1:
-                raise StopRun('Inconsistent judge receipts')
+                raise StopRun('Inconsistent provider receipts')
         if missing or used+reserve > dollars:
             raise StopRun('Check usage receipt or spending limit for '+model)
 
@@ -49,7 +54,11 @@ def clients():
     j['extra_body']['provider']=dict(only=[host],allow_fallbacks=False,
         max_price=dict(prompt=RATES[J][0],completion=RATES[J][1]))
     result[J]=LLMClient('paid-judge',spec=j)
-    result[S]=LLMClient('groq-qwen3.8-27b-solver',spec=models['second_solver'])
+    solver = models["second_solver"]
+    solver["extra_body"]["provider"] = dict(
+        only=[models["solver_host"]], allow_fallbacks=False, require_parameters=True,
+        max_price=dict(prompt=RATES[S][0], completion=RATES[S][1]))
+    result[S] = LLMClient("paid-quiz-solver", spec=solver)
     return result
 
 def material(row):
@@ -80,8 +89,6 @@ def run(args):
         return
     if args.stage=='check':
         raise StopRun('Choose write, judge or solve')
-    if args.stage == "solve":
-        raise StopRun("Groq disabled. Select and validate an independent second solver before final scoring.")
     from ..advisory import local_model
     advisory = local_model() if args.stage == "write" else None
     selected=WRITERS if args.writer=='all' else [args.writer]
