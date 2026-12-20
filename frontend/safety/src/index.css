@@ -184,3 +184,40 @@ input, select, textarea {
 .pill-clinic-red { background: var(--clinic-danger-soft); color: var(--clinic-danger); }
 .pill-clinic-violet { background: var(--clinic-violet-soft); color: var(--clinic-violet); }
 .pill-clinic-emerald { background: #ecfdf5; color: var(--clinic-emerald); }
+
+/* An uploaded video with the models' boxes */
+.stage { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+.stage-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.stage-name { font-size: 13.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stage-alarm {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px 18px; min-height: 44px; padding: 8px 14px;
+  border: 1px solid var(--ops-border); border-radius: 8px; background: var(--ops-bg);
+}
+.stage-alarm.on { border-width: 2px; padding: 7px 13px; background: var(--ops-card); }
+.stage-alarm span { display: inline-flex; align-items: center; gap: 7px; font-size: 14.5px; font-weight: 700; }
+.stage-alarm small { margin-left: auto; font-size: 12px; color: var(--ops-muted); }
+.stage-picture { position: relative; border-radius: 8px; overflow: hidden; background: #000; min-height: 220px; }
+.stage-picture video { display: block; width: 100%; height: 420px; object-fit: contain; }
+.stage-picture:fullscreen video { height: 100vh; }
+.stage-picture canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.stage-problem {
+  position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center;
+  font-size: 13.5px; color: var(--ops-text); background: #0b1220;
+}
+.stage-full {
+  position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 32px; height: 32px;
+  border: none; border-radius: 6px; color: #fff; background: rgba(15, 23, 42, 0.7);
+}
+.stage-progress { display: flex; align-items: center; gap: 12px; font-size: 12.5px; color: var(--ops-muted); }
+.stage-progress span { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.stage-progress > div { flex: 1; height: 6px; border-radius: 99px; background: var(--ops-card); overflow: hidden; }
+.stage-progress i { display: block; height: 100%; background: var(--ops-blue); transition: width 0.4s ease; }
+.stage-lines { display: flex; flex-direction: column; gap: 6px; }
+.stage-line { display: grid; grid-template-columns: 78px 1fr 40px; align-items: center; gap: 10px; font-size: 12.5px; }
+.stage-line > span { display: inline-flex; align-items: center; gap: 7px; }
+.stage-line > span i { width: 9px; height: 9px; border-radius: 2px; }
+.stage-line > div { position: relative; height: 16px; border-radius: 4px; background: var(--ops-card); overflow: hidden; }
+.stage-line button { position: absolute; top: 0; bottom: 0; min-width: 5px; padding: 0; border: none; border-radius: 3px; }
+.stage-line b { position: absolute; top: 0; bottom: 0; width: 2px; background: #fff; pointer-events: none; }
+.stage-line em { font-style: normal; text-align: right; color: var(--ops-muted); font-variant-numeric: tabular-nums; }
+.stage-lines p { font-size: 11.5px; color: var(--ops-muted); }

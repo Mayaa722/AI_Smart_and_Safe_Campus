@@ -6,6 +6,7 @@
 """
 import secrets
 import uuid
+from pathlib import Path
 
 from fastapi import (APIRouter, Depends, FastAPI, File, Form, Header, HTTPException, Query, Request,
                      UploadFile, status)
@@ -17,6 +18,7 @@ from sqlalchemy.orm import Session
 from app.config import settings
 from app.core.dependencies import AuthContext, require
 from app.core.models import Role, Website
+from app.core.service import SessionInvalid, check_watch_ticket, watch_ticket
 from app.database import get_db
 from app.safety import deliveries, evidence, service, uploads
 from app.safety.detections import DetectionIn, SourceNotFound, handle_detection, summary
@@ -80,8 +82,7 @@ def _upload(db: Session, upload_id: uuid.UUID, lock: bool = False) -> VideoUploa
     return upload
 
 
-def _video_file(upload: VideoUpload) -> FileResponse:
-    path = uploads.path_of(upload)
+def _video_file(path: Path | None) -> FileResponse:
     if path is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "This video is no longer stored")
     return FileResponse(path, headers={"Cache-Control": "no-store"})
@@ -89,7 +90,20 @@ def _video_file(upload: VideoUpload) -> FileResponse:
 
 @internal_router.get("/uploads/{upload_id}/video", dependencies=[Depends(service_key)])
 def download_video_for_service(upload_id: uuid.UUID, db: Session = Depends(get_db)):
-    return _video_file(_upload(db, upload_id))
+    return _video_file(uploads.path_of(_upload(db, upload_id)))
+
+
+@internal_router.post("/uploads/{upload_id}/boxes", status_code=status.HTTP_204_NO_CONTENT,
+                      dependencies=[Depends(service_key)])
+def report_boxes(upload_id: uuid.UUID, body: uploads.BoxesIn, db: Session = Depends(get_db)):
+    uploads.add_boxes(_upload(db, upload_id), body)
+
+
+@internal_router.put("/uploads/{upload_id}/playable", status_code=status.HTTP_204_NO_CONTENT,
+                     dependencies=[Depends(service_key)])
+async def save_playable_copy(upload_id: uuid.UUID, request: Request, db: Session = Depends(get_db)):
+    """A WebM copy of a video that browsers cannot play. The body is the file."""
+    await uploads.save_playable_copy(_upload(db, upload_id), request.stream())
 
 
 @internal_router.post("/uploads/{upload_id}/status", dependencies=[Depends(service_key)])
@@ -175,7 +189,31 @@ def get_upload(upload_id: uuid.UUID, auth: AuthContext = Depends(security_only),
 @safety_router.get("/uploads/{upload_id}/video")
 def watch_video(upload_id: uuid.UUID, auth: AuthContext = Depends(security_only), db: Session = Depends(get_db)):
     """The uploaded video, for Security only (supports seeking to video_offset_seconds)."""
-    return _video_file(_upload(db, upload_id))
+    return _video_file(uploads.playable_path_of(_upload(db, upload_id)))
+
+
+@safety_router.get("/uploads/{upload_id}/ticket")
+def get_watch_ticket(upload_id: uuid.UUID, auth: AuthContext = Depends(security_only), db: Session = Depends(get_db)):
+    """The player asks for this first, then plays /stream?ticket=... in parts."""
+    return {"ticket": watch_ticket(auth.session, str(_upload(db, upload_id).upload_id))}
+
+
+@safety_router.get("/uploads/{upload_id}/stream")
+def stream_video(upload_id: uuid.UUID, ticket: str = "", db: Session = Depends(get_db)):
+    """The same as /video, for a <video> element: it needs a ticket instead of the token."""
+    try:
+        session = check_watch_ticket(db, ticket, str(upload_id))
+    except SessionInvalid:
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "This ticket is not valid any more")
+    if session.website != Website.SAFETY.value or session.role != Role.SECURITY.value:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "Your role cannot do this")
+    return _video_file(uploads.playable_path_of(_upload(db, upload_id)))
+
+
+@safety_router.get("/uploads/{upload_id}/boxes")
+def get_boxes(upload_id: uuid.UUID, auth: AuthContext = Depends(security_only), db: Session = Depends(get_db)):
+    """What the models saw so far, to draw on the playing video."""
+    return uploads.boxes_of(_upload(db, upload_id))
 
 
 @safety_router.post("/uploads/{upload_id}/process")

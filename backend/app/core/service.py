@@ -1,4 +1,5 @@
 """Login, logout, session checks, user creation and the audit log."""
+import hmac
 import uuid
 from datetime import datetime, timedelta, timezone
 
@@ -11,6 +12,7 @@ from app.core.models import (ROLE_TABLES, WEBSITE_ROLES, AuditLog, AuthSession, 
                              Website)
 
 limiter = security.LoginLimiter(settings.login_max_failures, settings.login_window_minutes * 60)
+TICKET_SECONDS = 3600
 
 
 class LoginFailed(Exception):
@@ -117,6 +119,34 @@ def check_session(db: Session, token: str, touch: bool = True) -> AuthSession:
     touch=False checks the session without counting it as user activity (used by
     WebSockets: an open socket is not activity)."""
     session = db.scalar(select(AuthSession).where(AuthSession.token_hash == security.hash_token(token)))
+    return _still_valid(db, session, touch)
+
+
+def watch_ticket(session: AuthSession, what: str) -> str:
+    """A ticket for one file, because a <video> cannot send the token and the token must not be in an address.
+    It opens nothing else, and ends after an hour or with the session (sign out, no activity)."""
+    ends = int(now().timestamp()) + TICKET_SECONDS
+    return f"{session.session_id}.{ends}.{_ticket_code(session, what, ends)}"
+
+
+def check_watch_ticket(db: Session, ticket: str, what: str) -> AuthSession:
+    try:
+        session_id, ends, code = ticket.split(".")
+        session = db.get(AuthSession, uuid.UUID(session_id))
+        good = (session is not None and int(ends) > now().timestamp()
+                and hmac.compare_digest(code.encode(), _ticket_code(session, what, int(ends)).encode()))
+    except ValueError:
+        good = False
+    if not good:
+        raise SessionInvalid()
+    return _still_valid(db, session, touch=False)
+
+
+def _ticket_code(session: AuthSession, what: str, ends: int) -> str:
+    return hmac.new(session.token_hash.encode(), f"{what}|{ends}".encode(), "sha256").hexdigest()
+
+
+def _still_valid(db: Session, session: AuthSession | None, touch: bool) -> AuthSession:
     if session is None:
         raise SessionInvalid()
 

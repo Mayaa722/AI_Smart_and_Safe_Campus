@@ -198,6 +198,7 @@ class FakeBackend:
     def __init__(self, clip=None, fail_detections=False):
         self.clip, self.fail_detections = clip, fail_detections
         self.statuses, self.detections = [], []
+        self.parts, self.copies = [], []
 
     def download(self, upload_id, target):
         if self.clip is None:
@@ -211,6 +212,13 @@ class FakeBackend:
         if self.fail_detections:
             raise jobs.httpx2.ConnectError("backend down")
         self.detections.append(body)
+        return "created"
+
+    def boxes(self, upload_id, part):
+        self.parts.append(part)
+
+    def playable_copy(self, upload_id, path):
+        self.copies.append(path.read_bytes())
 
 
 def test_job_reports_processing_detections_then_done(tmp_path):
@@ -248,6 +256,49 @@ def test_temporary_video_copy_is_deleted(tmp_path, monkeypatch):
     backend.download = lambda upload_id, target: (seen.append(target), original(upload_id, target))
     jobs.run_job(str(uuid.uuid4()), 600, FakeModel().find, backend)
     assert seen and not seen[0].exists()
+
+
+# ---------- what Security sees on the playing video ----------
+
+def test_boxes_of_every_checked_frame_are_sent_in_parts(tmp_path):
+    backend = FakeBackend(make_video(tmp_path / "a.avi", seconds=4, fps=25))
+    jobs.run_job(str(uuid.uuid4()), 600, FakeModel(lambda k: [fire(0.5)] if k == 5 else []).find, backend)
+    frames = [f for part in backend.parts for f in part["frames"]]
+    assert len(backend.parts) > 1 and [f["t"] for f in frames] == [round(k / 5, 3) for k in range(20)]
+    assert [len(f["boxes"]) for f in frames] == [0] * 5 + [1] + [0] * 14
+    assert frames[5]["boxes"][0] == {"label": "FIRE", "confidence": 0.5, "x1": 0.0312, "y1": 0.0417,
+                                     "x2": 0.1875, "y2": 0.25, "group": False}  # parts of 320 x 240
+
+
+def test_a_video_browsers_cannot_play_is_copied(tmp_path):
+    backend = FakeBackend(make_video(tmp_path / "a.avi", seconds=2, fps=25))
+    jobs.run_job(str(uuid.uuid4()), 600, FakeModel().find, backend)
+    (tmp_path / "copy.webm").write_bytes(backend.copies[0])
+    copy = cv2.VideoCapture(str(tmp_path / "copy.webm"))
+    count = 0
+    while copy.read()[0]:
+        count += 1
+    assert count == 50 and (copy.get(cv2.CAP_PROP_FRAME_WIDTH), copy.get(cv2.CAP_PROP_FPS)) == (320, 25)
+
+
+@pytest.mark.parametrize("start, codec, expected", [
+    (b"\0\0\0\x18ftypmp42", "avc1", True), (b"\0\0\0\x18ftypqt  ", "h264", True),
+    (b"\0\0\0\x18ftypmp42", "hvc1", False), (b"RIFF\0\0\0\0AVI ", "H264", False)])
+def test_which_videos_browsers_can_play(tmp_path, start, codec, expected):
+    (tmp_path / "v").write_bytes(start)
+    cap = SimpleNamespace(get=lambda prop: float(cv2.VideoWriter_fourcc(*codec)))
+    assert video.browser_can_play(tmp_path / "v", cap) is expected
+
+
+def test_a_problem_with_the_boxes_does_not_stop_the_check(tmp_path):
+    backend = FakeBackend(make_video(tmp_path / "a.avi", seconds=1, fps=25))
+
+    def down(*_):
+        raise jobs.httpx2.ConnectError("down")
+
+    down.__name__ = "boxes"
+    backend.boxes = backend.playable_copy = down
+    assert jobs.run_job(str(uuid.uuid4()), 600, FakeModel().find, backend)["status"] == "DONE"
 
 
 # ---------- the /jobs route ----------

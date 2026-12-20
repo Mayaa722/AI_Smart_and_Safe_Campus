@@ -20,8 +20,8 @@ import {
 } from 'lucide-react';
 import { apiFetch, connectSafetySocket, getToken, logoutSafety } from '../api';
 import { ComingSoonBadge } from '../components/ComingSoonBadge';
-import { IncidentMediaReview } from '../components/IncidentMediaReview';
 import { LiveCameraPanel } from '../components/LiveCameraPanel';
+import { VideoStage } from '../components/VideoStage';
 import type { CameraItem, IncidentItem, User, VideoUploadItem } from '../types';
 
 interface Props {
@@ -43,7 +43,11 @@ export function SecurityPortal({ user, onSignedOut }: Props) {
   const [detailMinimized, setDetailMinimized] = useState(false);
   const [closedExpanded, setClosedExpanded] = useState(false);
   const [evidenceUrl, setEvidenceUrl] = useState<string>('');
-  const [videoPreviewUrl, setVideoPreviewUrl] = useState<string>('');
+  // The video on the big player: null = the newest one, '' = closed
+  const [stageId, setStageId] = useState<string | null>(null);
+  const [jump, setJump] = useState<{ seconds: number } | null>(null);
+  // After an upload its own incident is opened when it arrives, not an older one
+  const newUploadsRef = useRef<string[]>([]);
   const [deliveries, setDeliveries] = useState<any>(null);
 
   // Upload form (supports multiple videos at once)
@@ -80,6 +84,9 @@ export function SecurityPortal({ user, onSignedOut }: Props) {
       setSelectedId((prev) => {
         // Keep current selection if it still exists (e.g. viewing a closed item from log)
         if (prev && incs.some((i) => i.incident_id === prev)) return prev;
+        if (newUploadsRef.current.length > 0) {
+          return openOnes.find((i) => newUploadsRef.current.includes(i.upload_id || ''))?.incident_id || '';
+        }
         return openOnes[0]?.incident_id || '';
       });
     } catch (err: any) {
@@ -96,6 +103,7 @@ export function SecurityPortal({ user, onSignedOut }: Props) {
     }
     try {
       const data = await apiFetch<IncidentItem>(`/safety/incidents/${incidentId}`);
+      if (selectedIdRef.current !== incidentId) return; // another incident was opened meanwhile
       setDetail(data);
       const token = getToken();
       const evRes = await fetch(`/api/safety/incidents/${incidentId}/evidence`, {
@@ -103,6 +111,7 @@ export function SecurityPortal({ user, onSignedOut }: Props) {
       });
       if (evRes.ok) {
         const blob = await evRes.blob();
+        if (selectedIdRef.current !== incidentId) return;
         setEvidenceUrl(URL.createObjectURL(blob));
       } else {
         setEvidenceUrl('');
@@ -186,6 +195,7 @@ export function SecurityPortal({ user, onSignedOut }: Props) {
     setErrorMsg('');
     const total = videoFiles.length;
     let succeeded = 0;
+    const added: string[] = [];
     try {
       for (let i = 0; i < total; i++) {
         const file = videoFiles[i];
@@ -193,15 +203,24 @@ export function SecurityPortal({ user, onSignedOut }: Props) {
         const fd = new FormData();
         fd.append('file', file);
         fd.append('location', videoLocation.trim());
-        await apiFetch('/safety/uploads', { method: 'POST', body: fd });
+        const created = await apiFetch<VideoUploadItem>('/safety/uploads', { method: 'POST', body: fd });
         succeeded++;
+        added.push(created.upload_id);
+        if (added.length === 1) {
+          // Show the new video and forget the incident of an older one
+          setUploads((prev) => [created, ...prev]);
+          setStageId(created.upload_id);
+          setJump(null);
+          setSelectedId('');
+        }
+        newUploadsRef.current = added;
       }
       setVideoFiles([]);
       if (fileInputRef.current) fileInputRef.current.value = '';
       setStatusMsg(
         succeeded === 1
-          ? 'Video uploaded! Live progress shown below.'
-          : `${succeeded} videos uploaded! Live progress shown below.`,
+          ? 'Video uploaded. The models are checking it now.'
+          : `${succeeded} videos uploaded. The models check them one after the other.`,
       );
       await loadAll();
     } catch (err: any) {
@@ -223,18 +242,15 @@ export function SecurityPortal({ user, onSignedOut }: Props) {
     }
   };
 
-  const watchUpload = async (uploadId: string) => {
-    setErrorMsg('');
-    const token = getToken();
-    const res = await fetch(`/api/safety/uploads/${uploadId}/video`, {
-      headers: token ? { Authorization: `Bearer ${token}` } : {},
-    });
-    if (!res.ok) {
-      setErrorMsg('Video is no longer available.');
-      return;
-    }
-    const blob = await res.blob();
-    setVideoPreviewUrl(URL.createObjectURL(blob));
+  const watchUpload = (uploadId: string, seconds?: number | null) => {
+    setStageId(uploadId);
+    setJump(seconds == null ? null : { seconds });
+  };
+
+  const openIncident = (inc: IncidentItem) => {
+    setSelectedId(inc.incident_id);
+    setDetailMinimized(false);
+    if (inc.upload_id) watchUpload(inc.upload_id, inc.video_offset_seconds);
   };
 
   const loadDraft = async () => {
@@ -280,6 +296,10 @@ export function SecurityPortal({ user, onSignedOut }: Props) {
   };
 
   const visibleUploads = uploads.filter((u) => !hiddenUploadIds.includes(u.upload_id));
+  const stageUpload = uploads.find((u) =>
+    stageId === null ? u.video_available !== false && !hiddenUploadIds.includes(u.upload_id) : u.upload_id === stageId,
+  );
+  const incidentVideo = uploads.find((u) => u.upload_id === detail?.upload_id && u.video_available !== false);
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--ops-bg)', color: 'var(--ops-text)', display: 'flex', flexDirection: 'column' }}>
@@ -348,29 +368,6 @@ export function SecurityPortal({ user, onSignedOut }: Props) {
         <div style={{ display: 'grid', gridTemplateColumns: '1.1fr 0.9fr', gap: 18, alignItems: 'start' }}>
           {/* LEFT: Situational Awareness */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-            {/* Live Camera Grid */}
-            <section className="ops-card">
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-                <h3 style={{ fontSize: 15, fontWeight: 700 }}>Live Browser Camera (Fire &amp; Smoke)</h3>
-                <div style={{ position: 'relative', paddingRight: 115 }}>
-                  <ComingSoonBadge label="Live Violence · Soon" />
-                </div>
-              </div>
-              <LiveCameraPanel cameras={cameras} />
-
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10, marginTop: 12 }}>
-                {['Gate 1 CCTV', 'Library Atrium CCTV', 'Engineering Courtyard'].map((cam) => (
-                  <div key={cam} className="ops-card-static" style={{ padding: 12, minHeight: 74 }}>
-                    <ComingSoonBadge />
-                    <div style={{ fontSize: 12, fontWeight: 600, marginTop: 14 }}>{cam}</div>
-                    <div className="mono" style={{ fontSize: 11, color: 'var(--ops-muted)' }}>
-                      Campus RTSP feed (GRAD II)
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
-
             {/* Clean Video Upload Section */}
             <section className="ops-card">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
@@ -484,22 +481,13 @@ export function SecurityPortal({ user, onSignedOut }: Props) {
                 </div>
               )}
 
-              {videoPreviewUrl && (
-                <div style={{ marginBottom: 12 }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
-                    <span className="mono" style={{ fontSize: 11.5, color: 'var(--ops-muted)' }}>
-                      Uploaded Video Player
-                    </span>
-                    <button className="btn btn-ops-outline btn-sm" onClick={() => setVideoPreviewUrl('')}>
-                      <X size={12} /> Close
-                    </button>
-                  </div>
-                  <video
-                    src={videoPreviewUrl}
-                    controls
-                    style={{ width: '100%', maxHeight: 240, borderRadius: 8, background: '#000' }}
-                  />
-                </div>
+              {stageUpload && (
+                <VideoStage
+                  key={stageUpload.upload_id}
+                  upload={stageUpload}
+                  jump={jump}
+                  onClose={() => setStageId('')}
+                />
               )}
 
               {visibleUploads.length > 0 && (
@@ -550,7 +538,7 @@ export function SecurityPortal({ user, onSignedOut }: Props) {
                           <div style={{ display: 'flex', gap: 5, flexShrink: 0 }}>
                             {u.video_available !== false && (
                               <button className="btn btn-ops-outline btn-sm" onClick={() => watchUpload(u.upload_id)}>
-                                <Eye size={12} />
+                                <Eye size={12} /> Watch
                               </button>
                             )}
                             {u.status === 'FAILED' && (
@@ -583,6 +571,29 @@ export function SecurityPortal({ user, onSignedOut }: Props) {
                   })}
                 </div>
               )}
+            </section>
+
+            {/* Live Camera Grid */}
+            <section className="ops-card">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
+                <h3 style={{ fontSize: 15, fontWeight: 700 }}>Live Browser Camera (Fire &amp; Smoke)</h3>
+                <div style={{ position: 'relative', paddingRight: 115 }}>
+                  <ComingSoonBadge label="Live Violence · Soon" />
+                </div>
+              </div>
+              <LiveCameraPanel cameras={cameras} />
+
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10, marginTop: 12 }}>
+                {['Gate 1 CCTV', 'Library Atrium CCTV', 'Engineering Courtyard'].map((cam) => (
+                  <div key={cam} className="ops-card-static" style={{ padding: 12, minHeight: 74 }}>
+                    <ComingSoonBadge />
+                    <div style={{ fontSize: 12, fontWeight: 600, marginTop: 14 }}>{cam}</div>
+                    <div className="mono" style={{ fontSize: 11, color: 'var(--ops-muted)' }}>
+                      Campus RTSP feed (GRAD II)
+                    </div>
+                  </div>
+                ))}
+              </div>
             </section>
 
             {/* Campus Evacuation Map — GRAD II static */}
@@ -621,10 +632,7 @@ export function SecurityPortal({ user, onSignedOut }: Props) {
                   {activeIncidents.map((inc) => (
                     <button
                       key={inc.incident_id}
-                      onClick={() => {
-                        setSelectedId(inc.incident_id);
-                        setDetailMinimized(false);
-                      }}
+                      onClick={() => openIncident(inc)}
                       style={{
                         textAlign: 'left',
                         padding: 10,
@@ -691,11 +699,24 @@ export function SecurityPortal({ user, onSignedOut }: Props) {
 
                 {!detailMinimized && (
                   <>
-                    <IncidentMediaReview
-                      evidenceUrl={evidenceUrl}
-                      uploadId={detail.upload_id}
-                      detectedOffset={detail.video_offset_seconds}
-                    />
+                    {incidentVideo ? (
+                      <button
+                        className="btn btn-blue btn-sm"
+                        style={{ alignSelf: 'flex-start' }}
+                        onClick={() => watchUpload(incidentVideo.upload_id, detail.video_offset_seconds)}
+                      >
+                        <Eye size={13} /> Watch this moment in the video
+                        {detail.video_offset_seconds != null && ` (${detail.video_offset_seconds.toFixed(1)} s)`}
+                      </button>
+                    ) : (
+                      evidenceUrl && (
+                        <img
+                          src={evidenceUrl}
+                          alt={`What the model saw: ${detail.event_type.toLowerCase()}`}
+                          style={{ width: '100%', maxHeight: 320, objectFit: 'contain', borderRadius: 8, background: '#020617' }}
+                        />
+                      )
+                    )}
 
                     {/* Lifecycle progress indicator */}
                     <div className="mono" style={{ fontSize: 11, color: 'var(--ops-muted)', display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
@@ -967,10 +988,7 @@ export function SecurityPortal({ user, onSignedOut }: Props) {
                     closedIncidents.map((inc) => (
                       <button
                         key={inc.incident_id}
-                        onClick={() => {
-                          setSelectedId(inc.incident_id);
-                          setDetailMinimized(false);
-                        }}
+                        onClick={() => openIncident(inc)}
                         style={{
                           textAlign: 'left',
                           padding: 10,

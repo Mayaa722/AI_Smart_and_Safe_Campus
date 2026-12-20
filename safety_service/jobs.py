@@ -13,6 +13,7 @@ from pathlib import Path
 
 import httpx2
 
+from track import Track
 from video import VideoError, jpeg, process, shrink
 from violence_rules import Confirmation, Rules
 
@@ -39,10 +40,21 @@ class Backend:
                                json=body, headers=self.headers, timeout=10)
         response.raise_for_status()
 
-    def detection(self, body: dict) -> None:
+    def detection(self, body: dict) -> str | None:
+        """Returns what the backend did with it, e.g. "created"."""
         response = httpx2.post(f"{self.base_url}/internal/detections", json=body,
                                headers=self.headers, timeout=10)
         response.raise_for_status()
+        return response.json().get("result")
+
+    def boxes(self, upload_id: str, part: dict) -> None:
+        httpx2.post(f"{self.base_url}/internal/uploads/{upload_id}/boxes", json=part,
+                    headers=self.headers, timeout=10).raise_for_status()
+
+    def playable_copy(self, upload_id: str, path: Path) -> None:
+        with path.open("rb") as file:
+            httpx2.put(f"{self.base_url}/internal/uploads/{upload_id}/playable", content=file,
+                       headers=self.headers, timeout=300).raise_for_status()
 
 
 def run_job(upload_id: str, max_seconds: float, find, backend, sample_fps: float = 5,
@@ -51,18 +63,31 @@ def run_job(upload_id: str, max_seconds: float, find, backend, sample_fps: float
     violence is the loaded ViolenceModel, or None to check fire and smoke only."""
     started = time.perf_counter()
     with tempfile.TemporaryDirectory(prefix="safety-job-") as folder:
-        path = Path(folder) / "video"
+        path, copy = Path(folder) / "video", Path(folder) / "copy.webm"
+
+        def optional(what, *args):
+            """The boxes and the copy are only for watching: a problem with them never stops the check."""
+            try:
+                what(upload_id, *args)
+            except httpx2.HTTPError as error:
+                logger.warning("Upload %s: %s was not saved (%s)", upload_id, what.__name__, type(error).__name__)
+
         try:
             backend.download(upload_id, path)
             backend.status(upload_id, status="PROCESSING", progress_percent=0)
 
+            track = Track(lambda part: optional(backend.boxes, part), getattr(violence, "people_in", None))
+
             def send(event_type, confidence, image, offset, **more):
-                backend.detection({
+                answer = backend.detection({
                     "source_type": "UPLOAD", "upload_id": upload_id, "event_type": event_type,
                     "confidence": round(confidence, 6), "video_offset_seconds": offset,
                     "image_base64": base64.b64encode(image).decode(), **more})
+                if event_type == "FIRE":
+                    track.fire_reported(offset, answer)
+                return answer
 
-            scan = None
+            scan, counted = None, {}  # people are not counted any more once there is a fire
 
             def start_violence(fps, total, send_violence):
                 nonlocal scan
@@ -70,23 +95,33 @@ def run_job(upload_id: str, max_seconds: float, find, backend, sample_fps: float
                 confirmation = Confirmation(rules)
 
                 def on_window(score, frame):
+                    if track.fire_from is None:
+                        counted.update(people_count=score.people,
+                                       max_people_count=max(score.people, counted.get("max_people_count", 0)))
                     confirmed = confirmation.add(score.calibrated, score.people, score.offset)
+                    answer = None
                     if score.calibrated >= rules.floor:
-                        send_violence(score.calibrated, jpeg(shrink(draw_people(frame, score))), score.offset,
-                                      people_count=score.people, people_close=score.people_close,
-                                      confirmed=confirmed)
+                        answer = send_violence(score.calibrated, jpeg(shrink(draw_people(frame, score))), score.offset,
+                                               people_count=score.people, people_close=score.people_close,
+                                               confirmed=confirmed)
+                    track.add_window(score, rules.state(score.calibrated, score.people, confirmed),
+                                     answer == "logged_suppressed_fire_active")
 
                 scan = ViolenceScan(violence, fps, total, on_window)
                 return scan
 
             def progress(percent, duration):
-                people = {"people_count": scan.people_now, "max_people_count": scan.max_people} if scan else {}
+                track.send()
                 backend.status(upload_id, status="PROCESSING", progress_percent=percent,
-                               duration_seconds=duration, **people)
+                               duration_seconds=duration, **counted)
 
             result = process(path, find, send, progress, sample_fps=sample_fps, max_seconds=max_seconds,
-                             start_violence=start_violence if violence else None)
-            people = {} if result.max_people is None else {"max_people_count": result.max_people}
+                             start_violence=start_violence if violence else None,
+                             on_frame=track.add_frame, copy_to=copy)
+            track.send()
+            if copy.is_file():
+                optional(backend.playable_copy, copy)
+            people = {k: v for k, v in counted.items() if k == "max_people_count"}
             backend.status(upload_id, status="DONE", duration_seconds=result.duration_seconds, **people)
             outcome = {"status": "DONE", "result": result}
         except VideoError as error:

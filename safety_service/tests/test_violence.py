@@ -62,6 +62,7 @@ class FakeViolence:
 class FakeBackend:
     def __init__(self, clip):
         self.clip, self.statuses, self.detections = clip, [], []
+        self.answers, self.parts = {}, []
 
     def download(self, upload_id, target):
         target.write_bytes(self.clip.read_bytes())
@@ -71,6 +72,13 @@ class FakeBackend:
 
     def detection(self, body):
         self.detections.append(body)
+        return self.answers.get(body["event_type"], "created")
+
+    def boxes(self, upload_id, part):
+        self.parts.append(part)
+
+    def playable_copy(self, upload_id, path):
+        pass
 
 
 def job(clip, model, find=lambda frame: []):
@@ -145,6 +153,61 @@ def test_the_second_window_in_a_row_is_confirmed(tmp_path):
     _, backend = job(make_video(tmp_path / "a.avi", 12.1), model)
     assert [(d["confidence"], d["confirmed"]) for d in backend.detections] == [
         (0.6, False), (0.6, True), (0.6, False), (0.45, False), (0.6, False)]
+
+
+# ---------- fire and violence in one video ----------
+
+def test_both_models_show_what_they_see_until_there_is_a_fire(tmp_path):
+    model = FakeViolence(scores=(0.6, 0.6, 0.6, 0.1), people=(3,))
+    model.people_in = lambda frame: [(0, 0, 160, 120, True)]
+    calls = []
+
+    def find(frame):  # 5 frames per second: the fire starts at 5 s
+        calls.append(1)
+        return [(1, 0.7, 0, 0, 32, 24)] if len(calls) > 25 else [(0, 0.4, 0, 0, 32, 24)]
+
+    backend = FakeBackend(make_video(tmp_path / "a.avi", 8.1))
+    backend.answers = {"FIRE": "created"}
+    original = backend.detection
+
+    def detection(body):  # the backend's rule: no violence while a fire is open
+        answer = original(body)
+        fire = any(d["event_type"] == "FIRE" for d in backend.detections)
+        return "logged_suppressed_fire_active" if body["event_type"] == "VIOLENCE" and fire else answer
+
+    backend.detection = detection
+    jobs.run_job(str(uuid.uuid4()), 600, find, backend, violence=model)
+    frames = [f for p in backend.parts for f in p["frames"]]
+    windows = [w for p in backend.parts for w in p["windows"]]
+    labels = lambda f: [b["label"] for b in f["boxes"]]  # noqa: E731
+    assert all(labels(f) == ["SMOKE", "PERSON"] for f in frames if f["t"] < 4.9)
+    assert all(labels(f) == ["FIRE"] for f in frames if f["t"] > 6.1)
+    assert [(w["start"], w["alarm"], w["off_by_fire"]) for w in windows] == [
+        (0, "POSSIBLE_VIOLENCE", False), (2, "VIOLENCE", False), (4, None, True), (6, None, False)]
+    assert backend.statuses[-1]["max_people_count"] == 3
+    assert backend.parts[0]["fire_from"] is None and 5 <= backend.parts[-1]["fire_from"] < 6
+
+
+def test_people_are_not_counted_after_a_fire(tmp_path):
+    model = FakeViolence(people=(2, 9))
+    backend = FakeBackend(make_video(tmp_path / "a.avi", 4.1))
+    calls = []
+
+    def find(frame):
+        calls.append(1)
+        return [(1, 0.7, 0, 0, 32, 24)] if len(calls) > 12 else []
+
+    jobs.run_job(str(uuid.uuid4()), 600, find, backend, violence=model)
+    assert backend.statuses[-1]["max_people_count"] == 2
+
+
+def test_a_fire_the_backend_ignored_turns_nothing_off(tmp_path):
+    model = FakeViolence(people=(1,))
+    model.people_in = lambda frame: [(0, 0, 160, 120, False)]
+    backend = FakeBackend(make_video(tmp_path / "a.avi", 3))
+    backend.answers = {"FIRE": "ignored_cooldown"}
+    jobs.run_job(str(uuid.uuid4()), 600, lambda f: [(1, 0.7, 0, 0, 32, 24)], backend, violence=model)
+    assert all(len(f["boxes"]) == 2 for p in backend.parts for f in p["frames"])
 
 
 # ---------- the score rules ----------

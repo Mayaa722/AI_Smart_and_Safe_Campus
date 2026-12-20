@@ -6,7 +6,10 @@ import type { CameraItem } from '../types';
 interface Box {
   label: string;
   confidence: number;
-  bbox: [number, number, number, number];
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
 }
 
 export function LiveCameraPanel({ cameras }: { cameras: CameraItem[] }) {
@@ -38,18 +41,18 @@ export function LiveCameraPanel({ cameras }: { cameras: CameraItem[] }) {
 
   useEffect(() => () => stop(), []);
 
-  const drawBoxes = (boxes: Box[]) => {
+  const drawBoxes = (boxes: Box[], width: number, height: number) => {
     const canvas = overlayRef.current;
-    const video = videoRef.current;
-    if (!canvas || !video) return;
-    canvas.width = video.videoWidth || 640;
-    canvas.height = video.videoHeight || 360;
+    if (!canvas) return;
+    // The boxes belong to the smaller picture that was sent, not to the camera's own size.
+    canvas.width = width;
+    canvas.height = height;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     for (const b of boxes) {
-      const [x1, y1, x2, y2] = b.bbox;
-      ctx.strokeStyle = b.label.toLowerCase().includes('fire') ? '#ef545d' : '#f6b85a';
+      const { x1, y1, x2, y2 } = b;
+      ctx.strokeStyle = b.label.toLowerCase().includes('fire') ? '#ef545d' : '#60a5fa';
       ctx.lineWidth = 3;
       ctx.strokeRect(x1, y1, x2 - x1, y2 - y1);
       ctx.fillStyle = ctx.strokeStyle;
@@ -107,7 +110,7 @@ export function LiveCameraPanel({ cameras }: { cameras: CameraItem[] }) {
             );
           }, Math.round(1000 / fps));
         } else if (msg.type === 'BOXES') {
-          drawBoxes(msg.boxes || []);
+          drawBoxes(msg.boxes || [], msg.width, msg.height);
         } else if (msg.type === 'ERROR') {
           setError(msg.detail || 'Live camera error');
         }
@@ -171,7 +174,7 @@ export function LiveCameraPanel({ cameras }: { cameras: CameraItem[] }) {
         />
         <canvas
           ref={overlayRef}
-          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }}
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', pointerEvents: 'none' }}
         />
         {!running && (
           <div

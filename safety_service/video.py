@@ -5,6 +5,8 @@
 - For each class (smoke, fire) at most ONE detection is sent per second of video:
   the frame with the highest confidence in that second, with its boxes drawn, as evidence.
 - Violence is checked in the same pass, one 2-second window at a time (violence.py).
+- Every checked frame also goes to on_frame, for the boxes Security sees on the playing video (track.py).
+- A video that browsers cannot play (AVI, MKV, unusual codecs) is copied to WebM in the same pass.
 """
 from dataclasses import dataclass, field
 
@@ -64,12 +66,23 @@ def jpeg(frame) -> bytes:
     return data
 
 
+def browser_can_play(path, cap) -> bool:
+    """MP4 or MOV with H.264 inside."""
+    with open(path, "rb") as file:
+        mp4 = file.read(12)[4:8] == b"ftyp"
+    codec = int(cap.get(cv2.CAP_PROP_FOURCC)).to_bytes(4, "little", signed=False).lower()
+    return mp4 and codec in (b"avc1", b"h264", b"avc3", b"x264")
+
+
 def process(path, find, send, progress=lambda percent, duration: None,
-            sample_fps: float = 5, max_seconds: float = 600, start_violence=None) -> Result:
+            sample_fps: float = 5, max_seconds: float = 600, start_violence=None,
+            on_frame=None, copy_to=None) -> Result:
     """find(frame) -> boxes; send(event_type, confidence, jpeg_bytes, offset_seconds);
     progress(percent, duration_seconds). Raises VideoError for a bad or too long video.
-    start_violence(fps, total_frames, send) -> ViolenceScan, or None to skip violence."""
-    cap = cv2.VideoCapture(str(path))
+    start_violence(fps, total_frames, send) -> ViolenceScan, or None to skip violence.
+    on_frame(seconds, frame, boxes) is called for every checked frame. copy_to: where to write the WebM copy
+    when browsers cannot play the video."""
+    cap, copy = cv2.VideoCapture(str(path)), None
     try:
         if not cap.isOpened():
             raise VideoError("Could not read this video")
@@ -99,11 +112,14 @@ def process(path, find, send, progress=lambda percent, duration: None,
             best_in_second.clear()
 
         def send_violence(confidence, image, offset, **more):
-            send("VIOLENCE", confidence, image, offset, **more)
+            answer = send("VIOLENCE", confidence, image, offset, **more)
             result.detections_sent += 1
             result.best["VIOLENCE"] = max(result.best.get("VIOLENCE", 0), confidence)
+            return answer
 
         scan = start_violence(fps, int(total), send_violence) if start_violence else None
+
+        copying = copy_to is not None and not browser_can_play(path, cap)
 
         while True:
             ok, frame = cap.read()
@@ -113,18 +129,28 @@ def process(path, find, send, progress=lambda percent, duration: None,
             result.frames_read += 1
             if n / fps > max_seconds:
                 raise VideoError(too_long)
+            if int(n / fps) != second:  # before the violence window, so a fire in it is already reported
+                flush()
+                second = int(n / fps)
+            if copying:
+                small = shrink(frame)
+                if copy is None:
+                    copy = cv2.VideoWriter(str(copy_to), cv2.VideoWriter_fourcc(*"VP80"), fps,
+                                           (small.shape[1], small.shape[0]))
+                copy.write(small)
+            # The browser shows a frame at its own time. The copy has a fixed number of frames per second.
+            shown_at = 0 if copying else cap.get(cv2.CAP_PROP_POS_MSEC) / 1000
             if scan:
                 scan.add(n, frame)
             if n < next_sample:
                 continue
             next_sample += step
             offset = n / fps
-            if int(offset) != second:
-                flush()
-                second = int(offset)
             frame = shrink(frame)
             boxes = find(frame)
             result.frames_checked += 1
+            if on_frame:
+                on_frame(shown_at if shown_at > 0 else offset, frame, boxes)
             for c in EVENT_TYPES:
                 mine = [b for b in boxes if b[0] == c]
                 if mine:
@@ -147,3 +173,5 @@ def process(path, find, send, progress=lambda percent, duration: None,
         return result
     finally:
         cap.release()
+        if copy is not None:
+            copy.release()

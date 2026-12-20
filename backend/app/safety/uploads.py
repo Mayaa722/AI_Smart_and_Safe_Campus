@@ -5,13 +5,18 @@ Flow:
 2. The backend asks the Safety AI service to process it (the service only gets the upload id).
 3. The service downloads the video from the backend, reports PROCESSING with progress,
    sends each detection to /internal/detections, and ends with DONE or FAILED.
+   It also sends the boxes of every checked frame, and a WebM copy when browsers cannot play
+   the video, so Security can watch the video with the boxes on it.
 4. Videos are deleted after the retention period (setting), counted from when the last
    incident ended, or from when processing finished if there was no incident.
 """
+import json
 import logging
 import uuid
+from collections.abc import AsyncIterator
 from datetime import timedelta
 from pathlib import Path
+from typing import Annotated, Literal
 
 import httpx2
 from fastapi import UploadFile
@@ -52,6 +57,41 @@ class StatusIn(BaseModel):
         return self
 
 
+Part = Annotated[float, Field(ge=0, le=1)]  # of the width or height of the picture
+
+
+class BoxIn(BaseModel):
+    label: Literal["FIRE", "SMOKE", "PERSON"]
+    confidence: Part | None = None
+    x1: Part
+    y1: Part
+    x2: Part
+    y2: Part
+    group: bool = False
+
+
+class FrameIn(BaseModel):
+    t: float = Field(ge=0)
+    boxes: list[BoxIn] = Field(max_length=600)
+
+
+class WindowIn(BaseModel):
+    """One violence window of about 2 seconds."""
+    start: float = Field(ge=0)
+    end: float = Field(ge=0)
+    score: Part
+    people: int = Field(ge=0)
+    alarm: Literal["VIOLENCE", "POSSIBLE_VIOLENCE"] | None = None
+    off_by_fire: bool = False
+
+
+class BoxesIn(BaseModel):
+    """What the models saw in the next part of a video."""
+    frames: list[FrameIn] = Field(default=[], max_length=5000)
+    windows: list[WindowIn] = Field(default=[], max_length=2000)
+    fire_from: float | None = Field(default=None, ge=0)
+
+
 # Moves the service may report. Retrying (FAILED -> UPLOADED) is done by Security, not the service.
 ALLOWED = {
     U.UPLOADED: {U.PROCESSING, U.FAILED},
@@ -82,6 +122,67 @@ def path_of(upload: VideoUpload) -> Path | None:
     if base not in target.parents or not target.is_file():
         return None
     return target
+
+
+def _boxes_file(upload: VideoUpload) -> Path:
+    return Path(settings.upload_dir) / f"{upload.upload_id}.boxes.jsonl"
+
+
+def _copy_file(upload: VideoUpload) -> Path:
+    return Path(settings.upload_dir) / f"{upload.upload_id}.play.webm"
+
+
+def _only_while_processing(upload: VideoUpload) -> None:
+    if upload.status != U.PROCESSING.value:
+        raise UploadRefused("This video is not being processed", 409)
+
+
+def add_boxes(upload: VideoUpload, body: BoxesIn) -> None:
+    """One line of the file per part. The boxes are deleted together with the video."""
+    _only_while_processing(upload)
+    with _boxes_file(upload).open("a", encoding="utf-8") as out:
+        out.write(body.model_dump_json() + "\n")
+
+
+def boxes_of(upload: VideoUpload) -> dict:
+    """available is False for a video that was checked before boxes were kept."""
+    file, frames, windows, fire_from = _boxes_file(upload), [], [], None
+    available = file.is_file()
+    if available:
+        for line in file.read_text(encoding="utf-8").splitlines():
+            part = json.loads(line)
+            frames += part["frames"]
+            windows += part["windows"]
+            fire_from = part["fire_from"] if fire_from is None else fire_from
+    return {"available": available, "frames": frames, "windows": windows, "fire_from": fire_from,
+            "crowd_threshold": settings.crowd_threshold}
+
+
+async def save_playable_copy(upload: VideoUpload, chunks: AsyncIterator[bytes]) -> None:
+    _only_while_processing(upload)
+    target = _copy_file(upload)
+    unfinished, size = target.with_suffix(".part"), 0
+    try:
+        with unfinished.open("wb") as out:
+            async for chunk in chunks:
+                size += len(chunk)
+                if size > settings.upload_max_mb * 1024 * 1024:
+                    raise UploadRefused(f"The copy is larger than {settings.upload_max_mb} MB", 413)
+                out.write(chunk)
+        unfinished.replace(target)
+    finally:
+        unfinished.unlink(missing_ok=True)
+
+
+def playable_path_of(upload: VideoUpload) -> Path | None:
+    """The video Security watches: the WebM copy if there is one, else the uploaded file."""
+    original, copy = path_of(upload), _copy_file(upload)
+    return copy if original is not None and copy.is_file() else original
+
+
+def _delete_extras(upload: VideoUpload) -> None:
+    _boxes_file(upload).unlink(missing_ok=True)
+    _copy_file(upload).unlink(missing_ok=True)
 
 
 def save_upload(db: Session, user_id: uuid.UUID, file: UploadFile, location: str) -> VideoUpload:
@@ -148,6 +249,7 @@ def retry(db: Session, upload: VideoUpload, user_id: uuid.UUID) -> VideoUpload:
         raise UploadRefused("Only a video whose processing failed can be processed again", 409)
     if path_of(upload) is None:
         raise UploadRefused("This video is no longer stored", 409)
+    _delete_extras(upload)
     upload.status = U.UPLOADED.value
     upload.failure_reason = None
     upload.progress_percent = 0
@@ -205,6 +307,7 @@ def delete_old_videos(db: Session) -> list[uuid.UUID]:
         path = path_of(upload)
         if path is not None:
             path.unlink(missing_ok=True)
+        _delete_extras(upload)
         upload.video_deleted_at = now()
         audit(db, "VIDEO_DELETED", entity_type="video_upload", entity_id=upload.upload_id,
               details={"reason": "retention period ended"})

@@ -35,6 +35,8 @@ class Score:
     people_median: float
     people_boxes: list     # of the evidence frame
     offset: float = 0.0    # seconds into the video of the evidence frame
+    start: float = 0.0     # the window, in seconds
+    end: float = 0.0
     people_close: bool = False                  # two people close together in one of the checked frames
     groups: list = field(default_factory=list)  # 3 or more people close together, in the evidence frame
     has_group: bool = False                     # such a group in any checked frame
@@ -79,6 +81,12 @@ class S3DModel:
         found = self.people_model.predict(cv2.cvtColor(frame_rgb, cv2.COLOR_RGB2BGR), classes=[0], conf=s3d.YOLO_CONF,
                                           iou=s3d.YOLO_IOU, imgsz=s3d.YOLO_IMGSZ, device="cpu", verbose=False)[0]
         return found.boxes.xyxy.cpu().numpy().reshape(-1, 4)
+
+    def people_in(self, frame_bgr) -> list:
+        """(x1, y1, x2, y2, in_group) of each person in one frame, for the boxes on the playing video."""
+        seen = s3d.detect_depth_aware_groups(self.find_people(cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB)))
+        grouped = {i for g in seen["groups"] for i in g["member_idxs"]}
+        return [(*box, i in grouped) for i, box in enumerate(seen["boxes"].tolist())]
 
     def score_window(self, frames_rgb, full) -> Score:
         """frames_rgb: the 16 frames, any size. full: position in the window -> the frame in full size."""
@@ -290,6 +298,8 @@ class ViolenceScan:
         full = {k: window.full.get(int(window.indices[k]), last_full) for k in self.model.full_frames}
         score = self.model.score_window([window.small.get(int(i), last_small) for i in window.indices], full)
         score.offset = round(min(int(window.indices[self.model.evidence]), max(window.small)) / self.fps, 2)
+        score.start = round(int(window.indices[0]) / self.fps, 2)
+        score.end = round(max(window.small) / self.fps, 2)
         self.scored += 1
         self.people_now, self.max_people = score.people, max(self.max_people, score.people)
         self.on_window(score, cv2.cvtColor(full[self.model.evidence], cv2.COLOR_RGB2BGR))

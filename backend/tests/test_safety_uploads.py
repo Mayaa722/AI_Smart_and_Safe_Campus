@@ -423,3 +423,88 @@ def test_deleted_video_cannot_be_processed_again(client, db, security, fake_serv
     _age(db, upload_id, settings.upload_retention_days + 1, status="FAILED")
     uploads.delete_old_videos(db)
     assert client.post(f"/safety/uploads/{upload_id}/process", headers=bearer(security[1])).status_code == 409
+
+
+# ---------- the boxes on the playing video ----------
+
+BOX = {"label": "FIRE", "confidence": 0.8, "x1": 0.1, "y1": 0.2, "x2": 0.5, "y2": 0.6}
+
+
+def _boxes(client, upload_id, frames, **more):
+    return client.post(f"/internal/uploads/{upload_id}/boxes", headers=SERVICE_HEADERS,
+                       json={"frames": frames, **more})
+
+
+def test_security_gets_the_boxes_while_the_video_is_checked(client, security, fake_service, signed_in):
+    upload_id = upload(client, security[1]).json()["upload_id"]
+    url = f"/safety/uploads/{upload_id}/boxes"
+    assert client.get(url, headers=bearer(security[1])).json()["available"] is False
+    assert _boxes(client, upload_id, []).status_code == 409  # not started yet
+    report(client, upload_id, status="PROCESSING")
+    window = {"start": 0, "end": 2, "score": 0.6, "people": 3, "alarm": "POSSIBLE_VIOLENCE"}
+    assert _boxes(client, upload_id, [{"t": 0, "boxes": []}], windows=[window]).status_code == 204
+    assert _boxes(client, upload_id, [{"t": 0.2, "boxes": [BOX]}], fire_from=0.2).status_code == 204
+    seen = client.get(url, headers=bearer(security[1])).json()
+    assert [f["t"] for f in seen["frames"]] == [0, 0.2] and seen["frames"][1]["boxes"][0]["x2"] == 0.5
+    assert seen["windows"][0]["alarm"] == "POSSIBLE_VIOLENCE" and seen["fire_from"] == 0.2
+    assert seen["crowd_threshold"] == settings.crowd_threshold
+    assert client.get(url, headers=bearer(signed_in(Role.CLINIC)[1])).status_code == 403
+    assert client.get(url).status_code == 401
+    assert client.post(f"/internal/uploads/{upload_id}/boxes", json={"frames": []}).status_code == 401
+    assert _boxes(client, upload_id, [{"t": 0, "boxes": [{**BOX, "x2": 7}]}]).status_code == 422
+
+
+def test_security_watches_the_playable_copy_and_the_service_the_original(client, security, fake_service):
+    upload_id = upload(client, security[1], name="clip.avi").json()["upload_id"]
+    report(client, upload_id, status="PROCESSING")
+    put = client.put(f"/internal/uploads/{upload_id}/playable", content=b"webm bytes", headers=SERVICE_HEADERS)
+    assert put.status_code == 204
+    watched = client.get(f"/safety/uploads/{upload_id}/video", headers=bearer(security[1]))
+    assert watched.content == b"webm bytes" and watched.headers["content-type"] == "video/webm"
+    assert client.get(f"/internal/uploads/{upload_id}/video", headers=SERVICE_HEADERS).content == VIDEO
+
+
+def test_boxes_and_copy_go_when_the_video_is_tried_again_or_deleted(client, db, security, fake_service):
+    upload_id = upload(client, security[1]).json()["upload_id"]
+
+    def check_and_end(end):
+        report(client, upload_id, status="PROCESSING")
+        _boxes(client, upload_id, [{"t": 0, "boxes": [BOX]}])
+        client.put(f"/internal/uploads/{upload_id}/playable", content=b"x", headers=SERVICE_HEADERS)
+        assert len(_stored_files()) == 3
+        report(client, upload_id, **end)
+
+    check_and_end({"status": "FAILED", "failure_reason": "x"})
+    client.post(f"/safety/uploads/{upload_id}/process", headers=bearer(security[1]))
+    assert len(_stored_files()) == 1
+    check_and_end({"status": "DONE"})
+    db.execute(update(VideoUpload).where(VideoUpload.upload_id == upload_id).values(
+        processed_at=now() - timedelta(days=settings.upload_retention_days + 1)))
+    db.commit()
+    uploads.delete_old_videos(db)
+    assert _stored_files() == []
+
+
+def test_the_player_streams_with_a_ticket_for_this_video_only(client, security, fake_service, signed_in):
+    first, other = (upload(client, security[1]).json()["upload_id"] for _ in range(2))
+    url = f"/safety/uploads/{first}/stream"
+    assert client.get(f"/safety/uploads/{first}/ticket", headers=bearer(signed_in(Role.CLINIC)[1])).status_code == 403
+    ticket = client.get(f"/safety/uploads/{first}/ticket", headers=bearer(security[1])).json()["ticket"]
+    assert security[1] not in ticket
+    part = client.get(url, params={"ticket": ticket}, headers={"Range": "bytes=4-7"})
+    assert part.status_code == 206 and part.content == b"ftyp"
+    assert client.get(f"/safety/uploads/{other}/stream", params={"ticket": ticket}).status_code == 401
+    session, ends, code = ticket.split(".")
+    for wrong in ("", "x", "a.b.c", f"{session}.{int(ends) + 9}.{code}", f"{session}.{ends}.é"):
+        assert client.get(url, params={"ticket": wrong}).status_code == 401
+    assert client.get("/safety/uploads", headers=bearer(ticket)).status_code == 401  # it is not a sign-in
+    client.post("/auth/safety/logout", headers=bearer(security[1]))
+    assert client.get(url, params={"ticket": ticket}).status_code == 401
+
+
+def test_a_watch_ticket_ends(client, security, fake_service, monkeypatch):
+    from app.core import service
+    monkeypatch.setattr(service, "TICKET_SECONDS", -1)
+    upload_id = upload(client, security[1]).json()["upload_id"]
+    ticket = client.get(f"/safety/uploads/{upload_id}/ticket", headers=bearer(security[1])).json()["ticket"]
+    assert client.get(f"/safety/uploads/{upload_id}/stream", params={"ticket": ticket}).status_code == 401
