@@ -46,7 +46,7 @@ class Experiment:
             raise StopRun("Evidence changed")
         self.search = SharedSearch(journal, base, self.sig)
 
-    def generate(self, writer, version, query, prices=None):
+    def generate(self, writer, version, query, prices=None, *, advisory=None):
         arm = writer.spec["model"]
         if (arm, version) not in ARMS or not writer.vision:
             raise StopRun("Expected one of the six vision-capable arms")
@@ -76,7 +76,10 @@ class Experiment:
                 turn["delivered_recall"] = (recall_at_k([lecture.page(s)["page"] for s in delivered],
                                              q["gold_pages"], len(delivered)) if q.get("gold_pages") else None)
                 return turn
-            self.journal.once("writer/" + key, produce)
+            record = self.journal.once("writer/" + key, produce)
+            if advisory is not None:
+                from ..advisory import inspect_record
+                self.journal.once("local/" + key, lambda: inspect_record(self.base, record, advisory))
 
     def score(self, arm, version, judge, solver, rates=None, *, judge_only=False):
         """With judge_only, finish all independent reviews and defer solver decisions."""

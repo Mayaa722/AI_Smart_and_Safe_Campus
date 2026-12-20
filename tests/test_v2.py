@@ -99,9 +99,16 @@ def test_six_arms(pdf_path,settings,tmp_path):
     judge,solver=[FakeLLM(evaluator,name=name) for name in ["judge","solver"]]
     for arm,version in ARMS:
         writer=FakeLLM(respond,name=arm)
-        ex.generate(writer,version,query)
+        from unittest.mock import Mock
+        advisory = Mock()
+        advisory.check.return_value = {"decision":"review"}
+        ex.generate(writer,version,query,advisory=advisory)
         n=len(writer.calls)
-        ex.generate(writer,version,query)
+        advisory.reset_mock()
+        ex.generate(writer,version,query,advisory=advisory)
+        advisory.check.assert_not_called()
+        for item in ("q1","@quiz","@summary"):
+            assert journal.read(f"local/{base.doc_id}/{arm}/{version}/{item}")["advisory"]
         assert len(writer.calls)==n and n==3
         before=len(solver.calls)
         pending=ex.score(arm,version,judge,solver,judge_only=True)
@@ -241,3 +248,25 @@ def test_paid_route(monkeypatch):
     assert not spec["model"].endswith(":free")
     route=spec["extra_body"]["provider"]
     assert route["only"]==["fixture"] and route["allow_fallbacks"] is False
+
+def test_local_evidence_boundaries():
+    from smartcampus.advisory import inspect_record
+    from types import SimpleNamespace
+    from unittest.mock import Mock
+    source = "0123456789ab:p1"
+    lecture = SimpleNamespace(document={"pages":[dict(source_id=source,text="TCP")]})
+    model = Mock()
+    model.check.return_value = dict(decision="entailment")
+    for field in ("answer","body"):
+        report = inspect_record(lecture, {"output":{field:f"TCP [{source}]\nMissing\nOther [0123456789ab:p2]"},
+                                           "evidence_slides":[source]}, model)
+        assert report["review"] == 2
+    report = inspect_record(lecture, {"questions":[dict(explanation="TCP",citations=[source])]}, model)
+    assert report["review"] == 0 and model.check.call_count == 3
+
+
+def test_groq_disabled_even_with_credentials(monkeypatch):
+    from smartcampus.llm import LLMClient, QuotaExceeded
+    monkeypatch.setenv("GROQ_API_KEY","fictional")
+    with pytest.raises(QuotaExceeded, match="Groq disabled"):
+        LLMClient("groq-gpt-oss-120b").generate("test","test")

@@ -68,10 +68,35 @@ with st.sidebar:
     version = st.radio("Prompt version", ["A", "B"], index=["A", "B"].index(settings["prompt_version"]), horizontal=True,
                        help="A = direct rules · B = evidence-first (quotes / outline / blueprint)")
     verify = st.toggle("Check answers against the slides", value=settings["verify"]["enabled"],
-                       help="Runs the claim checker / quiz checks with a different model family (uses extra quota).")
+                       help="Local text review only. No API quota or independent quiz solving.")
 settings["models"]["generator"] = generator
 settings["prompt_version"] = version
-settings["verify"]["enabled"] = verify
+settings["verify"]["enabled"] = False  # never dispatch the legacy hosted checker
+
+
+@st.cache_resource
+def get_checker():
+    from smartcampus.advisory import local_model
+    return local_model()
+
+
+def local_review(record):
+    if not verify or record.get("source") == "bank":
+        return
+    from smartcampus.advisory import inspect_record
+    if "local_review" not in record:
+        try:
+            record["local_review"] = inspect_record(lecture, record, get_checker())
+        except (OSError, ValueError, ImportError, RuntimeError):
+            st.warning("Local checker unavailable. Review the slides manually.")
+            return
+    report = record["local_review"]
+    n = len(report["checks"])
+    if n:
+        st.caption(f"Local text check only · {report['review']} of {n} lines need review. No answer key verification.")
+    else:
+        st.caption("No text available for local review.")
+
 
 def reset_session(key, doc_id: str) -> None:
     st.session_state.update(upload_name=key, doc_id=doc_id, chat=ExplanationSession(), quiz=None,
@@ -120,6 +145,7 @@ def show_turn(turn: dict, key: str) -> None:
             return
         if turn["status"] in ("unreviewed", "unscored"):
             st.warning("Parts of this answer could not be confirmed against the slides. Check the cited pages.")
+        local_review(turn)
         st.markdown(cite(turn["output"]["answer"]))
         if turn["output"].get("follow_up"):
             st.caption("Next you could ask: " + turn["output"]["follow_up"])
@@ -137,7 +163,7 @@ def chat_box(session: ExplanationSession, key: str) -> None:
     if send and message.strip():
         try:
             with st.spinner("Finding the relevant slides and writing an answer…"):
-                answer(lecture, session, message.strip(), mode, version)
+                answer(lecture, session, message.strip(), mode, version, verify=False)
         except QuotaExceeded as exc:
             st.error(f"Daily quota reached for a model: {exc}")
         st.rerun()
@@ -155,7 +181,7 @@ with summary_tab:
     if st.button("Create summary", type="primary"):
         try:
             with st.spinner("Summarizing the whole lecture…"):
-                st.session_state.summary = summarize(lecture, version)
+                st.session_state.summary = summarize(lecture, version, verify=False)
         except QuotaExceeded as exc:
             st.error(str(exc))
     record = st.session_state.summary
@@ -165,6 +191,7 @@ with summary_tab:
         else:
             if record["status"] in ("unreviewed", "unscored"):
                 st.warning("Some statements could not be confirmed against the slides; they are marked for review.")
+            local_review(record)
             st.markdown(cite(record["output"]["body"]))
             for u in record["output"].get("uncertainties", []):
                 st.info(u)
@@ -175,24 +202,9 @@ with quiz_tab:
     st.subheader("Check your understanding")
     bank_state = quiz_bank.status(lecture, version)
     if bank_state["ready"]:
-        st.caption(f"Question bank: {bank_state['served']} checked questions ready, so quizzes are instant."
-                   + ("" if bank_state["complete"] else " (Still being built: more will be added.)"))
-    elif bank_state["exists"] and bank_state["stale"]:
-        st.warning("The lecture, prompt version or model changed since the question bank was built. "
-                   "Rebuild it, or quizzes will be written and checked on demand (several minutes).")
+        st.caption("Using existing checked questions. New bank building needs an independent solver.")
     else:
-        st.info("No question bank yet: each quiz is written and checked on demand, which can take several "
-                "minutes. Prepare the bank once to make every quiz instant.")
-    if not bank_state["ready"] or not bank_state["complete"]:
-        label = "Continue building the question bank" if bank_state["exists"] and not bank_state["stale"] \
-            else "Prepare quiz bank"
-        if st.button(label, help="Writes and checks about one question per content slide (uses model quota "
-                                 "once per lecture). If a daily limit is reached, press again later to continue."):
-            with st.status("Building the question bank…", expanded=True) as box:
-                result = quiz_bank.build(lecture, version, progress=box.write)
-                box.update(label="Paused: daily limit reached" if result["stopped"] else "Question bank ready",
-                           state="error" if result["stopped"] else "complete")
-            st.rerun()
+        st.caption("Practice only. Local checks cannot certify an answer key.")
     n = st.number_input("Number of questions", 3, 30, settings["quiz"]["default_questions"])
     topic = st.text_input("Topic (optional)", placeholder="Leave empty to cover the whole lecture")
     if st.button("Create quiz", type="primary"):
@@ -203,13 +215,14 @@ with quiz_tab:
                 st.session_state.bank_seen |= set(quiz["bank_item_ids"])
             else:
                 with st.spinner("Writing and checking questions…"):
-                    quiz = quiz_feature.generate(lecture, int(n), version, topic or None)
+                    quiz = quiz_feature.generate(lecture, int(n), version, topic or None, verify=False)
             st.session_state.quiz = quiz
             st.session_state.quiz_result, st.session_state.followups = None, {}
         except QuotaExceeded as exc:
             st.error(str(exc))
     quiz = st.session_state.quiz
     if quiz:
+        local_review(quiz)
         if quiz.get("source") == "bank":
             if len(quiz["questions"]) < quiz["requested"]:
                 st.info(f"Only {quiz['available']} checked question(s) are available"

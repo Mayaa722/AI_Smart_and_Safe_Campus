@@ -205,6 +205,8 @@ class LLMClient:
     def generate(self, system: str, user: str, schema: dict | None = None,
                  images: list[tuple[str, str]] | None = None, temperature: float = 0.0,
                  max_output_tokens: int | None = None, task: str = "") -> LLMResponse:
+        if "api.groq.com" in self.spec.get("base_url", ""):
+            raise QuotaExceeded("Groq disabled. Use local review or configure an independent solver.")
         images = images if self.vision else []
         images = images or []
         if "temperature" in self.spec:  # model-specific (e.g. Qwen repeats itself at temperature 0)

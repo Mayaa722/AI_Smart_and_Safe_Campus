@@ -13,6 +13,8 @@ py -3.12 -m venv .venv
 .venv/Scripts/python.exe -m pip install torch --index-url https://download.pytorch.org/whl/cpu
 .venv/Scripts/python.exe -m pip install -r requirements.txt
 ./Start-Campus.ps1 setup
+.venv/Scripts/python.exe -c "from huggingface_hub import snapshot_download; snapshot_download('cross-encoder/nli-deberta-v3-small',revision='fa2804872c3b4bd748f38c0185cc85775361e735',local_dir='runs/checker',allow_patterns=['*.json','spm.model','model.safetensors'])"
+.venv/Scripts/python.exe -m smartcampus.local_checker
 .venv/Scripts/python.exe -m pytest -q tests
 ./Start-Campus.ps1 app
 ~~~
@@ -25,13 +27,21 @@ python -m smartcampus.evaluation.benchmark --lecture all
 python -m streamlit run app/streamlit_app.py --server.address 127.0.0.1 --server.port 8512
 ~~~
 
+## What this branch runs
+
+Use Abdullah for research and Mohamed_Montasser for backend integration. These are separate implementations. Do not pool backend traffic with controlled results. The app starts on A. The benchmark runs both A and B per selected writer with separate records, the same frozen evidence and shared search. A always runs first, so raw timing may include warm-up effects.
+
+Python checks structure and citations. A CPU DeBERTa model checks single-source text lines against cited slide text. It cannot validate diagrams, mathematical reasoning or solve quizzes. The Streamlit toggle controls this advisory review. Newly generated practice questions have unverified keys. Existing checked banks remain readable but new verified bank creation is paused. No local prediction triggers a rewrite or changes grading.
+
+Install the pinned model above before writing. Weights are private to the machine. During the write stage the journal stores advisory results under local/ beside original writer/ records. Missing or ambiguous citations require review. Keep the old experiment folder separate when changing code because the manifest checks the source fingerprint.
+
 ## Where to look
 
 | Path | Purpose |
 |---|---|
 | config/models.json | Only the three writers shown in Streamlit. Each has a provider, model ID, key variable and limits. |
-| config/app.json | App defaults, optional Groq checker and free Nemotron solver. Includes compatibility roles for the older CLI. |
-| config/benchmark.json | Research writers, Gemini query preparation, paid Nemotron, independent Qwen solver, price assumptions and limits. |
+| config/app.json | App defaults and legacy role names. Groq dispatch is blocked even with a key. |
+| config/benchmark.json | Research writers, Gemini query preparation, paid Nemotron, inactive Qwen solver profile, price assumptions and limits. |
 | config/settings.json | Shared retrieval, chunking and generation settings. |
 | data/lectures and data/testsets | Seven original PDFs and evaluation questions. |
 | data/evidence | One portable archive per lecture with descriptions, images and matching vectors. No provider logs. |
@@ -43,7 +53,7 @@ The Streamlit app and controlled benchmark have separate roles and billing paths
 
 ## What to check before spending
 
-The offline check lists missing key names. Fill in .env locally. GEMINI_API_KEY rewrites questions and runs the Gemini writer. OPENAI_API_KEY and ANTHROPIC_API_KEY run Luna and Haiku. BENCHMARK_JUDGE_KEY is one restricted OpenRouter key for all three writers. GROQ_API_KEY runs the independent solver during benchmarking and the checker in the app. OPENROUTER_API_KEY is for optional free app verification. Confirm free quota and set account spending controls. Never send keys in chat.
+The offline check lists missing key names. Fill in .env locally. GEMINI_API_KEY rewrites questions and runs the Gemini writer. OPENAI_API_KEY and ANTHROPIC_API_KEY run Luna and Haiku. BENCHMARK_JUDGE_KEY is one restricted OpenRouter key for all three writers. No Groq key is needed. Set account spending controls. Never send keys in chat.
 
 The benchmark pins Darkbloom on OpenRouter, disables fallback and caps routing at $0.06 input and $0.35 output per million tokens. Verify structured outputs, the served host, reasoning usage and receipts in the pilot. The program estimates spend before dispatch and pauses on missing usage, uncertain transport or limits. Provider invoices remain authoritative. Other apps and machines do not share this journal. Use one machine and one worker. Keep the same settings, prompts, paths and evidence throughout.
 
@@ -54,7 +64,6 @@ These commands send lecture content to providers and can spend money. Both promp
 ~~~powershell
 ./Start-Campus.ps1 --stage write --writer claude-haiku-5-5 --live
 ./Start-Campus.ps1 --stage judge --writer claude-haiku-5-5 --live
-./Start-Campus.ps1 --stage solve --writer claude-haiku-5-5 --live
 ~~~
 
 The journal in runs/v2/controlled stores first answers and receipts. Per-lecture JSON files separate provisional reviews from final solver results. A quota pause can resume from saved work. After repeated deferrals inspect the quota before restarting the same command. If a request has an unknown outcome, reconcile it with the provider first. Do not delete the journal or treat missing scores as zero.
@@ -63,6 +72,6 @@ The journal in runs/v2/controlled stores first answers and receipts. Per-lecture
 
 The seven slide sets match the PDF hashes. Existing visual descriptions are reused exactly. Setup verifies the saved slide and chunk fingerprints and the vector checksum before loading each index. The pinned snapshot explicitly records 15 page warnings in config/evidence_v2.json, including uneven table rows on Big Data pages 50 and 68. Check these against the slides. New or changed data is outside this exception.
 
-The controlled run keeps C1 support, C2 coverage, C3 blind solving, C4 quiz review and C5 behaviour separate. Nemotron can finish before Groq. Only the solve stage combines the two blind answers and review. Compare original outputs with application repairs off. Save errors and inspect refusals, cutoffs, cost and time alongside quality. No claim of fewer first-pass checks or higher quality.
+The controlled run keeps C1 support, C2 coverage, C3 blind solving, C4 quiz review and C5 behaviour separate. Nemotron reviews are provisional. The solve command is blocked pending a validated independent replacement for Groq. No final two-solver quiz metric is available. Compare original outputs with application repairs off. Save errors and inspect refusals, cutoffs, cost and time alongside quality. No claim of fewer first-pass checks or higher quality.
 
 Maya's upload includes summaries and quizzes but lacks paired V1 tutor records and individual judge labels. The extra 96 historical checks are budgeted separately and are not launched here. Obtain the matched records before comparing V1 and V2. Do not pool the two versions.

@@ -75,11 +75,15 @@ def run(args):
             base,questions,points=material(row)
             print(row['lecture'],len(questions),'tutor cases',len(points),'reference points',
                   len(base.retriever.index.chunks),'chunks')
-        print('Missing credentials:',[c.spec['key_env'] for c in models.values() if not os.getenv(c.spec['key_env'])])
+        print('Missing credentials:',[c.spec['key_env'] for name,c in models.items() if name != S and not os.getenv(c.spec['key_env'])])
         print('Offline check only. No provider requests.')
         return
     if args.stage=='check':
         raise StopRun('Choose write, judge or solve')
+    if args.stage == "solve":
+        raise StopRun("Groq disabled. Select and validate an independent second solver before final scoring.")
+    from ..advisory import local_model
+    advisory = local_model() if args.stage == "write" else None
     selected=WRITERS if args.writer=='all' else [args.writer]
     required=set(selected)|{G} if args.stage=='write' else {J} if args.stage=='judge' else {S}
     for model in required:
@@ -95,7 +99,7 @@ def run(args):
             ex=Experiment(journal,base,questions,points,frozen=True)
             print(args.stage,row['lecture'],writer,version,flush=True)
             if args.stage=='write':
-                ex.generate(models[writer],version,models[G],RATES.get(writer))
+                ex.generate(models[writer],version,models[G],RATES.get(writer),advisory=advisory)
                 return
             prefix=f'{base.doc_id}/{writer}/{version}/'
             if args.stage=='solve' and journal.read('pending_solver/'+prefix+'@quiz') is None:
