@@ -1,6 +1,10 @@
-# Smart Campus | Team release v2.2 | 20 December 2026
+# Smart Campus | v2.3 Final Benchmark Baseline | 20 December 2026
 
-**Everyone should pull Abdullah. This checkout includes the v2.1 benchmark and Montasser's complete backend snapshot. Paid pilot pending.**
+**Pull Abdullah before starting a new benchmark.** The research app now uses Vectara HHEM-2.1-Open for local advisory checks. The paid pilot is pending. Montasser's backend snapshot is unchanged.
+
+After pulling, run `.venv/Scripts/python.exe -m smartcampus.hhem` once from the repository root with internet access. It downloads about 439 MB of CPU weights plus tokenizer files. New users should follow Start on Windows below. Never mix earlier run journals with this release.
+
+[View all 42 comparison cases](docs/checker-comparison.csv). We paired 21 supported claims with 21 deliberately incorrect versions across seven lectures. At a 0.90 threshold, Vectara cleared 12 supported and 1 incorrect claim. DeBERTa cleared 9 supported and 2 incorrect claims. Both deferred two cases on a page without text and all six calculus cases. Vectara confused precision with recall once. This small development check does not establish general superiority. DeBERTa remains in smartcampus/local_checker.py for comparison.
 
 ~~~shell
 git fetch origin
@@ -15,14 +19,14 @@ git pull --ff-only origin Abdullah
 
 Use separate terminals, virtual environments and private .env files. Both programs have their own smartcampus package. Never put both on PYTHONPATH. The benchmark does not call the backend. Backend jobs have different defaults (including Groq), separate accounting and their own database. Keep live backend generation off while benchmarking. Do not pool app outputs with research results.
 
-The benchmark matches [a49e95b](https://github.com/Mayaa722/AI_Smart_and_Safe_Campus/tree/a49e95b4df332f5ddc2e882f08e4c35a1e664b60). The backend folder is an exact snapshot of [62118e4](https://github.com/Mayaa722/AI_Smart_and_Safe_Campus/tree/62118e46dcd8ee6052a5850cbbeaf2c078ac2f2d). Later changes on that branch do not sync automatically. Validate the selected winner in the backend before deployment.
+The writer and judge design carries over from [a49e95b](https://github.com/Mayaa722/AI_Smart_and_Safe_Campus/tree/a49e95b4df332f5ddc2e882f08e4c35a1e664b60). The backend folder is an exact snapshot of [62118e4](https://github.com/Mayaa722/AI_Smart_and_Safe_Campus/tree/62118e46dcd8ee6052a5850cbbeaf2c078ac2f2d). Later changes on that branch do not sync automatically. Validate the selected winner in the backend before deployment.
 
-Offline checks passed for 91 benchmark tests and 114 backend pipeline/search tests. The seven-lecture inventory fingerprint matched before and after import. PostgreSQL workflows and paid provider responses remain unverified here. Run root tests separately from education-backend/Test-Education.ps1.
+The v2.2 backend snapshot previously passed 114 pipeline/search tests. PostgreSQL workflows and paid provider responses remain unverified here. Run root tests separately from education-backend/Test-Education.ps1.
 
-## Benchmark v2.1 inside this release
+## Running the benchmark
 
-- Run the seven-lecture comparison here. Use the same commit, evidence, machine and journal for all writers and both prompts. Do not reuse a v2.0 journal with changed settings.
-- New in v2.1: Qwen3.8 27B solves quizzes on OpenRouter through Tenstorrent. Nemotron and Qwen share a $5 estimated guard per journal. Set a dedicated $5 key limit too. The local guard cannot cover other journals or external spending.
+- Run the seven-lecture comparison here. Use the same commit, evidence, machine and journal for all writers and both prompts. Keep one journal for the whole experiment.
+- Qwen3.8 27B solves quizzes on OpenRouter through Tenstorrent. Nemotron and Qwen share a $5 estimated guard per journal. Set a dedicated $5 key limit too. The local guard cannot cover other journals or external spending.
 - Check host receipts, structured replies, missing scores and costs on Data Analysis first. Pause on truncation or a failed route. No automatic provider substitution. The 30–40 lecture budget is a projection with one winning prompt and writer and a proposed 20% review sample, not a supported benchmark command.
 
 One clone includes the Streamlit app, three-writer benchmark, both prompts, seven PDFs, reference questions and frozen slide evidence. The source and evidence derive from Maya_3_features at 1ebb9979f04d465a9e30bec06dc03d2c551e5114. No separate checkout is required.
@@ -38,8 +42,7 @@ py -3.12 -m venv .venv
 .venv/Scripts/python.exe -m pip install torch --index-url https://download.pytorch.org/whl/cpu
 .venv/Scripts/python.exe -m pip install -r requirements.txt
 ./Start-Campus.ps1 setup
-.venv/Scripts/python.exe -c "from huggingface_hub import snapshot_download; snapshot_download('cross-encoder/nli-deberta-v3-small',revision='fa2804872c3b4bd748f38c0185cc85775361e735',local_dir='runs/checker',allow_patterns=['*.json','spm.model','model.safetensors'])"
-.venv/Scripts/python.exe -m smartcampus.local_checker
+.venv/Scripts/python.exe -m smartcampus.hhem
 .venv/Scripts/python.exe -m pytest -q tests
 ./Start-Campus.ps1 app
 ~~~
@@ -56,7 +59,7 @@ python -m streamlit run app/streamlit_app.py --server.address 127.0.0.1 --server
 
 Use Abdullah for research and Mohamed_Montasser for backend integration. These are separate implementations. Do not pool backend traffic with controlled results. The app starts on A. The benchmark runs both A and B per selected writer with separate records, the same frozen evidence and shared search. A always runs first, so raw timing may include warm-up effects.
 
-Python checks structure and citations. A CPU DeBERTa model checks single-source text lines against cited slide text. It cannot validate diagrams, mathematical reasoning or solve quizzes. The Streamlit toggle controls this advisory review. Newly generated practice questions have unverified keys. Existing checked banks remain readable but new verified bank creation is paused. No local prediction triggers a rewrite or changes grading.
+Python checks structure and citations. The offline Vectara HHEM-2.1-Open CPU model (DeBERTa remains available for comparison) checks single-source text lines against cited slide text. It cannot validate diagrams, mathematical reasoning or solve quizzes. The Streamlit toggle controls this advisory review. Newly generated practice questions have unverified keys. Existing checked banks remain readable but new verified bank creation is paused. No local prediction triggers a rewrite or changes grading.
 
 Install the pinned model above before writing. Weights are private to the machine. During the write stage the journal stores advisory results under local/ beside original writer/ records. Missing or ambiguous citations require review. Keep the old experiment folder separate when changing code because the manifest checks the source fingerprint.
 

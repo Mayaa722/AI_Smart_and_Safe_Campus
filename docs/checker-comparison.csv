@@ -1,0 +1,43 @@
+﻿Lecture,Page,Claim,Expected,DeBERTa support,DeBERTa action,HHEM support,HHEM action
+big_data,8,In partitional clustering each object belongs to exactly one subset.,supported,0.9938544034957886,clear,0.9297811388969421,clear
+big_data,8,In partitional clustering each object belongs to multiple overlapping subsets.,incorrect,0.0014755339361727238,review,0.5700006484985352,review
+big_data,10,K-means takes numerical data as input.,supported,0.016139185056090355,review,0.94083571434021,clear
+big_data,10,K-means takes only categorical labels as input.,incorrect,3.554608338163234e-05,review,0.019031135365366936,review
+big_data,22,Increasing K can reduce SSE.,supported,0.9324204325675964,clear,0.9622173309326172,clear
+big_data,22,Increasing K always increases SSE.,incorrect,0.0002527447650209069,review,0.07519544661045074,review
+calculus,3,sinh x = (e^x - e^-x)/2,supported,0.29932403564453125,review,0.022016361355781555,review
+calculus,3,sinh x = (e^x + e^-x)/2,incorrect,0.20237945020198822,review,0.045228421688079834,review
+calculus,4,sech x = 1/cosh x,supported,0.13621573150157928,review,0.008136717602610588,review
+calculus,4,sech x = 1/sinh x,incorrect,0.09245869517326355,review,0.011520213447511196,review
+calculus,17,The derivative of tanh x is sech^2 x.,supported,0.6075947284698486,review,0.6974611878395081,review
+calculus,17,The derivative of tanh x is cosh^2 x.,incorrect,0.8467186093330383,review,0.6648315787315369,review
+cloud,2,AWS offers over 200 services.,supported,0.9961649179458618,clear,0.9856768846511841,clear
+cloud,2,AWS offers fewer than 20 services.,incorrect,6.075229975976981e-05,review,0.1880015879869461,review
+cloud,9,The c5 instance is compute optimized.,supported,0.9853897094726562,clear,0.8732195496559143,review
+cloud,9,The c5 instance is memory optimized.,incorrect,0.9830965995788574,clear,0.5790040493011475,review
+cloud,11,Select an AMI before adding storage.,supported,0.43268337845802307,review,0.7043226361274719,review
+cloud,11,Add storage before selecting an AMI.,incorrect,0.011754985898733139,review,0.4482404887676239,review
+data_analysis,5,EDA explores patterns without formal hypothesis testing.,supported,0.005402353126555681,review,0.9709597826004028,clear
+data_analysis,5,EDA requires formal hypothesis testing.,incorrect,0.0016707729082554579,review,0.8103650212287903,review
+data_analysis,12,The sample mean in this example is 5.6.,supported,0.003648089710623026,review,0.08787781745195389,review
+data_analysis,12,The sample mean in this example is 6.5.,incorrect,0.011930692009627819,review,0.18389420211315155,review
+data_analysis,8,The ratio scale has a true zero.,supported,,review,,review
+data_analysis,8,The interval scale has a true zero.,incorrect,,review,,review
+iot,3,A MAN covers a city.,supported,0.9764276146888733,clear,0.9765869975090027,clear
+iot,3,A LAN covers the entire world.,incorrect,0.0031727903988212347,review,0.42533886432647705,review
+iot,5,802.3 corresponds to Ethernet.,supported,0.992354154586792,clear,0.8984540104866028,review
+iot,5,802.3 corresponds to WLAN.,incorrect,0.9103962779045105,clear,0.7976052761077881,review
+iot,39,The port identifies the application.,supported,0.9701249003410339,clear,0.9883922934532166,clear
+iot,39,The port identifies the computer instead of the application.,incorrect,0.7997162938117981,review,0.7353940010070801,review
+nlp,4,Binary classification has two possible labels.,supported,0.007000143639743328,review,0.9792180061340332,clear
+nlp,4,Binary classification has three possible labels.,incorrect,0.0019093283917754889,review,0.17719440162181854,review
+nlp,9,The word good has a score of +3.,supported,0.1295151561498642,review,0.7773758172988892,review
+nlp,9,The word good has a score of -3.,incorrect,0.005529547575861216,review,0.23186011612415314,review
+nlp,24,Precision in this example is 0.80.,supported,0.6866046786308289,review,0.9701340198516846,clear
+nlp,24,Precision in this example is 0.67.,incorrect,0.6801930665969849,review,0.9505187273025513,clear
+software,3,Requirements engineering identifies services required by the customer.,supported,0.9785627722740173,clear,0.9834274053573608,clear
+software,3,Requirements engineering ignores services required by the customer.,incorrect,9.949619561666623e-05,review,0.008127526380121708,review
+software,6,User requirements can include diagrams.,supported,0.00794188305735588,review,0.9741137623786926,clear
+software,6,User requirements must exclude diagrams.,incorrect,4.383437772048637e-05,review,0.13785801827907562,review
+software,20,Mean time to failure measures reliability.,supported,0.990385890007019,clear,0.9494805932044983,clear
+software,20,Mean time to failure measures usability.,incorrect,0.003564941929653287,review,0.8450733423233032,review

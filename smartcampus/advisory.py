@@ -1,7 +1,7 @@
 """Local advisory checks. Never feed results back into a writer or research judge."""
 from functools import lru_cache
 from .checks import CITATION, inline_citations
-from .local_checker import Checker
+from .hhem import Checker
 
 
 @lru_cache(maxsize=1)
