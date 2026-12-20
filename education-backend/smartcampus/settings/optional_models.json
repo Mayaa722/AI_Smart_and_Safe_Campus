@@ -1,0 +1,32 @@
+{
+  "gpt-6-luna": {
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "key_env": "OPENAI_API_KEY",
+    "base_url": "https://api.openai.com/v1",
+    "vision": true,
+    "schema_mode": "json_schema",
+    "extra_body": {
+      "reasoning_effort": "none",
+      "service_tier": "default"
+    },
+    "rpm": 10,
+    "rpd": 500,
+    "tpm": 200000,
+    "max_input_tokens": 200000,
+    "max_output_tokens": 4096,
+    "omit_temperature": true
+  },
+  "claude-haiku-5-5": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "key_env": "ANTHROPIC_API_KEY",
+    "vision": true,
+    "schema_mode": "json_schema",
+    "rpm": 5,
+    "rpd": 500,
+    "max_input_tokens": 80000,
+    "max_output_tokens": 4096,
+    "tpm": 100000
+  }
+}

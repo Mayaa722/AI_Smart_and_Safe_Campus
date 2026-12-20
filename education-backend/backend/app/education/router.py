@@ -1,0 +1,303 @@
+"""HTTP routes of the Education module (Website 1).
+
+/education/professor/...   lectures, files, AI content and its review
+/education/student/...     published content, tutor, practice quizzes
+/education/jobs/{id}       state of an AI request, only for the user who started it
+
+Routes that use AI answer 202 with a job; ask the job route until its state is DONE or FAILED.
+"""
+import logging
+import uuid
+from typing import Annotated, Literal
+from urllib.parse import quote
+
+from fastapi import APIRouter, Depends, FastAPI, File, HTTPException, Request, UploadFile, status
+from fastapi.responses import JSONResponse, Response
+from pydantic import BaseModel, Field, StringConstraints, model_validator
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app.core.dependencies import AuthContext, require
+from app.core.models import Role, Website
+from app.database import get_db
+from app.education import ai, jobs, lectures, sharing, student
+from app.education.models import (ContentType, GeneratedEducationalContent, Lecture, LectureConcept, LectureMaterial,
+                                  TutorMode)
+
+logger = logging.getLogger(__name__)
+professor_only = require(Website.CAMPUS, Role.PROFESSOR)
+student_only = require(Website.CAMPUS, Role.STUDENT)
+professor_or_student = require(Website.CAMPUS, Role.PROFESSOR, Role.STUDENT)
+
+professor_router = APIRouter(prefix="/education/professor", tags=["education: professor"])
+student_router = APIRouter(prefix="/education/student", tags=["education: student"])
+jobs_router = APIRouter(prefix="/education/jobs", tags=["education: AI requests"])
+
+Title = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
+Question = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=2000)]
+ACCEPTED = status.HTTP_202_ACCEPTED
+
+
+def register_error_handlers(app: FastAPI) -> None:
+    @app.exception_handler(lectures.Refused)
+    async def refused(_: Request, error: lectures.Refused):
+        return JSONResponse({"detail": str(error)}, status_code=error.status_code)
+
+    @app.exception_handler(jobs.Busy)
+    async def busy(_: Request, error: jobs.Busy):
+        return JSONResponse({"detail": str(error)}, status_code=status.HTTP_409_CONFLICT)
+
+
+@jobs_router.get("/{job_id}")
+def job_state(job_id: uuid.UUID, auth: AuthContext = Depends(professor_or_student)):
+    job = jobs.get(job_id, auth.user.user_id)
+    if job is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Unknown request")
+    return job.view()
+
+
+def _course(course) -> dict:
+    return {"course_id": str(course.course_id), "code": course.code, "title": course.title}
+
+
+# ---------- professor ----------
+
+class LectureIn(BaseModel):
+    title: Title
+
+
+class ContentIn(BaseModel):
+    content_type: ContentType
+    topic: Title | None = None
+
+    @model_validator(mode="after")
+    def topic_for_explanations(self):
+        if (self.content_type == ContentType.EXPLANATION) != (self.topic is not None):
+            raise ValueError("Give a topic for an EXPLANATION, and none for a SUMMARY")
+        return self
+
+
+@professor_router.get("/courses")
+def professor_courses(auth: AuthContext = Depends(professor_only), db: Session = Depends(get_db)):
+    return [_course(c) for c in lectures.my_courses(db, auth.user.user_id)]
+
+
+@professor_router.get("/courses/{course_id}/lectures")
+def professor_lectures(course_id: uuid.UUID, auth: AuthContext = Depends(professor_only),
+                       db: Session = Depends(get_db)):
+    lectures.my_course(db, auth.user.user_id, course_id)
+    rows = db.scalars(select(Lecture).where(Lecture.course_id == course_id).order_by(Lecture.sequence))
+    return [lectures.lecture_view(row) for row in rows]
+
+
+@professor_router.post("/courses/{course_id}/lectures", status_code=status.HTTP_201_CREATED)
+def add_lecture(course_id: uuid.UUID, body: LectureIn, auth: AuthContext = Depends(professor_only),
+                db: Session = Depends(get_db)):
+    return lectures.lecture_view(lectures.add_lecture(db, auth.user.user_id, course_id, body.title))
+
+
+@professor_router.get("/lectures/{lecture_id}")
+def professor_lecture(lecture_id: uuid.UUID, auth: AuthContext = Depends(professor_only),
+                      db: Session = Depends(get_db)):
+    """The lecture with its files, concepts and AI content in every status."""
+    lecture = lectures.my_lecture(db, auth.user.user_id, lecture_id)
+    files = db.scalars(select(LectureMaterial).where(LectureMaterial.lecture_id == lecture_id)
+                       .order_by(LectureMaterial.uploaded_at.desc()))
+    concepts = db.scalars(select(LectureConcept).where(LectureConcept.lecture_id == lecture_id)
+                          .order_by(LectureConcept.name))
+    content = db.scalars(select(GeneratedEducationalContent).where(
+        GeneratedEducationalContent.lecture_id == lecture_id).order_by(GeneratedEducationalContent.created_at.desc()))
+    return {**lectures.lecture_view(lecture), "materials": [lectures.material_view(m) for m in files],
+            "concepts": [{"concept_id": str(c.concept_id), "name": c.name, "definition": c.definition,
+                          "slides": ai.slides_of(c.citations)} for c in concepts],
+            "content": [lectures.content_view(c) for c in content]}
+
+
+@professor_router.post("/lectures/{lecture_id}/materials", status_code=ACCEPTED)
+def upload_material(lecture_id: uuid.UUID, file: UploadFile = File(), auth: AuthContext = Depends(professor_only),
+                    db: Session = Depends(get_db)):
+    """Saves a PDF, PPTX or DOCX and starts processing it."""
+    material = lectures.save_file(db, auth.user.user_id, lecture_id, file)
+    try:
+        job = lectures.process(auth.user.user_id, material)
+    except jobs.Busy:
+        job = None  # saved as UPLOADED: start it later with /process
+    return {"material": lectures.material_view(material), "job": job}
+
+
+@professor_router.post("/materials/{material_id}/process", status_code=ACCEPTED)
+def process_material(material_id: uuid.UUID, auth: AuthContext = Depends(professor_only),
+                     db: Session = Depends(get_db)):
+    """Process again after a failure, or to fill in slide descriptions or concepts that are missing."""
+    return lectures.process(auth.user.user_id, lectures.my_material(db, auth.user.user_id, material_id))
+
+
+@professor_router.post("/lectures/{lecture_id}/content", status_code=ACCEPTED)
+def generate_content(lecture_id: uuid.UUID, body: ContentIn, auth: AuthContext = Depends(professor_only),
+                     db: Session = Depends(get_db)):
+    """Writes a summary, or an explanation of a topic. Checked by a second AI model before it is saved."""
+    return lectures.generate(db, auth.user.user_id, lecture_id, body.content_type, body.topic)
+
+
+@professor_router.get("/content/{content_id}")
+def professor_content(content_id: uuid.UUID, auth: AuthContext = Depends(professor_only),
+                      db: Session = Depends(get_db)):
+    return lectures.content_view(lectures.my_content(db, auth.user.user_id, content_id))
+
+
+@professor_router.post("/content/{content_id}/{action}")
+def review_content(content_id: uuid.UUID, action: Literal["approve", "publish", "reject"],
+                   auth: AuthContext = Depends(professor_only), db: Session = Depends(get_db)):
+    """VALIDATED -> approve -> APPROVED -> publish -> PUBLISHED. reject also takes published content back."""
+    return lectures.content_view(lectures.review(db, auth.user.user_id, content_id, action))
+
+
+# ---------- student ----------
+
+class SessionIn(BaseModel):
+    mode: TutorMode = TutorMode.DIRECT
+
+
+class MessageIn(BaseModel):
+    text: Question
+    # "Ask about this question" after a quiz: both ids
+    attempt_id: uuid.UUID | None = None
+    question_id: uuid.UUID | None = None
+
+    @model_validator(mode="after")
+    def both_or_none(self):
+        if (self.attempt_id is None) != (self.question_id is None):
+            raise ValueError("Give both attempt_id and question_id, or none")
+        return self
+
+
+class PracticeIn(BaseModel):
+    questions: int = Field(default=8, ge=3, le=15)
+    topic: Title | None = None
+
+
+class AnswerIn(BaseModel):
+    question_id: uuid.UUID
+    option_id: uuid.UUID
+
+
+class SubmitIn(BaseModel):
+    answers: list[AnswerIn] = Field(min_length=1, max_length=30)
+
+    @model_validator(mode="after")
+    def one_answer_per_question(self):
+        if len({a.question_id for a in self.answers}) != len(self.answers):
+            raise ValueError("Give one answer per question")
+        return self
+
+
+@student_router.get("/courses")
+def student_courses(auth: AuthContext = Depends(student_only), db: Session = Depends(get_db)):
+    return [_course(c) for c in student.my_courses(db, auth.user.user_id)]
+
+
+@student_router.get("/courses/{course_id}/lectures")
+def student_lectures(course_id: uuid.UUID, auth: AuthContext = Depends(student_only), db: Session = Depends(get_db)):
+    """Only lectures with at least one published item."""
+    return student.lectures(db, auth.user.user_id, course_id)
+
+
+@student_router.get("/lectures/{lecture_id}")
+def student_lecture(lecture_id: uuid.UUID, auth: AuthContext = Depends(student_only), db: Session = Depends(get_db)):
+    lecture, content = student.open_lecture(db, auth.user.user_id, lecture_id)
+    return {**lectures.lecture_view(lecture), "files": [student.file_view(m) for m in student.files(db, content)],
+            "content": [student.published_view(c) for c in content]}
+
+
+@student_router.get("/files/{file_id}", response_class=Response)
+def original_file(file_id: uuid.UUID, auth: AuthContext = Depends(student_only), db: Session = Depends(get_db)):
+    """The lecture file, without speaker notes, hidden slides and comments (see sharing.py).
+    A PDF opens in the browser, PPTX and DOCX are downloaded."""
+    material = student.open_file(db, auth.user.user_id, file_id)
+    path = lectures.file_path(material)
+    if not path.is_file():
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "This file is no longer stored")
+    try:
+        data = sharing.student_copy(path)
+    except sharing.NotShareable as error:
+        logger.warning("Lecture file %s cannot be shared: %s", file_id, error)
+        raise HTTPException(status.HTTP_409_CONFLICT, "This file cannot be shared safely. Ask your professor for a PDF.")
+    show = "inline" if material.media_type == "application/pdf" else "attachment"
+    return Response(data, media_type=material.media_type, headers={
+        "Content-Disposition": f"{show}; filename*=UTF-8''{quote(material.file_name, safe='')}",
+        "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff"})
+
+
+@student_router.get("/lectures/{lecture_id}/concepts")
+def practised_concepts(lecture_id: uuid.UUID, auth: AuthContext = Depends(student_only),
+                       db: Session = Depends(get_db)):
+    """The student's own weak and strong concepts, from practice quizzes. Weak ones say what to read again."""
+    return student.concepts_practised(db, auth.user.user_id, lecture_id)
+
+
+@student_router.post("/lectures/{lecture_id}/tutor", status_code=status.HTTP_201_CREATED)
+def start_tutor(lecture_id: uuid.UUID, body: SessionIn, auth: AuthContext = Depends(student_only),
+                db: Session = Depends(get_db)):
+    return student.session_view(student.start_session(db, auth.user.user_id, lecture_id, body.mode))
+
+
+@student_router.get("/lectures/{lecture_id}/tutor")
+def tutor_sessions(lecture_id: uuid.UUID, auth: AuthContext = Depends(student_only), db: Session = Depends(get_db)):
+    return [student.session_view(s) for s in student.my_sessions(db, auth.user.user_id, lecture_id)]
+
+
+@student_router.get("/tutor/{session_id}")
+def tutor_history(session_id: uuid.UUID, auth: AuthContext = Depends(student_only), db: Session = Depends(get_db)):
+    session = student.my_session(db, auth.user.user_id, session_id)
+    return {**student.session_view(session),
+            "messages": [student.message_view(m) for m in student.messages(db, session_id)]}
+
+
+@student_router.post("/tutor/{session_id}/messages", status_code=ACCEPTED)
+def ask_tutor(session_id: uuid.UUID, body: MessageIn, auth: AuthContext = Depends(student_only),
+              db: Session = Depends(get_db)):
+    return student.ask(db, auth.user.user_id, session_id, body.text, body.attempt_id, body.question_id)
+
+
+@student_router.delete("/tutor/{session_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_tutor_chat(session_id: uuid.UUID, auth: AuthContext = Depends(student_only),
+                      db: Session = Depends(get_db)):
+    db.delete(student.my_session(db, auth.user.user_id, session_id))  # its messages go with it
+    db.commit()
+
+
+@student_router.post("/lectures/{lecture_id}/quizzes", status_code=ACCEPTED)
+def new_practice_quiz(lecture_id: uuid.UUID, body: PracticeIn, auth: AuthContext = Depends(student_only),
+                      db: Session = Depends(get_db)):
+    return student.new_quiz(db, auth.user.user_id, lecture_id, body.questions, body.topic)
+
+
+@student_router.get("/lectures/{lecture_id}/quizzes")
+def practice_quizzes(lecture_id: uuid.UUID, auth: AuthContext = Depends(student_only), db: Session = Depends(get_db)):
+    return student.my_quizzes(db, auth.user.user_id, lecture_id)
+
+
+@student_router.get("/quizzes/{quiz_id}")
+def practice_quiz(quiz_id: uuid.UUID, auth: AuthContext = Depends(student_only), db: Session = Depends(get_db)):
+    """Questions and options only, never the answers."""
+    return student.quiz_view(student.my_quiz(db, auth.user.user_id, quiz_id))
+
+
+@student_router.post("/quizzes/{quiz_id}/attempts", status_code=status.HTTP_201_CREATED)
+def start_attempt(quiz_id: uuid.UUID, auth: AuthContext = Depends(student_only), db: Session = Depends(get_db)):
+    """Starts an attempt, or returns the one that is still open."""
+    attempt = student.start_attempt(db, auth.user.user_id, quiz_id)
+    return {"attempt_id": str(attempt.attempt_id), "quiz_id": str(quiz_id), "status": attempt.status,
+            "started_at": attempt.started_at}
+
+
+@student_router.post("/attempts/{attempt_id}/submit")
+def submit_attempt(attempt_id: uuid.UUID, body: SubmitIn, auth: AuthContext = Depends(student_only),
+                   db: Session = Depends(get_db)):
+    """Grades the attempt. Only from now on the correct answers and explanations are shown."""
+    return student.submit(db, auth.user.user_id, attempt_id, {a.question_id: a.option_id for a in body.answers})
+
+
+@student_router.get("/attempts/{attempt_id}")
+def attempt_result(attempt_id: uuid.UUID, auth: AuthContext = Depends(student_only), db: Session = Depends(get_db)):
+    return student.review(db, auth.user.user_id, attempt_id)

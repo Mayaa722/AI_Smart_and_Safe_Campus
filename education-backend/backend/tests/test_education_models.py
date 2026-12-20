@@ -1,0 +1,64 @@
+"""Education tables: the approved 17, the database's own rules, and the demo course."""
+import uuid
+
+import pytest
+from sqlalchemy import func, inspect, select
+from sqlalchemy.exc import IntegrityError
+
+from app.core.models import Role
+from app.core.seed import seed_demo_users
+from app.config import settings
+from app.database import engine
+from app.education.models import (Course, CourseAssignment, Enrollment, GeneratedEducationalContent, Lecture,
+                                  LectureMaterial)
+from app.education.seed import seed_demo_course
+from tests.test_roles import TEST_PASSWORDS
+
+APPROVED = {"course", "course_assignment", "enrollment", "lecture", "lecture_material", "lecture_concept",
+            "generated_educational_content", "quiz", "quiz_question", "answer_option", "answer_key", "quiz_attempt",
+            "student_answer", "question_evaluation", "assessment_result", "tutor_session", "tutor_message"}
+
+
+def test_exactly_the_approved_tables_exist(migrated):
+    assert set(inspect(engine).get_table_names(schema="education")) == APPROVED and len(APPROVED) == 17
+
+
+def test_only_the_answer_key_table_holds_the_correct_option(migrated):
+    holders = [t for t in APPROVED for c in inspect(engine).get_columns(t, schema="education")
+               if c["name"] == "correct_option_id"]
+    assert holders == ["answer_key"]
+
+
+def test_published_content_must_be_reviewed(db, make_user):
+    professor = make_user(Role.PROFESSOR)
+    course = Course(code="X1", title="X")
+    db.add(course)
+    db.flush()
+    lecture = Lecture(course_id=course.course_id, title="L", sequence=1)
+    db.add(lecture)
+    db.flush()
+    material = LectureMaterial(lecture_id=lecture.lecture_id, uploaded_by=professor.user_id, file_name="a.pdf",
+                               media_type="application/pdf", size_bytes=1, storage_uri="a.pdf")
+    db.add(material)
+    db.flush()
+    db.add(GeneratedEducationalContent(lecture_id=lecture.lecture_id, material_id=material.material_id,
+                                       content_type="SUMMARY", version=1, body={}, citations=[], status="PUBLISHED"))
+    with pytest.raises(IntegrityError, match="ck_content_published_is_reviewed"):
+        db.commit()
+
+
+def test_a_student_is_enrolled_in_a_course_only_once(db, make_user):
+    student = make_user(Role.STUDENT)
+    course = Course(course_id=uuid.uuid4(), code="X1", title="X")
+    db.add(course)
+    db.flush()
+    db.add_all([Enrollment(student_id=student.user_id, course_id=course.course_id) for _ in range(2)])
+    with pytest.raises(IntegrityError, match="uq_enrollment_student_course"):
+        db.commit()
+
+
+def test_demo_course_is_safe_to_create_twice(db):
+    seed_demo_users(db, settings.model_copy(update=TEST_PASSWORDS))
+    assert seed_demo_course(db).startswith("created") and seed_demo_course(db).startswith("exists")
+    for table in (Course, CourseAssignment, Enrollment):
+        assert db.scalar(select(func.count()).select_from(table)) == 1

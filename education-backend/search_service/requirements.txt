@@ -1,0 +1,17 @@
+# Install torch first with Setup-Education.ps1
+transformers==5.23.0
+chromadb==1.5.9
+fastapi==0.168.0
+numpy==2.5.5
+pydantic-settings==2.16.4
+sentence-transformers==6.3.0
+uvicorn[standard]==0.57.0
+# Used by the lecture code in smartcampus/
+jsonschema==4.26.0
+pymupdf==2.1
+python-docx==1.2.0
+python-pptx==1.0.2
+requests==2.34.2
+# Tests
+httpx2==2.18.1
+pytest==9.2.0

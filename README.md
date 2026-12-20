@@ -1,11 +1,29 @@
-# Smart Campus | Education benchmark v2.1 | 20 December 2026
+# Smart Campus | Team release v2.2 | 20 December 2026
 
-**Current team baseline for research: Abdullah v2.1. Offline tested. Paid pilot pending.**
+**Everyone should pull Abdullah. This checkout includes the v2.1 benchmark and Montasser's complete backend snapshot. Paid pilot pending.**
+
+~~~shell
+git fetch origin
+git switch Abdullah
+git pull --ff-only origin Abdullah
+~~~
+
+| Team | Working directory | Instructions |
+|---|---|---|
+| Maya and benchmark team | Repository root | Use Start-Campus.ps1 below for Claude, Luna and Gemini. Both prompts run automatically. |
+| Backend team | [education-backend](education-backend/README.md) | Follow its setup and launch scripts for FastAPI, PostgreSQL and search. Its instructions use this folder as the root. |
+
+Use separate terminals, virtual environments and private .env files. Both programs have their own smartcampus package. Never put both on PYTHONPATH. The benchmark does not call the backend. Backend jobs have different defaults (including Groq), separate accounting and their own database. Keep live backend generation off while benchmarking. Do not pool app outputs with research results.
+
+The benchmark matches [a49e95b](https://github.com/Mayaa722/AI_Smart_and_Safe_Campus/tree/a49e95b4df332f5ddc2e882f08e4c35a1e664b60). The backend folder is an exact snapshot of [62118e4](https://github.com/Mayaa722/AI_Smart_and_Safe_Campus/tree/62118e46dcd8ee6052a5850cbbeaf2c078ac2f2d). Later changes on that branch do not sync automatically. Validate the selected winner in the backend before deployment.
+
+Offline checks passed for 91 benchmark tests and 114 backend pipeline/search tests. The seven-lecture inventory fingerprint matched before and after import. PostgreSQL workflows and paid provider responses remain unverified here. Run root tests separately from education-backend/Test-Education.ps1.
+
+## Benchmark v2.1 inside this release
 
 - Run the seven-lecture comparison here. Use the same commit, evidence, machine and journal for all writers and both prompts. Do not reuse a v2.0 journal with changed settings.
-- For FastAPI, database, login and publication use [Montasser’s backend](https://github.com/Mayaa722/AI_Smart_and_Safe_Campus/tree/62118e46dcd8ee6052a5850cbbeaf2c078ac2f2d). This is a separate integration. Its defaults differ. Validate the winning configuration there before deployment.
 - New in v2.1: Qwen3.8 27B solves quizzes on OpenRouter through Tenstorrent. Nemotron and Qwen share a $5 estimated guard per journal. Set a dedicated $5 key limit too. The local guard cannot cover other journals or external spending.
-- Check host receipts, structured replies, missing scores and costs on Data Analysis first. Pause on truncation or a failed route. No automatic provider substitution. The 30–40 lecture budget is a projection with one winning prompt and writer and a proposed 20% review sample, not a supported benchmark command.
+- Check host receipts, structured replies, missing scores and costs on Data Analysis first. Pause on truncation or a failed route. No automatic provider substitution. The 30â€“40 lecture budget is a projection with one winning prompt and writer and a proposed 20% review sample, not a supported benchmark command.
 
 One clone includes the Streamlit app, three-writer benchmark, both prompts, seven PDFs, reference questions and frozen slide evidence. The source and evidence derive from Maya_3_features at 1ebb9979f04d465a9e30bec06dc03d2c551e5114. No separate checkout is required.
 
