@@ -1,7 +1,7 @@
 """HTTP routes of the Education module (Website 1).
 
 /education/professor/...   lectures, files, AI content and its review
-/education/student/...     published content, tutor, practice quizzes
+/education/student/...     published content, own files, tutor, practice quizzes, own progress
 /education/jobs/{id}       state of an AI request, only for the user who started it
 
 Routes that use AI answer 202 with a job; ask the job route until its state is DONE or FAILED.
@@ -11,16 +11,16 @@ import uuid
 from typing import Annotated, Literal
 from urllib.parse import quote
 
-from fastapi import APIRouter, Depends, FastAPI, File, HTTPException, Request, UploadFile, status
+from fastapi import APIRouter, Depends, FastAPI, File, Form, HTTPException, Request, UploadFile, status
 from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel, Field, StringConstraints, model_validator
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.dependencies import AuthContext, require
-from app.core.models import Role, Website
+from app.core.models import Role, Student, Website
 from app.database import get_db
-from app.education import ai, jobs, lectures, sharing, student
+from app.education import ai, jobs, lectures, own_files, participants, sharing, student
 from app.education.models import (ContentType, GeneratedEducationalContent, Lecture, LectureConcept, LectureMaterial,
                                   TutorMode)
 
@@ -48,6 +48,21 @@ def register_error_handlers(app: FastAPI) -> None:
         return JSONResponse({"detail": str(error)}, status_code=status.HTTP_409_CONFLICT)
 
 
+def send_file(data: bytes, media_type: str, file_name: str) -> Response:
+    """A PDF opens in the browser, everything else is downloaded."""
+    show = "inline" if media_type == "application/pdf" else "attachment"
+    return Response(data, media_type=media_type, headers={
+        "Content-Disposition": f"{show}; filename*=UTF-8''{quote(file_name, safe='')}",
+        "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff"})
+
+
+@jobs_router.get("/current")
+def current_job(auth: AuthContext = Depends(professor_or_student)):
+    """{"job": null} when nothing is running."""
+    job = jobs.current(auth.user.user_id)
+    return {"job": job and job.view()}
+
+
 @jobs_router.get("/{job_id}")
 def job_state(job_id: uuid.UUID, auth: AuthContext = Depends(professor_or_student)):
     job = jobs.get(job_id, auth.user.user_id)
@@ -56,7 +71,7 @@ def job_state(job_id: uuid.UUID, auth: AuthContext = Depends(professor_or_studen
     return job.view()
 
 
-def _course(course) -> dict:
+def course_view(course) -> dict:
     return {"course_id": str(course.course_id), "code": course.code, "title": course.title}
 
 
@@ -79,7 +94,7 @@ class ContentIn(BaseModel):
 
 @professor_router.get("/courses")
 def professor_courses(auth: AuthContext = Depends(professor_only), db: Session = Depends(get_db)):
-    return [_course(c) for c in lectures.my_courses(db, auth.user.user_id)]
+    return [course_view(c) for c in lectures.my_courses(db, auth.user.user_id)]
 
 
 @professor_router.get("/courses/{course_id}/lectures")
@@ -193,7 +208,8 @@ class SubmitIn(BaseModel):
 
 @student_router.get("/courses")
 def student_courses(auth: AuthContext = Depends(student_only), db: Session = Depends(get_db)):
-    return [_course(c) for c in student.my_courses(db, auth.user.user_id)]
+    participants.link(db, Student.user_id == auth.user.user_id)  # lists uploaded before the account existed
+    return [course_view(c) for c in student.my_courses(db, auth.user.user_id)]
 
 
 @student_router.get("/courses/{course_id}/lectures")
@@ -205,7 +221,7 @@ def student_lectures(course_id: uuid.UUID, auth: AuthContext = Depends(student_o
 @student_router.get("/lectures/{lecture_id}")
 def student_lecture(lecture_id: uuid.UUID, auth: AuthContext = Depends(student_only), db: Session = Depends(get_db)):
     lecture, content = student.open_lecture(db, auth.user.user_id, lecture_id)
-    return {**lectures.lecture_view(lecture), "files": [student.file_view(m) for m in student.files(db, content)],
+    return {**lectures.lecture_view(lecture), "files": [student.file_view(m) for m in student.files(db, lecture, content)],
             "content": [student.published_view(c) for c in content]}
 
 
@@ -218,14 +234,53 @@ def original_file(file_id: uuid.UUID, auth: AuthContext = Depends(student_only),
     if not path.is_file():
         raise HTTPException(status.HTTP_404_NOT_FOUND, "This file is no longer stored")
     try:
-        data = sharing.student_copy(path)
+        # a student's own file (uploaded_by is empty) comes back as it was uploaded
+        data = sharing.student_copy(path) if material.uploaded_by else path.read_bytes()
     except sharing.NotShareable as error:
         logger.warning("Lecture file %s cannot be shared: %s", file_id, error)
         raise HTTPException(status.HTTP_409_CONFLICT, "This file cannot be shared safely. Ask your professor for a PDF.")
-    show = "inline" if material.media_type == "application/pdf" else "attachment"
-    return Response(data, media_type=material.media_type, headers={
-        "Content-Disposition": f"{show}; filename*=UTF-8''{quote(material.file_name, safe='')}",
-        "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff"})
+    return send_file(data, material.media_type, material.file_name)
+
+
+@student_router.get("/own-files")
+def own_file_list(auth: AuthContext = Depends(student_only), db: Session = Depends(get_db)):
+    return own_files.all_files(db, auth.user.user_id)
+
+
+@student_router.post("/own-files", status_code=ACCEPTED)
+def add_own_file(file: UploadFile = File(), title: Title | None = Form(default=None),
+                 auth: AuthContext = Depends(student_only), db: Session = Depends(get_db)):
+    """Saves the student's own PDF, PPTX or DOCX, private to them, and starts reading it. Its lecture_id works in the
+    lecture, tutor and quiz routes."""
+    lecture, material = own_files.add(db, auth.user.user_id, file, title)
+    try:
+        job = lectures.process(auth.user.user_id, material)
+    except jobs.Busy:
+        job = None  # saved as UPLOADED: start it later with /process
+    return {"lecture": own_files.view(lecture, material), "job": job}
+
+
+@student_router.post("/own-files/{lecture_id}/process", status_code=ACCEPTED)
+def process_own_file(lecture_id: uuid.UUID, auth: AuthContext = Depends(student_only), db: Session = Depends(get_db)):
+    return own_files.process(db, auth.user.user_id, lecture_id)
+
+
+@student_router.post("/own-files/{lecture_id}/summary", status_code=ACCEPTED)
+def summarize_own_file(lecture_id: uuid.UUID, auth: AuthContext = Depends(student_only),
+                       db: Session = Depends(get_db)):
+    """An AI summary that passed the automatic checks but that no professor reviewed."""
+    return own_files.summarize(db, auth.user.user_id, lecture_id)
+
+
+@student_router.delete("/own-files/{lecture_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_own_file(lecture_id: uuid.UUID, auth: AuthContext = Depends(student_only), db: Session = Depends(get_db)):
+    own_files.remove(db, auth.user.user_id, lecture_id)
+
+
+@student_router.get("/progress")
+def my_progress(auth: AuthContext = Depends(student_only), db: Session = Depends(get_db)):
+    """The student's own practice results, for their dashboard. No other role can ask for them."""
+    return own_files.progress(db, auth.user.user_id)
 
 
 @student_router.get("/lectures/{lecture_id}/concepts")

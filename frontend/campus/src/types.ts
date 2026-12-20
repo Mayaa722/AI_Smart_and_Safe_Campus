@@ -22,6 +22,7 @@ export interface CampusAlert {
   location?: string;
   sent_at: string;
   acknowledged?: boolean;
+  replaced?: boolean; // a newer alert exists for the same incident
 }
 
 export interface Course {
@@ -35,6 +36,7 @@ export interface LectureSummary {
   course_id?: string;
   title: string;
   sequence?: number;
+  hidden?: boolean; // deleted by the professor, can be restored
   published_count?: number;
 }
 
@@ -43,16 +45,15 @@ export interface LectureMaterial {
   file_name: string;
   media_type?: string;
   status: string;
-  error?: string | null;
+  failure_reason?: string | null;
   uploaded_at?: string;
 }
 
 export interface GeneratedContent {
   content_id: string;
   content_type: 'SUMMARY' | 'EXPLANATION';
-  topic?: string | null;
+  title?: string | null;
   status: string;
-  body?: string;
   text?: string;
   citations?: unknown[];
   created_at?: string;
@@ -83,8 +84,7 @@ export interface BloomChatSummary {
 
 export interface TherapistAlert {
   alert_id: string;
-  student_id?: string;
-  student_name?: string;
+  student: { name: string; student_id: string };
   alert_type: string;
   risk_level: number;
   status: 'OPEN' | 'IN_REVIEW' | 'CLOSED';

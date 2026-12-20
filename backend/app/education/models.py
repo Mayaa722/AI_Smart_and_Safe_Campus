@@ -1,4 +1,4 @@
-"""Tables of the "education" schema: courses, lectures, AI content, quizzes and tutor chats.
+"""Tables of the "education" schema: courses, lectures, AI content, quizzes, tutor chats, grades and assignments.
 
 Names follow the Education class diagram in snake_case. Slide chunks and embeddings are not here:
 they live in the search service (ChromaDB).
@@ -9,7 +9,7 @@ from datetime import datetime
 from decimal import Decimal
 
 from sqlalchemy import (BigInteger, Boolean, CheckConstraint, DateTime, ForeignKey, Index, Integer, Numeric,
-                        String, Text, UniqueConstraint, func)
+                        String, Text, UniqueConstraint, func, text)
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -21,6 +21,11 @@ SCHEMA = "education"
 class EnrollmentStatus(str, enum.Enum):
     ACTIVE = "ACTIVE"
     DROPPED = "DROPPED"
+
+
+class ItemKind(str, enum.Enum):
+    EXAM = "EXAM"
+    ASSIGNMENT = "ASSIGNMENT"
 
 
 class MaterialStatus(str, enum.Enum):
@@ -120,18 +125,104 @@ class Enrollment(Base):
     status: Mapped[str] = mapped_column(String(20), default="ACTIVE", server_default="ACTIVE")
 
 
+class Participant(Base):
+    """One line of a course's student list, with the grades. Only an ACTIVE Enrollment gives access to the course.
+
+    student_id is empty while the student has no account. It is filled in when an account has the same student
+    number AND the same email."""
+    __tablename__ = "participant"
+    __table_args__ = (
+        UniqueConstraint("course_id", "student_number", name="uq_participant_number"),
+        Index("uq_participant_email", "course_id", "email", unique=True, postgresql_where=text("removed_at IS NULL")),
+        Index("ix_participant_student_id", "student_id"),
+        {"schema": SCHEMA},
+    )
+    participant_id: Mapped[uuid.UUID] = _id()
+    course_id: Mapped[uuid.UUID] = _fk("education.course.course_id", "CASCADE")
+    student_id: Mapped[uuid.UUID | None] = _fk("core.student.user_id", "SET NULL", nullable=True)
+    student_number: Mapped[str] = mapped_column(String(40))
+    name: Mapped[str] = mapped_column(String(120))
+    email: Mapped[str] = mapped_column(String(254))
+    added_at: Mapped[datetime] = _now()
+    removed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class Announcement(Base):
+    __tablename__ = "announcement"
+    __table_args__ = (Index("ix_announcement_course_id", "course_id", "posted_at"), {"schema": SCHEMA})
+    announcement_id: Mapped[uuid.UUID] = _id()
+    course_id: Mapped[uuid.UUID] = _fk("education.course.course_id", "CASCADE")
+    posted_by: Mapped[uuid.UUID] = _fk("core.professor.user_id", "CASCADE")
+    title: Mapped[str] = mapped_column(String(200))
+    text: Mapped[str] = mapped_column(Text)
+    posted_at: Mapped[datetime] = _now()
+
+
+# ---------- exams, assignments and grades ----------
+
+class GradeItem(Base):
+    """One column of the gradebook: an exam or an assignment. Students see the item, and its grades once published."""
+    __tablename__ = "grade_item"
+    __table_args__ = (
+        _one_of("kind", ItemKind, "ck_grade_item_kind"),
+        CheckConstraint("max_score > 0", name="ck_grade_item_max_score"),
+        Index("ix_grade_item_course_id", "course_id"),
+        {"schema": SCHEMA},
+    )
+    item_id: Mapped[uuid.UUID] = _id()
+    course_id: Mapped[uuid.UUID] = _fk("education.course.course_id", "CASCADE")
+    kind: Mapped[str] = mapped_column(String(20))
+    title: Mapped[str] = mapped_column(String(200))
+    instructions: Mapped[str] = mapped_column(Text, default="", server_default="")
+    due_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)  # day of an exam
+    max_score: Mapped[Decimal] = mapped_column(Numeric(6, 2))
+    published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)  # the grades
+    created_at: Mapped[datetime] = _now()
+
+
+class Grade(Base):
+    __tablename__ = "grade"
+    __table_args__ = (CheckConstraint("score >= 0", name="ck_grade_score"), {"schema": SCHEMA})
+    item_id: Mapped[uuid.UUID] = _fk("education.grade_item.item_id", "CASCADE", primary_key=True)
+    participant_id: Mapped[uuid.UUID] = _fk("education.participant.participant_id", "CASCADE", primary_key=True)
+    score: Mapped[Decimal] = mapped_column(Numeric(6, 2))
+    feedback: Mapped[str] = mapped_column(Text, default="", server_default="")
+    updated_at: Mapped[datetime] = _now()
+
+
+class Submission(Base):
+    """The file a student handed in. Handing in again replaces it."""
+    __tablename__ = "submission"
+    __table_args__ = (UniqueConstraint("item_id", "student_id", name="uq_submission_student"), {"schema": SCHEMA})
+    submission_id: Mapped[uuid.UUID] = _id()
+    item_id: Mapped[uuid.UUID] = _fk("education.grade_item.item_id", "CASCADE")
+    student_id: Mapped[uuid.UUID] = _fk("core.student.user_id", "CASCADE")
+    file_name: Mapped[str] = mapped_column(String(255))
+    media_type: Mapped[str] = mapped_column(String(100))
+    size_bytes: Mapped[int] = mapped_column(BigInteger)
+    storage_uri: Mapped[str] = mapped_column(String(500))
+    submitted_at: Mapped[datetime] = _now()
+
+
 # ---------- lectures ----------
 
 class Lecture(Base):
+    """A lecture of a course, or a student's own study file: then owner_id is that student, there is no course,
+    and nobody else can reach it."""
     __tablename__ = "lecture"
     __table_args__ = (
         UniqueConstraint("course_id", "sequence", name="uq_lecture_course_sequence"),
+        CheckConstraint("(course_id IS NULL) <> (owner_id IS NULL)", name="ck_lecture_course_or_owner"),
+        Index("ix_lecture_owner_id", "owner_id"),
         {"schema": SCHEMA},
     )
     lecture_id: Mapped[uuid.UUID] = _id()
-    course_id: Mapped[uuid.UUID] = _fk("education.course.course_id", "CASCADE")
+    course_id: Mapped[uuid.UUID | None] = _fk("education.course.course_id", "CASCADE", nullable=True)
+    owner_id: Mapped[uuid.UUID | None] = _fk("core.student.user_id", "CASCADE", nullable=True)
     title: Mapped[str] = mapped_column(String(200))
     sequence: Mapped[int] = mapped_column(Integer)
+    # set = "deleted" by the professor: students cannot open it, nothing is lost, and it can be restored
+    hidden_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
 
 class LectureMaterial(Base):
@@ -144,7 +235,8 @@ class LectureMaterial(Base):
     )
     material_id: Mapped[uuid.UUID] = _id()
     lecture_id: Mapped[uuid.UUID] = _fk("education.lecture.lecture_id", "CASCADE")
-    uploaded_by: Mapped[uuid.UUID] = _fk("core.professor.user_id")
+    # empty for a student's own file: the student is the owner of the lecture
+    uploaded_by: Mapped[uuid.UUID | None] = _fk("core.professor.user_id", nullable=True)
     file_name: Mapped[str] = mapped_column(String(255))
     media_type: Mapped[str] = mapped_column(String(100))
     size_bytes: Mapped[int] = mapped_column(BigInteger)

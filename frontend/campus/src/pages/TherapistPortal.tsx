@@ -1,5 +1,5 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
-import { Bell, CheckCircle2, ClipboardList, Lock, LogOut, RefreshCw, ShieldAlert } from 'lucide-react';
+import { Bell, CalendarPlus, CheckCircle2, CircleSlash, ClipboardList, Lock, LogOut, RefreshCw, ShieldAlert } from 'lucide-react';
 import { apiFetch, connectCampusSocket, logoutCampus } from '../api';
 import { ComingSoonBadge } from '../components/ComingSoonBadge';
 import type { TherapistAlert, User } from '../types';
@@ -8,6 +8,11 @@ interface Props {
   user: User;
   onSignedOut: () => void;
 }
+
+const DECISIONS = [
+  { type: 'FOLLOW_UP', title: 'Schedule session', text: 'This student needs a follow-up session.', Icon: CalendarPlus },
+  { type: 'NO_ACTION', title: 'No action', text: 'No session is needed right now.', Icon: CircleSlash },
+] as const;
 
 export function TherapistPortal({ user, onSignedOut }: Props) {
   const [alerts, setAlerts] = useState<TherapistAlert[]>([]);
@@ -193,7 +198,7 @@ export function TherapistPortal({ user, onSignedOut }: Props) {
                       <span className="pill pill-muted">{a.status}</span>
                     </div>
                     <div style={{ fontSize: 13.5, fontWeight: 600 }}>
-                      {a.student_name || `Student ${a.student_id?.slice(0, 8) || ''}`}
+                      {a.student.name} ({a.student.student_id})
                     </div>
                     <div className="mono" style={{ fontSize: 11.5, color: 'var(--clinical-muted)', marginTop: 4 }}>
                       Risk L{a.risk_level} · {new Date(a.created_at).toLocaleString()}
@@ -216,6 +221,9 @@ export function TherapistPortal({ user, onSignedOut }: Props) {
 
               {detail ? (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                  <strong style={{ fontSize: 15 }}>
+                    {detail.student.name} ({detail.student.student_id})
+                  </strong>
                   <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
                     <span className="pill pill-danger">
                       <ShieldAlert size={12} /> {detail.alert_type} (Level {detail.risk_level})
@@ -237,7 +245,7 @@ export function TherapistPortal({ user, onSignedOut }: Props) {
                   </div>
                   {detail.decision && (
                     <div style={{ padding: 12, borderRadius: 8, background: 'var(--success-soft)', color: 'var(--success)' }}>
-                      <strong>Decision:</strong> {detail.decision.type}
+                      <strong>Decision:</strong> {DECISIONS.find((d) => d.type === detail.decision?.type)?.title ?? detail.decision.type}
                       {detail.decision.note && <div>Note: {detail.decision.note}</div>}
                     </div>
                   )}
@@ -290,16 +298,24 @@ export function TherapistPortal({ user, onSignedOut }: Props) {
               )}
 
               <form onSubmit={handleDecision} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                <div className="field">
-                  <label>Final Support Decision</label>
-                  <select
-                    className="select"
-                    value={decisionType}
-                    onChange={(e) => setDecisionType(e.target.value as 'FOLLOW_UP' | 'NO_ACTION')}
-                  >
-                    <option value="FOLLOW_UP">FOLLOW_UP — Schedule clinical follow-up</option>
-                    <option value="NO_ACTION">NO_ACTION — No immediate intervention</option>
-                  </select>
+                <div role="radiogroup" aria-label="Your decision" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                  <span style={{ fontSize: 13, fontWeight: 600 }}>Your decision</span>
+                  {DECISIONS.map(({ type, title, text, Icon }) => (
+                    <button
+                      key={type}
+                      type="button"
+                      role="radio"
+                      aria-checked={decisionType === type}
+                      className={`decision${decisionType === type ? ' chosen' : ''}`}
+                      onClick={() => setDecisionType(type)}
+                    >
+                      <Icon size={20} />
+                      <span>
+                        <strong>{title}</strong>
+                        <small>{text}</small>
+                      </span>
+                    </button>
+                  ))}
                 </div>
 
                 <div className="field">
@@ -316,7 +332,7 @@ export function TherapistPortal({ user, onSignedOut }: Props) {
                 <button
                   className="btn btn-violet"
                   type="submit"
-                  disabled={!detail || detail.status === 'CLOSED'}
+                  disabled={detail?.status !== 'IN_REVIEW'}
                 >
                   <CheckCircle2 size={15} /> Submit Decision &amp; Close
                 </button>

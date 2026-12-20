@@ -1,5 +1,6 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import {
+  BarChart3,
   BookOpen,
   CheckCircle2,
   FileUp,
@@ -7,12 +8,18 @@ import {
   LogOut,
   Plus,
   RefreshCw,
+  ScanFace,
   Sparkles,
+  Users,
   XCircle,
 } from 'lucide-react';
 import { apiFetch, connectCampusSocket, logoutCampus } from '../api';
 import { ComingSoonBadge } from '../components/ComingSoonBadge';
-import { SafetyAlertBanner } from '../components/SafetyAlertBanner';
+import { type Job, JobBar } from '../components/JobBar';
+import { SafetyBar } from '../components/SafetyBar';
+import { ProfessorCourses } from '../courses/ProfessorCourses';
+import { Notes } from '../student/parts';
+import { currentJob, waitForJob } from '../student/study';
 import type {
   CampusAlert,
   Course,
@@ -27,7 +34,13 @@ interface Props {
   onSignedOut: () => void;
 }
 
-type Tab = 'dashboard' | 'lectures' | 'review';
+type Tab = 'dashboard' | 'courses' | 'lectures' | 'review';
+
+/** Shown only, nothing behind them yet: planned for GRAD II. */
+const STUDENT_FEATURES = [
+  { title: 'Student Analytics', text: 'Follow the progress of your students and the topics they find difficult.', Icon: BarChart3 },
+  { title: 'Face Attendance', text: 'See who attended each class, recorded by face recognition.', Icon: ScanFace },
+];
 
 interface LectureDetail extends LectureSummary {
   materials: LectureMaterial[];
@@ -37,7 +50,7 @@ interface LectureDetail extends LectureSummary {
 
 export function ProfessorPortal({ user, onSignedOut }: Props) {
   const [tab, setTab] = useState<Tab>('dashboard');
-  const [alerts, setAlerts] = useState<CampusAlert[]>([]);
+  const [alerts, setAlerts] = useState<CampusAlert[] | null>(null); // null = not known
   const [wsConnected, setWsConnected] = useState(false);
 
   const [courses, setCourses] = useState<Course[]>([]);
@@ -48,17 +61,20 @@ export function ProfessorPortal({ user, onSignedOut }: Props) {
 
   const [newLectureTitle, setNewLectureTitle] = useState('');
   const [uploadFile, setUploadFile] = useState<File | null>(null);
+  const [fileField, setFileField] = useState(0); // a new number empties the file field
   const [topic, setTopic] = useState('');
   const [statusMsg, setStatusMsg] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
   const [busy, setBusy] = useState(false);
+  const [job, setJob] = useState<Job | null>(null); // the AI request that is running now
+  const [finished, setFinished] = useState(0); // a new number loads the lecture again
 
   const loadAlerts = useCallback(async () => {
     try {
       const data = await apiFetch<CampusAlert[]>('/campus/alerts');
       setAlerts(data);
     } catch {
-      // ignore
+      setAlerts(null); // unknown, so the bar must not say "All Clear"
     }
   }, []);
 
@@ -77,9 +93,8 @@ export function ProfessorPortal({ user, onSignedOut }: Props) {
   const loadLectures = useCallback(async (courseId: string) => {
     if (!courseId) return;
     try {
-      const data = await apiFetch<LectureSummary[]>(
-        `/education/professor/courses/${courseId}/lectures`,
-      );
+      const all = await apiFetch<LectureSummary[]>(`/education/professor/courses/${courseId}/lectures`);
+      const data = all.filter((l) => !l.hidden);
       setLectures(data);
       if (data.length > 0) {
         setSelectedLectureId((prev) =>
@@ -105,10 +120,10 @@ export function ProfessorPortal({ user, onSignedOut }: Props) {
   }, []);
 
   useEffect(() => {
-    loadAlerts();
     loadCourses();
     const disconnect = connectCampusSocket((msg) => {
-      if (msg.type === 'ALERT' || msg.type === 'ALL_CLEAR') {
+      // READY comes after every (re)connection: catch up on what was missed
+      if (msg.type === 'READY' || msg.type === 'ALERT' || msg.type === 'ALL_CLEAR') {
         loadAlerts();
       } else if (msg.type === 'SESSION_EXPIRED') {
         onSignedOut();
@@ -123,26 +138,37 @@ export function ProfessorPortal({ user, onSignedOut }: Props) {
 
   useEffect(() => {
     if (selectedLectureId) loadLectureDetail(selectedLectureId);
-  }, [selectedLectureId, loadLectureDetail]);
+  }, [selectedLectureId, loadLectureDetail, finished]);
 
-  const pollJob = async (jobId: string, onDone: () => void) => {
-    for (let i = 0; i < 120; i++) {
-      await new Promise((r) => setTimeout(r, 2500));
-      try {
-        const job = await apiFetch<any>(`/education/jobs/${jobId}`);
-        if (job.state === 'DONE') {
-          setStatusMsg('AI task completed.');
-          onDone();
-          return;
-        }
-        if (job.state === 'FAILED') {
-          setErrorMsg(job.error || 'AI task failed.');
-          onDone();
-          return;
-        }
-      } catch {
-        return;
-      }
+  // A message belongs to the page it was written on.
+  useEffect(() => {
+    setStatusMsg('');
+    setErrorMsg('');
+  }, [tab]);
+
+  /** Shows the request in the place it belongs to, until it ends. */
+  const follow = useCallback(async (started: Job) => {
+    setJob(started);
+    try {
+      await waitForJob(started.job_id, setJob);
+    } catch (err: any) {
+      setErrorMsg(err.message);
+    } finally {
+      setJob(null);
+      setFinished((n) => n + 1);
+    }
+  }, []);
+  useEffect(() => {
+    currentJob('PROCESS_MATERIAL', 'GENERATE_SUMMARY', 'GENERATE_EXPLANATION').then((open) => open && follow(open), () => {});
+  }, [follow]);
+
+  const handleProcess = async (materialId: string) => {
+    setErrorMsg('');
+    setStatusMsg('');
+    try {
+      void follow(await apiFetch<Job>(`/education/professor/materials/${materialId}/process`, { method: 'POST' }));
+    } catch (err: any) {
+      setErrorMsg(err.message);
     }
   };
 
@@ -171,23 +197,20 @@ export function ProfessorPortal({ user, onSignedOut }: Props) {
     e.preventDefault();
     if (!selectedLectureId || !uploadFile) return;
     setErrorMsg('');
-    setStatusMsg('Uploading lecture file…');
+    setStatusMsg('');
     setBusy(true);
     try {
       const fd = new FormData();
       fd.append('file', uploadFile);
-      const res = await apiFetch<{ material: LectureMaterial; job?: { job_id: string } }>(
+      const res = await apiFetch<{ material: LectureMaterial; job: Job | null }>(
         `/education/professor/lectures/${selectedLectureId}/materials`,
         { method: 'POST', body: fd },
       );
       setUploadFile(null);
+      setFileField((n) => n + 1);
       await loadLectureDetail(selectedLectureId);
-      if (res.job?.job_id) {
-        setStatusMsg('Uploaded! Processing slides in background…');
-        pollJob(res.job.job_id, () => loadLectureDetail(selectedLectureId));
-      } else {
-        setStatusMsg('Uploaded. Click "Process" when ready.');
-      }
+      if (res.job) void follow(res.job);
+      else setStatusMsg('Uploaded. Another AI request is still running. Click "Process" next to the file when it has finished.');
     } catch (err: any) {
       setErrorMsg(err.message);
     } finally {
@@ -202,10 +225,10 @@ export function ProfessorPortal({ user, onSignedOut }: Props) {
       return;
     }
     setErrorMsg('');
-    setStatusMsg(`Generating ${contentType.toLowerCase()}…`);
+    setStatusMsg('');
     setBusy(true);
     try {
-      const job = await apiFetch<{ job_id: string }>(
+      const started = await apiFetch<Job>(
         `/education/professor/lectures/${selectedLectureId}/content`,
         {
           method: 'POST',
@@ -216,7 +239,7 @@ export function ProfessorPortal({ user, onSignedOut }: Props) {
         },
       );
       setTopic('');
-      pollJob(job.job_id, () => loadLectureDetail(selectedLectureId));
+      void follow(started);
     } catch (err: any) {
       setErrorMsg(err.message);
     } finally {
@@ -228,7 +251,7 @@ export function ProfessorPortal({ user, onSignedOut }: Props) {
     setErrorMsg('');
     try {
       await apiFetch(`/education/professor/content/${contentId}/${action}`, { method: 'POST' });
-      setStatusMsg(`Content ${action}d.`);
+      setStatusMsg({ approve: 'Approved. Publish it to show it to students.', publish: 'Published. Students can read it now.', reject: 'Rejected. Students cannot see it.' }[action]);
       if (selectedLectureId) await loadLectureDetail(selectedLectureId);
     } catch (err: any) {
       setErrorMsg(err.message);
@@ -257,6 +280,12 @@ export function ProfessorPortal({ user, onSignedOut }: Props) {
             <LayoutDashboard size={17} /> Course Overview
           </button>
           <button
+            className={`nav-item ${tab === 'courses' ? 'active' : ''}`}
+            onClick={() => setTab('courses')}
+          >
+            <BookOpen size={17} /> My Courses
+          </button>
+          <button
             className={`nav-item ${tab === 'lectures' ? 'active' : ''}`}
             onClick={() => setTab('lectures')}
           >
@@ -272,7 +301,7 @@ export function ProfessorPortal({ user, onSignedOut }: Props) {
 
         <div className="card-static" style={{ padding: 14, marginTop: 8 }}>
           <ComingSoonBadge />
-          <div style={{ fontSize: 11.5, fontWeight: 600, color: 'var(--text-muted)', marginTop: 12 }}>
+          <div style={{ fontSize: 11.5, fontWeight: 600, color: 'var(--text-muted)', marginTop: 20 }}>
             NEXT TEACHING SESSION
           </div>
           <div style={{ fontSize: 13.5, fontWeight: 600, marginTop: 4 }}>Timetable Integration</div>
@@ -295,15 +324,14 @@ export function ProfessorPortal({ user, onSignedOut }: Props) {
             <div style={{ fontSize: 16, fontWeight: 700 }}>
               {tab === 'dashboard'
                 ? 'Professor Dashboard'
-                : tab === 'lectures'
+                : tab === 'courses'
+                  ? 'My Courses'
+                  : tab === 'lectures'
                   ? 'Lecture Uploads'
                   : 'AI Review Studio'}
             </div>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <span className={`pill ${wsConnected ? 'pill-teal' : 'pill-muted'}`}>
-              {wsConnected ? 'Alerts Live' : 'Connecting…'}
-            </span>
             <select
               className="select"
               style={{ width: 240 }}
@@ -321,12 +349,11 @@ export function ProfessorPortal({ user, onSignedOut }: Props) {
 
         <main className="content-wrap">
           {/* Professors MUST also see live campus safety alerts (Issue #6) */}
-          <SafetyAlertBanner
+          <SafetyBar
             alerts={alerts}
+            connected={wsConnected}
             onAcknowledged={(id) =>
-              setAlerts((prev) =>
-                prev.map((a) => (a.alert_id === id ? { ...a, acknowledged: true } : a)),
-              )
+              setAlerts((prev) => prev && prev.map((a) => (a.alert_id === id ? { ...a, acknowledged: true } : a)))
             }
           />
 
@@ -341,8 +368,23 @@ export function ProfessorPortal({ user, onSignedOut }: Props) {
             </div>
           )}
 
+          {tab === 'courses' && (
+            <ProfessorCourses
+              courses={courses}
+              courseId={selectedCourseId}
+              onSelect={setSelectedCourseId}
+              onChanged={async () => {
+                await Promise.all([loadCourses(), loadLectures(selectedCourseId)]);
+              }}
+              onOpenLecture={(lectureId, page) => {
+                setSelectedLectureId(lectureId);
+                setTab(page);
+              }}
+            />
+          )}
+
           {/* Lecture selector bar */}
-          <div className="card" style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center', justifyContent: 'space-between' }}>
+          {tab !== 'courses' && <div className="card" style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center', justifyContent: 'space-between' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
               <BookOpen size={18} color="#2563eb" />
               <span style={{ fontSize: 13.5, fontWeight: 600 }}>Active Lecture:</span>
@@ -382,7 +424,7 @@ export function ProfessorPortal({ user, onSignedOut }: Props) {
                 <Plus size={14} /> Add Lecture
               </button>
             </form>
-          </div>
+          </div>}
 
           {tab === 'dashboard' && (
             <div className="grid-2">
@@ -417,18 +459,43 @@ export function ProfessorPortal({ user, onSignedOut }: Props) {
               <div className="card-static">
                 <ComingSoonBadge />
                 <h3 style={{ fontSize: 15.5, fontWeight: 700, marginBottom: 8 }}>
-                  Classroom Insights &amp; Live Quizzes
+                  Live Class Quizzes
                 </h3>
-                <p style={{ fontSize: 13.5, color: 'var(--text-muted)', marginBottom: 14 }}>
-                  Live class quizzes, attendance heatmaps, and class-wide concept mastery analytics
-                  are planned for GRAD II.
+                <p style={{ fontSize: 13.5, color: 'var(--text-muted)', marginBottom: 0 }}>
+                  Ask your class questions during the lecture. Planned for GRAD II.
                 </p>
-                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                  <span className="pill pill-muted">Live Class Quizzes</span>
-                  <span className="pill pill-muted">Cohort Analytics</span>
-                </div>
               </div>
             </div>
+          )}
+
+          {tab === 'dashboard' && (
+            <section className="analytics" aria-label="My students">
+              <h2 className="section-title">
+                <Users size={18} color="#2563eb" /> My students
+              </h2>
+              <div className="grid-3">
+                <div className="card">
+                  <Users size={22} color="#2563eb" />
+                  <h3 className="card-title" style={{ margin: '10px 0 6px' }}>
+                    Students and grades
+                  </h3>
+                  <p className="muted">Student lists, exams, assignments and grades of each course.</p>
+                  <button className="btn btn-primary btn-sm" style={{ marginTop: 12 }} onClick={() => setTab('courses')}>
+                    Open my courses
+                  </button>
+                </div>
+                {STUDENT_FEATURES.map(({ title, text, Icon }) => (
+                  <div key={title} className="card-static">
+                    <ComingSoonBadge label="Coming soon · GRAD II" />
+                    <Icon size={22} color="#2563eb" />
+                    <h3 className="card-title" style={{ margin: '10px 0 6px' }}>
+                      {title}
+                    </h3>
+                    <p className="muted">{text}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
           )}
 
           {(tab === 'lectures' || tab === 'dashboard') && (
@@ -443,6 +510,7 @@ export function ProfessorPortal({ user, onSignedOut }: Props) {
 
               <form onSubmit={handleUpload} style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap', marginBottom: 18 }}>
                 <input
+                  key={fileField}
                   type="file"
                   accept=".pdf,.pptx,.docx"
                   onChange={(e) => setUploadFile(e.target.files?.[0] || null)}
@@ -452,7 +520,7 @@ export function ProfessorPortal({ user, onSignedOut }: Props) {
                   type="submit"
                   disabled={busy || !uploadFile || !selectedLectureId}
                 >
-                  <FileUp size={14} /> Upload &amp; Process
+                  <FileUp size={14} /> {busy ? 'Uploading…' : 'Upload & Process'}
                 </button>
               </form>
 
@@ -461,30 +529,35 @@ export function ProfessorPortal({ user, onSignedOut }: Props) {
                   {lectureDetail.materials.map((m) => (
                     <div
                       key={m.material_id}
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'space-between',
-                        padding: '10px 14px',
-                        border: '1px solid var(--border)',
-                        borderRadius: 8,
-                      }}
+                      style={{ padding: '10px 14px', border: '1px solid var(--border)', borderRadius: 8 }}
                     >
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
                       <div>
                         <div style={{ fontSize: 13.5, fontWeight: 600 }}>{m.file_name}</div>
-                        {m.error && <div style={{ fontSize: 12, color: 'var(--danger)' }}>{m.error}</div>}
+                        {m.failure_reason && <div style={{ fontSize: 12, color: 'var(--danger)' }}>{m.failure_reason}</div>}
                       </div>
+                      <span className="row">
+                      {(m.status === 'FAILED' || m.status === 'UPLOADED') && !job && (
+                        <button className="btn btn-outline btn-sm" onClick={() => handleProcess(m.material_id)}>
+                          {m.status === 'FAILED' ? 'Try again' : 'Process'}
+                        </button>
+                      )}
                       <span
                         className={`pill ${
-                          m.status === 'READY'
+                          job?.about === m.material_id
+                            ? 'pill-blue'
+                            : m.status === 'READY'
                             ? 'pill-success'
                             : m.status === 'FAILED'
                               ? 'pill-danger'
                               : 'pill-blue'
                         }`}
                       >
-                        {m.status}
+                        {job?.about === m.material_id ? 'PROCESSING' : m.status}
                       </span>
+                      </span>
+                    </div>
+                    {job?.about === m.material_id && <JobBar job={job} />}
                     </div>
                   ))}
                 </div>
@@ -507,7 +580,7 @@ export function ProfessorPortal({ user, onSignedOut }: Props) {
               <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginBottom: 20 }}>
                 <button
                   className="btn btn-primary btn-sm"
-                  disabled={busy || !selectedLectureId}
+                  disabled={busy || job !== null || !selectedLectureId}
                   onClick={() => handleGenerate('SUMMARY')}
                 >
                   <Sparkles size={14} /> Generate Summary
@@ -521,12 +594,18 @@ export function ProfessorPortal({ user, onSignedOut }: Props) {
                 />
                 <button
                   className="btn btn-outline btn-sm"
-                  disabled={busy || !selectedLectureId}
+                  disabled={busy || job !== null || !selectedLectureId}
                   onClick={() => handleGenerate('EXPLANATION')}
                 >
                   Generate Topic Explanation
                 </button>
               </div>
+              {job && job.about === selectedLectureId && (
+                <div style={{ marginBottom: 20 }}>
+                  <strong style={{ fontSize: 13.5 }}>{job.kind === 'GENERATE_SUMMARY' ? 'Writing a summary' : 'Writing an explanation'}</strong>
+                  <JobBar job={job} />
+                </div>
+              )}
 
               {lectureDetail?.content.length ? (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -543,7 +622,6 @@ export function ProfessorPortal({ user, onSignedOut }: Props) {
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
                         <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
                           <span className="pill pill-blue">{c.content_type}</span>
-                          {c.topic && <strong style={{ fontSize: 14 }}>{c.topic}</strong>}
                           <span
                             className={`pill ${
                               c.status === 'PUBLISHED'
@@ -583,17 +661,8 @@ export function ProfessorPortal({ user, onSignedOut }: Props) {
                           )}
                         </div>
                       </div>
-                      <pre
-                        style={{
-                          whiteSpace: 'pre-wrap',
-                          fontFamily: 'inherit',
-                          fontSize: 13.5,
-                          color: 'var(--text-secondary)',
-                          margin: 0,
-                        }}
-                      >
-                        {c.body || c.text || '(No text content)'}
-                      </pre>
+                      {c.title && <h3 className="reading-title">{c.title}</h3>}
+                      <Notes text={c.text || '(No text content)'} />
                     </div>
                   ))}
                 </div>

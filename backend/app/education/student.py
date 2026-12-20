@@ -6,6 +6,8 @@
   was made from, never a newer file the professor has not published from.
 - Chats, quizzes and results are private: every query here filters on the student's own id, and no route for
   another role reads them.
+- A student can also study their own files (own_files.py). Such a lecture has an owner and no course; only the owner
+  can open it, and the tutor and the quizzes below work on it without anything being published.
 - Answer keys: read only to grade, and to review or discuss the student's own SUBMITTED practice attempt.
 """
 import uuid
@@ -19,7 +21,7 @@ from app.config import settings
 from app.core.service import now
 from app.database import SessionLocal
 from app.education import ai, jobs, revision
-from app.education.lectures import Refused, doc_id, lecture_view
+from app.education.lectures import Refused, doc_id, lecture_view, newest_ready
 from app.education.models import (AnswerKey, AnswerOption, AssessmentResult, AttemptStatus, ContentStatus,
                                   ContentType, Course, Enrollment, EnrollmentStatus,
                                   GeneratedEducationalContent as Content, Lecture, LectureConcept, LectureMaterial,
@@ -38,7 +40,7 @@ def my_courses(db: Session, student_id: uuid.UUID) -> list[Course]:
         Enrollment.student_id == student_id, Enrollment.status == EnrollmentStatus.ACTIVE.value).order_by(Course.code)))
 
 
-def _enrolled(db: Session, student_id: uuid.UUID, course_id: uuid.UUID) -> bool:
+def enrolled(db: Session, student_id: uuid.UUID, course_id: uuid.UUID) -> bool:
     return db.scalar(select(Enrollment.enrollment_id).where(
         Enrollment.student_id == student_id, Enrollment.course_id == course_id,
         Enrollment.status == EnrollmentStatus.ACTIVE.value)) is not None
@@ -59,18 +61,41 @@ def published(db: Session, lecture_id: uuid.UUID) -> list[Content]:
     return result
 
 
+def own_content(db: Session, lecture_id: uuid.UUID) -> list[Content]:
+    """The newest AI summary of the student's own file. No professor reviewed it, and the website says so."""
+    return list(db.scalars(select(Content).where(Content.lecture_id == lecture_id)
+                           .order_by(Content.version.desc()).limit(1)))
+
+
 def open_lecture(db: Session, student_id: uuid.UUID, lecture_id: uuid.UUID) -> tuple[Lecture, list[Content]]:
     """The lecture and its published content. Not enrolled or nothing published: the same 404, so a student
-    cannot find out what a professor is preparing."""
+    cannot find out what a professor is preparing. A student's own file opens for its owner only."""
     lecture = db.get(Lecture, lecture_id)
-    content = published(db, lecture_id) if lecture and _enrolled(db, student_id, lecture.course_id) else []
+    if lecture and lecture.owner_id is not None:
+        if lecture.owner_id != student_id:
+            raise Refused("Unknown lecture", 404)
+        return lecture, own_content(db, lecture_id)
+    open_now = lecture and lecture.hidden_at is None and enrolled(db, student_id, lecture.course_id)
+    content = published(db, lecture_id) if open_now else []
     if not content:
         raise Refused("Unknown lecture", 404)
     return lecture, content
 
 
-def files(db: Session, content: list[Content]) -> list[LectureMaterial]:
+def study_material(db: Session, lecture: Lecture, content: list[Content]) -> uuid.UUID:
+    """The file the tutor and the quizzes read."""
+    if lecture.owner_id is None:
+        return content[0].material_id
+    material = newest_ready(db, lecture.lecture_id)
+    if material is None:
+        raise Refused("This file is not ready yet. Wait until it is processed.")
+    return material.material_id
+
+
+def files(db: Session, lecture: Lecture, content: list[Content]) -> list[LectureMaterial]:
     """The original files the published content was made from. Other uploads of the lecture stay hidden."""
+    if lecture.owner_id is not None:
+        return list(db.scalars(select(LectureMaterial).where(LectureMaterial.lecture_id == lecture.lecture_id)))
     return [db.get(LectureMaterial, material_id) for material_id in dict.fromkeys(c.material_id for c in content)]
 
 
@@ -78,8 +103,8 @@ def open_file(db: Session, student_id: uuid.UUID, file_id: uuid.UUID) -> Lecture
     material = db.get(LectureMaterial, file_id)
     if material is None:
         raise Refused("Unknown file", 404)
-    _, content = open_lecture(db, student_id, material.lecture_id)
-    if material not in files(db, content):
+    lecture, content = open_lecture(db, student_id, material.lecture_id)
+    if material not in files(db, lecture, content):
         raise Refused("Unknown file", 404)
     return material
 
@@ -89,9 +114,10 @@ def file_view(m: LectureMaterial) -> dict:
 
 
 def lectures(db: Session, student_id: uuid.UUID, course_id: uuid.UUID) -> list[dict]:
-    if not _enrolled(db, student_id, course_id):
+    if not enrolled(db, student_id, course_id):
         raise Refused("Unknown course", 404)
-    rows = db.scalars(select(Lecture).where(Lecture.course_id == course_id).order_by(Lecture.sequence))
+    rows = db.scalars(select(Lecture).where(Lecture.course_id == course_id, Lecture.hidden_at.is_(None))
+                      .order_by(Lecture.sequence))
     return [lecture_view(lecture) for lecture in rows if published(db, lecture.lecture_id)]
 
 
@@ -143,8 +169,8 @@ def messages(db: Session, session_id: uuid.UUID) -> list[TutorMessage]:
 def ask(db: Session, student_id: uuid.UUID, session_id: uuid.UUID, text: str, attempt_id: uuid.UUID | None,
         question_id: uuid.UUID | None) -> dict:
     session = my_session(db, student_id, session_id)
-    _, content = open_lecture(db, student_id, session.lecture_id)  # still enrolled and still published
-    material_id = content[0].material_id
+    lecture, content = open_lecture(db, student_id, session.lecture_id)  # still enrolled and still published
+    material_id = study_material(db, lecture, content)
     if question_id is not None:  # "ask about this question": only after the student submitted the quiz
         attempt = my_attempt(db, student_id, attempt_id)
         quiz = my_quiz(db, student_id, attempt.quiz_id)
@@ -153,7 +179,9 @@ def ask(db: Session, student_id: uuid.UUID, session_id: uuid.UUID, text: str, at
             raise Refused("You can ask about a question only after submitting its quiz")
         material_id = quiz.material_id
     return jobs.start(student_id, "TUTOR",
-                      lambda progress: _ask(session_id, material_id, text, attempt_id, question_id, progress))
+                      lambda progress: _ask(session_id, material_id, text, attempt_id, question_id, progress),
+                      about=session.lecture_id,
+                      steps=(ai.FIND, ai.WRITE, ai.CHECK) if settings.tutor_ai_checks else (ai.FIND, ai.WRITE))
 
 
 def _ask(session_id, material_id, text, attempt_id, question_id, progress) -> dict:
@@ -165,7 +193,7 @@ def _ask(session_id, material_id, text, attempt_id, question_id, progress) -> di
         mode = session.mode.lower()
         chat = _question_context(db, attempt_id, question_id) if question_id else ExplanationSession()
         chat.history = [{"role": m.sender.lower(), "content": m.text, "mode": mode} for m in messages(db, session_id)]
-        progress("Finding the relevant slides and writing an answer")
+        lecture.on_step = progress
         turn = answer(lecture, chat, text, mode, verify=settings.tutor_ai_checks)
         output = turn["output"]
         if output is None:
@@ -198,10 +226,11 @@ def _question_context(db: Session, attempt_id, question_id) -> ExplanationSessio
 # ---------- practice quizzes ----------
 
 def new_quiz(db: Session, student_id: uuid.UUID, lecture_id: uuid.UUID, questions: int, topic: str | None) -> dict:
-    _, content = open_lecture(db, student_id, lecture_id)
-    material_id = content[0].material_id
+    lecture, content = open_lecture(db, student_id, lecture_id)
+    material_id = study_material(db, lecture, content)
     return jobs.start(student_id, "PRACTICE_QUIZ",
-                      lambda progress: _new_quiz(student_id, material_id, questions, topic, progress))
+                      lambda progress: _new_quiz(student_id, material_id, questions, topic, progress),
+                      about=lecture_id, steps=(ai.WRITE, ai.CHECK) if settings.practice_ai_checks else (ai.WRITE,))
 
 
 def _new_quiz(student_id, material_id, count: int, topic: str | None, progress) -> dict:
@@ -217,7 +246,7 @@ def _new_quiz(student_id, material_id, count: int, topic: str | None, progress) 
                 Quiz.created_by == student_id, Quiz.lecture_id == material.lecture_id,
                 Quiz.mode == QuizMode.SELF_PRACTICE.value)
             .order_by(Quiz.created_at.desc(), QuizQuestion.position).limit(AVOID_LAST)))
-        progress("Writing questions from the slides")
+        lecture.on_step = progress
         made = generate_quiz(lecture, count, topic=topic, verify=settings.practice_ai_checks)
         questions = made["questions"][:count]
         if not questions:

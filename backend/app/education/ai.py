@@ -21,7 +21,7 @@ if str(ROOT) not in sys.path:
 from smartcampus import calls  # noqa: E402
 from smartcampus.checks import CITATION, SLIDE_ID, inline_citations  # noqa: E402
 from smartcampus.config import load_settings  # noqa: E402
-from smartcampus.ingest import ingest, load_document  # noqa: E402
+from smartcampus.ingest import ingest, lecture_dir, load_document  # noqa: E402
 from smartcampus.lecture import Lecture as AILecture  # noqa: E402
 from smartcampus.llm import QuotaExceeded  # noqa: E402
 
@@ -97,7 +97,31 @@ class RemoteRetriever:
 
 # ---------- lectures ----------
 
+FIND, WRITE, CHECK = "Finding the right slides", "Writing", "Checking it against the slides"
+STEP_OF_ROLE = {"query": FIND, "generator": WRITE, "checker": CHECK, "solver_2": CHECK}
+
+
+class _Reporting:
+    """An AI model that says which step begins before every request."""
+
+    def __init__(self, llm, report):
+        self._llm, self._report = llm, report
+
+    def __getattr__(self, name):
+        return getattr(self._llm, name)
+
+    def generate(self, *args, **kwargs):
+        self._report()
+        return self._llm.generate(*args, **kwargs)
+
+
 class CampusLecture(AILecture):
+    on_step = None  # progress(step) of the running job
+
+    def llm(self, role: str):
+        llm, step = super().llm(role), STEP_OF_ROLE.get(role)
+        return _Reporting(llm, lambda: self.on_step(step)) if self.on_step and step else llm
+
     def save_output(self, kind: str, record: dict) -> Path:
         """Results live in the database only: no copies of answer keys or private answers on disk."""
         return Path("not-saved")
@@ -123,6 +147,10 @@ def read_file(path: Path, name: str) -> CampusLecture:
     except Exception as error:
         logger.warning("Lecture file could not be read: %s", type(error).__name__)
         raise AIError("This file could not be read. It may be damaged.") from None
+
+
+def processed_folder(doc_id: str) -> Path:
+    return lecture_dir(doc_id)
 
 
 def open_lecture(doc_id: str, name: str) -> CampusLecture:

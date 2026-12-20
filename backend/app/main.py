@@ -13,6 +13,7 @@ from app.core.router import campus_router as campus_auth_router
 from app.core.router import safety_router as safety_auth_router
 from app.database import SessionLocal
 from app.education import lectures as education
+from app.education.course_routes import professor_courses_router, student_courses_router
 from app.education.router import jobs_router, professor_router, student_router
 from app.education.router import register_error_handlers as register_education_errors
 from app.safety import live
@@ -97,6 +98,8 @@ app.include_router(camera_router)
 app.include_router(dev_router)
 app.include_router(professor_router)
 app.include_router(student_router)
+app.include_router(professor_courses_router)
+app.include_router(student_courses_router)
 app.include_router(jobs_router)
 app.include_router(wellbeing_student_router)
 app.include_router(therapist_router)

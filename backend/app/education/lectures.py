@@ -56,7 +56,9 @@ def my_course(db: Session, professor_id: uuid.UUID, course_id: uuid.UUID) -> Cou
 
 def _mine(db: Session, professor_id: uuid.UUID, lecture_id: uuid.UUID | None, what: str) -> Lecture:
     lecture = db.get(Lecture, lecture_id) if lecture_id else None
-    if lecture is None or db.get(CourseAssignment, (lecture.course_id, professor_id)) is None:
+    # a student's own file has no course, so no professor can ever reach it
+    if lecture is None or lecture.course_id is None \
+            or db.get(CourseAssignment, (lecture.course_id, professor_id)) is None:
         raise Refused(f"Unknown {what}", 404)
     return lecture
 
@@ -80,8 +82,8 @@ def my_content(db: Session, professor_id: uuid.UUID, content_id: uuid.UUID, lock
 # ---------- views ----------
 
 def lecture_view(lecture: Lecture) -> dict:
-    return {"lecture_id": str(lecture.lecture_id), "course_id": str(lecture.course_id), "title": lecture.title,
-            "sequence": lecture.sequence}
+    return {"lecture_id": str(lecture.lecture_id), "title": lecture.title, "sequence": lecture.sequence,
+            "course_id": str(lecture.course_id) if lecture.course_id else None, "hidden": lecture.hidden_at is not None}
 
 
 def material_view(m: LectureMaterial) -> dict:
@@ -102,11 +104,39 @@ def content_view(c: Content) -> dict:
 
 # ---------- lectures and files ----------
 
+def next_number(db: Session, course_id: uuid.UUID) -> int:
+    db.get(Course, course_id, with_for_update=True)  # two new lectures never get the same number
+    return (db.scalar(select(func.max(Lecture.sequence)).where(Lecture.course_id == course_id)) or 0) + 1
+
+
+def change_lecture(db: Session, professor_id: uuid.UUID, lecture_id: uuid.UUID, title: str | None,
+                   course_id: uuid.UUID | None) -> Lecture:
+    """Renames the lecture or moves it, with its files and AI content, to another course of the same professor."""
+    lecture = my_lecture(db, professor_id, lecture_id)
+    if title:
+        lecture.title = title
+    if course_id and course_id != lecture.course_id:
+        my_course(db, professor_id, course_id)
+        audit(db, "LECTURE_MOVED", professor_id, "lecture", lecture_id,
+              {"from": str(lecture.course_id), "to": str(course_id)})
+        lecture.sequence, lecture.course_id = next_number(db, course_id), course_id
+    db.commit()
+    return lecture
+
+
+def hide_lecture(db: Session, professor_id: uuid.UUID, lecture_id: uuid.UUID, hidden: bool) -> Lecture:
+    lecture = my_lecture(db, professor_id, lecture_id)
+    if hidden != (lecture.hidden_at is not None):
+        lecture.hidden_at = now() if hidden else None
+        audit(db, "LECTURE_HIDDEN" if hidden else "LECTURE_RESTORED", professor_id, "lecture", lecture_id)
+        db.commit()
+    return lecture
+
+
 def add_lecture(db: Session, professor_id: uuid.UUID, course_id: uuid.UUID, title: str) -> Lecture:
     my_course(db, professor_id, course_id)
-    db.get(Course, course_id, with_for_update=True)  # two new lectures never get the same number
-    last = db.scalar(select(func.max(Lecture.sequence)).where(Lecture.course_id == course_id)) or 0
-    lecture = Lecture(lecture_id=uuid.uuid4(), course_id=course_id, title=title, sequence=last + 1)
+    lecture = Lecture(lecture_id=uuid.uuid4(), course_id=course_id, title=title,
+                      sequence=next_number(db, course_id))
     db.add(lecture)
     audit(db, "LECTURE_CREATED", professor_id, "lecture", lecture.lecture_id)
     db.commit()
@@ -124,6 +154,16 @@ def doc_id(material: LectureMaterial) -> str:
 
 def save_file(db: Session, professor_id: uuid.UUID, lecture_id: uuid.UUID, file: UploadFile) -> LectureMaterial:
     my_lecture(db, professor_id, lecture_id)
+    material = store(file, lecture_id, professor_id)
+    db.add(material)
+    audit(db, "MATERIAL_UPLOADED", professor_id, "lecture_material", material.material_id,
+          {"size_bytes": material.size_bytes})
+    db.commit()
+    return material
+
+
+def store(file: UploadFile, lecture_id: uuid.UUID, uploaded_by: uuid.UUID | None) -> LectureMaterial:
+    """Checks the file and saves it on disk. The caller adds the returned row and commits."""
     original = Path((file.filename or "").replace("\\", "/")).name
     extension = Path(original).suffix.lower()
     if extension not in FORMATS:
@@ -150,16 +190,15 @@ def save_file(db: Session, professor_id: uuid.UUID, lecture_id: uuid.UUID, file:
     except BaseException:
         partial.unlink(missing_ok=True)
         raise
-    material = LectureMaterial(material_id=material_id, lecture_id=lecture_id, uploaded_by=professor_id,
-                               file_name=original[-255:], media_type=media_type, size_bytes=size, storage_uri=stored,
-                               status=M.UPLOADED.value)
-    db.add(material)
-    audit(db, "MATERIAL_UPLOADED", professor_id, "lecture_material", material_id, {"size_bytes": size})
-    db.commit()
-    return material
+    return LectureMaterial(material_id=material_id, lecture_id=lecture_id, uploaded_by=uploaded_by,
+                           file_name=original[-255:], media_type=media_type, size_bytes=size, storage_uri=stored,
+                           status=M.UPLOADED.value)
 
 
-def process(professor_id: uuid.UUID, material: LectureMaterial) -> dict:
+PROCESS_STEPS = ("Reading the file", "Describing the slides", "Building the search index", "Finding the main concepts")
+
+
+def process(user_id: uuid.UUID, material: LectureMaterial) -> dict:
     """Starts (or repeats) processing. Finished AI work is cached, so repeating only does what is missing."""
     if material.status == M.PROCESSING.value:
         raise Refused("This file is already being processed")
@@ -172,7 +211,8 @@ def process(professor_id: uuid.UUID, material: LectureMaterial) -> dict:
             audit(db, "MATERIAL_FAILED", entity_type="lecture_material", entity_id=material_id)
             db.commit()
 
-    return jobs.start(professor_id, "PROCESS_MATERIAL", lambda progress: _process(material_id, progress), failed)
+    return jobs.start(user_id, "PROCESS_MATERIAL", lambda progress: _process(material_id, progress), failed,
+                      about=material_id, steps=PROCESS_STEPS)
 
 
 def _process(material_id: uuid.UUID, progress) -> dict:
@@ -180,12 +220,13 @@ def _process(material_id: uuid.UUID, progress) -> dict:
         material = db.get(LectureMaterial, material_id)
         material.status, material.failure_reason = M.PROCESSING.value, None
         db.commit()
-        progress("Reading the file")
+        progress(PROCESS_STEPS[0])
         lecture = ai.read_file(file_path(material), material.file_name)
-        lecture.describe(progress)
-        progress("Building the search index")
+        progress(PROCESS_STEPS[1])
+        lecture.describe(lambda detail: progress(PROCESS_STEPS[1], detail))
+        progress(PROCESS_STEPS[2])
         lecture.retriever.index()
-        progress("Finding the main concepts")
+        progress(PROCESS_STEPS[3])
         warnings = list(lecture.document.get("warnings", []))
         error = _add_concepts(db, material, lecture)
         if error:  # the lecture works without concepts; processing again retries only this
@@ -228,6 +269,10 @@ def reset_interrupted(db: Session) -> None:
 
 # ---------- AI content ----------
 
+SUMMARY_STEPS = (ai.WRITE, ai.CHECK)
+EXPLAIN_STEPS = (ai.FIND, ai.WRITE, ai.CHECK)
+
+
 def newest_ready(db: Session, lecture_id: uuid.UUID) -> LectureMaterial | None:
     return db.scalar(select(LectureMaterial).where(
         LectureMaterial.lecture_id == lecture_id, LectureMaterial.status == M.READY.value)
@@ -242,7 +287,8 @@ def generate(db: Session, professor_id: uuid.UUID, lecture_id: uuid.UUID, conten
         raise Refused("Upload a lecture file first and wait until it is READY")
     material_id = material.material_id
     return jobs.start(professor_id, f"GENERATE_{content_type.value}",
-                      lambda progress: _generate(professor_id, material_id, content_type, topic, progress))
+                      lambda progress: write_content(professor_id, material_id, content_type, topic, progress),
+                      about=lecture_id, steps=SUMMARY_STEPS if content_type == ContentType.SUMMARY else EXPLAIN_STEPS)
 
 
 def _write(lecture, content_type: ContentType, topic: str | None) -> tuple[dict, dict | None, dict | None, str | None]:
@@ -260,11 +306,13 @@ def _write(lecture, content_type: ContentType, topic: str | None) -> tuple[dict,
     return record, output, output and {"title": topic, "text": output["answer"], "uncertainties": []}, record["error"]
 
 
-def _generate(professor_id, material_id, content_type: ContentType, topic: str | None, progress) -> dict:
+def write_content(professor_id: uuid.UUID | None, material_id, content_type: ContentType, topic: str | None,
+                  progress) -> dict:
+    """professor_id is None for a student's own file: the audit log never names a student for studying."""
     with SessionLocal() as db:
         material = db.get(LectureMaterial, material_id)
         lecture = ai.open_lecture(doc_id(material), material.file_name)
-        progress("Writing and checking")
+        lecture.on_step = progress
         record, output, body, error = _write(lecture, content_type, topic)
         if output is None:
             raise ai.AIError(ai.friendly(error))

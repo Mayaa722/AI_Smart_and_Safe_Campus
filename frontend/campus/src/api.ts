@@ -60,7 +60,7 @@ export async function apiFetch<T = any>(
       typeof data === 'object' && data?.detail
         ? typeof data.detail === 'string'
           ? data.detail
-          : JSON.stringify(data.detail)
+          : (data.detail[0]?.msg ?? 'Please check what you entered.')
         : `Request failed (${res.status})`;
     throw new Error(detail);
   }
@@ -89,37 +89,55 @@ export async function logoutCampus(): Promise<void> {
   }
 }
 
+/** Live messages. Connects again by itself after the connection drops; READY is sent after every connection. */
 export function connectCampusSocket(
   onMessage: (msg: { type: string; data?: any }) => void,
   onStatus?: (connected: boolean) => void,
 ): () => void {
-  const token = getToken();
-  if (!token) return () => {};
   const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-  const ws = new WebSocket(`${proto}//${window.location.host}/ws/campus`);
+  let ws: WebSocket | undefined;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let tries = 0;
+  let stopped = false;
 
-  ws.onopen = () => {
-    // Token is ALWAYS sent in the first message, never in the URL
-    ws.send(JSON.stringify({ type: 'auth', token }));
-  };
+  const open = () => {
+    const token = getToken();
+    if (!token) return;
+    const current = new WebSocket(`${proto}//${window.location.host}/ws/campus`);
+    ws = current;
 
-  ws.onmessage = (ev) => {
-    try {
-      const msg = JSON.parse(ev.data);
-      if (msg.type === 'READY') {
-        onStatus?.(true);
+    current.onopen = () => {
+      // Token is ALWAYS sent in the first message, never in the URL
+      if (stopped) current.close();
+      else current.send(JSON.stringify({ type: 'auth', token }));
+    };
+
+    current.onmessage = (ev) => {
+      if (stopped) return;
+      try {
+        const msg = JSON.parse(ev.data);
+        if (msg.type === 'READY') {
+          tries = 0;
+          onStatus?.(true);
+        }
+        onMessage(msg);
+      } catch {
+        // ignore malformed frames
       }
-      onMessage(msg);
-    } catch {
-      // ignore malformed frames
-    }
+    };
+
+    current.onclose = (ev) => {
+      if (stopped) return;
+      onStatus?.(false);
+      if (ev.code === 1008) onMessage({ type: 'SESSION_EXPIRED' }); // the session is no longer accepted
+      else timer = setTimeout(open, Math.min(15000, 1000 * 2 ** tries++));
+    };
   };
 
-  ws.onclose = () => {
-    onStatus?.(false);
-  };
-
+  open();
   return () => {
-    ws.close();
+    stopped = true;
+    clearTimeout(timer);
+    ws?.close();
   };
 }

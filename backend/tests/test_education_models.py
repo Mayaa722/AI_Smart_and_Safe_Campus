@@ -16,11 +16,13 @@ from tests.test_roles import TEST_PASSWORDS
 
 APPROVED = {"course", "course_assignment", "enrollment", "lecture", "lecture_material", "lecture_concept",
             "generated_educational_content", "quiz", "quiz_question", "answer_option", "answer_key", "quiz_attempt",
-            "student_answer", "question_evaluation", "assessment_result", "tutor_session", "tutor_message"}
+            "student_answer", "question_evaluation", "assessment_result", "tutor_session", "tutor_message",
+            # course management, branch frontend2-backend-demo
+            "participant", "announcement", "grade_item", "grade", "submission"}
 
 
 def test_exactly_the_approved_tables_exist(migrated):
-    assert set(inspect(engine).get_table_names(schema="education")) == APPROVED and len(APPROVED) == 17
+    assert set(inspect(engine).get_table_names(schema="education")) == APPROVED and len(APPROVED) == 22
 
 
 def test_only_the_answer_key_table_holds_the_correct_option(migrated):

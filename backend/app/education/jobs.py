@@ -4,7 +4,9 @@ Jobs run one at a time, which also protects the free AI limits. They are kept in
 id is unknown, and anything it had finished is in the database.
 """
 import logging
+import re
 import threading
+import time
 import uuid
 from collections import OrderedDict
 from concurrent.futures import ThreadPoolExecutor
@@ -26,12 +28,19 @@ class Job:
     kind: str
     job_id: uuid.UUID = field(default_factory=uuid.uuid4)
     state: str = "QUEUED"  # QUEUED, RUNNING, DONE, FAILED
-    progress: str | None = None
+    about: str | None = None      # id of the file or lecture it works on, so the page can show it in the right place
+    steps: tuple[str, ...] = ()   # what it does, in order
+    step: int = 0                 # position in steps
+    part: float = 0               # how much of this step is done, 0 to 1, when it can be counted
+    detail: str | None = None     # for example "Describing slide 5 (4/12)"
+    started: float | None = None
     result: dict | None = None
     error: str | None = None
 
     def view(self) -> dict:
-        return {"job_id": str(self.job_id), "kind": self.kind, "state": self.state, "progress": self.progress,
+        return {"job_id": str(self.job_id), "kind": self.kind, "state": self.state, "about": self.about,
+                "steps": list(self.steps), "step": self.step, "part": self.part, "detail": self.detail,
+                "seconds": int(time.monotonic() - self.started) if self.started else 0,
                 "result": self.result, "error": self.error}
 
 
@@ -40,12 +49,13 @@ _lock = threading.Lock()
 _worker = ThreadPoolExecutor(max_workers=1, thread_name_prefix="education-ai")
 
 
-def start(user_id: uuid.UUID, kind: str, work, on_error=None) -> dict:
-    """work(progress) returns the result (ids and codes, never answer keys). One open job per user."""
+def start(user_id: uuid.UUID, kind: str, work, on_error=None, about=None, steps: tuple[str, ...] = ()) -> dict:
+    """work(progress) returns the result (ids and codes, never answer keys). One open job per user.
+    It calls progress(step, detail) when a step begins; a detail with "(4/12)" also shows how far the step is."""
     with _lock:
         if any(j.user_id == user_id and j.state in ("QUEUED", "RUNNING") for j in _jobs.values()):
             raise Busy("Your previous request is still running. Please wait for it to finish.")
-        job = Job(user_id, kind)
+        job = Job(user_id, kind, about=about and str(about), steps=steps)
         _jobs[job.job_id] = job
         while len(_jobs) > KEEP and next(iter(_jobs.values())).state in ("DONE", "FAILED"):
             _jobs.popitem(last=False)
@@ -55,10 +65,15 @@ def start(user_id: uuid.UUID, kind: str, work, on_error=None) -> dict:
 
 
 def _run(job: Job, work, on_error) -> None:
-    def progress(message) -> None:
-        job.progress = str(message)
+    def progress(step: str, detail: str | None = None) -> None:
+        # never back: writing can start again after a check
+        if step not in job.steps or (number := job.steps.index(step)) < job.step:
+            return
+        counted = re.search(r"\((\d+)/(\d+)\)", detail or "")
+        job.part = (int(counted[1]) - 1) / int(counted[2]) if counted else 0
+        job.step, job.detail = number, detail
 
-    job.state = "RUNNING"
+    job.started, job.state = time.monotonic(), "RUNNING"
     try:
         job.result = work(progress)
         job.state = "DONE"
@@ -82,3 +97,9 @@ def get(job_id: uuid.UUID, user_id: uuid.UUID) -> Job | None:
     """Only the user who started a job can see it."""
     job = _jobs.get(job_id)
     return job if job and job.user_id == user_id else None
+
+
+def current(user_id: uuid.UUID) -> Job | None:
+    """The open job of this user, so a page that was loaded again can continue to show it."""
+    with _lock:
+        return next((j for j in _jobs.values() if j.user_id == user_id and j.state in ("QUEUED", "RUNNING")), None)
