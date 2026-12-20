@@ -1,12 +1,12 @@
-# Runs all automatic tests for every pull request into Backend1_ALL and every push to it.
+# Runs all automatic tests for every pull request into these branches and every push to them.
 # No API keys, no model weights and no real data are needed: the tests use fakes.
 name: Tests
 
 on:
   pull_request:
-    branches: [Backend1_ALL]
+    branches: [Backend1_ALL, frontend2-backend-demo]
   push:
-    branches: [Backend1_ALL]
+    branches: [Backend1_ALL, frontend2-backend-demo]
   workflow_dispatch:
 
 permissions:
@@ -71,3 +71,24 @@ jobs:
       - run: pip install --extra-index-url https://download.pytorch.org/whl/cpu -r ${{ matrix.folder }}/requirements.txt
       - run: python -m pytest --tb=short
         working-directory: ${{ matrix.folder }}
+
+  frontend:
+    name: Frontend (${{ matrix.site }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        site: [campus, safety]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/${{ matrix.site }}/package-lock.json
+      - run: npm ci
+        working-directory: frontend/${{ matrix.site }}
+      - name: Check the types and build
+        run: npm run build
+        working-directory: frontend/${{ matrix.site }}
