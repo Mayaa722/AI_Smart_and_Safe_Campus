@@ -18,7 +18,11 @@ J = CFG['judge']['model']
 S = CFG['second_solver']['model']
 RATES = CFG['usd_per_million_input_output']
 LIMITS = CFG['request_and_usd_caps']
-ROOT = RUNS_DIR/'v2'/'controlled'
+SECOND = CFG['second_solver_enabled'] is True
+if not SECOND:
+    RATES = {k:v for k,v in RATES.items() if k != S}
+    LIMITS = {k:v for k,v in LIMITS.items() if k != S}
+ROOT = RUNS_DIR/'v3'/'controlled'
 
 def guard(db, spec, output, rates):
     model = spec['model']
@@ -54,11 +58,12 @@ def clients():
     j['extra_body']['provider']=dict(only=[host],allow_fallbacks=False,
         max_price=dict(prompt=RATES[J][0],completion=RATES[J][1]))
     result[J]=LLMClient('paid-judge',spec=j)
-    solver = models["second_solver"]
-    solver["extra_body"]["provider"] = dict(
-        only=[models["solver_host"]], allow_fallbacks=False, require_parameters=True,
-        max_price=dict(prompt=RATES[S][0], completion=RATES[S][1]))
-    result[S] = LLMClient("paid-quiz-solver", spec=solver)
+    if SECOND:
+        solver = models["second_solver"]
+        solver["extra_body"]["provider"] = dict(
+            only=[models["solver_host"]], allow_fallbacks=False, require_parameters=True,
+            max_price=dict(prompt=RATES[S][0], completion=RATES[S][1]))
+        result[S] = LLMClient("paid-quiz-solver", spec=solver)
     return result
 
 def material(row):
@@ -74,24 +79,28 @@ def material(row):
     return lecture, questions, load_lecture_keypoints(root/name)
 
 def run(args):
+    if args.stage == 'solve' and not SECOND:
+        raise StopRun('Secondary quiz solver disabled. Judge is the final stage.')
     plan=inventory()
     models=clients()
     rows=[r for r in plan['documents'] if args.lecture in ('all',r['lecture'])]
     if not rows:
         raise StopRun('Unknown lecture')
+    selected=WRITERS if args.writer=='all' else [args.writer]
     if not args.live:
         for row in rows:
             base,questions,points=material(row)
             print(row['lecture'],len(questions),'tutor cases',len(points),'reference points',
                   len(base.retriever.index.chunks),'chunks')
-        print('Missing credentials:',[c.spec['key_env'] for name,c in models.items() if name != S and not os.getenv(c.spec['key_env'])])
+        print('Writers:', ', '.join(selected), '| Prompts: A and B | Judge:', J)
+        needed = {models[name].spec['key_env'] for name in [*selected,G,J]}
+        print('Missing credentials:',sorted(k for k in needed if not os.getenv(k)))
         print('Offline check only. No provider requests.')
         return
     if args.stage=='check':
-        raise StopRun('Choose write, judge or solve')
+        raise StopRun('Choose write or judge')
     from ..advisory import local_model
     advisory = local_model() if args.stage == "write" else None
-    selected=WRITERS if args.writer=='all' else [args.writer]
     required=set(selected)|{G} if args.stage=='write' else {J} if args.stage=='judge' else {S}
     for model in required:
         key=models[model].spec['key_env']
@@ -111,7 +120,7 @@ def run(args):
             prefix=f'{base.doc_id}/{writer}/{version}/'
             if args.stage=='solve' and journal.read('pending_solver/'+prefix+'@quiz') is None:
                 raise StopRun('Complete judge stage first')
-            scored=ex.score(writer,version,models[J],models[S],RATES,judge_only=args.stage=='judge')
+            scored=ex.score(writer,version,models[J],models.get(S),RATES,judge_only=SECOND and args.stage=='judge')
             folder=ROOT/row['lecture']/writer
             folder.mkdir(parents=True,exist_ok=True)
             (folder/f'{version}-{args.stage}.json').write_text(json.dumps(scored,indent=2),encoding='utf8')
@@ -126,7 +135,7 @@ def run(args):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--stage',choices=['check','write','judge','solve'],default='check')
+    parser.add_argument('--stage',choices=['check','write','judge'] + (['solve'] if SECOND else []),default='check')
     parser.add_argument('--writer',choices=['all',*WRITERS],default='all')
     parser.add_argument('--lecture',default='data_analysis')
     parser.add_argument('--live',action='store_true')

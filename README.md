@@ -1,20 +1,23 @@
-# Smart Campus | Education
+# Smart Campus education benchmark
 
-**Current team branch: Abdullah · Benchmark v2.3**
+Use the **benchmarking** branch for the three-writer comparison. The [backend](https://github.com/Mayaa722/AI_Smart_and_Safe_Campus/tree/Mohamed_Montasser) stays on Mohamed_Montasser. No backend services are required here.
 
-| Working on | Start here |
+| Writer | Offline check from the benchmark folder |
 |---|---|
-| Maya and the team comparing Claude, Gemini and Luna | [benchmark/](benchmark/README.md) |
-| Backend, search, authentication and quiz publication | [education-backend/](education-backend/TEAM_HANDOFF.md) |
+| Gemini 3.5 Flash-Lite | `./Gemini.ps1 -Lecture all` |
+| Claude Haiku | `./Claude.ps1 -Lecture all` |
+| OpenAI GPT-6 Luna | `./OpenAI.ps1 -Lecture all` |
 
-Pull the latest version before starting. Run commands inside the folder you choose.
+All three use the same seven lectures, retrieval, prompts A and B, Python checks, Vectara advisory checker and Nemotron judge. One shared implementation keeps the comparison consistent. See [setup and run instructions](benchmark/README.md).
+
+## Moving from Abdullah
+
+Save local edits first. Keep any private backend files in a separate location before switching. Tracked backend files leave this checkout on switch.
 
 ~~~sh
-git fetch origin
-git switch Abdullah
-git pull --ff-only origin Abdullah
+git fetch origin refs/heads/benchmarking:refs/remotes/origin/benchmarking
+git switch benchmarking
+git pull --ff-only origin benchmarking
 ~~~
 
-**Upgrading from the old layout?** The benchmark moved into `benchmark/`. Use that folder for your private `.env`, Python environment and setup. Keep old run records separate. Never commit keys.
-
-These are separate programs with different model settings. Run tests separately and keep the backend offline during controlled comparisons. The paid pilot is pending.
+For a single-branch clone that only tracks Abdullah, first run `git remote set-branches --add origin benchmarking`. Keep old results separate. The v3 quiz metric measures one judge's checks. Earlier results required two independent solvers. Do not pool these scores.

@@ -82,7 +82,8 @@ def test_pair_recovery():
         shadow("C3",{},send)
 
 
-def test_six_arms(pdf_path,settings,tmp_path):
+@pytest.mark.parametrize("single", [True, False])
+def test_six_arms(pdf_path,settings,tmp_path,single):
     base,query=make_lecture(pdf_path,settings)
     questions=[dict(question="What is TCP?",id="q1",gold_pages=[3],key_points=["TCP"])]
     journal=Journal(tmp_path/"job.db",{})
@@ -110,6 +111,18 @@ def test_six_arms(pdf_path,settings,tmp_path):
         for item in ("q1","@quiz","@summary"):
             assert journal.read(f"local/{base.doc_id}/{arm}/{version}/{item}")["advisory"]
         assert len(writer.calls)==n and n==3
+        if single:
+            rows = ex.score(arm, version, judge, None)
+            result = rows[-1]
+            assert result["single_judge_pass_per_requested"] == 1
+            assert "confirmed_per_requested" not in result and "pending_solver" not in result
+            assert len(result["items"]) == 2 and all(len(i["solves"]) == 1 for i in result["items"])
+            count = len(judge.calls)
+            assert ex.score(arm, version, judge, None) == rows and len(judge.calls) == count
+            assert not solver.calls
+            with pytest.raises(StopRun, match="Evaluator changed"):
+                ex.score(arm, version, judge, solver)
+            continue
         before=len(solver.calls)
         pending=ex.score(arm,version,judge,solver,judge_only=True)
         assert pending[-1]["pending_solver"] and "confirmed_per_requested" not in pending[-1]
@@ -272,7 +285,12 @@ def test_groq_disabled_even_with_credentials(monkeypatch):
         LLMClient("groq-gpt-oss-120b").generate("test","test")
 
 
-def test_shared_openrouter_guard(tmp_path):
+def test_shared_openrouter_guard(tmp_path, monkeypatch):
+    # Retain the legacy two-solver budget test without enabling it in the active profile.
+    from smartcampus.evaluation import benchmark
+    monkeypatch.setattr(benchmark, "SECOND", True)
+    monkeypatch.setattr(benchmark, "LIMITS", benchmark.CFG["request_and_usd_caps"])
+    monkeypatch.setattr(benchmark, "RATES", benchmark.CFG["usd_per_million_input_output"])
     from smartcampus.evaluation.benchmark import clients, guard, J, S, RATES
     from smartcampus.evaluation.journal import estimate_cost
     models = clients()
@@ -297,3 +315,30 @@ def test_shared_openrouter_guard(tmp_path):
     with pytest.raises(StopRun, match="receipt"):
         guard(journal.db,models[J].spec,None,RATES[J])
     journal.db.close()
+
+def test_single_judge_default():
+    from types import SimpleNamespace
+    from smartcampus.evaluation import benchmark, run_features
+    assert not benchmark.SECOND
+    assert benchmark.S not in benchmark.clients() and benchmark.S not in benchmark.RATES
+    assert set(benchmark.clients()) == set(benchmark.WRITERS) | {benchmark.J}
+    assert "nemotron" in benchmark.J
+    with pytest.raises(StopRun, match="disabled"):
+        benchmark.run(SimpleNamespace(stage="solve", live=True))
+    with pytest.raises(ValueError, match="disabled"):
+        run_features.run("", [])
+
+
+@pytest.mark.parametrize("confirmed,verdict,ok,expected", [
+    (True, "pass", True, 0.5), (False, "pass", True, 0),
+    (True, "fail", True, 0), (True, "pass", False, None)])
+def test_single_judge_denominator(confirmed, verdict, ok, expected, monkeypatch):
+    from types import SimpleNamespace
+    from smartcampus.evaluation import staged
+    base = SimpleNamespace(name="demo", pages=lambda ids: [])
+    record = dict(requested=2, questions=[dict(citations=[])], parts=[])
+    monkeypatch.setattr(staged, "blind_solve", lambda *a, **kw: dict(ok=ok, key_confirmed=confirmed))
+    monkeypatch.setattr(staged, "review_item", lambda *a: dict(ok=True, verdict=verdict))
+    result = staged.score_single_quiz(base, record, SimpleNamespace(spec={"model":"judge"}))
+    assert result["missing"] == 1 and result["evaluator_errors"] == int(not ok)
+    assert result["single_judge_pass_per_requested"] == expected

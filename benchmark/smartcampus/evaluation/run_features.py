@@ -12,7 +12,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-from ..config import RUNS_DIR, load_settings
+from ..config import RUNS_DIR, load_settings, profile
 from ..features import quiz as quiz_feature
 from ..features.explain import ExplanationSession, answer
 from ..features.summary import summarize, fit_slides
@@ -43,6 +43,8 @@ def run(testset_path: str, arms: list[str], versions: tuple[str, ...] = ("A", "B
         features: tuple[str, ...] = ("explain", "summary", "quiz"), repeats: int = 1,
         app_verify: bool = True, quiz_questions: int | None = None, progress=print, *,
         model_clients: dict | None = None, checkpoint: Path | None = None) -> dict:
+    if "quiz" in features and not profile("benchmark")["second_solver_enabled"]:
+        raise ValueError("Legacy two-solver quiz evaluation disabled. Use the benchmark judge stage.")
     testset = load_testset(testset_path)
     if "summary" in features and not load_lecture_keypoints(testset_path):
         raise ValueError("Reviewed summary points are required before generation")

@@ -27,6 +27,7 @@
     "max_output_tokens": 8192,
     "record_host": true
   },
+  "second_solver_enabled": false,
   "second_solver": {
     "provider": "openai_compat",
     "model": "qwen/qwen3.8-27b",

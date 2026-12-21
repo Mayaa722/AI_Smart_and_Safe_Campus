@@ -1,4 +1,4 @@
-"""Offline v2 inventory. No provider clients or retrieval models are initialized here."""
+"""Offline benchmark inventory. No provider clients or retrieval models are initialized here."""
 import hashlib
 import json
 from pathlib import Path
@@ -56,7 +56,7 @@ def inventory(folder=DATA_DIR / "testsets"):
     if len(items) != 7 or len({r["sha256"] for r in items}) != 7:
         raise ValueError("Expected seven distinct historical lectures")
     models = load_models()
-    return dict(protocol="v2", app_verify=False, arms=ARMS, documents=items,
+    return dict(protocol="v3_single_judge" if not profile("benchmark")["second_solver_enabled"] else "v3_dual", app_verify=False, arms=ARMS, documents=items,
                 config_hash=digest([benchmark_settings(), profile("benchmark"), models]),
                 prompts=digest({p.name: p.read_text(encoding="utf8") for p in PROMPTS_DIR.glob("*.md")}),
                 source=digest({str(p.relative_to(Path(__file__).parents[1])): p.read_text(encoding="utf8")
@@ -65,7 +65,7 @@ def inventory(folder=DATA_DIR / "testsets"):
 
 if __name__ == "__main__":
     plan = inventory()
-    folder = RUNS_DIR / "v2"
+    folder = RUNS_DIR / "v3"
     folder.mkdir(parents=True, exist_ok=True)
     (folder / f"inventory-{digest(plan)[:16]}.json").write_text(json.dumps(plan, indent=2), encoding="utf8")
     print("Offline only", digest(plan))

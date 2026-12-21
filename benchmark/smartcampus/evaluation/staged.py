@@ -1,4 +1,4 @@
-"""V2 independent stages. Callers supply explicit clients. No default network entry point."""
+"""Independent stages. Callers supply explicit clients. No default network entry point."""
 import hashlib
 from pathlib import Path
 from ..features import quiz
@@ -82,11 +82,14 @@ class Experiment:
                 self.journal.once("local/" + key, lambda: inspect_record(self.base, record, advisory))
 
     def score(self, arm, version, judge, solver, rates=None, *, judge_only=False):
-        """With judge_only, finish all independent reviews and defer solver decisions."""
-        roles = [judge.spec["model"], solver.spec["model"]]
-        if len(set([arm, *roles])) != 3:
-            raise StopRun("Two distinct independent solver models required")
-        if self.journal.once("evaluators", lambda: digest([judge.spec,solver.spec])) != digest([judge.spec,solver.spec]):
+        """A missing solver selects the single-judge protocol. Only dual runs defer scoring."""
+        if solver is None and judge_only:
+            raise StopRun("Cannot defer scoring without a solver")
+        specs = [judge.spec] + ([solver.spec] if solver is not None else [])
+        roles = [spec["model"] for spec in specs]
+        if len(set([arm, *roles])) != 1 + len(roles):
+            raise StopRun("Writer and evaluators must use distinct models")
+        if self.journal.once("evaluators", lambda: digest(specs)) != digest(specs):
             raise StopRun("Evaluator changed")
         prefix = f"{self.base.doc_id}/{arm}/{version}/"
         rates = rates or {}
@@ -99,6 +102,8 @@ class Experiment:
             def assess():
                 j = self.journal.client(judge, key, rates.get(roles[0]))
                 if q["id"] == "@quiz":
+                    if solver is None:
+                        return score_single_quiz(self.base, record, j)
                     # Reconstruct individual decisions from the request journal on resume.
                     s = None if judge_only else self.journal.client(solver, key, rates.get(roles[1]))
                     return score_quiz(self.base, record, j, s, self.journal.read("pending_solver/" + key))
@@ -133,6 +138,23 @@ class Experiment:
                 stage = "pending_solver/" + key
             rows.append(dict(id=q["id"], **self.journal.once(stage, assess)))
         return rows
+
+
+def score_single_quiz(base, record, judge):
+    """Use the same blind C3 and keyed C4 checks, without claiming two-model agreement."""
+    n = record["requested"]
+    items = score_quiz(base, record, judge, None)["reviews"]
+    for item in items:
+        solve, review = item["solves"][0], item["review"]
+        error = not (solve["ok"] and review["ok"])
+        item["evaluator_error"] = error
+        item["valid"] = None if error else (solve["key_confirmed"] and review["verdict"] == "pass")
+    errors = sum(t["evaluator_error"] for t in items)
+    return dict(metric="single_judge_c3_c4_v3", judge_model=judge.spec["model"],
+                items=items, requested=n, released=len(items), missing=n-len(items),
+                generation_errors=sum(not p["generation"]["ok"] for p in record["parts"]),
+                evaluator_errors=errors,
+                single_judge_pass_per_requested=None if errors else sum(t["valid"] for t in items)/n)
 
 
 def score_quiz(base, record, judge, solver, pending=None):
