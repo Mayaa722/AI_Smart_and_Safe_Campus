@@ -4,6 +4,8 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import logging
+import threading
 from collections import Counter
 from functools import lru_cache
 from pathlib import Path
@@ -63,10 +65,53 @@ def embedder(model_name: str):
     return HashEmbedder() if model_name == "hash" else STEmbedder(model_name)
 
 
+class Reranker:
+    """Score every candidate. A failed GPU pass is retried in full on CPU."""
+
+    def __init__(self, model_name: str):
+        self.name = model_name
+        self._lock = threading.Lock()
+        self._model = None
+        self.device = "auto"
+
+    def _load(self, device):
+        import torch
+        from sentence_transformers import CrossEncoder
+        if device == "cuda":
+            return CrossEncoder(self.name, device=device, model_kwargs={"dtype": torch.float16})
+        # Reload the original weights rather than upcasting rounded FP16 weights.
+        return CrossEncoder(self.name, device="cpu").float()
+
+    def _scores(self, pairs):
+        scores = np.asarray(self._model.predict(pairs, batch_size=8))
+        if scores.shape != (len(pairs),) or not np.isfinite(scores).all():
+            raise ValueError("Invalid reranker scores")
+        return scores
+
+    def predict(self, pairs):
+        import torch
+        with self._lock:
+            if self.device != "cpu":
+                try:
+                    if self._model is None and torch.cuda.is_available():
+                        self._model = self._load("cuda")
+                        self.device = "cuda"
+                    if self._model is not None:
+                        return self._scores(pairs)
+                except (RuntimeError, ValueError, OSError, AssertionError) as exc:
+                    logging.getLogger(__name__).warning(
+                        "GPU reranking failed (%s). Retrying all candidates on CPU FP32.",
+                        type(exc).__name__)
+                self._model = None
+                self.device = "cpu"
+            if self._model is None:
+                self._model = self._load("cpu")
+            return self._scores(pairs)
+
+
 @lru_cache(maxsize=2)
 def reranker(model_name: str):
-    from sentence_transformers import CrossEncoder
-    return CrossEncoder(model_name, device="cpu")
+    return Reranker(model_name)
 
 
 def index_key(document: dict, settings: dict) -> str:
