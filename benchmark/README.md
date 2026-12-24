@@ -15,9 +15,17 @@ py -3.12 -m venv .venv
 .venv/Scripts/python.exe -m pytest -q tests
 ~~~
 
-Setup creates `.env` from [the template](.env.example) if missing and restores all seven indexes from the included evidence archives. The checker and first search download model weights unless cached. The setup check can list missing keys before you fill them in.
+Setup creates `.env` from [the template](.env.example) if missing and restores all seven indexes from the included evidence archives. The advisory checker downloads its weights unless cached. Frozen runs do not need to load either BGE model. The initial check lists credentials for all writers. Use the assigned launcher below to check only your own keys.
 
-Open `.env` locally. Set `GEMINI_API_KEY` for query preparation and `BENCHMARK_JUDGE_KEY` for Nemotron on OpenRouter. Add `ANTHROPIC_API_KEY` for Claude or `OPENAI_API_KEY` for Luna. Leave unused keys blank. Keep `JUDGE_HOST=darkbloom` unchanged. Never share or commit this file.
+Open `.env` locally. Set only your writer key and `BENCHMARK_JUDGE_KEY` for Nemotron on OpenRouter. Only the Gemini writer needs `GEMINI_API_KEY`. Leave unused keys blank. Keep `JUDGE_HOST=darkbloom` unchanged. Never share or commit this file.
+
+## What is frozen
+
+The seven archives contain the lecture pages, images, descriptions and vectors. The [input lock](config/frozen_inputs.json) pins the questions, settings, prompts and [per-lecture files](data/frozen). Each file contains query rewrites, search results and checksums of the application inputs. Text and images come from the original archives. The benchmark never sends the reference points or gold page lists to a writer.
+
+Before a live stage the launcher reconstructs the requested lectures offline for all six combinations. It compares the writer inputs within each prompt and the evidence across A and B. A missing search or changed input stops the run. Summaries use the lecture content pages and quizzes use fixed topic groups. Replaying tutor searches preserves the normal evidence gate, including possible refusal. Search times in these files belong to preparation only.
+
+For maintainers only, the preparation module is `smartcampus.evaluation.freeze`. A new release requires a fresh runs folder, restored assets, BGE models and separate approval to use Gemini for query preparation. Only that module's explicit `--gemini-queries` option can request new rewrites and `--export` replaces snapshots. Teammates must use the committed release as supplied.
 
 ## Run your writer
 
@@ -28,7 +36,7 @@ $writer = "./Claude.ps1"
 & $writer -Lecture all
 ~~~
 
-**Paid pilot** — Check model access, host, prices and account spending controls first. The following commands send lecture content to providers. Run them one at a time in the same PowerShell window. The default lecture is Data Analysis. Each stage runs both prompts.
+**Stop after the offline check.** Compare the Git commit and frozen input ID with the group. Keep old journals separate. Only after team approval, check keys, host, prices and spending limits. The following paid commands send lecture content to providers. Run them one at a time in the same PowerShell window. The default lecture is Data Analysis. Each stage runs both prompts.
 
 ~~~powershell
 & $writer -Stage write -Live

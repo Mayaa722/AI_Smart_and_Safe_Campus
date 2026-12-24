@@ -10,7 +10,6 @@ ROOT = Path(__file__).resolve().parents[1]
 CONFIG_DIR = ROOT / "config"
 PROMPTS_DIR = ROOT / "prompts"
 DATA_DIR = ROOT / "data"
-RUNS_DIR = Path(os.environ.get("SMARTCAMPUS_RUNS", ROOT / "runs"))
 
 
 def load_env(path: Path = ROOT / ".env") -> None:
@@ -28,6 +27,7 @@ def load_env(path: Path = ROOT / ".env") -> None:
 
 
 load_env()
+RUNS_DIR = Path(os.environ.get("SMARTCAMPUS_RUNS", ROOT / "runs"))
 
 
 def _deep_merge(base: dict, override: dict) -> dict:

@@ -5,10 +5,10 @@ Use the **benchmarking** branch for the seven-lecture comparison. Each version h
 | Writer version | Launcher in `benchmark/` | Keys for writing |
 |---|---|---|
 | Gemini 3.5 Flash-Lite | `./Gemini.ps1` | `GEMINI_API_KEY` |
-| Claude Haiku | `./Claude.ps1` | `GEMINI_API_KEY` + `ANTHROPIC_API_KEY` |
-| OpenAI GPT-6 Luna | `./OpenAI.ps1` | `GEMINI_API_KEY` + `OPENAI_API_KEY` |
+| Claude Haiku 5.5 | `./Claude.ps1` | `ANTHROPIC_API_KEY` |
+| OpenAI GPT-6 Luna | `./OpenAI.ps1` | `OPENAI_API_KEY` |
 
-Gemini prepares queries for every writer. For scoring, each teammate uses their own OpenRouter key in `BENCHMARK_JUDGE_KEY`. No Groq key is needed.
+**Start here — [copy the teammate setup prompt](benchmark/TEAM_SETUP_PROMPT.md).** Each person runs one writer. The same saved Gemini rewrites and search results are used on every device. Use a separate OpenRouter key in `BENCHMARK_JUDGE_KEY` for scoring. No Groq key is needed.
 
 ## Get started
 
@@ -25,4 +25,4 @@ Already on `benchmarking`? From the repository root, run `git pull --ff-only ori
 2. Fill in only the keys for your writer and the judge. Leave shared settings unchanged.
 3. Follow the [pilot instructions](benchmark/README.md#run-your-writer) for your writer. Both prompts run automatically.
 
-**Latest update** — Full reranking uses GPU FP16 in batches of eight with automatic CPU FP32 fallback. Offline validation matched the previous slide sets on all 139 retrieval questions. Live writer and judge quality still requires the pilot.
+**Frozen benchmark** — Compare the commit and frozen input ID on all three devices before any live run. This comparison measures writers given fixed evidence. Measure live retrieval speed separately. The regular application still uses full reranking with GPU FP16 in batches of eight and CPU FP32 fallback. No writer answers or judge scores are bundled with the frozen inputs.

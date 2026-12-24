@@ -6,6 +6,10 @@ from pathlib import Path
 
 # Isolate all generated files before the package is imported.
 os.environ["SMARTCAMPUS_RUNS"] = tempfile.mkdtemp(prefix="smartcampus_test_")
+# Empty process values also prevent load_env from importing real billing credentials.
+for key in ("GEMINI_API_KEY", "ANTHROPIC_API_KEY", "OPENAI_API_KEY", "BENCHMARK_JUDGE_KEY",
+            "OPENROUTER_API_KEY", "GROQ_API_KEY"):
+    os.environ[key] = ""
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import pymupdf  # noqa: E402

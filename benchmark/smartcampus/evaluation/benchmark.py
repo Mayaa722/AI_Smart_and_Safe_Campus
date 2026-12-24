@@ -8,6 +8,7 @@ from .journal import Journal, StopRun
 from .plan import inventory, digest, load_testset, load_lecture_keypoints, WRITERS
 from .queue_v2 import drain
 from .staged import Experiment
+from .frozen import Replay, read_lock, verify
 from ..config import DATA_DIR, RUNS_DIR, benchmark_settings, profile
 from ..lecture import Lecture
 from ..llm import LLMClient
@@ -87,13 +88,16 @@ def run(args):
     if not rows:
         raise StopRun('Unknown lecture')
     selected=WRITERS if args.writer=='all' else [args.writer]
+    lock = read_lock(plan)
+    frozen = {}
+    for row in rows:
+        bundle = material(row)
+        frozen[row["lecture"]] = verify(row, lock, bundle, models)
+        print(row["lecture"], len(bundle[1]), "tutor cases, frozen writer inputs verified for all three writers and A/B")
+    print("Frozen input ID:", digest(lock))
     if not args.live:
-        for row in rows:
-            base,questions,points=material(row)
-            print(row['lecture'],len(questions),'tutor cases',len(points),'reference points',
-                  len(base.retriever.index.chunks),'chunks')
         print('Writers:', ', '.join(selected), '| Prompts: A and B | Judge:', J)
-        needed = {models[name].spec['key_env'] for name in [*selected,G,J]}
+        needed = {models[name].spec['key_env'] for name in [*selected,J]}
         print('Missing credentials:',sorted(k for k in needed if not os.getenv(k)))
         print('Offline check only. No provider requests.')
         return
@@ -101,18 +105,18 @@ def run(args):
         raise StopRun('Choose write or judge')
     from ..advisory import local_model
     advisory = local_model() if args.stage == "write" else None
-    required=set(selected)|{G} if args.stage=='write' else {J} if args.stage=='judge' else {S}
+    required=set(selected) if args.stage=='write' else {J} if args.stage=='judge' else {S}
     for model in required:
         key=models[model].spec['key_env']
         if not os.getenv(key):
             raise StopRun('Missing '+key)
-    manifest=dict(plan=plan,models={k:c.spec for k,c in models.items()},rates=RATES)
+    manifest=dict(plan=plan,models={k:c.spec for k,c in models.items()},rates=RATES,frozen_inputs=digest(lock))
     journal=Journal(ROOT/'benchmark.sqlite',manifest)
     journal.guard=guard
     def job(row,writer,version):
         def execute():
             base,questions,points=material(row)
-            ex=Experiment(journal,base,questions,points,frozen=True)
+            ex=Experiment(journal,base,questions,points,frozen=True,replay=Replay(frozen[row["lecture"]]))
             print(args.stage,row['lecture'],writer,version,flush=True)
             if args.stage=='write':
                 ex.generate(models[writer],version,models[G],RATES.get(writer),advisory=advisory)

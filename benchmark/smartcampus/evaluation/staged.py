@@ -22,7 +22,7 @@ class SharedSearch:
 
 
 class Experiment:
-    def __init__(self, journal, base, questions, points, n=8, *, frozen=False):
+    def __init__(self, journal, base, questions, points, n=8, *, frozen=False, replay=None):
         from ..describe import needs_description
         from ..checks import description_findings
         if frozen:
@@ -44,13 +44,15 @@ class Experiment:
         self.sig = digest([base.document, images, base.settings, questions, points, n])
         if journal.once("freeze/" + base.doc_id, lambda: self.sig) != self.sig:
             raise StopRun("Evidence changed")
-        self.search = SharedSearch(journal, base, self.sig)
+        self.replay = replay
+        self.search = replay if replay is not None else SharedSearch(journal, base, self.sig)
 
     def generate(self, writer, version, query, prices=None, *, advisory=None):
         arm = writer.spec["model"]
         if (arm, version) not in ARMS or not writer.vision:
             raise StopRun("Expected one of the six vision-capable arms")
-        for name, spec in ((arm, writer.spec), ("query", query.spec)):
+        query_spec = {"frozen": digest(self.replay.data)} if self.replay is not None else query.spec
+        for name, spec in ((arm, writer.spec), ("query/" + self.base.doc_id, query_spec)):
             if self.journal.once("client/" + name, lambda: digest(spec)) != digest(spec):
                 raise StopRun("Model configuration changed")
         prefix = f"{self.base.doc_id}/{arm}/{version}/"
@@ -59,7 +61,8 @@ class Experiment:
 
             def produce():
                 llms = dict(generator=self.journal.client(writer, key, prices),
-                            query=self.journal.client(query, self.sig + "/rewrite/" + q["id"]))
+                            query=self.replay if self.replay is not None else
+                            self.journal.client(query, self.sig + "/rewrite/" + q["id"]))
                 lecture = Lecture(self.base.document, self.base.settings, llms)
                 lecture._retriever = self.search
                 if q["id"] == "@summary":
