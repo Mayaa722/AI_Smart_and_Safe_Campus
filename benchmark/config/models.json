@@ -31,6 +31,7 @@
   "claude-haiku-5-5": {
     "provider": "anthropic",
     "model": "claude-haiku-5-5",
+    "extra_body": {"output_config": {"effort": "low"}},
     "key_env": "ANTHROPIC_API_KEY",
     "vision": true,
     "schema_mode": "json_schema",

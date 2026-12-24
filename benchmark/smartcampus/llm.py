@@ -347,8 +347,11 @@ class LLMClient:
         content.append({"type":"text","text":user})
         payload = dict(model=self.spec["model"], system=system, max_tokens=max_out,
                        messages=[dict(role="user", content=content)])
+        output_config = dict(self.spec.get("extra_body", {}).get("output_config", {}))
         if schema:
-            payload["output_config"] = {"format": {"type": "json_schema", "schema": schema}}
+            output_config["format"] = {"type": "json_schema", "schema": schema}
+        if output_config:
+            payload["output_config"] = output_config
         response = requests.post("https://api.anthropic.com/v1/messages",
                                  headers={"x-api-key": api_key, "anthropic-version": "2023-06-01"},
                                  json=payload, timeout=(UPLOAD_SECONDS, self.timeout))

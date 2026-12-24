@@ -141,6 +141,7 @@ def test_anthropic(monkeypatch,tmp_path):
     def post(url,**kwargs):
         data=kwargs["json"]
         assert "temperature" not in data and data["output_config"]["format"]["type"]=="json_schema"
+        assert data["output_config"]["effort"] == "low"
         return SimpleNamespace(status_code=200,headers={},json=lambda:dict(stop_reason="end_turn",
                                               content=[dict(type="text",text="{}")]))
     monkeypatch.setenv("ANTHROPIC_API_KEY","fixture")
