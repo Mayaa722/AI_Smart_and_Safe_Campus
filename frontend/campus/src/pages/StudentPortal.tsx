@@ -20,6 +20,7 @@ import { Lectures } from '../student/Lectures';
 import { Notes } from '../student/parts';
 import { LearningProgress, WellbeingProgress } from '../student/Progress';
 import { Quizzes } from '../student/Quizzes';
+import { SavedChats } from '../student/SavedChats';
 import { useStudy } from '../student/study';
 import { Tutor } from '../student/Tutor';
 import type { CampusAlert, CheckIn, ConsentState, User } from '../types';
@@ -173,6 +174,24 @@ export function StudentPortal({ user, onSignedOut }: Props) {
     } catch (err: any) {
       setErrorMsg(err.message);
     }
+  };
+
+  const openBloom = async (chatId: string) => {
+    const chat = await apiFetch<any>(`/wellbeing/student/chats/${chatId}`);
+    setBloomChatId(chatId);
+    setBloomMessages(
+      chat.messages.map((m: any) => ({
+        ...m,
+        // Bloom's own answers are formatted text, like right after sending
+        kind: m.sender === 'BLOOM' && m.kind === 'MESSAGE' ? 'REPLY' : m.kind,
+      })),
+    );
+  };
+
+  const bloomDeleted = (chatId?: string) => {
+    if (chatId && chatId !== bloomChatId) return;
+    setBloomChatId('');
+    setBloomMessages([]);
   };
 
   const startBloom = async () => {
@@ -528,6 +547,15 @@ export function StudentPortal({ user, onSignedOut }: Props) {
                     <Send size={15} />
                   </button>
                 </form>
+
+                <SavedChats
+                  saving={consent.chat}
+                  openId={bloomChatId}
+                  changed={bloomMessages.length}
+                  busy={bloomBusy}
+                  onOpen={openBloom}
+                  onDeleted={bloomDeleted}
+                />
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>

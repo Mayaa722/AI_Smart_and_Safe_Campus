@@ -52,7 +52,8 @@ export function TherapistPortal({ user, onSignedOut }: Props) {
   useEffect(() => {
     loadAlerts();
     const disconnect = connectCampusSocket((msg) => {
-      if (msg.type === 'WELLBEING_ALERT') {
+      // READY comes after every (re)connection: catch up on what was missed
+      if (msg.type === 'READY' || msg.type === 'WELLBEING_ALERT') {
         loadAlerts();
       } else if (msg.type === 'SESSION_EXPIRED') {
         onSignedOut();

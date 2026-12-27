@@ -78,8 +78,8 @@ export interface CheckIn {
 export interface BloomChatSummary {
   conversation_id: string;
   started_at: string;
-  ended_at?: string | null;
-  saved?: boolean;
+  ended_at: string | null;
+  messages: number;
 }
 
 export interface TherapistAlert {
