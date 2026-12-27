@@ -91,10 +91,10 @@ export function GlimSchedule({ items, onRead, onRemove, onClose }: Props) {
         result.items.length
           ? `${
               !sent
-                ? 'Please check what Dafi understood.'
+                ? 'Please check what Foxy understood.'
                 : asText(sent) === asText(result.items)
                   ? 'Updated. Please confirm.'
-                  : 'Updated, but Dafi read some items differently. Please check them.'
+                  : 'Updated, but Foxy read some items differently. Please check them.'
             }${left}`
           : `No classes or deadlines were found.${left} Add them below, or paste the text again.`,
       );
@@ -155,7 +155,7 @@ export function GlimSchedule({ items, onRead, onRemove, onClose }: Props) {
           <X size={18} />
         </button>
       </div>
-      <p className="glim-small">Dafi uses this in the current chat only. It is never saved.</p>
+      <p className="glim-small">Foxy uses this in the current chat only. It is never saved.</p>
 
       {step === 'text' ? (
         <>

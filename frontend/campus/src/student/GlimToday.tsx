@@ -17,7 +17,7 @@ const STRESS = ['Calm', 'Okay', 'Tense', 'Heavy', 'Too much'];
 
 /** "server" is the activity's title on the server. Its length in minutes comes from there. */
 const ACTIVITIES: { key: ActivityKey; title: string; server: string; minutes: number; icon: typeof Eye }[] = [
-  { key: 'breathing', title: 'Breathe with Dafi', server: 'Slow breathing', minutes: 3, icon: Wind },
+  { key: 'breathing', title: 'Breathe with Foxy', server: 'Slow breathing', minutes: 3, icon: Wind },
   { key: 'senses', title: 'Five senses', server: 'Five senses', minutes: 5, icon: Eye },
   { key: 'walk', title: 'Short walk', server: 'Short walk', minutes: 10, icon: Footprints },
 ];
@@ -160,7 +160,7 @@ export function GlimToday({ active, open, setOpen, mood, setMood, onActivity, on
       </section>
 
       <section>
-        <h2>Calm down with Dafi</h2>
+        <h2>Calm down with Foxy</h2>
         <div className="glim-activities">
           {ACTIVITIES.map(({ key, title, server, minutes: usual, icon: Icon }) => (
             <button key={key} type="button" className="glim-activity" onClick={() => onActivity(key)}>
@@ -218,7 +218,7 @@ export function GlimActivity({ activity, help, onDone }: ActivityProps) {
           <p>
             {help
               ? 'Breathe in for 4 seconds, and out for 6 seconds.'
-              : "Breathe in for 4 seconds as Dafi grows, and out for 6 seconds as Dafi shrinks."}{' '}
+              : "Breathe in for 4 seconds as Foxy grows, and out for 6 seconds as Foxy shrinks."}{' '}
             Keep going for about 3 minutes. Stop if you feel dizzy or uncomfortable.
           </p>
         </>

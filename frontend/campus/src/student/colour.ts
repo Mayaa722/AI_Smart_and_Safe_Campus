@@ -1,4 +1,4 @@
-/** What a student chose in Dafi's settings: the colour, and how much the mood calendar shows. Kept in this browser only. */
+/** What a student chose in Foxy's settings: the colour, and how much the mood calendar shows. Kept in this browser only. */
 import { useSyncExternalStore } from 'react';
 import { getSavedUser } from '../api';
 

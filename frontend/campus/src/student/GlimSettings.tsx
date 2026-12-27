@@ -22,7 +22,7 @@ export function GlimSettings({ onClose }: { onClose: () => void }) {
       }}
     >
       <h2 id="glim-settings-title">Settings</h2>
-      <p>My colour. The page and Dafi&apos;s scarf change together.</p>
+      <p>My colour. The page and Foxy change together.</p>
       <div className="glim-swatches">
         {COLOURS.map((c) => (
           <button type="button" key={c.id} className="glim-button" aria-pressed={c.id === colour.id} onClick={() => setColour(c.id)}>

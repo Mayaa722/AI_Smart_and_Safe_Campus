@@ -33,7 +33,7 @@ import wordmark from './nexora-wellbeing.svg';
 import './glim.css';
 
 const API = '/wellbeing/student';
-const GREETED = 'glim_greeted'; // sessionStorage: the user Dafi already said hi to
+const GREETED = 'glim_greeted'; // sessionStorage: the user Foxy already said hi to
 const LISTED = 15; // how many recent chats are listed
 
 /** On a narrow screen the Today panel lies over the chat. */
@@ -74,7 +74,7 @@ interface HelpOption {
 const currentUser = () => getSavedUser()?.user_id ?? 'student';
 
 /** The server's own notices still use old names. */
-const renamed = (text: string) => text.replace(/\b(Bloom|Dafi)\b/g, 'Dafi');
+const renamed = (text: string) => text.replace(/\b(Bloom|Dafi)\b/g, 'Foxy');
 
 /** The student's local time with its offset, as the schedule tools expect: 2026-12-20T17:05:00+02:00 */
 function localNow(): string {
@@ -107,7 +107,7 @@ interface Props {
   onLeave: () => void;
   /** True when the chat is a window over another page of the portal. */
   panel?: boolean;
-  /** Tells the portal how Dafi looks now. */
+  /** Tells the portal how Foxy looks now. */
   onPose: (pose: GlimPose) => void;
 }
 
@@ -169,7 +169,7 @@ export function GlimPage({ active, full, setFull, onCheckInsChanged, onOpenConse
     icon.href = butterfly;
     const before = document.title;
     document.head.append(icon);
-    document.title = 'Nexora Well-being';
+    document.title = 'Nexora';
     return () => {
       icon.remove();
       document.title = before;
@@ -432,7 +432,7 @@ export function GlimPage({ active, full, setFull, onCheckInsChanged, onOpenConse
       <aside
         id="glim-chats"
         className={chatsOpen ? 'glim-chats open' : 'glim-chats'}
-        aria-label="Dafi chats"
+        aria-label="Foxy chats"
         onKeyDown={(e) => {
           if (e.key === 'Escape' && chatsOpen) closeChats();
         }}
@@ -580,9 +580,8 @@ export function GlimPage({ active, full, setFull, onCheckInsChanged, onOpenConse
           <span className="glim-brand">
             <img className="glim-wordmark" src={wordmark} alt="Nexora" />
             <img className="glim-butterfly" src={butterfly} alt="Nexora" />
-            <span>Well-being</span>
           </span>
-          <h1 dir="auto">{recent.find((c) => c.id === chatId)?.title ?? (messages.length ? 'Your chat' : 'Dafi')}</h1>
+          <h1 dir="auto">{recent.find((c) => c.id === chatId)?.title ?? (messages.length ? 'Your chat' : 'Foxy')}</h1>
           {panel && (
             <button type="button" className="glim-button glim-quiet glim-icon-button" aria-label="Close" onClick={onLeave}>
               <X size={20} aria-hidden="true" />
@@ -591,7 +590,7 @@ export function GlimPage({ active, full, setFull, onCheckInsChanged, onOpenConse
         </header>
 
         <div className="glim-body">
-          <section className={empty ? 'glim-main empty' : 'glim-main'} aria-label="Chat with Dafi">
+          <section className={empty ? 'glim-main empty' : 'glim-main'} aria-label="Chat with Foxy">
           <div className="glim-stage">
             <div className="glim-scroll" ref={box}>
               {opening ? (
@@ -604,7 +603,7 @@ export function GlimPage({ active, full, setFull, onCheckInsChanged, onOpenConse
                     <GlimCharacter size={240} named />
                   </div>
                   <h2>{pose === 'sad' ? 'I’m sorry today feels sad.' : 'How are you feeling today?'}</h2>
-                  <p>You can leave everything else outside. I&apos;m Dafi, and I&apos;m here to listen.</p>
+                  <p>You can leave everything else outside. I&apos;m Foxy, and I&apos;m here to listen.</p>
                 </div>
               ) : (
                 <div className="glim-messages" role="log" aria-live="polite">
@@ -615,7 +614,7 @@ export function GlimPage({ active, full, setFull, onCheckInsChanged, onOpenConse
                     <div className="glim-line">
                       <GlimCharacter size={60} face />
                       <div className="glim-bubble glim-waiting" role="status">
-                        <span className="glim-hidden">Dafi is reading and answering…</span>
+                        <span className="glim-hidden">Foxy is reading and answering…</span>
                         <i />
                         <i />
                         <i />
@@ -649,7 +648,7 @@ export function GlimPage({ active, full, setFull, onCheckInsChanged, onOpenConse
                 rows={1}
                 dir="auto"
                 maxLength={4000}
-                aria-label="Message to Dafi"
+                aria-label="Message to Foxy"
                 placeholder="Share what's on your mind…"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
@@ -708,7 +707,7 @@ export function GlimPage({ active, full, setFull, onCheckInsChanged, onOpenConse
             )}
             <div className="glim-foot">
               <span>
-                Dafi is AI support, not a therapist. In danger? Call{' '}
+                Foxy is AI support, not a therapist. In danger? Call{' '}
                 <strong className="glim-number">
                   {help ? `${help.number}${help.note ? ` (${help.note})` : ''}` : 'your local emergency number'}
                 </strong>
@@ -810,7 +809,7 @@ function Bubble({ message: { sender, kind, text }, help }: { message: GlimMessag
     <div className="glim-line">
       <GlimCharacter size={60} face />
       <div className="glim-bubble reply">
-        <strong className="glim-name">Dafi</strong>
+        <strong className="glim-name">Foxy</strong>
         {kind === 'MESSAGE' ? <Notes text={text} /> : <div className="glim-fixed">{text}</div>}
         {kind !== 'NO_REPLY' && (
           <button type="button" className="glim-copy" onClick={copy}>

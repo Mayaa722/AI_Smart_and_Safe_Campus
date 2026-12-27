@@ -283,10 +283,10 @@
 .glim-helper-button { display: block; padding: 0; border: 0; border-radius: 16px; background: none; }
 .glim-helper-button:hover { transform: translateY(-3px); }
 .glim-helper-button:active { transform: scale(0.96); }
-.glim-say { display: flex; align-items: flex-start; max-width: min(260px, 100%); padding: 4px 4px 4px 16px; gap: 4px; border: 1px solid var(--glim-edge); border-radius: 16px 16px 4px 16px; background: var(--glim-paper); color: var(--glim-ink); box-shadow: var(--glim-shadow); animation: glim-pop 0.4s ease-out both; }
-.glim-say-text { min-height: 44px; padding: 8px 0; border: 0; background: none; color: inherit; font-size: 15px; font-weight: 600; line-height: 1.4; text-align: left; }
+.glim-say { display: flex; align-items: center; max-width: min(240px, 100%); margin: 0 5px 5px 0; padding: 0 4px 0 12px; border-radius: 14px; background: var(--glim-side); color: var(--glim-ink); box-shadow: 5px 5px 0 var(--say-layer, var(--glim-block)); animation: glim-pop 0.4s ease-out both; }
+.glim-say-text { min-height: 36px; padding: 6px 0; border: 0; background: none; color: inherit; font-size: 14px; font-weight: 600; line-height: 1.35; text-align: left; }
 .glim-say-text:hover { text-decoration: underline; }
-.glim-say-close { display: flex; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: none; color: var(--glim-soft); }
+.glim-say-close { display: flex; flex: none; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--glim-soft); }
 .glim-say-close:hover { background: var(--glim-tint); }
 .student-shell:has(.glim-helper) .content-wrap { padding-bottom: 128px; }
 
@@ -306,7 +306,7 @@
 }
 @media (prefers-reduced-motion: reduce) { .glim-say { animation: none; } }
 
-/* Dafi's look */
+/* Foxy's look */
 .glim-welcome > .glim-float::before { position: absolute; right: -72px; bottom: 0; left: -72px; z-index: -1; height: 80%; border-radius: 999px 999px 0 0; background: var(--glim-block); content: ''; }
 .glim-welcome > .glim-float { isolation: isolate; }
 .glim-field { border: 2px solid var(--glim-ink); }
@@ -434,3 +434,9 @@
   .glim-brand .glim-wordmark, .glim-brand span { display: none; }
   .glim-brand .glim-butterfly { display: block; }
 }
+
+/* The suggestions stay in the background: faded and see-through until the student reaches for one */
+.glim-starter, .glim-starter:active { border-color: color-mix(in srgb, var(--glim-act) 14%, transparent); background: color-mix(in srgb, var(--glim-act) 6%, transparent); color: var(--glim-soft); }
+.glim-starter strong { font-weight: 600; }
+.glim-starter svg { opacity: 0.55; }
+.glim-starter:hover, .glim-starter:focus-visible { border-color: color-mix(in srgb, var(--glim-act) 45%, transparent); background: color-mix(in srgb, var(--glim-act) 12%, transparent); color: var(--glim-ink); }

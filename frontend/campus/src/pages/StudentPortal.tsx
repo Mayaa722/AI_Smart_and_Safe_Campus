@@ -36,7 +36,7 @@ type Tab = 'dashboard' | 'my-courses' | 'courses' | 'tutor' | 'quizzes' | 'wellb
 const CONSENT_ITEMS: { key: keyof Omit<ConsentState, 'updated_at'>; title: string; desc: string; grad2?: boolean }[] = [
   {
     key: 'chat',
-    title: 'Save Dafi Chat History (Encrypted)',
+    title: 'Save Foxy Chat History (Encrypted)',
     desc: 'Off: chats stay in memory only and disappear after 30 minutes of inactivity.',
   },
   {
@@ -53,7 +53,7 @@ const CONSENT_ITEMS: { key: keyof Omit<ConsentState, 'updated_at'>; title: strin
   {
     key: 'trends',
     title: 'Long-Term Mood & Stress Trends',
-    desc: 'On: your dashboard and Dafi show your own check-ins over time. Only you can see them. Automatic trend analysis comes in GRAD II.',
+    desc: 'On: your dashboard and Foxy show your own check-ins over time. Only you can see them. Automatic trend analysis comes in GRAD II.',
   },
   {
     key: 'academic',
@@ -185,7 +185,7 @@ export function StudentPortal({ user, onSignedOut }: Props) {
             { id: 'courses', label: 'Lectures & Notes', icon: <BookOpen size={17} /> },
             { id: 'tutor', label: 'AI Tutor', icon: <Bot size={17} /> },
             { id: 'quizzes', label: 'Practice Quizzes', icon: <HelpCircle size={17} /> },
-            { id: 'wellbeing', label: 'Dafi Well-being', icon: <HeartHandshake size={17} /> },
+            { id: 'wellbeing', label: 'Foxy Well-being', icon: <HeartHandshake size={17} /> },
             { id: 'consent', label: 'Privacy & Consent', icon: <Sliders size={17} /> },
           ].map((item) => (
             <button
@@ -290,7 +290,7 @@ export function StudentPortal({ user, onSignedOut }: Props) {
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}>
                     <HeartHandshake size={18} color="#0f766e" />
                     <h3 style={{ fontSize: 15.5, fontWeight: 700, color: '#0f766e' }}>
-                      Dafi Well-being
+                      Foxy Well-being
                     </h3>
                   </div>
                   <p style={{ fontSize: 13.5, color: '#475569', marginBottom: 16 }}>
@@ -299,7 +299,7 @@ export function StudentPortal({ user, onSignedOut }: Props) {
                   </p>
                   <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                     <button className="btn btn-teal btn-sm" onClick={() => setTab('wellbeing')}>
-                      Talk to Dafi
+                      Talk to Foxy
                     </button>
                     <button className="btn btn-outline btn-sm" onClick={() => setTab('consent')}>
                       <Shield size={14} /> Manage Consent

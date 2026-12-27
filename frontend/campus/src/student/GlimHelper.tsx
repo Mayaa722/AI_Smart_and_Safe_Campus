@@ -1,5 +1,5 @@
 import { X } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { GlimCharacter, GlimMood, type GlimPose } from './GlimCharacter';
 import { useColour } from './colour';
 import './glim.css';
@@ -8,7 +8,7 @@ const QUIET = 'glim_quiet'; // sessionStorage: the student closed a phrase, so n
 
 /** One short, kind line for each page. No pressure, and nothing about marks. */
 const PHRASES: Record<string, string> = {
-  dashboard: "Hi, I'm here if you want to talk.",
+  dashboard: 'Want to talk?',
   'my-courses': 'One course at a time is enough.',
   courses: 'Too much to study? We can manage it together.',
   tutor: 'Feeling stuck is part of learning.',
@@ -45,7 +45,7 @@ export function GlimHelper({ page, pose, onOpen }: Props) {
 
   return (
     <GlimMood.Provider value={pose}>
-      <div className="glim-helper" data-colour={colour.id}>
+      <div className="glim-helper" data-colour={colour.id} style={{ '--say-layer': colour.scarf } as CSSProperties}>
         {phrase && (
           <div className="glim-say" role="status">
             <button type="button" className="glim-say-text" onClick={onOpen}>
@@ -61,11 +61,11 @@ export function GlimHelper({ page, pose, onOpen }: Props) {
                 setPhrase('');
               }}
             >
-              <X size={16} aria-hidden="true" />
+              <X size={14} aria-hidden="true" />
             </button>
           </div>
         )}
-        <button type="button" className="glim-helper-button" aria-label="Talk to Dafi" title="Talk to Dafi" onClick={onOpen}>
+        <button type="button" className="glim-helper-button" aria-label="Talk to Foxy" title="Talk to Foxy" onClick={onOpen}>
           <GlimCharacter size={96} />
         </button>
       </div>
