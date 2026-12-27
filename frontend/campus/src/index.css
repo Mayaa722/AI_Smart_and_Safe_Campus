@@ -14,12 +14,13 @@
   --teal: #0f766e;
   --teal-accent: #0d9488;
   --teal-soft: #f0fdfa;
+  --teal-pale: #e6f2f0;
   --violet: #7c3aed;
   --violet-soft: #f3eeff;
   --danger: #dc434a;
   --danger-soft: #fff0f1;
-  --warning: #b77916;
-  --warning-soft: #fff7e8;
+  --warning: #92400e;
+  --warning-soft: #fff7e6;
   --success: #06734f;
   --success-soft: #ecfdf5;
   --clinical-bg: #f6f7fb;
@@ -40,7 +41,7 @@
 }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   background: var(--bg);
   color: var(--text);
   line-height: 1.5;
@@ -49,6 +50,10 @@ body {
 
 .mono {
   font-family: 'IBM Plex Mono', monospace;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
 }
 
 button {
@@ -229,10 +234,9 @@ input, select, textarea {
   padding: 4px 10px;
 }
 
-.sidebar-brand h2 {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--primary-dark);
+.sidebar-brand .nx-logo {
+  height: 30px;
+  margin-bottom: 6px;
 }
 
 .sidebar-brand p {
@@ -271,6 +275,12 @@ input, select, textarea {
   background: var(--primary-soft);
   color: var(--primary-dark);
   font-weight: 600;
+}
+
+/* Education: the selected menu item is teal, like the pencil */
+[data-module="education"] .nav-item.active {
+  background: var(--teal-pale);
+  color: var(--teal);
 }
 
 .main-area {

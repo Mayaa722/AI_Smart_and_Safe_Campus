@@ -12,13 +12,13 @@ import {
   Maximize2,
   Minimize2,
   RefreshCw,
-  ShieldAlert,
   Trash2,
   Upload,
   X,
   XCircle,
 } from 'lucide-react';
 import { apiFetch, connectSafetySocket, getToken, logoutSafety } from '../api';
+import { NexoraLogo } from '../components/NexoraLogo';
 import { ComingSoonBadge } from '../components/ComingSoonBadge';
 import { LiveCameraPanel } from '../components/LiveCameraPanel';
 import { VideoStage } from '../components/VideoStage';
@@ -302,7 +302,7 @@ export function SecurityPortal({ user, onSignedOut }: Props) {
   const incidentVideo = uploads.find((u) => u.upload_id === detail?.upload_id && u.video_available !== false);
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--ops-bg)', color: 'var(--ops-text)', display: 'flex', flexDirection: 'column' }}>
+    <div data-module="security" data-theme="dark" style={{ minHeight: '100vh', background: 'var(--ops-bg)', color: 'var(--ops-text)', display: 'flex', flexDirection: 'column' }}>
       {/* Top Ops Bar */}
       <header
         style={{
@@ -316,20 +316,7 @@ export function SecurityPortal({ user, onSignedOut }: Props) {
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-          <div
-            style={{
-              width: 34,
-              height: 34,
-              borderRadius: 8,
-              background: 'rgba(239,84,93,0.18)',
-              color: '#ef545d',
-              display: 'grid',
-              placeItems: 'center',
-              fontWeight: 700,
-            }}
-          >
-            <ShieldAlert size={18} />
-          </div>
+          <NexoraLogo height={30} />
           <div>
             <div style={{ fontSize: 15, fontWeight: 700 }}>Security Operations Center</div>
             <div className="mono" style={{ fontSize: 11.5, color: 'var(--ops-muted)' }}>

@@ -1,6 +1,7 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import { Bell, CalendarPlus, CheckCircle2, CircleSlash, ClipboardList, Lock, LogOut, RefreshCw, ShieldAlert } from 'lucide-react';
 import { apiFetch, connectCampusSocket, logoutCampus } from '../api';
+import { NexoraLogo } from '../components/NexoraLogo';
 import { ComingSoonBadge } from '../components/ComingSoonBadge';
 import type { TherapistAlert, User } from '../types';
 
@@ -102,7 +103,7 @@ export function TherapistPortal({ user, onSignedOut }: Props) {
   };
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--clinical-bg)', color: 'var(--clinical-ink)', display: 'flex', flexDirection: 'column' }}>
+    <div data-module="wellbeing" style={{ minHeight: '100vh', background: 'var(--clinical-bg)', color: 'var(--clinical-ink)', display: 'flex', flexDirection: 'column' }}>
       {/* Top Clinical Bar — matches Figma 16:3723 */}
       <header
         style={{
@@ -116,20 +117,7 @@ export function TherapistPortal({ user, onSignedOut }: Props) {
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-          <div
-            style={{
-              width: 34,
-              height: 34,
-              borderRadius: 9,
-              background: 'var(--violet-soft)',
-              color: 'var(--violet)',
-              display: 'grid',
-              placeItems: 'center',
-              fontWeight: 700,
-            }}
-          >
-            NU
-          </div>
+          <NexoraLogo height={30} />
           <div>
             <div style={{ fontSize: 15, fontWeight: 700 }}>Therapist Clinical Workspace</div>
             <div style={{ fontSize: 12, color: 'var(--clinical-muted)' }}>

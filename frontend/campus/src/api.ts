@@ -62,7 +62,7 @@ export async function apiFetch<T = any>(
           ? data.detail
           : (data.detail[0]?.msg ?? 'Please check what you entered.')
         : `Request failed (${res.status})`;
-    throw new Error(detail);
+    throw Object.assign(new Error(detail), { status: res.status });
   }
   return data as T;
 }

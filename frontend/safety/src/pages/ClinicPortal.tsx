@@ -1,6 +1,7 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
-import { Activity, CheckCircle2, HeartPulse, LogOut, MapPin, RefreshCw } from 'lucide-react';
+import { Activity, CheckCircle2, LogOut, MapPin, RefreshCw } from 'lucide-react';
 import { apiFetch, connectSafetySocket, logoutSafety } from '../api';
+import { NexoraLogo } from '../components/NexoraLogo';
 import { ComingSoonBadge } from '../components/ComingSoonBadge';
 import type { MedicalRequestItem, User } from '../types';
 
@@ -53,7 +54,7 @@ export function ClinicPortal({ user, onSignedOut }: Props) {
           clinical_outcome: clinicalOutcome || null,
         }),
       });
-      setOutcome('');
+      if (status === 'HANDLED') setOutcome(''); // notes typed earlier are kept
       setStatusMsg(`Request updated to ${status}.`);
       await loadRequests();
     } catch (err: any) {
@@ -73,7 +74,7 @@ export function ClinicPortal({ user, onSignedOut }: Props) {
   };
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--clinic-bg)', color: 'var(--clinic-text)', display: 'flex', flexDirection: 'column' }}>
+    <div data-module="security" style={{ minHeight: '100vh', background: 'var(--clinic-bg)', color: 'var(--clinic-text)', display: 'flex', flexDirection: 'column' }}>
       {/* Top Clinic Navigation — matches Figma 16:6501 */}
       <header
         style={{
@@ -87,19 +88,7 @@ export function ClinicPortal({ user, onSignedOut }: Props) {
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <div
-            style={{
-              width: 34,
-              height: 34,
-              borderRadius: 9,
-              background: '#ecfdf5',
-              color: '#06734f',
-              display: 'grid',
-              placeItems: 'center',
-            }}
-          >
-            <HeartPulse size={18} />
-          </div>
+          <NexoraLogo height={30} />
           <div>
             <div style={{ fontSize: 15, fontWeight: 700 }}>Campus Clinic — Medical Response</div>
             <div style={{ fontSize: 12, color: 'var(--clinic-muted)' }}>

@@ -14,7 +14,7 @@ from app.core.models import AuditLog, Role, Student
 from app.core.service import now
 from app.database import Base, engine
 from app.education.lectures import file_path
-from app.education.models import Grade, Submission
+from app.education.models import Grade, SubmissionFile
 from tests.conftest import PASSWORD
 from tests.education_fakes import pdf_bytes
 from tests.test_education import PROF, STUD, Caller, campus, fake_ai, published, ready, search  # noqa: F401
@@ -37,6 +37,11 @@ def sheet(rows, name="list.csv"):
 
 def send(caller, path, file, code=200):
     return caller.post(path, code=code, files={"file": file})
+
+
+def hand(caller, path, *files, code=200):
+    """Hands in one or more files as a student."""
+    return caller.post(path, code=code, files=[("files", f) for f in files])
 
 
 def new_item(campus, **values):  # noqa: F811
@@ -182,7 +187,8 @@ def test_grades_are_hidden_until_published_and_private(campus, db):  # noqa: F81
     mine = page(campus)
     assert mine["items"][0]["grade"] == {"score": 17.5, "feedback": "Well done"}
     assert page(campus, campus.other_student)["items"][0]["grade"]["score"] == 3
-    assert campus.other_student.user.email not in json.dumps(mine) and "Other" in mine["classmates"]
+    # a student never gets a list of classmates
+    assert campus.other_student.user.email not in json.dumps(mine) and "Other" not in json.dumps(mine)
     campus.professor.post(f"{PROF}/items/{item}/unpublish")
     assert page(campus)["items"][0]["grade"] is None
 
@@ -231,29 +237,32 @@ def test_handing_in_work(campus, db):  # noqa: F811
     due = (now() + timedelta(days=2)).isoformat()
     task = new_item(campus, kind="ASSIGNMENT", title="Report", due_at=due, instructions="Two pages")
     path = f"{STUD}/items/{task}/submission"
-    first = send(campus.student, path, ("a.pdf", pdf_bytes()))
-    old = file_path(db.scalar(select(Submission)))
+    first = hand(campus.student, path, ("a.pdf", pdf_bytes()))
+    old = file_path(db.scalar(select(SubmissionFile)))
     db.rollback()
-    second = send(campus.student, path, ("b.pdf", pdf_bytes()))
+    second = hand(campus.student, path, ("b.pdf", pdf_bytes()), ("notes.zip", b"PK\x03\x04rest"))
     assert first["submission_id"] == second["submission_id"] and not second["late"] and not old.exists()
-    send(campus.student, path, ("c.exe", b"MZ"), 422)
-    send(campus.other_student, path, ("a.pdf", pdf_bytes()), 404)
+    assert [f["file_name"] for f in second["files"]] == ["b.pdf", "notes.zip"]
+    hand(campus.student, path, ("c.exe", b"MZ"), code=422)
+    hand(campus.other_student, path, ("a.pdf", pdf_bytes()), code=404)
     [p] = book(campus)["participants"]
-    assert p["submissions"][task]["file_name"] == "b.pdf"
-    file = second["submission_id"]
-    answer = campus.professor.client.get(f"{PROF}/submissions/{file}", headers=campus.professor.headers)
+    assert [f["file_name"] for f in p["submissions"][task]["files"]] == ["b.pdf", "notes.zip"]
+    file = second["files"][0]["file_id"]
+    answer = campus.professor.client.get(f"{PROF}/submission-files/{file}", headers=campus.professor.headers)
     assert answer.content.startswith(b"%PDF-")
-    campus.other_professor.get(f"{PROF}/submissions/{file}", 404)
-    campus.other_student.get(f"{STUD}/submissions/{file}", 404)
+    campus.other_professor.get(f"{PROF}/submission-files/{file}", 404)
+    campus.other_student.get(f"{STUD}/submission-files/{file}", 404)
     call(campus.professor, "PUT", f"{PROF}/items/{task}/grades", {"grades": [{"participant_id": p["participant_id"], "score": 15}]}, 204)
     campus.professor.post(f"{PROF}/items/{task}/publish")
-    send(campus.student, path, ("late.pdf", pdf_bytes()), 409)
+    hand(campus.student, path, ("late.pdf", pdf_bytes()), code=409)
 
 
 def test_late_work_is_marked_and_exams_take_no_files(campus):  # noqa: F811
     task = new_item(campus, kind="ASSIGNMENT", title="Old", due_at=(now() - timedelta(hours=1)).isoformat())
-    assert send(campus.student, f"{STUD}/items/{task}/submission", ("a.pdf", pdf_bytes()))["late"] is True
-    send(campus.student, f"{STUD}/items/{new_item(campus)}/submission", ("a.pdf", pdf_bytes()), 404)
+    assert hand(campus.student, f"{STUD}/items/{task}/submission", ("a.pdf", pdf_bytes()))["late"] is True
+    # handed in after the due date: it cannot change any more
+    hand(campus.student, f"{STUD}/items/{task}/submission", ("b.pdf", pdf_bytes()), code=409)
+    hand(campus.student, f"{STUD}/items/{new_item(campus)}/submission", ("a.pdf", pdf_bytes()), code=409)
 
 
 def test_deadlines_show_only_what_comes_next(campus):  # noqa: F811
@@ -290,7 +299,7 @@ def test_outsiders_and_students_cannot_reach_course_management(campus):  # noqa:
 
 def test_the_audit_log_names_no_student(campus, db):  # noqa: F811
     task = new_item(campus, kind="ASSIGNMENT")
-    send(campus.student, f"{STUD}/items/{task}/submission", ("a.pdf", pdf_bytes()))
+    hand(campus.student, f"{STUD}/items/{task}/submission", ("a.pdf", pdf_bytes()))
     [p] = book(campus)["participants"]
     call(campus.professor, "PUT", f"{PROF}/items/{task}/grades", {"grades": [{"participant_id": p["participant_id"], "score": 1}]}, 204)
     campus.professor.delete(f"{PROF}/participants/{p['participant_id']}")

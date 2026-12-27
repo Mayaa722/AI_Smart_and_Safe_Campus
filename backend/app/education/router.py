@@ -20,7 +20,7 @@ from sqlalchemy.orm import Session
 from app.core.dependencies import AuthContext, require
 from app.core.models import Role, Student, Website
 from app.database import get_db
-from app.education import ai, jobs, lectures, own_files, participants, sharing, student
+from app.education import ai, gradebook, jobs, lectures, own_files, participants, sharing, student
 from app.education.models import (ContentType, GeneratedEducationalContent, Lecture, LectureConcept, LectureMaterial,
                                   TutorMode)
 
@@ -72,7 +72,11 @@ def job_state(job_id: uuid.UUID, auth: AuthContext = Depends(professor_or_studen
 
 
 def course_view(course) -> dict:
-    return {"course_id": str(course.course_id), "code": course.code, "title": course.title}
+    """picture: None means the drawing chosen from the course name; UPLOAD means GET /education/courses/{id}/picture,
+    and picture_version changes with each new upload."""
+    version = course.picture_uri.rsplit("_", 1)[-1].split(".")[0] if course.picture_uri else None
+    return {"course_id": str(course.course_id), "code": course.code, "title": course.title,
+            "picture": course.picture, "picture_version": version}
 
 
 # ---------- professor ----------
@@ -84,12 +88,18 @@ class LectureIn(BaseModel):
 class ContentIn(BaseModel):
     content_type: ContentType
     topic: Title | None = None
+    # after a rejection: what the professor wants changed, shown on the new draft
+    note: Annotated[str, StringConstraints(strip_whitespace=True, max_length=2000)] | None = None
 
     @model_validator(mode="after")
     def topic_for_explanations(self):
         if (self.content_type == ContentType.EXPLANATION) != (self.topic is not None):
             raise ValueError("Give a topic for an EXPLANATION, and none for a SUMMARY")
         return self
+
+
+class ReviewIn(BaseModel):
+    note: Annotated[str, StringConstraints(strip_whitespace=True, max_length=2000)] | None = None
 
 
 @professor_router.get("/courses")
@@ -101,7 +111,8 @@ def professor_courses(auth: AuthContext = Depends(professor_only), db: Session =
 def professor_lectures(course_id: uuid.UUID, auth: AuthContext = Depends(professor_only),
                        db: Session = Depends(get_db)):
     lectures.my_course(db, auth.user.user_id, course_id)
-    rows = db.scalars(select(Lecture).where(Lecture.course_id == course_id).order_by(Lecture.sequence))
+    rows = list(db.scalars(select(Lecture).where(Lecture.course_id == course_id).order_by(Lecture.sequence)))
+    gradebook.opened(db, auth.user.user_id, course_id)
     return [lectures.lecture_view(row) for row in rows]
 
 
@@ -151,7 +162,7 @@ def process_material(material_id: uuid.UUID, auth: AuthContext = Depends(profess
 def generate_content(lecture_id: uuid.UUID, body: ContentIn, auth: AuthContext = Depends(professor_only),
                      db: Session = Depends(get_db)):
     """Writes a summary, or an explanation of a topic. Checked by a second AI model before it is saved."""
-    return lectures.generate(db, auth.user.user_id, lecture_id, body.content_type, body.topic)
+    return lectures.generate(db, auth.user.user_id, lecture_id, body.content_type, body.topic, body.note)
 
 
 @professor_router.get("/content/{content_id}")
@@ -162,9 +173,12 @@ def professor_content(content_id: uuid.UUID, auth: AuthContext = Depends(profess
 
 @professor_router.post("/content/{content_id}/{action}")
 def review_content(content_id: uuid.UUID, action: Literal["approve", "publish", "reject"],
-                   auth: AuthContext = Depends(professor_only), db: Session = Depends(get_db)):
-    """VALIDATED -> approve -> APPROVED -> publish -> PUBLISHED. reject also takes published content back."""
-    return lectures.content_view(lectures.review(db, auth.user.user_id, content_id, action))
+                   body: ReviewIn | None = None, auth: AuthContext = Depends(professor_only),
+                   db: Session = Depends(get_db)):
+    """VALIDATED -> approve -> APPROVED -> publish -> PUBLISHED. reject also takes published content back, and can
+    say what should change."""
+    note = body.note if body and action == "reject" else None
+    return lectures.content_view(lectures.review(db, auth.user.user_id, content_id, action, note))
 
 
 # ---------- student ----------
@@ -208,8 +222,9 @@ class SubmitIn(BaseModel):
 
 @student_router.get("/courses")
 def student_courses(auth: AuthContext = Depends(student_only), db: Session = Depends(get_db)):
+    from app.education.overview import student_courses as with_details
     participants.link(db, Student.user_id == auth.user.user_id)  # lists uploaded before the account existed
-    return [course_view(c) for c in student.my_courses(db, auth.user.user_id)]
+    return with_details(db, auth.user.user_id)
 
 
 @student_router.get("/courses/{course_id}/lectures")
@@ -220,9 +235,10 @@ def student_lectures(course_id: uuid.UUID, auth: AuthContext = Depends(student_o
 
 @student_router.get("/lectures/{lecture_id}")
 def student_lecture(lecture_id: uuid.UUID, auth: AuthContext = Depends(student_only), db: Session = Depends(get_db)):
+    from app.education.overview import published_with_approver
     lecture, content = student.open_lecture(db, auth.user.user_id, lecture_id)
     return {**lectures.lecture_view(lecture), "files": [student.file_view(m) for m in student.files(db, lecture, content)],
-            "content": [student.published_view(c) for c in content]}
+            "content": published_with_approver(db, content)}
 
 
 @student_router.get("/files/{file_id}", response_class=Response)

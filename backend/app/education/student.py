@@ -20,7 +20,7 @@ from sqlalchemy.orm import Session, selectinload
 from app.config import settings
 from app.core.service import now
 from app.database import SessionLocal
-from app.education import ai, jobs, revision
+from app.education import ai, jobs, notifications, revision
 from app.education.lectures import Refused, doc_id, lecture_view, newest_ready
 from app.education.models import (AnswerKey, AnswerOption, AssessmentResult, AttemptStatus, ContentStatus,
                                   ContentType, Course, Enrollment, EnrollmentStatus,
@@ -253,6 +253,9 @@ def _new_quiz(student_id, material_id, count: int, topic: str | None, progress) 
             errors = [p["generation"]["error"] for p in made["parts"] if p["generation"]["error"]]
             raise ai.AIError(ai.friendly(errors[0] if errors else "no usable question"))
         quiz = save_quiz(db, student_id, material, questions, concepts)
+        lecture_row = db.get(Lecture, material.lecture_id)
+        notifications.add(db, [student_id], "QUIZ_READY", f"Your practice quiz on {lecture_row.title} is ready",
+                          {"quiz_id": str(quiz.quiz_id), "lecture_id": str(lecture_row.lecture_id)})
         db.commit()
         return {"quiz_id": str(quiz.quiz_id), "questions": len(questions), "requested": count}
 

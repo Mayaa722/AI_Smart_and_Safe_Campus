@@ -3,13 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nile University — AI Smart & Safe Campus</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <title>Nexora</title>
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon-education.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/fonts/fonts.css" />
+    <script>
+      // Light or dark and the language, before the page appears: no white flash, no jump in direction.
+      try {
+        var nxTheme = localStorage.getItem('nx-theme') === 'dark' ? 'dark' : 'light';
+        var nxLang = localStorage.getItem('nx-lang') === 'ar' ? 'ar' : 'en';
+        document.documentElement.setAttribute('data-nx-theme', nxTheme);
+        document.documentElement.style.colorScheme = nxTheme;
+        document.documentElement.lang = nxLang;
+        document.documentElement.dir = nxLang === 'ar' ? 'rtl' : 'ltr';
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

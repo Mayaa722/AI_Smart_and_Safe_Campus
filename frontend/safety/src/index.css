@@ -32,7 +32,7 @@
 }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   background: var(--ops-bg);
   color: var(--ops-text);
   line-height: 1.5;
@@ -41,6 +41,40 @@ body {
 
 .mono {
   font-family: 'IBM Plex Mono', monospace;
+}
+
+/* Nexora logo (logo 17). data-module on a parent leaves colour only on that module's letter;
+   without it the whole logo is in colour (sign-in pages). data-theme="dark" on the same parent for dark pages. */
+.nx-logo {
+  --ink: #0f172a;
+  --pen: #0f766e; --petal: #7c3aed; --glass: #2563eb; --light: #ff6b6b; --glint: #ffffff;
+  display: block;
+  height: 34px;
+  width: auto;
+}
+[data-module="education"] .nx-logo { --petal: var(--ink); --glass: var(--ink); --light: var(--ink); }
+[data-module="wellbeing"] .nx-logo { --pen: var(--ink); --glass: var(--ink); --light: var(--ink); }
+[data-module="security"] .nx-logo { --pen: var(--ink); --petal: var(--ink); }
+
+[data-theme="dark"] .nx-logo { --ink: #ffffff; --pen: #5eead4; --petal: #c4b5fd; --glass: #93b4fd; --light: #dc434a; --glint: #0f172a; }
+[data-theme="dark"][data-module="education"] .nx-logo { --petal: var(--ink); --glass: var(--ink); --light: var(--ink); }
+[data-theme="dark"][data-module="wellbeing"] .nx-logo { --pen: var(--ink); --glass: var(--ink); --light: var(--ink); }
+[data-theme="dark"][data-module="security"] .nx-logo { --pen: var(--ink); --petal: var(--ink); }
+
+.nx-ink { fill: var(--ink); }
+.nx-ring { stroke: var(--ink); }
+.nx-pen { fill: var(--pen); }
+.nx-petal { fill: var(--petal); }
+.nx-glass { fill: var(--glass); }
+.nx-light { fill: var(--light); }
+.nx-glint { fill: var(--glint); }
+.nx-logo path, .nx-logo circle { transition: fill 0.3s, stroke 0.3s; }
+@media (prefers-reduced-motion: reduce) {
+  .nx-logo path, .nx-logo circle { transition: none; }
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
 }
 
 button {

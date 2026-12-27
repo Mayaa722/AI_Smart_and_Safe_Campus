@@ -1,12 +1,14 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { apiFetch, clearSession, getSavedUser, getToken } from './api';
-import { CampusSignIn } from './pages/CampusSignIn';
-import { ProfessorPortal } from './pages/ProfessorPortal';
-import { StudentPortal } from './pages/StudentPortal';
+import { usePrefs } from './nexora/prefs';
+import { ProfessorApp } from './nexora/professor/ProfessorApp';
+import { SESSION_ENDED_KEY, SignIn } from './nexora/SignIn';
+import { StudentApp } from './nexora/student/StudentApp';
 import { TherapistPortal } from './pages/TherapistPortal';
 import type { User } from './types';
 
 export function App() {
+  const { adopt, t, theme } = usePrefs();
   const [user, setUser] = useState<User | null>(getSavedUser);
   const [checking, setChecking] = useState<boolean>(Boolean(getToken()));
 
@@ -16,36 +18,40 @@ export function App() {
       return;
     }
     apiFetch<User>('/auth/campus/me')
-      .then((u) => setUser(u))
+      .then((u) => {
+        setUser(u);
+        adopt(u);
+      })
       .catch(() => {
+        // the saved session is no longer accepted
+        sessionStorage.setItem(SESSION_ENDED_KEY, '1');
         clearSession();
         setUser(null);
       })
       .finally(() => setChecking(false));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const signedIn = (u: User) => {
+    adopt(u);
+    window.location.hash = '#/home';
+    setUser(u);
+  };
+  const signedOut = useCallback(() => {
+    clearSession();
+    window.location.hash = '';
+    setUser(null);
   }, []);
 
   if (checking) {
     return (
-      <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', color: '#64748b' }}>
-        Restoring Campus session…
+      <div className="nx" data-theme={theme} style={{ display: 'grid', placeItems: 'center' }}>
+        <p className="nx-muted" role="status">{t('Loading…')}</p>
       </div>
     );
   }
-
-  if (!user) {
-    return <CampusSignIn onSignedIn={setUser} />;
-  }
-
-  const handleSignedOut = () => {
-    clearSession();
-    setUser(null);
-  };
-
-  if (user.role === 'PROFESSOR') {
-    return <ProfessorPortal user={user} onSignedOut={handleSignedOut} />;
-  }
-  if (user.role === 'THERAPIST') {
-    return <TherapistPortal user={user} onSignedOut={handleSignedOut} />;
-  }
-  return <StudentPortal user={user} onSignedOut={handleSignedOut} />;
+  if (!user) return <SignIn onSignedIn={signedIn} />;
+  if (user.role === 'PROFESSOR') return <ProfessorApp user={user} onSignedOut={signedOut} />;
+  if (user.role === 'THERAPIST') return <TherapistPortal user={user} onSignedOut={signedOut} />;
+  return <StudentApp user={user} onSignedOut={signedOut} />;
 }

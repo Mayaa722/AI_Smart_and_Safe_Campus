@@ -698,7 +698,9 @@ def test_a_job_belongs_to_the_user_who_started_it(ready):
 def test_every_education_route_is_closed_to_other_roles(client, signed_in):
     """Every route of the module, for every role that must not use it, and without signing in."""
     tokens = {role: signed_in(role)[1] for role in Role}
-    allowed = {"professor": {Role.PROFESSOR}, "student": {Role.STUDENT}, "jobs": {Role.PROFESSOR, Role.STUDENT}}
+    both = {Role.PROFESSOR, Role.STUDENT}  # jobs, course pictures and the bell are for both
+    allowed = {"professor": {Role.PROFESSOR}, "student": {Role.STUDENT}, "jobs": both, "courses": both,
+               "notifications": both}
     checked = 0
     for path, methods in client.app.openapi()["paths"].items():
         if not path.startswith("/education/"):

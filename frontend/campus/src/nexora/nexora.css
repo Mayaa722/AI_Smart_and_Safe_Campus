@@ -1,0 +1,331 @@
+/* Nexora design (spec sections 3 to 6). Every page of the new design sits inside .nx, which carries
+   data-module and data-theme. Colours are always used by name, never fixed inside a page.
+   Directions are written with start and end, so every page works from right to left too. */
+
+html[data-nx-theme='light'] { background: #f8fafc; }
+html[data-nx-theme='dark'] { background: #0f172a; }
+
+.nx {
+  --page: #f8fafc; --surface: #ffffff; --soft: #e8eef7; --off: #f1f5f9; --pick: #ffffff;
+  --ink: #0f172a; --muted: #475569; --faint: #64748b; --line: #cbd5e1; --hair: #e2e8f0; --strong: #94a3b8;
+  --hero: #0f172a; --teal: #0f766e; --bar: #0f766e; --tint: #e6f2f0; --blank: #ffffff;
+  --link: #2563eb; --linkh: #1d4ed8; --chip: #eff4ff; --chipline: #bfd3fe; --safe: #eaf5f0;
+  --good: #06734f; --warn: #92400e; --warnbg: #fff7e6; --warnline: #d9a55b;
+  --bad: #7f1d36; --badbg: #f7e3e5; --badline: #e3b4bc; --note: #5c440b; --notebg: #f7edd2; --noteline: #e0cc95;
+  --petal: #7c3aed; --glass: #2563eb; --primary: #2563eb; --alarm: #b42318;
+  color-scheme: light;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background: var(--page);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+}
+.nx[data-theme='dark'] {
+  --page: #0f172a; --surface: #182338; --soft: #25324a; --off: #25324a; --pick: #3a4a66;
+  --ink: #f1f5f9; --muted: #b6c2d2; --faint: #a3b1c4; --line: #3b4a61; --hair: #2b384e; --strong: #7587a0;
+  --hero: #22314d; --teal: #5eead4; --bar: #34bba9; --tint: #17363a; --blank: #0f172a;
+  --link: #93b4fd; --linkh: #bfd3fe; --chip: #1f3158; --chipline: #3f5c94; --safe: #14302a;
+  --good: #7dddb0; --warn: #f6c177; --warnbg: #362a14; --warnline: #8a6a2f;
+  --bad: #f9b4c0; --badbg: #3d1d29; --badline: #7a3a4c; --note: #f3d58a; --notebg: #362a14; --noteline: #8a6a2f;
+  --petal: #c4b5fd; --glass: #93b4fd;
+  color-scheme: dark;
+}
+.nx *, .nx *::before, .nx *::after { box-sizing: border-box; }
+.nx a { color: var(--link); }
+.nx a:hover { color: var(--linkh); }
+.nx button, .nx input, .nx select, .nx textarea { font-family: inherit; font-size: inherit; color: inherit; }
+.nx :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.nx h1, .nx h2, .nx h3, .nx .nx-head { font-family: 'Cairo', 'IBM Plex Sans Arabic', sans-serif; font-weight: 700; margin: 0; }
+.nx h1 { font-size: 34px; line-height: 1.25; }
+.nx h2 { font-size: 21px; line-height: 1.3; }
+.nx h3 { font-size: 18px; line-height: 1.35; }
+.nx p { margin: 0; }
+[dir='rtl'] .nx * { letter-spacing: 0 !important; }
+.nx .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- logo (spec section 3), coloured by data-module and data-theme on .nx ---------- */
+.nx-logo {
+  --ink: #0f172a;
+  --pen: #0f766e; --petal: #7c3aed; --glass: #2563eb; --light: #ff6b6b; --glint: #ffffff;
+  display: block; height: 34px; width: auto; flex: none;
+}
+[data-module='education'] .nx-logo { --petal: var(--ink); --glass: var(--ink); --light: var(--ink); }
+[data-module='wellbeing'] .nx-logo { --pen: var(--ink); --glass: var(--ink); --light: var(--ink); }
+[data-module='security'] .nx-logo { --pen: var(--ink); --petal: var(--ink); }
+[data-theme='dark'] .nx-logo { --ink: #ffffff; --pen: #5eead4; --petal: #c4b5fd; --glass: #93b4fd; --light: #dc434a; --glint: #0f172a; }
+[data-theme='dark'][data-module='education'] .nx-logo { --petal: var(--ink); --glass: var(--ink); --light: var(--ink); }
+[data-theme='dark'][data-module='wellbeing'] .nx-logo { --pen: var(--ink); --glass: var(--ink); --light: var(--ink); }
+[data-theme='dark'][data-module='security'] .nx-logo { --pen: var(--ink); --petal: var(--ink); }
+/* a page without a dark design keeps the light logo, even when the whole site is dark */
+[data-theme='light'] .nx-logo { --ink: #0f172a; --glint: #ffffff; }
+.nx-ink { fill: var(--ink); }
+.nx-ring { stroke: var(--ink); }
+.nx-pen { fill: var(--pen); }
+.nx-petal { fill: var(--petal); }
+.nx-glass { fill: var(--glass); }
+.nx-light { fill: var(--light); }
+.nx-glint { fill: var(--glint); }
+.nx-logo path, .nx-logo circle { transition: fill 0.3s, stroke 0.3s; }
+@media (prefers-reduced-motion: reduce) { .nx-logo path, .nx-logo circle { transition: none; } }
+
+/* ---------- top bar ---------- */
+.nx-top { background: var(--surface); border-bottom: 1px solid var(--hair); padding: 8px 32px; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; column-gap: 32px; position: relative; z-index: 10; }
+.nx-brand { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; color: var(--ink); }
+.nx-brand:hover { color: var(--ink); }
+.nx-brand-name { border-inline-start: 1px solid var(--line); margin-inline-start: 14px; padding-inline-start: 14px;
+  font-size: 16px; font-weight: 500; line-height: 22px; color: var(--ink); }
+.nx-nav { display: flex; flex-wrap: wrap; column-gap: 28px; }
+.nx-nav a, .nx-nav button { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; font-size: 15px;
+  color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; }
+.nx-nav a:hover, .nx-nav button:hover { color: var(--ink); }
+.nx-nav .on { color: var(--teal); font-weight: 600; }
+.nx[data-module='wellbeing'] .nx-nav .on { color: var(--petal); }
+.nx-tools { display: flex; align-items: center; gap: 12px; font-size: 15px; color: var(--muted); }
+.nx-tools > a, .nx-plain { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; color: var(--muted); text-decoration: none;
+  background: none; border: 0; cursor: pointer; padding: 0 6px; border-radius: 8px; }
+.nx-tools > a:hover, .nx-plain:hover { color: var(--ink); background: var(--soft); }
+
+.nx-mode { display: inline-flex; align-items: center; gap: 2px; height: 44px; padding: 4px; border-radius: 10px; background: var(--soft); flex: none; }
+.nx-mode button { width: 36px; height: 36px; border-radius: 7px; border: 0; display: flex; align-items: center; justify-content: center;
+  background: transparent; color: var(--muted); cursor: pointer; }
+.nx-mode button[aria-pressed='true'] { background: var(--pick); color: var(--ink); }
+.nx-mode.one { width: 44px; padding: 0; justify-content: center; background: transparent; }
+.nx-mode.one button { width: 44px; height: 44px; }
+
+.nx-menu { position: relative; }
+.nx-menu > button { min-width: 44px; min-height: 44px; padding: 0 8px; display: flex; align-items: center; justify-content: center; gap: 6px;
+  border-radius: 8px; color: var(--muted); cursor: pointer; position: relative; background: none; border: 0; }
+.nx-menu > button:hover, .nx-menu.open > button { background: var(--soft); color: var(--ink); }
+.nx-pop { width: 320px; max-width: calc(100vw - 32px); background: var(--surface); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 12px; padding: 8px; font-size: 16px; line-height: 1.45; text-align: start; position: absolute; top: 52px;
+  inset-inline-end: 0; z-index: 30; max-height: 70vh; overflow: auto; }
+.nx-pop a, .nx-pop button { display: block; width: 100%; padding: 12px; border-radius: 8px; color: var(--ink); text-decoration: none;
+  background: none; border: 0; text-align: start; cursor: pointer; }
+.nx-pop a:hover, .nx-pop button:hover { background: var(--soft); color: var(--ink); }
+.nx-pop small { display: block; font-size: 14px; color: var(--muted); }
+.nx-pop strong { display: block; padding: 10px 12px 6px; font-weight: 600; }
+.nx-pop .unread { font-weight: 600; }
+.nx-dot { position: absolute; top: 9px; inset-inline-end: 11px; width: 9px; height: 9px; border-radius: 50%; background: var(--bar);
+  border: 2px solid var(--surface); }
+
+/* ---------- safety ---------- */
+.nx-safe { background: var(--safe); color: var(--good); font-size: 14px; font-weight: 500; min-height: 32px; display: flex;
+  align-items: center; justify-content: center; gap: 8px; }
+.nx-safe i { width: 8px; height: 8px; border-radius: 50%; background: var(--good); }
+.nx-alarm { background: var(--alarm); color: #fff; font-size: 15px; font-weight: 600; min-height: 40px; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: center; gap: 6px 14px; padding: 6px 16px; text-align: center; }
+.nx-alarm a, .nx-alarm button { color: #fff; text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; cursor: pointer; font-weight: 500; }
+.nx-alarm a:hover { color: #fff; }
+.nx-veil { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.62); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.nx-sos { width: 100%; max-width: 560px; background: var(--surface); color: var(--ink); border-radius: 16px; overflow: hidden; border: 1px solid var(--line); }
+.nx-sos-head { background: var(--alarm); color: #fff; padding: 22px 28px; display: flex; gap: 16px; align-items: center; }
+.nx-sos-head h2 { color: #fff; font-size: 24px; }
+.nx-sos-body { padding: 22px 28px 26px; display: flex; flex-direction: column; gap: 14px; }
+
+/* ---------- page ---------- */
+.nx-main { width: 100%; max-width: 1200px; margin: 0 auto; padding: 40px 32px 56px; display: flex; flex-direction: column; gap: 32px; flex: 1; }
+.nx-main.wide { max-width: 1376px; }
+.nx-main.narrow { max-width: 880px; }
+.nx-hello { margin: 0 0 -14px; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 26px; line-height: 1.35; overflow-wrap: anywhere; }
+.nx-row { display: flex; flex-wrap: wrap; gap: 28px; }
+.nx-split { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; }
+.nx-stack { display: flex; flex-direction: column; gap: 14px; }
+.nx-card { background: var(--surface); border: 1px solid var(--hair); border-radius: 16px; padding: 24px 28px; min-width: 0; }
+.nx-card.tight { padding: 18px 22px; }
+.nx-muted { color: var(--muted); }
+.nx-faint { color: var(--faint); font-size: 14px; }
+.nx-small { font-size: 15px; }
+.nx-tiny { font-size: 14px; }
+.nx-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 28px; }
+.nx-grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+@media (max-width: 900px) { .nx-grid3 { grid-template-columns: 1fr; } }
+.nx-back { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; font-weight: 500; text-decoration: none; align-self: flex-start;
+  background: none; border: 0; color: var(--link); cursor: pointer; padding: 0; }
+[dir='rtl'] .nx-flip { transform: scaleX(-1); }
+
+/* ---------- buttons and links ---------- */
+.nx-btn { min-height: 44px; padding: 0 18px; border-radius: 8px; font-size: 16px; font-weight: 500; cursor: pointer; display: inline-flex;
+  align-items: center; justify-content: center; gap: 8px; text-decoration: none; white-space: nowrap; border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); }
+.nx-btn:hover { background: var(--soft); color: var(--ink); }
+.nx-btn.main { background: var(--primary); border-color: var(--primary); color: #fff; }
+.nx-btn.main:hover { background: #1d4ed8; color: #fff; }
+.nx-btn.danger { color: var(--bad); border-color: var(--badline); }
+.nx-btn.quiet { border-color: transparent; background: transparent; color: var(--link); padding: 0 10px; }
+.nx-btn.quiet:hover { background: var(--soft); color: var(--linkh); }
+.nx-btn:disabled, .nx-btn[aria-disabled='true'] { background: var(--off); border-color: var(--hair); color: var(--faint); cursor: not-allowed; }
+.nx-btn.light { background: #fff; color: #0f172a; border-color: #fff; }
+.nx-btn.light:hover { background: #e2e8f0; color: #0f172a; }
+.nx-btn.ghost { background: transparent; color: #fff; border-color: #64748b; }
+.nx-btn.ghost:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+.nx-link { min-height: 44px; display: inline-flex; align-items: center; font-weight: 500; text-decoration: underline; text-underline-offset: 4px;
+  text-decoration-thickness: 1px; background: none; border: 0; padding: 0; color: var(--link); cursor: pointer; text-align: start; }
+.nx-link:hover { color: var(--linkh); }
+.nx-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+/* ---------- forms ---------- */
+.nx-field { display: flex; flex-direction: column; gap: 6px; }
+.nx-field label, .nx-label { font-weight: 600; font-size: 15px; }
+.nx-input { min-height: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); padding: 8px 12px; width: 100%; }
+textarea.nx-input { min-height: 110px; resize: vertical; line-height: 1.5; }
+.nx-input:focus { border-color: var(--link); }
+.nx-help { font-size: 14px; color: var(--muted); }
+.nx-choice { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; }
+.nx-choice:has(input:checked) { border-color: var(--link); background: var(--chip); }
+.nx-choice input { margin-top: 5px; accent-color: var(--primary); width: 18px; height: 18px; flex: none; }
+.nx-check { display: inline-flex; gap: 10px; align-items: center; min-height: 44px; cursor: pointer; }
+.nx-check input { width: 18px; height: 18px; accent-color: var(--primary); }
+
+/* ---------- messages ---------- */
+.nx-msg { border-radius: 10px; padding: 12px 16px; border: 1px solid; font-size: 15px; }
+.nx-msg.bad { color: var(--bad); background: var(--badbg); border-color: var(--badline); }
+.nx-msg.note { color: var(--note); background: var(--notebg); border-color: var(--noteline); }
+.nx-msg.warn { color: var(--warn); background: var(--warnbg); border-color: var(--warnline); }
+.nx-msg.good { color: var(--good); background: var(--safe); border-color: transparent; }
+.nx-msg strong { font-weight: 600; }
+
+/* ---------- pencil progress bar ---------- */
+.nx-pencil { height: 12px; display: flex; align-items: center; }
+.nx-pencil-body { height: 12px; display: flex; gap: 3px; flex: none; }
+.nx-pencil-body .eraser { width: 7px; background: var(--ink); flex: none; }
+.nx-pencil-body .wood { flex: 1; background: var(--bar); }
+.nx-pencil-rest { flex: 1; height: 2px; background: var(--line); }
+.nx-pencil-body + .nx-pencil-rest { margin-inline-start: 4px; }
+.nx-pencil.big, .nx-pencil.big .nx-pencil-body { height: 18px; }
+.nx-pencil.big .eraser { width: 9px; }
+[dir='rtl'] .nx-pencil-tip { transform: scaleX(-1); }
+.nx-steps { display: grid; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 15px; color: var(--muted); }
+.nx-steps .now { color: var(--ink); font-weight: 600; }
+.nx-working { background: var(--tint); border-radius: 16px; padding: 28px 32px; display: flex; flex-direction: column; gap: 14px; }
+
+/* ---------- slide chip and additional teaching ---------- */
+.nx-chip { display: inline-flex; align-items: center; min-height: 30px; padding: 0 10px; margin: 0 2px; border-radius: 6px; background: var(--chip);
+  border: 1px solid var(--chipline); color: var(--linkh); font-size: 14px; font-weight: 500; cursor: pointer; vertical-align: middle; white-space: nowrap; }
+.nx-chip:hover { border-color: var(--link); }
+.nx-chip.on { background: var(--link); color: var(--surface); border-color: var(--link); }
+.nx-extra { border: 1.5px dashed var(--strong); border-radius: 12px; padding: 14px 18px; }
+.nx-extra-label { font-size: 14px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+.nx-ai-line { font-size: 14px; color: var(--muted); }
+
+/* ---------- lists and tables ---------- */
+.nx-list { list-style: none; margin: 0; padding: 0; }
+.nx-list > li { border-top: 1px solid var(--line); padding: 16px 0; }
+.nx-list.hair > li { border-top-color: var(--hair); }
+.nx-list > li:last-child { border-bottom: 1px solid var(--line); }
+.nx-list.open > li:last-child { border-bottom: 0; }
+.nx-due { display: grid; grid-template-columns: 44px minmax(0, 1fr) 18px; gap: 10px; align-items: center; padding: 10px 8px; margin: 0 -8px;
+  border-radius: 8px; color: var(--ink); text-decoration: none; background: none; border: 0; width: calc(100% + 16px); text-align: start; cursor: pointer; }
+.nx-due:hover { background: var(--soft); color: var(--ink); }
+.nx-due:hover .t { text-decoration: underline; text-underline-offset: 4px; }
+.nx-day { line-height: 1.2; }
+.nx-day b { display: block; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 24px; }
+.nx-day span { font-size: 14px; color: var(--muted); }
+.nx-table-wrap { border: 1px solid var(--hair); border-radius: 12px; background: var(--surface); overflow-x: auto; }
+.nx-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.nx-table th { text-align: start; font-weight: 500; color: var(--muted); padding: 14px 16px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.nx-table td { padding: 14px 16px; border-top: 1px solid var(--hair); vertical-align: middle; }
+.nx-table tr:first-child td { border-top: 0; }
+.nx-table .num { text-align: end; }
+.nx-table input.nx-input { width: 90px; min-height: 38px; text-align: end; }
+
+/* ---------- tabs ---------- */
+.nx-tabs { display: flex; flex-wrap: wrap; gap: 4px 28px; border-bottom: 1px solid var(--line); }
+.nx-tabs button { min-height: 48px; background: none; border: 0; border-bottom: 3px solid transparent; color: var(--muted); font-size: 16px;
+  cursor: pointer; padding: 0 2px; margin-bottom: -1px; }
+.nx-tabs button[aria-selected='true'] { color: var(--ink); border-bottom-color: var(--teal); font-weight: 600; }
+.nx-seg { display: inline-flex; gap: 2px; padding: 4px; border-radius: 10px; background: var(--soft); flex-wrap: wrap; }
+.nx-seg button { min-height: 36px; padding: 0 14px; border-radius: 7px; border: 0; background: transparent; color: var(--muted); cursor: pointer; }
+.nx-seg button[aria-pressed='true'] { background: var(--pick); color: var(--ink); font-weight: 600; }
+
+/* ---------- course cards and pictures ---------- */
+.nx-course { color: var(--ink); text-decoration: none; display: flex; flex-direction: column; gap: 14px; background: none; border: 0; padding: 0;
+  text-align: start; cursor: pointer; }
+.nx-course:hover { color: var(--ink); }
+.nx-course:hover .nx-course-name { text-decoration: underline; text-underline-offset: 4px; }
+.nx-cover { background: var(--tint); border-radius: 12px; height: 116px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.nx-cover img { width: 100%; height: 100%; object-fit: cover; }
+.nx-cover svg { height: 86px; max-width: 90%; }
+.nx-course-name { font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 20px; line-height: 1.35; }
+
+/* ---------- hero and GRAD II ---------- */
+.nx-hero { background: var(--hero); color: #fff; border-radius: 16px; flex: 999 1 560px; min-width: 0; padding: 36px 40px; display: flex;
+  flex-direction: column; justify-content: center; align-items: flex-start; gap: 14px; }
+.nx-hero h1 { color: #fff; font-size: 40px; letter-spacing: -0.5px; }
+.nx-hero p { font-size: 18px; color: #cbd5e1; max-width: 520px; }
+.nx-soon { background: var(--surface); border: 1px solid var(--hair); border-radius: 16px; padding: 22px 26px; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 8px 24px; }
+.nx-soon h3 { font-size: 18px; color: var(--muted); }
+.nx-soon p { color: var(--muted); }
+.nx-soon-tag { font-size: 14px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+
+/* ---------- tutor ---------- */
+.nx-chat { display: flex; flex-direction: column; gap: 18px; }
+.nx-bubble-me { align-self: flex-end; max-width: 78%; background: var(--soft); border-radius: 14px; padding: 12px 16px; }
+.nx-bubble-ai { display: flex; gap: 12px; align-items: flex-start; max-width: 100%; }
+.nx-modes { display: inline-flex; gap: 2px; padding: 4px; border-radius: 10px; background: var(--soft); flex-wrap: wrap; }
+.nx-modes button { min-height: 40px; padding: 0 16px; border-radius: 7px; border: 0; background: transparent; color: var(--muted); cursor: pointer; font-weight: 500; }
+.nx-modes button[aria-pressed='true'] { background: var(--pick); color: var(--ink); }
+
+/* ---------- slides stay light (they are pictures of the real slides) ---------- */
+.nx-slide { background: #fff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 12px; padding: 20px; color-scheme: light; }
+
+/* ---------- AI text ---------- */
+.nx-notes { line-height: 1.7; overflow-wrap: anywhere; }
+.nx-notes h1, .nx-notes h2, .nx-notes h3 { font-size: 19px; margin: 18px 0 6px; }
+.nx-notes p { margin: 0 0 12px; }
+.nx-notes ul, .nx-notes ol { margin: 0 0 12px; padding-inline-start: 22px; }
+.nx-notes table { border-collapse: collapse; margin: 8px 0 14px; }
+.nx-notes th, .nx-notes td { border: 1px solid var(--line); padding: 6px 10px; }
+.nx-notes code { background: var(--off); padding: 1px 5px; border-radius: 4px; }
+
+/* ---------- quiz ---------- */
+.nx-option { display: flex; gap: 14px; align-items: flex-start; width: 100%; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--surface); cursor: pointer; text-align: start; color: var(--ink); }
+.nx-option:hover { border-color: var(--strong); }
+.nx-option[aria-pressed='true'], .nx-option:has(input:checked) { border-color: var(--link); background: var(--chip); }
+.nx-option input { margin-top: 5px; width: 18px; height: 18px; accent-color: var(--primary); flex: none; }
+.nx-right { color: var(--good); }
+.nx-wrong { color: var(--warn); }
+
+/* ---------- calendar ---------- */
+.nx-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid var(--line); border-inline-start: 1px solid var(--line); }
+.nx-cal > div { min-height: 112px; border-bottom: 1px solid var(--line); border-inline-end: 1px solid var(--line); padding: 8px; font-size: 14px; display: flex; flex-direction: column; gap: 4px; }
+.nx-cal .head { min-height: 0; font-weight: 600; color: var(--muted); padding: 8px; }
+.nx-cal .out { background: var(--off); color: var(--faint); }
+.nx-cal .today b { background: var(--teal); color: var(--blank); border-radius: 50%; width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; }
+.nx-cal button, .nx-cal a { display: flex; gap: 6px; text-align: start; background: none; border: 0; padding: 2px 0; color: var(--ink); cursor: pointer; font-size: 14px; line-height: 1.35; text-decoration: none; }
+.nx-cal button:hover span, .nx-cal a:hover span { text-decoration: underline; }
+
+/* ---------- phone ---------- */
+.nx-phone-menu { display: none; }
+@media (max-width: 720px) {
+  .nx-top { padding: 6px 16px; }
+  .nx-top .nx-nav, .nx-top .nx-wide-only { display: none; }
+  .nx-brand-name { display: none; }
+  .nx-main { padding: 24px 16px 96px; gap: 24px; }
+  .nx-hero { padding: 26px 22px; }
+  .nx-hero h1 { font-size: 30px; }
+  .nx-card { padding: 20px 18px; }
+  .nx-phone-menu { display: flex; position: fixed; bottom: 0; inset-inline: 0; background: var(--surface); border-top: 1px solid var(--hair);
+    z-index: 20; justify-content: space-around; padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); }
+  .nx-phone-menu button { flex: 1; min-height: 56px; background: none; border: 0; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 2px; font-size: 13px; color: var(--muted); cursor: pointer; }
+  .nx-phone-menu button.on { color: var(--teal); font-weight: 600; }
+  .nx-cal { display: none; }
+  .nx-table th, .nx-table td { padding: 10px; }
+}
+@media (min-width: 721px) { .nx-phone-only { display: none !important; } }
+
+/* ---------- login ---------- */
+.nx-login { min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 20px 24px 40px; }
+.nx-login-top { width: 100%; display: flex; justify-content: flex-end; gap: 8px; align-items: center; }
+.nx-login-box { width: 100%; max-width: 440px; margin-top: 6vh; display: flex; flex-direction: column; gap: 20px; }
+.nx-test { border: 1.5px dashed var(--strong); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+
+/* a section without its own dark design: the old Campus styles keep their light colours inside the new shell */
+.nx .legacy { --surface: #ffffff; --teal: #0f766e; color: #0f172a; background: #f8fafc; color-scheme: light; }

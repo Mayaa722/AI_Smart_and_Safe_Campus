@@ -152,6 +152,7 @@ def progress(db: Session, student_id: uuid.UUID) -> dict:
         "totals": totals,
         "quizzes": quizzes,
         "lectures": [{"lecture_id": str(lecture.lecture_id), "title": lecture.title,
+                      "course_id": str(lecture.course_id) if lecture.course_id else None,
                       "own": lecture.owner_id is not None, "quizzes": len(given),
                       "average_percent": round(sum(given) / len(given)), "can_open": can_open[lecture.lecture_id]}
                      for lecture, given in by_lecture.values()],

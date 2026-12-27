@@ -5,6 +5,7 @@ Website 2 (safety): POST /auth/safety/login   Security, Clinic
 There is no sign-up route: accounts are created by the seed script.
 """
 import uuid
+from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from pydantic import BaseModel, Field
@@ -29,6 +30,14 @@ class UserOut(BaseModel):
     name: str
     email: str
     role: str
+    theme: str = "light"
+    language: str = "en"
+
+
+class PreferencesIn(BaseModel):
+    """One choice for all of Nexora: it follows the account to every website."""
+    theme: Literal["light", "dark"] | None = None
+    language: Literal["en", "ar"] | None = None
 
 
 class LoginResponse(BaseModel):
@@ -39,7 +48,8 @@ class LoginResponse(BaseModel):
 
 
 def _user_out(user) -> UserOut:
-    return UserOut(user_id=user.user_id, name=user.name, email=user.email, role=user.role)
+    return UserOut(user_id=user.user_id, name=user.name, email=user.email, role=user.role,
+                   theme=user.theme or "light", language=user.language or "en")
 
 
 def make_router(website: Website) -> APIRouter:
@@ -67,6 +77,16 @@ def make_router(website: Website) -> APIRouter:
     @router.get("/me", response_model=UserOut)
     def me(auth: AuthContext = Depends(signed_in)):
         return _user_out(auth.user)
+
+    @router.put("/preferences", response_model=UserOut)
+    def preferences(body: PreferencesIn, auth: AuthContext = Depends(signed_in), db: Session = Depends(get_db)):
+        user = db.merge(auth.user)
+        if body.theme is not None:
+            user.theme = body.theme
+        if body.language is not None:
+            user.language = body.language
+        db.commit()
+        return _user_out(user)
 
     return router
 

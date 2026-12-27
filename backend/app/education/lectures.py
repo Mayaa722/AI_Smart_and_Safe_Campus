@@ -16,7 +16,7 @@ from sqlalchemy.orm import Session
 from app.config import settings
 from app.core.service import audit, now
 from app.database import SessionLocal
-from app.education import ai, jobs
+from app.education import ai, jobs, notifications
 from app.education.models import (ContentStatus as C, ContentType, Course, CourseAssignment,
                                   GeneratedEducationalContent as Content, Lecture, LectureConcept, LectureMaterial,
                                   MaterialStatus as M)
@@ -99,7 +99,7 @@ def content_view(c: Content) -> dict:
             "title": c.body.get("title"), "text": ai.readable(c.body.get("text")), "slides": ai.slides_of(c.citations),
             "uncertainties": [ai.readable(u) for u in c.body.get("uncertainties", [])],
             "warnings": c.body.get("warnings", []), "created_at": c.created_at, "reviewed_at": c.reviewed_at,
-            "published_at": c.published_at}
+            "published_at": c.published_at, "review_note": c.review_note}
 
 
 # ---------- lectures and files ----------
@@ -162,15 +162,18 @@ def save_file(db: Session, professor_id: uuid.UUID, lecture_id: uuid.UUID, file:
     return material
 
 
-def store(file: UploadFile, lecture_id: uuid.UUID, uploaded_by: uuid.UUID | None) -> LectureMaterial:
+def store(file: UploadFile, lecture_id: uuid.UUID | None, uploaded_by: uuid.UUID | None,
+          formats: dict = FORMATS, folder_name: str = "files", max_mb: int | None = None) -> LectureMaterial:
     """Checks the file and saves it on disk. The caller adds the returned row and commits."""
     original = Path((file.filename or "").replace("\\", "/")).name
     extension = Path(original).suffix.lower()
-    if extension not in FORMATS:
-        raise Refused("Upload a PDF, PPTX or DOCX file", 422)
-    media_type, start = FORMATS[extension]
-    material_id, limit, size, digest = uuid.uuid4(), settings.lecture_max_mb * CHUNK, 0, hashlib.sha256()
-    folder = Path(settings.education_dir) / "files"
+    if extension not in formats:
+        names = [e[1:].upper() for e in formats]
+        raise Refused(f"Upload a {', '.join(names[:-1])} or {names[-1]} file", 422)
+    media_type, start = formats[extension]
+    max_mb = max_mb or settings.lecture_max_mb
+    material_id, limit, size, digest = uuid.uuid4(), max_mb * CHUNK, 0, hashlib.sha256()
+    folder = Path(settings.education_dir) / folder_name
     folder.mkdir(parents=True, exist_ok=True)
     partial = folder / f"{material_id}.part"
     try:
@@ -180,7 +183,7 @@ def store(file: UploadFile, lecture_id: uuid.UUID, uploaded_by: uuid.UUID | None
                     raise Refused(f"This is not a real {extension[1:].upper()} file", 422)
                 size += len(chunk)
                 if size > limit:
-                    raise Refused(f"The file is larger than {settings.lecture_max_mb} MB", 413)
+                    raise Refused(f"The file is larger than {max_mb} MB", 413)
                 digest.update(chunk)
                 out.write(chunk)
         if size == 0:
@@ -209,6 +212,9 @@ def process(user_id: uuid.UUID, material: LectureMaterial) -> dict:
             m = db.get(LectureMaterial, material_id)
             m.status, m.failure_reason = M.FAILED.value, reason
             audit(db, "MATERIAL_FAILED", entity_type="lecture_material", entity_id=material_id)
+            if m.uploaded_by is not None:  # a professor's lecture file, not a student's own file
+                notifications.add(db, [m.uploaded_by], "FILE_FAILED", f"{m.file_name} could not be opened",
+                                  {"lecture_id": str(m.lecture_id), "material_id": str(material_id)})
             db.commit()
 
     return jobs.start(user_id, "PROCESS_MATERIAL", lambda progress: _process(material_id, progress), failed,
@@ -280,26 +286,28 @@ def newest_ready(db: Session, lecture_id: uuid.UUID) -> LectureMaterial | None:
 
 
 def generate(db: Session, professor_id: uuid.UUID, lecture_id: uuid.UUID, content_type: ContentType,
-             topic: str | None) -> dict:
+             topic: str | None, note: str | None = None) -> dict:
     my_lecture(db, professor_id, lecture_id)
     material = newest_ready(db, lecture_id)
     if material is None:
         raise Refused("Upload a lecture file first and wait until it is READY")
     material_id = material.material_id
     return jobs.start(professor_id, f"GENERATE_{content_type.value}",
-                      lambda progress: write_content(professor_id, material_id, content_type, topic, progress),
+                      lambda progress: write_content(professor_id, material_id, content_type, topic, progress, note),
                       about=lecture_id, steps=SUMMARY_STEPS if content_type == ContentType.SUMMARY else EXPLAIN_STEPS)
 
 
-def _write(lecture, content_type: ContentType, topic: str | None) -> tuple[dict, dict | None, dict | None, str | None]:
+def _write(lecture, content_type: ContentType, topic: str | None,
+           note: str | None = None) -> tuple[dict, dict | None, dict | None, str | None]:
     """Runs the AI. Returns (full record, raw output, body to save, provider error)."""
     if content_type == ContentType.SUMMARY:
         record = summarize(lecture, verify=True)
         output = record["output"]
         body = output and {"title": output["title"], "text": output["body"], "uncertainties": output["uncertainties"]}
         return record, output, body, record["generation"]["error"]
-    record = answer(lecture, ExplanationSession(), f"Explain this topic from the lecture: {topic}", "direct",
-                    verify=True)
+    # the summary writer takes no instructions; an explanation can carry what the professor asked to change
+    request = f"Explain this topic from the lecture: {topic}" + (f"\nThe professor asked: {note}" if note else "")
+    record = answer(lecture, ExplanationSession(), request, "direct", verify=True)
     if record["status"] in ("not_covered", "not_covered_gate"):
         raise ai.AIError("The lecture slides do not cover this topic.")
     output = record["output"]
@@ -307,13 +315,13 @@ def _write(lecture, content_type: ContentType, topic: str | None) -> tuple[dict,
 
 
 def write_content(professor_id: uuid.UUID | None, material_id, content_type: ContentType, topic: str | None,
-                  progress) -> dict:
+                  progress, note: str | None = None) -> dict:
     """professor_id is None for a student's own file: the audit log never names a student for studying."""
     with SessionLocal() as db:
         material = db.get(LectureMaterial, material_id)
         lecture = ai.open_lecture(doc_id(material), material.file_name)
         lecture.on_step = progress
-        record, output, body, error = _write(lecture, content_type, topic)
+        record, output, body, error = _write(lecture, content_type, topic, note)
         if output is None:
             raise ai.AIError(ai.friendly(error))
         if record["status"] != "verified":
@@ -331,10 +339,16 @@ def write_content(professor_id: uuid.UUID | None, material_id, content_type: Con
             Content.lecture_id == material.lecture_id, Content.content_type == content_type.value)) or 0) + 1
         content = Content(content_id=uuid.uuid4(), lecture_id=material.lecture_id, material_id=material_id,
                           content_type=content_type.value, version=version, body=body,
-                          citations=ai.cited(body["text"], output["citations"]), status=C.VALIDATED.value)
+                          citations=ai.cited(body["text"], output["citations"]), status=C.VALIDATED.value,
+                          review_note=note)
         db.add(content)
         audit(db, "CONTENT_GENERATED", professor_id, "generated_educational_content", content.content_id,
               {"content_type": content_type.value, "version": version})
+        if professor_id is not None:
+            lecture_row = db.get(Lecture, material.lecture_id)
+            what = "summary" if content_type == ContentType.SUMMARY else "explanation"
+            notifications.add(db, [professor_id], "DRAFT_READY", f"The {what} of {lecture_row.title} is ready to review",
+                              {"content_id": str(content.content_id), "lecture_id": str(lecture_row.lecture_id)})
         db.commit()
         return {"content_id": str(content.content_id)}
 
@@ -347,7 +361,8 @@ REVIEW = {
 }
 
 
-def review(db: Session, professor_id: uuid.UUID, content_id: uuid.UUID, action: str) -> Content:
+def review(db: Session, professor_id: uuid.UUID, content_id: uuid.UUID, action: str,
+           note: str | None = None) -> Content:
     # locked, so two clicks at the same moment cannot both change the status
     content = my_content(db, professor_id, content_id, lock=True)
     allowed, new = REVIEW[action]
@@ -357,6 +372,15 @@ def review(db: Session, professor_id: uuid.UUID, content_id: uuid.UUID, action: 
     content.reviewed_by, content.reviewed_at = professor_id, now()
     if new == C.PUBLISHED:
         content.published_at = now()
+        lecture = db.get(Lecture, content.lecture_id)
+        if lecture.course_id is not None:
+            what = "Summary" if content.content_type == ContentType.SUMMARY.value else "Explanation"
+            title = content.body.get("title") or lecture.title
+            notifications.add(db, notifications.students_of(db, lecture.course_id), "PUBLISHED", f"{what}: {title}",
+                              {"lecture_id": str(lecture.lecture_id), "content_id": str(content.content_id),
+                               "course_id": str(lecture.course_id)})
+    if new == C.REJECTED:
+        content.review_note = note
     audit(db, f"CONTENT_{new.value}", professor_id, "generated_educational_content", content_id, {"from": old})
     db.commit()
     return content

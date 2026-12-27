@@ -28,6 +28,35 @@ class ItemKind(str, enum.Enum):
     ASSIGNMENT = "ASSIGNMENT"
 
 
+class HandIn(str, enum.Enum):
+    """How students hand in an assignment."""
+    FILE = "FILE"              # files uploaded in Nexora
+    QUESTIONS = "QUESTIONS"    # questions answered in Nexora, marked by Nexora
+    ELSEWHERE = "ELSEWHERE"    # on paper or somewhere else: nothing is uploaded
+
+
+class ReviewFrom(str, enum.Enum):
+    """When a student can review what they handed in (answers, marks). Right answers never before the due date."""
+    HANDED_IN = "HANDED_IN"
+    GRADED = "GRADED"              # once that student's work has a grade
+    GRADES_SHOWN = "GRADES_SHOWN"  # once the professor shows the grades
+
+
+class CoursePicture(str, enum.Enum):
+    """Drawings made in the code. UPLOAD is the professor's own JPG or PNG."""
+    CURVE = "CURVE"
+    GRID = "GRID"
+    BOXES = "BOXES"
+    CYLINDER = "CYLINDER"
+    BELL = "BELL"
+    NETWORK = "NETWORK"
+    CODE = "CODE"
+    WAVE = "WAVE"
+    TEXT = "TEXT"
+    LETTERS = "LETTERS"
+    UPLOAD = "UPLOAD"
+
+
 class MaterialStatus(str, enum.Enum):
     UPLOADED = "UPLOADED"
     PROCESSING = "PROCESSING"
@@ -101,6 +130,10 @@ class Course(Base):
     course_id: Mapped[uuid.UUID] = _id()
     code: Mapped[str] = mapped_column(String(30), unique=True)
     title: Mapped[str] = mapped_column(String(200))
+    # None: chosen from the course name when shown (an automatic drawing)
+    picture: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    picture_uri: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    picture_type: Mapped[str | None] = mapped_column(String(50), nullable=True)
 
 
 class CourseAssignment(Base):
@@ -109,6 +142,7 @@ class CourseAssignment(Base):
     __table_args__ = {"schema": SCHEMA}
     course_id: Mapped[uuid.UUID] = _fk("education.course.course_id", "CASCADE", primary_key=True)
     professor_id: Mapped[uuid.UUID] = _fk("core.professor.user_id", "CASCADE", primary_key=True)
+    last_opened_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
 
 class Enrollment(Base):
@@ -123,6 +157,7 @@ class Enrollment(Base):
     course_id: Mapped[uuid.UUID] = _fk("education.course.course_id", "CASCADE")
     enrolled_at: Mapped[datetime] = _now()
     status: Mapped[str] = mapped_column(String(20), default="ACTIVE", server_default="ACTIVE")
+    last_opened_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
 
 class Participant(Base):
@@ -165,6 +200,8 @@ class GradeItem(Base):
     __tablename__ = "grade_item"
     __table_args__ = (
         _one_of("kind", ItemKind, "ck_grade_item_kind"),
+        _one_of("hand_in", HandIn, "ck_grade_item_hand_in"),
+        _one_of("review_from", ReviewFrom, "ck_grade_item_review_from"),
         CheckConstraint("max_score > 0", name="ck_grade_item_max_score"),
         Index("ix_grade_item_course_id", "course_id"),
         {"schema": SCHEMA},
@@ -178,6 +215,15 @@ class GradeItem(Base):
     max_score: Mapped[Decimal] = mapped_column(Numeric(6, 2))
     published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)  # the grades
     created_at: Mapped[datetime] = _now()
+    # None: a draft. Students never get a draft, not even its title.
+    shown_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    hand_in: Mapped[str] = mapped_column(String(20), default="FILE", server_default="FILE")
+    review_from: Mapped[str] = mapped_column(String(20), default="GRADES_SHOWN", server_default="GRADES_SHOWN")
+    # the professor's own file for the assignment, if any
+    file_name: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    media_type: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    size_bytes: Mapped[int | None] = mapped_column(BigInteger, nullable=True)
+    storage_uri: Mapped[str | None] = mapped_column(String(500), nullable=True)
 
 
 class Grade(Base):
@@ -191,17 +237,83 @@ class Grade(Base):
 
 
 class Submission(Base):
-    """The file a student handed in. Handing in again replaces it."""
+    """What one student handed in for an assignment: files (SubmissionFile) or answers (ItemAnswer)."""
     __tablename__ = "submission"
     __table_args__ = (UniqueConstraint("item_id", "student_id", name="uq_submission_student"), {"schema": SCHEMA})
     submission_id: Mapped[uuid.UUID] = _id()
     item_id: Mapped[uuid.UUID] = _fk("education.grade_item.item_id", "CASCADE")
     student_id: Mapped[uuid.UUID] = _fk("core.student.user_id", "CASCADE")
+    submitted_at: Mapped[datetime] = _now()
+
+
+class SubmissionFile(Base):
+    """One handed-in file. Opened only by that student and the professors of the course."""
+    __tablename__ = "submission_file"
+    __table_args__ = (Index("ix_submission_file_submission_id", "submission_id"), {"schema": SCHEMA})
+    file_id: Mapped[uuid.UUID] = _id()
+    submission_id: Mapped[uuid.UUID] = _fk("education.submission.submission_id", "CASCADE")
     file_name: Mapped[str] = mapped_column(String(255))
     media_type: Mapped[str] = mapped_column(String(100))
     size_bytes: Mapped[int] = mapped_column(BigInteger)
     storage_uri: Mapped[str] = mapped_column(String(500))
-    submitted_at: Mapped[datetime] = _now()
+    added_at: Mapped[datetime] = _now()
+
+
+class ItemQuestion(Base):
+    """A question of an assignment answered in Nexora. correct is the index in options: never sent to students
+    before the due date."""
+    __tablename__ = "item_question"
+    __table_args__ = (
+        UniqueConstraint("item_id", "position", name="uq_item_question_position"),
+        CheckConstraint("points > 0", name="ck_item_question_points"),
+        {"schema": SCHEMA},
+    )
+    question_id: Mapped[uuid.UUID] = _id()
+    item_id: Mapped[uuid.UUID] = _fk("education.grade_item.item_id", "CASCADE")
+    position: Mapped[int] = mapped_column(Integer)
+    text: Mapped[str] = mapped_column(Text)
+    options: Mapped[list] = mapped_column(JSONB)
+    correct: Mapped[int] = mapped_column(Integer)
+    points: Mapped[Decimal] = mapped_column(Numeric(6, 2))
+
+
+class ItemAnswer(Base):
+    __tablename__ = "item_answer"
+    __table_args__ = {"schema": SCHEMA}
+    submission_id: Mapped[uuid.UUID] = _fk("education.submission.submission_id", "CASCADE", primary_key=True)
+    question_id: Mapped[uuid.UUID] = _fk("education.item_question.question_id", "CASCADE", primary_key=True)
+    chosen: Mapped[int] = mapped_column(Integer)
+
+
+class ItemComment(Base):
+    """Private comments on an assignment between one student (student_id) and the professors of the course."""
+    __tablename__ = "item_comment"
+    __table_args__ = (Index("ix_item_comment_thread", "item_id", "student_id", "created_at"), {"schema": SCHEMA})
+    comment_id: Mapped[uuid.UUID] = _id()
+    item_id: Mapped[uuid.UUID] = _fk("education.grade_item.item_id", "CASCADE")
+    student_id: Mapped[uuid.UUID] = _fk("core.student.user_id", "CASCADE")
+    author_id: Mapped[uuid.UUID] = _fk("core.user.user_id", "CASCADE")
+    text: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = _now()
+
+
+class Notification(Base):
+    """The bell. key joins repeated news into one line, like "3 students handed in Assignment 2"."""
+    __tablename__ = "notification"
+    __table_args__ = (
+        Index("ix_notification_user", "user_id", "created_at"),
+        Index("uq_notification_key", "user_id", "key", unique=True, postgresql_where=text("key IS NOT NULL")),
+        {"schema": SCHEMA},
+    )
+    notification_id: Mapped[uuid.UUID] = _id()
+    user_id: Mapped[uuid.UUID] = _fk("core.user.user_id", "CASCADE")
+    kind: Mapped[str] = mapped_column(String(30))
+    title: Mapped[str] = mapped_column(String(300))
+    link: Mapped[dict] = mapped_column(JSONB)
+    key: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    count: Mapped[int] = mapped_column(Integer, default=1, server_default="1")
+    created_at: Mapped[datetime] = _now()
+    read_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
 
 # ---------- lectures ----------
@@ -282,6 +394,8 @@ class GeneratedEducationalContent(Base):
     reviewed_by: Mapped[uuid.UUID | None] = _fk("core.professor.user_id", nullable=True)
     reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # why the professor rejected it; on a new draft: what the professor asked to change
+    review_note: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
 # ---------- quizzes ----------

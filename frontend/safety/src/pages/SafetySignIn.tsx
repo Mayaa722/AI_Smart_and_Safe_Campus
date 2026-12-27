@@ -1,6 +1,7 @@
 import { FormEvent, useState } from 'react';
 import { Activity, Lock, ShieldAlert, Video } from 'lucide-react';
 import { loginSafety } from '../api';
+import { NexoraLogo } from '../components/NexoraLogo';
 import type { User } from '../types';
 
 export function SafetySignIn({ onSignedIn }: { onSignedIn: (user: User) => void }) {
@@ -26,6 +27,7 @@ export function SafetySignIn({ onSignedIn }: { onSignedIn: (user: User) => void 
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'minmax(340px, 44%) 1fr', minHeight: '100vh' }}>
       <div
+        data-theme="dark"
         style={{
           background: 'linear-gradient(160deg, #0b1324 0%, #111c30 100%)',
           borderRight: '1px solid var(--ops-border)',
@@ -37,25 +39,10 @@ export function SafetySignIn({ onSignedIn }: { onSignedIn: (user: User) => void 
       >
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 42 }}>
-            <div
-              style={{
-                width: 40,
-                height: 40,
-                borderRadius: 10,
-                background: 'rgba(239, 84, 93, 0.18)',
-                color: '#ef545d',
-                display: 'grid',
-                placeItems: 'center',
-                fontWeight: 700,
-              }}
-            >
-              NU
-            </div>
-            <div>
-              <div style={{ fontSize: 16, fontWeight: 700 }}>Nile University</div>
-              <div style={{ fontSize: 12, color: 'var(--ops-muted)' }}>
-                Safety &amp; Medical Operations Portal
-              </div>
+            <NexoraLogo height={40} />
+            <div style={{ fontSize: 12, color: 'var(--ops-muted)' }}>
+              Safety &amp; Medical Operations Portal
+              <br />a Nile University graduation project
             </div>
           </div>
 
