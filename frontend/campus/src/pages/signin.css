@@ -1,0 +1,35 @@
+/* The Nexora sign-in page */
+.signin {
+  --nx-page: #f8fafc; --nx-field: #ffffff; --nx-text: #0f172a; --nx-soft: #475569; --nx-line: #cbd5e1; --nx-off: #94a3b8;
+  --nx-blue: #2563eb; --nx-teal: #0f766e; --nx-purple: #7c3aed; --nx-coral: #ff6b6b; --nx-bad: #be123c;
+  display: flex; justify-content: center; box-sizing: border-box; min-height: 100vh; padding: 80px 20px 40px;
+  background: var(--nx-page); color: var(--nx-text); font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+}
+.signin[data-dark] {
+  --nx-page: #0b1220; --nx-field: #111a2c; --nx-text: #f1f5f9; --nx-soft: #a8b6cb; --nx-line: #33425c; --nx-off: #475569;
+  --nx-teal: #2dd4bf; --nx-purple: #a78bfa; --nx-bad: #fda4af;
+  color-scheme: dark;
+}
+.signin-box { width: 100%; max-width: 350px; }
+.signin-brand { display: flex; flex-direction: column; align-items: center; margin-bottom: 36px; gap: 12px; text-align: center; color: var(--nx-soft); font-size: 17px; }
+.signin h1 { margin: 0 0 16px; font-family: 'Cairo', sans-serif; font-size: 24px; font-weight: 700; }
+.signin p { margin: 0; }
+.signin form { display: flex; flex-direction: column; }
+.signin label { margin-bottom: 6px; font-size: 14px; font-weight: 500; }
+.signin input { height: 42px; margin-bottom: 18px; padding: 0 12px; border: 1px solid var(--nx-line); border-radius: 8px; background: var(--nx-field); color: var(--nx-text); font: inherit; font-size: 15px; }
+.signin-go { height: 42px; border: 0; border-radius: 8px; background: var(--nx-blue); color: #ffffff; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.signin-go:disabled { opacity: 0.6; cursor: wait; }
+.signin :focus-visible { outline: 2px solid var(--nx-blue); outline-offset: 2px; }
+.signin .signin-note { margin-top: 18px; color: var(--nx-soft); font-size: 13.5px; }
+.signin .signin-error { margin-bottom: 14px; color: var(--nx-bad); font-size: 14px; }
+.signin-dark { display: flex; align-items: center; justify-content: space-between; margin-top: 34px; padding: 20px 10px 0; border-top: 1px solid var(--nx-line); font-size: 14px; }
+.signin-dark button { position: relative; width: 40px; height: 22px; padding: 0; border: 0; border-radius: 11px; background: var(--nx-off); cursor: pointer; }
+.signin-dark button::after { content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #ffffff; }
+.signin-dark button[aria-checked='true'] { background: var(--nx-blue); }
+.signin-dark button[aria-checked='true']::after { left: 21px; }
+.nx-stem, .nx-ink { fill: var(--nx-text); }
+.nx-body { fill: var(--nx-teal); }
+.nx-petal { fill: var(--nx-purple); }
+.nx-ring { stroke: var(--nx-text); }
+.nx-iris { fill: var(--nx-blue); }
+.nx-light { fill: var(--nx-coral); }
