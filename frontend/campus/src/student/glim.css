@@ -12,14 +12,14 @@
   /* Flat colours, no gradients. The page turns warm on a good day and greyer on a very low one. */
   --glim-sky: #f2f8fd;
   --glim-side: #e1f0fc;
-  --glim-block: #a9d4f5;
+  --glim-block: #bfdff8;
   --glim-paper: #ffffff;
-  --glim-ink: #2a2140;
+  --glim-ink: #12263f;
   --glim-soft: #5d5470;
   --glim-edge: #7a7290; /* outline of fields and choices: at least 3:1 on paper and on every sky */
   --glim-rule: #c9d8e8;
-  --glim-act: #4b3a8f;
-  --glim-act-deep: #3a2c72;
+  --glim-act: #23679f;
+  --glim-act-deep: #1b5280;
   --glim-tint: #e1f0fc;
   --glim-cloud: #ffffff;
   --glim-red: #a3291f;
@@ -355,7 +355,7 @@
 .glim-call { display: flex; flex-direction: column; align-items: center; padding: 16px; border-radius: 16px; background: var(--glim-act); color: var(--glim-paper); text-align: center; }
 .glim-call strong { font-family: var(--glim-display); font-size: 30px; line-height: 1.25; }
 
-/* The student's own colour. "Sky blue" is the default and keeps the sky that follows the mood;
+/* The student's own colour. "Baby blue" is the default and keeps the sky that follows the mood;
    the others stay as chosen. */
 :is(.glim, .glim-helper)[data-colour='teal'] { --glim-sky: #f1f9f8; --glim-side: #dcf0ee; --glim-tint: #dcf0ee; --glim-block: #a6dcd6; --glim-ink: #12302f; --glim-act: #0f6b66; --glim-act-deep: #0a504c; --glim-rule: #c3dedb; }
 :is(.glim, .glim-helper)[data-colour='sage'] { --glim-sky: #f5f8f1; --glim-side: #e6eede; --glim-tint: #e6eede; --glim-block: #c3d8b0; --glim-ink: #243021; --glim-act: #44663a; --glim-act-deep: #324c2b; --glim-rule: #d2ddc8; }
@@ -364,7 +364,7 @@
 .glim-swatches .glim-button { justify-content: flex-start; }
 .glim-swatches .glim-button[aria-pressed='true'] { border: 2px solid var(--glim-ink); }
 .glim-swatches i { width: 20px; height: 20px; border-radius: 50%; }
-.glim-swatches i[data-colour='sky'] { background: #a9d4f5; }
+.glim-swatches i[data-colour='sky'] { background: #bfdff8; }
 .glim-swatches i[data-colour='teal'] { background: #a6dcd6; }
 .glim-swatches i[data-colour='sage'] { background: #c3d8b0; }
 .glim-swatches i[data-colour='lavender'] { background: #cfc3f2; }
@@ -398,3 +398,21 @@
 .glim-month span { color: var(--glim-soft); font-size: 11px; }
 .glim-month i { aspect-ratio: 1; border-radius: 2px; background: var(--glim-rule); opacity: 0.45; }
 .glim-month i[data-mood] { opacity: 1; }
+
+/* Nexora purple. Weaker than the mood rules on purpose, so the sky still follows the mood. */
+:where(.glim, .glim-helper):where([data-colour='nexora']) { --glim-sky: #f9f8fe; --glim-side: #f1ecfd; --glim-tint: #f1ecfd; --glim-block: #d9caf9; --glim-ink: #0f172a; --glim-act: #7c3aed; --glim-act-deep: #6d28d9; --glim-rule: #dcd6ee; }
+.glim-helper[data-colour='nexora'] { --glim-ink: #0f172a; --glim-act: #7c3aed; }
+.glim-swatches i[data-colour='nexora'] { background: #7c3aed; }
+.glim-swatches i[data-colour] { flex: none; }
+
+/* The Nexora well-being logo */
+.glim-brand { display: flex; flex: none; align-items: center; margin-right: 8px; gap: 12px; }
+.glim-brand img { display: block; }
+.glim-wordmark { height: 26px; }
+.glim-butterfly { width: 26px; height: 26px; }
+.glim-brand .glim-butterfly { display: none; }
+.glim-brand span { padding-left: 12px; border-left: 1px solid var(--glim-rule); font-size: 15px; font-weight: 600; }
+@container glim (max-width: 620px) {
+  .glim-brand .glim-wordmark, .glim-brand span { display: none; }
+  .glim-brand .glim-butterfly { display: block; }
+}

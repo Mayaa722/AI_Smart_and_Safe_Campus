@@ -3,7 +3,8 @@ import { useSyncExternalStore } from 'react';
 import { getSavedUser } from '../api';
 
 export const COLOURS = [
-  { id: 'sky', name: 'Sky blue', scarf: '#6fb0e8', tail: '#4d8fc9' },
+  { id: 'sky', name: 'Baby blue', scarf: '#6fb0e8', tail: '#4d8fc9' },
+  { id: 'nexora', name: 'Nexora purple', scarf: '#7c3aed', tail: '#6d28d9' },
   { id: 'teal', name: 'Teal lagoon', scarf: '#2fa69d', tail: '#1f827a' },
   { id: 'sage', name: 'Sage garden', scarf: '#7a9e5c', tail: '#5e7f44' },
   { id: 'lavender', name: 'Soft lavender', scarf: '#8f79d6', tail: '#6f58b8' },

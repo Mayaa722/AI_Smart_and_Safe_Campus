@@ -28,6 +28,8 @@ import { GlimCharacter, GlimGreeting, GlimMood, type GlimPose } from './GlimChar
 import { GlimSchedule, type ScheduleItem } from './GlimSchedule';
 import { GlimActivity, GlimToday, type ActivityKey } from './GlimToday';
 import { ErrorNote, Notes } from './parts';
+import butterfly from './nexora-butterfly.svg';
+import wordmark from './nexora-wellbeing.svg';
 import './glim.css';
 
 const API = '/wellbeing/student';
@@ -158,6 +160,21 @@ export function GlimPage({ active, full, setFull, onCheckInsChanged, onOpenConse
     area.style.height = `${Math.min(area.scrollHeight, 160) || 28}px`;
   }, [input, active]);
   useEffect(() => onPose(pose), [pose, onPose]);
+  // The browser tab shows the butterfly while this is the page the student is on
+  useEffect(() => {
+    if (!active || panel) return;
+    const icon = document.createElement('link');
+    icon.rel = 'icon';
+    icon.type = 'image/svg+xml';
+    icon.href = butterfly;
+    const before = document.title;
+    document.head.append(icon);
+    document.title = 'Nexora Well-being';
+    return () => {
+      icon.remove();
+      document.title = before;
+    };
+  }, [active, panel]);
   // Before the first message the question and the message box stand together in the middle
   const empty = !opening && messages.length === 0 && !activity;
 
@@ -560,6 +577,11 @@ export function GlimPage({ active, full, setFull, onCheckInsChanged, onOpenConse
           >
             <Menu size={20} aria-hidden="true" />
           </button>
+          <span className="glim-brand">
+            <img className="glim-wordmark" src={wordmark} alt="Nexora" />
+            <img className="glim-butterfly" src={butterfly} alt="Nexora" />
+            <span>Well-being</span>
+          </span>
           <h1 dir="auto">{recent.find((c) => c.id === chatId)?.title ?? (messages.length ? 'Your chat' : 'Dafi')}</h1>
           {panel && (
             <button type="button" className="glim-button glim-quiet glim-icon-button" aria-label="Close" onClick={onLeave}>
