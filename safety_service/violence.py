@@ -7,6 +7,8 @@ The people count is only a number to show: a crowd is never an incident.
 """
 import hashlib
 import math
+import threading
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from itertools import count
 from pathlib import Path
@@ -75,6 +77,7 @@ class S3DModel:
         fast_people = device == "cpu" and (model_dir / PEOPLE_OPENVINO).is_dir()
         self.people_model = YOLO(str(model_dir / (PEOPLE_OPENVINO if fast_people else PEOPLE_FILE)), task="detect")
         self.people_device = "intel:cpu" if fast_people else "cpu"
+        self.people_lock = threading.Lock()  # the windows and the people boxes count in different threads
         # The first picture is slow (the model is loaded then), so do it now, not during the first live fight.
         self.find_people(np.zeros((480, 640, 3), np.uint8))
 
@@ -84,10 +87,11 @@ class S3DModel:
         return torch_logit(self.model, tensor, self.device)
 
     def find_people(self, frame_rgb) -> np.ndarray:
-        found = self.people_model.predict(cv2.cvtColor(frame_rgb, cv2.COLOR_RGB2BGR), classes=[0], conf=s3d.YOLO_CONF,
-                                          iou=s3d.YOLO_IOU, imgsz=s3d.YOLO_IMGSZ, device=self.people_device,
-                                          verbose=False)[0]
-        return found.boxes.xyxy.cpu().numpy().reshape(-1, 4)
+        with self.people_lock:
+            found = self.people_model.predict(cv2.cvtColor(frame_rgb, cv2.COLOR_RGB2BGR), classes=[0],
+                                              conf=s3d.YOLO_CONF, iou=s3d.YOLO_IOU, imgsz=s3d.YOLO_IMGSZ,
+                                              device=self.people_device, verbose=False)[0]
+            return found.boxes.xyxy.cpu().numpy().reshape(-1, 4)
 
     def people_in(self, frame_bgr) -> list:
         """(x1, y1, x2, y2, in_group) of each person in one frame, for the boxes on the playing video."""
@@ -268,9 +272,12 @@ class _Window:
 
 class ViolenceScan:
     """Receives every frame of one video and scores each window as soon as it is complete.
-    on_window(score, evidence_frame_bgr) is called for every window."""
+    on_window(score, evidence_frame_bgr) is called for every window.
+    in_background: score in another thread. At most one window waits, so the scan never falls far behind."""
 
-    def __init__(self, model, fps: float, total: int, on_window):
+    def __init__(self, model, fps: float, total: int, on_window, in_background: bool = False):
+        self.worker = ThreadPoolExecutor(max_workers=1) if in_background else None
+        self.running = None
         self.model, self.fps, self.on_window = model, fps, on_window
         self.windows = window_indices(fps, total)
         self.upcoming = next(self.windows)
@@ -286,12 +293,30 @@ class ViolenceScan:
             if n in window.needed:
                 window.add(n, frame_bgr)
         for window in [w for w in self.open if w.last <= n]:
-            self._score(window)
+            self._start(window)
             self.open.remove(window)
+
+    def _start(self, window: _Window) -> None:
+        self.wait()
+        if self.worker:
+            self.running = self.worker.submit(self._score, window)
+        else:
+            self._score(window)
+
+    def wait(self) -> None:
+        """Until the window in the background is reported. A problem in it is raised here."""
+        running, self.running = self.running, None
+        if running:
+            running.result()
+
+    def close(self) -> None:
+        if self.worker:
+            self.worker.shutdown(wait=True)
 
     def finish(self) -> None:
         """The video ended inside a window (wrong or unknown length): score it when at least half of
         its frames were read, or when it is the only one. Missing frames repeat the last one."""
+        self.wait()
         for window in self.open:
             if window.small and (len(window.small) >= NUM_FRAMES // 2 or self.scored == 0):
                 self._score(window)

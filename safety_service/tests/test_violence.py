@@ -2,6 +2,8 @@
 the score script, with a fake model. The last tests use the real models and are skipped without them."""
 import csv
 import sys
+import threading
+import time
 import uuid
 from pathlib import Path
 
@@ -11,6 +13,7 @@ import pytest
 
 import jobs
 import main
+import video
 import violence
 import violence_expc as expc
 import violence_s3d as s3d
@@ -208,6 +211,61 @@ def test_a_fire_the_backend_ignored_turns_nothing_off(tmp_path):
     backend.answers = {"FIRE": "ignored_cooldown"}
     jobs.run_job(str(uuid.uuid4()), 600, lambda f: [(1, 0.7, 0, 0, 32, 24)], backend, violence=model)
     assert all(len(f["boxes"]) == 2 for p in backend.parts for f in p["frames"])
+
+
+def test_a_slow_violence_window_does_not_hold_up_fire_and_smoke(tmp_path):
+    model, busy, overlapped = FakeViolence(people=(2,)), threading.Event(), []
+    original = model.score_window
+
+    def slow(frames, full):
+        busy.set()
+        time.sleep(0.3)
+        busy.clear()
+        return original(frames, full)
+
+    model.score_window = slow
+    job(make_video(tmp_path / "a.avi", 6.1), model, lambda frame: overlapped.append(busy.is_set()) or [])
+    assert any(overlapped)
+
+
+def test_a_fight_before_the_fire_is_reported_before_it(tmp_path):
+    model = FakeViolence(scores=(0.9, 0.1), people=(2,))
+    original, calls = model.score_window, []
+    model.score_window = lambda *args: time.sleep(0.4) or original(*args)
+
+    def find(frame):  # the fire starts at 2.4 s, while the first window is still being scored
+        calls.append(1)
+        return [(1, 0.7, 0, 0, 32, 24)] if len(calls) > 12 else []
+
+    _, backend = job(make_video(tmp_path / "a.avi", 4.1), model, find)
+    assert [d["event_type"] for d in backend.detections][:2] == ["VIOLENCE", "FIRE"]
+
+
+def test_a_problem_in_a_background_window_fails_the_job(tmp_path):
+    model = FakeViolence()
+
+    def broken(*_):
+        raise RuntimeError("model")
+
+    model.score_window = broken
+    outcome, backend = job(make_video(tmp_path / "a.avi", 4.1), model)
+    assert outcome["status"] == "FAILED" and backend.statuses[-1]["status"] == "FAILED"
+
+
+def test_the_limits_go_with_the_boxes_and_people_are_found_in_every_second_frame(tmp_path):
+    model, counted = FakeViolence(), []
+    model.people_in = lambda frame: counted.append(1) or [(0, 0, 160, 120, False)]
+    backend = FakeBackend(make_video(tmp_path / "a.avi", 2))
+    jobs.run_job(str(uuid.uuid4()), 600, lambda f: [], backend, violence=model, limits={"fire": 0.21, "smoke": 0.29})
+    frames = [f for p in backend.parts for f in p["frames"]]
+    assert len(frames) == 10 and len(counted) == 5 and all(len(f["boxes"]) == 1 for f in frames)
+    assert backend.parts[0]["limits"] == {"fire": 0.21, "smoke": 0.29, "violence": ALERT, "possible_violence": FLOOR}
+
+
+def test_a_slow_check_is_reported_every_second(tmp_path, monkeypatch):
+    monkeypatch.setattr(video, "REPORT_SECONDS", 0.0)
+    _, backend = job(make_video(tmp_path / "a.avi", 2), None)
+    assert len(backend.parts) == 10  # after every checked frame
 
 
 # ---------- the score rules ----------

@@ -4,10 +4,13 @@
 - Big frames are shrunk to 1280 px, as in the Flask demo, before detection.
 - For each class (smoke, fire) at most ONE detection is sent per second of video:
   the frame with the highest confidence in that second, with its boxes drawn, as evidence.
-- Violence is checked in the same pass, one 2-second window at a time (violence.py).
+- Violence is checked in the same pass, one 2-second window at a time (violence.py), in its own thread, so
+  fire and smoke do not wait for it.
 - Every checked frame also goes to on_frame, for the boxes Security sees on the playing video (track.py).
-- A video that browsers cannot play (AVI, MKV, unusual codecs) is copied to WebM in the same pass.
+- A video that browsers cannot play (AVI, MKV, unusual codecs) is copied to WebM after the check, because
+  writing the copy is slower than the models and would delay the alerts.
 """
+import time
 from dataclasses import dataclass, field
 
 import cv2
@@ -18,6 +21,7 @@ MAX_SIDE = 1280  # same as the Flask demo
 EVENT_TYPES = {0: "SMOKE", 1: "FIRE"}
 COLORS = {0: (255, 170, 40), 1: (0, 0, 255)}  # same as the demo
 EVIDENCE_MAX_BYTES = 2_000_000  # the backend refuses bigger images
+REPORT_SECONDS = 1.0  # Security follows the check on the playing video, so it is reported this often
 
 
 class VideoError(Exception):
@@ -30,6 +34,7 @@ class Result:
     frames_read: int = 0
     frames_checked: int = 0
     detections_sent: int = 0
+    violence_sent: int = 0  # part of detections_sent
     best: dict = field(default_factory=dict)          # "FIRE"/"SMOKE" -> highest confidence
     seconds_with: dict = field(default_factory=dict)  # "FIRE"/"SMOKE" -> seconds of video with it
     smoke_confidences: list = field(default_factory=list)  # best smoke confidence of each second
@@ -67,22 +72,41 @@ def jpeg(frame) -> bytes:
 
 
 def browser_can_play(path, cap) -> bool:
-    """MP4 or MOV with H.264 inside."""
+    """MP4 or MOV with H.264, AV1 or VP9 inside (Chrome, Edge and Firefox)."""
     with open(path, "rb") as file:
         mp4 = file.read(12)[4:8] == b"ftyp"
     codec = int(cap.get(cv2.CAP_PROP_FOURCC)).to_bytes(4, "little", signed=False).lower()
-    return mp4 and codec in (b"avc1", b"h264", b"avc3", b"x264")
+    return mp4 and codec in (b"avc1", b"h264", b"avc3", b"x264", b"av01", b"vp09", b"vp90")
+
+
+def write_copy(path, target, fps: float) -> None:
+    """A WebM copy with a fixed number of frames per second."""
+    cap, copy = cv2.VideoCapture(str(path)), None
+    try:
+        while True:
+            ok, frame = cap.read()
+            if not ok:
+                break
+            small = shrink(frame)
+            if copy is None:
+                copy = cv2.VideoWriter(str(target), cv2.VideoWriter_fourcc(*"VP80"), fps,
+                                       (small.shape[1], small.shape[0]))
+            copy.write(small)
+    finally:
+        cap.release()
+        if copy is not None:
+            copy.release()
 
 
 def process(path, find, send, progress=lambda percent, duration: None,
             sample_fps: float = 5, max_seconds: float = 600, start_violence=None,
             on_frame=None, copy_to=None) -> Result:
     """find(frame) -> boxes; send(event_type, confidence, jpeg_bytes, offset_seconds);
-    progress(percent, duration_seconds). Raises VideoError for a bad or too long video.
+    progress(percent, duration_seconds), every 5% and every second. Raises VideoError for a bad or too long video.
     start_violence(fps, total_frames, send) -> ViolenceScan, or None to skip violence.
     on_frame(seconds, frame, boxes) is called for every checked frame. copy_to: where to write the WebM copy
     when browsers cannot play the video."""
-    cap, copy = cv2.VideoCapture(str(path)), None
+    cap, scan = cv2.VideoCapture(str(path)), None
     try:
         if not cap.isOpened():
             raise VideoError("Could not read this video")
@@ -96,7 +120,7 @@ def process(path, find, send, progress=lambda percent, duration: None,
             raise VideoError(too_long)
 
         step = max(fps / sample_fps, 1.0)
-        next_sample, second, last_percent = 0.0, 0, -1
+        next_sample, second, last_percent, last_report = 0.0, 0, -1, time.monotonic()
         best_in_second: dict[int, tuple] = {}  # class -> (confidence, frame, boxes, offset)
 
         def flush():
@@ -113,7 +137,7 @@ def process(path, find, send, progress=lambda percent, duration: None,
 
         def send_violence(confidence, image, offset, **more):
             answer = send("VIOLENCE", confidence, image, offset, **more)
-            result.detections_sent += 1
+            result.violence_sent += 1
             result.best["VIOLENCE"] = max(result.best.get("VIOLENCE", 0), confidence)
             return answer
 
@@ -132,12 +156,6 @@ def process(path, find, send, progress=lambda percent, duration: None,
             if int(n / fps) != second:  # before the violence window, so a fire in it is already reported
                 flush()
                 second = int(n / fps)
-            if copying:
-                small = shrink(frame)
-                if copy is None:
-                    copy = cv2.VideoWriter(str(copy_to), cv2.VideoWriter_fourcc(*"VP80"), fps,
-                                           (small.shape[1], small.shape[0]))
-                copy.write(small)
             # The browser shows a frame at its own time. The copy has a fixed number of frames per second.
             shown_at = 0 if copying else cap.get(cv2.CAP_PROP_POS_MSEC) / 1000
             if scan:
@@ -159,19 +177,22 @@ def process(path, find, send, progress=lambda percent, duration: None,
                         best_in_second[c] = (confidence, frame, boxes, round(offset, 2))
             if total > 0:
                 percent = min(99, int(100 * n / total))
-                if percent >= last_percent + 5:
-                    last_percent = percent
+                if percent >= last_percent + 5 or time.monotonic() - last_report >= REPORT_SECONDS:
+                    last_percent, last_report = percent, time.monotonic()
                     progress(percent, result.duration_seconds)
         flush()
         if scan:
             scan.finish()
+            result.detections_sent += result.violence_sent
             result.violence_windows, result.max_people = scan.scored, scan.max_people
         if result.frames_read == 0:
             raise VideoError("Could not read this video")
         if result.duration_seconds is None:
             result.duration_seconds = round(result.frames_read / fps, 2)
+        if copying:
+            write_copy(path, copy_to, fps)
         return result
     finally:
+        if scan:
+            scan.close()
         cap.release()
-        if copy is not None:
-            copy.release()

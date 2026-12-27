@@ -62,7 +62,7 @@ export function VideoPage({ id, seconds, uploads, incidents, ready, hidden, onHi
                 <h2>{chosen.location}</h2>
                 <p className="muted">{chosen.file_name}</p>
               </div>
-              {found.map((i) => (
+              {found.filter(inReview).map((i) => (
                 <Found key={i.incident_id} incident={i} />
               ))}
               {found.length === 0 && chosen.status === 'DONE' && (
@@ -108,6 +108,10 @@ export function VideoPage({ id, seconds, uploads, incidents, ready, hidden, onHi
               ) : (
                 <VideoStage key={chosen.upload_id} upload={chosen} jump={jump} />
               )}
+              {/* What Security already dealt with goes below, so it does not push the video down. */}
+              {found.filter((i) => !inReview(i)).map((i) => (
+                <Found key={i.incident_id} incident={i} />
+              ))}
             </>
           ) : (
             <div className="screen">

@@ -105,7 +105,10 @@ function Filter<T extends string>({ name, options, value, onChange }: { name: st
 }
 
 function LogRow({ incident: i }: { incident: IncidentItem }) {
-  const reached = i.status === 'LOGGED' ? 1 : i.status === 'DISMISSED' ? 2 : 4;
+  const dismissed = i.status === 'DISMISSED';
+  const reached = i.status === 'LOGGED' ? 1 : dismissed ? 3 : 4;
+  // A dismissed incident ends before the mark where the campus is told.
+  const steps = dismissed ? ['Detected', 'Reviewed', 'Dismissed'] : ['Detected', 'Reviewed', 'Campus alerted', 'Closed'];
   const passed = (to: string | null) => (to ? duration(Date.parse(to) - Date.parse(i.detected_at)) : '');
   const [end, note] =
     i.status === 'LOGGED'
@@ -125,8 +128,8 @@ function LogRow({ incident: i }: { incident: IncidentItem }) {
         <p>{i.location}</p>
         <p className="muted">{clock(i.detected_at)}</p>
       </div>
-      <ol className={`trip reached-${reached}`}>
-        {['Detected', 'Reviewed', 'Campus alerted', 'Closed'].map((label, k) => (
+      <ol className={`trip reached-${reached}${dismissed ? ' dismissed' : ''}`}>
+        {steps.map((label, k) => (
           <li key={label} className={k < reached ? 'on' : ''}>
             <i />
             {k < reached && <span>{label}</span>}

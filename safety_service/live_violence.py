@@ -55,7 +55,7 @@ class Turn:
 
     def __getattr__(self, name):
         value = getattr(self.shared.model, name)
-        if name not in ("score_window", "people_in"):
+        if name != "score_window":  # people_in has its own lock, so the fire check does not wait for a window
             return value
         return lambda *args: self.shared.run(self.live, value, *args)
 

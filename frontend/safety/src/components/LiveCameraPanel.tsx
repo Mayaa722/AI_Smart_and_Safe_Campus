@@ -3,6 +3,7 @@ import { getToken } from '../api';
 import type { CameraItem } from '../types';
 import { LensPicture } from './Brand';
 import { Icon, type IconName } from './Icon';
+import type { RunningCamera } from './LiveMirror';
 import { ErrorNote } from './Shell';
 
 interface Box {
@@ -51,8 +52,8 @@ interface Props {
   /** Another page is open: only the small picture is shown */
   away: boolean;
   onExpired: () => void;
-  /** The camera that is running, or '' */
-  onRunning: (cameraId: string) => void;
+  /** The camera that is running, or null */
+  onRunning: (camera: RunningCamera | null) => void;
 }
 
 /** Sends the picture of this computer's camera to the models and draws what they see. Stops at sign-out. */
@@ -95,7 +96,9 @@ export function LiveCameraPanel({ cameras, away, onExpired, onRunning }: Props) 
   const reportRunning = useRef(onRunning);
   reportRunning.current = onRunning;
   useEffect(() => {
-    reportRunning.current(phase === 'on' ? cameraId : '');
+    const stream = streamRef.current;
+    const boxes = overlayRef.current;
+    reportRunning.current(phase === 'on' && stream && boxes ? { cameraId, stream, boxes } : null);
   }, [phase, cameraId]);
 
   const drawBoxes = (boxes: Box[], width: number, height: number) => {

@@ -189,7 +189,7 @@ def test_model_is_warmed_up_before_the_first_real_frame(tmp_path, monkeypatch):
     monkeypatch.setattr(fire_smoke, "load", lambda sel, device: ("model", device))
     monkeypatch.setattr(fire_smoke, "detect", lambda model, frame, sel, device: (seen.append(frame.shape), ([], 1.0))[1])
     fire_smoke.Detector(tmp_path, None, None, "intel:cpu")
-    assert seen == [(480, 640, 3)]
+    assert seen == [(480, 640, 3), (720, 1280, 3), (1280, 720, 3)]
 
 
 # ---------- a full job with a fake backend ----------
@@ -283,7 +283,7 @@ def test_a_video_browsers_cannot_play_is_copied(tmp_path):
 
 @pytest.mark.parametrize("start, codec, expected", [
     (b"\0\0\0\x18ftypmp42", "avc1", True), (b"\0\0\0\x18ftypqt  ", "h264", True),
-    (b"\0\0\0\x18ftypmp42", "hvc1", False), (b"RIFF\0\0\0\0AVI ", "H264", False)])
+    (b"\0\0\0\x18ftypisom", "av01", True), (b"\0\0\0\x18ftypmp42", "hvc1", False), (b"RIFF\0\0\0\0AVI ", "H264", False)])
 def test_which_videos_browsers_can_play(tmp_path, start, codec, expected):
     (tmp_path / "v").write_bytes(start)
     cap = SimpleNamespace(get=lambda prop: float(cv2.VideoWriter_fourcc(*codec)))

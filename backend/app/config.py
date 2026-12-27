@@ -51,7 +51,8 @@ class Settings(BaseSettings):
     severity_smoke: str = "MEDIUM"
     severity_violence: str = "HIGH"
     severity_violence_borderline: str = "MEDIUM"
-    incident_cooldown_seconds: int = 60
+    incident_cooldown_seconds: int = 60  # a camera is quiet this long after an incident is closed
+    dismissed_cooldown_seconds: int = 600  # and this long after Security dismissed one
     review_timeout_seconds: int = 60
     alert_retry_seconds: int = 10
     alert_max_attempts: int = 3

@@ -27,6 +27,8 @@ interface Boxes {
   }[];
   fire_from: number | null;
   crowd_threshold: number;
+  /** The scores from which each model reports something. Missing for videos checked before they were kept. */
+  limits?: Partial<Record<'fire' | 'smoke' | 'violence' | 'possible_violence', number>> | null;
 }
 
 type Kind = 'FIRE' | 'SMOKE' | 'VIOLENCE' | 'CROWD';
@@ -41,6 +43,8 @@ interface Props {
   upload: VideoUploadItem;
   /** Jump to this second. A new object jumps again, also to the same second. */
   jump: { seconds: number } | null;
+  /** Start again at the end */
+  loop?: boolean;
 }
 
 const KINDS: { kind: Kind; name: string; icon: IconName }[] = [
@@ -52,6 +56,8 @@ const KINDS: { kind: Kind; name: string; icon: IconName }[] = [
 // Boxes are drawn on the video, so these colors are light in both themes.
 const COLOR: Record<Kind, string> = { FIRE: '#ff8a6d', SMOKE: '#9cc9ff', VIOLENCE: '#e9a9f2', CROWD: '#f5c86b' };
 const PERSON = '#7fe0b5';
+const POLL_MS = 1000; // while the models work, their newest boxes are asked for this often
+const AT_THE_END = 0.15; // seconds: closer than this to the last checked frame, the video waits
 const HOLD = 0.6; // seconds a box or an alarm stays, so it does not flicker between two checked frames
 
 function alarmsIn(data: Boxes): Record<Kind, Span[]> {
@@ -86,9 +92,10 @@ function frameAt(frames: Boxes['frames'], t: number) {
 }
 
 const at = (seconds: number) => clock(seconds * 1000);
+const score = (value: number) => `${Math.round(value * 100)}%`;
 
 /** Plays an uploaded video with the boxes and alarms of all models on it. */
-export function VideoStage({ upload, jump }: Props) {
+export function VideoStage({ upload, jump, loop = false }: Props) {
   const [url, setUrl] = useState('');
   const [problem, setProblem] = useState('');
   const [data, setData] = useState<Boxes | null>(null);
@@ -98,8 +105,9 @@ export function VideoStage({ upload, jump }: Props) {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const touched = useRef(false); // the user played or searched: stop following the models
+  const touched = useRef(false); // the user played or searched: do not start again when the check ends
   const wasRunning = useRef(false);
+  const [held, setHeld] = useState(false); // the user pressed pause during the check
 
   const id = upload.upload_id;
   const running = upload.status === 'UPLOADED' || upload.status === 'PROCESSING';
@@ -122,49 +130,95 @@ export function VideoStage({ upload, jump }: Props) {
     };
   }, [id, reload, attempt]);
 
-  // The boxes: again at every step of the analysis.
+  // The boxes: every second while the models work, and once more when they are done.
   useEffect(() => {
     let cancelled = false;
-    apiFetch<Boxes>(`/safety/uploads/${id}/boxes`)
-      .then((next) => !cancelled && setData(next))
-      .catch(() => {});
+    let timer = 0;
+    const load = () => {
+      apiFetch<Boxes>(`/safety/uploads/${id}/boxes`)
+        .then((next) => !cancelled && setData(next))
+        .catch(() => {})
+        .finally(() => {
+          if (running && !cancelled) timer = window.setTimeout(load, POLL_MS);
+        });
+    };
+    load();
     return () => {
       cancelled = true;
+      window.clearTimeout(timer);
     };
-  }, [id, upload.status, upload.progress_percent]);
+  }, [id, running]);
 
-  // While the models work, the picture follows them. When they are done the video plays from the start.
+  const lastChecked = data?.frames.length ? data.frames[data.frames.length - 1].t : 0;
+  const lastCheckedRef = useRef(lastChecked);
+  lastCheckedRef.current = lastChecked;
+
+  // While the models work, the video plays right behind them: it never shows a part they have not checked, and it
+  // plays slower when they are slower.
+  useEffect(() => {
+    if (!running || !url) return;
+    if (!wasRunning.current) setHeld(false);
+    wasRunning.current = true;
+    let joined = false;
+    const timer = window.setInterval(() => {
+      const video = videoRef.current;
+      const last = lastCheckedRef.current;
+      if (!video || video.readyState < 1 || !last) return;
+      if (!joined) {
+        joined = true;
+        if (!touched.current && last > 3) video.currentTime = last - 2; // the check was already going on
+      }
+      const behind = last - video.currentTime;
+      if (held || behind <= AT_THE_END) {
+        if (!video.paused) video.pause();
+        return;
+      }
+      const speed = Math.min(1, Math.max(0.25, behind / 2));
+      if (Math.abs(video.playbackRate - speed) > 0.08 || speed === 1) video.playbackRate = speed;
+      if (video.paused) video.play().catch(() => {});
+    }, 150);
+    return () => window.clearInterval(timer);
+  }, [running, url, held]);
+
+  // The check is done: play from the start, or go on where the user is.
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || !url || !data || touched.current) return;
-    if (running) {
-      wasRunning.current = true;
-      const last = data.frames[data.frames.length - 1];
-      if (last) video.currentTime = last.t;
-    } else if (wasRunning.current && upload.status === 'DONE') {
-      wasRunning.current = false;
-      video.currentTime = 0;
-      video.play().catch(() => {});
-    }
-  }, [data, running, upload.status, url]);
-
-  const goTo = useCallback((seconds: number) => {
-    const video = videoRef.current;
-    if (!video) return;
-    touched.current = true;
-    video.currentTime = Math.max(0, seconds);
+    if (!video || !url || running || !wasRunning.current) return;
+    wasRunning.current = false;
+    video.playbackRate = 1;
+    if (upload.status !== 'DONE' || held) return;
+    if (!touched.current) video.currentTime = 0;
     video.play().catch(() => {});
-  }, []);
+  }, [running, upload.status, url, held]);
+
+  const goTo = useCallback(
+    (seconds: number, play = true) => {
+      const video = videoRef.current;
+      if (!video) return;
+      touched.current = true;
+      video.currentTime = Math.max(0, running ? Math.min(seconds, lastCheckedRef.current) : seconds);
+      if (!play) return;
+      setHeld(false);
+      if (!running) video.play().catch(() => {});
+    },
+    [running],
+  );
 
   const toggleFullScreen = () => {
     if (document.fullscreenElement) document.exitFullscreen();
     else stageRef.current?.requestFullscreen().catch(() => {});
   };
 
+  const goToRef = useRef(goTo);
+  goToRef.current = goTo;
   const ready = duration > 0;
+  const canJump = ready && (!running || lastChecked > 0); // before that there is no checked part to go to
+  const jumped = useRef<Props['jump']>(null);
   useEffect(() => {
-    if (jump && ready) goTo(jump.seconds - 1);
-  }, [jump, ready, goTo]);
+    if (!jump || !canJump || jumped.current === jump) return;
+    jumped.current = jump;
+    goToRef.current(jump.seconds - 1);
+  }, [jump, canJump]);
 
   const spans = data ? alarmsIn(data) : null;
   const spansRef = useRef(spans);
@@ -244,15 +298,40 @@ export function VideoStage({ upload, jump }: Props) {
   if (now('SMOKE')) alarms.push({ kind: 'SMOKE', text: 'Smoke' });
   if (violence) alarms.push({ kind: 'VIOLENCE', text: violence.possible ? 'Possible violence' : 'Violence' });
   if (now('CROWD')) alarms.push({ kind: 'CROWD', text: people ? `Crowded, ${people} people` : 'Crowded' });
-  const lastChecked = data?.frames.length ? data.frames[data.frames.length - 1].t : 0;
   const length = duration || lastChecked;
   const percent = (seconds: number) => `${length ? Math.min(100, (100 * seconds) / length) : 0}%`;
+
+  const showPause = running ? !held : playing;
+
+  // What each model sees at this moment, next to the score from which it reports something.
+  const recent = data?.frames.filter((f) => f.t <= time + 0.02 && time - f.t < HOLD).flatMap((f) => f.boxes) ?? [];
+  const best = (label: Box['label']) => Math.max(0, ...recent.filter((b) => b.label === label).map((b) => b.confidence ?? 0));
+  // A window is scored a little after its pictures, so the last score stays until the next one is ready.
+  const shownWindow = data?.windows.filter((w) => time >= w.start && time <= w.end + 4).pop();
+  const limit = (value?: number) => (value == null ? '' : `reports from ${score(value)}`);
+  const readings: { kind: Kind; value: string; note: string; on: boolean }[] = [
+    { kind: 'FIRE', value: best('FIRE') ? score(best('FIRE')) : 'None', note: limit(data?.limits?.fire), on: best('FIRE') > 0 },
+    { kind: 'SMOKE', value: best('SMOKE') ? score(best('SMOKE')) : 'None', note: limit(data?.limits?.smoke), on: best('SMOKE') > 0 },
+    {
+      kind: 'VIOLENCE',
+      value: shownWindow ? score(shownWindow.score) : 'Checking',
+      note: limit(data?.limits?.violence),
+      on: Boolean(shownWindow?.alarm),
+    },
+    {
+      kind: 'CROWD',
+      value: fireOff ? 'Off' : `${people} ${people === 1 ? 'person' : 'people'}`,
+      note: `crowd from ${data?.crowd_threshold ?? ''}`,
+      on: Boolean(now('CROWD')),
+    },
+  ];
 
   const togglePlay = () => {
     const video = videoRef.current;
     if (!video) return;
     touched.current = true;
-    if (video.paused) video.play().catch(() => {});
+    if (running) setHeld(!held); // the video follows the models, see above
+    else if (video.paused) video.play().catch(() => {});
     else video.pause();
   };
 
@@ -264,15 +343,13 @@ export function VideoStage({ upload, jump }: Props) {
             ref={videoRef}
             src={url}
             muted
+            loop={loop && !running}
             playsInline
             disablePictureInPicture
             onClick={togglePlay}
             onLoadedMetadata={(e) => setDuration(Number.isFinite(e.currentTarget.duration) ? e.currentTarget.duration : 0)}
             onDurationChange={(e) => Number.isFinite(e.currentTarget.duration) && setDuration(e.currentTarget.duration)}
-            onPlay={() => {
-              setPlaying(true);
-              if (running) touched.current = true;
-            }}
+            onPlay={() => setPlaying(true)}
             onPause={() => setPlaying(false)}
             onError={() => {
               if (running) setNeedsCopy(true);
@@ -305,8 +382,8 @@ export function VideoStage({ upload, jump }: Props) {
 
       {!problem && (
         <div className="player">
-          <button type="button" className="play" onClick={togglePlay} disabled={!ready} aria-label={playing ? 'Pause' : 'Play'}>
-            <Icon name={playing ? 'pause' : 'play'} size={24} />
+          <button type="button" className="play" onClick={togglePlay} disabled={!ready} aria-label={showPause ? 'Pause' : 'Play'}>
+            <Icon name={showPause ? 'pause' : 'play'} size={24} />
           </button>
           <input
             type="range"
@@ -317,12 +394,7 @@ export function VideoStage({ upload, jump }: Props) {
             disabled={!ready}
             aria-label="Position in the video"
             aria-valuetext={at(time)}
-            onChange={(e) => {
-              const video = videoRef.current;
-              if (!video) return;
-              touched.current = true;
-              video.currentTime = Number(e.target.value);
-            }}
+            onChange={(e) => goTo(Number(e.target.value), false)}
           />
           <time>
             {at(time)} / {at(length)}
@@ -353,11 +425,25 @@ export function VideoStage({ upload, jump }: Props) {
             )}
           </span>
         )}
+        {running && lastChecked > 0 && (
+          <small>
+            Playing with the models: {at(lastChecked)} of {at(length)} checked
+          </small>
+        )}
         {fireOff && <small>Violence and crowd are off on the picture: there is a fire.</small>}
       </div>
 
       {spans && data?.available && length > 0 && (
         <>
+          <dl className="readings">
+            {readings.map(({ kind, value, note, on }) => (
+              <div key={kind} className={`${kind.toLowerCase()}${on ? ' on' : ''}`}>
+                <dt>{KINDS.find((k) => k.kind === kind)!.name}</dt>
+                <dd>{checked ? value : '–'}</dd>
+                <small>{note}</small>
+              </div>
+            ))}
+          </dl>
           <div className="timeline">
             <div className="playhead">
               <b style={{ left: percent(time) }} />

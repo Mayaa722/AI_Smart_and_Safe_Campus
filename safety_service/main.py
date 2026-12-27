@@ -52,7 +52,8 @@ async def lifespan(app: FastAPI):
     shared = SharedModel(violence) if violence else None
     app.state.live_violence = Turn(shared, live=True) if shared else None
     app.state.worker = Worker(one_at_a_time, backend, settings.sample_fps,
-                              Turn(shared, live=False) if shared else None, rules)
+                              Turn(shared, live=False) if shared else None, rules,
+                              (getattr(app.state, "model_info", None) or {}).get("thresholds"))
     yield
 
 

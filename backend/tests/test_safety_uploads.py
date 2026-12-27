@@ -294,6 +294,19 @@ def _incident(db, incident_id) -> Incident:
     return db.get(Incident, incident_id)
 
 
+def test_a_dismissed_danger_is_not_reported_again_in_the_same_video(client, db, security, fake_service):
+    upload_id = upload(client, security[1]).json()["upload_id"]
+    fire = detect_upload(client, upload_id, "FIRE", 0.6, 4)
+    client.post(f"/safety/incidents/{fire['incident_id']}/dismiss", headers=bearer(security[1]),
+                json={"reason": "Cooking video"})
+    db.execute(update(Incident).values(closed_at=now() - timedelta(days=1)))
+    db.commit()
+    assert detect_upload(client, upload_id, "FIRE", 0.9, 90)["result"] == "ignored_cooldown"
+    assert detect_upload(client, upload_id, "SMOKE", 0.9, 91)["result"] == "ignored_cooldown"
+    again = upload(client, security[1], name="again.mp4").json()["upload_id"]
+    assert detect_upload(client, again, "FIRE", 0.9, 4)["result"] == "created"
+
+
 def test_detection_from_a_video_opens_an_incident_with_its_time(client, db, security, fake_service):
     upload_id = upload(client, security[1], location="Cafeteria").json()["upload_id"]
     result = detect_upload(client, upload_id, "FIRE", 0.6, 12.4)
@@ -443,11 +456,12 @@ def test_security_gets_the_boxes_while_the_video_is_checked(client, security, fa
     report(client, upload_id, status="PROCESSING")
     window = {"start": 0, "end": 2, "score": 0.6, "people": 3, "alarm": "POSSIBLE_VIOLENCE"}
     assert _boxes(client, upload_id, [{"t": 0, "boxes": []}], windows=[window]).status_code == 204
-    assert _boxes(client, upload_id, [{"t": 0.2, "boxes": [BOX]}], fire_from=0.2).status_code == 204
+    assert _boxes(client, upload_id, [{"t": 0.2, "boxes": [BOX]}], fire_from=0.2,
+                  limits={"fire": 0.21}).status_code == 204
     seen = client.get(url, headers=bearer(security[1])).json()
     assert [f["t"] for f in seen["frames"]] == [0, 0.2] and seen["frames"][1]["boxes"][0]["x2"] == 0.5
     assert seen["windows"][0]["alarm"] == "POSSIBLE_VIOLENCE" and seen["fire_from"] == 0.2
-    assert seen["crowd_threshold"] == settings.crowd_threshold
+    assert seen["crowd_threshold"] == settings.crowd_threshold and seen["limits"] == {"fire": 0.21}
     assert client.get(url, headers=bearer(signed_in(Role.CLINIC)[1])).status_code == 403
     assert client.get(url).status_code == 401
     assert client.post(f"/internal/uploads/{upload_id}/boxes", json={"frames": []}).status_code == 401

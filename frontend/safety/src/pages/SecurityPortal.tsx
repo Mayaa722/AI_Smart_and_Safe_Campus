@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ErrorNote, OfflineBar, Taskbar, UrgentBar } from '../components/Shell';
+import type { RunningCamera } from '../components/LiveMirror';
 import { useToast } from '../components/Toast';
 import { isFinished, NAME } from '../lib/rules';
 import { go, useRoute, videoPath } from '../lib/route';
@@ -29,7 +30,9 @@ export function SecurityPortal({ user, onSignOut, onExpired }: Props) {
     if (first && window.location.hash.startsWith('#/video')) go(videoPath(created.upload_id));
   }, toast);
 
+  const [camera, setCamera] = useState<RunningCamera | null>(null);
   const opened = page === 'incidents' ? incidents.find((i) => i.incident_id === id) : undefined;
+  const mirrored = Boolean(camera && opened && opened.camera_id === camera.cameraId && !isFinished(opened));
   const fromLog = Boolean(opened && isFinished(opened));
   const links = [
     { path: '', label: 'Alerts', current: !['live', 'video', 'log'].includes(page) && !fromLog },
@@ -54,8 +57,13 @@ export function SecurityPortal({ user, onSignOut, onExpired }: Props) {
         cameras={data.cameras}
         incidents={incidents}
         away={page !== 'live'}
+        mirrored={mirrored}
+        running={camera}
+        onRunning={(next) => {
+          if (camera && !next) toast('The live camera stopped.');
+          setCamera(next);
+        }}
         onExpired={onExpired}
-        onStopped={() => toast('The live camera stopped.')}
       />
       {page === 'live' ? null : page === 'video' ? (
         <VideoPage
@@ -80,6 +88,7 @@ export function SecurityPortal({ user, onSignOut, onExpired }: Props) {
           version={data.version}
           uploads={uploads}
           cameras={data.cameras}
+          live={mirrored ? camera : null}
           reload={reload}
           toast={toast}
         />

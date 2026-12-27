@@ -1,13 +1,15 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ApiError, apiFetch } from '../api';
 import { ActionPanel } from '../components/ActionPanel';
 import { AlertDialog } from '../components/AlertDialog';
 import { Evidence } from '../components/Evidence';
 import { Icon, LevelMark } from '../components/Icon';
+import { LiveMirror, type RunningCamera } from '../components/LiveMirror';
 import { ErrorNote } from '../components/Shell';
 import { StepBar } from '../components/StepBar';
+import { VideoStage } from '../components/VideoStage';
 import { ACTION, becameFire, inReview, isFinished, isLate, isUrgent, levelOf, NAME, REVIEW_SECONDS, SEVERITY, whyUrgent } from '../lib/rules';
-import { go, videoPath } from '../lib/route';
+import { go } from '../lib/route';
 import { ago, clock, duration, since, useNow } from '../lib/time';
 import type { CameraItem, IncidentItem, VideoUploadItem } from '../types';
 
@@ -18,15 +20,18 @@ interface Props {
   version: number;
   uploads: VideoUploadItem[];
   cameras: CameraItem[];
+  /** The camera of this incident, when it is running */
+  live: RunningCamera | null;
   reload: () => Promise<void>;
   toast: (text: string) => void;
 }
 
-export function IncidentPage({ id, start, version, uploads, cameras, reload, toast }: Props) {
+export function IncidentPage({ id, start, version, uploads, cameras, live, reload, toast }: Props) {
   const [incident, setIncident] = useState<IncidentItem | null>(null);
   const [error, setError] = useState('');
   const [missing, setMissing] = useState(false);
   const [alertKind, setAlertKind] = useState<'confirm' | 'update' | null>(null);
+  const [saved, setSaved] = useState(false); // the saved picture is shown, not the live camera or the video
   const now = useNow();
 
   const load = useCallback(async () => {
@@ -62,6 +67,11 @@ export function IncidentPage({ id, start, version, uploads, cameras, reload, toa
     if (version > 0) load();
   }, [version, load]);
 
+  // The video starts at the moment of the alert. A stronger detection later does not move it during a review.
+  const loadedId = incident?.incident_id;
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const jump = useMemo(() => ({ seconds: incident?.video_offset_seconds ?? 0 }), [loadedId]);
+
   if (!incident) {
     return (
       <main>
@@ -79,6 +89,7 @@ export function IncidentPage({ id, start, version, uploads, cameras, reload, toa
   const i = incident;
   const upload = uploads.find((u) => u.upload_id === i.upload_id);
   const hasVideo = Boolean(upload && upload.video_available !== false);
+  const moving = Boolean(live || hasVideo);
   const urgent = isUrgent(i);
   const finished = isFinished(i);
   const camera = cameras.find((c) => c.camera_id === i.camera_id);
@@ -110,7 +121,7 @@ export function IncidentPage({ id, start, version, uploads, cameras, reload, toa
             <span>
               without review.
               <br />
-              The limit is {REVIEW_SECONDS} seconds.
+              The limit was {REVIEW_SECONDS} seconds. It counts on until you decide.
             </span>
           </p>
         )}
@@ -120,15 +131,33 @@ export function IncidentPage({ id, start, version, uploads, cameras, reload, toa
       <StepBar incident={i} />
       <div className="incident-grid">
         <section className="evidence" aria-label="Evidence">
-          <div className="evidence-picture">
-            <Evidence incident={i} />
-            {hasVideo && i.upload_id && (
-              <button type="button" className="button on-picture" onClick={() => go(videoPath(i.upload_id!, i.video_offset_seconds))}>
-                <Icon name="play" />
-                Watch in video{i.video_offset_seconds != null && ` at ${duration(i.video_offset_seconds * 1000)}`}
-              </button>
-            )}
-          </div>
+          {moving && (
+            <div className="filter picture-choice" role="group" aria-label="Picture">
+              <div>
+                <button type="button" aria-pressed={!saved} onClick={() => setSaved(false)}>
+                  {live ? 'Live camera' : 'Video'}
+                </button>
+                <button type="button" aria-pressed={saved} onClick={() => setSaved(true)}>
+                  Saved picture
+                </button>
+              </div>
+            </div>
+          )}
+          {live && !saved ? (
+            <LiveMirror camera={live} />
+          ) : hasVideo && upload && !saved ? (
+            <VideoStage key={upload.upload_id} upload={upload} jump={jump} loop />
+          ) : (
+            <div className="evidence-picture">
+              <Evidence incident={i} />
+              {i.camera_id && !live && !finished && (
+                <button type="button" className="button on-picture" onClick={() => go('live')}>
+                  <Icon name="camera" />
+                  Start the live camera
+                </button>
+              )}
+            </div>
+          )}
           {smokePicture && (
             <p className="muted">This is the picture you confirmed. Pictures and scores do not change after confirming.</p>
           )}

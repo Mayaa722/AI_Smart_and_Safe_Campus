@@ -1,6 +1,6 @@
-import { useState } from 'react';
 import { Found } from '../components/Found';
 import { LiveCameraPanel } from '../components/LiveCameraPanel';
+import type { RunningCamera } from '../components/LiveMirror';
 import { ComingSoon } from '../components/Shell';
 import { isFinished } from '../lib/rules';
 import type { CameraItem, IncidentItem } from '../types';
@@ -10,24 +10,23 @@ interface Props {
   incidents: IncidentItem[];
   /** Another page is open. A running camera then goes on as a small picture in the corner. */
   away: boolean;
+  /** The page that is open shows the live picture itself, so there is no small one */
+  mirrored: boolean;
+  running: RunningCamera | null;
+  onRunning: (camera: RunningCamera | null) => void;
   onExpired: () => void;
-  onStopped: () => void;
 }
 
 /** Stays loaded while Security uses other pages, so the camera does not stop during a review. */
-export function LivePage({ cameras, incidents, away, onExpired, onStopped }: Props) {
-  const [running, setRunning] = useState('');
-  const open = running ? incidents.filter((i) => i.camera_id === running && !isFinished(i)) : [];
+export function LivePage({ cameras, incidents, away, mirrored, running, onRunning, onExpired }: Props) {
+  const open = running ? incidents.filter((i) => i.camera_id === running.cameraId && !isFinished(i)) : [];
   return (
-    <div className={`live-page${away ? (running ? ' in-corner' : ' closed') : ''}`} role={away ? undefined : 'main'}>
+    <div className={`live-page${away ? (running ? ` in-corner${mirrored ? ' mirrored' : ''}` : ' closed') : ''}`} role={away ? undefined : 'main'}>
       <LiveCameraPanel
         cameras={cameras}
         away={away}
         onExpired={onExpired}
-        onRunning={(id) => {
-          if (running && !id) onStopped();
-          setRunning(id);
-        }}
+        onRunning={onRunning}
       />
       {open.map((i) => (
         <Found key={i.incident_id} incident={i} />

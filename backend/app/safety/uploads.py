@@ -90,6 +90,7 @@ class BoxesIn(BaseModel):
     frames: list[FrameIn] = Field(default=[], max_length=5000)
     windows: list[WindowIn] = Field(default=[], max_length=2000)
     fire_from: float | None = Field(default=None, ge=0)
+    limits: dict[Literal["fire", "smoke", "violence", "possible_violence"], Part] | None = None  # only shown
 
 
 # Moves the service may report. Retrying (FAILED -> UPLOADED) is done by Security, not the service.
@@ -146,7 +147,7 @@ def add_boxes(upload: VideoUpload, body: BoxesIn) -> None:
 
 def boxes_of(upload: VideoUpload) -> dict:
     """available is False for a video that was checked before boxes were kept."""
-    file, frames, windows, fire_from = _boxes_file(upload), [], [], None
+    file, frames, windows, fire_from, limits = _boxes_file(upload), [], [], None, None
     available = file.is_file()
     if available:
         for line in file.read_text(encoding="utf-8").splitlines():
@@ -154,8 +155,9 @@ def boxes_of(upload: VideoUpload) -> dict:
             frames += part["frames"]
             windows += part["windows"]
             fire_from = part["fire_from"] if fire_from is None else fire_from
+            limits = part.get("limits") or limits  # files from before the limits were kept have none
     return {"available": available, "frames": frames, "windows": windows, "fire_from": fire_from,
-            "crowd_threshold": settings.crowd_threshold}
+            "crowd_threshold": settings.crowd_threshold, "limits": limits}
 
 
 async def save_playable_copy(upload: VideoUpload, chunks: AsyncIterator[bytes]) -> None:

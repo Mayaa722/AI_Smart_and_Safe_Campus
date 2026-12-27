@@ -6,7 +6,10 @@
                                                                are close together and the score is very high
 2. An open incident exists for this source and hazard      -> update it
    (FIRE and SMOKE share one incident; VIOLENCE is separate)
-3. The last incident here was dismissed/closed within the cooldown -> ignored
+3. Security already dealt with this hazard here             -> ignored
+   Camera: for 10 minutes after "dismissed", 1 minute after "closed" (it can start burning again)
+   Uploaded video: always, it is the same recording
+   Fire after dismissed smoke is never ignored
 4. Smoke below the low-confidence threshold (LOW severity) -> logged only (LOGGED row)
 5. Otherwise                                               -> new incident, sent to Security for review.
    Violence that is not sure enough is marked "Borderline, needs review"
@@ -15,7 +18,7 @@ import uuid
 from datetime import timedelta
 
 from pydantic import BaseModel, Field, model_validator
-from sqlalchemy import select
+from sqlalchemy import and_, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -155,6 +158,17 @@ def handle_detection(db: Session, d: DetectionIn) -> dict:
     raise RuntimeError("Could not record the detection")
 
 
+def _already_dealt_with(db: Session, d: DetectionIn, same_place: list, current) -> bool:
+    dismissed, closed = Incident.status == S.DISMISSED.value, Incident.status == S.CLOSED.value
+    if d.event_type == EventType.FIRE:
+        dismissed = and_(dismissed, Incident.event_type == EventType.FIRE.value)
+    if d.source_type == SourceType.CAMERA:
+        dismissed = and_(dismissed, Incident.closed_at >= current - timedelta(
+            seconds=settings.dismissed_cooldown_seconds))
+        closed = and_(closed, Incident.closed_at >= current - timedelta(seconds=settings.incident_cooldown_seconds))
+    return db.scalar(select(Incident.incident_id).where(*same_place, or_(dismissed, closed)).limit(1)) is not None
+
+
 def _handle(db: Session, d: DetectionIn, location: str, image) -> dict:
     current = now()
     group = hazard_group(d.event_type)
@@ -170,10 +184,7 @@ def _handle(db: Session, d: DetectionIn, location: str, image) -> dict:
         return {"result": result, "incident_id": str(open_incident.incident_id)}
 
     cooldown_start = current - timedelta(seconds=settings.incident_cooldown_seconds)
-    recently_ended = db.scalar(select(Incident.incident_id).where(
-        *same_place, Incident.status.in_([S.DISMISSED.value, S.CLOSED.value]),
-        Incident.closed_at >= cooldown_start).limit(1))
-    if recently_ended is not None:
+    if _already_dealt_with(db, d, same_place, current):
         return {"result": "ignored_cooldown", "incident_id": None}
 
     weak_smoke = d.event_type == EventType.SMOKE and d.confidence < settings.low_confidence_threshold

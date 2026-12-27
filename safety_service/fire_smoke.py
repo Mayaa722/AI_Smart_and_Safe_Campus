@@ -76,8 +76,10 @@ class Detector:
             raise SystemExit(f"Model files not found in {model_dir}. See the README (Safety AI service).")
         self.model, self.device = load(self.sel, default_ov_device() if ov_device == "auto" else ov_device)
         self.last_ms = 0.0
-        # The first frame is slow (the model is compiled then), so do it now, not on a live camera.
-        self.find(np.zeros((480, 640, 3), np.uint8))
+        # The first frame of each shape is slow (the model is compiled then), so do it now and not on a live
+        # camera or an uploaded video: 4:3 as webcams, wide, and upright as phones.
+        for height, width in ((480, 640), (720, 1280), (1280, 720)):
+            self.find(np.zeros((height, width, 3), np.uint8))
 
     def find(self, frame):
         boxes, self.last_ms = detect(self.model, frame, self.sel, self.device)

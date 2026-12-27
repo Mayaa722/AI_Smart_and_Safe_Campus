@@ -133,7 +133,7 @@ The thesis (sections 4.1 and 4.6) describes the old model. Its results there are
 | High-score or severe events are urgent | Every incident becomes URGENT if nobody reviews it within 60 seconds. So does smoke that turns into fire after Security confirmed it |
 | Security asks the camera system for footage | Security marks that it is reviewing. An uploaded video can be watched |
 | One incident per event | Fire and smoke from one source share one incident. Violence has its own |
-| Every dismissed event can be detected again | The same source is quiet for 60 seconds after an incident ends |
+| Every dismissed event can be detected again | A camera is quiet about the same danger for 10 minutes after Security dismisses it (60 seconds after an incident is closed). Fire after dismissed smoke is always reported. An uploaded video never reports a danger again that Security already dealt with; upload it again to check it again |
 | Incident comes from a camera | From a camera or an uploaded video |
 
 ### In the code, missing in the thesis

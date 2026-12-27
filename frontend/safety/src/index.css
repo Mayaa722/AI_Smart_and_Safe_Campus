@@ -282,6 +282,7 @@ article:has(.cover:hover) h3 { text-decoration: underline; text-underline-offset
 .steps:not(.short) li::before { content: ''; position: absolute; left: 0; right: 0; top: 13px; height: 8px; background: var(--told); }
 .steps:not(.short) li:nth-child(-n + 2)::before { height: 0; background: none; border-top: 8px dotted var(--line-strong); }
 .steps:not(.short) li:last-child::before { display: none; }
+.steps.short li:not(:last-child)::before { content: ''; position: absolute; left: 0; right: 0; top: 13px; height: 8px; background: var(--accent); }
 .steps .gate-step { padding-left: 34px; }
 .steps .gate-step.done::before, .steps .gate-step.done ~ .done::before { background: var(--accent); }
 .steps .gate-step::after { content: ''; position: absolute; left: 0; top: -8px; width: 9px; height: 52px; border-radius: 5px; background: var(--text); }
@@ -400,6 +401,12 @@ article:has(.cover:hover) h3 { text-decoration: underline; text-underline-offset
 .corner-stop { position: absolute; right: 10px; top: 10px; z-index: 2; padding: 3px 11px; min-height: 30px; border-radius: 9px; background: #0f172ae0; color: #fff; font-size: 14px; font-weight: 600; }
 .corner-stop:hover { background: #0f172a; }
 .live-page.in-corner ~ main { padding-bottom: 210px; }
+/* The open page shows the live picture itself. This one keeps running for the models, unseen. */
+.live-page.in-corner.mirrored .screen { visibility: hidden; }
+.live-page.in-corner.mirrored ~ main { padding-bottom: 64px; }
+.picture-choice { margin-bottom: 14px; }
+.picture-choice > div { width: fit-content; }
+.evidence .stage + .facts, .evidence > .screen + .facts { margin-top: 22px; }
 .live-grid { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 56px; align-items: start; }
 .checks h2, aside h2, .video-name h2 { font-size: 21px; }
 .checks ol { margin: 24px 0 8px; }
@@ -445,6 +452,12 @@ article:has(.cover:hover) h3 { text-decoration: underline; text-underline-offset
 .seen-now span { display: flex; gap: 8px; align-items: center; font-weight: 700; font-size: 18px; color: var(--kind, var(--muted)); }
 .seen-now .smoke, .video-state .smoke { color: color-mix(in srgb, var(--smoke) 82%, var(--text)); }
 .seen-now small { color: var(--muted); font-size: 15px; }
+.readings { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0 0 14px; }
+.readings > div { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 16px; }
+.readings > .on { border-color: var(--kind); box-shadow: inset 0 0 0 1px var(--kind); }
+.readings dt { font-weight: 600; }
+.readings dd { margin: 0; font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.readings small { color: var(--muted); font-size: 14px; }
 .timeline { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 20px; margin-bottom: 14px; }
 .timeline .line { display: grid; grid-template-columns: 124px 1fr 64px; gap: 14px; align-items: center; min-height: 46px; }
 .timeline .line > span { display: flex; gap: 10px; align-items: center; font-weight: 600; }
@@ -512,7 +525,9 @@ article:has(.cover:hover) h3 { text-decoration: underline; text-underline-offset
 .trip i { position: absolute; left: 5px; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: var(--line-strong); opacity: 0.55; z-index: 1; }
 .trip .on i { left: 0; top: 2px; width: 18px; height: 18px; background: var(--accent); opacity: 1; }
 .trip li:first-child i { background: var(--line-strong); }
-.trip.reached-2 li:nth-child(2) i { width: 20px; height: 20px; top: 1px; background: var(--card); border: 5px solid var(--line-strong); }
+.trip.dismissed { grid-template-columns: 1fr 1fr 2fr; }
+.trip.dismissed li:nth-child(2)::before { content: ''; position: absolute; left: 9px; right: -9px; top: 8px; height: 6px; background: var(--accent); }
+.trip.dismissed::after { display: none; }
 .trip.reached-4 li:not(:last-child)::before { content: ''; position: absolute; left: 9px; right: -9px; top: 8px; height: 6px; background: var(--accent); }
 .trip:not(.reached-1) li:first-child::before { content: ''; position: absolute; left: 26px; right: 6px; top: 8px; height: 0; background: none !important; border-top: 6px dotted var(--line-strong); }
 .trip::after { content: ''; position: absolute; left: calc(50% - 26px); top: -4px; width: 6px; height: 30px; border-radius: 3px; background: var(--text); }
