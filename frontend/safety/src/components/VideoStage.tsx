@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Flame, Maximize, ShieldCheck, Swords, Users, X } from 'lucide-react';
 import { apiFetch } from '../api';
+import { duration as clock } from '../lib/time';
 import type { VideoUploadItem } from '../types';
+import { Icon, type IconName } from './Icon';
 
 interface Box {
   label: 'FIRE' | 'SMOKE' | 'PERSON';
@@ -40,17 +41,17 @@ interface Props {
   upload: VideoUploadItem;
   /** Jump to this second. A new object jumps again, also to the same second. */
   jump: { seconds: number } | null;
-  onClose: () => void;
 }
 
-const KINDS: { kind: Kind; name: string; color: string }[] = [
-  { kind: 'FIRE', name: 'Fire', color: '#ef545d' },
-  { kind: 'SMOKE', name: 'Smoke', color: '#60a5fa' },
-  { kind: 'VIOLENCE', name: 'Violence', color: '#e879f9' },
-  { kind: 'CROWD', name: 'Crowd', color: '#f6b85a' },
+const KINDS: { kind: Kind; name: string; icon: IconName }[] = [
+  { kind: 'FIRE', name: 'Fire', icon: 'fire' },
+  { kind: 'SMOKE', name: 'Smoke', icon: 'smoke' },
+  { kind: 'VIOLENCE', name: 'Violence', icon: 'violence' },
+  { kind: 'CROWD', name: 'Crowd', icon: 'crowd' },
 ];
-const COLOR = Object.fromEntries(KINDS.map((k) => [k.kind, k.color])) as Record<Kind, string>;
-const PERSON = '#43d5a0';
+// Boxes are drawn on the video, so these colors are light in both themes.
+const COLOR: Record<Kind, string> = { FIRE: '#ff8a6d', SMOKE: '#9cc9ff', VIOLENCE: '#e9a9f2', CROWD: '#f5c86b' };
+const PERSON = '#7fe0b5';
 const HOLD = 0.6; // seconds a box or an alarm stays, so it does not flicker between two checked frames
 
 function alarmsIn(data: Boxes): Record<Kind, Span[]> {
@@ -84,15 +85,16 @@ function frameAt(frames: Boxes['frames'], t: number) {
   return frame && t - frame.t < HOLD ? frame : null;
 }
 
-const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const at = (seconds: number) => clock(seconds * 1000);
 
 /** Plays an uploaded video with the boxes and alarms of all models on it. */
-export function VideoStage({ upload, jump, onClose }: Props) {
+export function VideoStage({ upload, jump }: Props) {
   const [url, setUrl] = useState('');
   const [problem, setProblem] = useState('');
   const [data, setData] = useState<Boxes | null>(null);
   const [duration, setDuration] = useState(0);
   const [time, setTime] = useState(0);
+  const [playing, setPlaying] = useState(false);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -109,6 +111,7 @@ export function VideoStage({ upload, jump, onClose }: Props) {
   useEffect(() => {
     let cancelled = false;
     setProblem('');
+    setPlaying(false);
     // The browser loads the video in parts. The ticket opens only this video; the token stays out of the address.
     apiFetch<{ ticket: string }>(`/safety/uploads/${id}/ticket`)
       .then(({ ticket }) => !cancelled && setUrl(`/api/safety/uploads/${id}/stream?ticket=${encodeURIComponent(ticket)}`))
@@ -152,6 +155,11 @@ export function VideoStage({ upload, jump, onClose }: Props) {
     video.currentTime = Math.max(0, seconds);
     video.play().catch(() => {});
   }, []);
+
+  const toggleFullScreen = () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else stageRef.current?.requestFullscreen().catch(() => {});
+  };
 
   const ready = duration > 0;
   useEffect(() => {
@@ -201,7 +209,7 @@ export function VideoStage({ upload, jump, onClose }: Props) {
       const people = frame.boxes.filter((b) => b.label === 'PERSON');
       const anyGroup = people.some((b) => b.group);
       const crowded = people.length >= (seen?.crowd_threshold ?? Infinity);
-      ctx.font = '600 12px Inter, sans-serif';
+      ctx.font = '600 14px "IBM Plex Sans", sans-serif';
       ctx.textBaseline = 'middle';
       for (const b of [...people, ...frame.boxes.filter((x) => x.label !== 'PERSON')]) {
         let color = PERSON;
@@ -215,11 +223,11 @@ export function VideoStage({ upload, jump, onClose }: Props) {
         ctx.strokeRect(x, y, (b.x2 - b.x1) * w, (b.y2 - b.y1) * h);
         if (b.label === 'PERSON') continue;
         const text = `${b.label === 'FIRE' ? 'Fire' : 'Smoke'} ${Math.round((b.confidence ?? 0) * 100)}%`;
-        const labelTop = Math.max(top, y - 20);
+        const labelTop = Math.max(top, y - 24);
         ctx.fillStyle = color;
-        ctx.fillRect(x - 1.5, labelTop, ctx.measureText(text).width + 12, 20);
+        ctx.fillRect(x - 1.5, labelTop, ctx.measureText(text).width + 12, 24);
         ctx.fillStyle = '#0f172a';
-        ctx.fillText(text, x + 4.5, labelTop + 10);
+        ctx.fillText(text, x + 4.5, labelTop + 12.5);
       }
     };
     handle = requestAnimationFrame(draw);
@@ -231,70 +239,46 @@ export function VideoStage({ upload, jump, onClose }: Props) {
   const people = checked?.boxes.filter((b) => b.label === 'PERSON').length ?? 0;
   const fireOff = data?.fire_from != null && time >= data.fire_from;
   const violence = now('VIOLENCE');
-  const alarms = [
-    now('FIRE') && { kind: 'FIRE' as Kind, text: 'Fire', Icon: Flame },
-    now('SMOKE') && { kind: 'SMOKE' as Kind, text: 'Smoke', Icon: Flame },
-    violence && { kind: 'VIOLENCE' as Kind, text: violence.possible ? 'Possible violence' : 'Violence', Icon: Swords },
-    now('CROWD') && { kind: 'CROWD' as Kind, text: `Crowded, ${people} people`, Icon: Users },
-  ].filter((a): a is { kind: Kind; text: string; Icon: typeof Flame } => Boolean(a));
-  const length = duration || (data?.frames.length ? data.frames[data.frames.length - 1].t : 0);
+  const alarms: { kind: Kind; text: string }[] = [];
+  if (now('FIRE')) alarms.push({ kind: 'FIRE', text: 'Fire' });
+  if (now('SMOKE')) alarms.push({ kind: 'SMOKE', text: 'Smoke' });
+  if (violence) alarms.push({ kind: 'VIOLENCE', text: violence.possible ? 'Possible violence' : 'Violence' });
+  if (now('CROWD')) alarms.push({ kind: 'CROWD', text: people ? `Crowded, ${people} people` : 'Crowded' });
+  const lastChecked = data?.frames.length ? data.frames[data.frames.length - 1].t : 0;
+  const length = duration || lastChecked;
+  const percent = (seconds: number) => `${length ? Math.min(100, (100 * seconds) / length) : 0}%`;
+
+  const togglePlay = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    touched.current = true;
+    if (video.paused) video.play().catch(() => {});
+    else video.pause();
+  };
 
   return (
     <div className="stage">
-      <div className="stage-head">
-        <div style={{ minWidth: 0 }}>
-          <div className="stage-name">{upload.file_name}</div>
-          <div style={{ fontSize: 12, color: 'var(--ops-muted)' }}>{upload.location}</div>
-        </div>
-        <button className="btn btn-ops-outline btn-sm" onClick={onClose} aria-label="Close the video">
-          <X size={13} />
-        </button>
-      </div>
-
-      <div
-        className={`stage-alarm${alarms.length ? ' on' : ''}`}
-        style={alarms.length ? { borderColor: COLOR[alarms[0].kind] } : undefined}
-        role="status"
-      >
-        {alarms.map(({ kind, text, Icon }) => (
-          <span key={kind} style={{ color: COLOR[kind] }}>
-            <Icon size={17} /> {text}
-          </span>
-        ))}
-        {alarms.length === 0 && checked && (
-          <span style={{ color: PERSON }}>
-            <ShieldCheck size={17} /> Nothing detected here
-          </span>
-        )}
-        {alarms.length === 0 && !checked && (
-          <span style={{ color: 'var(--ops-muted)' }}>
-            {data && !data.available && !running
-              ? 'This video was analysed before boxes were saved. Upload it again to see them.'
-              : running
-                ? 'The models are starting…'
-                : 'Not analysed at this moment'}
-          </span>
-        )}
-        <small>{fireOff ? 'Violence and crowd are off: there is a fire' : checked ? `People: ${people}` : ''}</small>
-      </div>
-
-      <div className="stage-picture" ref={stageRef}>
+      <div className="screen" ref={stageRef}>
         {url && (
           <video
             ref={videoRef}
             src={url}
-            controls
             muted
             playsInline
-            controlsList="nofullscreen nodownload"
             disablePictureInPicture
+            onClick={togglePlay}
             onLoadedMetadata={(e) => setDuration(Number.isFinite(e.currentTarget.duration) ? e.currentTarget.duration : 0)}
-            onPlay={() => running && (touched.current = true)}
+            onDurationChange={(e) => Number.isFinite(e.currentTarget.duration) && setDuration(e.currentTarget.duration)}
+            onPlay={() => {
+              setPlaying(true);
+              if (running) touched.current = true;
+            }}
+            onPause={() => setPlaying(false)}
             onError={() => {
               if (running) setNeedsCopy(true);
               setProblem(
                 running
-                  ? 'This browser cannot play this format. A copy it can play will appear when the analysis ends.'
+                  ? 'This browser cannot play this format. A copy it can play will appear when the check ends.'
                   : 'The video stopped loading, or this browser cannot play it.',
               );
             }}
@@ -302,65 +286,117 @@ export function VideoStage({ upload, jump, onClose }: Props) {
         )}
         <canvas ref={canvasRef} />
         {problem && (
-          <div className="stage-problem">
-            <div>
-              <p>{problem}</p>
-              {!running && (
-                <button className="btn btn-ops-outline btn-sm" style={{ marginTop: 12 }} onClick={() => setAttempt((n) => n + 1)}>
-                  Try again
-                </button>
-              )}
-            </div>
+          <div className="screen-message">
+            <Icon name="video" size={34} />
+            <p>{problem}</p>
+            {!running && (
+              <button type="button" className="button on-dark" onClick={() => setAttempt((n) => n + 1)}>
+                Try again
+              </button>
+            )}
           </div>
         )}
         {url && !problem && (
-          <button className="stage-full" onClick={() => stageRef.current?.requestFullscreen()} aria-label="Full screen">
-            <Maximize size={15} />
+          <button type="button" className="full-screen" onClick={toggleFullScreen} aria-label="Full screen">
+            <Icon name="expand" />
           </button>
         )}
       </div>
 
-      {running && (
-        <div className="stage-progress">
-          <span>Analysing… {upload.progress_percent ?? 0}%</span>
-          <div>
-            <i style={{ width: `${Math.max(4, upload.progress_percent ?? 0)}%` }} />
-          </div>
+      {!problem && (
+        <div className="player">
+          <button type="button" className="play" onClick={togglePlay} disabled={!ready} aria-label={playing ? 'Pause' : 'Play'}>
+            <Icon name={playing ? 'pause' : 'play'} size={24} />
+          </button>
+          <input
+            type="range"
+            min={0}
+            max={length || 1}
+            step={0.1}
+            value={Math.min(time, length || 1)}
+            disabled={!ready}
+            aria-label="Position in the video"
+            aria-valuetext={at(time)}
+            onChange={(e) => {
+              const video = videoRef.current;
+              if (!video) return;
+              touched.current = true;
+              video.currentTime = Number(e.target.value);
+            }}
+          />
+          <time>
+            {at(time)} / {at(length)}
+          </time>
         </div>
       )}
 
+      <div className="seen-now" role="status">
+        {alarms.map(({ kind, text }) => (
+          <span key={kind} className={kind.toLowerCase()}>
+            <Icon name={KINDS.find((k) => k.kind === kind)!.icon} size={18} />
+            {text}
+          </span>
+        ))}
+        {alarms.length === 0 && (
+          <span>
+            {checked ? (
+              <>
+                <Icon name="check" size={18} />
+                Nothing detected at this moment
+              </>
+            ) : data && !data.available && !running ? (
+              'This video was checked before boxes were saved. Upload it again to see them.'
+            ) : running && lastChecked === 0 ? (
+              'The models are starting'
+            ) : (
+              'Not checked at this moment'
+            )}
+          </span>
+        )}
+        {fireOff && <small>Violence and crowd are off on the picture: there is a fire.</small>}
+      </div>
+
       {spans && data?.available && length > 0 && (
-        <div className="stage-lines">
-          {KINDS.map(({ kind, name, color }) => (
-            <div key={kind} className="stage-line">
-              <span>
-                <i style={{ background: color }} /> {name}
-              </span>
-              <div>
-                {spans[kind].map((s) => (
-                  <button
-                    key={s.start}
-                    title={`${s.possible ? 'Possible ' + name.toLowerCase() : name} at ${clock(s.start)}`}
-                    aria-label={`Go to ${s.possible ? 'possible ' : ''}${name.toLowerCase()} at ${clock(s.start)}`}
-                    onClick={() => goTo(s.start)}
-                    style={{
-                      left: `${(100 * s.start) / length}%`,
-                      width: `${(100 * (Math.min(s.end, length) - s.start)) / length}%`,
-                      background: color,
-                      opacity: s.possible ? 0.5 : 1,
-                    }}
-                  />
-                ))}
-                <b style={{ left: `${Math.min(100, (100 * time) / length)}%` }} />
-              </div>
-              <em>{spans[kind].length ? clock(spans[kind][0].start) : 'none'}</em>
+        <>
+          <div className="timeline">
+            <div className="playhead">
+              <b style={{ left: percent(time) }} />
             </div>
-          ))}
-          <p>
-            Click a coloured part to go there. Green boxes are people. Violence detection is experimental and can be
-            wrong.
+            {KINDS.map(({ kind, name, icon }) => (
+              <div key={kind} className={`line ${kind.toLowerCase()}`}>
+                <span>
+                  <Icon name={icon} size={18} />
+                  {name}
+                </span>
+                <div>
+                  <i style={{ width: running ? percent(lastChecked) : '100%' }} />
+                  {spans[kind].map((s) => (
+                    <button
+                      key={`${s.start} ${s.possible}`}
+                      type="button"
+                      className={s.possible ? 'possible' : ''}
+                      aria-label={`Go to ${s.possible ? 'possible ' : ''}${name.toLowerCase()} at ${at(s.start)}`}
+                      onClick={() => goTo(s.start)}
+                      style={{ left: percent(s.start), width: percent(Math.min(s.end, length) - s.start) }}
+                    />
+                  ))}
+                </div>
+                {spans[kind].length ? (
+                  <button type="button" className="first" onClick={() => goTo(spans[kind][0].start)} aria-label={`Go to the first ${name.toLowerCase()}`}>
+                    {at(spans[kind][0].start)}
+                  </button>
+                ) : (
+                  <em>None</em>
+                )}
+              </div>
+            ))}
+          </div>
+          <p className="muted">
+            Press a colored part to go to that moment.
+            {upload.max_people_count != null && ` Most people at once: ${upload.max_people_count}.`}
+            {upload.crowded && ' A crowd is only shown, it never opens an incident.'}
           </p>
-        </div>
+        </>
       )}
     </div>
   );

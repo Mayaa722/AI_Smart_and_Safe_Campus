@@ -1,10 +1,11 @@
-"""Turns the S3D violence model into an OpenVINO model, once. The service then starts from that file.
+"""Turns the S3D violence model and the people counter into OpenVINO models, once. The service then uses them.
 
 Run from the safety_service folder:
     python scripts/export_violence_model.py
 
 It checks the SHA-256 of both model files, writes s3d_violence_openvino/s3d_violence.xml and .bin (about 32 MB)
 next to them, and compares the two models on random input. Nothing is written when a file is wrong.
+The people counter goes to yolo11n_openvino_model/ (about 10 MB).
 """
 import shutil
 import sys
@@ -47,6 +48,13 @@ def main(folder: Path = settings.violence_model_dir) -> None:
     if worst >= MAX_DIFFERENCE:
         raise SystemExit(f"OpenVINO and PyTorch differ by {worst:.6f}. Do not use this export.")
     print(f"Saved {target}\nBiggest difference between OpenVINO and PyTorch: {worst:.7f}")
+    export_people(folder)
+
+
+def export_people(folder: Path) -> None:
+    """dynamic: pictures keep their own shape, as with the original file. A fixed square finds other people."""
+    from ultralytics import YOLO
+    print(f"Saved {YOLO(str(folder / PEOPLE_FILE)).export(format='openvino', imgsz=s3d.YOLO_IMGSZ, dynamic=True)}")
 
 
 if __name__ == "__main__":

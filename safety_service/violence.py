@@ -1,4 +1,4 @@
-"""Violence detection on uploaded videos: the S3D model, the YOLO11n people count and groups, and sliding
+"""Violence detection: the S3D model, the YOLO11n people count and groups, and sliding
 windows over a long video. The models and preprocessing are Youssef's (violence_s3d.py). The old model
 Exp C (violence_expc.py) stays as a backup: VIOLENCE_MODEL=expC.
 
@@ -22,6 +22,7 @@ WINDOW_EVERY_SECONDS = 2.0
 OPENVINO_FILE = Path("s3d_violence_openvino") / "s3d_violence.xml"
 CHECKPOINT_FILE = "s3d_kinetics_violence_best.pth"
 PEOPLE_FILE = "yolo11n.pt"
+PEOPLE_OPENVINO = "yolo11n_openvino_model"  # the same model, about 2.5 times faster on the CPU
 EXPC_FILE = "expC_ssl_rucf101_finetune_best.pth"
 EXPC_PEOPLE_FILE = "yolov8n_spatial_gate_ultralytics2023_104fps.pt"
 PERSON_COLOR, GROUP_COLOR, VIOLENT_COLOR = (169, 217, 56), (248, 189, 56), (68, 68, 239)
@@ -70,7 +71,12 @@ class S3DModel:
         else:
             need(model_dir / CHECKPOINT_FILE, model_dir / PEOPLE_FILE)
             self.model = load_checkpoint(model_dir / CHECKPOINT_FILE).to(device)
-        self.people_model = YOLO(str(model_dir / PEOPLE_FILE))
+        # Without the export (scripts/export_violence_model.py) the original file is used: same people, slower.
+        fast_people = device == "cpu" and (model_dir / PEOPLE_OPENVINO).is_dir()
+        self.people_model = YOLO(str(model_dir / (PEOPLE_OPENVINO if fast_people else PEOPLE_FILE)), task="detect")
+        self.people_device = "intel:cpu" if fast_people else "cpu"
+        # The first picture is slow (the model is loaded then), so do it now, not during the first live fight.
+        self.find_people(np.zeros((480, 640, 3), np.uint8))
 
     def logit(self, tensor: np.ndarray) -> float:
         if self.fast:
@@ -79,7 +85,8 @@ class S3DModel:
 
     def find_people(self, frame_rgb) -> np.ndarray:
         found = self.people_model.predict(cv2.cvtColor(frame_rgb, cv2.COLOR_RGB2BGR), classes=[0], conf=s3d.YOLO_CONF,
-                                          iou=s3d.YOLO_IOU, imgsz=s3d.YOLO_IMGSZ, device="cpu", verbose=False)[0]
+                                          iou=s3d.YOLO_IOU, imgsz=s3d.YOLO_IMGSZ, device=self.people_device,
+                                          verbose=False)[0]
         return found.boxes.xyxy.cpu().numpy().reshape(-1, 4)
 
     def people_in(self, frame_bgr) -> list:

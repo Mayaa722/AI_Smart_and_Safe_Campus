@@ -1,47 +1,54 @@
-import { useEffect, useState } from 'react';
-import { apiFetch, clearSession, getSavedUser, getToken } from './api';
+import { useCallback, useEffect, useState } from 'react';
+import { ApiError, apiFetch, clearSession, getSavedUser, getToken, logoutSafety, onSessionEnded } from './api';
+import { forgetPictures } from './components/Evidence';
+import './lib/theme';
 import { ClinicPortal } from './pages/ClinicPortal';
 import { SafetySignIn } from './pages/SafetySignIn';
 import { SecurityPortal } from './pages/SecurityPortal';
 import type { User } from './types';
 
 export function App() {
-  const [user, setUser] = useState<User | null>(getSavedUser);
-  const [checking, setChecking] = useState<boolean>(Boolean(getToken()));
+  const [user, setUser] = useState<User | null>(() => (getToken() ? getSavedUser() : null));
+  const [checking, setChecking] = useState(() => Boolean(getToken()));
+  const [ended, setEnded] = useState(false);
+
+  const leave = useCallback((sessionEnded: boolean) => {
+    clearSession();
+    forgetPictures();
+    setEnded(sessionEnded);
+    setUser(null);
+  }, []);
+  const expired = useCallback(() => leave(true), [leave]);
+
+  useEffect(() => onSessionEnded(expired), [expired]);
 
   useEffect(() => {
-    if (!getToken()) {
-      setChecking(false);
-      return;
-    }
+    if (!getToken()) return;
     apiFetch<User>('/auth/safety/me')
-      .then((u) => setUser(u))
-      .catch(() => {
-        clearSession();
-        setUser(null);
-      })
+      .then(setUser)
+      // Only a refusal ends the session. A server that is starting again does not.
+      .catch((err) => err instanceof ApiError && err.status === 403 && expired())
       .finally(() => setChecking(false));
-  }, []);
+  }, [expired]);
 
-  if (checking) {
+  if (checking) return <p className="restoring">Opening your page</p>;
+
+  if (!user) {
     return (
-      <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', color: '#94a3b8' }}>
-        Restoring Safety session…
-      </div>
+      <SafetySignIn
+        ended={ended}
+        onSignedIn={(next) => {
+          window.location.hash = '/';
+          setUser(next);
+        }}
+      />
     );
   }
 
-  if (!user) {
-    return <SafetySignIn onSignedIn={setUser} />;
-  }
-
-  const handleSignedOut = () => {
-    clearSession();
-    setUser(null);
+  const signOut = async () => {
+    await logoutSafety();
+    leave(false);
   };
-
-  if (user.role === 'CLINIC') {
-    return <ClinicPortal user={user} onSignedOut={handleSignedOut} />;
-  }
-  return <SecurityPortal user={user} onSignedOut={handleSignedOut} />;
+  const Portal = user.role === 'CLINIC' ? ClinicPortal : SecurityPortal;
+  return <Portal user={user} onSignOut={signOut} onExpired={expired} />;
 }

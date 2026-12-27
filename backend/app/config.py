@@ -70,7 +70,7 @@ class Settings(BaseSettings):
     upload_max_minutes: float = 10
     upload_retention_days: int = 30
     # Live browser camera (step 2C)
-    live_max_fps: float = Field(default=5, gt=0)
+    live_max_fps: float = Field(default=8, gt=0)  # the violence model needs 7.5
     live_max_frame_kb: int = 500
     live_service_timeout_seconds: float = 10
     dev_test_page: bool = False  # /dev/live-camera, never on in production

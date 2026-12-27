@@ -267,7 +267,7 @@ def test_the_service_gives_the_worker_the_rules(monkeypatch):
     monkeypatch.setattr(main.app.state, "violence", model, raising=False)
     with TestClient(main.app):
         worker = main.app.state.worker
-        assert worker.violence is model
+        assert worker.violence.shared.model is model
         assert worker.rules == Rules.of(settings)
 
 
@@ -425,6 +425,21 @@ def test_openvino_scores_equal_pytorch(real, tmp_path):
         frames = list(np.random.default_rng(seed).integers(0, 255, (16, 90, 160, 3), np.uint8))
         x = s3d.preprocess_16_rgb_for_s3d(frames)
         assert real.logit(x) == pytest.approx(violence.torch_logit(model, x), abs=1e-3)
+
+
+@needs_s3d
+@pytest.mark.skipif(not (REAL / violence.PEOPLE_OPENVINO).is_dir(), reason="the people counter is not exported")
+def test_the_fast_people_counter_finds_the_same_people(real):
+    from ultralytics.utils import ASSETS
+    assert real.people_device == "intel:cpu"
+    street = cv2.cvtColor(cv2.imread(str(ASSETS / "bus.jpg")), cv2.COLOR_BGR2RGB)
+    for picture in (street, street[300:900], cv2.resize(street, (640, 480))):  # other shapes: tall, wide, camera
+        original = violence.YOLO(str(REAL / violence.PEOPLE_FILE)).predict(
+            cv2.cvtColor(picture, cv2.COLOR_RGB2BGR), classes=[0], conf=s3d.YOLO_CONF, iou=s3d.YOLO_IOU,
+            imgsz=s3d.YOLO_IMGSZ, device="cpu", verbose=False)[0].boxes.xyxy.numpy()
+        found = real.find_people(picture)
+        assert len(found) == len(original) > 0
+        assert np.allclose(found, original, atol=2)
 
 
 @needs_s3d

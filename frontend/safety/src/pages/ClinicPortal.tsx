@@ -1,274 +1,281 @@
-import { FormEvent, useCallback, useEffect, useState } from 'react';
-import { Activity, CheckCircle2, HeartPulse, LogOut, MapPin, RefreshCw } from 'lucide-react';
-import { apiFetch, connectSafetySocket, logoutSafety } from '../api';
-import { ComingSoonBadge } from '../components/ComingSoonBadge';
-import type { MedicalRequestItem, User } from '../types';
+import { FormEvent, useCallback, useEffect, useRef, useState } from 'react';
+import { apiFetch, connectSafetySocket, post } from '../api';
+import { Suggestions } from '../components/ActionPanel';
+import { Icon, LevelMark } from '../components/Icon';
+import { ComingSoon, ErrorNote, OfflineBar, Taskbar } from '../components/Shell';
+import { useToast } from '../components/Toast';
+import { NAME } from '../lib/rules';
+import { ago, duration, since, useNow } from '../lib/time';
+import type { MedicalRequestItem, MedicalStatus, User } from '../types';
+
+const ORDER: MedicalStatus[] = ['PENDING', 'ACKNOWLEDGED', 'DISPATCHED', 'HANDLED'];
+const LABEL: Record<MedicalStatus, string> = { PENDING: 'New', ACKNOWLEDGED: 'Seen', DISPATCHED: 'Team on the way', HANDLED: 'Handled' };
 
 interface Props {
   user: User;
-  onSignedOut: () => void;
+  onSignOut: () => void;
+  onExpired: () => void;
 }
 
-export function ClinicPortal({ user, onSignedOut }: Props) {
+export function ClinicPortal({ user, onSignOut, onExpired }: Props) {
   const [requests, setRequests] = useState<MedicalRequestItem[]>([]);
-  const [selectedId, setSelectedId] = useState('');
-  const [wsConnected, setWsConnected] = useState(false);
-  const [outcome, setOutcome] = useState('');
-  const [statusMsg, setStatusMsg] = useState('');
-  const [errorMsg, setErrorMsg] = useState('');
+  const [ready, setReady] = useState(false);
+  const [connected, setConnected] = useState<boolean | null>(null);
+  const [error, setError] = useState('');
+  const [selected, setSelected] = useState('');
+  const [toastArea, toast] = useToast();
+  const now = useNow();
 
-  const loadRequests = useCallback(async () => {
+  const load = useCallback(async () => {
     try {
-      const data = await apiFetch<MedicalRequestItem[]>('/safety/medical-requests');
-      setRequests(data);
-      if (data.length > 0) {
-        setSelectedId((prev) =>
-          data.some((r) => r.request_id === prev) ? prev : data[0].request_id,
-        );
-      }
-    } catch (err: any) {
-      setErrorMsg(err.message);
+      setRequests(await apiFetch<MedicalRequestItem[]>('/safety/medical-requests'));
+      setReady(true);
+      setError('');
+    } catch (err) {
+      setError((err as Error).message);
     }
   }, []);
 
+  const expired = useRef(onExpired);
+  expired.current = onExpired;
   useEffect(() => {
-    loadRequests();
-    const disconnect = connectSafetySocket((msg) => {
-      if (msg.type === 'SESSION_EXPIRED') onSignedOut();
-      else loadRequests();
-    }, setWsConnected);
-    return disconnect;
-  }, [loadRequests, onSignedOut]);
+    load();
+    return connectSafetySocket((msg) => {
+      if (msg.type === 'SESSION_EXPIRED') return expired.current();
+      if (msg.type === 'MEDICAL_REQUEST_NEW') {
+        toast(`New request: ${NAME[msg.data.incident_type as MedicalRequestItem['incident_type']]}, ${msg.data.location}`);
+      }
+      load();
+    }, setConnected);
+  }, [load, toast]);
+  useEffect(() => {
+    if (connected) return;
+    const id = window.setInterval(load, 5000);
+    return () => window.clearInterval(id);
+  }, [connected, load]);
 
-  const selected = requests.find((r) => r.request_id === selectedId) || null;
+  // New first, then the ones further on. In each group the newest is on top.
+  const sorted = [...requests].sort(
+    (a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status) || Date.parse(b.created_at) - Date.parse(a.created_at),
+  );
+  const open = sorted.filter((r) => r.status !== 'HANDLED');
+  const handled = sorted.filter((r) => r.status === 'HANDLED');
+  const fresh = open.filter((r) => r.status === 'PENDING');
+  const current = requests.find((r) => r.request_id === selected);
+  const other = fresh.find((r) => r.request_id !== selected);
 
-  const updateStatus = async (status: 'ACKNOWLEDGED' | 'DISPATCHED' | 'HANDLED', clinicalOutcome?: string) => {
-    if (!selected) return;
-    setErrorMsg('');
+  // Something is always open, but a new request never replaces the one the Clinic is working on.
+  const first = sorted[0]?.request_id ?? '';
+  useEffect(() => {
+    if (!current && first) setSelected(first);
+  }, [current, first]);
+
+  const list = (items: MedicalRequestItem[]) => (
+    <ul className="request-list">
+      {items.map((r) => (
+        <li key={r.request_id} className={`${r.request_id === selected ? 'current' : ''}${r.status === 'PENDING' ? ' new' : ''}`}>
+          <button
+            type="button"
+            className="cover"
+            onClick={() => setSelected(r.request_id)}
+            aria-current={r.request_id === selected ? 'true' : undefined}
+            aria-label={`Open ${NAME[r.incident_type]}, ${r.location}, ${LABEL[r.status]}`}
+          />
+          <div>
+            <b>{r.location}</b>
+            <p>{NAME[r.incident_type]}</p>
+            <p className="muted">Asked {ago(r.created_at, now)}</p>
+          </div>
+          <span>{LABEL[r.status]}</span>
+        </li>
+      ))}
+    </ul>
+  );
+
+  return (
+    <div className="app">
+      <Taskbar
+        area="Clinic"
+        userName={user.name}
+        connected={connected}
+        links={[{ path: '', label: 'Medical requests', current: true }]}
+        onRefresh={load}
+        onSignOut={onSignOut}
+      />
+      <OfflineBar connected={connected} what="requests" />
+      {other && (
+        <div role="alert">
+          <button type="button" className="notice urgent" onClick={() => setSelected(other.request_id)}>
+            <LevelMark level="critical" size={26} />
+            <b>New request</b>
+            <span>
+              {NAME[other.incident_type]}, {other.location}
+            </span>
+            <em>Open it</em>
+          </button>
+        </div>
+      )}
+      <main>
+        <h1>
+          {!ready
+            ? 'Loading requests'
+            : fresh.length
+              ? `${fresh.length} new ${fresh.length === 1 ? 'request' : 'requests'}`
+              : open.length
+                ? 'No new requests'
+                : 'Nobody needs help right now'}
+        </h1>
+        <ErrorNote>{error}</ErrorNote>
+        <div className="clinic-grid">
+          <aside>
+            <section>
+              <h2>Open requests</h2>
+              {open.length ? list(open) : <p className="muted">New ones appear here by themselves.</p>}
+            </section>
+            {handled.length > 0 && (
+              <section>
+                <h2>Handled</h2>
+                {list(handled)}
+              </section>
+            )}
+          </aside>
+          {current ? (
+            <Request
+              key={current.request_id}
+              request={current}
+              now={now}
+              onChanged={async (message) => {
+                toast(message);
+                await load();
+              }}
+              onProblem={load}
+            />
+          ) : (
+            ready && <p className="request nothing">When Security asks for medical help, the request opens here.</p>
+          )}
+        </div>
+        <div className="below">
+          <ComingSoon title="Medical teams">Who is on duty, and a map of the teams, are planned for GRAD II.</ComingSoon>
+        </div>
+      </main>
+      {toastArea}
+    </div>
+  );
+}
+
+interface RequestProps {
+  request: MedicalRequestItem;
+  now: number;
+  onChanged: (message: string) => Promise<void>;
+  onProblem: () => void;
+}
+
+/** One request, with exactly one next step. */
+function Request({ request: r, now, onChanged, onProblem }: RequestProps) {
+  const [outcome, setOutcome] = useState('');
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  const at = ORDER.indexOf(r.status);
+  const finished = r.status === 'HANDLED';
+
+  const move = async (status: MedicalStatus, message: string) => {
+    if (busy) return;
+    setBusy(true);
+    setError('');
     try {
-      await apiFetch(`/safety/medical-requests/${selected.request_id}/status`, {
-        method: 'POST',
-        body: JSON.stringify({
-          status,
-          clinical_outcome: clinicalOutcome || null,
-        }),
+      await post(`/safety/medical-requests/${r.request_id}/status`, {
+        status,
+        clinical_outcome: status === 'HANDLED' ? outcome.trim() : null,
       });
-      setOutcome('');
-      setStatusMsg(`Request updated to ${status}.`);
-      await loadRequests();
-    } catch (err: any) {
-      setErrorMsg(err.message);
+      await onChanged(message);
+    } catch (err) {
+      setError((err as Error).message);
+      onProblem();
+    } finally {
+      setBusy(false);
     }
   };
 
-  const handleOutcomeSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    if (!outcome.trim()) return;
-    updateStatus('HANDLED', outcome.trim());
-  };
-
-  const handleSignOut = async () => {
-    await logoutSafety();
-    onSignedOut();
-  };
-
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--clinic-bg)', color: 'var(--clinic-text)', display: 'flex', flexDirection: 'column' }}>
-      {/* Top Clinic Navigation — matches Figma 16:6501 */}
-      <header
-        style={{
-          height: 68,
-          background: '#fff',
-          borderBottom: '1px solid var(--clinic-border)',
-          padding: '0 28px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <div
-            style={{
-              width: 34,
-              height: 34,
-              borderRadius: 9,
-              background: '#ecfdf5',
-              color: '#06734f',
-              display: 'grid',
-              placeItems: 'center',
+    <section className={`request${r.status === 'PENDING' ? ' new' : ''}`} aria-label="Request">
+      <header>
+        <p>{NAME[r.incident_type]}</p>
+        <h2>{r.location}</h2>
+        {finished ? (
+          <p className="asked">Asked {ago(r.created_at, now)}</p>
+        ) : (
+          <p className="asked">
+            <time>{duration(since(r.created_at, now))}</time> since Security asked
+          </p>
+        )}
+      </header>
+      <ol className="request-steps">
+        {['Security asked', 'You saw it', 'Team on the way', 'Handled'].map((label, k) => {
+          const done = k < at || finished;
+          return (
+            <li key={label} className={done ? 'done' : k === at ? 'now' : ''} aria-current={k === at ? 'step' : undefined}>
+              <i>{done && <Icon name="check" size={18} />}</i>
+              <b>{label}</b>
+            </li>
+          );
+        })}
+      </ol>
+      <div className="request-action">
+        <ErrorNote>{error}</ErrorNote>
+        {r.status === 'PENDING' && (
+          <>
+            <h3>Security needs medical help</h3>
+            <p>Tell them you have seen it.</p>
+            <button type="button" className="button primary big" disabled={busy} onClick={() => move('ACKNOWLEDGED', 'Security can see that you saw it.')}>
+              <Icon name="check" />
+              I have seen it
+            </button>
+          </>
+        )}
+        {r.status === 'ACKNOWLEDGED' && (
+          <>
+            <h3>Is the team leaving now?</h3>
+            <p>Security sees that help is on the way.</p>
+            <button type="button" className="button primary big" disabled={busy} onClick={() => move('DISPATCHED', 'Security can see that the team is on the way.')}>
+              <Icon name="medical" />
+              The team is on the way
+            </button>
+          </>
+        )}
+        {r.status === 'DISPATCHED' && (
+          <form
+            onSubmit={(e: FormEvent) => {
+              e.preventDefault();
+              if (outcome.trim()) move('HANDLED', 'Handled. Security has been told.');
             }}
           >
-            <HeartPulse size={18} />
-          </div>
-          <div>
-            <div style={{ fontSize: 15, fontWeight: 700 }}>Campus Clinic — Medical Response</div>
-            <div style={{ fontSize: 12, color: 'var(--clinic-muted)' }}>
-              Live dispatch requests from Campus Security
-            </div>
-          </div>
-        </div>
-
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <span className={`pill ${wsConnected ? 'pill-clinic-emerald' : 'pill-clinic-violet'}`}>
-            <Activity size={12} /> {wsConnected ? 'Live Dispatch Connected' : 'Connecting…'}
-          </span>
-          <button className="btn btn-clinic-outline btn-sm" onClick={loadRequests}>
-            <RefreshCw size={13} /> Refresh
-          </button>
-          <span style={{ fontSize: 13, fontWeight: 600 }}>{user.name}</span>
-          <button className="btn btn-clinic-outline btn-sm" onClick={handleSignOut}>
-            <LogOut size={13} /> Sign out
-          </button>
-        </div>
-      </header>
-
-      <main style={{ padding: '22px 28px', flex: 1, display: 'flex', flexDirection: 'column', gap: 16 }}>
-        {errorMsg && (
-          <div className="clinic-card" style={{ borderColor: '#b91c32', background: '#fff1f2', color: '#b91c32' }}>
-            {errorMsg}
-          </div>
-        )}
-        {statusMsg && (
-          <div className="clinic-card" style={{ borderColor: '#10b981', background: '#ecfdf5', color: '#06734f' }}>
-            {statusMsg}
-          </div>
-        )}
-
-        {/* 3-Column Medical Response Workspace — matches Figma 16:6531 */}
-        <div style={{ display: 'grid', gridTemplateColumns: '320px 1fr 340px', gap: 18, alignItems: 'start' }}>
-          {/* Column 1: Incoming Medical Queue + Responder Availability */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-            <section className="clinic-card">
-              <h3 style={{ fontSize: 15, fontWeight: 700, marginBottom: 12 }}>
-                Incoming Medical Queue ({requests.length})
-              </h3>
-              {requests.length === 0 ? (
-                <div style={{ fontSize: 13, color: 'var(--clinic-muted)', padding: '16px 0' }}>
-                  No medical assistance requests right now.
-                </div>
-              ) : (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                  {requests.map((r) => (
-                    <button
-                      key={r.request_id}
-                      onClick={() => setSelectedId(r.request_id)}
-                      style={{
-                        textAlign: 'left',
-                        padding: 12,
-                        borderRadius: 10,
-                        border:
-                          selectedId === r.request_id
-                            ? '2px solid var(--clinic-violet)'
-                            : '1px solid var(--clinic-border)',
-                        background: selectedId === r.request_id ? 'var(--clinic-violet-soft)' : '#fff',
-                      }}
-                    >
-                      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-                        <span className="pill pill-clinic-red">{r.incident_type || 'EMERGENCY'}</span>
-                        <span className="pill pill-clinic-emerald">{r.status}</span>
-                      </div>
-                      <div style={{ fontSize: 13.5, fontWeight: 600 }}>{r.location}</div>
-                      <div className="mono" style={{ fontSize: 11, color: 'var(--clinic-muted)', marginTop: 4 }}>
-                        {new Date(r.created_at).toLocaleString()}
-                      </div>
-                    </button>
-                  ))}
-                </div>
-              )}
-            </section>
-
-            <section className="clinic-card-static">
-              <ComingSoonBadge theme="light" />
-              <h4 style={{ fontSize: 14, fontWeight: 700, marginBottom: 6 }}>Responder Availability</h4>
-              <p style={{ fontSize: 12.5, color: 'var(--clinic-muted)' }}>
-                Live shift roster and on-duty EMT availability tracking arrives in GRAD II.
-              </p>
-            </section>
-          </div>
-
-          {/* Column 2: Incident Coordination */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-            <section className="clinic-card">
-              <h3 style={{ fontSize: 15.5, fontWeight: 700, marginBottom: 12 }}>
-                Selected Incident Clinical Brief
-              </h3>
-              {selected ? (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                  <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                    <span className="pill pill-clinic-red">{selected.incident_type || 'INCIDENT'}</span>
-                    {selected.severity && <span className="pill pill-clinic-violet">Severity: {selected.severity}</span>}
-                    <span className="pill pill-clinic-emerald">Status: {selected.status}</span>
-                  </div>
-                  <div style={{ fontSize: 14.5, fontWeight: 600, display: 'flex', alignItems: 'center', gap: 6 }}>
-                    <MapPin size={15} color="#06734f" /> Location: {selected.location}
-                  </div>
-                  <div className="mono" style={{ fontSize: 12, color: 'var(--clinic-muted)' }}>
-                    Request ID: {selected.request_id} · Created: {new Date(selected.created_at).toLocaleString()}
-                  </div>
-                  {selected.clinical_outcome && (
-                    <div style={{ padding: 12, borderRadius: 8, background: '#ecfdf5', color: '#06734f' }}>
-                      <strong>Recorded Outcome:</strong> {selected.clinical_outcome}
-                    </div>
-                  )}
-                </div>
-              ) : (
-                <p style={{ fontSize: 13.5, color: 'var(--clinic-muted)' }}>
-                  Select a request from the queue to coordinate medical dispatch.
-                </p>
-              )}
-            </section>
-
-            <section className="clinic-card-static" style={{ minHeight: 200 }}>
-              <ComingSoonBadge theme="light" />
-              <h4 style={{ fontSize: 14.5, fontWeight: 700, marginBottom: 6 }}>Campus Responder Map</h4>
-              <p style={{ fontSize: 13, color: 'var(--clinic-muted)' }}>
-                Live GPS campus responder map and shortest medical routing arrive in GRAD II.
-              </p>
-            </section>
-          </div>
-
-          {/* Column 3: Status Panel */}
-          <section className="clinic-card" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            <h3 style={{ fontSize: 15, fontWeight: 700 }}>Dispatch Status &amp; Outcome</h3>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              <button
-                className="btn btn-violet"
-                disabled={!selected || selected.status !== 'PENDING'}
-                onClick={() => updateStatus('ACKNOWLEDGED')}
-              >
-                1. Acknowledge Request
-              </button>
-              <button
-                className="btn btn-blue"
-                disabled={!selected || selected.status !== 'ACKNOWLEDGED'}
-                onClick={() => updateStatus('DISPATCHED')}
-              >
-                2. Mark Team Dispatched
-              </button>
-            </div>
-
-            <form onSubmit={handleOutcomeSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 10, paddingTop: 12, borderTop: '1px solid var(--clinic-border)' }}>
-              <label style={{ fontSize: 13, fontWeight: 600 }}>3. Log Clinical Outcome &amp; Close</label>
+            <h3>What happened?</h3>
+            <p>Write it when the team is finished. Security can then finish the incident.</p>
+            <label className="field">
+              <span>Clinical outcome</span>
               <textarea
-                className="clinic-textarea"
-                rows={4}
-                placeholder="Summarize triage, treatment, or hospital transfer…"
+                rows={3}
+                maxLength={4000}
                 value={outcome}
                 onChange={(e) => setOutcome(e.target.value)}
-                disabled={!selected || selected.status === 'HANDLED'}
+                placeholder="For example: one person treated on site, nobody taken to hospital"
               />
-              <button
-                className="btn btn-emerald"
-                type="submit"
-                disabled={!selected || selected.status !== 'DISPATCHED' || !outcome.trim()}
-              >
-                <CheckCircle2 size={15} /> Mark Handled
-              </button>
-            </form>
-          </section>
-        </div>
-      </main>
-    </div>
+            </label>
+            <Suggestions texts={['Treated on site', 'Taken to hospital', 'Nobody needed help']} onPick={setOutcome} />
+            <button className="button primary big" disabled={busy || !outcome.trim()}>
+              <Icon name="check" />
+              Mark as handled
+            </button>
+          </form>
+        )}
+        {finished && (
+          <>
+            <h3>This request is handled</h3>
+            <p className="own-words">{r.clinical_outcome}</p>
+            <p>Security was told, and finishes the incident.</p>
+          </>
+        )}
+      </div>
+    </section>
   );
 }

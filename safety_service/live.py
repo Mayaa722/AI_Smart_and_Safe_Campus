@@ -1,7 +1,7 @@
 """Live camera frames: one JPEG in, the boxes out, and detections to the backend.
 
 At most ONE detection per class (fire, smoke) per second is sent: the first one at once,
-then the best frame of each following second.
+then the best frame of each following second. Violence is checked on the same frames (live_violence.py).
 """
 import base64
 import logging
@@ -19,10 +19,11 @@ SECONDS_BETWEEN = 1.0
 
 
 class LiveCamera:
-    def __init__(self, camera_id: str, find, send_detection, clock=time.monotonic):
+    def __init__(self, camera_id: str, find, send_detection, clock=time.monotonic, violence=None):
         self.camera_id, self.find, self.send_detection, self.clock = camera_id, find, send_detection, clock
         self.last_sent: dict[int, float] = {}
         self.waiting: dict[int, tuple] = {}  # class -> (confidence, frame, boxes), best not sent yet
+        self.violence = violence              # LiveViolence, or None to check fire and smoke only
         self.sender = ThreadPoolExecutor(max_workers=1)  # a slow backend never delays the boxes
 
     def check(self, data: bytes) -> dict:
@@ -30,12 +31,15 @@ class LiveCamera:
         if frame is None:
             return {"error": "This frame could not be read"}
         frame = shrink(frame)
+        if self.violence:
+            self.violence.add(frame)
         started = time.perf_counter()
         boxes = self.find(frame)
         model_ms = round((time.perf_counter() - started) * 1000)
         self._collect(frame, boxes)
         height, width = frame.shape[:2]
-        return {"width": width, "height": height, "model_ms": model_ms,
+        more = {"violence": self.violence.now} if self.violence else {}
+        return {"width": width, "height": height, "model_ms": model_ms, **more,
                 "boxes": [{"label": NAMES[c], "confidence": round(p, 3), "x1": x1, "y1": y1, "x2": x2, "y2": y2}
                           for c, p, x1, y1, x2, y2 in boxes]}
 
@@ -66,3 +70,5 @@ class LiveCamera:
         for c in sorted(self.waiting):
             self._send(c)
         self.sender.shutdown(wait=True)
+        if self.violence:
+            self.violence.close()

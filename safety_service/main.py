@@ -1,5 +1,4 @@
-"""Safety AI service: fire/smoke on uploaded videos and live camera frames, violence on
-uploaded videos.
+"""Safety AI service: fire, smoke and violence on uploaded videos and on live camera frames.
 
 Run (from the safety_service folder):  uvicorn main:app --host 127.0.0.1 --port 8100
 It only talks to the backend; it never writes to the database.
@@ -17,6 +16,7 @@ from starlette.concurrency import run_in_threadpool
 from config import settings
 from jobs import Backend, Worker
 from live import LiveCamera
+from live_violence import LiveViolence, SharedModel, Turn
 from violence_rules import Rules
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -48,8 +48,11 @@ async def lifespan(app: FastAPI):
             return find(frame)
 
     app.state.live_find, app.state.live_backend = one_at_a_time, backend
-    app.state.worker = Worker(one_at_a_time, backend, settings.sample_fps, getattr(app.state, "violence", None),
-                              Rules.of(settings))
+    violence, rules = getattr(app.state, "violence", None), Rules.of(settings)
+    shared = SharedModel(violence) if violence else None
+    app.state.live_violence = Turn(shared, live=True) if shared else None
+    app.state.worker = Worker(one_at_a_time, backend, settings.sample_fps,
+                              Turn(shared, live=False) if shared else None, rules)
     yield
 
 
@@ -84,7 +87,9 @@ async def live_camera(ws: WebSocket, camera_id: uuid.UUID):
         await ws.close(status.WS_1008_POLICY_VIOLATION)  # refused before the connection opens
         return
     await ws.accept()
-    camera = LiveCamera(str(camera_id), ws.app.state.live_find, ws.app.state.live_backend.detection)
+    model, send = ws.app.state.live_violence, ws.app.state.live_backend.detection
+    violence = LiveViolence(str(camera_id), model, Rules.of(settings), send) if model else None
+    camera = LiveCamera(str(camera_id), ws.app.state.live_find, send, violence=violence)
     try:
         while True:
             await ws.send_json(await run_in_threadpool(camera.check, await ws.receive_bytes()))

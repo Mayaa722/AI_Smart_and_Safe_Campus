@@ -1,192 +1,124 @@
-import { FormEvent, useState } from 'react';
-import { Activity, Lock, ShieldAlert, Video } from 'lucide-react';
-import { loginSafety } from '../api';
+import { FormEvent, useRef, useState } from 'react';
+import { ApiError, loginSafety } from '../api';
+import { Logo } from '../components/Brand';
+import { ThemeButton } from '../components/Shell';
 import type { User } from '../types';
 
-export function SafetySignIn({ onSignedIn }: { onSignedIn: (user: User) => void }) {
-  const [email, setEmail] = useState('security@campus.test');
-  const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
-  const [loading, setLoading] = useState(false);
+const EMAIL_KEY = 'safety_email'; // only the email is remembered, never the password
+const DEMO = [
+  ['Security', 'security@campus.test'],
+  ['Clinic', 'clinic@campus.test'],
+];
 
-  const handleSubmit = async (e: FormEvent) => {
+interface Notice {
+  kind: 'wrong' | 'wait';
+  title: string;
+  text: string;
+}
+
+export function SafetySignIn({ ended, onSignedIn }: { ended: boolean; onSignedIn: (user: User) => void }) {
+  const [email, setEmail] = useState(() => localStorage.getItem(EMAIL_KEY) ?? '');
+  const [remember, setRemember] = useState(() => localStorage.getItem(EMAIL_KEY) !== null);
+  const [password, setPassword] = useState('');
+  const [visible, setVisible] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState<Notice | null>(
+    ended ? { kind: 'wait', title: 'Your session ended.', text: 'Please sign in again.' } : null,
+  );
+  const passwordBox = useRef<HTMLInputElement | null>(null);
+
+  const submit = async (e: FormEvent) => {
     e.preventDefault();
-    setError('');
-    setLoading(true);
+    if (busy) return;
+    if (!email.trim() || !password) {
+      setNotice({ kind: 'wait', title: 'Something is missing.', text: 'Write your email and your password.' });
+      return;
+    }
+    setBusy(true);
+    setNotice(null);
     try {
-      const res = await loginSafety(email.trim(), password);
-      onSignedIn(res.user);
-    } catch (err: any) {
-      setError(err.message || 'Invalid email or password');
-    } finally {
-      setLoading(false);
+      const { user } = await loginSafety(email.trim(), password);
+      if (remember) localStorage.setItem(EMAIL_KEY, email.trim());
+      else localStorage.removeItem(EMAIL_KEY);
+      onSignedIn(user);
+    } catch (err) {
+      const status = err instanceof ApiError ? err.status : 0;
+      setPassword('');
+      setBusy(false);
+      setNotice(
+        status === 401
+          ? {
+              kind: 'wrong',
+              title: 'Wrong email or password.',
+              text: 'Students, professors and therapists sign in on the Campus website.',
+            }
+          : status === 429
+            ? { kind: 'wait', title: 'Too many failed attempts.', text: 'Please try again later.' }
+            : { kind: 'wait', title: 'You could not be signed in.', text: (err as Error).message },
+      );
+      passwordBox.current?.focus();
     }
   };
 
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(340px, 44%) 1fr', minHeight: '100vh' }}>
-      <div
-        style={{
-          background: 'linear-gradient(160deg, #0b1324 0%, #111c30 100%)',
-          borderRight: '1px solid var(--ops-border)',
-          padding: '48px 44px',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-between',
-        }}
-      >
-        <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 42 }}>
-            <div
-              style={{
-                width: 40,
-                height: 40,
-                borderRadius: 10,
-                background: 'rgba(239, 84, 93, 0.18)',
-                color: '#ef545d',
-                display: 'grid',
-                placeItems: 'center',
-                fontWeight: 700,
-              }}
-            >
-              NU
-            </div>
-            <div>
-              <div style={{ fontSize: 16, fontWeight: 700 }}>Nile University</div>
-              <div style={{ fontSize: 12, color: 'var(--ops-muted)' }}>
-                Safety &amp; Medical Operations Portal
-              </div>
-            </div>
-          </div>
-
-          <h1 style={{ fontSize: 30, fontWeight: 700, lineHeight: 1.25, marginBottom: 14 }}>
-            Campus Incident Triage &amp; Medical Dispatch.
-          </h1>
-          <p style={{ fontSize: 14.5, color: 'var(--ops-muted)', maxWidth: 420, marginBottom: 34 }}>
-            Dedicated operational portal for Campus Security and Campus Clinic staff. Nothing is
-            broadcast to students until Security verifies and confirms.
-          </p>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            {[
-              {
-                icon: <Video size={17} color="#43d5a0" />,
-                title: 'Fire, Smoke & Experimental S3D Violence',
-                desc: 'Uploaded video analysis plus live browser camera fire/smoke inference.',
-              },
-              {
-                icon: <ShieldAlert size={17} color="#ef545d" />,
-                title: 'Human-in-the-Loop Confirmation',
-                desc: 'Review evidence, adjust severity, dismiss false alarms, or broadcast campus alerts.',
-              },
-              {
-                icon: <Activity size={17} color="#f6b85a" />,
-                title: 'Live Clinic Medical Dispatch',
-                desc: 'Real-time medical assistance handoff over WebSockets.',
-              },
-            ].map((item) => (
-              <div key={item.title} className="ops-card" style={{ padding: 14, display: 'flex', gap: 12 }}>
-                <div style={{ marginTop: 2 }}>{item.icon}</div>
-                <div>
-                  <div style={{ fontSize: 13.5, fontWeight: 600 }}>{item.title}</div>
-                  <div style={{ fontSize: 12.5, color: 'var(--ops-muted)' }}>{item.desc}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div style={{ fontSize: 12, color: 'var(--ops-muted)', display: 'flex', alignItems: 'center', gap: 8 }}>
-          <Lock size={14} />
-          <span>Authorized Security &amp; Clinic Staff Only · Website 2</span>
-        </div>
-      </div>
-
-      <div
-        style={{
-          background: 'var(--ops-bg)',
-          padding: '32px 48px',
-          display: 'grid',
-          placeItems: 'center',
-        }}
-      >
-        <div className="ops-card" style={{ maxWidth: 420, width: '100%', padding: 30 }}>
-          <h2 style={{ fontSize: 21, fontWeight: 700, marginBottom: 6 }}>Safety Portal Sign In</h2>
-          <p style={{ fontSize: 13, color: 'var(--ops-muted)', marginBottom: 22 }}>
-            Authenticates against <span className="mono">/auth/safety/login</span>.
-          </p>
-
-          {error && (
-            <div
-              style={{
-                background: 'rgba(239,84,93,0.16)',
-                color: '#fda4af',
-                border: '1px solid rgba(239,84,93,0.4)',
-                borderRadius: 8,
-                padding: '10px 12px',
-                fontSize: 13,
-                marginBottom: 16,
-              }}
-            >
-              {error}
+    <div className="sign-in">
+      <ThemeButton />
+      <main>
+        <Logo full />
+        <p className="tagline">Learning, well-being and safety in one place.</p>
+        <form onSubmit={submit} noValidate>
+          <h1>Sign in</h1>
+          {notice && (
+            <div className={`sign-in-notice ${notice.kind}`} role="alert">
+              <b>{notice.title}</b> {notice.text}
             </div>
           )}
-
-          <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            <div>
-              <label style={{ display: 'block', fontSize: 12.5, color: 'var(--ops-muted)', marginBottom: 6 }}>
-                Operations Email
-              </label>
+          <label className="field">
+            <span>University email</span>
+            <input type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} />
+          </label>
+          <div className="field">
+            <label htmlFor="password">Password</label>
+            <div className="password">
               <input
-                className="ops-input"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-              />
-            </div>
-
-            <div>
-              <label style={{ display: 'block', fontSize: 12.5, color: 'var(--ops-muted)', marginBottom: 6 }}>
-                Password
-              </label>
-              <input
-                className="ops-input"
-                type="password"
+                id="password"
+                ref={passwordBox}
+                type={visible ? 'text' : 'password'}
+                autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                required
               />
-            </div>
-
-            <button className="btn btn-blue" type="submit" disabled={loading} style={{ marginTop: 4 }}>
-              {loading ? 'Signing in…' : 'Sign in to Operations'}
-            </button>
-          </form>
-
-          <div style={{ marginTop: 20, paddingTop: 16, borderTop: '1px solid var(--ops-border)' }}>
-            <div style={{ fontSize: 12, color: 'var(--ops-muted)', marginBottom: 8 }}>
-              Quick-fill demo email:
-            </div>
-            <div style={{ display: 'flex', gap: 8 }}>
-              <button
-                type="button"
-                className="btn btn-ops-outline btn-sm"
-                onClick={() => setEmail('security@campus.test')}
-              >
-                Security
-              </button>
-              <button
-                type="button"
-                className="btn btn-ops-outline btn-sm"
-                onClick={() => setEmail('clinic@campus.test')}
-              >
-                Clinic
+              <button type="button" onClick={() => setVisible((v) => !v)} aria-label={visible ? 'Hide the password' : 'Show the password'}>
+                {visible ? 'Hide' : 'Show'}
               </button>
             </div>
           </div>
-        </div>
-      </div>
+          <label className="remember">
+            <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} />
+            <span>Remember my email</span>
+          </label>
+          <button className="button primary" disabled={busy}>
+            {busy ? 'Signing in' : 'Sign in'}
+          </button>
+          <p className="muted">You go straight to your own page, as Security or Clinic.</p>
+          <p className="demo">
+            Demo accounts:
+            {DEMO.map(([name, address]) => (
+              <button
+                key={name}
+                type="button"
+                onClick={() => {
+                  setEmail(address);
+                  setNotice(null);
+                  passwordBox.current?.focus();
+                }}
+              >
+                {name}
+              </button>
+            ))}
+          </p>
+        </form>
+      </main>
     </div>
   );
 }

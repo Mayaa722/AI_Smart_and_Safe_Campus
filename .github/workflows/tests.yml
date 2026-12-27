@@ -4,9 +4,9 @@ name: Tests
 
 on:
   pull_request:
-    branches: [Backend1_ALL, frontend2-backend-demo]
+    branches: [Backend1_ALL, frontend2-backend-demo, Safety_UI]
   push:
-    branches: [Backend1_ALL, frontend2-backend-demo]
+    branches: [Backend1_ALL, frontend2-backend-demo, Safety_UI]
   workflow_dispatch:
 
 permissions:

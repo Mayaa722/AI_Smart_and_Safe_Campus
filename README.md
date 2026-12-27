@@ -124,7 +124,7 @@ cd safety_service
 
 > **EXPERIMENTAL: do not rely on it.** We have not tested it on real fights ourselves yet, and it can give false alarms. Security must check every violence incident. See "Known limits" below.
 
-Every uploaded video is also checked for violence, in the same pass as fire and smoke. The live camera is not. The model is S3D from the `violence-and-crowd-changes` branch: it looks at the whole picture, 16 frames at a time. YOLO11n counts the people and finds groups of 3 or more people standing close together.
+Every uploaded video is also checked for violence, in the same pass as fire and smoke. The live browser camera is checked too (see "Live browser camera"). The model is S3D from the `violence-and-crowd-changes` branch: it looks at the whole picture, 16 frames at a time. YOLO11n counts the people and finds groups of 3 or more people standing close together.
 
 **One-time setup.** Copy the two model files into a folder outside the project (the default `VIOLENCE_MODEL_DIR`), then convert the violence model once for fast use on a CPU. Run this from the project folder:
 
@@ -137,7 +137,7 @@ cd safety_service
 & "$env:USERPROFILE\.smart_campus\venvs\safety_service\Scripts\python.exe" scripts\export_violence_model.py
 ```
 
-The last command checks the SHA-256 of both files, writes about 32 MB, and compares the converted model with the original.
+The last command checks the SHA-256 of both files, writes about 42 MB, and compares the converted violence model with the original. If you ran it before the people counter was added, run it once more: live violence checks are faster with it.
 
 If you already have a database, run `alembic upgrade head` in the `backend` folder: incidents have a new `borderline` column.
 
@@ -211,9 +211,10 @@ The model, the preprocessing and the group rule are copied into `safety_service/
 
 ## Live browser camera
 
-Security can use the browser's camera for live fire and smoke detection. The browser sends JPEG frames to `/ws/safety/camera`, the backend passes them to the Safety AI service, and the boxes come back live. Detections become incidents for that camera, with the same rules as every other detection.
+Security can use the browser's camera for live fire, smoke and violence detection. The browser sends JPEG frames to `/ws/safety/camera`, the backend passes them to the Safety AI service, and the boxes come back live. Detections become incidents for that camera, with the same rules as every other detection.
 
-- **Rate:** at most 5 frames per second (`LIVE_MAX_FPS`). Only the newest frame waits for the model, and older ones are dropped, so there is no growing delay.
+- **Rate:** at most 8 frames per second (`LIVE_MAX_FPS`), because the violence model needs 7.5. Only the newest frame waits for the model, and older ones are dropped, so there is no growing delay.
+- **Violence:** the same frames, model and rules as uploads. A new 2-second window starts every 2 seconds, in the background, so the fire and smoke boxes never wait for it. With fewer than 12 different frames in a window it is not checked, and the page says so. If a video is being checked at the same time, the live camera goes first.
 - **One user at a time** per camera. A second user gets a clear message.
 - **Sessions:** sending frames is not user activity. The camera stops within a minute after the session expires or the user signs out.
 
