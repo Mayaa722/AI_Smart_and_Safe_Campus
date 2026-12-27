@@ -372,32 +372,50 @@
 /* My mood over time */
 .glim-today.glim-moodlog { width: 360px; gap: 20px; }
 .glim-moodlog > * { flex: none; }
-.glim-tree { text-align: center; font-size: 14px; }
-.glim-tree svg { width: 240px; max-width: 100%; }
-.glim-week { margin-bottom: 12px; font-size: 15px; font-weight: 600; text-align: center; }
-.glim-calendar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; text-align: center; }
-.glim-calendar span { color: var(--glim-soft); font-size: 12px; }
-.glim-calendar button { aspect-ratio: 1; min-width: 0; padding: 0; border: 1px dashed var(--glim-edge); border-radius: 10px; background: var(--glim-paper); color: var(--glim-ink); font-size: 12px; font-weight: 600; }
-.glim-calendar button[data-mood] { border: 1px solid transparent; }
-.glim-calendar button[aria-current] { border: 2px solid var(--glim-act); }
-.glim-calendar button[aria-pressed='true'] { box-shadow: 0 0 0 3px var(--glim-act); }
-.glim-calendar button:disabled { visibility: hidden; }
+.glim-tree { display: flex; align-items: center; gap: 12px; font-size: 13px; }
+.glim-tree svg { flex: none; width: 96px; }
+.glim-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 4px; gap: 4px; border-radius: 12px; background: var(--glim-side); }
+.glim-tabs button, .glim-styles button { min-height: 36px; border: 0; border-radius: 9px; background: transparent; color: var(--glim-ink); font-size: 14px; font-weight: 600; }
+.glim-styles { display: flex; justify-content: center; margin-bottom: 12px; gap: 6px; }
+.glim-styles button { padding: 0 12px; border: 1px solid var(--glim-rule); background: var(--glim-paper); }
+.glim-tabs button[aria-pressed='true'], .glim-styles button[aria-pressed='true'] { border-color: var(--glim-act); background: var(--glim-act); color: var(--glim-paper); }
+.glim-says { margin-bottom: 12px; font-size: 16px; font-weight: 600; text-align: center; }
+.glim-mark { display: inline-flex; flex: none; align-items: center; justify-content: center; border: 1px dashed var(--glim-edge); border-radius: 50%; color: #12263f; }
+.glim-mark[data-mood] { border: 0; }
+.glim-weekdays { margin: 0; padding: 0; list-style: none; }
+.glim-weekdays li { display: flex; align-items: center; padding: 4px 0; gap: 12px; }
+.glim-weekdays b { width: 36px; font-size: 14px; font-weight: 600; }
+.glim-weekdays li > span:last-child { color: var(--glim-soft); font-size: 14px; }
+.glim-calendar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); justify-items: center; gap: 6px 2px; }
+.glim-calendar b { color: var(--glim-soft); font-size: 12px; font-weight: 600; }
+.glim-calendar button { display: flex; flex-direction: column; align-items: center; min-width: 0; padding: 2px; border: 0; border-radius: 10px; background: none; color: var(--glim-ink); }
+.glim-calendar button[aria-current] small { font-weight: 800; text-decoration: underline; }
+.glim-calendar button[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--glim-act); }
+.glim-calendar button:disabled { opacity: 0.35; }
+.glim-calendar small, .glim-year small { font-size: 11px; }
+.glim-day { min-height: 42px; margin-top: 10px; text-align: center; }
+.glim-year { display: grid; gap: 6px; }
+.glim-year button { display: flex; align-items: center; min-width: 0; border: 1px solid transparent; border-radius: 10px; background: var(--glim-paper); color: var(--glim-ink); }
+.glim-year button[aria-pressed='true'] { border: 2px solid var(--glim-act); }
+.glim-year.months { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.glim-year.months button { flex-direction: column; padding: 8px 4px; gap: 4px; border-color: var(--glim-rule); }
+.glim-year.months button[aria-pressed='true'] { border-color: var(--glim-act); }
+.glim-year.bars { gap: 2px; }
+.glim-year.bars button { padding: 4px 6px; gap: 8px; }
+.glim-year.bars small { width: 30px; text-align: left; }
+.glim-year.path { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2px; height: 180px; }
+.glim-year.path button { flex-direction: column; justify-content: flex-end; padding: 0; gap: 4px; }
+.glim-stem { width: 4px; border-radius: 2px; background: var(--glim-block); }
+.glim-mix { display: flex; flex: 1; min-height: 10px; overflow: hidden; border-radius: 5px; }
+.glim-none { flex: 1; border-top: 1px dashed var(--glim-edge); }
+.glim-month { display: flex; flex-direction: column; margin-top: 12px; padding: 12px; gap: 8px; border-radius: 12px; background: var(--glim-sky); font-size: 13px; }
+.glim-month .glim-mix { flex: none; }
 .glim-moodlog [data-mood='1'] { background: #9fb0d4; }
 .glim-moodlog [data-mood='2'] { background: #c2d0e8; }
 .glim-moodlog [data-mood='3'] { background: #e3e8ee; }
 .glim-moodlog [data-mood='4'] { background: #ffe6a8; }
 .glim-moodlog [data-mood='5'] { background: #ffc857; }
-.glim-day { min-height: 42px; margin-top: 10px; text-align: center; }
-.glim-legend { display: flex; flex-wrap: wrap; justify-content: center; margin: 4px 0 0; padding: 0; gap: 10px; font-size: 12px; list-style: none; }
-.glim-legend li { display: flex; align-items: center; gap: 4px; }
-.glim-legend i { width: 12px; height: 12px; border-radius: 3px; }
-.glim-lines summary { cursor: pointer; font-weight: 600; }
 @container glim (max-width: 880px) { .glim-today.glim-moodlog { width: min(360px, 100%); } }
-.glim-year { display: flex; flex-direction: column; margin-top: 12px; gap: 3px; }
-.glim-month { display: grid; grid-template-columns: 30px repeat(31, minmax(0, 1fr)); align-items: center; gap: 1px; }
-.glim-month span { color: var(--glim-soft); font-size: 11px; }
-.glim-month i { aspect-ratio: 1; border-radius: 2px; background: var(--glim-rule); opacity: 0.45; }
-.glim-month i[data-mood] { opacity: 1; }
 
 /* Nexora purple. Weaker than the mood rules on purpose, so the sky still follows the mood. */
 :where(.glim, .glim-helper):where([data-colour='nexora']) { --glim-sky: #f9f8fe; --glim-side: #f1ecfd; --glim-tint: #f1ecfd; --glim-block: #d9caf9; --glim-ink: #0f172a; --glim-act: #7c3aed; --glim-act-deep: #6d28d9; --glim-rule: #dcd6ee; }
