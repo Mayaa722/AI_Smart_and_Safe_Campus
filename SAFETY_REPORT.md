@@ -15,7 +15,7 @@ How to read "tested":
 5. If someone is hurt, Security sends a medical request to the Clinic.
 6. This is the backend only: there is no website screen yet.
 
-**Violence detection is EXPERIMENTAL.** It gives false alarms (section 10). On 19 December the old model (Exp C) was replaced by a new one (S3D). We have not tested it on real fights ourselves.
+**Security must check every violence incident**, because the model can give false alarms (section 10). On 19 December the old model (Exp C) was replaced by a new one (S3D). On 27 December we uploaded 24 short clips: all 7 fights were found, and none of the other 17 gave a violence incident. This is a small check, not an accuracy figure.
 
 ## 2. Features by role
 
@@ -58,7 +58,7 @@ Source: `AI_Smart_Safe_Campus_Thesis_Ch1-5_v8_1_5 2.pdf`, Table 3.5 (functional)
 |---|---|---|---|---|---|
 | FR-SAF-01 | Detect fire in real time from campus cameras | Partly done | `detector.py`, `live.py`, `video.py` | Real and fake model | Uploaded videos and the browser camera. No campus camera is connected |
 | FR-SAF-02 | Detect smoke in real time | Partly done | same | Real and fake model | Same |
-| FR-SAF-03 | Detect fights | Partly done | `violence.py`, `violence_rules.py`, `detections.py` | Fake model, real model on fire videos only | EXPERIMENTAL. Uploaded videos and the browser camera (`live_violence.py`) |
+| FR-SAF-03 | Detect fights | Partly done | `violence.py`, `violence_rules.py`, `detections.py` | Fake model, real model on fire videos and 24 short clips | Uploaded videos and the browser camera (`live_violence.py`) |
 | FR-SAF-04 | Detect a knife | GRAD II | none | Not tested | |
 | FR-SAF-05 | Detect a gun | GRAD II | none | Not tested | |
 | FR-SAF-06 | Detect a fallen person | GRAD II | none | Not tested | |
@@ -297,7 +297,7 @@ From his report. **We did not measure these.**
 
 | Problem | Effect | State |
 |---|---|---|
-| **Not tested on real fights** | We do not know how many fights it finds on our side | Open. We need clips from the model author |
+| **Only 7 fight clips tested** (all found) | Too few to say how many fights it finds on our side | Open. We need more clips |
 | **Fights filmed by hand can be missed** | On one of the author's test sets it found fewer than half | Open |
 | **False alarms** | 6 of 50 fire videos give a false violence alert in the app. Crowds, close people and moving cameras are enough. Long videos have more windows, so more chances | Open. Security checks every incident |
 | **Score of 0.80 does not mean sure** | 5 of the 6 false alerts were above 0.80, so they need no second window | Open. No number was changed |
@@ -340,8 +340,7 @@ From his report. **We did not measure these.**
 ## 13. What is left
 
 ### GRAD I
-- Decide whether violence stays EXPERIMENTAL.
-- Get the 4 demo clips and some real fight clips, then test.
+- Test violence on more real fight clips.
 - Run `alembic upgrade head` on the demo database.
 - The website screens for Security and Clinic.
 - Decide how long incident pictures are kept.

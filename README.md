@@ -5,7 +5,7 @@ One FastAPI backend for two websites:
 - **Website 1 (campus):** Student, Professor, Therapist
 - **Website 2 (safety):** Security, Clinic
 
-So far: project setup, login and roles (step 1), the Safety module: incidents, campus alerts, clinic requests (step 2A), uploaded videos with the fire/smoke model (step 2B), the live browser camera (step 2C) and EXPERIMENTAL violence detection on uploaded videos (step 2D). The Education module: lectures, AI summaries and explanations, tutor and practice quizzes. The Well-being module: the Bloom chat, check-ins, consent and therapist alerts.
+So far: project setup, login and roles (step 1), the Safety module: incidents, campus alerts, clinic requests (step 2A), uploaded videos with the fire/smoke model (step 2B), the live browser camera (step 2C) and violence detection on uploaded videos and the live camera (step 2D). The Education module: lectures, AI summaries and explanations, tutor and practice quizzes. The Well-being module: the Bloom chat, check-ins, consent and therapist alerts.
 
 ## What you need (Windows)
 
@@ -120,9 +120,9 @@ cd safety_service
 & "$env:USERPROFILE\.smart_campus\venvs\safety_service\Scripts\python.exe" scripts\smoke_confidences.py D:\path\to\videos
 ```
 
-## Violence on uploaded videos (EXPERIMENTAL)
+## Violence on uploaded videos
 
-> **EXPERIMENTAL: do not rely on it.** We have not tested it on real fights ourselves yet, and it can give false alarms. Security must check every violence incident. See "Known limits" below.
+> **Security checks every violence incident before anyone is alerted**, because the model can give false alarms. On 27 December we uploaded 24 short clips: all 7 fights were found, and none of the other 17 gave a violence incident. This is a small check, not an accuracy figure. See "Known limits" below.
 
 Every uploaded video is also checked for violence, in the same pass as fire and smoke. The live browser camera is checked too (see "Live browser camera"). The model is S3D from the `violence-and-crowd-changes` branch: it looks at the whole picture, 16 frames at a time. YOLO11n counts the people and finds groups of 3 or more people standing close together.
 
@@ -195,7 +195,7 @@ $py = "$env:USERPROFILE\.smart_campus\venvs\safety_service\Scripts\python.exe"
 
 - **False alarms.** On our 50 fire test videos, checking every window as the app does, 17 videos reach a violence alert before the fire rule, and 7 after it (plus 1 borderline). We looked at those 7: one shows a wrestling fight, the other 6 show no fight, for example a press interview and a rescue team.
 - **The middle window looks better than the app.** Scoring only the middle window, the new model gives violence for 1 of the 50 videos, the old model for 30. More windows mean more chances of a false alarm, so long videos are worse.
-- **Not tested on real fights by us.** The accuracy numbers on the `violence-and-crowd-changes` branch are the model author's own.
+- **Only 7 fight clips tested by us (all found).** That is too few for an accuracy figure. The accuracy numbers on the `violence-and-crowd-changes` branch are the model author's own.
 - **Fights can be missed.** In those numbers, one of the two fight test sets has fewer than half of its fights found.
 
 ### Choices to check
