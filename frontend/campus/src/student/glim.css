@@ -1,0 +1,400 @@
+/* Hallmark · shape: app screen · genre: atmospheric · theme: custom · redesign: full
+ * paper: one flat, pale colour that follows the mood, no gradients · accent: deep teal · display: Baloo Bhaijaan 2 · body: Figtree
+ * nav: back, check in and a menu · signature: the colour of the page follows the student's mood · states: empty, opening, waiting, error, safety reply, saved
+ * axes: tinted/sans/cool · posture: committed · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, a chat beside a panel is familiar; the two characters and the mood colour set it apart */
+/* Hallmark · dropped "Reset chat" · it did the same as New session */
+
+/* Glim well-being page. Only classes that start with "glim": nothing here changes another page. */
+:root {
+  --glim-font: Figtree, 'Segoe UI', Tahoma, sans-serif;
+  --glim-display: 'Baloo Bhaijaan 2', Figtree, 'Segoe UI', Tahoma, sans-serif; /* round, with real Arabic letters */
+  /* Flat colours, no gradients. The page turns warm on a good day and greyer on a very low one. */
+  --glim-sky: #f2f8fd;
+  --glim-side: #e1f0fc;
+  --glim-block: #a9d4f5;
+  --glim-paper: #ffffff;
+  --glim-ink: #2a2140;
+  --glim-soft: #5d5470;
+  --glim-edge: #7a7290; /* outline of fields and choices: at least 3:1 on paper and on every sky */
+  --glim-rule: #c9d8e8;
+  --glim-act: #4b3a8f;
+  --glim-act-deep: #3a2c72;
+  --glim-tint: #e1f0fc;
+  --glim-cloud: #ffffff;
+  --glim-red: #a3291f;
+  --glim-red-tint: #fff1ee;
+  --glim-veil: rgba(18, 38, 56, 0.45);
+  --glim-shadow: 0 8px 32px rgba(18, 38, 56, 0.18);
+}
+
+.glim, .glim-dialog { color: var(--glim-ink); font-family: var(--glim-font); font-size: 16px; line-height: 1.5; }
+.glim {
+  position: relative; display: flex; height: max(560px, calc(100vh - 204px)); overflow: hidden;
+  container: glim / inline-size; border-radius: 24px; isolation: isolate;
+  background: var(--glim-sky); transition: background-color 1.5s ease-out;
+}
+/* Two soft clouds far behind, drifting slowly */
+.glim[data-sky='1'] { --glim-sky: #eef1f7; --glim-side: #e2e8f2; --glim-block: #c2d0e8; }
+.glim:is([data-sky='4'], [data-sky='5']) { --glim-sky: #fff8ea; --glim-side: #ffefd0; --glim-block: #ffe6a8; }
+.glim :is(h1, h2), .glim-dialog h2 { min-width: 0; font-size: 18px; font-weight: 700; line-height: 1.25; overflow-wrap: break-word; text-wrap: balance; }
+.glim :is(button, textarea):focus-visible, .glim-dialog button:focus-visible { outline: 3px solid var(--glim-act); outline-offset: 2px; }
+.glim-small { color: var(--glim-soft); font-size: 14px; }
+
+/* Full screen: the portal's bars are hidden. A campus alert, or a lost connection to the alerts, still shows on top. */
+.glim-full :is(.sidebar, .topbar, .safety-bar.clear, .content-wrap > .card) { display: none; }
+.glim-full .content-wrap { height: 100vh; height: 100dvh; max-width: none; padding: 0; gap: 0; }
+.glim-full .content-wrap > .stack { flex: 1; min-height: 0; }
+.glim-full .safety-bar { flex: none; border-radius: 0; }
+.glim-full .glim { height: 100%; border-radius: 0; }
+
+/* Buttons */
+.glim-button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; gap: 8px;
+  border: 1px solid var(--glim-edge); border-radius: 12px; background: transparent; color: var(--glim-ink); font-size: 15px; font-weight: 600; white-space: nowrap;
+}
+.glim-button:hover:not(:disabled) { background: var(--glim-paper); }
+.glim-button:active:not(:disabled) { background: var(--glim-tint); }
+.glim-button:disabled, .glim-send:disabled { opacity: 0.6; cursor: not-allowed; }
+.glim-button.on { background: var(--glim-paper); }
+.glim-button.primary, .glim-send { border-color: var(--glim-act); background: var(--glim-act); color: var(--glim-paper); }
+.glim-button.primary:hover:not(:disabled), .glim-send:hover:not(:disabled) { background: var(--glim-act-deep); }
+.glim-button.primary:active:not(:disabled), .glim-send:active:not(:disabled) { background: var(--glim-ink); }
+.glim-button.danger, .glim-plain.danger { color: var(--glim-red); }
+.glim-button.wide { width: 100%; margin-top: 16px; }
+.glim-quiet { border-color: transparent; }
+.glim-icon-button { flex: none; width: 44px; padding: 0; }
+.glim-link { padding: 0; border: 0; background: none; color: var(--glim-act); font-size: inherit; font-weight: 600; text-align: left; text-decoration: underline; }
+.glim-link:hover { color: var(--glim-act-deep); }
+.glim-link:active { color: var(--glim-ink); }
+
+/* Top row */
+.glim-column { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.glim-head { display: flex; flex: none; align-items: center; min-height: 68px; padding: 12px 24px; gap: 8px; }
+.glim .glim-head h1 { flex: 1; overflow: hidden; font-size: 18px; text-overflow: ellipsis; white-space: nowrap; }
+.glim-body { position: relative; display: flex; flex: 1; min-height: 0; }
+
+/* Beside the chat: today */
+.glim-today { display: flex; flex-direction: column; flex: none; width: 320px; padding: 8px 24px 24px; gap: 32px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--glim-rule) transparent; }
+.glim-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.glim-question { display: block; margin: 12px 0 8px; font-weight: 600; }
+.glim-moods { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.glim-mood { display: flex; align-items: center; justify-content: center; height: 52px; padding: 0; border: 1px solid var(--glim-edge); border-radius: 12px; background: transparent; color: var(--glim-ink); }
+.glim-mood:hover, .glim-pill:hover { background: var(--glim-paper); }
+.glim-mood:active, .glim-pill:active { background: var(--glim-tint); }
+.glim-mood[aria-pressed='true'] { background: var(--glim-paper); box-shadow: inset 0 0 0 2px var(--glim-act); }
+.glim-ends { display: flex; justify-content: space-between; margin-top: 4px; color: var(--glim-soft); font-size: 14px; }
+.glim-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.glim-pill { min-height: 44px; padding: 0 16px; border: 1px solid var(--glim-edge); border-radius: 12px; background: transparent; color: var(--glim-ink); font-size: 15px; font-weight: 500; }
+.glim-pill[aria-pressed='true'] { border-color: var(--glim-act); background: var(--glim-act); color: var(--glim-paper); }
+.glim-saved { margin-top: 16px; padding: 12px 16px; border-radius: 12px; background: var(--glim-paper); font-size: 15px; }
+.glim-dialog .glim-saved { background: var(--glim-tint); }
+.glim-activities { display: flex; flex-direction: column; margin-top: 8px; }
+.glim-activity {
+  display: flex; align-items: center; min-height: 52px; padding: 0 8px; gap: 12px; border: 0; border-top: 1px solid var(--glim-rule); background: transparent; color: var(--glim-ink); text-align: left;
+}
+.glim-activity:hover { background: var(--glim-paper); }
+.glim-activity:active { background: var(--glim-tint); }
+.glim-activity svg { flex: none; }
+.glim-activity strong { flex: 1; font-size: 16px; font-weight: 600; }
+.glim-activity small { color: var(--glim-soft); font-size: 14px; }
+
+/* Chat */
+.glim-main { position: relative; display: flex; flex-direction: column; flex: 1; min-width: 0; container-type: inline-size; }
+.glim-stage { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.glim-scroll { height: 100%; padding: 16px 32px 24px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--glim-rule) transparent; }
+.glim-main.empty { overflow: hidden auto; scrollbar-width: thin; scrollbar-color: var(--glim-rule) transparent; }
+.glim-main.empty::before, .glim-main.empty::after { flex: 1; content: ''; }
+.glim-main.empty :is(.glim-stage, .glim-composer) { flex: none; }
+.glim-main.empty :is(.glim-stage, .glim-scroll) { overflow: visible; }
+.glim-welcome > :not(.glim-float) { position: relative; z-index: 1; }
+.glim-main.empty .glim-scroll { height: auto; padding-bottom: 8px; }
+.glim-welcome { display: flex; flex-direction: column; align-items: center; max-width: 720px; margin: 0 auto; text-align: center; }
+.glim .glim-welcome h2 { margin-top: 12px; font-family: var(--glim-display); font-size: 48px; font-weight: 700; line-height: 1.05; }
+.glim-welcome > p { max-width: 48ch; margin-top: 8px; color: var(--glim-soft); font-size: 18px; text-wrap: balance; }
+.glim-picture { display: block; flex: none; }
+.glim-face { position: relative; display: block; flex: none; margin: -8px -8px 0; }
+.glim-face .glim-picture { width: 100%; height: 100%; }
+.glim-float { position: relative; animation: glim-float 7s ease-in-out infinite; }
+.glim-starters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 16px; gap: 12px; }
+.glim-starter { display: flex; flex-direction: column; align-items: flex-start; padding: 16px; gap: 4px; border: 1px solid var(--glim-rule); border-radius: 16px; background: var(--glim-cloud); color: var(--glim-ink); text-align: left; }
+.glim-starter svg { margin-bottom: 4px; color: var(--glim-act); }
+.glim-starter strong { font-size: 15px; font-weight: 700; line-height: 1.3; }
+.glim-starter span { color: var(--glim-soft); font-size: 14px; line-height: 1.4; }
+.glim-starter:hover { border-color: var(--glim-act); background: var(--glim-paper); }
+.glim-starter:active { background: var(--glim-tint); }
+
+.glim-messages { display: flex; flex-direction: column; max-width: 720px; margin: 0 auto; gap: 16px; }
+.glim-line { display: flex; align-items: flex-start; gap: 12px; }
+.glim-bubble { max-width: 80%; min-width: 0; padding: 12px 16px; border-radius: 4px 20px 20px 20px; background: var(--glim-paper); overflow-wrap: anywhere; }
+.glim-bubble .notes { font-size: 16px; line-height: 1.6; }
+.glim-bubble.mine { align-self: flex-end; border-radius: 20px 20px 4px 20px; background: var(--glim-act); color: var(--glim-paper); white-space: pre-wrap; }
+.glim-bubble.help { max-width: 100%; padding: 16px 20px; border: 2px solid var(--glim-red); border-radius: 16px; background: var(--glim-red-tint); font-size: 17px; white-space: pre-wrap; }
+.glim-bubble.reply { flex: 1; max-width: none; padding: 8px 0 0; background: none; }
+.glim-name { display: block; margin-bottom: 4px; font-size: 15px; }
+.glim-bubble.glim-waiting { display: flex; align-items: center; min-height: 44px; padding: 0 16px; gap: 8px; }
+.glim-waiting i { width: 8px; height: 8px; border-radius: 50%; background: var(--glim-act); animation: glim-dot 1.2s ease-in-out infinite; }
+.glim-waiting i:nth-of-type(2) { animation-delay: 0.15s; }
+.glim-waiting i:nth-of-type(3) { animation-delay: 0.3s; }
+.glim-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@keyframes glim-dot { 0%, 100% { opacity: 0.35; } 40% { opacity: 1; } }
+.glim-fixed { white-space: pre-wrap; }
+.glim-copy { display: block; min-width: 44px; min-height: 44px; margin-bottom: -12px; padding: 0; border: 0; background: none; color: var(--glim-act); font-size: 14px; font-weight: 600; text-align: left; }
+.glim-copy:hover { text-decoration: underline; }
+.glim-copy:active { color: var(--glim-ink); }
+
+.glim-composer { padding: 8px 32px 20px; }
+.glim-composer > * { max-width: 720px; margin-right: auto; margin-left: auto; }
+.glim-composer > .note { margin-top: 0; margin-bottom: 12px; font-size: 15px; }
+.glim-field { display: flex; flex-direction: column; padding: 16px 12px 8px; gap: 8px; border: 1px solid var(--glim-edge); border-radius: 24px; background: var(--glim-paper); }
+.glim-field:focus-within { outline: 3px solid var(--glim-act); outline-offset: 1px; }
+.glim-field textarea { width: 100%; min-width: 0; padding: 0 8px; border: 0; background: none; color: var(--glim-ink); font-size: 16px; line-height: 1.5; resize: none; }
+.glim .glim-field textarea:focus-visible { outline: 0; } /* the ring is on the whole box */
+.glim-field textarea::placeholder { color: var(--glim-soft); opacity: 1; }
+.glim-tools { display: flex; align-items: center; gap: 4px; }
+.glim-tool { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 12px; gap: 8px; border: 0; border-radius: 12px; background: transparent; color: var(--glim-soft); font-size: 14px; font-weight: 600; white-space: nowrap; }
+.glim-tool:hover, .glim-tool.on { background: var(--glim-tint); color: var(--glim-ink); }
+.glim-tool:active { background: var(--glim-rule); }
+.glim-send { margin-left: auto; display: inline-flex; align-items: center; justify-content: center; flex: none; width: 48px; height: 48px; border: 0; border-radius: 12px; }
+.glim-foot { display: flex; flex-direction: column; margin-top: 12px; color: var(--glim-soft); font-size: 14px; }
+.glim-main.empty .glim-foot { margin-top: 24px; text-align: center; }
+.glim-number { color: var(--glim-red); }
+
+/* The chat list: a drawer on a narrow page, a sidebar on a wide one (below) */
+.glim-shade { position: absolute; inset: 0; z-index: 5; background: var(--glim-veil); }
+.glim-chats { display: none; flex-direction: column; flex: none; width: 272px; max-width: 100%; padding: 12px 16px; gap: 12px; background: var(--glim-side); }
+.glim-chats.open { position: absolute; top: 0; bottom: 0; left: 0; z-index: 6; display: flex; box-shadow: var(--glim-shadow); }
+.glim-chats .glim-card-head .glim-quiet { padding: 0 8px; }
+.glim-chats .glim-card-head .glim-icon-button { border-color: transparent; }
+.glim-head .glim-icon-button { border-color: transparent; }
+.glim-search { min-height: 44px; flex: none; padding: 0 12px; border: 1px solid var(--glim-edge); border-radius: 12px; background: transparent; color: var(--glim-ink); font-family: var(--glim-font); font-size: 15px; }
+.glim-search::placeholder { color: var(--glim-soft); opacity: 1; }
+.glim-search:focus-visible { outline: 3px solid var(--glim-act); outline-offset: 1px; }
+.glim-recent { display: flex; flex-direction: column; flex: 1; min-height: 0; margin: 0 -8px; padding: 4px; gap: 16px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--glim-rule) transparent; }
+.glim-recent > .glim-small { padding: 0 8px; }
+.glim-group { display: flex; flex-direction: column; flex: none; gap: 2px; }
+.glim .glim-group h2 { padding: 0 8px 4px; color: var(--glim-soft); font-size: 13px; font-weight: 600; }
+.glim-recent-item { flex: none; min-height: 44px; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; color: var(--glim-ink); text-align: left; }
+.glim-recent-item:is(:hover, [aria-current]) { background: var(--glim-tint); }
+.glim-recent-item:active { background: var(--glim-rule); }
+.glim-recent-item span { display: block; overflow: hidden; font-size: 15px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.glim-menu { display: flex; flex: none; flex-direction: column; padding-top: 8px; border-top: 1px solid var(--glim-rule); }
+.glim-plain { display: flex; align-items: center; min-height: 44px; padding: 0 8px; gap: 12px; border: 0; border-radius: 8px; background: transparent; color: var(--glim-ink); font-size: 15px; font-weight: 500; text-align: left; }
+.glim-plain:hover:not(:disabled) { background: var(--glim-tint); }
+.glim-plain:active { background: var(--glim-rule); }
+
+/* Over the messages: greeting and activities. What is behind them is hidden, so the sky shows through. */
+.glim-stage:has(.glim-overlay) .glim-scroll, .glim-main:has(.glim-greeting) > :not(.glim-greeting) { visibility: hidden; }
+.glim-overlay {
+  position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: safe center;
+  padding: 8px 24px; gap: 12px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--glim-rule) transparent; text-align: center; animation: glim-in 0.4s ease-out both;
+}
+.glim-overlay > * { flex: none; }
+.glim-overlay > .help { width: min(720px, 100%); text-align: left; }
+.glim-overlay p { max-width: 68ch; color: var(--glim-soft); font-size: 16px; }
+.glim-overlay .glim-walk { color: var(--glim-ink); font-size: 20px; }
+.glim-overlay-title { font-family: var(--glim-display); font-size: 30px; font-weight: 700; }
+.glim-greeting { z-index: 3; overflow: hidden; }
+.glim-skip { position: absolute; top: 8px; right: 24px; }
+.glim-fly { animation: glim-fly 1.2s cubic-bezier(0.4, 0.1, 0.3, 1) both; }
+.glim-hello { font-family: var(--glim-display); font-size: 40px; font-weight: 700; animation: glim-pop 0.5s ease-out 0.9s both; }
+.glim-breath-space { display: flex; align-items: center; justify-content: center; width: 240px; height: 240px; }
+.glim-breath { animation: glim-breathe 10s ease-in-out infinite; }
+.glim-breath-text { position: relative; width: 300px; height: 36px; font-size: 24px; font-weight: 700; }
+.glim-breath-text span { position: absolute; inset: 0; }
+.glim-breath-text .in { animation: glim-text-in 10s infinite; }
+.glim-breath-text .out { animation: glim-text-out 10s infinite; }
+.glim-senses { display: flex; flex-direction: column; width: min(420px, 100%); list-style: none; text-align: left; }
+.glim-senses li { padding: 12px 8px; border-top: 1px solid var(--glim-rule); font-size: 18px; }
+.glim-senses strong { display: inline-block; width: 32px; font-size: 20px; }
+
+/* Dialogs */
+.glim-dialog {
+  width: min(480px, calc(100% - 32px)); max-height: calc(100vh - 48px); margin: auto; padding: 24px; overflow-y: auto;
+  border: 0; border-radius: 24px; background: var(--glim-paper); box-shadow: var(--glim-shadow);
+}
+.glim-dialog.wide { width: min(960px, calc(100% - 32px)); }
+.glim-dialog::backdrop { background: var(--glim-veil); }
+.glim-dialog h2 { font-size: 22px; }
+.glim-dialog > p:not([class]) { margin-top: 12px; color: var(--glim-soft); }
+.glim-dialog .glim-button:hover:not(:disabled, .primary) { background: var(--glim-tint); }
+.glim-dialog .textarea { font-size: 16px; line-height: 1.5; resize: vertical; }
+.glim-dialog :is(.input, .select, .textarea) { border-color: var(--glim-edge); }
+.glim-dialog :is(.input, .select, .textarea):focus-visible { outline: 3px solid var(--glim-act); outline-offset: 1px; }
+.glim-dialog-actions { display: flex; flex-wrap: wrap; margin-top: 20px; gap: 8px; }
+.glim-rows { display: flex; flex-direction: column; margin-top: 16px; gap: 8px; }
+.glim-row { display: flex; flex-wrap: wrap; align-items: flex-end; min-width: 0; padding: 12px 0 0; gap: 8px; border: 0; border-top: 1px solid var(--glim-rule); }
+.glim-row legend { float: left; width: 100%; color: var(--glim-soft); font-size: 14px; }
+.glim-row label { display: flex; flex-direction: column; flex: 0 1 auto; gap: 4px; font-size: 14px; font-weight: 600; }
+.glim-row label.grow { flex: 1 1 180px; }
+.glim-row :is(.input, .select) { min-height: 44px; padding: 8px; font-size: 15px; }
+
+/* Room for the list beside the chat */
+@container glim (min-width: 901px) {
+  .glim-chats, .glim-chats.open { position: static; display: flex; box-shadow: none; }
+  .glim-shade, .glim-menu-button { display: none; }
+  .glim-noside .glim-chats { display: none; }
+  .glim-noside .glim-menu-button { display: inline-flex; }
+}
+/* Less room: the Today panel lies over the chat */
+@container glim (max-width: 880px) {
+  .glim-today { position: absolute; top: 0; bottom: 0; right: 0; z-index: 4; width: min(352px, 100%); padding-top: 16px; background: var(--glim-paper); box-shadow: var(--glim-shadow); }
+}
+@container (max-width: 480px) {
+  .glim .glim-welcome h2 { font-size: 34px; }
+  .glim-starters { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .glim-starter { padding: 12px 16px; }
+  .glim-starter svg { display: none; }
+  .glim-tool span { display: none; }
+  .glim-scroll { padding: 8px 16px 16px; }
+  .glim-composer { padding: 8px 16px 16px; }
+  .glim-bubble { max-width: 100%; }
+}
+@media (max-width: 720px) {
+  .glim-head { padding: 8px 12px; }
+}
+/* A short window: a smaller Glim, so the message box stays in view */
+@media (max-height: 860px) {
+  .glim-float .glim-picture { width: 152px; height: 152px; }
+  .glim .glim-welcome h2 { font-size: 38px; }
+}
+
+@keyframes glim-in { from { opacity: 0; } }
+@keyframes glim-pop { from { opacity: 0; transform: translateY(8px) scale(0.9); } }
+@keyframes glim-fly { from { opacity: 0; transform: translateY(48px); } }
+@keyframes glim-float { 50% { transform: translateY(-8px); } }
+/* 10 seconds: 4 in, 6 out, as in the backend's breathing text */
+@keyframes glim-breathe { 0%, 100% { transform: scale(0.75); } 40% { transform: scale(1.15); } }
+@keyframes glim-text-in { 0%, 38% { opacity: 1; } 41%, 97% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes glim-text-out { 0%, 38% { opacity: 0; } 41%, 97% { opacity: 1; } 100% { opacity: 0; } }
+
+/* After a safety reply, and for students who asked for less motion, nothing moves */
+.glim-still, .glim-still * { animation: none !important; transition: none !important; }
+.glim-still :is(.glim-breath-space, .glim-breath-text) { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .glim, .glim *, .glim-dialog { animation: none !important; transition: none !important; }
+  .glim-breath-text { display: none; }
+}
+
+/* The floating friend on the study pages */
+.glim-helper { position: fixed; right: 24px; bottom: 24px; z-index: 40; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; font-family: var(--glim-font); pointer-events: none; }
+.glim-helper > * { pointer-events: auto; }
+.glim-helper button:focus-visible { outline: 3px solid var(--glim-act); outline-offset: 2px; }
+.glim-helper-button { display: block; padding: 0; border: 0; border-radius: 16px; background: none; }
+.glim-helper-button:hover { transform: translateY(-3px); }
+.glim-helper-button:active { transform: scale(0.96); }
+.glim-say { display: flex; align-items: flex-start; max-width: min(260px, 100%); padding: 4px 4px 4px 16px; gap: 4px; border: 1px solid var(--glim-edge); border-radius: 16px 16px 4px 16px; background: var(--glim-paper); color: var(--glim-ink); box-shadow: var(--glim-shadow); animation: glim-pop 0.4s ease-out both; }
+.glim-say-text { min-height: 44px; padding: 8px 0; border: 0; background: none; color: inherit; font-size: 15px; font-weight: 600; line-height: 1.4; text-align: left; }
+.glim-say-text:hover { text-decoration: underline; }
+.glim-say-close { display: flex; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: none; color: var(--glim-soft); }
+.glim-say-close:hover { background: var(--glim-tint); }
+.student-shell:has(.glim-helper) .content-wrap { padding-bottom: 128px; }
+
+/* The same chat, in a window over the study page */
+.student-shell .content-wrap > .stack.glim-panel { position: fixed; right: 24px; bottom: 24px; z-index: 50; width: min(420px, calc(100% - 24px)); height: min(680px, calc(100dvh - 112px)); border-radius: 24px; box-shadow: var(--glim-shadow); }
+.glim-panel .glim { height: 100%; }
+.glim-panel .glim-head { min-height: 56px; padding: 8px 12px; }
+.glim-panel .glim-float .glim-picture { width: 144px; height: 144px; }
+.glim-panel .glim-welcome h2 { font-size: 28px; }
+.glim-panel .glim-welcome > p { font-size: 16px; }
+.glim-panel .glim-scroll { padding: 8px 16px 16px; }
+.glim-panel .glim-composer { padding: 8px 16px 12px; }
+.glim-panel .glim-foot { margin-top: 8px; font-size: 13px; }
+@media (max-width: 720px) {
+  .glim-helper { right: 12px; bottom: 12px; }
+  .student-shell .content-wrap > .stack.glim-panel { right: 12px; bottom: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .glim-say { animation: none; } }
+
+/* Dafi's look */
+.glim-welcome > .glim-float::before { position: absolute; right: -72px; bottom: 0; left: -72px; z-index: -1; height: 80%; border-radius: 999px 999px 0 0; background: var(--glim-block); content: ''; }
+.glim-welcome > .glim-float { isolation: isolate; }
+.glim-field { border: 2px solid var(--glim-ink); }
+.glim-bubble.mine { border-radius: 20px 4px 20px 20px; }
+.glim-starter { border-color: transparent; }
+
+/* Check-in: mood and stress look different */
+.glim-ask { display: flex; flex-direction: column; margin-top: 12px; padding: 12px; gap: 8px; border-radius: 16px; }
+.glim-ask.mood { background: var(--glim-side); }
+.glim-ask.stress { background: #fff3cf; }
+.glim-ask > span { color: var(--glim-soft); font-size: 13px; font-weight: 600; }
+.glim-ask > strong { font-size: 16px; }
+.glim-ask .glim-moods { gap: 4px; }
+.glim-ask .glim-mood { flex-direction: column; gap: 4px; height: 64px; border: 2px solid transparent; background: var(--glim-paper); font-size: 12px; line-height: 1.2; text-align: center; }
+.glim-ask .glim-mood[aria-pressed='true'] { border-color: var(--glim-ink); background: var(--glim-block); box-shadow: none; }
+.glim-bars { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; align-items: end; }
+.glim-bar { display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; min-height: 72px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--glim-ink); font-size: 12px; line-height: 1.2; }
+.glim-bar i { display: block; width: 100%; border: 2px solid #b97d0f; border-radius: 8px; background: var(--glim-paper); }
+.glim-bar.filled i { background: #e79a1c; }
+.glim-bar[aria-pressed='true'] { font-weight: 700; }
+.glim-bar[aria-pressed='true'] i { border-color: var(--glim-ink); }
+.glim-after { display: flex; flex-direction: column; gap: 8px; }
+.glim-after .glim-saved { background: var(--glim-tint); }
+.glim-after .glim-dialog-actions { margin-top: 0; }
+.glim-today section:first-child { padding: 16px 12px; border-radius: 20px; background: var(--glim-paper); }
+.glim-activities { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.glim-activity { flex-direction: column; justify-content: center; padding: 12px 4px; gap: 4px; border: 0; border-radius: 14px; background: var(--glim-paper); text-align: center; }
+.glim-activity strong { flex: none; font-size: 13px; }
+.glim-activity:hover { background: var(--glim-tint); }
+
+/* Schedule: upload or type, in one box */
+.glim-tabs { display: flex; margin: 16px 0 0; padding: 4px; gap: 4px; border-radius: 14px; background: var(--glim-tint); }
+.glim-tabs button { flex: 1; min-height: 44px; border: 0; border-radius: 10px; background: transparent; color: var(--glim-ink); font-size: 15px; font-weight: 600; }
+.glim-tabs button[aria-pressed='true'] { background: var(--glim-act); color: var(--glim-paper); }
+.glim-dialog p.glim-tip { margin-top: 12px; padding: 8px 12px; border-radius: 12px; background: #fff3cf; font-size: 14px; }
+.glim-drop { display: flex; flex-direction: column; align-items: center; margin-top: 12px; padding: 24px 16px; gap: 8px; border: 2px dashed var(--glim-act); border-radius: 14px; background: #f2f8fd; color: var(--glim-act); text-align: center; cursor: pointer; }
+.glim-drop strong { font-size: 16px; }
+.glim-drop span { color: var(--glim-soft); font-size: 13px; }
+.glim-drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.glim-drop:focus-within { outline: 3px solid var(--glim-act); outline-offset: 2px; }
+.glim-dialog p.glim-file { margin-top: 12px; padding: 8px 12px; border: 1px solid var(--glim-rule); border-radius: 12px; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+
+/* Safety reply: warm and still */
+.glim-safety { display: flex; flex-direction: column; gap: 8px; }
+.glim-bubble.help { border-color: #e3a862; background: var(--glim-paper); }
+.glim-call { display: flex; flex-direction: column; align-items: center; padding: 16px; border-radius: 16px; background: var(--glim-act); color: var(--glim-paper); text-align: center; }
+.glim-call strong { font-family: var(--glim-display); font-size: 30px; line-height: 1.25; }
+
+/* The student's own colour. "Sky blue" is the default and keeps the sky that follows the mood;
+   the others stay as chosen. */
+:is(.glim, .glim-helper)[data-colour='teal'] { --glim-sky: #f1f9f8; --glim-side: #dcf0ee; --glim-tint: #dcf0ee; --glim-block: #a6dcd6; --glim-ink: #12302f; --glim-act: #0f6b66; --glim-act-deep: #0a504c; --glim-rule: #c3dedb; }
+:is(.glim, .glim-helper)[data-colour='sage'] { --glim-sky: #f5f8f1; --glim-side: #e6eede; --glim-tint: #e6eede; --glim-block: #c3d8b0; --glim-ink: #243021; --glim-act: #44663a; --glim-act-deep: #324c2b; --glim-rule: #d2ddc8; }
+:is(.glim, .glim-helper)[data-colour='lavender'] { --glim-sky: #f7f5fd; --glim-side: #ece7fa; --glim-tint: #ece7fa; --glim-block: #cfc3f2; --glim-ink: #261f3d; --glim-act: #5b45a8; --glim-act-deep: #463486; --glim-rule: #d8d0ee; }
+.glim-swatches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 16px; gap: 8px; }
+.glim-swatches .glim-button { justify-content: flex-start; }
+.glim-swatches .glim-button[aria-pressed='true'] { border: 2px solid var(--glim-ink); }
+.glim-swatches i { width: 20px; height: 20px; border-radius: 50%; }
+.glim-swatches i[data-colour='sky'] { background: #a9d4f5; }
+.glim-swatches i[data-colour='teal'] { background: #a6dcd6; }
+.glim-swatches i[data-colour='sage'] { background: #c3d8b0; }
+.glim-swatches i[data-colour='lavender'] { background: #cfc3f2; }
+
+/* My mood over time */
+.glim-today.glim-moodlog { width: 360px; gap: 20px; }
+.glim-moodlog > * { flex: none; }
+.glim-tree { text-align: center; font-size: 14px; }
+.glim-tree svg { width: 240px; max-width: 100%; }
+.glim-week { margin-bottom: 12px; font-size: 15px; font-weight: 600; text-align: center; }
+.glim-calendar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; text-align: center; }
+.glim-calendar span { color: var(--glim-soft); font-size: 12px; }
+.glim-calendar button { aspect-ratio: 1; min-width: 0; padding: 0; border: 1px dashed var(--glim-edge); border-radius: 10px; background: var(--glim-paper); color: var(--glim-ink); font-size: 12px; font-weight: 600; }
+.glim-calendar button[data-mood] { border: 1px solid transparent; }
+.glim-calendar button[aria-current] { border: 2px solid var(--glim-act); }
+.glim-calendar button[aria-pressed='true'] { box-shadow: 0 0 0 3px var(--glim-act); }
+.glim-calendar button:disabled { visibility: hidden; }
+.glim-moodlog [data-mood='1'] { background: #9fb0d4; }
+.glim-moodlog [data-mood='2'] { background: #c2d0e8; }
+.glim-moodlog [data-mood='3'] { background: #e3e8ee; }
+.glim-moodlog [data-mood='4'] { background: #ffe6a8; }
+.glim-moodlog [data-mood='5'] { background: #ffc857; }
+.glim-day { min-height: 42px; margin-top: 10px; text-align: center; }
+.glim-legend { display: flex; flex-wrap: wrap; justify-content: center; margin: 4px 0 0; padding: 0; gap: 10px; font-size: 12px; list-style: none; }
+.glim-legend li { display: flex; align-items: center; gap: 4px; }
+.glim-legend i { width: 12px; height: 12px; border-radius: 3px; }
+.glim-lines summary { cursor: pointer; font-weight: 600; }
+@container glim (max-width: 880px) { .glim-today.glim-moodlog { width: min(360px, 100%); } }
+.glim-year { display: flex; flex-direction: column; margin-top: 12px; gap: 3px; }
+.glim-month { display: grid; grid-template-columns: 30px repeat(31, minmax(0, 1fr)); align-items: center; gap: 1px; }
+.glim-month span { color: var(--glim-soft); font-size: 11px; }
+.glim-month i { aspect-ratio: 1; border-radius: 2px; background: var(--glim-rule); opacity: 0.45; }
+.glim-month i[data-mood] { opacity: 1; }

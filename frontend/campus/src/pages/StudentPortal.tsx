@@ -1,4 +1,4 @@
-import { FormEvent, useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   BookOpen,
   Bot,
@@ -7,7 +7,6 @@ import {
   HelpCircle,
   LayoutDashboard,
   LogOut,
-  Send,
   Shield,
   Sliders,
   Upload,
@@ -16,11 +15,14 @@ import { apiFetch, connectCampusSocket, logoutCampus } from '../api';
 import { ComingSoonBadge } from '../components/ComingSoonBadge';
 import { SafetyBar } from '../components/SafetyBar';
 import { Deadlines, StudentCourses } from '../courses/StudentCourses';
+import type { GlimPose } from '../student/GlimCharacter';
+import { GlimHelper } from '../student/GlimHelper';
+import { GlimPage } from '../student/GlimPage';
 import { Lectures } from '../student/Lectures';
-import { Notes } from '../student/parts';
 import { LearningProgress, WellbeingProgress } from '../student/Progress';
 import { Quizzes } from '../student/Quizzes';
 import { useStudy } from '../student/study';
+import { useFullScreen } from '../student/useFullScreen';
 import { Tutor } from '../student/Tutor';
 import type { CampusAlert, CheckIn, ConsentState, User } from '../types';
 
@@ -34,7 +36,7 @@ type Tab = 'dashboard' | 'my-courses' | 'courses' | 'tutor' | 'quizzes' | 'wellb
 const CONSENT_ITEMS: { key: keyof Omit<ConsentState, 'updated_at'>; title: string; desc: string; grad2?: boolean }[] = [
   {
     key: 'chat',
-    title: 'Save Bloom Chat History (Encrypted)',
+    title: 'Save Dafi Chat History (Encrypted)',
     desc: 'Off: chats stay in memory only and disappear after 30 minutes of inactivity.',
   },
   {
@@ -51,7 +53,7 @@ const CONSENT_ITEMS: { key: keyof Omit<ConsentState, 'updated_at'>; title: strin
   {
     key: 'trends',
     title: 'Long-Term Mood & Stress Trends',
-    desc: 'On: your dashboard shows a chart of your own check-ins. Only you can see it. Automatic trend analysis comes in GRAD II.',
+    desc: 'On: your dashboard and Dafi show your own check-ins over time. Only you can see them. Automatic trend analysis comes in GRAD II.',
   },
   {
     key: 'academic',
@@ -67,6 +69,14 @@ export function StudentPortal({ user, onSignedOut }: Props) {
   const [wsConnected, setWsConnected] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [statusMsg, setStatusMsg] = useState('');
+
+  // On a phone the menu is one row that scrolls sideways: keep the open page's button in sight
+  const nav = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const row = nav.current;
+    const item = row?.querySelector<HTMLElement>('.nav-item.active');
+    if (row && item) row.scrollTo({ left: item.offsetLeft - (row.clientWidth - item.offsetWidth) / 2 });
+  }, [tab]);
 
   // A message belongs to the page it appeared on
   useEffect(() => {
@@ -86,6 +96,16 @@ export function StudentPortal({ user, onSignedOut }: Props) {
   };
 
   // Well-being state
+  const [glimFull, setGlimFull] = useFullScreen();
+  const [helperOpen, setHelperOpen] = useState(false); // the chat window over another page
+  const [pose, setPose] = useState<GlimPose>('listen');
+  const inPanel = helperOpen && tab !== 'wellbeing';
+  // The well-being page replaces the window, and a campus alert closes it so the alert is seen
+  useEffect(() => setHelperOpen(false), [tab]);
+  const alerting = !!alerts?.length;
+  useEffect(() => {
+    if (alerting) setHelperOpen(false);
+  }, [alerting]);
   const [consent, setConsent] = useState<ConsentState>({
     analysis: false,
     trends: false,
@@ -94,16 +114,6 @@ export function StudentPortal({ user, onSignedOut }: Props) {
     academic: false,
   });
   const [checkIns, setCheckIns] = useState<CheckIn[]>([]);
-  const [mood, setMood] = useState(3);
-  const [stress, setStress] = useState(3);
-  const [bloomChatId, setBloomChatId] = useState('');
-  const [bloomMessages, setBloomMessages] = useState<
-    { sender: string; text: string; kind?: string; help_options?: any[] }[]
-  >([]);
-  const [bloomInput, setBloomInput] = useState('');
-  const [bloomBusy, setBloomBusy] = useState(false);
-  const bloomBox = useRef<HTMLDivElement>(null);
-  const [activities, setActivities] = useState<any[]>([]);
 
   const loadAlerts = useCallback(async () => {
     try {
@@ -115,14 +125,12 @@ export function StudentPortal({ user, onSignedOut }: Props) {
 
   const loadWellbeing = useCallback(async () => {
     try {
-      const [c, ci, acts] = await Promise.all([
+      const [c, ci] = await Promise.all([
         apiFetch<ConsentState>('/wellbeing/student/consent'),
         apiFetch<CheckIn[]>('/wellbeing/student/check-ins'),
-        apiFetch<any[]>('/wellbeing/student/activities'),
       ]);
       setConsent(c);
       setCheckIns(ci);
-      setActivities(acts);
     } catch {
       // ignore
     }
@@ -141,10 +149,6 @@ export function StudentPortal({ user, onSignedOut }: Props) {
     return disconnect;
   }, [loadAlerts, loadWellbeing, onSignedOut]);
 
-  useEffect(() => {
-    bloomBox.current?.scrollTo({ top: bloomBox.current.scrollHeight });
-  }, [bloomMessages, bloomBusy]);
-
   // Well-being handlers
   const toggleConsent = async (key: keyof Omit<ConsentState, 'updated_at'>, val: boolean) => {
     setErrorMsg('');
@@ -160,71 +164,13 @@ export function StudentPortal({ user, onSignedOut }: Props) {
     }
   };
 
-  const submitCheckIn = async (e: FormEvent) => {
-    e.preventDefault();
-    setErrorMsg('');
-    try {
-      await apiFetch('/wellbeing/student/check-ins', {
-        method: 'POST',
-        body: JSON.stringify({ mood, stress }),
-      });
-      setStatusMsg('Mood & stress check-in recorded.');
-      setCheckIns(await apiFetch<CheckIn[]>('/wellbeing/student/check-ins'));
-    } catch (err: any) {
-      setErrorMsg(err.message);
-    }
-  };
-
-  const startBloom = async () => {
-    setErrorMsg('');
-    try {
-      const chat = await apiFetch<any>('/wellbeing/student/chats', { method: 'POST' });
-      setBloomChatId(chat.conversation_id);
-      setBloomMessages([]);
-    } catch (err: any) {
-      setErrorMsg(err.message);
-    }
-  };
-
-  const sendBloom = async (e: FormEvent) => {
-    e.preventDefault();
-    if (!bloomChatId || !bloomInput.trim()) return;
-    const text = bloomInput.trim();
-    setBloomInput('');
-    setBloomMessages((m) => [...m, { sender: 'STUDENT', text }]);
-    setBloomBusy(true);
-    setErrorMsg('');
-    try {
-      const res = await apiFetch<any>(`/wellbeing/student/chats/${bloomChatId}/messages`, {
-        method: 'POST',
-        body: JSON.stringify({ text, client_now: new Date().toISOString() }),
-      });
-      setBloomMessages((m) => [
-        ...m,
-        {
-          sender: 'BLOOM',
-          text: res.reply || res.text || 'Bloom could not reply right now. Please try again.',
-          kind: res.kind,
-          help_options: res.help_options,
-        },
-      ]);
-      if (res.kind === 'NO_REPLY') setBloomInput(text); // nothing was saved, so it can be sent again
-    } catch (err: any) {
-      setErrorMsg(err.message);
-      setBloomMessages((m) => m.slice(0, -1));
-      setBloomInput(text);
-    } finally {
-      setBloomBusy(false);
-    }
-  };
-
   const handleSignOut = async () => {
     await logoutCampus();
     onSignedOut();
   };
 
   return (
-    <div className="sidebar-shell">
+    <div className={glimFull || tab === 'wellbeing' ? 'sidebar-shell student-shell glim-full' : 'sidebar-shell student-shell'}>
       {/* Left Navigation — matches Figma 4:1630 */}
       <aside className="sidebar">
         <div className="sidebar-brand">
@@ -232,14 +178,14 @@ export function StudentPortal({ user, onSignedOut }: Props) {
           <p>Student Portal</p>
         </div>
 
-        <nav className="nav-list">
+        <nav className="nav-list" ref={nav}>
           {[
             { id: 'dashboard', label: 'Dashboard', icon: <LayoutDashboard size={17} /> },
             { id: 'my-courses', label: 'My Courses', icon: <GraduationCap size={17} /> },
             { id: 'courses', label: 'Lectures & Notes', icon: <BookOpen size={17} /> },
             { id: 'tutor', label: 'AI Tutor', icon: <Bot size={17} /> },
             { id: 'quizzes', label: 'Practice Quizzes', icon: <HelpCircle size={17} /> },
-            { id: 'wellbeing', label: 'Bloom Well-being', icon: <HeartHandshake size={17} /> },
+            { id: 'wellbeing', label: 'Dafi Well-being', icon: <HeartHandshake size={17} /> },
             { id: 'consent', label: 'Privacy & Consent', icon: <Sliders size={17} /> },
           ].map((item) => (
             <button
@@ -266,12 +212,12 @@ export function StudentPortal({ user, onSignedOut }: Props) {
           </div>
         </div>
 
-        <div style={{ marginTop: 'auto', borderTop: '1px solid var(--border)', paddingTop: 14 }}>
-          <div style={{ fontSize: 11.5, color: 'var(--teal)', fontWeight: 600, marginBottom: 8 }}>
+        <div className="sidebar-foot" style={{ marginTop: 'auto', borderTop: '1px solid var(--border)', paddingTop: 14 }}>
+          <div className="sidebar-help" style={{ fontSize: 11.5, color: 'var(--teal)', fontWeight: 600, marginBottom: 8 }}>
             Help line: 123456 (DEMO NUMBER, NOT REAL)
           </div>
-          <div style={{ fontSize: 13, fontWeight: 600 }}>{user.name}</div>
-          <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 10 }}>{user.email}</div>
+          <div className="sidebar-user" style={{ fontSize: 13, fontWeight: 600 }}>{user.name}</div>
+          <div className="sidebar-user" style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 10 }}>{user.email}</div>
           <button className="btn btn-outline btn-sm" style={{ width: '100%' }} onClick={handleSignOut}>
             <LogOut size={14} /> Sign out
           </button>
@@ -344,7 +290,7 @@ export function StudentPortal({ user, onSignedOut }: Props) {
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}>
                     <HeartHandshake size={18} color="#0f766e" />
                     <h3 style={{ fontSize: 15.5, fontWeight: 700, color: '#0f766e' }}>
-                      Bloom Well-being
+                      Dafi Well-being
                     </h3>
                   </div>
                   <p style={{ fontSize: 13.5, color: '#475569', marginBottom: 16 }}>
@@ -353,7 +299,7 @@ export function StudentPortal({ user, onSignedOut }: Props) {
                   </p>
                   <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                     <button className="btn btn-teal btn-sm" onClick={() => setTab('wellbeing')}>
-                      Talk to Bloom
+                      Talk to Dafi
                     </button>
                     <button className="btn btn-outline btn-sm" onClick={() => setTab('consent')}>
                       <Shield size={14} /> Manage Consent
@@ -445,136 +391,26 @@ export function StudentPortal({ user, onSignedOut }: Props) {
             <Quizzes study={study} lectureId={lectureId} topic={quizTopic} onSelect={selectLecture} />
           </div>
 
-          {tab === 'wellbeing' && (
-            <div className="grid-2">
-              <div className="card">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-                  <div>
-                    <h3 style={{ fontSize: 16, fontWeight: 700, color: 'var(--teal)' }}>Bloom Support Chat</h3>
-                    <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>
-                      Emergency demo helpline: <strong>123456 — DEMO NUMBER, NOT REAL</strong>
-                    </div>
-                  </div>
-                  <button className="btn btn-teal btn-sm" onClick={startBloom}>
-                    New Chat
-                  </button>
-                </div>
-
-                <div
-                  ref={bloomBox}
-                  aria-live="polite"
-                  style={{
-                    minHeight: 260,
-                    maxHeight: 380,
-                    overflowY: 'auto',
-                    padding: 14,
-                    background: 'var(--bg)',
-                    borderRadius: 10,
-                    border: '1px solid var(--border)',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: 10,
-                    marginBottom: 12,
-                  }}
-                >
-                  {bloomMessages.length === 0 ? (
-                    <span style={{ fontSize: 13, color: 'var(--text-muted)' }}>
-                      Click "New Chat" to speak with Bloom (listener or study planner mode).
-                    </span>
-                  ) : (
-                    bloomMessages.map((m, i) => (
-                      <div
-                        key={i}
-                        style={{
-                          alignSelf: m.sender === 'STUDENT' ? 'flex-end' : 'flex-start',
-                          background:
-                            m.kind === 'HELP'
-                              ? 'var(--danger-soft)'
-                              : m.sender === 'STUDENT'
-                                ? 'var(--teal)'
-                                : '#fff',
-                          color: m.sender === 'STUDENT' ? '#fff' : 'var(--text)',
-                          border: '1px solid var(--border)',
-                          borderRadius: 10,
-                          padding: '10px 14px',
-                          maxWidth: '85%',
-                          fontSize: 13.5,
-                          whiteSpace: m.kind === 'REPLY' ? undefined : 'pre-wrap',
-                        }}
-                      >
-                        {m.kind === 'REPLY' ? <Notes text={m.text} /> : m.text}
-                      </div>
-                    ))
-                  )}
-                  {bloomBusy && (
-                    <div className="job" role="status" style={{ width: 'min(320px, 100%)' }}>
-                      <div className="job-track">
-                        <div className="job-now" style={{ width: '100%' }} />
-                      </div>
-                      <div className="job-text">Bloom is reading and answering…</div>
-                    </div>
-                  )}
-                </div>
-
-                <form onSubmit={sendBloom} style={{ display: 'flex', gap: 8 }}>
-                  <input
-                    className="input"
-                    placeholder="Share how you are feeling…"
-                    value={bloomInput}
-                    onChange={(e) => setBloomInput(e.target.value)}
-                    disabled={!bloomChatId || bloomBusy}
-                  />
-                  <button className="btn btn-teal" type="submit" disabled={!bloomChatId || bloomBusy}>
-                    <Send size={15} />
-                  </button>
-                </form>
-              </div>
-
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-                <div className="card">
-                  <h3 style={{ fontSize: 15.5, fontWeight: 700, marginBottom: 12 }}>
-                    Daily Mood &amp; Stress Check-in
-                  </h3>
-                  <form onSubmit={submitCheckIn} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                    <div className="field">
-                      <label>Mood (1 = Very low, 5 = Very good): {mood}</label>
-                      <input type="range" min={1} max={5} value={mood} onChange={(e) => setMood(Number(e.target.value))} />
-                    </div>
-                    <div className="field">
-                      <label>Stress (1 = Very low, 5 = Very high): {stress}</label>
-                      <input type="range" min={1} max={5} value={stress} onChange={(e) => setStress(Number(e.target.value))} />
-                    </div>
-                    <button className="btn btn-teal btn-sm" type="submit">
-                      Save Check-in
-                    </button>
-                  </form>
-                  {checkIns.length > 0 && (
-                    <div style={{ marginTop: 14, fontSize: 12.5, color: 'var(--text-muted)' }}>
-                      Latest check-in: Mood {checkIns[0].mood}/5 · Stress {checkIns[0].stress}/5 (
-                      {new Date(checkIns[0].submitted_at).toLocaleString()})
-                    </div>
-                  )}
-                </div>
-
-                {activities.length > 0 && (
-                  <div className="card">
-                    <h4 style={{ fontSize: 14.5, fontWeight: 700, marginBottom: 8 }}>
-                      Calming Activities
-                    </h4>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                      {activities.map((a) => (
-                        <div key={a.activity_id} style={{ padding: 10, borderRadius: 8, background: 'var(--surface-soft)' }}>
-                          <div style={{ fontSize: 13.5, fontWeight: 600 }}>
-                            {a.title} ({a.duration_minutes} min)
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-          )}
+          <div className={inPanel ? 'stack glim-panel' : 'stack'} hidden={tab !== 'wellbeing' && !inPanel}>
+            <GlimPage
+              active={tab === 'wellbeing' || inPanel}
+              panel={inPanel}
+              onPose={setPose}
+              full={glimFull}
+              setFull={setGlimFull}
+              onCheckInsChanged={loadWellbeing}
+              onLeave={() => {
+                if (inPanel) return setHelperOpen(false);
+                setGlimFull(false);
+                setTab('dashboard');
+              }}
+              onOpenConsent={() => {
+                setHelperOpen(false);
+                setGlimFull(false);
+                setTab('consent');
+              }}
+            />
+          </div>
 
           {tab === 'consent' && (
             <div className="card">
@@ -620,6 +456,7 @@ export function StudentPortal({ user, onSignedOut }: Props) {
             </div>
           )}
         </main>
+        {tab !== 'wellbeing' && !inPanel && <GlimHelper page={tab} pose={pose} onOpen={() => setHelperOpen(true)} />}
       </div>
     </div>
   );

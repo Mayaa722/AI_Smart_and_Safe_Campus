@@ -320,6 +320,23 @@ input, select, textarea {
   .sidebar { width: 210px; }
 }
 
+/* Student portal on a phone: the sidebar becomes a short bar on top, so the page gets the full width */
+@media (max-width: 720px) {
+  .student-shell { flex-direction: column; }
+  .student-shell .sidebar {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; width: 100%;
+    padding: 10px 12px; gap: 6px 12px; border-right: 0; border-bottom: 1px solid var(--border);
+  }
+  .student-shell .sidebar-brand { padding: 0 4px; }
+  .student-shell .nav-list { position: relative; grid-column: 1 / -1; grid-row: 2; flex-direction: row; overflow-x: auto; }
+  .student-shell .nav-item { flex: none; width: auto; min-height: 44px; white-space: nowrap; }
+  .student-shell .sidebar > .card-static, .student-shell .sidebar-user, .student-shell .topbar { display: none; }
+  .student-shell .sidebar-foot { display: contents; }
+  .student-shell .sidebar-foot > .btn { grid-column: 2; grid-row: 1; min-height: 44px; }
+  .student-shell .sidebar-help { grid-column: 1 / -1; grid-row: 3; padding: 0 4px; }
+  .student-shell:not(.glim-full) .content-wrap { padding: 12px 12px 24px; gap: 12px; }
+}
+
 /* Toggle Switch */
 .switch {
   position: relative;
