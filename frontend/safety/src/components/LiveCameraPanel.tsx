@@ -48,13 +48,15 @@ function cameraProblem(err: unknown): string {
 
 interface Props {
   cameras: CameraItem[];
+  /** Another page is open: only the small picture is shown */
+  away: boolean;
   onExpired: () => void;
   /** The camera that is running, or '' */
   onRunning: (cameraId: string) => void;
 }
 
-/** Sends the picture of this computer's camera to the models and draws what they see. Stops when the page is left. */
-export function LiveCameraPanel({ cameras, onExpired, onRunning }: Props) {
+/** Sends the picture of this computer's camera to the models and draws what they see. Stops at sign-out. */
+export function LiveCameraPanel({ cameras, away, onExpired, onRunning }: Props) {
   const [chosen, setChosen] = useState('');
   const [phase, setPhase] = useState<'off' | 'starting' | 'on'>('off');
   const [error, setError] = useState('');
@@ -260,6 +262,14 @@ export function LiveCameraPanel({ cameras, onExpired, onRunning }: Props) {
               <i />
               Live
             </span>
+          )}
+          {on && away && (
+            <>
+              <a className="cover" href="#/live" aria-label="Open the live camera" />
+              <button type="button" className="corner-stop" onClick={stop}>
+                Stop
+              </button>
+            </>
           )}
           {!on && (
             <div className="screen-message opaque">

@@ -50,9 +50,14 @@ export function SecurityPortal({ user, onSignOut, onExpired }: Props) {
           <ErrorNote>{data.error}</ErrorNote>
         </div>
       )}
-      {page === 'live' ? (
-        <LivePage cameras={data.cameras} incidents={incidents} onExpired={onExpired} />
-      ) : page === 'video' ? (
+      <LivePage
+        cameras={data.cameras}
+        incidents={incidents}
+        away={page !== 'live'}
+        onExpired={onExpired}
+        onStopped={() => toast('The live camera stopped.')}
+      />
+      {page === 'live' ? null : page === 'video' ? (
         <VideoPage
           id={id}
           seconds={extra}

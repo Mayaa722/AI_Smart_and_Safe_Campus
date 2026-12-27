@@ -1,4 +1,4 @@
-import { FormEvent, useMemo, useState } from 'react';
+import { FormEvent, useMemo, useRef, useState } from 'react';
 import { post } from '../api';
 import { Found } from '../components/Found';
 import { Icon, LevelMark } from '../components/Icon';
@@ -113,8 +113,14 @@ export function VideoPage({ id, seconds, uploads, incidents, ready, hidden, onHi
             <div className="screen">
               <div className="screen-message">
                 <Icon name="video" size={34} />
-                <b>{!ready ? 'Loading' : id ? 'This video does not exist' : 'No video yet'}</b>
-                {ready && !id && <p>Choose a video on the right to check it.</p>}
+                <b>{!ready ? 'Loading' : id ? 'This video does not exist' : uploader.progress ? 'Uploading your video' : uploader.files.length ? 'Your video is not uploaded yet' : 'No video yet'}</b>
+                {ready && !id && !uploader.progress && (
+                  <p>
+                    {uploader.files.length
+                      ? 'Write where it was filmed, then press “Upload and check”.'
+                      : 'Choose a video on the right to check it.'}
+                  </p>
+                )}
               </div>
             </div>
           )}
@@ -194,13 +200,22 @@ function VideoState({ upload: u, found }: { upload: VideoUploadItem; found: Inci
 
 function UploadForm({ uploader: up }: { uploader: Uploader }) {
   const [over, setOver] = useState(false);
+  const [missing, setMissing] = useState('');
+  const place = useRef<HTMLInputElement | null>(null);
   const busy = Boolean(up.progress);
   const add = (list: FileList | null) => {
     const added = Array.from(list ?? []); // copied now: the browser empties the list when the input is cleared
     up.setFiles((old) => [...old, ...added]);
+    setMissing('');
   };
   const submit = (e: FormEvent) => {
     e.preventDefault();
+    if (!up.files.length) return setMissing('Choose a video first.');
+    if (!up.place.trim()) {
+      setMissing('Write where it was filmed. The alert needs a place.');
+      return place.current?.focus();
+    }
+    setMissing('');
     up.upload();
   };
   return (
@@ -245,10 +260,19 @@ function UploadForm({ uploader: up }: { uploader: Uploader }) {
       )}
       <label className="field">
         <span>Where was it filmed?</span>
-        <input value={up.place} maxLength={200} disabled={busy} onChange={(e) => up.setPlace(e.target.value)} placeholder="For example: Library, first floor" />
+        <input
+          ref={place}
+          value={up.place}
+          maxLength={200}
+          disabled={busy}
+          onChange={(e) => {
+            up.setPlace(e.target.value);
+            setMissing('');
+          }}
+          placeholder="For example: Library, first floor" />
       </label>
-      <ErrorNote>{up.error}</ErrorNote>
-      <button className="button primary" disabled={busy || !up.files.length || !up.place.trim()}>
+      <ErrorNote>{missing || up.error}</ErrorNote>
+      <button className="button primary" disabled={busy}>
         {busy ? 'Uploading' : up.files.length > 1 ? `Upload and check ${up.files.length} videos` : 'Upload and check'}
       </button>
       {busy && (
