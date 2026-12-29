@@ -58,7 +58,8 @@ def pdf_path(tmp_path):
 
 @pytest.fixture
 def settings():
-    s = load_settings({"embedding_model": "hash",
+    # Existing fake writers exercise the original string-array contract.
+    s = load_settings({"embedding_model": "hash", "quiz_choice_ids": False, "quiz_prompt_version": "A",
                        "retrieval": {"use_reranker": False, "gate_min_dense_score": 0.05}})
     return s
 

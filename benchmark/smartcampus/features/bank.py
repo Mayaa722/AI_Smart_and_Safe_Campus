@@ -25,7 +25,7 @@ from ..index import embedder
 from ..llm import QuotaExceeded
 from ..structure import topic_groups
 from ..text import restore_latex_in
-from .quiz import _balance_positions, _split_counts, check_item, generate_group
+from .quiz import _balance_positions, _split_counts, check_item, generate_group, prompt_version
 
 BANK_FILE = "bank.json"
 SERVED = ("verified",)
@@ -60,6 +60,8 @@ def fingerprint(lecture, version: str) -> str:
              for p in lecture.document["pages"]]
     data = {"pages": pages, "version": version, "models": _model_ids(lecture),
             "prompts": prompts.prompt_hash(f"quiz_{version}", *PROMPTS_USED)}
+    if lecture.settings.get("quiz_choice_ids"):
+        data["choice_id_rule"] = prompts.QUIZ_CHOICE_ID_RULE
     return hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()[:16]
 
 
@@ -149,7 +151,7 @@ def _reset_for_recheck(it: dict) -> None:
 
 
 def status(lecture, version: str | None = None) -> dict:
-    version = version or lecture.settings.get("prompt_version", "A")
+    version = prompt_version(lecture.settings, version)
     bank = load(lecture)
     if not bank:
         return {"exists": False, "ready": False, "target": target_size(lecture)}
@@ -166,7 +168,7 @@ def status(lecture, version: str | None = None) -> dict:
 
 def build(lecture, version: str | None = None, progress=print) -> dict:
     """Build or continue the bank. Returns status(); "stopped" names the reason if a daily limit hit."""
-    version = version or lecture.settings.get("prompt_version", "A")
+    version = prompt_version(lecture.settings, version)
     fp = fingerprint(lecture, version)
     bank = load(lecture)
     if bank and (bank["fingerprint"] != fp or bank["version"] != version):

@@ -25,6 +25,30 @@ from ..verify import blind_solve, quiz_item_valid, review_item
 LETTERS = "ABCD"
 
 
+def prompt_version(settings: dict, version: str | None = None) -> str:
+    return version or settings.get("quiz_prompt_version", settings.get("prompt_version", "A"))
+
+
+def canonical_question(question: dict) -> dict:
+    """Map valid writer IDs to the existing grading order. Invalid mappings fail code checks."""
+    key = question.get("answer_index")
+    entries = question.get("distractor_rationales")
+    result = {**question, "distractor_rationales": []}
+    if type(key) is not int or not 0 <= key < len(LETTERS) or not isinstance(entries, list) or len(entries) != 3:
+        return result
+    wrong_ids = LETTERS[:key] + LETTERS[key+1:]
+    mapped = {}
+    for entry in entries:
+        if not isinstance(entry, dict):
+            return result
+        choice, explanation = entry.get("choice_id"), entry.get("explanation")
+        if choice not in tuple(wrong_ids) or choice in mapped or not isinstance(explanation, str) or not explanation.strip():
+            return result
+        mapped[choice] = explanation
+    result["distractor_rationales"] = [mapped[choice] for choice in wrong_ids]
+    return result
+
+
 def _split_counts(groups: list[list[dict]], n: int) -> list[int]:
     sizes = [len(g) for g in groups]
     counts = [max(1, round(n * s / sum(sizes))) for s in sizes]
@@ -40,8 +64,11 @@ def generate_group(lecture, slides: list[dict], count: int, version: str, topic:
     Returns (items, part log). Items are unchecked; see check_item. Also used by the question bank."""
     settings = lecture.settings
     generator = lecture.llm("generator")
-    schema = schemas.quiz(version)
+    choice_ids = settings.get("quiz_choice_ids", False)
+    schema = schemas.quiz(version, choice_ids=choice_ids)
     task = prompts.render(prompts.get(f"quiz_{version}"), n=count, topic=topic or "")
+    if choice_ids:
+        task += "\n\n" + prompts.QUIZ_CHOICE_ID_RULE
     user = feature_input(lecture.name, slides, task)
     base_user = user[: user.rfind(task)].rstrip()
     response = generator.generate(prompts.get("system"), user, schema=schema,
@@ -55,13 +82,20 @@ def generate_group(lecture, slides: list[dict], count: int, version: str, topic:
     part["raw_output"] = deepcopy(output)
     allowed = {s["source_id"] for s in slides}
     by_id = {s["source_id"]: s for s in slides}
-    found = quiz_findings(output, allowed, by_id, version)
+    def canonical_batch(batch):
+        return {**batch, "questions": [canonical_question(q) for q in batch["questions"]]} if choice_ids else batch
+
+    checked = canonical_batch(output)
+    found = quiz_findings(checked, allowed, by_id, version)
     part["code_findings"] = found
     if found and not first_pass:
-        repaired, log = format_repair(generator, base_user, output, found, schema)
+        repaired, log = format_repair(generator, base_user, output, found, schema, quiz_choice_ids=choice_ids)
         part["format_repair"] = log
-        if repaired and len(quiz_findings(repaired, allowed, by_id, version)) < len(found):
-            output = repaired
+        if repaired:
+            candidate = canonical_batch(repaired)
+            if len(quiz_findings(candidate, allowed, by_id, version)) < len(found):
+                checked = candidate
+    output = checked
     part["returned"] = len(output["questions"])
     part["post_format"] = deepcopy(output)
     if part["returned"] > count:
@@ -90,7 +124,7 @@ def generate(lecture, n: int | None = None, version: str | None = None, topic: s
              verify: bool | None = None, *, first_pass=False) -> dict:
     settings = lecture.settings
     n = n or settings["quiz"]["default_questions"]
-    version = version or settings.get("prompt_version", "A")
+    version = prompt_version(settings, version)
     generator = lecture.llm("generator")
     if topic:
         found = lecture.retriever.search(topic, top_k=max(4, n))
@@ -197,11 +231,14 @@ def _replacement(lecture, item: dict, items: list[dict], version: str) -> dict |
     other question (checks, one repair, re-check); if it is still withheld, no further replacement is tried."""
     others = [it["question"]["stem"] for it in items if it is not item]
     withheld = {"question": item["question"], **({"blueprint_item": item["blueprint_item"]} if version == "B" else {})}
+    choice_ids = lecture.settings.get("quiz_choice_ids", False)
     out, log = replacement_question(lecture.llm("generator"), item["base_user"], withheld,
-                                    _withheld_reasons(item), others, version)
+                                    _withheld_reasons(item), others, version, choice_ids=choice_ids)
     item["replacement"] = log
     if not out or out["removed"]:
         return None
+    if choice_ids:
+        out["question"] = canonical_question(out["question"])
     allowed = set(item["group_slides"])
     new = {"question": out["question"], "blueprint_item": out.get("blueprint_item"), "group_slides": item["group_slides"],
            "base_user": item["base_user"], "code_issues": question_findings(out["question"], allowed),
@@ -242,10 +279,13 @@ def _verify_item(lecture, item: dict, items: list[dict], version: str) -> None:
     findings += [{"issue": "item review", "details": fix} for fix in (review.get("fixes") or [])]
     others = [it["question"]["stem"] for it in items if it is not item]
     original = {"question": item["question"], **({"blueprint_item": item["blueprint_item"]} if version == "B" else {})}
+    choice_ids = lecture.settings.get("quiz_choice_ids", False)
     repaired, log = repair_question(generator, item["base_user"], original, findings,
                                     {"blind_solver_1": solves[0].get("raw"), "blind_solver_2": solves[1].get("raw"),
-                                     "review": review}, others, version)
+                                     "review": review}, others, version, choice_ids=choice_ids)
     item["repair"] = log
+    if repaired and choice_ids:
+        repaired["question"] = canonical_question(repaired["question"])
     if not repaired or repaired["removed"] or question_findings(repaired["question"], allowed):
         item["status"] = "withheld"
         return

@@ -1,61 +1,44 @@
-# Benchmark instructions
+# Final education pipeline handoff
 
-Run commands inside `benchmark/` using PowerShell and Python 3.12. Choose your writer from the [three versions](../README.md).
+## Pull the branch
 
-## Setup
+The quickest setup is a fresh clone. These Git commands work on Windows, macOS and Linux.
 
-For a new machine, create the environment once. This example uses the CUDA build tested on a GTX 1060. For CPU only, replace the torch installation line with `.venv/Scripts/python.exe -m pip install torch --index-url https://download.pytorch.org/whl/cpu`. Other GPUs may require a different compatible PyTorch build.
+```sh
+git clone --single-branch --branch final-education-module-pipeline https://github.com/Mayaa722/AI_Smart_and_Safe_Campus.git smart-campus-education
+cd smart-campus-education/benchmark
+```
 
-~~~powershell
-py -3.12 -m venv .venv
-.venv/Scripts/python.exe -m pip install torch==2.8.0+cu126 --index-url https://download.pytorch.org/whl/cu126
-.venv/Scripts/python.exe -m pip install -r requirements.txt
-./Start-Campus.ps1 setup
-.venv/Scripts/python.exe -m smartcampus.hhem
-.venv/Scripts/python.exe -m pytest -q tests
-~~~
+In an existing clone, save current work, run `git fetch origin final-education-module-pipeline`, then run `git switch --track origin/final-education-module-pipeline` the first time. For later updates run `git pull --ff-only origin final-education-module-pipeline` from that branch.
 
-Setup creates `.env` from [the template](.env.example) if missing and restores all seven indexes from the included evidence archives. The advisory checker downloads its weights unless cached. Frozen runs do not need to load either BGE model. The initial check lists credentials for all writers. Use the assigned launcher below to check only your own keys.
+## Run the standalone app and tests
 
-Open `.env` locally. Set only your writer key and `BENCHMARK_JUDGE_KEY` for Nemotron on OpenRouter. Only the Gemini writer needs `GEMINI_API_KEY`. Leave unused keys blank. Keep `JUDGE_HOST=darkbloom` unchanged. Never share or commit this file.
+Use Python 3.12. Create an environment with `python -m venv .venv`. On Windows activate it with `./.venv/Scripts/Activate.ps1`. On macOS/Linux use `source .venv/bin/activate`. Then run:
 
-## What is frozen
+```sh
+python -m pip install -r requirements.txt
+python -m pytest -q
+python -m streamlit run app/streamlit_app.py --server.address 127.0.0.1 --server.port 8512
+```
 
-The seven archives contain the lecture pages, images, descriptions and vectors. The [input lock](config/frozen_inputs.json) pins the questions, settings, prompts and [per-lecture files](data/frozen). Each file contains query rewrites, search results and checksums of the application inputs. Text and images come from the original archives. The benchmark never sends the reference points or gold page lists to a writer.
+Open [the local app](http://127.0.0.1:8512). Tests use fictional PDFs, fixture vectors and mocked model clients. For live operations, copy `.env.example` to a private `.env` and fill only the relevant keys. `OPENAI_API_KEY` is for GPT-6 Luna. `GEMINI_API_KEY` is for visual descriptions and query preparation. Local inference assets may download on first use. The standalone app uses deterministic release checks and optional local advisory review. Hosted quiz evaluation remains a separate research workflow. Provider calls for a future live demo should use an authorized lecture and account.
 
-Before a live stage the launcher reconstructs the requested lectures offline for all six combinations. It compares the writer inputs within each prompt and the evidence across A and B. A missing search or changed input stops the run. Summaries use the lecture content pages and quizzes use fixed topic groups. Replaying tutor searches preserves the normal evidence gate, including possible refusal. Search times in these files belong to preparation only.
+## Connect it to the team's own backend
 
-For maintainers only, the preparation module is `smartcampus.evaluation.freeze`. A new release requires a fresh runs folder, restored assets, BGE models and separate approval to use Gemini for query preparation. Only that module's explicit `--gemini-queries` option can request new rewrites and `--export` replaces snapshots. Teammates must use the committed release as supplied.
+Use `smartcampus.config.load_settings()` to load the release defaults. Carry the model roles and the separate quiz settings from `config/app.json` into the host application's equivalent configuration. Install the same Python dependencies and include `prompts/` and `config/` with the package. Point `SMARTCAMPUS_RUNS` at a private, writable application data directory. Use a fresh runtime directory when switching releases so you can keep existing outputs and banks for review.
 
-## Run your writer
+| Task | Pipeline entry point | Release behavior |
+| --- | --- | --- |
+| Ingest a lecture | `Lecture.from_file(path, settings)` | Extracts and renders the lecture and prepares descriptions. `describe=False` performs local ingestion only. |
+| Tutor | `features.explain.answer(lecture, session, message, mode, verify=False)` | Luna and Prompt A. Keep one `ExplanationSession` per user and lecture. |
+| Summary | `features.summary.summarize(lecture, verify=False)` | Luna and Prompt A. |
+| Quiz draft | `features.quiz.generate(lecture, n=8, topic=None, verify=False)` | Luna and Prompt B. Invalid choice mappings are withheld by code. |
+| Quiz display and grading | `features.quiz.student_view(quiz)` and `features.quiz.grade(quiz, answers)` | Keep the complete quiz record server-side. Deliver keys and explanations only at the appropriate feedback step. Answers are zero-based option positions. |
 
-Choose **one** launcher. Set the variable below to `./Gemini.ps1`, `./Claude.ps1` or `./OpenAI.ps1`. This checks all seven lectures without provider requests.
+Use the host application's authentication, course membership, publication and feedback controls. The integration owner should rehearse professor upload and approval, student access to the matching lecture, source links, tutor and summary requests, quiz submission and released feedback with fictional accounts and saved or mocked content. Live quiz generation produces drafts for review.
 
-~~~powershell
-$writer = "./Claude.ps1"
-& $writer -Lecture all
-~~~
+## Quiz contract and verification
 
-**Stop after the offline check.** Compare the Git commit and frozen input ID with the group. Keep old journals separate. Only after team approval, check keys, host, prices and spending limits. The following paid commands send lecture content to providers. Run them one at a time in the same PowerShell window. The default lecture is Data Analysis. Each stage runs both prompts.
+The writer sends four ordered options (A–D), a zero-based `answer_index`, a separate correct-answer `explanation`, and three `distractor_rationales` objects. Each object contains a `choice_id` and its own `explanation`. The schema enforces count and shape, and Python checks that the IDs are exactly the wrong options. The adapter sorts the validated rationales into the existing internal grading order. It also applies the contract to the existing repair and replacement paths. Option reshuffling preserves the key and feedback mapping. Earlier question banks are marked stale when the quiz format changes.
 
-~~~powershell
-& $writer -Stage write -Live
-& $writer -Stage judge -Live
-~~~
-
-Review outputs, errors and provider receipts first. After the pilot is approved, run the full set in the same workspace. Completed work is reused.
-
-~~~powershell
-& $writer -Stage write -Lecture all -Live
-& $writer -Stage judge -Lecture all -Live
-~~~
-
-## Results and recovery
-
-- Find `A-judge.json` and `B-judge.json` under `runs/v3/controlled/<lecture>/<writer>/`. Keep the local journal for first answers, usage and recovery.
-- Use one worker per workspace. After a quota pause, rerun the same command. Reconcile unknown charges before retrying. Separate machines do not share spending limits or checkpoints.
-- Keep the same commit, prompts, settings, evidence and environment throughout. Record hardware and PyTorch versions. Keep older journals separate. The source fingerprint protects against mixing versions.
-- The [benchmark profile](config/benchmark.json) sets limits and the judge route. Qwen is disabled. Nemotron checks support, coverage and tutor behaviour. For quizzes it must independently pick the key and pass the item review. The score divides passing items by all requested items. Evaluator errors leave the score incomplete. Keep historical two-solver results separate.
-- The reranker scores all candidates in batches of eight. GPU failure triggers a full CPU FP32 retry. Adaptive skipping is off. Embeddings and the Vectara advisory checker stay on CPU. Review diagrams, math and the 15 known [evidence warnings](config/evidence_v2.json), particularly Big Data pages 50 and 68.
-
-For a separate demo, run `./Start-Campus.ps1 app` and open http://127.0.0.1:8512. Live app requests use separate billing records and can spend credits outside the benchmark limits.
+Windows verification used Python 3.12 and the offline pytest suite. All **112 tests passed**, including checks for extra entries, duplicate IDs, invalid IDs, a rationale attached to the correct choice, release prompt selection, and wrong-answer feedback after shuffling. The saved Luna audit found **50** older questions with four plain explanations and **0** whose four explanations all carried explicit, unique choice prefixes. The audit approved **0 automatic repairs**. Those items require editorial review. No new provider generation or judging was used in the release verification. A fresh, small live integration check can confirm model adherence and question quality when the team next budgets for it.

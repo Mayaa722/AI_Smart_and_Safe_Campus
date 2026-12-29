@@ -18,6 +18,14 @@ REPAIR = "SmartCampus_repair_prompts_v1.md"
 DESCRIBE = "SmartCampus_description_prompt_v1.md"
 QUERY = "SmartCampus_query_prompt_v1.md"
 
+QUIZ_CHOICE_ID_RULE = (
+    "Required quiz response format: options correspond to A, B, C, D in their listed order. "
+    "The top-level explanation of each question explains only the correct answer. "
+    "Return exactly three distractor_rationales objects, each with choice_id and explanation. "
+    "Use each wrong option's ID exactly once. Omit the correct option's ID. "
+    "Return these objects even when the original question used plain strings."
+)
+
 # name -> (file, heading prefix, block must contain this text)
 REGISTRY = {
     "system": (FEATURES, "## 1.", "You are SmartCampus Tutor"),

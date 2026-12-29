@@ -1,6 +1,6 @@
 {
   "models": {
-    "generator": "gemini-3.5-flash-lite",
+    "generator": "gpt-6-luna",
     "describer": "gemini-3.5-flash-lite",
     "query": "gemini-3.5-flash-lite",
     "checker": "groq-gpt-oss-120b",
@@ -15,6 +15,8 @@
     "max_repairs": 1
   },
   "prompt_version": "A",
+  "quiz_prompt_version": "B",
+  "quiz_choice_ids": true,
   "services": {
     "groq-gpt-oss-120b": {
       "provider": "openai_compat",

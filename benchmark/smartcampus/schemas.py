@@ -56,15 +56,26 @@ QUESTION = obj({
     "stem": S, "options": STRINGS, "answer_index": I, "bloom_level": BLOOM,
     "difficulty": enum("easy", "medium", "hard"), "explanation": S,
     "distractor_rationales": STRINGS, "citations": STRINGS})
+QUIZ_CHOICE_IDS = "ABCD"
+CHOICE_QUESTION = obj({
+    **QUESTION["properties"],
+    "options": {**STRINGS, "minItems": 4, "maxItems": 4},
+    "answer_index": {**I, "minimum": 0, "maximum": 3},
+    "explanation": {**S, "minLength": 1},
+    "distractor_rationales": {
+        **arr(obj({"choice_id": enum(*QUIZ_CHOICE_IDS), "explanation": {**S, "minLength": 1}})),
+        "minItems": 3, "maxItems": 3,
+    },
+})
 BLUEPRINT_ITEM = obj({"concept": S, "slide_ids": STRINGS, "bloom_level": BLOOM,
                       "key_fact_quote": S, "misconceptions": STRINGS})
 
 
-def quiz(version: str) -> dict:
+def quiz(version: str, *, choice_ids: bool = False) -> dict:
     props = {}
     if version == "B":
         props["blueprint"] = arr(BLUEPRINT_ITEM)
-    props.update(questions=arr(QUESTION), notes=S)
+    props.update(questions=arr(CHOICE_QUESTION if choice_ids else QUESTION), notes=S)
     return obj(props)
 
 
@@ -138,8 +149,8 @@ def with_repair_notes(schema: dict) -> dict:
     return result
 
 
-def quiz_item_repair(version: str) -> dict:
-    props = {"question": QUESTION}
+def quiz_item_repair(version: str, *, choice_ids: bool = False) -> dict:
+    props = {"question": CHOICE_QUESTION if choice_ids else QUESTION}
     if version == "B":
         props["blueprint_item"] = BLUEPRINT_ITEM
     props["repair_notes"] = REPAIR_NOTES

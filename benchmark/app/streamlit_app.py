@@ -11,7 +11,7 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from smartcampus.config import load_models, load_settings  # noqa: E402
+from smartcampus.config import load_settings  # noqa: E402
 from smartcampus.features import bank as quiz_bank  # noqa: E402
 from smartcampus.features import quiz as quiz_feature  # noqa: E402
 from smartcampus.features.explain import MODES, ExplanationSession, answer, quiz_followup_session  # noqa: E402
@@ -62,15 +62,9 @@ with st.sidebar:
     picked = st.selectbox("Lecture", [NEW] + list(processed), index=1 if processed else 0,
                           format_func=lambda d: d if d == NEW else processed[d].rsplit(".", 1)[0])
     uploaded = st.file_uploader("Upload a lecture", type=["pdf", "pptx", "docx"]) if picked == NEW else None
-    models = list(load_models())
-    generator = st.selectbox("Writer model", models, index=models.index(settings["models"]["generator"])
-                             if settings["models"]["generator"] in models else 0)
-    version = st.radio("Prompt version", ["A", "B"], index=["A", "B"].index(settings["prompt_version"]), horizontal=True,
-                       help="A = direct rules · B = evidence-first (quotes / outline / blueprint)")
+    st.caption("GPT-6 Luna · Prompt A for tutor and summaries · Prompt B for quizzes")
     verify = st.toggle("Check answers against the slides", value=settings["verify"]["enabled"],
                        help="Local text review only. No API quota or independent quiz solving.")
-settings["models"]["generator"] = generator
-settings["prompt_version"] = version
 settings["verify"]["enabled"] = False  # never dispatch the legacy hosted checker
 
 
@@ -163,7 +157,7 @@ def chat_box(session: ExplanationSession, key: str) -> None:
     if send and message.strip():
         try:
             with st.spinner("Finding the relevant slides and writing an answer…"):
-                answer(lecture, session, message.strip(), mode, version, verify=False)
+                answer(lecture, session, message.strip(), mode, verify=False)
         except QuotaExceeded as exc:
             st.error(f"Daily quota reached for a model: {exc}")
         st.rerun()
@@ -181,7 +175,7 @@ with summary_tab:
     if st.button("Create summary", type="primary"):
         try:
             with st.spinner("Summarizing the whole lecture…"):
-                st.session_state.summary = summarize(lecture, version, verify=False)
+                st.session_state.summary = summarize(lecture, verify=False)
         except QuotaExceeded as exc:
             st.error(str(exc))
     record = st.session_state.summary
@@ -200,7 +194,7 @@ with summary_tab:
 
 with quiz_tab:
     st.subheader("Check your understanding")
-    bank_state = quiz_bank.status(lecture, version)
+    bank_state = quiz_bank.status(lecture)
     if bank_state["ready"]:
         st.caption("Using existing checked questions. New bank building needs an independent solver.")
     else:
@@ -215,7 +209,7 @@ with quiz_tab:
                 st.session_state.bank_seen |= set(quiz["bank_item_ids"])
             else:
                 with st.spinner("Writing and checking questions…"):
-                    quiz = quiz_feature.generate(lecture, int(n), version, topic or None, verify=False)
+                    quiz = quiz_feature.generate(lecture, int(n), topic=topic or None, verify=False)
             st.session_state.quiz = quiz
             st.session_state.quiz_result, st.session_state.followups = None, {}
         except QuotaExceeded as exc:
