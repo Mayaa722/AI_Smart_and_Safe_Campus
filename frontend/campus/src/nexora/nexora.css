@@ -415,3 +415,8 @@ textarea.nx-input { min-height: 110px; resize: vertical; line-height: 1.5; }
 
 /* a section without its own dark design: the old Campus styles keep their light colours inside the new shell */
 .nx .legacy { --surface: #ffffff; --teal: #0f766e; color: #0f172a; background: #f8fafc; color-scheme: light; }
+
+/* Sign-in logo: 82 px high; on a narrow phone it gets smaller with the same shape */
+.nx-login-logo { display: flex; justify-content: center; max-width: 100%; }
+.nx-login-logo .nx-lg-box { max-width: 100%; }
+.nx-login-logo .nx-lg { max-width: 100%; height: auto; }

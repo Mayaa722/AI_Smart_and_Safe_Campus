@@ -61,8 +61,10 @@ export function SignIn({ onSignedIn }: { onSignedIn: (user: User) => void }) {
           <ModeSwitch />
         </div>
         <main className="nx-login-box">
-          <div ref={logo} role="img" aria-label="Nexora" tabIndex={-1} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
-            <MovingLogo height={82} kind="signIn" />
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10, maxWidth: '100%' }}>
+            <div ref={logo} role="img" aria-label="Nexora" className="nx-login-logo">
+              <MovingLogo height={82} kind="signIn" />
+            </div>
             <p className="nx-muted">{t('Learning, well-being and safety in one place.')}</p>
           </div>
           <form className="nx-card nx-stack" style={{ gap: 16 }} onSubmit={submit}>
