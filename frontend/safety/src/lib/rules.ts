@@ -4,6 +4,9 @@ import type { ActionType, EventType, IncidentItem, MedicalStatus, Severity } fro
 export const REVIEW_SECONDS = 60;
 
 export const NAME: Record<EventType, string> = { FIRE: 'Fire', SMOKE: 'Smoke', VIOLENCE: 'Violence' };
+/** The name of the danger on a warning. A borderline violence score is only a possible one. */
+export const dangerName = (i: IncidentItem) =>
+  i.event_type === 'VIOLENCE' && i.review_note ? 'Possible violence' : NAME[i.event_type];
 export const SEVERITY: Record<Severity, string> = { LOW: 'Low', MEDIUM: 'Medium', HIGH: 'High', CRITICAL: 'Critical' };
 export const ACTION: Record<ActionType, string> = {
   EVACUATE: 'Evacuate',

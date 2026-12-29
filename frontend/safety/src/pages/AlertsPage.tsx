@@ -1,5 +1,4 @@
 import { LensPicture } from '../components/Brand';
-import { Countdown } from '../components/Countdown';
 import { Evidence } from '../components/Evidence';
 import { Icon, LevelMark } from '../components/Icon';
 import { ComingSoon } from '../components/Shell';
@@ -7,6 +6,7 @@ import {
   becameFire,
   beingHandled,
   CLINIC_SAYS,
+  dangerName,
   isLate,
   levelOf,
   NAME,
@@ -21,41 +21,57 @@ import type { IncidentItem } from '../types';
 export function AlertsPage({ incidents, ready }: { incidents: IncidentItem[]; ready: boolean }) {
   const waiting = waitingForReview(incidents);
   const handled = beingHandled(incidents);
+  const watching = ready && waiting.length === 0 && !handled.some(becameFire);
+  const tone = waiting.some(isLate) || handled.some(becameFire) ? ' danger' : waiting.length ? ' waiting' : '';
   const title = !ready
     ? 'Loading incidents'
     : waiting.length > 0
       ? `${waiting.length} waiting for your review`
-      : handled.length > 0
+      : watching
         ? 'Nothing is waiting for your review'
-        : 'Nothing needs you right now';
+        : 'Smoke became fire. Update the alert.';
 
   return (
-    <main>
-      <h1>{title}</h1>
+    <main className="alerts">
+      <h1 className={watching ? 'unseen' : `band${tone}`}>{title}</h1>
       <div className="route">
-        <section className="before">
-          <p className="side-title">
-            <Icon name="hornOff" size={22} />
-            Campus does not know yet
-          </p>
-          <h2>
-            <i />
-            Your review
-          </h2>
-          <div className="review-list">
-            {waiting.map((i) => (isLate(i) ? <UrgentCard key={i.incident_id} incident={i} /> : <WaitingCard key={i.incident_id} incident={i} />))}
-            {ready && waiting.length === 0 && (
-              <div className="calm">
-                <LensPicture size={128} />
-                <p>
-                  <b>No detection is waiting.</b>
-                  <br />
-                  New ones appear here by themselves.
-                </p>
-              </div>
-            )}
-          </div>
-        </section>
+        {watching ? (
+          <section className="on-watch">
+            <p>
+              <Icon name="hornOff" size={22} />
+              Your review
+            </p>
+            <h2>On watch</h2>
+            <p>No detection is waiting. New ones appear here by themselves.</p>
+            <LensPicture />
+          </section>
+        ) : (
+          <section className="before">
+            <p className="side-title">
+              <Icon name="hornOff" size={22} />
+              Campus does not know yet
+            </p>
+            <h2>
+              <i />
+              Your review
+            </h2>
+            <div className="review-list">
+              {waiting.map((i) => (
+                <ReviewCard key={i.incident_id} incident={i} />
+              ))}
+              {ready && waiting.length === 0 && (
+                <div className="calm">
+                  <LensPicture size={128} />
+                  <p>
+                    <b>No detection is waiting.</b>
+                    <br />
+                    New ones appear here by themselves.
+                  </p>
+                </div>
+              )}
+            </div>
+          </section>
+        )}
         <div className="gate" />
         <section className="after">
           <p className="side-title">
@@ -77,7 +93,7 @@ export function AlertsPage({ incidents, ready }: { incidents: IncidentItem[]; re
           </div>
         </section>
       </div>
-      <div className="below">
+      <div className="note">
         <ComingSoon title="Evacuation map">3D campus routes are planned for GRAD II.</ComingSoon>
       </div>
     </main>
@@ -94,45 +110,30 @@ function OpenLink({ incident, verb }: { incident: IncidentItem; verb: string }) 
   );
 }
 
-function UrgentCard({ incident: i }: { incident: IncidentItem }) {
-  const now = useNow();
+/** Its color tells the danger. After the review limit every card is red. */
+function ReviewCard({ incident: i }: { incident: IncidentItem }) {
+  const passed = since(i.detected_at, useNow());
+  const late = isLate(i);
+  const kind = i.event_type.toLowerCase() as 'fire' | 'smoke' | 'violence';
   return (
-    <article className="urgent-card">
+    <article className={`review-card ${late ? 'late' : `is-${kind}`}`}>
       <OpenLink incident={i} verb="Review" />
       <Evidence incident={i} />
       <div className="body">
         <div>
           <h3>
-            <LevelMark level="critical" size={34} />
-            Urgent {NAME[i.event_type].toLowerCase()}
+            {late ? <LevelMark level="critical" size={34} /> : <Icon name={kind} size={30} />}
+            {late ? `Urgent ${NAME[i.event_type].toLowerCase()}` : dangerName(i)}
           </h3>
           <p>{i.location}</p>
+          {i.status === 'FOOTAGE_REVIEW' && <p>Footage being reviewed</p>}
         </div>
         <div className="waited">
-          <time>{duration(since(i.detected_at, now))}</time>
-          <span>without review, limit {REVIEW_SECONDS} s</span>
+          <time>{duration(late ? passed : Math.max(0, REVIEW_SECONDS * 1000 - passed))}</time>
+          <span>{late ? `without review, limit ${REVIEW_SECONDS} s` : 'until urgent'}</span>
         </div>
-        {i.review_note && <p className="review-note wide">{i.review_note}</p>}
+        {late && i.review_note && <p className="tag wide">{i.review_note}</p>}
         <span className="button strong wide">Review now</span>
-      </div>
-    </article>
-  );
-}
-
-function WaitingCard({ incident: i }: { incident: IncidentItem }) {
-  return (
-    <article className="waiting-card">
-      <OpenLink incident={i} verb="Review" />
-      <Evidence incident={i} />
-      <div>
-        <h3>
-          <LevelMark level={levelOf(i)} size={21} />
-          {NAME[i.event_type]}
-        </h3>
-        <p>{i.location}</p>
-        {i.review_note && <p className="review-note">{i.review_note}</p>}
-        {i.status === 'FOOTAGE_REVIEW' && <p>Footage being reviewed</p>}
-        <Countdown detectedAt={i.detected_at} />
       </div>
     </article>
   );
@@ -162,7 +163,7 @@ function HandledCard({ incident: i }: { incident: IncidentItem }) {
     <article className={`handled-card${fire ? ' is-urgent' : ''}`}>
       <OpenLink incident={i} verb="Open" />
       <Evidence incident={i} />
-      <div>
+      <div className="who">
         <h3>
           <LevelMark level={levelOf(i)} size={21} />
           {fire ? 'Urgent: smoke became fire' : NAME[i.event_type]}

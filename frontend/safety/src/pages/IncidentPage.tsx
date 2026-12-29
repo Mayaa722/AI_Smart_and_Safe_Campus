@@ -2,13 +2,14 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ApiError, apiFetch } from '../api';
 import { ActionPanel } from '../components/ActionPanel';
 import { AlertDialog } from '../components/AlertDialog';
+import { Deliveries } from '../components/Deliveries';
 import { Evidence } from '../components/Evidence';
 import { Icon, LevelMark } from '../components/Icon';
 import { LiveMirror, type RunningCamera } from '../components/LiveMirror';
 import { ErrorNote } from '../components/Shell';
 import { StepBar } from '../components/StepBar';
 import { VideoStage } from '../components/VideoStage';
-import { ACTION, becameFire, inReview, isFinished, isLate, isUrgent, levelOf, NAME, REVIEW_SECONDS, SEVERITY, whyUrgent } from '../lib/rules';
+import { ACTION, becameFire, inReview, isAlerted, isFinished, isLate, isUrgent, levelOf, NAME, REVIEW_SECONDS, SEVERITY, whyUrgent } from '../lib/rules';
 import { go } from '../lib/route';
 import { ago, clock, duration, since, useNow } from '../lib/time';
 import type { CameraItem, IncidentItem, VideoUploadItem } from '../types';
@@ -24,15 +25,23 @@ interface Props {
   live: RunningCamera | null;
   reload: () => Promise<void>;
   toast: (text: string) => void;
+  /** The alert window is open or closed */
+  onWriting: (open: boolean) => void;
 }
 
-export function IncidentPage({ id, start, version, uploads, cameras, live, reload, toast }: Props) {
+export function IncidentPage({ id, start, version, uploads, cameras, live, reload, toast, onWriting }: Props) {
   const [incident, setIncident] = useState<IncidentItem | null>(null);
   const [error, setError] = useState('');
   const [missing, setMissing] = useState(false);
   const [alertKind, setAlertKind] = useState<'confirm' | 'update' | null>(null);
   const [saved, setSaved] = useState(false); // the saved picture is shown, not the live camera or the video
   const now = useNow();
+  const writing = alertKind !== null;
+
+  useEffect(() => {
+    onWriting(writing);
+    return () => onWriting(false);
+  }, [writing, onWriting]);
 
   const load = useCallback(async () => {
     try {
@@ -103,28 +112,28 @@ export function IncidentPage({ id, start, version, uploads, cameras, live, reloa
   if (i.medical_request?.clinical_outcome) facts.push(['Clinic outcome', i.medical_request.clinical_outcome]);
 
   return (
-    <main>
-      <div className={`incident-title${urgent ? ' is-urgent' : ''}`}>
+    <main className="incident">
+      <div className={`incident-title${urgent ? ' is-urgent' : inReview(i) ? ' is-waiting' : ''}`}>
         <a className="back" href={finished ? '#/log' : '#/'}>
           <Icon name="back" size={22} />
           {finished ? 'Incident log' : 'Alerts'}
         </a>
         <h1>
-          {urgent && <LevelMark level="critical" size={44} />}
+          {urgent && <LevelMark level="critical" size={34} />}
           {urgent ? `Urgent ${NAME[i.event_type].toLowerCase()}` : NAME[i.event_type]}
           <span>{i.location}</span>
         </h1>
-        {i.review_note && inReview(i) && <span className="tag">{i.review_note}</span>}
-        {isLate(i) && (
+        {inReview(i) && (
           <p className="waited">
-            <time>{duration(since(i.detected_at, now))}</time>
+            <time>{duration(isLate(i) ? since(i.detected_at, now) : REVIEW_SECONDS * 1000 - since(i.detected_at, now))}</time>
             <span>
-              without review.
+              {isLate(i) ? 'without review,' : 'left before it'}
               <br />
-              The limit was {REVIEW_SECONDS} seconds. It counts on until you decide.
+              {isLate(i) ? `limit ${REVIEW_SECONDS} seconds` : 'becomes urgent'}
             </span>
           </p>
         )}
+        {i.review_note && inReview(i) && <span className="tag">{i.review_note}</span>}
         {becameFire(i) && <p className="why">{whyUrgent(i)}</p>}
       </div>
       <ErrorNote>{error}</ErrorNote>
@@ -156,11 +165,31 @@ export function IncidentPage({ id, start, version, uploads, cameras, live, reloa
                   Start the live camera
                 </button>
               )}
+              {hasVideo && (
+                <button type="button" className="button on-picture" onClick={() => setSaved(false)}>
+                  <Icon name="play" />
+                  Watch in video{i.video_offset_seconds != null && ` at ${duration(i.video_offset_seconds * 1000)}`}
+                </button>
+              )}
             </div>
           )}
           {smokePicture && (
             <p className="muted">This is the picture you confirmed. Pictures and scores do not change after confirming.</p>
           )}
+        </section>
+        <ActionPanel
+          key={`${i.incident_id} ${i.status}`}
+          incident={i}
+          hasVideo={hasVideo}
+          start={start}
+          onAlert={setAlertKind}
+          onProblem={reload}
+          onChanged={async (message) => {
+            toast(message);
+            await Promise.all([load(), reload()]);
+          }}
+        />
+        <aside className="incident-side" aria-label="Details">
           <dl className="facts">
             <div>
               <dt>Severity</dt>
@@ -175,34 +204,30 @@ export function IncidentPage({ id, start, version, uploads, cameras, live, reloa
               </div>
             ))}
           </dl>
-        </section>
-        <ActionPanel
-          key={`${i.incident_id} ${i.status}`}
-          incident={i}
-          hasVideo={hasVideo}
-          start={start}
-          onAlert={setAlertKind}
-          onProblem={reload}
-          onChanged={async (message) => {
-            toast(message);
-            await Promise.all([load(), reload()]);
-          }}
-        />
+          {isAlerted(i) && i.alerts?.[0] && <Deliveries alert={i.alerts[0]} />}
+          {i.alerts && i.alerts.length > 0 && (
+            <section className="alert-texts">
+              <h2>{i.alerts.length > 1 ? 'Alert texts, newest first' : 'Alert text'}</h2>
+              {i.alerts.map((a) => (
+                <article key={a.alert_id}>
+                  <h3>{ACTION[a.action_type]}</h3>
+                  <span className="muted">
+                    {a.replaced_by_alert_id ? 'Replaced by the newer alert. Sent' : 'Sent'} {clock(a.sent_at)}
+                  </span>
+                  {a.replaced_by_alert_id ? (
+                    <details>
+                      <summary>Show the old text</summary>
+                      <p>{a.instructions}</p>
+                    </details>
+                  ) : (
+                    <p>{a.instructions}</p>
+                  )}
+                </article>
+              ))}
+            </section>
+          )}
+        </aside>
       </div>
-      {i.alerts && i.alerts.length > 0 && (
-        <section className="alert-texts">
-          <h2>{i.alerts.length > 1 ? 'Alert texts, newest first' : 'Alert text'}</h2>
-          {i.alerts.map((a) => (
-            <article key={a.alert_id} className={a.replaced_by_alert_id ? 'old' : ''}>
-              <h3>{ACTION[a.action_type]}</h3>
-              <p className="muted">
-                {a.replaced_by_alert_id ? 'Replaced by the newer alert. Sent' : 'Sent'} {clock(a.sent_at)}
-              </p>
-              <p>{a.instructions}</p>
-            </article>
-          ))}
-        </section>
-      )}
       {alertKind && (
         <AlertDialog
           incident={i}

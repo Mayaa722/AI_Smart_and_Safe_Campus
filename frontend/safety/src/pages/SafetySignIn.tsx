@@ -1,5 +1,5 @@
 import { FormEvent, useRef, useState } from 'react';
-import { ApiError, loginSafety } from '../api';
+import { ApiError, loginDemo, loginSafety } from '../api';
 import { Logo } from '../components/Brand';
 import { ThemeButton } from '../components/Shell';
 import type { User } from '../types';
@@ -60,6 +60,16 @@ export function SafetySignIn({ ended, onSignedIn }: { ended: boolean; onSignedIn
     }
   };
 
+  const demo = async (name: string, address: string) => {
+    setBusy(true);
+    setNotice(null);
+    const session = await loginDemo(name);
+    if (session) return onSignedIn(session.user);
+    setBusy(false);
+    setEmail(address);
+    passwordBox.current?.focus();
+  };
+
   return (
     <div className="sign-in">
       <ThemeButton />
@@ -104,15 +114,7 @@ export function SafetySignIn({ ended, onSignedIn }: { ended: boolean; onSignedIn
           <p className="demo">
             Demo accounts:
             {DEMO.map(([name, address]) => (
-              <button
-                key={name}
-                type="button"
-                onClick={() => {
-                  setEmail(address);
-                  setNotice(null);
-                  passwordBox.current?.focus();
-                }}
-              >
+              <button key={name} type="button" disabled={busy} onClick={() => demo(name, address)}>
                 {name}
               </button>
             ))}

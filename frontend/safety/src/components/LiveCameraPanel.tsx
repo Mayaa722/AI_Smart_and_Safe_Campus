@@ -276,7 +276,7 @@ export function LiveCameraPanel({ cameras, away, onExpired, onRunning }: Props) 
           )}
           {!on && (
             <div className="screen-message opaque">
-              <LensPicture size={150} />
+              <LensPicture size={110} />
               <h2>{phase === 'starting' ? 'Starting the camera' : 'The camera is off'}</h2>
               {phase === 'off' && (
                 <button type="button" className="button on-dark big" onClick={start} disabled={!cameraId}>

@@ -109,6 +109,22 @@ export async function loginSafety(
   return res;
 }
 
+/**
+ * One-click sign-in for the demo. The demo server on the presenter's laptop signs in and keeps the password;
+ * it is never in this website. Anywhere else this gives null and the person types the password.
+ */
+export async function loginDemo(name: string): Promise<LoginResponse | null> {
+  try {
+    const res = await fetch(`/demo-login/${name.toLowerCase()}`, { method: 'POST', headers: { 'X-Demo': '1' } });
+    if (!res.ok || !res.headers.get('content-type')?.includes('json')) return null;
+    const session = (await res.json()) as LoginResponse;
+    saveSession(session);
+    return session;
+  } catch {
+    return null;
+  }
+}
+
 export async function logoutSafety(): Promise<void> {
   try {
     await apiFetch('/auth/safety/logout', { method: 'POST' });

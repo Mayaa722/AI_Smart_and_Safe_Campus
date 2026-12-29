@@ -7,7 +7,7 @@ import { isAlerted } from './rules';
  * Everything the Security pages show. It is loaded again after every live message, and after every connection,
  * because messages sent while the connection was down are lost.
  */
-export function useSecurityData(onExpired: () => void, onNew: (incident: IncidentItem) => void) {
+export function useSecurityData(onExpired: () => void) {
   const [incidents, setIncidents] = useState<IncidentItem[]>([]);
   const [uploads, setUploads] = useState<VideoUploadItem[]>([]);
   const [cameras, setCameras] = useState<CameraItem[]>([]);
@@ -58,14 +58,13 @@ export function useSecurityData(onExpired: () => void, onNew: (incident: Inciden
     return running.current;
   }, []);
 
-  const handlers = useRef({ onExpired, onNew });
-  handlers.current = { onExpired, onNew };
+  const expired = useRef(onExpired);
+  expired.current = onExpired;
 
   useEffect(() => {
     reload();
     return connectSafetySocket((msg) => {
-      if (msg.type === 'SESSION_EXPIRED') return handlers.current.onExpired();
-      if (msg.type === 'INCIDENT_NEW') handlers.current.onNew(msg.data);
+      if (msg.type === 'SESSION_EXPIRED') return expired.current();
       reload();
     }, setConnected);
   }, [reload]);

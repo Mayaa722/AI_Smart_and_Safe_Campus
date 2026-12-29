@@ -27,32 +27,35 @@ interface TaskbarProps {
 
 export function Taskbar({ area, userName, connected, links, onRefresh, onSignOut }: TaskbarProps) {
   return (
-    <header className="taskbar">
-      <a className="home" href="#/" aria-label={`Nexora ${area}, first page`}>
-        <Logo />
-        <span>{area}</span>
-      </a>
-      <nav aria-label="Pages">
-        {links.map((l) => (
-          <a key={l.path} href={`#/${l.path}`} aria-current={l.current ? 'page' : undefined}>
-            {l.label}
-          </a>
-        ))}
-      </nav>
-      <div className="me">
-        <span className={`live${connected ? '' : ' off'}`} role="status">
-          <i />
-          {connected ? 'Live' : connected === null ? 'Connecting' : 'Reconnecting'}
-        </span>
-        <ThemeButton />
-        <button type="button" className="icon-button" onClick={onRefresh} aria-label="Refresh" title="Refresh">
-          <Icon name="refresh" />
-        </button>
-        <button type="button" className="icon-button" onClick={onSignOut} aria-label={`Sign out ${userName}`} title={`Sign out ${userName}`}>
-          <Icon name="out" />
-        </button>
-      </div>
-    </header>
+    <>
+      <header className="taskbar">
+        <a className="home" href="#/" aria-label={`Nexora ${area}, first page`}>
+          <Logo />
+          <span>{area}</span>
+        </a>
+        <nav aria-label="Pages">
+          {links.map((l) => (
+            <a key={l.path} href={`#/${l.path}`} aria-current={l.current ? 'page' : undefined}>
+              {l.label}
+            </a>
+          ))}
+        </nav>
+        <div className="me">
+          <span className={`live${connected ? '' : ' off'}`} role="status">
+            <i />
+            {connected ? 'Live' : connected === null ? 'Connecting' : 'Reconnecting'}
+          </span>
+          <ThemeButton />
+          <button type="button" className="icon-button" onClick={onRefresh} aria-label="Refresh" title="Refresh">
+            <Icon name="refresh" />
+          </button>
+          <button type="button" className="icon-button" onClick={onSignOut} aria-label={`Sign out ${userName}`} title={`Sign out ${userName}`}>
+            <Icon name="out" />
+          </button>
+        </div>
+      </header>
+      <div className="tape" />
+    </>
   );
 }
 

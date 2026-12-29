@@ -1,15 +1,26 @@
 import { FormEvent, useCallback, useEffect, useRef, useState } from 'react';
 import { apiFetch, connectSafetySocket, post } from '../api';
 import { Suggestions } from '../components/ActionPanel';
+import { WarningWindow } from '../components/DangerWindow';
 import { Icon, LevelMark } from '../components/Icon';
 import { ComingSoon, ErrorNote, OfflineBar, Taskbar } from '../components/Shell';
+import { share, Statistics, type Item } from '../components/Statistics';
 import { useToast } from '../components/Toast';
+import { useDraft } from '../lib/drafts';
+import { useMet } from '../lib/met';
+import { go, useRoute } from '../lib/route';
 import { NAME } from '../lib/rules';
 import { ago, duration, since, useNow } from '../lib/time';
 import type { MedicalRequestItem, MedicalStatus, User } from '../types';
 
 const ORDER: MedicalStatus[] = ['PENDING', 'ACKNOWLEDGED', 'DISPATCHED', 'HANDLED'];
 const LABEL: Record<MedicalStatus, string> = { PENDING: 'New', ACKNOWLEDGED: 'Seen', DISPATCHED: 'Team on the way', HANDLED: 'Handled' };
+
+const ENDS = [
+  { key: 'HANDLED', name: 'Handled', color: 'done' as const },
+  { key: 'WORKING', name: 'Under way', color: 'middle' as const },
+  { key: 'PENDING', name: 'Not answered yet', color: 'open' as const },
+];
 
 interface Props {
   user: User;
@@ -25,6 +36,9 @@ export function ClinicPortal({ user, onSignOut, onExpired }: Props) {
   const [selected, setSelected] = useState('');
   const [toastArea, toast] = useToast();
   const now = useNow();
+  const [page = ''] = useRoute();
+  const statistics = page === 'analytics';
+  const [met, meet] = useMet();
 
   const load = useCallback(async () => {
     try {
@@ -42,12 +56,9 @@ export function ClinicPortal({ user, onSignOut, onExpired }: Props) {
     load();
     return connectSafetySocket((msg) => {
       if (msg.type === 'SESSION_EXPIRED') return expired.current();
-      if (msg.type === 'MEDICAL_REQUEST_NEW') {
-        toast(`New request: ${NAME[msg.data.incident_type as MedicalRequestItem['incident_type']]}, ${msg.data.location}`);
-      }
       load();
     }, setConnected);
-  }, [load, toast]);
+  }, [load]);
   useEffect(() => {
     if (connected) return;
     const id = window.setInterval(load, 5000);
@@ -62,7 +73,13 @@ export function ClinicPortal({ user, onSignOut, onExpired }: Props) {
   const handled = sorted.filter((r) => r.status === 'HANDLED');
   const fresh = open.filter((r) => r.status === 'PENDING');
   const current = requests.find((r) => r.request_id === selected);
-  const other = fresh.find((r) => r.request_id !== selected);
+  const other = fresh.find((r) => statistics || r.request_id !== selected);
+  // The window for a new request shows the one that has waited longest.
+  const unseen = fresh.filter((r) => !met.includes(r.request_id)).pop();
+  const openRequest = (r: MedicalRequestItem) => {
+    setSelected(r.request_id);
+    go('');
+  };
 
   // Something is always open, but a new request never replaces the one the Clinic is working on.
   const first = sorted[0]?.request_id ?? '';
@@ -98,14 +115,17 @@ export function ClinicPortal({ user, onSignOut, onExpired }: Props) {
         area="Clinic"
         userName={user.name}
         connected={connected}
-        links={[{ path: '', label: 'Medical requests', current: true }]}
+        links={[
+          { path: '', label: 'Medical requests', current: !statistics },
+          { path: 'analytics', label: 'Analytics', current: statistics },
+        ]}
         onRefresh={load}
         onSignOut={onSignOut}
       />
       <OfflineBar connected={connected} what="requests" />
       {other && (
         <div role="alert">
-          <button type="button" className="notice urgent" onClick={() => setSelected(other.request_id)}>
+          <button type="button" className="notice urgent" onClick={() => openRequest(other)}>
             <LevelMark level="critical" size={26} />
             <b>New request</b>
             <span>
@@ -115,51 +135,102 @@ export function ClinicPortal({ user, onSignOut, onExpired }: Props) {
           </button>
         </div>
       )}
-      <main>
-        <h1>
-          {!ready
-            ? 'Loading requests'
-            : fresh.length
-              ? `${fresh.length} new ${fresh.length === 1 ? 'request' : 'requests'}`
-              : open.length
-                ? 'No new requests'
-                : 'Nobody needs help right now'}
-        </h1>
-        <ErrorNote>{error}</ErrorNote>
-        <div className="clinic-grid">
-          <aside>
-            <section>
-              <h2>Open requests</h2>
-              {open.length ? list(open) : <p className="muted">New ones appear here by themselves.</p>}
-            </section>
-            {handled.length > 0 && (
+      {statistics ? (
+        <ClinicStatistics requests={requests} ready={ready} error={error} />
+      ) : (
+        <main className="clinic">
+          <h1 className={`band${fresh.length ? ' danger' : ''}`}>
+            {!ready
+              ? 'Loading requests'
+              : fresh.length
+                ? `${fresh.length} new ${fresh.length === 1 ? 'request' : 'requests'}`
+                : open.length
+                  ? 'No new requests'
+                  : 'Nobody needs help right now'}
+          </h1>
+          <ErrorNote>{error}</ErrorNote>
+          <div className="clinic-grid">
+            <aside>
               <section>
-                <h2>Handled</h2>
-                {list(handled)}
+                <h2>Open requests</h2>
+                {open.length ? list(open) : <p className="muted">New ones appear here by themselves.</p>}
               </section>
+              {handled.length > 0 && (
+                <section>
+                  <h2>Handled</h2>
+                  {list(handled)}
+                </section>
+              )}
+            </aside>
+            {current ? (
+              <Request
+                key={current.request_id}
+                request={current}
+                now={now}
+                onChanged={async (message) => {
+                  toast(message);
+                  await load();
+                }}
+                onProblem={load}
+              />
+            ) : (
+              ready && <p className="request nothing">When Security asks for medical help, the request opens here.</p>
             )}
-          </aside>
-          {current ? (
-            <Request
-              key={current.request_id}
-              request={current}
-              now={now}
-              onChanged={async (message) => {
-                toast(message);
-                await load();
-              }}
-              onProblem={load}
-            />
-          ) : (
-            ready && <p className="request nothing">When Security asks for medical help, the request opens here.</p>
-          )}
-        </div>
-        <div className="below">
-          <ComingSoon title="Medical teams">Who is on duty, and a map of the teams, are planned for GRAD II.</ComingSoon>
-        </div>
-      </main>
+          </div>
+          <div className="note">
+            <ComingSoon title="Medical teams">Who is on duty, and a map of the teams, are planned for GRAD II.</ComingSoon>
+          </div>
+        </main>
+      )}
+      {unseen && (
+        <WarningWindow
+          key={unseen.request_id}
+          tone="fire"
+          title="New medical request"
+          clock={duration(since(unseen.created_at, now))}
+          place={unseen.location}
+          button="Open the request"
+          onOpen={() => {
+            meet(fresh.map((r) => r.request_id));
+            openRequest(unseen);
+          }}
+        >
+          <p>{NAME[unseen.incident_type]}. Security is asking for medical help.</p>
+          {fresh.length > 1 && <p className="more">{fresh.length - 1} more waiting for an answer</p>}
+        </WarningWindow>
+      )}
       {toastArea}
     </div>
+  );
+}
+
+/** Counted from the same requests as the first page. */
+function ClinicStatistics({ requests, ready, error }: { requests: MedicalRequestItem[]; ready: boolean; error: string }) {
+  const items: Item[] = requests.map((r) => ({
+    type: r.incident_type,
+    place: r.location,
+    at: r.created_at,
+    end: r.status === 'HANDLED' || r.status === 'PENDING' ? r.status : 'WORKING',
+  }));
+  return (
+    <Statistics
+      about="How many medical requests there were and how they ended."
+      items={items}
+      ready={ready}
+      error={error}
+      ends={ENDS}
+      placesTitle="Where help was needed most"
+      empty="No requests in this period"
+      tiles={(all) => {
+        const count = (end: string) => all.filter((i) => i.end === end).length;
+        return [
+          { value: all.length, name: 'Requests from Security', note: 'Asked for medical help' },
+          { value: count('HANDLED'), name: 'Handled', note: `${share(count('HANDLED'), all.length)} of all requests` },
+          { value: count('WORKING'), name: 'Under way', note: 'Seen, or the team is on the way' },
+          { value: count('PENDING'), name: 'Not answered yet', note: 'Security is waiting for you' },
+        ];
+      }}
+    />
   );
 }
 
@@ -172,7 +243,7 @@ interface RequestProps {
 
 /** One request, with exactly one next step. */
 function Request({ request: r, now, onChanged, onProblem }: RequestProps) {
-  const [outcome, setOutcome] = useState('');
+  const [outcome, setOutcome] = useDraft(`${r.request_id} outcome`);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const at = ORDER.indexOf(r.status);

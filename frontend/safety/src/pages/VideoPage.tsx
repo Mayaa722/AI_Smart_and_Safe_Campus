@@ -46,6 +46,34 @@ export function VideoPage({ id, seconds, uploads, incidents, ready, hidden, onHi
     await reload();
   };
 
+  // What waits for a review comes first.
+  const sorted = [...found].sort((a, b) => Number(inReview(b)) - Number(inReview(a)));
+  const about = chosen && (
+    <>
+      {sorted.map((i) => (
+        <Found key={i.incident_id} incident={i} />
+      ))}
+      {found.length === 0 && chosen.status === 'DONE' && (
+        <div className="found">
+          <LevelMark level="normal" size={30} />
+          <div>
+            <b>No incident was opened for this video</b>
+            <p>{chosen.crowded ? 'It was crowded. A crowd is only shown.' : 'Nothing was found that needs a review.'}</p>
+          </div>
+        </div>
+      )}
+      {chosen.status === 'PROCESSING' && (
+        <div className="checking" role="status">
+          <b>
+            {chosen.progress_percent}% checked{found.length === 0 && '. Nothing found so far'}
+          </b>
+          <Progress percent={chosen.progress_percent} />
+        </div>
+      )}
+      <ErrorNote>{error}</ErrorNote>
+    </>
+  );
+
   return (
     <main>
       <div className="page-title">
@@ -62,56 +90,39 @@ export function VideoPage({ id, seconds, uploads, incidents, ready, hidden, onHi
                 <h2>{chosen.location}</h2>
                 <p className="muted">{chosen.file_name}</p>
               </div>
-              {found.filter(inReview).map((i) => (
-                <Found key={i.incident_id} incident={i} />
-              ))}
-              {found.length === 0 && chosen.status === 'DONE' && (
-                <div className="found">
-                  <LevelMark level="normal" size={30} />
-                  <div>
-                    <b>No incident was opened for this video</b>
-                    <p>{chosen.crowded ? 'It was crowded. A crowd is only shown.' : 'Nothing was found that needs a review.'}</p>
-                  </div>
-                </div>
-              )}
-              {chosen.status === 'PROCESSING' && (
-                <div className="checking" role="status">
-                  <b>
-                    {chosen.progress_percent}% checked{found.length === 0 && '. Nothing found so far'}
-                  </b>
-                  <Progress percent={chosen.progress_percent} />
-                </div>
-              )}
-              <ErrorNote>{error}</ErrorNote>
               {chosen.status === 'FAILED' ? (
-                <div className="screen">
-                  <div className="screen-message">
-                    <Icon name="close" size={34} />
-                    <b>{chosen.failure_reason || 'The check failed'}</b>
-                    <p>Try again, or upload the video in another format.</p>
-                    {chosen.video_available !== false && (
-                      <button type="button" className="button on-dark" onClick={() => retry(chosen)}>
-                        <Icon name="refresh" />
-                        Try again
-                      </button>
-                    )}
+                <div className="stage">
+                  <div className="screen">
+                    <div className="screen-message">
+                      <Icon name="close" size={34} />
+                      <b>{chosen.failure_reason || 'The check failed'}</b>
+                      <p>Try again, or upload the video in another format.</p>
+                      {chosen.video_available !== false && (
+                        <button type="button" className="button on-dark" onClick={() => retry(chosen)}>
+                          <Icon name="refresh" />
+                          Try again
+                        </button>
+                      )}
+                    </div>
                   </div>
+                  <div className="stage-info">{about}</div>
                 </div>
               ) : chosen.video_available === false ? (
-                <div className="screen">
-                  <div className="screen-message">
-                    <Icon name="video" size={34} />
-                    <b>This video is no longer stored</b>
-                    <p>Its incidents and their pictures stay in the incident log.</p>
+                <div className="stage">
+                  <div className="screen">
+                    <div className="screen-message">
+                      <Icon name="video" size={34} />
+                      <b>This video is no longer stored</b>
+                      <p>Its incidents and their pictures stay in the incident log.</p>
+                    </div>
                   </div>
+                  <div className="stage-info">{about}</div>
                 </div>
               ) : (
-                <VideoStage key={chosen.upload_id} upload={chosen} jump={jump} />
+                <VideoStage key={chosen.upload_id} upload={chosen} jump={jump}>
+                  {about}
+                </VideoStage>
               )}
-              {/* What Security already dealt with goes below, so it does not push the video down. */}
-              {found.filter((i) => !inReview(i)).map((i) => (
-                <Found key={i.incident_id} incident={i} />
-              ))}
             </>
           ) : (
             <div className="screen">
@@ -141,8 +152,7 @@ export function VideoPage({ id, seconds, uploads, incidents, ready, hidden, onHi
                   <li key={u.upload_id} className={current ? 'current' : ''}>
                     <a className="cover" href={`#/${videoPath(u.upload_id)}`} aria-label={`Open ${u.location}, ${u.file_name}`} aria-current={current ? 'true' : undefined} />
                     <div>
-                      <b>{u.location}</b>
-                      <p className="muted">{u.file_name}</p>
+                      <b title={u.file_name}>{u.location}</b>
                       <VideoState upload={u} found={incidents.filter((i) => i.upload_id === u.upload_id)} />
                     </div>
                     {!isRunning(u) && (
@@ -223,7 +233,7 @@ function UploadForm({ uploader: up }: { uploader: Uploader }) {
     up.upload();
   };
   return (
-    <form className="upload" onSubmit={submit}>
+    <form className={`upload${up.files.length > 1 ? ' many' : ''}`} onSubmit={submit}>
       <h2>Check a new video</h2>
       {up.files.map((f, k) => (
         <div key={`${f.name} ${k}`} className="picked">
@@ -248,7 +258,6 @@ function UploadForm({ uploader: up }: { uploader: Uploader }) {
             add(e.dataTransfer.files);
           }}
         >
-          <Icon name="upload" size={26} />
           <b>{up.files.length ? 'Add more videos' : 'Choose videos'}</b>
           {!up.files.length && <span>MP4, AVI, MOV or MKV, up to 500 MB and 10 minutes</span>}
           <input

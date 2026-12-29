@@ -1,13 +1,16 @@
 import { useState } from 'react';
+import { DangerWindow } from '../components/DangerWindow';
 import { ErrorNote, OfflineBar, Taskbar, UrgentBar } from '../components/Shell';
 import type { RunningCamera } from '../components/LiveMirror';
 import { useToast } from '../components/Toast';
-import { isFinished, NAME } from '../lib/rules';
-import { go, useRoute, videoPath } from '../lib/route';
+import { useDanger } from '../lib/met';
+import { inReview, isFinished } from '../lib/rules';
+import { go, incidentPath, useRoute, videoPath } from '../lib/route';
 import { useSecurityData } from '../lib/useSecurityData';
 import { useUploader } from '../lib/useUploader';
 import type { User } from '../types';
 import { AlertsPage } from './AlertsPage';
+import { AnalyticsPage } from './AnalyticsPage';
 import { IncidentPage } from './IncidentPage';
 import { LivePage } from './LivePage';
 import { LogPage } from './LogPage';
@@ -23,7 +26,7 @@ export function SecurityPortal({ user, onSignOut, onExpired }: Props) {
   const [page = '', id, extra] = useRoute();
   const [toastArea, toast] = useToast();
   const [hidden, setHidden] = useState<string[]>([]); // videos hidden from the list, only in this browser tab
-  const data = useSecurityData(onExpired, (i) => toast(`New incident: ${NAME[i.event_type]}, ${i.location}`));
+  const data = useSecurityData(onExpired);
   const { incidents, uploads, connected, ready, reload } = data;
   const uploader = useUploader((created, first) => {
     data.setUploads((old) => [created, ...old.filter((u) => u.upload_id !== created.upload_id)]);
@@ -33,19 +36,23 @@ export function SecurityPortal({ user, onSignOut, onExpired }: Props) {
   const [camera, setCamera] = useState<RunningCamera | null>(null);
   const opened = page === 'incidents' ? incidents.find((i) => i.incident_id === id) : undefined;
   const mirrored = Boolean(camera && opened && opened.camera_id === camera.cameraId && !isFinished(opened));
+  const [writing, setWriting] = useState(false); // the alert window is open: nothing covers it
+  const [danger, meet] = useDanger(incidents, page === 'incidents' ? id : undefined);
+  const others = danger ? incidents.filter((i) => inReview(i) && i !== danger) : [];
   const fromLog = Boolean(opened && isFinished(opened));
   const links = [
-    { path: '', label: 'Alerts', current: !['live', 'video', 'log'].includes(page) && !fromLog },
+    { path: '', label: 'Alerts', current: !['live', 'video', 'log', 'analytics'].includes(page) && !fromLog },
     { path: 'live', label: 'Live cameras', current: page === 'live' },
     { path: 'video', label: 'Video analysis', current: page === 'video' },
     { path: 'log', label: 'Incident log', current: page === 'log' || fromLog },
+    { path: 'analytics', label: 'Analytics', current: page === 'analytics' },
   ];
 
   return (
     <div className="app">
       <Taskbar area="Security" userName={user.name} connected={connected} links={links} onRefresh={reload} onSignOut={onSignOut} />
       <OfflineBar connected={connected} what="incidents" />
-      {(page === 'incidents' || page === 'live' || page === 'video' || page === 'log') && (
+      {['incidents', 'live', 'video', 'log', 'analytics'].includes(page) && (
         <UrgentBar incidents={incidents} except={id ? [id] : undefined} another={page === 'incidents'} />
       )}
       {data.error && (
@@ -80,6 +87,8 @@ export function SecurityPortal({ user, onSignOut, onExpired }: Props) {
         />
       ) : page === 'log' ? (
         <LogPage incidents={incidents} ready={ready} />
+      ) : page === 'analytics' ? (
+        <AnalyticsPage incidents={incidents} ready={ready} version={data.version} />
       ) : page === 'incidents' && id ? (
         <IncidentPage
           key={id}
@@ -91,9 +100,22 @@ export function SecurityPortal({ user, onSignOut, onExpired }: Props) {
           live={mirrored ? camera : null}
           reload={reload}
           toast={toast}
+          onWriting={setWriting}
         />
       ) : (
         <AlertsPage incidents={incidents} ready={ready} />
+      )}
+      {danger && !writing && (
+        <DangerWindow
+          key={`${danger.incident_id} ${danger.priority}`}
+          incident={danger}
+          more={others.length}
+          onOpen={() => {
+            // The window named the others too, so they do not cover this review one after another.
+            meet([danger, ...others]);
+            go(incidentPath(danger.incident_id));
+          }}
+        />
       )}
       {toastArea}
     </div>

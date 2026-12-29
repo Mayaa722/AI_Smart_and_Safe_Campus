@@ -1,11 +1,10 @@
 import { FormEvent, useState } from 'react';
 import { apiFetch, post } from '../api';
-import { becameFire, CLINIC_SAYS, inReview, isAlerted, isFinished, isLate, SEVERITY } from '../lib/rules';
+import { becameFire, CLINIC_SAYS, isAlerted, isFinished, SEVERITY } from '../lib/rules';
+import { useDraft } from '../lib/drafts';
 import { go, videoPath } from '../lib/route';
 import { duration } from '../lib/time';
 import type { EventType, IncidentItem, MedicalStatus, Severity } from '../types';
-import { Countdown } from './Countdown';
-import { Deliveries } from './Deliveries';
 import { Icon } from './Icon';
 import { ErrorNote } from './Shell';
 
@@ -13,6 +12,11 @@ const QUESTION: Record<EventType, string> = {
   FIRE: 'Is this a real fire?',
   SMOKE: 'Is this real smoke?',
   VIOLENCE: 'Is this a real fight?',
+};
+const ENDED: Record<EventType, string[]> = {
+  FIRE: ['Fire put out, nobody hurt', 'Put out by the fire brigade', 'People checked by the Clinic'],
+  SMOKE: ['Cause found and fixed', 'Smoke cleared, nobody hurt', 'Nothing found on site'],
+  VIOLENCE: ['People separated by security', 'Calmed down, nobody hurt', 'Police took over'],
 };
 const CLINIC_STEPS: [MedicalStatus, string][] = [
   ['PENDING', 'Request sent'],
@@ -35,11 +39,11 @@ interface Props {
 export function ActionPanel({ incident: i, hasVideo, start, onAlert, onChanged, onProblem }: Props) {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  const [dismissing, setDismissing] = useState(false);
   const [asking, setAsking] = useState(start === 'clinic');
-  const [reason, setReason] = useState('');
+  const [reason, setReason] = useDraft(`${i.incident_id} reason`);
+  const [dismissing, setDismissing] = useState(reason !== '');
   const [place, setPlace] = useState(i.location);
-  const [outcome, setOutcome] = useState('');
+  const [outcome, setOutcome] = useDraft(`${i.incident_id} outcome`);
 
   const base = `/safety/incidents/${i.incident_id}`;
   const run = async (action: () => Promise<unknown>, message: string) => {
@@ -101,14 +105,17 @@ export function ActionPanel({ incident: i, hasVideo, start, onAlert, onChanged, 
                 <button className="button primary" disabled={busy || !reason.trim()}>
                   Dismiss incident
                 </button>
-                <button type="button" className="button" onClick={() => setDismissing(false)}>
+                <button type="button" className="button" onClick={() => {
+                  setDismissing(false);
+                  setReason('');
+                }}>
                   Cancel
                 </button>
               </div>
             </form>
           ) : (
             <div className="actions">
-              <button type="button" className="button primary big" disabled={busy} onClick={() => onAlert('confirm')}>
+              <button type="button" className="button strong big" disabled={busy} onClick={() => onAlert('confirm')}>
                 <Icon name="horn" />
                 Yes, alert the campus
               </button>
@@ -145,32 +152,29 @@ export function ActionPanel({ incident: i, hasVideo, start, onAlert, onChanged, 
         </>
       )}
 
-      {inReview(i) && (
-        <>
-          <div className="severity" role="group" aria-label="Severity">
-            <span>Severity</span>
-            <div>
-              {(Object.keys(SEVERITY) as Severity[]).map((s) => (
-                <button
-                  key={s}
-                  type="button"
-                  aria-pressed={i.severity === s}
-                  disabled={busy}
-                  onClick={() =>
-                    i.severity !== s &&
-                    run(
-                      () => apiFetch(`${base}/severity`, { method: 'PATCH', body: JSON.stringify({ severity: s }) }),
-                      `Severity changed to ${SEVERITY[s].toLowerCase()}`,
-                    )
-                  }
-                >
-                  {SEVERITY[s]}
-                </button>
-              ))}
-            </div>
+      {i.status === 'PENDING_REVIEW' && (
+        <div className="severity" role="group" aria-label="Severity">
+          <span>Severity</span>
+          <div>
+            {(Object.keys(SEVERITY) as Severity[]).map((s) => (
+              <button
+                key={s}
+                type="button"
+                aria-pressed={i.severity === s}
+                disabled={busy}
+                onClick={() =>
+                  i.severity !== s &&
+                  run(
+                    () => apiFetch(`${base}/severity`, { method: 'PATCH', body: JSON.stringify({ severity: s }) }),
+                    `Severity changed to ${SEVERITY[s].toLowerCase()}`,
+                  )
+                }
+              >
+                {SEVERITY[s]}
+              </button>
+            ))}
           </div>
-          {!isLate(i) && <Countdown detectedAt={i.detected_at} />}
-        </>
+        </div>
       )}
 
       {fire && (
@@ -183,7 +187,13 @@ export function ActionPanel({ incident: i, hasVideo, start, onAlert, onChanged, 
 
       {i.status === 'CONFIRMED' && (
         <>
-          <h2 className={fire ? 'second' : ''}>Does anyone need medical help?</h2>
+          {fire ? (
+            <p className="then">
+              <b>Then:</b> does anyone need medical help?
+            </p>
+          ) : (
+            <h2>Does anyone need medical help?</h2>
+          )}
           {asking ? (
             <form className="form" onSubmit={submit(() => place.trim() && run(() => post(`${base}/medical-request`, { location: place.trim() }), 'Request sent to the Clinic.'))}>
               <label className="field">
@@ -201,12 +211,12 @@ export function ActionPanel({ incident: i, hasVideo, start, onAlert, onChanged, 
               </div>
             </form>
           ) : (
-            <div className="actions">
-              <button type="button" className={`button big${fire ? '' : ' primary'}`} disabled={busy} onClick={() => setAsking(true)}>
+            <div className={fire ? 'row' : 'actions'}>
+              <button type="button" className={`button${fire ? '' : ' primary big'}`} disabled={busy} onClick={() => setAsking(true)}>
                 <Icon name="medical" />
-                Yes, request the Clinic
+                {fire ? 'Request the Clinic' : 'Yes, request the Clinic'}
               </button>
-              <button type="button" className="button big" disabled={busy} onClick={() => run(() => post(`${base}/respond`), 'The response has started.')}>
+              <button type="button" className={`button${fire ? '' : ' big'}`} disabled={busy} onClick={() => run(() => post(`${base}/respond`), 'The response has started.')}>
                 No, start the response
               </button>
             </div>
@@ -241,6 +251,7 @@ export function ActionPanel({ incident: i, hasVideo, start, onAlert, onChanged, 
               <span>What happened in the end?</span>
               <textarea rows={3} maxLength={4000} value={outcome} onChange={(e) => setOutcome(e.target.value)} placeholder="For example: small fire put out by staff, nobody hurt" />
             </label>
+            <Suggestions texts={ENDED[i.event_type]} onPick={setOutcome} />
             <div className="row">
               <button className="button primary" disabled={busy || !outcome.trim()}>
                 <Icon name="check" />
@@ -252,7 +263,6 @@ export function ActionPanel({ incident: i, hasVideo, start, onAlert, onChanged, 
       )}
 
       {isAlerted(i) && !fire && <div className="also">{updateButton}</div>}
-      {isAlerted(i) && i.alerts?.[0] && <Deliveries alert={i.alerts[0]} />}
 
       {isFinished(i) && (
         <>

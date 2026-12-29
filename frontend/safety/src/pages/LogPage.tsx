@@ -1,14 +1,15 @@
 import { useState } from 'react';
+import { Choice } from '../components/Choice';
 import { Evidence } from '../components/Evidence';
 import { Icon, LevelMark } from '../components/Icon';
 import { isFinished, levelOf, NAME } from '../lib/rules';
 import { incidentPath } from '../lib/route';
-import { clock, dayName, duration, startOfToday, useNow } from '../lib/time';
+import { clock, dayName, duration, roughly, startOfToday, useNow } from '../lib/time';
 import type { IncidentItem } from '../types';
 
 const TYPES = { ALL: 'All', FIRE: 'Fire', SMOKE: 'Smoke', VIOLENCE: 'Violence' };
 const ENDS = { ALL: 'All', CLOSED: 'Closed', DISMISSED: 'Dismissed', LOGGED: 'Logged only' };
-const TIMES = { TODAY: 'Today', WEEK: '7 days', MONTH: '30 days', ALL: 'All' };
+const TIMES = { TODAY: 'Today', WEEK: 'Last 7 days', MONTH: 'Last 30 days', ALL: 'All time' };
 const DAY = 86400000;
 const PAGE = 50;
 
@@ -31,39 +32,38 @@ export function LogPage({ incidents, ready }: { incidents: IncidentItem[]; ready
     )
     .sort((a, b) => Date.parse(b.detected_at) - Date.parse(a.detected_at));
 
-  const days: { name: string; items: IncidentItem[] }[] = [];
-  for (const i of list.slice(0, shown)) {
-    const name = dayName(i.detected_at, now);
-    if (days[days.length - 1]?.name !== name) days.push({ name, items: [] });
-    days[days.length - 1].items.push(i);
-  }
-
   return (
-    <main>
+    <main className="log">
       <div className="page-title">
         <div>
           <h1>Incident log</h1>
-          <p>Finished incidents. You can open them, but not change them.</p>
+          <p>Finished incidents, read only.</p>
         </div>
       </div>
       <div className="filters">
-        <Filter name="Type" options={TYPES} value={type} onChange={setType} />
-        <Filter name="How it ended" options={ENDS} value={end} onChange={setEnd} />
-        <Filter name="When" options={TIMES} value={when} onChange={setWhen} />
+        <Choice name="Type" options={TYPES} value={type} onChange={setType} />
+        <Choice name="How it ended" options={ENDS} value={end} onChange={setEnd} />
       </div>
-      <p className="count" role="status">
-        {!ready ? 'Loading' : `${list.length} ${list.length === 1 ? 'incident' : 'incidents'}`}
-      </p>
-      {days.map((d) => (
-        <section key={d.name} className="log-day">
-          <h2>{d.name}</h2>
-          <ul>
-            {d.items.map((i) => (
-              <LogRow key={i.incident_id} incident={i} />
+      <div className="count">
+        <p role="status">{!ready ? 'Loading' : `${list.length} ${list.length === 1 ? 'incident' : 'incidents'}`}</p>
+        <label>
+          <span>When</span>
+          <select value={when} onChange={(e) => setWhen(e.target.value as keyof typeof TIMES)}>
+            {(Object.keys(TIMES) as (keyof typeof TIMES)[]).map((t) => (
+              <option key={t} value={t}>
+                {TIMES[t]}
+              </option>
             ))}
-          </ul>
-        </section>
-      ))}
+          </select>
+        </label>
+      </div>
+      {list.length > 0 && (
+        <ul className="log-list">
+          {list.slice(0, shown).map((i) => (
+            <LogRow key={i.incident_id} incident={i} now={now} />
+          ))}
+        </ul>
+      )}
       {list.length > shown && (
         <button type="button" className="button more" onClick={() => setShown((n) => n + PAGE)}>
           Show more
@@ -89,54 +89,29 @@ export function LogPage({ incidents, ready }: { incidents: IncidentItem[]; ready
   );
 }
 
-function Filter<T extends string>({ name, options, value, onChange }: { name: string; options: Record<T, string>; value: T; onChange: (v: T) => void }) {
-  return (
-    <div className="filter" role="group" aria-label={name}>
-      <span>{name}</span>
-      <div>
-        {(Object.keys(options) as T[]).map((o) => (
-          <button key={o} type="button" aria-pressed={value === o} onClick={() => onChange(o)}>
-            {options[o]}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function LogRow({ incident: i }: { incident: IncidentItem }) {
-  const dismissed = i.status === 'DISMISSED';
-  const reached = i.status === 'LOGGED' ? 1 : dismissed ? 3 : 4;
-  // A dismissed incident ends before the mark where the campus is told.
-  const steps = dismissed ? ['Detected', 'Reviewed', 'Dismissed'] : ['Detected', 'Reviewed', 'Campus alerted', 'Closed'];
-  const passed = (to: string | null) => (to ? duration(Date.parse(to) - Date.parse(i.detected_at)) : '');
+function LogRow({ incident: i, now }: { incident: IncidentItem; now: number }) {
+  const passed = (to: string | null) => (to ? Date.parse(to) - Date.parse(i.detected_at) : 0);
   const [end, note] =
     i.status === 'LOGGED'
       ? ['Logged only', 'No review needed']
       : i.status === 'DISMISSED'
-        ? ['Dismissed', `Reviewed in ${passed(i.reviewed_at)}`]
-        : ['Closed', `After ${passed(i.closed_at)}`];
+        ? ['Dismissed', `Reviewed in ${duration(passed(i.reviewed_at))}`]
+        : ['Closed', `After ${roughly(passed(i.closed_at))}`];
   return (
     <li>
       <a className="cover" href={`#/${incidentPath(i.incident_id)}`} aria-label={`Open ${NAME[i.event_type]}, ${i.location}, ${end}`} />
       <Evidence incident={i} />
-      <div>
+      <div className="what-where">
         <h3>
           <LevelMark level={levelOf(i)} />
           {NAME[i.event_type]}
         </h3>
         <p>{i.location}</p>
-        <p className="muted">{clock(i.detected_at)}</p>
+        <p className="muted">
+          {dayName(i.detected_at, now)}, {clock(i.detected_at)}
+        </p>
       </div>
-      <ol className={`trip reached-${reached}${dismissed ? ' dismissed' : ''}`}>
-        {steps.map((label, k) => (
-          <li key={label} className={k < reached ? 'on' : ''}>
-            <i />
-            {k < reached && <span>{label}</span>}
-          </li>
-        ))}
-      </ol>
-      <div>
+      <div className="ended">
         <b>{end}</b>
         <p className="muted">{note}</p>
       </div>

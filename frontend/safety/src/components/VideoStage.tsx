@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { apiFetch } from '../api';
 import { duration as clock } from '../lib/time';
 import type { VideoUploadItem } from '../types';
@@ -45,6 +45,8 @@ interface Props {
   jump: { seconds: number } | null;
   /** Start again at the end */
   loop?: boolean;
+  /** Shown above what the models see at this moment */
+  children?: ReactNode;
 }
 
 const KINDS: { kind: Kind; name: string; icon: IconName }[] = [
@@ -95,7 +97,7 @@ const at = (seconds: number) => clock(seconds * 1000);
 const score = (value: number) => `${Math.round(value * 100)}%`;
 
 /** Plays an uploaded video with the boxes and alarms of all models on it. */
-export function VideoStage({ upload, jump, loop = false }: Props) {
+export function VideoStage({ upload, jump, loop = false, children }: Props) {
   const [url, setUrl] = useState('');
   const [problem, setProblem] = useState('');
   const [data, setData] = useState<Boxes | null>(null);
@@ -337,153 +339,158 @@ export function VideoStage({ upload, jump, loop = false }: Props) {
 
   return (
     <div className="stage">
-      <div className="screen" ref={stageRef}>
-        {url && (
-          <video
-            ref={videoRef}
-            src={url}
-            muted
-            loop={loop && !running}
-            playsInline
-            disablePictureInPicture
-            onClick={togglePlay}
-            onLoadedMetadata={(e) => setDuration(Number.isFinite(e.currentTarget.duration) ? e.currentTarget.duration : 0)}
-            onDurationChange={(e) => Number.isFinite(e.currentTarget.duration) && setDuration(e.currentTarget.duration)}
-            onPlay={() => setPlaying(true)}
-            onPause={() => setPlaying(false)}
-            onError={() => {
-              if (running) setNeedsCopy(true);
-              setProblem(
-                running
-                  ? 'This browser cannot play this format. A copy it can play will appear when the check ends.'
-                  : 'The video stopped loading, or this browser cannot play it.',
-              );
-            }}
-          />
-        )}
-        <canvas ref={canvasRef} />
-        {problem && (
-          <div className="screen-message">
-            <Icon name="video" size={34} />
-            <p>{problem}</p>
-            {!running && (
-              <button type="button" className="button on-dark" onClick={() => setAttempt((n) => n + 1)}>
-                Try again
-              </button>
-            )}
-          </div>
-        )}
-        {url && !problem && (
-          <button type="button" className="full-screen" onClick={toggleFullScreen} aria-label="Full screen">
-            <Icon name="expand" />
-          </button>
-        )}
-      </div>
-
-      {!problem && (
-        <div className="player">
-          <button type="button" className="play" onClick={togglePlay} disabled={!ready} aria-label={showPause ? 'Pause' : 'Play'}>
-            <Icon name={showPause ? 'pause' : 'play'} size={24} />
-          </button>
-          <input
-            type="range"
-            min={0}
-            max={length || 1}
-            step={0.1}
-            value={Math.min(time, length || 1)}
-            disabled={!ready}
-            aria-label="Position in the video"
-            aria-valuetext={at(time)}
-            onChange={(e) => goTo(Number(e.target.value), false)}
-          />
-          <time>
-            {at(time)} / {at(length)}
-          </time>
-        </div>
-      )}
-
-      <div className="seen-now" role="status">
-        {alarms.map(({ kind, text }) => (
-          <span key={kind} className={kind.toLowerCase()}>
-            <Icon name={KINDS.find((k) => k.kind === kind)!.icon} size={18} />
-            {text}
-          </span>
-        ))}
-        {alarms.length === 0 && (
-          <span>
-            {checked ? (
-              <>
-                <Icon name="check" size={18} />
-                Nothing detected at this moment
-              </>
-            ) : data && !data.available && !running ? (
-              'This video was checked before boxes were saved. Upload it again to see them.'
-            ) : running && lastChecked === 0 ? (
-              'The models are starting'
-            ) : (
-              'Not checked at this moment'
-            )}
-          </span>
-        )}
-        {running && lastChecked > 0 && (
-          <small>
-            Playing with the models: {at(lastChecked)} of {at(length)} checked
-          </small>
-        )}
-        {fireOff && <small>Violence and crowd are off on the picture: there is a fire.</small>}
-      </div>
-
-      {spans && data?.available && length > 0 && (
-        <>
-          <dl className="readings">
-            {readings.map(({ kind, value, note, on }) => (
-              <div key={kind} className={`${kind.toLowerCase()}${on ? ' on' : ''}`}>
-                <dt>{KINDS.find((k) => k.kind === kind)!.name}</dt>
-                <dd>{checked ? value : '–'}</dd>
-                <small>{note}</small>
-              </div>
-            ))}
-          </dl>
-          <div className="timeline">
-            <div className="playhead">
-              <b style={{ left: percent(time) }} />
+      <div className="stage-view">
+        <div className="screen" ref={stageRef}>
+          {url && (
+            <video
+              ref={videoRef}
+              src={url}
+              muted
+              loop={loop && !running}
+              playsInline
+              disablePictureInPicture
+              onClick={togglePlay}
+              onLoadedMetadata={(e) => setDuration(Number.isFinite(e.currentTarget.duration) ? e.currentTarget.duration : 0)}
+              onDurationChange={(e) => Number.isFinite(e.currentTarget.duration) && setDuration(e.currentTarget.duration)}
+              onPlay={() => setPlaying(true)}
+              onPause={() => setPlaying(false)}
+              onError={() => {
+                if (running) setNeedsCopy(true);
+                setProblem(
+                  running
+                    ? 'This browser cannot play this format. A copy it can play will appear when the check ends.'
+                    : 'The video stopped loading, or this browser cannot play it.',
+                );
+              }}
+            />
+          )}
+          <canvas ref={canvasRef} />
+          {problem && (
+            <div className="screen-message">
+              <Icon name="video" size={34} />
+              <p>{problem}</p>
+              {!running && (
+                <button type="button" className="button on-dark" onClick={() => setAttempt((n) => n + 1)}>
+                  Try again
+                </button>
+              )}
             </div>
-            {KINDS.map(({ kind, name, icon }) => (
-              <div key={kind} className={`line ${kind.toLowerCase()}`}>
-                <span>
-                  <Icon name={icon} size={18} />
-                  {name}
-                </span>
-                <div>
-                  <i style={{ width: running ? percent(lastChecked) : '100%' }} />
-                  {spans[kind].map((s) => (
-                    <button
-                      key={`${s.start} ${s.possible}`}
-                      type="button"
-                      className={s.possible ? 'possible' : ''}
-                      aria-label={`Go to ${s.possible ? 'possible ' : ''}${name.toLowerCase()} at ${at(s.start)}`}
-                      onClick={() => goTo(s.start)}
-                      style={{ left: percent(s.start), width: percent(Math.min(s.end, length) - s.start) }}
-                    />
-                  ))}
-                </div>
-                {spans[kind].length ? (
-                  <button type="button" className="first" onClick={() => goTo(spans[kind][0].start)} aria-label={`Go to the first ${name.toLowerCase()}`}>
-                    {at(spans[kind][0].start)}
-                  </button>
-                ) : (
-                  <em>None</em>
-                )}
-              </div>
-            ))}
+          )}
+          {url && !problem && (
+            <button type="button" className="full-screen" onClick={toggleFullScreen} aria-label="Full screen">
+              <Icon name="expand" />
+            </button>
+          )}
+        </div>
+
+        {!problem && (
+          <div className="player">
+            <button type="button" className="play" onClick={togglePlay} disabled={!ready} aria-label={showPause ? 'Pause' : 'Play'}>
+              <Icon name={showPause ? 'pause' : 'play'} size={24} />
+            </button>
+            <input
+              type="range"
+              min={0}
+              max={length || 1}
+              step={0.1}
+              value={Math.min(time, length || 1)}
+              disabled={!ready}
+              aria-label="Position in the video"
+              aria-valuetext={at(time)}
+              onChange={(e) => goTo(Number(e.target.value), false)}
+            />
+            <time>
+              {at(time)} / {at(length)}
+            </time>
           </div>
-          <p className="muted">
-            Press a colored part to go to that moment.
-            {upload.max_people_count != null && ` Most people at once: ${upload.max_people_count}.`}
-            {upload.crowded && ' A crowd is only shown, it never opens an incident.'}
-          </p>
-        </>
-      )}
+        )}
+
+      </div>
+      <div className="stage-info">
+        {children}
+        <div className="seen-now" role="status">
+          {alarms.map(({ kind, text }) => (
+            <span key={kind} className={kind.toLowerCase()}>
+              <Icon name={KINDS.find((k) => k.kind === kind)!.icon} size={18} />
+              {text}
+            </span>
+          ))}
+          {alarms.length === 0 && (
+            <span>
+              {checked ? (
+                <>
+                  <Icon name="check" size={18} />
+                  Nothing detected at this moment
+                </>
+              ) : data && !data.available && !running ? (
+                'This video was checked before boxes were saved. Upload it again to see them.'
+              ) : running && lastChecked === 0 ? (
+                'The models are starting'
+              ) : (
+                'Not checked at this moment'
+              )}
+            </span>
+          )}
+          {running && lastChecked > 0 && (
+            <small>
+              Playing with the models: {at(lastChecked)} of {at(length)} checked
+            </small>
+          )}
+          {fireOff && <small>Violence and crowd are off on the picture: there is a fire.</small>}
+        </div>
+
+        {spans && data?.available && length > 0 && (
+          <>
+            <dl className="readings">
+              {readings.map(({ kind, value, note, on }) => (
+                <div key={kind} className={`${kind.toLowerCase()}${on ? ' on' : ''}`}>
+                  <dt>{KINDS.find((k) => k.kind === kind)!.name}</dt>
+                  <dd>{checked ? value : '–'}</dd>
+                  <small>{note}</small>
+                </div>
+              ))}
+            </dl>
+            <div className="timeline">
+              <div className="playhead">
+                <b style={{ left: percent(time) }} />
+              </div>
+              {KINDS.map(({ kind, name, icon }) => (
+                <div key={kind} className={`line ${kind.toLowerCase()}`}>
+                  <span>
+                    <Icon name={icon} size={18} />
+                    {name}
+                  </span>
+                  <div>
+                    <i style={{ width: running ? percent(lastChecked) : '100%' }} />
+                    {spans[kind].map((s) => (
+                      <button
+                        key={`${s.start} ${s.possible}`}
+                        type="button"
+                        className={s.possible ? 'possible' : ''}
+                        aria-label={`Go to ${s.possible ? 'possible ' : ''}${name.toLowerCase()} at ${at(s.start)}`}
+                        onClick={() => goTo(s.start)}
+                        style={{ left: percent(s.start), width: percent(Math.min(s.end, length) - s.start) }}
+                      />
+                    ))}
+                  </div>
+                  {spans[kind].length ? (
+                    <button type="button" className="first" onClick={() => goTo(spans[kind][0].start)} aria-label={`Go to the first ${name.toLowerCase()}`}>
+                      {at(spans[kind][0].start)}
+                    </button>
+                  ) : (
+                    <em>None</em>
+                  )}
+                </div>
+              ))}
+            </div>
+            <p className="muted">
+              Press a colored part to go to that moment.
+              {upload.max_people_count != null && ` Most people at once: ${upload.max_people_count}.`}
+              {upload.crowded && ' A crowd is only shown, it never opens an incident.'}
+            </p>
+          </>
+        )}
+      </div>
     </div>
   );
 }

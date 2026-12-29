@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ApiError, apiFetch, clearSession, getSavedUser, getToken, logoutSafety, onSessionEnded } from './api';
 import { forgetPictures } from './components/Evidence';
+import { forgetDrafts } from './lib/drafts';
+import { forgetMet } from './lib/met';
 import './lib/theme';
 import { ClinicPortal } from './pages/ClinicPortal';
 import { SafetySignIn } from './pages/SafetySignIn';
@@ -15,6 +17,8 @@ export function App() {
   const leave = useCallback((sessionEnded: boolean) => {
     clearSession();
     forgetPictures();
+    forgetMet();
+    forgetDrafts();
     setEnded(sessionEnded);
     setUser(null);
   }, []);

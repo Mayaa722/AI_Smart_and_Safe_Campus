@@ -27,7 +27,7 @@ export function Found({ incident: i }: { incident: IncidentItem }) {
           {waiting ? `${late ? 'Urgent. ' : ''}The campus does not know yet. It waits for your review.` : STATUS[i.status]}
         </p>
       </div>
-      <button type="button" className={`button${late ? ' strong' : waiting ? ' primary' : ''}`} onClick={() => go(incidentPath(i.incident_id))}>
+      <button type="button" className="button" onClick={() => go(incidentPath(i.incident_id))}>
         {waiting ? 'Review now' : 'Open incident'}
       </button>
     </div>

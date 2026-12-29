@@ -19,6 +19,16 @@ export function duration(ms: number): string {
   return `${Math.floor(s / 3600)} h ${Math.floor((s % 3600) / 60)} min`;
 }
 
+/** 47 min, or 1 h 11 min, or 2 days */
+export function roughly(ms: number): string {
+  const m = Math.floor(ms / 60000);
+  if (m < 1) return 'less than a minute';
+  if (m < 60) return `${m} min`;
+  if (m < 1440) return `${Math.floor(m / 60)} h ${m % 60} min`;
+  const days = Math.floor(m / 1440);
+  return days === 1 ? '1 day' : `${days} days`;
+}
+
 export function ago(iso: string, now: number): string {
   const m = Math.floor(since(iso, now) / 60000);
   if (m < 1) return 'less than a minute ago';
@@ -33,16 +43,16 @@ export const clock = (iso: string) =>
 
 const midnight = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
 
-/** Today, Yesterday, or the date */
+/** Today, Yesterday, or a date like Sun 27 Dec */
 export function dayName(iso: string, now: number): string {
   const date = new Date(iso);
   const days = Math.round((midnight(new Date(now)) - midnight(date)) / 86400000);
   if (days <= 0) return 'Today';
   if (days === 1) return 'Yesterday';
   return date.toLocaleDateString('en-GB', {
-    weekday: 'long',
+    weekday: 'short',
     day: 'numeric',
-    month: 'long',
+    month: 'short',
     year: date.getFullYear() === new Date(now).getFullYear() ? undefined : 'numeric',
   });
 }

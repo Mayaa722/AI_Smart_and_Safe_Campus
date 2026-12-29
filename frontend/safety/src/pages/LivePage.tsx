@@ -31,7 +31,7 @@ export function LivePage({ cameras, incidents, away, mirrored, running, onRunnin
       {open.map((i) => (
         <Found key={i.incident_id} incident={i} />
       ))}
-      <div className="below two">
+      <div className="note two">
         <section>
           <h2>Good to know</h2>
           <p className="muted">
