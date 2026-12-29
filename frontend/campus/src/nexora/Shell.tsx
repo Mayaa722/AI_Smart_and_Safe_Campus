@@ -71,7 +71,7 @@ export interface Notice {
 export function Shell({ user, onSignedOut, nav, active, module = 'education', linkOf, menuExtra, bottom, phoneMenu, children }: Props) {
   const { theme, t } = usePrefs();
   const [alerts, setAlerts] = useState<CampusAlert[] | null>(null);
-  const [connected, setConnected] = useState(false);
+  const [, setConnected] = useState(false);
 
   useEffect(() => {
     document.title = module === 'wellbeing' ? 'Nexora Well-being' : 'Nexora Education';
@@ -110,7 +110,7 @@ export function Shell({ user, onSignedOut, nav, active, module = 'education', li
         <a className="sr" href="#nx-main" onClick={(e) => { e.preventDefault(); document.getElementById('nx-main')?.focus(); }}>
           {t('Skip to the page')}
         </a>
-        <Safety alerts={activeAlerts} known={alerts !== null && connected} onAcknowledged={(id) =>
+        <Safety alerts={activeAlerts} onAcknowledged={(id) =>
           setAlerts((list) => list && list.map((a) => (a.alert_id === id ? { ...a, acknowledged: true } : a)))} />
         <div className="nx-shell">
           <SideMenu nav={nav} active={active} module={module} bottom={bottom} />
@@ -356,8 +356,8 @@ const understood = (): string[] => {
   }
 };
 
-/** Only real status. Nothing when the alerts cannot be known; red while Security has a confirmed alert. */
-function Safety({ alerts, known, onAcknowledged }: { alerts: CampusAlert[]; known: boolean; onAcknowledged: (id: string) => void }) {
+/** Nothing while all is clear; a red bar and a pop-up box while Security has a confirmed alert. */
+function Safety({ alerts, onAcknowledged }: { alerts: CampusAlert[]; onAcknowledged: (id: string) => void }) {
   const { t } = usePrefs();
   const [seen, setSeen] = useState<string[]>(understood);
   const [shown, setShown] = useState<string>(''); // "See the details" opens a box again
@@ -393,13 +393,7 @@ function Safety({ alerts, known, onAcknowledged }: { alerts: CampusAlert[]; know
       </>
     );
   }
-  if (!known) return null;
-  return (
-    <div className="nx-safe" role="status">
-      <i aria-hidden="true" />
-      {t('Campus safety: all clear')}
-    </div>
-  );
+  return null; // nothing is shown while there is no alert
 }
 
 function EmergencyBox({ alert, onClose }: { alert: CampusAlert; onClose: () => void }) {

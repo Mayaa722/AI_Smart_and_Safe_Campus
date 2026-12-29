@@ -169,7 +169,7 @@ export function LectureUpload() {
 // ---------- new draft ----------
 
 export function NewDraft() {
-  const { t } = usePrefs();
+  const { t, tf } = usePrefs();
   const { query } = useRoute();
   const courses = useCourses();
   const [courseId, setCourseId] = useState(query.get('course') ?? '');
@@ -181,13 +181,27 @@ export function NewDraft() {
   const detail = useLoad<LectureDetail>(lecture ? `/education/professor/lectures/${lecture}` : null);
   const [type, setType] = useState<'SUMMARY' | 'EXPLANATION'>(query.get('type') === 'EXPLANATION' ? 'EXPLANATION' : 'SUMMARY');
   const [topic, setTopic] = useState(query.get('topic') ?? '');
+  const [allTopics, setAllTopics] = useState(false); // one explanation draft for every topic
   const [note, setNote] = useState(query.get('note') ?? '');
   const [job, setJob] = useState<Job | null>(null);
   const { busy, error, run } = useAction();
   const ready = detail.data?.materials.some((m) => m.status === 'READY');
 
+  const concepts = detail.data?.concepts ?? [];
+  const each = type === 'EXPLANATION' && allTopics && concepts.length > 0;
+
   const write = () =>
     run('write', async () => {
+      if (each) {
+        // The server writes the drafts one after another; they show under "Being written"
+        for (const c of concepts)
+          await apiFetch<Job>(`/education/professor/lectures/${lecture}/content`, {
+            method: 'POST',
+            body: JSON.stringify({ content_type: 'EXPLANATION', topic: c.name, note: note.trim() || null }),
+          });
+        go('review');
+        return;
+      }
       const started = await apiFetch<Job>(`/education/professor/lectures/${lecture}/content`, {
         method: 'POST',
         body: JSON.stringify({ content_type: type, topic: type === 'EXPLANATION' ? topic.trim() : null, note: note.trim() || null }),
@@ -251,8 +265,11 @@ export function NewDraft() {
               <h2>{t('Which topic?')}</h2>
               {detail.data && detail.data.concepts.length > 0 && (
                 <div className="nx-seg" role="group" aria-label={t('Main concepts in this lecture')}>
+                  <button type="button" aria-pressed={allTopics} onClick={() => { setAllTopics(true); setTopic(''); }}>
+                    {t('All topics')}
+                  </button>
                   {detail.data.concepts.map((c) => (
-                    <button key={c.concept_id} type="button" aria-pressed={topic === c.name} onClick={() => setTopic(c.name)}>
+                    <button key={c.concept_id} type="button" aria-pressed={!allTopics && topic === c.name} onClick={() => { setAllTopics(false); setTopic(c.name); }}>
                       <bdi>{c.name}</bdi>
                     </button>
                   ))}
@@ -260,8 +277,9 @@ export function NewDraft() {
               )}
               <div className="nx-field">
                 <label htmlFor="nx-dt">{t('Or type another topic')}</label>
-                <input id="nx-dt" className="nx-input" dir="auto" maxLength={200} value={topic} onChange={(e) => setTopic(e.target.value)} />
+                <input id="nx-dt" className="nx-input" dir="auto" maxLength={200} value={topic} onChange={(e) => { setAllTopics(false); setTopic(e.target.value); }} />
               </div>
+              {each && <p className="nx-help">{tf('allTopicsNote', { n: String(concepts.length) })}</p>}
             </section>
           )}
           {(note || query.get('note') !== null) && (
@@ -273,7 +291,7 @@ export function NewDraft() {
           )}
           <ErrorLine text={error} />
           <div className="nx-actions">
-            <button type="button" className="nx-btn main" disabled={!ready || busy !== '' || (type === 'EXPLANATION' && !topic.trim())} onClick={write}>{t('Write the draft')}</button>
+            <button type="button" className="nx-btn main" disabled={!ready || busy !== '' || (type === 'EXPLANATION' && !each && !topic.trim())} onClick={write}>{t(each ? 'Write the drafts' : 'Write the draft')}</button>
             <span className="nx-muted nx-small">{t('This can take several minutes. You can leave this page, and we’ll tell you when the draft is ready.')}</span>
           </div>
         </>
