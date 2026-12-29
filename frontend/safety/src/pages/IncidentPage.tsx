@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ApiError, apiFetch } from '../api';
 import { ActionPanel } from '../components/ActionPanel';
 import { AlertDialog } from '../components/AlertDialog';
+import { LensPicture } from '../components/Brand';
 import { Deliveries } from '../components/Deliveries';
 import { Evidence } from '../components/Evidence';
 import { Icon, LevelMark } from '../components/Icon';
@@ -10,7 +11,6 @@ import { ErrorNote } from '../components/Shell';
 import { StepBar } from '../components/StepBar';
 import { VideoStage } from '../components/VideoStage';
 import { ACTION, becameFire, inReview, isAlerted, isFinished, isLate, isUrgent, levelOf, NAME, REVIEW_SECONDS, SEVERITY, whyUrgent } from '../lib/rules';
-import { go } from '../lib/route';
 import { ago, clock, duration, since, useNow } from '../lib/time';
 import type { CameraItem, IncidentItem, VideoUploadItem } from '../types';
 
@@ -23,13 +23,15 @@ interface Props {
   cameras: CameraItem[];
   /** The camera of this incident, when it is running */
   live: RunningCamera | null;
+  starting: boolean;
+  onStartCamera: (cameraId: string) => void;
   reload: () => Promise<void>;
   toast: (text: string) => void;
   /** The alert window is open or closed */
   onWriting: (open: boolean) => void;
 }
 
-export function IncidentPage({ id, start, version, uploads, cameras, live, reload, toast, onWriting }: Props) {
+export function IncidentPage({ id, start, version, uploads, cameras, live, starting, onStartCamera, reload, toast, onWriting }: Props) {
   const [incident, setIncident] = useState<IncidentItem | null>(null);
   const [error, setError] = useState('');
   const [missing, setMissing] = useState(false);
@@ -98,7 +100,9 @@ export function IncidentPage({ id, start, version, uploads, cameras, live, reloa
   const i = incident;
   const upload = uploads.find((u) => u.upload_id === i.upload_id);
   const hasVideo = Boolean(upload && upload.video_available !== false);
-  const moving = Boolean(live || hasVideo);
+  // An open incident of a camera shows that camera, never a picture instead of it without being asked.
+  const cameraOff = Boolean(i.camera_id && !live && !isFinished(i));
+  const moving = Boolean(live || hasVideo || cameraOff);
   const urgent = isUrgent(i);
   const finished = isFinished(i);
   const camera = cameras.find((c) => c.camera_id === i.camera_id);
@@ -144,7 +148,7 @@ export function IncidentPage({ id, start, version, uploads, cameras, live, reloa
             <div className="filter picture-choice" role="group" aria-label="Picture">
               <div>
                 <button type="button" aria-pressed={!saved} onClick={() => setSaved(false)}>
-                  {live ? 'Live camera' : 'Video'}
+                  {live || cameraOff ? 'Live camera' : 'Video'}
                 </button>
                 <button type="button" aria-pressed={saved} onClick={() => setSaved(true)}>
                   Saved picture
@@ -156,15 +160,25 @@ export function IncidentPage({ id, start, version, uploads, cameras, live, reloa
             <LiveMirror camera={live} />
           ) : hasVideo && upload && !saved ? (
             <VideoStage key={upload.upload_id} upload={upload} jump={jump} loop />
-          ) : (
-            <div className="evidence-picture">
-              <Evidence incident={i} />
-              {i.camera_id && !live && !finished && (
-                <button type="button" className="button on-picture" onClick={() => go('live')}>
+          ) : cameraOff && !saved ? (
+            <div className="screen">
+              <div className="screen-message opaque">
+                <LensPicture size={90} />
+                <h2>{starting ? 'Starting the camera' : 'The live camera is off'}</h2>
+                <button
+                  type="button"
+                  className="button on-dark big"
+                  disabled={starting}
+                  onClick={() => i.camera_id && onStartCamera(i.camera_id)}
+                >
                   <Icon name="camera" />
                   Start the live camera
                 </button>
-              )}
+              </div>
+            </div>
+          ) : (
+            <div className="evidence-picture">
+              <Evidence incident={i} />
               {hasVideo && (
                 <button type="button" className="button on-picture" onClick={() => setSaved(false)}>
                   <Icon name="play" />

@@ -13,18 +13,22 @@ interface Props {
   /** The page that is open shows the live picture itself, so there is no small one */
   mirrored: boolean;
   running: RunningCamera | null;
+  wanted: { cameraId: string } | null;
+  onProblem: (text: string) => void;
   onRunning: (camera: RunningCamera | null) => void;
   onExpired: () => void;
 }
 
 /** Stays loaded while Security uses other pages, so the camera does not stop during a review. */
-export function LivePage({ cameras, incidents, away, mirrored, running, onRunning, onExpired }: Props) {
+export function LivePage({ cameras, incidents, away, mirrored, running, wanted, onProblem, onRunning, onExpired }: Props) {
   const open = running ? incidents.filter((i) => i.camera_id === running.cameraId && !isFinished(i)) : [];
   return (
     <div className={`live-page${away ? (running ? ` in-corner${mirrored ? ' mirrored' : ''}` : ' closed') : ''}`} role={away ? undefined : 'main'}>
       <LiveCameraPanel
         cameras={cameras}
         away={away}
+        wanted={wanted}
+        onProblem={onProblem}
         onExpired={onExpired}
         onRunning={onRunning}
       />

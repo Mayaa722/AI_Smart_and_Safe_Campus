@@ -52,13 +52,21 @@ interface Props {
   /** Another page is open: only the small picture is shown */
   away: boolean;
   onExpired: () => void;
+  /** Another page asks to start this camera. A new object asks again. */
+  wanted: { cameraId: string } | null;
+  /** The camera could not start, or it stopped by itself */
+  onProblem: (text: string) => void;
   /** The camera that is running, or null */
   onRunning: (camera: RunningCamera | null) => void;
 }
 
+const KEY = 'safety_camera'; // the running camera: a page refresh starts it again
+const RETRIES = 3; // after a refresh the backend may need a moment to free the camera
+
 /** Sends the picture of this computer's camera to the models and draws what they see. Stops at sign-out. */
-export function LiveCameraPanel({ cameras, away, onExpired, onRunning }: Props) {
-  const [chosen, setChosen] = useState('');
+export function LiveCameraPanel({ cameras, away, wanted, onExpired, onProblem, onRunning }: Props) {
+  const [before] = useState(() => sessionStorage.getItem(KEY)); // it ran before a page refresh
+  const [chosen, setChosen] = useState(before ?? '');
   const [phase, setPhase] = useState<'off' | 'starting' | 'on'>('off');
   const [error, setError] = useState('');
   const [violence, setViolence] = useState<LiveViolence | null>(null);
@@ -74,6 +82,7 @@ export function LiveCameraPanel({ cameras, away, onExpired, onRunning }: Props) 
 
   const stop = useCallback(() => {
     attempt.current++;
+    sessionStorage.removeItem(KEY);
     if (timerRef.current) window.clearInterval(timerRef.current);
     timerRef.current = null;
     if (wsRef.current) {
@@ -135,10 +144,19 @@ export function LiveCameraPanel({ cameras, away, onExpired, onRunning }: Props) 
     setSeen((s) => ({ fire: next(s.fire, best(true)), smoke: next(s.smoke, best(false)) }));
   };
 
-  const start = async () => {
+  const problem = useRef(onProblem);
+  problem.current = onProblem;
+  const fail = (text: string) => {
+    setError(text);
+    problem.current(text);
+  };
+
+  const start = async (cameraId: string, retries = 0) => {
     if (!cameraId) return;
     stop();
     const mine = attempt.current;
+    let worked = false;
+    setChosen(cameraId);
     setError('');
     setPhase('starting');
     try {
@@ -164,6 +182,8 @@ export function LiveCameraPanel({ cameras, away, onExpired, onRunning }: Props) 
       ws.onmessage = (ev) => {
         const msg = JSON.parse(ev.data);
         if (msg.type === 'READY') {
+          worked = true;
+          sessionStorage.setItem(KEY, cameraId);
           setPhase('on');
           const fps = msg.max_fps || 8;
           const capture = document.createElement('canvas');
@@ -202,14 +222,29 @@ export function LiveCameraPanel({ cameras, away, onExpired, onRunning }: Props) 
 
       ws.onclose = (ev) => {
         stop();
-        setError((old) => ev.reason || old || 'The connection of the camera ended. Start it again.');
+        if (!worked && retries > 0) {
+          setPhase('starting');
+          const next = attempt.current;
+          window.setTimeout(() => next === attempt.current && start(cameraId, retries - 1), 1000);
+          return;
+        }
+        fail(ev.reason || 'The connection of the camera ended. Start it again.');
       };
     } catch (err) {
       if (mine !== attempt.current) return;
       stop();
-      setError(cameraProblem(err));
+      fail(cameraProblem(err));
     }
   };
+
+  const startRef = useRef(start);
+  startRef.current = start;
+  useEffect(() => {
+    if (before) startRef.current(before, RETRIES);
+  }, [before]);
+  useEffect(() => {
+    if (wanted) startRef.current(wanted.cameraId);
+  }, [wanted]);
 
   const on = phase === 'on';
   const simple = (s: Seen | null, name: string): [State, string] =>
@@ -279,7 +314,7 @@ export function LiveCameraPanel({ cameras, away, onExpired, onRunning }: Props) 
               <LensPicture size={110} />
               <h2>{phase === 'starting' ? 'Starting the camera' : 'The camera is off'}</h2>
               {phase === 'off' && (
-                <button type="button" className="button on-dark big" onClick={start} disabled={!cameraId}>
+                <button type="button" className="button on-dark big" onClick={() => start(cameraId)} disabled={!cameraId}>
                   <Icon name="camera" />
                   Start camera
                 </button>

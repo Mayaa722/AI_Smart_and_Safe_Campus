@@ -420,6 +420,8 @@ article:has(.cover:hover) h3 { text-decoration: underline; text-underline-offset
 .warning-window .what { display: grid; grid-template-columns: 290px 1fr; gap: 26px; align-items: center; padding: 26px 26px 22px; }
 .warning-window .what.no-image { grid-template-columns: 1fr; }
 .warning-window .picture { height: 190px; border-radius: 7px; }
+.warning-window .screen { height: 190px; aspect-ratio: auto; border-radius: 7px; }
+.warning-window .live-badge { left: 8px; top: 8px; padding: 3px 9px; font-size: 14px; }
 .warning-window .place { font-size: 25px; font-weight: 700; line-height: 1.2; margin-bottom: 8px; }
 #warning-text { color: var(--muted); }
 #warning-text .more { font-weight: 600; margin-top: 10px; color: var(--text); }

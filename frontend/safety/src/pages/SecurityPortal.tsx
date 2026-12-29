@@ -34,10 +34,12 @@ export function SecurityPortal({ user, onSignOut, onExpired }: Props) {
   }, toast);
 
   const [camera, setCamera] = useState<RunningCamera | null>(null);
+  const [wanted, setWanted] = useState<{ cameraId: string } | null>(null); // a camera the Incident page asked to start
   const opened = page === 'incidents' ? incidents.find((i) => i.incident_id === id) : undefined;
   const mirrored = Boolean(camera && opened && opened.camera_id === camera.cameraId && !isFinished(opened));
   const [writing, setWriting] = useState(false); // the alert window is open: nothing covers it
   const [danger, meet] = useDanger(incidents, page === 'incidents' ? id : undefined);
+  const dangerVideo = uploads.find((u) => u.upload_id === danger?.upload_id);
   const others = danger ? incidents.filter((i) => inReview(i) && i !== danger) : [];
   const fromLog = Boolean(opened && isFinished(opened));
   const links = [
@@ -66,9 +68,15 @@ export function SecurityPortal({ user, onSignOut, onExpired }: Props) {
         away={page !== 'live'}
         mirrored={mirrored}
         running={camera}
+        wanted={wanted}
+        onProblem={(text) => {
+          setWanted(null);
+          if (page !== 'live') toast(text);
+        }}
         onRunning={(next) => {
           if (camera && !next) toast('The live camera stopped.');
           setCamera(next);
+          if (next) setWanted(null);
         }}
         onExpired={onExpired}
       />
@@ -98,6 +106,8 @@ export function SecurityPortal({ user, onSignOut, onExpired }: Props) {
           uploads={uploads}
           cameras={data.cameras}
           live={mirrored ? camera : null}
+          starting={wanted !== null}
+          onStartCamera={(cameraId) => setWanted({ cameraId })}
           reload={reload}
           toast={toast}
           onWriting={setWriting}
@@ -109,6 +119,8 @@ export function SecurityPortal({ user, onSignOut, onExpired }: Props) {
         <DangerWindow
           key={`${danger.incident_id} ${danger.priority}`}
           incident={danger}
+          live={camera && camera.cameraId === danger.camera_id ? camera : null}
+          hasVideo={Boolean(dangerVideo && dangerVideo.video_available !== false)}
           more={others.length}
           onOpen={() => {
             // The window named the others too, so they do not cover this review one after another.

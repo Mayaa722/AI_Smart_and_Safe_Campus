@@ -2,7 +2,8 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import { becameFire, dangerName, isLate, NAME, REVIEW_SECONDS } from '../lib/rules';
 import { duration, since, useNow } from '../lib/time';
 import type { IncidentItem } from '../types';
-import { Evidence } from './Evidence';
+import { Footage } from './Footage';
+import type { RunningCamera } from './LiveMirror';
 
 interface WindowProps {
   /** Its color: fire, smoke, violence, or clinic. Urgent is always red, like fire. */
@@ -63,7 +64,20 @@ export function WarningWindow({ tone, title, clock, picture, place, children, bu
 }
 
 /** Opens for every new danger, again when nobody reviewed it in time, and when smoke became fire. */
-export function DangerWindow({ incident: i, more, onOpen }: { incident: IncidentItem; more: number; onOpen: () => void }) {
+export function DangerWindow({
+  incident: i,
+  live,
+  hasVideo,
+  more,
+  onOpen,
+}: {
+  incident: IncidentItem;
+  /** The camera of this incident, when it is running */
+  live: RunningCamera | null;
+  hasVideo: boolean;
+  more: number;
+  onOpen: () => void;
+}) {
   const now = useNow();
   const fire = becameFire(i);
   const late = isLate(i);
@@ -83,13 +97,13 @@ export function DangerWindow({ incident: i, more, onOpen }: { incident: Incident
       tone={fire || late ? 'fire' : i.event_type.toLowerCase()}
       title={fire ? 'Smoke became fire' : late ? `Urgent ${NAME[i.event_type].toLowerCase()}` : `${dangerName(i)} detected`}
       clock={fire ? undefined : duration(late ? passed : Math.max(0, REVIEW_SECONDS * 1000 - passed))}
-      picture={<Evidence incident={i} />}
+      picture={<Footage incident={i} live={live} hasVideo={hasVideo} />}
       place={i.location}
       button={fire ? 'Update the alert' : 'Review now'}
       onOpen={onOpen}
     >
       <p>{text}</p>
-      {fire && <p className="picture-note">The picture is the smoke you confirmed.</p>}
+      {fire && !live && !hasVideo && <p className="picture-note">The picture is the smoke you confirmed.</p>}
       {more > 0 && <p className="more">{more} more waiting for review</p>}
     </WarningWindow>
   );
