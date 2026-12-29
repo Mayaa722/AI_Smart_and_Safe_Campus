@@ -10,6 +10,7 @@
   can open it, and the tutor and the quizzes below work on it without anything being published.
 - Answer keys: read only to grade, and to review or discuss the student's own SUBMITTED practice attempt.
 """
+import re
 import uuid
 from collections import Counter
 from decimal import Decimal
@@ -21,7 +22,7 @@ from app.config import settings
 from app.core.service import now
 from app.database import SessionLocal
 from app.education import ai, jobs, notifications, revision
-from app.education.lectures import Refused, doc_id, lecture_view, newest_ready
+from app.education.lectures import Refused, doc_id, lecture_view, my_lecture, newest_ready
 from app.education.models import (AnswerKey, AnswerOption, AssessmentResult, AttemptStatus, ContentStatus,
                                   ContentType, Course, Enrollment, EnrollmentStatus,
                                   GeneratedEducationalContent as Content, Lecture, LectureConcept, LectureMaterial,
@@ -158,7 +159,7 @@ def session_view(s: TutorSession) -> dict:
 
 def message_view(m: TutorMessage) -> dict:
     return {"message_id": str(m.message_id), "sender": m.sender, "text": ai.readable(m.text),
-            "slides": ai.slides_of(m.citations), "sent_at": m.sent_at}
+            "slides": ai.slides_of(m.citations), "quote": m.quote, "sent_at": m.sent_at}
 
 
 def messages(db: Session, session_id: uuid.UUID) -> list[TutorMessage]:
@@ -167,10 +168,11 @@ def messages(db: Session, session_id: uuid.UUID) -> list[TutorMessage]:
 
 
 def ask(db: Session, student_id: uuid.UUID, session_id: uuid.UUID, text: str, attempt_id: uuid.UUID | None,
-        question_id: uuid.UUID | None) -> dict:
+        question_id: uuid.UUID | None, quote: dict | None = None) -> dict:
     session = my_session(db, student_id, session_id)
     lecture, content = open_lecture(db, student_id, session.lecture_id)  # still enrolled and still published
     material_id = study_material(db, lecture, content)
+    checked = checked_quote(db, session, content, quote)  # only text this student may read
     if question_id is not None:  # "ask about this question": only after the student submitted the quiz
         attempt = my_attempt(db, student_id, attempt_id)
         quiz = my_quiz(db, student_id, attempt.quiz_id)
@@ -179,12 +181,86 @@ def ask(db: Session, student_id: uuid.UUID, session_id: uuid.UUID, text: str, at
             raise Refused("You can ask about a question only after submitting its quiz")
         material_id = quiz.material_id
     return jobs.start(student_id, "TUTOR",
-                      lambda progress: _ask(session_id, material_id, text, attempt_id, question_id, progress),
+                      lambda progress: _ask(session_id, material_id, text, attempt_id, question_id, progress,
+                                            checked),
                       about=session.lecture_id,
                       steps=(ai.FIND, ai.WRITE, ai.CHECK) if settings.tutor_ai_checks else (ai.FIND, ai.WRITE))
 
 
-def _ask(session_id, material_id, text, attempt_id, question_id, progress) -> dict:
+# ---------- read mode: a question about a selected part ----------
+
+QUOTE_LIMIT = 2000
+WORD = re.compile(r"\w+", re.UNICODE)
+KIND = {"SUMMARY": "summary", "EXPLANATION": "explanation", "ANSWER": "tutor answer", "OWN_SUMMARY": "summary"}
+
+
+def _words(text: str) -> list[str]:
+    return [w.lower() for w in WORD.findall(text or "")]
+
+
+def _found_in(selected: str, source: str) -> bool:
+    """The selection comes from the page, so it is only a pointer. It must be words of the server's own text, in
+    order. Formulas and chips render differently from their source, so words the source does not have are skipped,
+    but most of the selection must match."""
+    picked, known = _words(selected), _words(source)
+    vocabulary = set(known)
+    kept = [w for w in picked if w in vocabulary]
+    if not kept or len(kept) < 0.6 * len(picked):
+        return False
+    position = 0
+    for word in kept:  # in the same order as in the source
+        try:
+            position = known.index(word, position) + 1
+        except ValueError:
+            return False
+    return True
+
+
+def checked_quote(db: Session, session: TutorSession, readable: list[Content], quote: dict | None) -> dict | None:
+    """The selected part, checked against text this person may read: a summary or explanation in `readable` (a
+    student's published content of this lecture, or all of the professor's), or an answer in the same chat. The slides
+    come from the server's citations, never from the page."""
+    if not quote:
+        return None
+    text = " ".join((quote.get("text") or "").split())[:QUOTE_LIMIT]
+    if quote.get("content_id"):
+        content = next((c for c in readable if c.content_id == quote["content_id"]), None)
+        if content is None:
+            raise Refused("You can't ask about that text", 404)
+        source, slides = ai.readable(content.body.get("text")), ai.slides_of(content.citations)
+        kind = "OWN_SUMMARY" if session.student_id and db.get(Lecture, content.lecture_id).owner_id else \
+            content.content_type
+        about = {"content_id": str(content.content_id), "title": content.body.get("title")}
+    elif quote.get("message_id"):
+        message = db.get(TutorMessage, quote["message_id"])
+        if message is None or message.session_id != session.session_id or message.sender != Sender.TUTOR.value:
+            raise Refused("You can't ask about that answer", 404)
+        source, slides, kind = ai.readable(message.text), ai.slides_of(message.citations), "ANSWER"
+        about = {"message_id": str(message.message_id), "title": None}
+    else:
+        raise Refused("Say which text the selected part comes from")
+    if not _found_in(text, source):
+        raise Refused("The selected part is not in that text. Select it again.")
+    return {"kind": kind, **about, "text": text, "slides": slides}
+
+
+def _selected(quote: dict) -> str:
+    """The selected part as the AI reads it: a turn before the question, so the search still uses the question
+    (rewritten with this context) and the lecture file stays the only source for the answer."""
+    title = f' "{quote["title"]}"' if quote.get("title") else ""
+    slides = f" It cites slides {', '.join(map(str, quote['slides']))}." if quote["slides"] else ""
+    return (f"I selected this part of the {KIND.get(quote['kind'], 'text')}{title}.{slides}\n"
+            f"\"\"\"\n{quote['text']}\n\"\"\"\nMy next question is about it.")
+
+
+def _turns(m: TutorMessage, mode: str) -> list[dict]:
+    if m.sender == Sender.TUTOR.value:
+        return [{"role": "tutor", "content": m.text, "mode": mode}]
+    asked = [{"role": "student", "content": m.text, "mode": mode}]
+    return ([{"role": "student", "content": _selected(m.quote), "mode": mode}] if m.quote else []) + asked
+
+
+def _ask(session_id, material_id, text, attempt_id, question_id, progress, quote: dict | None = None) -> dict:
     asked_at = now()
     with SessionLocal() as db:
         session = db.get(TutorSession, session_id)
@@ -192,7 +268,10 @@ def _ask(session_id, material_id, text, attempt_id, question_id, progress) -> di
         lecture = ai.open_lecture(doc_id(material), material.file_name)
         mode = session.mode.lower()
         chat = _question_context(db, attempt_id, question_id) if question_id else ExplanationSession()
-        chat.history = [{"role": m.sender.lower(), "content": m.text, "mode": mode} for m in messages(db, session_id)]
+        # the AI knows two roles: the person asking (student or professor) and the tutor
+        chat.history = [t for m in messages(db, session_id) for t in _turns(m, mode)]
+        if quote:
+            chat.history.append({"role": "student", "content": _selected(quote), "mode": mode})
         lecture.on_step = progress
         turn = answer(lecture, chat, text, mode, verify=settings.tutor_ai_checks)
         output = turn["output"]
@@ -203,8 +282,9 @@ def _ask(session_id, material_id, text, attempt_id, question_id, progress) -> di
             reply += "\n\n" + output["follow_up"]
         # both are saved together, so a failed answer leaves no half conversation
         message = TutorMessage(message_id=uuid.uuid4(), session_id=session_id, sender=Sender.TUTOR.value, text=reply,
-                               citations=ai.cited(reply, output["citations"]), sent_at=now())
-        db.add_all([TutorMessage(session_id=session_id, sender=Sender.STUDENT.value, text=text, citations=[],
+                               citations=ai.cited(reply, output["citations"]), quote=quote, sent_at=now())
+        asker = Sender.STUDENT if session.student_id else Sender.PROFESSOR
+        db.add_all([TutorMessage(session_id=session_id, sender=asker.value, text=text, citations=[], quote=quote,
                                  sent_at=asked_at), message])
         db.commit()
         return {"message": {**message_view(message), "sent_at": message.sent_at.isoformat()},
@@ -221,6 +301,46 @@ def _question_context(db: Session, attempt_id, question_id) -> ExplanationSessio
         {"stem": question.prompt, "options": [o.text for o in question.options],
          "answer_index": ids.index(key.correct_option_id), "explanation": key.explanation,
          "citations": question.citations}, ids.index(chosen))
+
+
+# ---------- the professor's tutor: their own courses, drafts and hidden lectures included ----------
+
+def professor_session_start(db: Session, professor_id: uuid.UUID, lecture_id: uuid.UUID) -> TutorSession:
+    my_lecture(db, professor_id, lecture_id)
+    session = TutorSession(session_id=uuid.uuid4(), professor_id=professor_id, lecture_id=lecture_id,
+                           mode=TutorMode.DIRECT.value, started_at=now())  # no study modes for professors
+    db.add(session)
+    db.commit()
+    return session
+
+
+def professor_sessions(db: Session, professor_id: uuid.UUID, lecture_id: uuid.UUID) -> list[TutorSession]:
+    my_lecture(db, professor_id, lecture_id)
+    return list(db.scalars(select(TutorSession).where(
+        TutorSession.professor_id == professor_id, TutorSession.lecture_id == lecture_id)
+        .order_by(TutorSession.started_at.desc())))
+
+
+def professor_session(db: Session, professor_id: uuid.UUID, session_id: uuid.UUID) -> TutorSession:
+    session = db.get(TutorSession, session_id)
+    if session is None or session.professor_id != professor_id:
+        raise Refused("Unknown chat", 404)
+    my_lecture(db, professor_id, session.lecture_id)  # still teaching that course
+    return session
+
+
+def professor_ask(db: Session, professor_id: uuid.UUID, session_id: uuid.UUID, text: str,
+                  quote: dict | None = None) -> dict:
+    session = professor_session(db, professor_id, session_id)
+    material = newest_ready(db, session.lecture_id)
+    if material is None:
+        raise Refused("This lecture has no file ready yet. Upload it or wait until it is processed.")
+    content = list(db.scalars(select(Content).where(Content.lecture_id == session.lecture_id)))
+    checked = checked_quote(db, session, content, quote)
+    return jobs.start(professor_id, "TUTOR",
+                      lambda progress: _ask(session_id, material.material_id, text, None, None, progress, checked),
+                      about=session.lecture_id,
+                      steps=(ai.FIND, ai.WRITE, ai.CHECK) if settings.tutor_ai_checks else (ai.FIND, ai.WRITE))
 
 
 # ---------- practice quizzes ----------

@@ -1,45 +1,86 @@
-/** The student's Education website: every page is an address after the #. */
+/** The student's Education website: every page is an address after the #. One side menu (NAVIGATION-UPDATE):
+ * Home, Courses (with the open course's sections), Calendar, Tutor (with My material) and My progress. */
+import { useEffect, useState } from 'react';
 import type { User } from '../../types';
 import { usePrefs } from '../prefs';
-import { href, useRoute, withQuery } from '../router';
-import { type Notice, Shell } from '../Shell';
-import { Icon } from '../ui';
-import { StudentAssignment, StudentCourse, StudentCourses } from './Courses';
+import { href, useRoute } from '../router';
+import { type InCourse, InCourseContext, type NavItem, type Notice, Shell } from '../Shell';
+import { SideIcon } from '../ui';
+import { StudentAssignment, StudentCourse, StudentCourses, StudentLecture } from './Courses';
 import { StudentHome } from './Home';
 import { MyMaterial, MyProgress, StudentCalendar } from './Mine';
-import { StudentDataProvider } from './shared';
+import { StudentDataProvider, useStudent } from './shared';
 import { PracticeSetup, QuizResult, QuizTake, Reading, Tutor } from './Study';
 
 const linkOf = (n: Notice) => {
   const l = n.link ?? {};
   if (n.kind === 'ANNOUNCEMENT' && l.course_id) return href('course', l.course_id, 'announcements');
-  if (n.kind === 'PUBLISHED' && l.lecture_id) return withQuery(href('reading', l.lecture_id), { content: l.content_id });
+  if (n.kind === 'PUBLISHED' && l.lecture_id) return href('lecture', l.lecture_id);
   if (n.kind === 'QUIZ_READY' && l.quiz_id) return href('quiz', l.quiz_id);
   if (n.kind === 'FILE_FAILED') return href('material');
   return href('home');
 };
 
-export function StudentApp({ user, onSignedOut }: { user: User; onSignedOut: () => void }) {
-  const { t } = usePrefs();
-  const { parts, query } = useRoute();
-  const [page = 'home', id = ''] = parts;
+/** The pages that belong to one course: they show its sections in the menu. */
+const IN_COURSE = ['course', 'lecture', 'assignment', 'reading'];
 
-  const nav = [
-    { id: 'home', label: t('Home'), to: href('home'), icon: Icon.home },
-    { id: 'courses', label: t('Courses'), to: href('courses'), icon: Icon.book },
-    { id: 'tutor', label: t('Tutor'), to: href('tutor'), icon: Icon.chat },
-    { id: 'progress', label: t('My progress'), to: href('progress'), icon: Icon.chart },
+export function StudentApp({ user, onSignedOut }: { user: User; onSignedOut: () => void }) {
+  return (
+    <StudentDataProvider>
+      <Pages user={user} onSignedOut={onSignedOut} />
+    </StudentDataProvider>
+  );
+}
+
+function Pages({ user, onSignedOut }: { user: User; onSignedOut: () => void }) {
+  const { t } = usePrefs();
+  const { courses } = useStudent();
+  const { parts, query } = useRoute();
+  const [page = 'home', id = '', section = ''] = parts;
+  const [inCourse, setInCourse] = useState<InCourse | null>(null);
+
+  useEffect(() => {
+    if (page === 'course') setInCourse({ courseId: id, section: section || 'lectures' });
+    else if (!IN_COURSE.includes(page)) setInCourse(null);
+  }, [page, id, section]);
+
+  const course = inCourse && courses?.find((c) => c.course_id === inCourse.courseId);
+  const sections = ['announcements', 'lectures', 'assignments', 'grades'];
+  const names: Record<string, string> = { announcements: t('Announcements'), lectures: t('Lectures'), assignments: t('Assignments'), grades: t('Grades') };
+
+  const nav: NavItem[] = [
+    { id: 'home', label: t('Home'), to: href('home'), icon: SideIcon.home },
+    {
+      id: 'courses',
+      label: t('Courses'),
+      to: href('courses'),
+      icon: SideIcon.courses,
+      sub: course
+        ? { title: course.title, active: inCourse!.section, items: sections.map((s) => ({ id: s, label: names[s], to: href('course', course.course_id, s) })) }
+        : undefined,
+    },
+    { id: 'calendar', label: t('Calendar'), to: href('calendar'), icon: SideIcon.calendar },
+    {
+      id: 'tutor',
+      label: t('Tutor'),
+      to: href('tutor'),
+      icon: SideIcon.tutor,
+      sub: { menuOnly: page !== 'material', active: page === 'material' ? 'material' : undefined, items: [{ id: 'material', label: t('My material'), to: href('material') }] },
+    },
+    { id: 'progress', label: t('My progress'), to: href('progress'), icon: SideIcon.progress },
   ];
   const active =
-    page === 'course' || page === 'assignment' || page === 'reading' || page === 'courses'
+    page === 'courses' || IN_COURSE.includes(page)
       ? 'courses'
-      : page === 'tutor'
+      : page === 'tutor' || page === 'material'
         ? 'tutor'
         : page === 'progress' || page === 'practice' || page === 'quiz' || page === 'result'
           ? 'progress'
-          : page === 'home'
-            ? 'home'
-            : '';
+          : page === 'calendar'
+            ? 'calendar'
+            : page === 'home'
+              ? 'home'
+              : '';
 
   let body;
   switch (page) {
@@ -47,7 +88,10 @@ export function StudentApp({ user, onSignedOut }: { user: User; onSignedOut: () 
       body = <StudentCourses />;
       break;
     case 'course':
-      body = <StudentCourse key={id} courseId={id} />;
+      body = <StudentCourse key={id} courseId={id} section={section || 'lectures'} />;
+      break;
+    case 'lecture':
+      body = <StudentLecture key={id} lectureId={id} />;
       break;
     case 'assignment':
       body = <StudentAssignment key={id} itemId={id} />;
@@ -81,10 +125,10 @@ export function StudentApp({ user, onSignedOut }: { user: User; onSignedOut: () 
   }
 
   return (
-    <StudentDataProvider>
-      <Shell user={user} onSignedOut={onSignedOut} nav={nav} active={active} linkOf={linkOf}>
+    <InCourseContext.Provider value={setInCourse}>
+      <Shell user={user} onSignedOut={onSignedOut} nav={nav} active={active} linkOf={linkOf} phoneMenu={page === 'home' || page === ''}>
         {body}
       </Shell>
-    </StudentDataProvider>
+    </InCourseContext.Provider>
   );
 }

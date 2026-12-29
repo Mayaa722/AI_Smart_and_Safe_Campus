@@ -1,13 +1,13 @@
-/** Courses, one course with its tabs, and one assignment (student side). */
+/** Courses, one course with its sections (in the side menu), one lecture, and one assignment (student side). */
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import { apiFetch } from '../../api';
 import { openFile } from '../../student/study';
-import { CoursePicture } from '../CoursePicture';
 import { type Announcement, type Comment, kb, type Question, type StudentItem, type Submission, useAction, useLoad } from '../data';
 import { usePrefs } from '../prefs';
-import { href, useRoute, withQuery } from '../router';
-import { Empty, ErrorLine, Failed, Icon, Loading, Tabs, useSpan, useTimeLeft } from '../ui';
-import { Back, CourseCard, useStudent } from './shared';
+import { href, useRoute } from '../router';
+import { useInCourse } from '../Shell';
+import { Empty, ErrorLine, Failed, GradTwo, Icon, Line, Loading, PageTitle, useSpan, useTimeLeft } from '../ui';
+import { CourseCard, useStudent } from './shared';
 
 // ---------- all courses ----------
 
@@ -28,15 +28,7 @@ export function StudentCourses() {
           <CourseCard key={c.course_id} course={c} />
         ))}
       </div>
-      <section className="nx-card nx-split">
-        <div>
-          <h2>{t('Study from your own files')}</h2>
-          <p className="nx-muted">{t('Add a lecture, an article or your notes. Then summarise it, ask about it, or practise.')}</p>
-        </div>
-        <a className="nx-btn" href={href('material')}>
-          {t('My material')}
-        </a>
-      </section>
+      <GradTwo title="Live class quizzes" text="Real-time in-lecture polls and participation quizzes arrive in GRAD II." />
     </div>
   );
 }
@@ -57,28 +49,25 @@ interface LectureDetail {
   content: { content_id: string; content_type: 'SUMMARY' | 'EXPLANATION'; title: string | null; approved_by: string | null }[];
 }
 
-type CourseTab = 'lectures' | 'assignments' | 'grades' | 'announcements';
-
-export function StudentCourse({ courseId }: { courseId: string }) {
-  const { t, tf } = usePrefs();
-  const { parts, query } = useRoute();
-  const tab = (['lectures', 'assignments', 'grades', 'announcements'].includes(parts[2]) ? parts[2] : 'lectures') as CourseTab;
+export function StudentCourse({ courseId, section }: { courseId: string; section: string }) {
+  const { t, count } = usePrefs();
+  const { query } = useRoute();
   const pinned = query.get('item');
-  const { courses, lecturesOf } = useStudent();
+  const { courses, lecturesOf, progress } = useStudent();
   const course = courses?.find((c) => c.course_id === courseId);
   const data = useLoad<CourseData>(`/education/student/courses/${courseId}`);
   const lectures = lecturesOf(courseId);
   const [details, setDetails] = useState<Record<string, LectureDetail>>({});
 
   useEffect(() => {
-    if (!lectures) return;
+    if (!lectures || section !== 'lectures') return;
     lectures.forEach((l) =>
       apiFetch<LectureDetail>(`/education/student/lectures/${l.lecture_id}`).then(
         (d) => setDetails((all) => ({ ...all, [l.lecture_id]: d })),
         () => {},
       ),
     );
-  }, [lectures]);
+  }, [lectures, section]);
 
   if (courses && !course) return <div className="nx-main"><Failed text={t('This course is not open to you.')} /></div>;
   if (!course || (!data.data && !data.error)) return <div className="nx-main"><Loading /></div>;
@@ -88,84 +77,100 @@ export function StudentCourse({ courseId }: { courseId: string }) {
     .filter((i) => i.kind === 'ASSIGNMENT' && !i.submission && !i.published_at && (!i.due_at || new Date(i.due_at) > new Date()))
     .sort((a, b) => (a.item_id === pinned ? -1 : b.item_id === pinned ? 1 : (a.due_at ?? '9').localeCompare(b.due_at ?? '9')));
   const professors = data.data?.professors ?? course.professors;
+  const names: Record<string, string> = { announcements: t('Announcements'), lectures: t('Lectures'), assignments: t('Assignments'), grades: t('Grades') };
+  const practisedIds = new Set((progress?.lectures ?? []).filter((l) => l.quizzes > 0).map((l) => l.lecture_id));
+  const what = (d: LectureDetail | undefined) => {
+    if (!d) return '';
+    const explanations = d.content.filter((c) => c.content_type === 'EXPLANATION').length;
+    const summary = d.content.some((c) => c.content_type === 'SUMMARY');
+    return [summary ? t('Summary') : '', explanations ? count(explanations, 'explanation') : ''].filter(Boolean).join(', ');
+  };
 
   return (
     <div className="nx-main">
-      <Back to={href('courses')} label={t('All courses')} />
-      <div className="nx-split" style={{ alignItems: 'center', justifyContent: 'flex-start', gap: 24 }}>
-        <div style={{ width: 160 }}>
-          <CoursePicture course={course} height={90} />
-        </div>
-        <div>
-          <h1 dir="auto">{course.title}</h1>
-          {professors.length > 0 && (
-            <p className="nx-muted">
-              {t('Taught by')} <bdi>{professors.join(', ')}</bdi>
-            </p>
-          )}
-        </div>
-      </div>
-      <Tabs<CourseTab>
-        label={course.title}
-        value={tab}
-        onChange={(id) => (window.location.hash = href('course', courseId, id))}
-        tabs={[
-          { id: 'lectures', label: t('Lectures') },
-          { id: 'assignments', label: t('Assignments') },
-          { id: 'grades', label: t('Grades') },
-          { id: 'announcements', label: t('Announcements') },
-        ]}
-      />
+      <PageTitle title={names[section] ?? names.lectures} under={[course.title, ...professors].join(', ')} />
       <ErrorLine text={data.error} />
-      <div role="tabpanel" className="nx-stack" style={{ gap: 24 }}>
-        {(tab === 'lectures' || tab === 'assignments') && todo.map((i) => <ToDo key={i.item_id} item={i} pinned={i.item_id === pinned} />)}
+      {section === 'lectures' &&
+        (lectures === null ? (
+          <Loading />
+        ) : lectures.length === 0 ? (
+          <Empty title={t('Nothing published yet')} text={t('Lectures appear here after your professor publishes them.')} />
+        ) : (
+          <ul className="nx-lines" aria-label={t('Lectures')}>
+            {lectures.map((l) => (
+              <li key={l.lecture_id}>
+                <Line to={href('lecture', l.lecture_id)} title={`${l.sequence}. ${l.title}`} sub={what(details[l.lecture_id])}
+                  status={practisedIds.has(l.lecture_id) ? t('Practised') : ''} />
+              </li>
+            ))}
+          </ul>
+        ))}
+      {section === 'assignments' && (
+        <div className="nx-stack" style={{ gap: 24 }}>
+          {todo.map((i) => <ToDo key={i.item_id} item={i} pinned={i.item_id === pinned} />)}
+          <Earlier items={items.filter((i) => !todo.includes(i))} />
+          {items.length === 0 && <Empty title={t('No assignments yet')} />}
+        </div>
+      )}
+      {section === 'grades' && <Grades items={items} />}
+      {section === 'announcements' && <Announcements list={data.data?.announcements ?? []} />}
+    </div>
+  );
+}
 
-        {tab === 'lectures' &&
-          (lectures === null ? (
-            <Loading />
-          ) : lectures.length === 0 ? (
-            <Empty title={t('Nothing published yet')} text={t('Lectures appear here after your professor publishes them.')} />
-          ) : (
-            <ol className="nx-list" style={{ listStyle: 'none' }}>
-              {lectures.map((l) => {
-                const d = details[l.lecture_id];
-                return (
-                  <li key={l.lecture_id} style={{ display: 'grid', gridTemplateColumns: '40px minmax(0,1fr)', gap: 12 }}>
-                    <span className="nx-muted" style={{ fontFamily: 'Cairo', fontWeight: 700, fontSize: 20 }}>{l.sequence}</span>
-                    <div className="nx-stack" style={{ gap: 6 }}>
-                      <h2 dir="auto" style={{ fontSize: 19 }}>{l.title}</h2>
-                      {d && d.content.length > 0 && (
-                        <>
-                          <div className="nx-actions" style={{ gap: '0 18px' }}>
-                            {d.content.map((c) => (
-                              <a key={c.content_id} className="nx-link" href={withQuery(href('reading', l.lecture_id), { content: c.content_id })}>
-                                <span dir="auto">{c.content_type === 'SUMMARY' ? t('Summary') : `${t('Explanation')}: ${c.title ?? ''}`}</span>
-                              </a>
-                            ))}
-                          </div>
-                          {d.content[0].approved_by && <p className="nx-ai-line">{tf('writtenBy', { name: d.content[0].approved_by })}</p>}
-                        </>
-                      )}
-                      <div className="nx-actions" style={{ gap: 8 }}>
-                        {d?.files.map((f) => (
-                          <button key={f.file_id} type="button" className="nx-btn quiet" onClick={() => openFile(`/education/student/files/${f.file_id}`, f.file_name).catch(() => {})}>
-                            {t('Open file')}
-                          </button>
-                        ))}
-                        <a className="nx-btn quiet" href={href('tutor', l.lecture_id)}>{t('Ask the tutor')}</a>
-                        <a className="nx-btn quiet" href={href('practice', l.lecture_id)}>{t('Practice')}</a>
-                      </div>
-                    </div>
-                  </li>
-                );
-              })}
-            </ol>
-          ))}
+// ---------- one lecture ----------
 
-        {tab === 'assignments' && <Earlier items={items.filter((i) => !todo.includes(i))} />}
-        {tab === 'grades' && <Grades items={items} />}
-        {tab === 'announcements' && <Announcements list={data.data?.announcements ?? []} />}
+export function StudentLecture({ lectureId }: { lectureId: string }) {
+  const { t, tf } = usePrefs();
+  const { courses } = useStudent();
+  const page = useLoad<LectureDetail & { course_id: string | null }>(`/education/student/lectures/${lectureId}`);
+  useInCourse(page.data?.course_id, 'lectures');
+  if (page.error) return <div className="nx-main"><Failed text={page.error} onRetry={page.reload} /></div>;
+  if (!page.data) return <div className="nx-main"><Loading /></div>;
+  const l = page.data;
+  const course = courses?.find((c) => c.course_id === l.course_id);
+  const summary = l.content.find((c) => c.content_type === 'SUMMARY');
+  const explanations = l.content.filter((c) => c.content_type === 'EXPLANATION');
+  const reading = (id: string) => `${href('reading', lectureId)}?content=${encodeURIComponent(id)}`;
+  const file = l.files[0];
+  return (
+    <div className="nx-main">
+      <PageTitle over={tf('lectureNo', { n: l.sequence })} title={l.title} />
+      <div className="nx-tiles">
+        {summary && (
+          <a className="nx-tile main" href={reading(summary.content_id)}>
+            <b>{t('Read the summary')}</b>
+            <span>{t('About 1 minute')}</span>
+          </a>
+        )}
+        <a className={`nx-tile${summary ? '' : ' main'}`} href={href('tutor', lectureId)}>
+          <b>{t('Ask the tutor')}</b>
+          <span>{t('About this lecture')}</span>
+        </a>
+        <a className="nx-tile" href={href('practice', lectureId)}>
+          <b>{t('Practice quiz')}</b>
+          <span>{t('3 to 15 questions')}</span>
+        </a>
       </div>
+      <section className="nx-stack" style={{ gap: 14 }}>
+        <h2>{t('Also in this lecture')}</h2>
+        <ul className="nx-lines">
+          {explanations.map((e) => (
+            <li key={e.content_id}>
+              <Line to={reading(e.content_id)} title={e.title || t('Explanation')} sub={t('Explanation. About 1 minute to read.')} />
+            </li>
+          ))}
+          {file && (
+            <li>
+              <Line onClick={() => openFile(`/education/student/files/${file.file_id}`, file.file_name).catch(() => {})} title={t('Lecture file')}
+                sub={course?.professors.length ? tf('slidesFrom', { name: course.professors[0] }) : file.file_name} />
+            </li>
+          )}
+        </ul>
+      </section>
+      <p className="nx-muted nx-small">
+        {summary?.approved_by ? tf('reviewedBy', { name: summary.approved_by }) : !summary ? t('No summary is published for this lecture yet.') : ''}
+      </p>
     </div>
   );
 }
@@ -312,6 +317,7 @@ export function StudentAssignment({ itemId }: { itemId: string }) {
   const page = useLoad<ItemPage>(`/education/student/items/${itemId}`);
   const left = useTimeLeft(page.data?.due_at);
   const span = useSpan();
+  useInCourse(page.data?.course.course_id, 'assignments');
 
   if (page.error) return <div className="nx-main"><Failed text={page.error} onRetry={page.reload} /></div>;
   if (!page.data) return <div className="nx-main"><Loading /></div>;
@@ -327,8 +333,7 @@ export function StudentAssignment({ itemId }: { itemId: string }) {
 
   return (
     <div className="nx-main narrow">
-      <Back to={href('course', item.course.course_id, 'assignments')} label={`${item.course.title}, ${t('assignments')}`} />
-      <h1 dir="auto">{item.title}</h1>
+      <PageTitle title={item.title} under={item.course.title} />
       <section className="nx-card nx-stack">
         <div className="nx-actions" style={{ gap: '6px 28px' }}>
           {item.due_at && (

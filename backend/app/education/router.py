@@ -151,6 +151,16 @@ def upload_material(lecture_id: uuid.UUID, file: UploadFile = File(), auth: Auth
     return {"material": lectures.material_view(material), "job": job}
 
 
+@professor_router.get("/materials/{material_id}/file", response_class=Response)
+def professor_file(material_id: uuid.UUID, auth: AuthContext = Depends(professor_only), db: Session = Depends(get_db)):
+    """The professor's own uploaded file, as it was uploaded (the lecture page's "Open the file")."""
+    material = lectures.my_material(db, auth.user.user_id, material_id)
+    path = lectures.file_path(material)
+    if not path.is_file():
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "This file is no longer stored")
+    return send_file(path.read_bytes(), material.media_type, material.file_name)
+
+
 @professor_router.post("/materials/{material_id}/process", status_code=ACCEPTED)
 def process_material(material_id: uuid.UUID, auth: AuthContext = Depends(professor_only),
                      db: Session = Depends(get_db)):
@@ -187,11 +197,26 @@ class SessionIn(BaseModel):
     mode: TutorMode = TutorMode.DIRECT
 
 
+class QuoteIn(BaseModel):
+    """Read mode: the selected part and the text it comes from, a summary or explanation, or a tutor answer in the
+    same chat. The server checks both, and takes the slides from its own citations."""
+    text: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=4000)]
+    content_id: uuid.UUID | None = None
+    message_id: uuid.UUID | None = None
+
+    @model_validator(mode="after")
+    def one_source(self):
+        if (self.content_id is None) == (self.message_id is None):
+            raise ValueError("Give content_id or message_id")
+        return self
+
+
 class MessageIn(BaseModel):
     text: Question
     # "Ask about this question" after a quiz: both ids
     attempt_id: uuid.UUID | None = None
     question_id: uuid.UUID | None = None
+    quote: QuoteIn | None = None
 
     @model_validator(mode="after")
     def both_or_none(self):
@@ -327,7 +352,8 @@ def tutor_history(session_id: uuid.UUID, auth: AuthContext = Depends(student_onl
 @student_router.post("/tutor/{session_id}/messages", status_code=ACCEPTED)
 def ask_tutor(session_id: uuid.UUID, body: MessageIn, auth: AuthContext = Depends(student_only),
               db: Session = Depends(get_db)):
-    return student.ask(db, auth.user.user_id, session_id, body.text, body.attempt_id, body.question_id)
+    return student.ask(db, auth.user.user_id, session_id, body.text, body.attempt_id, body.question_id,
+                       body.quote and body.quote.model_dump())
 
 
 @student_router.delete("/tutor/{session_id}", status_code=status.HTTP_204_NO_CONTENT)
@@ -372,3 +398,45 @@ def submit_attempt(attempt_id: uuid.UUID, body: SubmitIn, auth: AuthContext = De
 @student_router.get("/attempts/{attempt_id}")
 def attempt_result(attempt_id: uuid.UUID, auth: AuthContext = Depends(student_only), db: Session = Depends(get_db)):
     return student.review(db, auth.user.user_id, attempt_id)
+
+
+# ---------- the professor's tutor ----------
+
+class ProfessorMessageIn(BaseModel):
+    text: Question
+    quote: QuoteIn | None = None
+
+
+@professor_router.post("/lectures/{lecture_id}/tutor", status_code=status.HTTP_201_CREATED)
+def professor_start_tutor(lecture_id: uuid.UUID, auth: AuthContext = Depends(professor_only),
+                          db: Session = Depends(get_db)):
+    """A chat about one lecture of the professor's own course. It can use drafts and hidden lectures, and only that
+    professor can read it."""
+    return student.session_view(student.professor_session_start(db, auth.user.user_id, lecture_id))
+
+
+@professor_router.get("/lectures/{lecture_id}/tutor")
+def professor_tutor_sessions(lecture_id: uuid.UUID, auth: AuthContext = Depends(professor_only),
+                             db: Session = Depends(get_db)):
+    return [student.session_view(s) for s in student.professor_sessions(db, auth.user.user_id, lecture_id)]
+
+
+@professor_router.get("/tutor/{session_id}")
+def professor_tutor_history(session_id: uuid.UUID, auth: AuthContext = Depends(professor_only),
+                            db: Session = Depends(get_db)):
+    session = student.professor_session(db, auth.user.user_id, session_id)
+    return {**student.session_view(session),
+            "messages": [student.message_view(m) for m in student.messages(db, session_id)]}
+
+
+@professor_router.post("/tutor/{session_id}/messages", status_code=ACCEPTED)
+def professor_ask_tutor(session_id: uuid.UUID, body: ProfessorMessageIn, auth: AuthContext = Depends(professor_only),
+                        db: Session = Depends(get_db)):
+    return student.professor_ask(db, auth.user.user_id, session_id, body.text, body.quote and body.quote.model_dump())
+
+
+@professor_router.delete("/tutor/{session_id}", status_code=status.HTTP_204_NO_CONTENT)
+def professor_delete_tutor_chat(session_id: uuid.UUID, auth: AuthContext = Depends(professor_only),
+                                db: Session = Depends(get_db)):
+    db.delete(student.professor_session(db, auth.user.user_id, session_id))
+    db.commit()

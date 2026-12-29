@@ -7,8 +7,15 @@ import { type Comment, type GradeValue, type HandIn, type Item, kb, type Partici
 import { usePrefs } from '../prefs';
 import { go, href } from '../router';
 import { Back } from '../student/shared';
+import { useInCourse } from '../Shell';
 import { Empty, ErrorLine, Failed, Loading } from '../ui';
 import type { ProfessorItem } from './Home';
+
+/** Keeps the course's Assignments marked in the side menu. */
+function InCourse({ id }: { id?: string }) {
+  useInCourse(id, 'assignments');
+  return null;
+}
 
 interface Course {
   course_id: string;
@@ -145,7 +152,7 @@ export function ItemEditor({ courseId, itemId }: { courseId?: string; itemId?: s
 
   return (
     <div className="nx-main narrow">
-      <Back to={href('course', course.course_id, 'assignments')} label={`${course.title}, ${t('assignments')}`} />
+      <InCourse id={course.course_id} />
       <h1>{old ? `${t('Edit')}: ${old.title}` : t('New assignment')}</h1>
       {locked && <p className="nx-msg note">{t('Some students handed in already, so how they hand it in and the questions cannot change.')}</p>}
 
@@ -317,7 +324,7 @@ export function HandedIn({ itemId }: { itemId: string }) {
 
   return (
     <div className="nx-main">
-      <Back to={href('course', course.course_id, 'assignments')} label={`${course.title}, ${t('assignments')}`} />
+      <InCourse id={course.course_id} />
       <div className="nx-split">
         <div>
           <h1 dir="auto">{item.title}</h1>
@@ -443,6 +450,7 @@ export function StudentWork({ itemId, participantId }: { itemId: string; partici
 
   return (
     <div className="nx-main">
+      <InCourse id={all.data?.course.course_id} />
       <Back to={href('work', itemId)} label={w.item.title} />
       <div className="nx-split">
         <div>

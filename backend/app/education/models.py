@@ -102,6 +102,7 @@ class TutorMode(str, enum.Enum):
 
 class Sender(str, enum.Enum):
     STUDENT = "STUDENT"
+    PROFESSOR = "PROFESSOR"  # a professor's own tutor chat, limited to their courses
     TUTOR = "TUTOR"
 
 
@@ -514,11 +515,15 @@ class TutorSession(Base):
     __tablename__ = "tutor_session"
     __table_args__ = (
         _one_of("mode", TutorMode, "ck_tutor_session_mode"),
+        CheckConstraint("(student_id IS NULL) <> (professor_id IS NULL)", name="ck_tutor_session_owner"),
         Index("ix_tutor_session_student_id", "student_id"),
+        Index("ix_tutor_session_professor_id", "professor_id"),
         {"schema": SCHEMA},
     )
     session_id: Mapped[uuid.UUID] = _id()
-    student_id: Mapped[uuid.UUID] = _fk("core.student.user_id", "CASCADE")
+    # one owner: a student, or a professor asking about their own course
+    student_id: Mapped[uuid.UUID | None] = _fk("core.student.user_id", "CASCADE", nullable=True)
+    professor_id: Mapped[uuid.UUID | None] = _fk("core.professor.user_id", "CASCADE", nullable=True)
     lecture_id: Mapped[uuid.UUID] = _fk("education.lecture.lecture_id", "CASCADE")
     mode: Mapped[str] = mapped_column(String(20))
     started_at: Mapped[datetime] = _now()
@@ -536,4 +541,6 @@ class TutorMessage(Base):
     sender: Mapped[str] = mapped_column(String(20))
     text: Mapped[str] = mapped_column(Text)
     citations: Mapped[list] = mapped_column(JSONB)
+    # read mode: the selected part the question is about, checked by the server (kind, id, title, text, slides)
+    quote: Mapped[dict | None] = mapped_column(JSONB, nullable=True)
     sent_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))

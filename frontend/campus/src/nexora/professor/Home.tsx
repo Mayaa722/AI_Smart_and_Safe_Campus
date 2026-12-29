@@ -8,8 +8,7 @@ import { type CourseView, type Item, useAction, useLoad } from '../data';
 import { usePrefs } from '../prefs';
 import { go, href, withQuery } from '../router';
 import { useSession } from '../Shell';
-import { Empty, ErrorLine, Failed, GradTwo, Icon, Loading, PencilJob } from '../ui';
-import { Back } from '../student/shared';
+import { ErrorLine, Failed, GradTwo, Icon, Line, Loading } from '../ui';
 
 export interface OverviewCourse extends CourseView {
   lectures: number;
@@ -81,19 +80,21 @@ export function ProfessorHome() {
   const { user } = useSession();
   const { t, tf, count } = usePrefs();
   const overview = useOverview();
-  const job = useRunningJob(() => void overview.reload());
 
   if (overview.error) return <div className="nx-main"><Failed text={overview.error} onRetry={overview.reload} /></div>;
   if (!overview.data) return <div className="nx-main"><Loading /></div>;
   const { courses, drafts, to_grade } = overview.data;
   const firstDay = courses.every((c) => c.lectures === 0);
-  const recent = courses.slice(0, 5);
+  const recent = [...courses]
+    .sort((a, b) => (b.last_opened_at ?? '').localeCompare(a.last_opened_at ?? '') || a.title.localeCompare(b.title))
+    .slice(0, 3);
+  const grading = to_grade.reduce((n, i) => n + i.to_grade, 0);
+  const hello = user.name ? tf('hello', { name: user.name }) : t('Hello');
 
-  return (
-    <div className="nx-main">
-      <p className="nx-hello">{user.name ? tf('hello', { name: user.name }) : t('Hello')}</p>
-
-      {firstDay ? (
+  if (firstDay) {
+    return (
+      <div className="nx-main">
+        <p className="nx-hello">{hello}</p>
         <section className="nx-hero">
           <h1>{t('Upload your first lecture')}</h1>
           <p>{t('Students see nothing until you approve and publish it.')}</p>
@@ -102,125 +103,76 @@ export function ProfessorHome() {
           </a>
           <ol style={{ margin: '8px 0 0', paddingInlineStart: 20, color: '#cbd5e1' }}>
             <li>{t('Nexora reads it: every slide, and the pictures in a PDF.')}</li>
-            <li>{t('It writes a draft. A second AI checks each sentence against your slides.')}</li>
+            <li>{t('Each sentence is checked against your slides.')}</li>
             <li>{t('You decide: read the draft, then publish it or reject it.')}</li>
           </ol>
         </section>
-      ) : (
-        <section className="nx-hero">
-          <h1>{drafts.length === 0 ? t('No drafts are waiting') : drafts.length === 1 ? tf('oneDraftWaiting', {}) : tf('draftsWaiting', { n: drafts.length })}</h1>
-          <p>{t('Students see nothing until you approve and publish it.')}</p>
-          <div className="nx-actions">
-            <a className="nx-btn light" href={href('draft')}>
-              {t('New draft')}
-            </a>
-            <a className="nx-btn ghost" href={href('upload')}>
-              {t('Upload a lecture')}
-            </a>
-          </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="nx-main">
+      <div className="nx-split" style={{ alignItems: 'flex-end' }}>
+        <div>
+          <h1 dir="auto">{hello}</h1>
+          {(drafts.length > 0 || grading > 0) && (
+            <p className="nx-muted">
+              {[drafts.length ? `${count(drafts.length, 'draft')} ${t('to review')}` : '', grading ? `${count(grading, 'student')} ${t('to grade')}` : ''].filter(Boolean).join(', ')}
+            </p>
+          )}
+        </div>
+        <a className="nx-btn main" href={href('upload')}>{t('Upload a lecture')}</a>
+      </div>
+
+      <div className="nx-row">
+        <section className="nx-stack" style={{ flex: '1 1 380px', gap: 14 }}>
+          <h2>{t('To review')}</h2>
+          {drafts.length === 0 ? (
+            <p className="nx-muted">{t('No drafts are waiting')}</p>
+          ) : (
+            <ul className="nx-lines">
+              {drafts.map((d) => (
+                <li key={d.content_id}>
+                  <Line to={href('review', d.content_id)} title={d.content_type === 'SUMMARY' ? d.lecture : d.title ?? d.lecture}
+                    sub={`${d.course}, ${t(d.content_type === 'SUMMARY' ? 'summary' : 'explanation')}`}
+                    status={d.warnings ? count(d.warnings, 'warning') : t('No warnings')} tone={d.warnings ? 'warn' : undefined} />
+                </li>
+              ))}
+            </ul>
+          )}
         </section>
-      )}
-
-      {drafts.length > 0 && (
-        <ol className="nx-list" style={{ listStyle: 'none', marginTop: -8 }}>
-          {drafts.map((d) => (
-            <li key={d.content_id} className="nx-split">
-              <div style={{ minWidth: 0 }}>
-                <div dir="auto" style={{ fontWeight: 600 }}>{draftName(d, t)}</div>
-                <div className="nx-muted nx-small" dir="auto">
-                  {tf('lectureN', { course: d.course, n: d.sequence })} · {d.warnings ? count(d.warnings, 'warning') : t('No warnings')}
-                  {d.status === 'APPROVED' && ` · ${t('Approved, not published yet')}`}
-                </div>
-              </div>
-              <a className="nx-btn" href={href('review', d.content_id)}>
-                {t('Review')}
-              </a>
-            </li>
-          ))}
-        </ol>
-      )}
-
-      {job && <PencilJob job={job} title={job.kind === 'PROCESS_MATERIAL' ? t('Reading the file') : t('Writing the draft')} note={t('A summary can take several minutes.')} />}
-
-      <section className="nx-stack">
-        <div className="nx-split">
-          <h2>{t('Your courses')}</h2>
-          <div className="nx-actions">
-            <a className="nx-link" href={href('new-course')}>{t('New course')}</a>
-            {courses.length > recent.length && <a className="nx-link" href={href('courses')}>{tf('seeAllCourses', { n: courses.length })}</a>}
-          </div>
-        </div>
-        {courses.length === 0 ? (
-          <Empty title={t('You have no course yet')}>
-            <a className="nx-btn main" href={href('new-course')}>{t('New course')}</a>
-          </Empty>
-        ) : (
-          <div className="nx-table-wrap">
-            <table className="nx-table">
-              <thead>
-                <tr>
-                  <th scope="col">{t('Course')}</th>
-                  <th scope="col" className="num">{t('Lectures')}</th>
-                  <th scope="col" className="num">{t('With a summary')}</th>
-                  <th scope="col" className="num">{t('Students')}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {recent.map((c) => (
-                  <tr key={c.course_id}>
-                    <th scope="row" style={{ textAlign: 'start', padding: '14px 16px', fontWeight: 500 }}>
-                      <a href={href('course', c.course_id)} dir="auto">{c.title}</a>
-                    </th>
-                    <td className="num">{c.lectures}</td>
-                    <td className="num">{c.lectures === 0 ? t('None yet') : tf('ofTotal', { n: c.with_summary, of: c.lectures })}</td>
-                    <td className="num">{c.students}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </section>
-
-      <section className="nx-card">
-        <div className="nx-split" style={{ marginBottom: 6 }}>
+        <section className="nx-stack" style={{ flex: '1 1 380px', gap: 14 }}>
           <h2>{t('To grade')}</h2>
-          <a className="nx-link" href={href('calendar')}>{t('Calendar')}</a>
-        </div>
-        {to_grade.length === 0 ? (
-          <p className="nx-muted">{t('Nothing to grade right now.')}</p>
+          {to_grade.length === 0 ? (
+            <p className="nx-muted">{t('Nothing to grade right now.')}</p>
+          ) : (
+            <ul className="nx-lines">
+              {to_grade.map((i) => (
+                <li key={i.item_id}>
+                  <Line to={href('work', i.item_id)} title={i.title} sub={i.course_title} status={count(i.to_grade, 'student')} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      </div>
+
+      <section className="nx-stack" style={{ gap: 14 }}>
+        <h2>{t('Your courses')}</h2>
+        {courses.length === 0 ? (
+          <p className="nx-muted">{t('You have no course yet')}</p>
         ) : (
-          <ul className="nx-list hair open">
-            {to_grade.map((i) => (
-              <li key={i.item_id} style={{ padding: 0, border: 0 }}>
-                <a className="nx-due" href={href('work', i.item_id)} style={{ gridTemplateColumns: 'minmax(0,1fr) 18px' }}>
-                  <div>
-                    <div className="t" style={{ fontWeight: 600 }}>
-                      <bdi>{i.title}</bdi>, {count(i.to_grade, 'student')}
-                    </div>
-                    <div className="nx-muted nx-small" dir="auto">{i.course_title}</div>
-                  </div>
-                  <Icon.next />
-                </a>
+          <ul className="nx-lines">
+            {recent.map((c) => (
+              <li key={c.course_id}>
+                <Line to={href('course', c.course_id)} title={c.title}
+                  sub={`${c.lectures ? count(c.lectures, 'lecture') : t('No lectures yet')}, ${c.students ? count(c.students, 'student') : t('no students yet')}`} />
               </li>
             ))}
           </ul>
         )}
       </section>
-
-      <section className="nx-stack">
-        <h2>{t('My students')}</h2>
-        <div className="nx-grid3">
-          <div className="nx-card nx-stack" style={{ gap: 8 }}>
-            <h3>{t('Students and grades')}</h3>
-            <p className="nx-muted">{t('See everyone in your course and their grades.')}</p>
-            <a className="nx-link" href={href('gradebook')}>{t('Open the gradebook')}</a>
-          </div>
-          <GradTwo title="Student analytics" text="Follow the progress of your students and the topics they find difficult." />
-          <GradTwo title="Face attendance" text="See who attended each class, recorded by face recognition." />
-        </div>
-      </section>
-      <GradTwo title="Live class quizzes" text="Ask your class questions during the lecture. Planned for GRAD II." />
     </div>
   );
 }
@@ -278,6 +230,14 @@ export function ProfessorCourses({ title = 'Your courses', toTab }: { title?: st
           </li>
         )}
       </ul>
+      <section className="nx-stack" style={{ gap: 14 }}>
+        <h2>{t('Planned for later')}</h2>
+        <div className="nx-grid3">
+          <GradTwo title="Live class quizzes" text="Ask your class questions during the lecture." />
+          <GradTwo title="Student analytics" text="Follow the progress of your students and the topics they find difficult." />
+          <GradTwo title="Face attendance" text="See who attended each class, recorded by face recognition." />
+        </div>
+      </section>
     </div>
   );
 }
@@ -394,7 +354,6 @@ export function NewCourse() {
 
   return (
     <div className="nx-main">
-      <Back to={href('courses')} label={t('All courses')} />
       <div>
         <h1>{t('New course')}</h1>
         <p className="nx-muted">{t('You can add lectures and students after you create it.')}</p>
@@ -441,7 +400,6 @@ export function ChangePicture({ courseId }: { courseId: string }) {
 
   return (
     <div className="nx-main">
-      <Back to={href('courses')} label={t('All courses')} />
       <h1>
         {t('Change picture')}: <bdi>{course.title}</bdi>
       </h1>

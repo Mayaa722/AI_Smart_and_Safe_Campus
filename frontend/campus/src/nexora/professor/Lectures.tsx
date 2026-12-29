@@ -1,16 +1,17 @@
-/** Lecture upload, new draft, one lecture, and the Review Studio (professor side). Students see nothing until the
+/** Lecture upload, new draft, one lecture, Drafts to review and reviewing a draft (professor side). Students see nothing until the
  * professor has read every warning, approved and published. */
 import { useEffect, useState } from 'react';
 import { apiFetch } from '../../api';
 import type { Job } from '../../components/JobBar';
-import { waitForJob } from '../../student/study';
+import { openFile, waitForJob } from '../../student/study';
 import { type Content, type CourseView, type Lecture, type Material, useAction, useLoad } from '../data';
 import { usePrefs } from '../prefs';
 import { go, href, useRoute, withQuery } from '../router';
-import { useSession } from '../Shell';
+import { Quotable, ReadMode, sendToTutor } from '../readmode';
+import { useInCourse, useSession } from '../Shell';
 import { Back } from '../student/shared';
-import { AiText, Empty, ErrorLine, Failed, Icon, Loading, PencilJob } from '../ui';
-import { draftName, useOverview } from './Home';
+import { AiText, Empty, ErrorLine, Failed, Icon, Line, Loading, PageTitle, PencilJob } from '../ui';
+import { draftName, useOverview, useRunningJob } from './Home';
 
 interface LectureDetail extends Lecture {
   materials: Material[];
@@ -215,7 +216,7 @@ export function NewDraft() {
         <CoursePick courses={courses.data} value={shown} onPick={(id) => { setCourseId(id); setLectureId(''); }} />
       </section>
       {lectures.data && visible.length === 0 && (
-        <Empty title={t('No lectures yet')} text={t('Upload the first lecture of this course. Then the AI can write a draft from it.')}>
+        <Empty title={t('No lectures yet')} text={t('Upload the first lecture of this course. Then you can make a draft from it.')}>
           <a className="nx-btn main" href={withQuery(href('upload'), { course: shown })}>{t('Upload a lecture')}</a>
         </Empty>
       )}
@@ -233,7 +234,7 @@ export function NewDraft() {
             {detail.data && !ready && <span className="nx-help nx-wrong">{t('This lecture has no file that is read yet. Upload one first.')}</span>}
           </div>
           <section className="nx-stack">
-            <h2 id="nx-what">{t('What should the AI write?')}</h2>
+            <h2 id="nx-what">{t('What do you need?')}</h2>
             <div role="radiogroup" aria-labelledby="nx-what" className="nx-stack" style={{ gap: 8 }}>
               <label className="nx-choice">
                 <input type="radio" name="nx-what" checked={type === 'SUMMARY'} onChange={() => setType('SUMMARY')} />
@@ -284,94 +285,138 @@ export function NewDraft() {
 // ---------- one lecture ----------
 
 export function ProfessorLecture({ lectureId }: { lectureId: string }) {
-  const { t, date } = usePrefs();
+  const { t, tf } = usePrefs();
   const detail = useLoad<LectureDetail>(`/education/professor/lectures/${lectureId}`);
-  const { error, run } = useAction();
+  const job = useRunningJob(() => void detail.reload());
+  const { busy, error, run } = useAction();
+  useInCourse(detail.data?.course_id, 'lectures');
   if (detail.error) return <div className="nx-main"><Failed text={detail.error} onRetry={detail.reload} /></div>;
   if (!detail.data) return <div className="nx-main"><Loading /></div>;
   const d = detail.data;
+  const summaries = d.content.filter((c) => c.content_type === 'SUMMARY');
+  const published = summaries.find((c) => c.status === 'PUBLISHED');
+  const waiting = summaries.find((c) => c.status === 'VALIDATED' || c.status === 'APPROVED');
+  const explanations = d.content.filter((c) => c.content_type === 'EXPLANATION' && c.status !== 'REJECTED');
+  const writing = job && job.about === lectureId && job.kind !== 'PROCESS_MATERIAL' ? job : null;
+  const file = [...d.materials].reverse().find((m) => m.status === 'READY') ?? d.materials[d.materials.length - 1];
+  const draft = (type: string) => withQuery(href('draft'), { course: d.course_id ?? undefined, lecture: lectureId, type });
   const status = { VALIDATED: t('New draft'), APPROVED: t('Approved, not published yet'), PUBLISHED: t('Published'), REJECTED: t('Rejected') };
+  const hide = (action: 'hide' | 'restore') =>
+    run(action, async () => {
+      await apiFetch(`/education/professor/lectures/${lectureId}/${action}`, { method: 'POST' });
+      await detail.reload();
+    });
+
   return (
     <div className="nx-main">
-      {d.course_id && <Back to={href('course', d.course_id)} label={t('Lectures')} />}
-      <div className="nx-split">
-        <h1>{d.sequence}. <bdi>{d.title}</bdi></h1>
-        <div className="nx-actions">
-          <a className="nx-btn" href={withQuery(href('upload'), { course: d.course_id ?? undefined, lecture: lectureId })}>{t('Upload a lecture')}</a>
-          <a className="nx-btn main" href={withQuery(href('draft'), { course: d.course_id ?? undefined, lecture: lectureId })}>{t('New draft')}</a>
-        </div>
+      <PageTitle
+        over={tf('lectureNo', { n: d.sequence })}
+        title={d.title}
+        under={d.hidden ? t('Students can’t see this lecture. Nothing is deleted.') : published ? t('Published') : waiting ? status[waiting.status] : t('No summary yet')}
+      />
+      {writing ? (
+        <PencilJob job={writing} title={t('Writing the draft')} note={t('A summary can take several minutes.')} />
+      ) : null}
+      <div className="nx-tiles">
+        {!writing &&
+          (waiting ? (
+            <a className="nx-tile main" href={href('review', waiting.content_id)}>
+              <b>{t('Review the summary')}</b>
+              <span>{t('Then publish it, or reject it')}</span>
+            </a>
+          ) : published ? (
+            <a className="nx-tile main" href={href('review', published.content_id)}>
+              <b>{t('Edit the summary')}</b>
+              <span>{t('Students can read it now')}</span>
+            </a>
+          ) : (
+            <a className="nx-tile main" href={draft('SUMMARY')}>
+              <b>{t('Write a summary')}</b>
+              <span>{t('The whole lecture')}</span>
+            </a>
+          ))}
+        <a className="nx-tile" href={draft('EXPLANATION')}>
+          <b>{t('Write an explanation')}</b>
+          <span>{t('One topic, step by step')}</span>
+        </a>
+        {file && (
+          <button type="button" className="nx-tile" onClick={() => openFile(`/education/professor/materials/${file.material_id}/file`, file.file_name).catch(() => {})}>
+            <b>{t('Open the file')}</b>
+            <span>{file.status === 'READY' ? t('The slides you uploaded') : file.status === 'FAILED' ? file.failure_reason : t('Reading the file')}</span>
+          </button>
+        )}
       </div>
+      {file?.status === 'FAILED' && (
+        <div className="nx-actions">
+          <button type="button" className="nx-btn" disabled={busy !== ''} onClick={() => run('again', async () => { await apiFetch(`/education/professor/materials/${file.material_id}/process`, { method: 'POST' }); await detail.reload(); })}>
+            {t('Try again')}
+          </button>
+        </div>
+      )}
       <ErrorLine text={error} />
-      <section className="nx-card">
-        <h2 style={{ marginBottom: 6 }}>{t('Files')}</h2>
-        <ul className="nx-list hair open">
-          {d.materials.map((m) => (
-            <li key={m.material_id} className="nx-split">
-              <div>
-                <bdi style={{ fontWeight: 600 }}>{m.file_name}</bdi>
-                <div className="nx-muted nx-small">{m.status === 'FAILED' ? m.failure_reason : m.status === 'READY' ? date(m.uploaded_at) : t('Reading the file')}</div>
-              </div>
-              {m.status === 'FAILED' && (
-                <button type="button" className="nx-btn" onClick={() => run('again', async () => { await apiFetch(`/education/professor/materials/${m.material_id}/process`, { method: 'POST' }); await detail.reload(); })}>
-                  {t('Try again')}
-                </button>
-              )}
-            </li>
-          ))}
-        </ul>
+      <section className="nx-stack" style={{ gap: 14 }}>
+        <h2>{t('Explanations')}</h2>
+        {explanations.length === 0 ? (
+          <p className="nx-muted">{t('No explanations yet')}</p>
+        ) : (
+          <ul className="nx-lines">
+            {explanations.map((c) => (
+              <li key={c.content_id}>
+                <Line to={href('review', c.content_id)} title={c.title || t('Explanation')} sub={status[c.status]}
+                  tone={c.status === 'VALIDATED' && c.warnings.length ? 'warn' : undefined}
+                  status={c.status === 'VALIDATED' || c.status === 'APPROVED' ? t('To review') : ''} />
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
-      <section className="nx-card">
-        <h2 style={{ marginBottom: 6 }}>{t('Drafts and published texts')}</h2>
-        {d.content.length === 0 && <p className="nx-muted">{t('Nothing written yet.')}</p>}
-        <ul className="nx-list hair open">
-          {d.content.map((c) => (
-            <li key={c.content_id} className="nx-split">
-              <div>
-                <div dir="auto" style={{ fontWeight: 600 }}>{draftName({ ...c, lecture: d.title }, t)}</div>
-                <div className="nx-muted nx-small">{status[c.status]} · {date(c.created_at)}</div>
-              </div>
-              <a className="nx-btn quiet" href={href('review', c.content_id)}>{c.status === 'VALIDATED' || c.status === 'APPROVED' ? t('Review') : t('Open')}</a>
-            </li>
-          ))}
-        </ul>
+      <section className="nx-actions">
+        <button type="button" className="nx-btn" disabled={busy !== ''} onClick={() => hide(d.hidden ? 'restore' : 'hide')}>
+          {t(d.hidden ? 'Show to students again' : 'Hide from students')}
+        </button>
+        <span className="nx-muted nx-small">{t(d.hidden ? 'Students can’t see this lecture. Nothing is deleted.' : 'Nothing is deleted. You can show it again.')}</span>
       </section>
     </div>
   );
 }
 
-// ---------- Review Studio ----------
+// ---------- Drafts to review ----------
 
-export function ReviewList() {
-  const { t, tf, count } = usePrefs();
+export function DraftsToReview() {
+  const { t, count } = usePrefs();
   const overview = useOverview();
+  const job = useRunningJob(() => void overview.reload());
   if (overview.error) return <div className="nx-main"><Failed text={overview.error} onRetry={overview.reload} /></div>;
   if (!overview.data) return <div className="nx-main"><Loading /></div>;
   const drafts = overview.data.drafts;
+  const writing = job && job.kind !== 'PROCESS_MATERIAL' ? job : null;
   return (
     <div className="nx-main">
-      <div className="nx-split">
+      <div className="nx-split" style={{ alignItems: 'flex-end' }}>
         <div>
-          <h1>{t('Review Studio')}</h1>
+          <h1>{t('Drafts to review')}</h1>
           <p className="nx-muted">{t('Students see nothing until you approve and publish it.')}</p>
         </div>
         <a className="nx-btn main" href={href('draft')}>{t('New draft')}</a>
       </div>
       {drafts.length === 0 ? (
-        <Empty title={t('No drafts are waiting')} text={t('A new draft appears here when the AI has written and checked it.')} />
+        <Empty title={t('No drafts are waiting')} />
       ) : (
-        <ol className="nx-list" style={{ listStyle: 'none' }}>
+        <ul className="nx-lines">
           {drafts.map((d) => (
-            <li key={d.content_id} className="nx-split">
-              <div>
-                <div dir="auto" style={{ fontWeight: 600 }}>{draftName(d, t)}</div>
-                <div className="nx-muted nx-small" dir="auto">
-                  {tf('lectureN', { course: d.course, n: d.sequence })} · {d.warnings ? count(d.warnings, 'warning') : t('No warnings')}
-                </div>
-              </div>
-              <a className="nx-btn" href={href('review', d.content_id)}>{t('Review')}</a>
+            <li key={d.content_id}>
+              <Line to={href('review', d.content_id)} title={d.content_type === 'SUMMARY' ? d.lecture : d.title ?? d.lecture}
+                sub={`${d.course}, ${t(d.content_type === 'SUMMARY' ? 'summary' : 'explanation')}${d.status === 'APPROVED' ? `, ${t('Approved, not published yet')}` : ''}`}
+                status={d.warnings ? count(d.warnings, 'warning') : t('No warnings')} tone={d.warnings ? 'warn' : undefined} />
             </li>
           ))}
-        </ol>
+        </ul>
+      )}
+      {writing && (
+        <section className="nx-stack" style={{ gap: 14 }}>
+          <h2>{t('Being written')}</h2>
+          <PencilJob job={writing} title={t('Writing the draft')} note={t('A summary can take several minutes.')} />
+        </section>
       )}
     </div>
   );
@@ -415,7 +460,7 @@ export function ReviewStudio({ contentId }: { contentId: string }) {
 
   return (
     <div className="nx-main wide">
-      <Back to={href('review')} label={t('Review Studio')} />
+      {lecture.data && <Back to={href('lecture', c.lecture_id)} label={lectureName} />}
       <div className="nx-split">
         <div>
           <h1 dir="auto">{draftName({ ...c, lecture: lecture.data?.title ?? '' }, t)}</h1>
@@ -433,7 +478,11 @@ export function ReviewStudio({ contentId }: { contentId: string }) {
 
       <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(260px, 340px)', gap: 28, alignItems: 'start' }}>
         <article className="nx-card nx-stack" style={{ gap: 16 }}>
-          <AiText text={c.text} onSlide={setSlide} current={slide ?? undefined} />
+          <ReadMode onAsk={(q) => sendToTutor(c.lecture_id, q, href('tutor', c.lecture_id))}>
+            <Quotable from={draftName({ ...c, lecture: lecture.data?.title ?? '' }, t)} contentId={c.content_id}>
+              <AiText text={c.text} onSlide={setSlide} current={slide ?? undefined} />
+            </Quotable>
+          </ReadMode>
           {warnings.length > 0 && (
             <section className="nx-stack" style={{ gap: 10 }}>
               <h2>{count(warnings.length, 'warning')}</h2>
@@ -447,7 +496,7 @@ export function ReviewStudio({ contentId }: { contentId: string }) {
               ))}
             </section>
           )}
-          <p className="nx-ai-line">{t('A second AI checked every sentence against the slides. It can be wrong, which is why your reading comes last.')}</p>
+          <p className="nx-ai-line">{t('Every sentence was checked against the slides. The check can be wrong, which is why your reading comes last.')}</p>
         </article>
 
         <aside className="nx-stack" style={{ position: 'sticky', top: 16 }}>
@@ -479,7 +528,7 @@ export function ReviewStudio({ contentId }: { contentId: string }) {
               <button type="button" className="nx-btn main" disabled={!allRead || busy !== ''} onClick={() => act('publish')}>{t('Publish')}</button>
             )}
             {open && !allRead && <p className="nx-help">{t('Read every warning first.')}</p>}
-            {c.status === 'APPROVED' && <p className="nx-ai-line">{t('Students will see')}: “{tf('writtenBy', { name: user.name })}”</p>}
+            {c.status === 'APPROVED' && <p className="nx-ai-line">{t('Students will see')}: “{tf('reviewedBy', { name: user.name })}”</p>}
             {c.status === 'PUBLISHED' && <p className="nx-msg good">{t('Students can read it now.')}</p>}
             {c.status !== 'REJECTED' && !rejecting && (
               <button type="button" className="nx-btn danger" onClick={() => setRejecting(true)}>

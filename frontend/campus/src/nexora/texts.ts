@@ -8,6 +8,9 @@ export const STEP_NAMES: Record<string, string> = {
 };
 
 export const TEMPLATES = {
+  reviewedBy: { en: 'Reviewed and approved by {name}', ar: 'راجعه واعتمده {name}' },
+  slidesFrom: { en: 'The slides from {name}', ar: 'شرائح {name}' },
+  lectureNo: { en: 'Lecture {n}', ar: 'المحاضرة {n}' },
   stepOf: { en: 'Step {n} of {of}', ar: 'الخطوة {n} من {of}' },
   slide: { en: 'Slide {n}', ar: 'شريحة {n}' },
   hello: { en: 'Hello, {name}', ar: 'مرحبًا، {name}' },
@@ -50,6 +53,11 @@ export const TEMPLATES = {
 
 /** Arabic for interface texts that the design file does not have. */
 export const AR_EXTRA: Record<string, string> = {
+  'Check these points against the slides:': 'راجع هذه النقاط على الشرائح:',
+  'Choose a lecture. The tutor answers from its slides.': 'اختر محاضرة. يجيب المعلم من شرائحها.',
+  'Read mode. Select any part of the text to ask the tutor about it.': 'وضع القراءة. حدّد أي جزء من النص لتسأل المعلم عنه.',
+  Hidden: 'مخفية',
+  Page: 'صفحة',
   'Loading…': 'جارٍ التحميل…',
   'Waiting to start': 'في انتظار البدء',
   Hello: 'مرحبًا',

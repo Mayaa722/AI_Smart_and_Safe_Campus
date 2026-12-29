@@ -1,12 +1,14 @@
 /** Reading, the tutor and practice quizzes (student side). Everything comes from the server; AI text that no
  * person checked always says so. */
-import { FormEvent, ReactNode, useEffect, useRef, useState } from 'react';
+import { FormEvent, ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { apiFetch } from '../../api';
 import type { Job } from '../../components/JobBar';
 import { currentJob, openFile, waitForJob } from '../../student/study';
 import { useAction, useLoad } from '../data';
 import { usePrefs } from '../prefs';
 import { go, href, withQuery } from '../router';
+import { markQuote, Quotable, type Quote, QuoteBox, ReadMode, type SavedQuote, sendToTutor, takePending } from '../readmode';
+import { useInCourse } from '../Shell';
 import { AdditionalTeaching, AiText, Empty, ErrorLine, Failed, Loading, PencilJob, PencilN } from '../ui';
 import { Back, progressChanged, useStudent } from './shared';
 
@@ -27,9 +29,42 @@ interface LectureData {
     published_at: string;
     approved_by?: string | null;
   }[];
+  /** where its files open: the student's route, or the professor's for their own files */
+  file_base?: string;
 }
 
 const useLecture = (id: string | null) => useLoad<LectureData>(id ? `/education/student/lectures/${id}` : null);
+
+interface ProfessorLectureData {
+  lecture_id: string;
+  title: string;
+  sequence: number;
+  course_id: string | null;
+  materials: { material_id: string; file_name: string; status: string }[];
+  content: { content_id: string; content_type: 'SUMMARY' | 'EXPLANATION'; title: string | null; text: string; slides: number[]; material_id: string; uncertainties: string[]; published_at: string | null }[];
+}
+
+/** The lecture as the chat needs it. A professor's tutor reads drafts and hidden lectures of their own course. */
+function useChatLecture(id: string, professor: boolean) {
+  const student = useLoad<LectureData>(professor ? null : `/education/student/lectures/${id}`);
+  const own = useLoad<ProfessorLectureData>(professor ? `/education/professor/lectures/${id}` : null);
+  const data = useMemo<LectureData | null>(() => {
+    if (!professor) return student.data;
+    const d = own.data;
+    if (!d) return null;
+    const ready = d.materials.filter((m) => m.status === 'READY');
+    return {
+      lecture_id: d.lecture_id,
+      title: d.title,
+      sequence: d.sequence,
+      course_id: d.course_id,
+      file_base: '/education/professor/materials/',
+      files: ready.slice(-1).map((m) => ({ file_id: `${m.material_id}/file`, file_name: m.file_name })),
+      content: d.content.map((c) => ({ ...c, file_id: c.material_id, published_at: c.published_at ?? '' })),
+    };
+  }, [professor, student.data, own.data]);
+  return { data, error: professor ? own.error : student.error };
+}
 
 /** The cited slide. Slides stay light; the full file opens from here. */
 function SlideAside({ n, lecture, onClose }: { n: number; lecture: LectureData; onClose: () => void }) {
@@ -51,7 +86,7 @@ function SlideAside({ n, lecture, onClose }: { n: number; lecture: LectureData; 
         <div style={{ fontFamily: 'Cairo', fontWeight: 700, fontSize: 56, textAlign: 'center', padding: '18px 0' }}>{n}</div>
       </div>
       {file && (
-        <button type="button" className="nx-btn" onClick={() => openFile(`/education/student/files/${file.file_id}`, file.file_name).catch(() => {})}>
+        <button type="button" className="nx-btn" onClick={() => openFile(`${lecture.file_base ?? '/education/student/files/'}${file.file_id}`, file.file_name).catch(() => {})}>
           {t(lecture.course_id ? 'Open the full lecture' : 'Open the file')}
         </button>
       )}
@@ -59,11 +94,59 @@ function SlideAside({ n, lecture, onClose }: { n: number; lecture: LectureData; 
   );
 }
 
-function WithSlide({ slide, lecture, onClose, children }: { slide: number | null; lecture: LectureData | null; onClose: () => void; children: ReactNode }) {
+/** The text a selected part came from, beside the chat, with that part marked and a link back to it. */
+function DocAside({ quote, lecture, onSlide, current, onClose }: { quote: SavedQuote; lecture: LectureData; onSlide: (n: number) => void; current: number | null; onClose: () => void }) {
+  const { t, tf } = usePrefs();
+  const box = useRef<HTMLDivElement>(null);
+  const doc = lecture.content.find((c) => c.content_id === quote.content_id);
+  const summary = quote.kind !== 'EXPLANATION';
+  useEffect(() => markQuote(box.current, quote.text), [quote.text, doc?.content_id]);
+  const own = !lecture.course_id;
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: slide && lecture ? 'minmax(0, 1fr) minmax(260px, 340px)' : 'minmax(0, 1fr)', gap: 28, alignItems: 'start' }}>
+    <aside className="nx-card nx-stack" aria-label={t('Cited part of the text')} style={{ position: 'sticky', top: 16, maxHeight: 'calc(100vh - 32px)', overflow: 'auto' }}>
+      <div className="nx-split">
+        <h2>{t(summary ? 'From the summary' : 'From the explanation')}</h2>
+        <button type="button" className="nx-btn quiet" onClick={onClose}>
+          {t('Close')}
+        </button>
+      </div>
+      <div ref={box} style={{ fontSize: 15 }}>{doc ? <AiText text={doc.text} /> : <p dir="auto"><mark className="nx-cite">{quote.text}</mark></p>}</div>
+      {quote.slides.length > 0 && (
+        <div className="nx-actions" style={{ gap: 6 }}>
+          <span className="nx-small nx-muted">{t(own ? 'Pages for this part' : 'Slides for this part')}:</span>
+          {quote.slides.map((n) => (
+            <button key={n} type="button" className={`nx-chip${current === n ? ' on' : ''}`} onClick={() => onSlide(n)}>
+              [{own ? `${t('Page')} ${n}` : tf('slide', { n })}]
+            </button>
+          ))}
+        </div>
+      )}
+      {doc && (
+        <a className="nx-link" href={withQuery(href('reading', lecture.lecture_id), { content: doc.content_id })}>
+          {t(summary ? 'Open the summary' : 'Open the explanation')}
+        </a>
+      )}
+    </aside>
+  );
+}
+
+function WithSlide({ slide, doc, lecture, onClose, onSlide, children }: {
+  slide: number | null;
+  doc?: SavedQuote | null;
+  lecture: LectureData | null;
+  onClose: () => void;
+  onSlide?: (n: number) => void;
+  children: ReactNode;
+}) {
+  const side = lecture && (slide || doc);
+  return (
+    <div style={{ display: 'grid', gridTemplateColumns: side ? 'minmax(0, 1fr) minmax(260px, 360px)' : 'minmax(0, 1fr)', gap: 28, alignItems: 'start' }}>
       <div className="nx-stack" style={{ gap: 24, minWidth: 0 }}>{children}</div>
-      {slide && lecture && <SlideAside n={slide} lecture={lecture} onClose={onClose} />}
+      {lecture && slide ? (
+        <SlideAside n={slide} lecture={lecture} onClose={onClose} />
+      ) : lecture && doc ? (
+        <DocAside quote={doc} lecture={lecture} onSlide={(n) => onSlide?.(n)} current={slide} onClose={onClose} />
+      ) : null}
     </div>
   );
 }
@@ -72,8 +155,9 @@ function WithSlide({ slide, lecture, onClose, children }: { slide: number | null
 
 export function Reading({ lectureId, contentId }: { lectureId: string; contentId: string | null }) {
   const { t, tf, date } = usePrefs();
-  const { courses, ownFiles, reloadOwn } = useStudent();
+  const { ownFiles, reloadOwn } = useStudent();
   const lecture = useLecture(lectureId);
+  useInCourse(lecture.data?.course_id, 'lectures');
   const [slide, setSlide] = useState<number | null>(null);
   const [job, setJob] = useState<Job | null>(null);
   const { busy, error, run } = useAction();
@@ -98,13 +182,12 @@ export function Reading({ lectureId, contentId }: { lectureId: string; contentId
   if (lecture.error) return <div className="nx-main"><Failed text={lecture.error} onRetry={lecture.reload} /></div>;
   if (!lecture.data) return <div className="nx-main"><Loading /></div>;
   const data = lecture.data;
-  const course = courses?.find((c) => c.course_id === data.course_id);
   const note = data.content.find((c) => c.content_id === contentId) ?? data.content[0];
   const name = (c: LectureData['content'][number]) => (c.content_type === 'SUMMARY' ? t('Summary') : c.title || t('Explanation'));
 
   return (
     <div className="nx-main wide">
-      {course ? <Back to={href('course', course.course_id)} label={course.title} /> : <Back to={href('material')} label={t('My material')} />}
+      {data.course_id ? <Back to={href('lecture', lectureId)} label={`${data.sequence}. ${data.title}`} /> : <Back to={href('material')} label={t('My material')} />}
       <WithSlide slide={slide} lecture={data} onClose={() => setSlide(null)}>
         <article className="nx-stack" style={{ gap: 18, maxWidth: 760 }}>
           <div>
@@ -132,7 +215,7 @@ export function Reading({ lectureId, contentId }: { lectureId: string; contentId
                 <PencilJob job={job} title={t('Writing your summary')} note={t('This can take several minutes. You can leave this page, and we’ll tell you when it is ready.')} />
               ) : (
                 <>
-                  <p>{t('Written by AI from your file. No professor checked it.')}</p>
+                  <p>{t('Made from your file. No professor checked it.')}</p>
                   <div>
                     <button type="button" className="nx-btn main" disabled={busy !== ''} onClick={() => run('summary', async () => { await follow(await apiFetch<Job>(`/education/student/own-files/${lectureId}/summary`, { method: 'POST' })); await reloadOwn(); })}>
                       {t('Write the summary')}
@@ -148,10 +231,14 @@ export function Reading({ lectureId, contentId }: { lectureId: string; contentId
 
           {note && (
             <>
-              <AiText text={note.text} onSlide={setSlide} current={slide ?? undefined} />
+              <ReadMode onAsk={(q) => sendToTutor(lectureId, q, href('tutor', lectureId))}>
+                <Quotable from={note.content_type === 'SUMMARY' ? `${t('Summary')}: ${data.title}` : `${t('Explanation')}: ${note.title ?? ''}`} contentId={note.content_id}>
+                  <AiText text={note.text} onSlide={setSlide} current={slide ?? undefined} />
+                </Quotable>
+              </ReadMode>
               {note.uncertainties.length > 0 && (
                 <div className="nx-msg note">
-                  <strong>{t('The AI was not sure about:')}</strong>
+                  <strong>{t('Check these points against the slides:')}</strong>
                   <ul style={{ margin: '4px 0 0', paddingInlineStart: 20 }}>
                     {note.uncertainties.map((u) => (
                       <li key={u} dir="auto">{u}</li>
@@ -161,7 +248,7 @@ export function Reading({ lectureId, contentId }: { lectureId: string; contentId
               )}
               <footer className="nx-stack" style={{ borderTop: '1px solid var(--hair)', paddingTop: 16, gap: 12 }}>
                 <p className="nx-ai-line">
-                  {note.approved_by ? tf('writtenBy', { name: note.approved_by }) : t('Written by AI from your file. No professor checked it.')}
+                  {note.approved_by ? `${tf('reviewedBy', { name: note.approved_by })}.` : t('Made from your file. No professor checked it.')}
                   {note.published_at && data.course_id && <> {t('Published')} {date(note.published_at)}.</>}
                 </p>
                 <div className="nx-actions">
@@ -263,9 +350,10 @@ const MODES = [
 
 interface Message {
   message_id: string;
-  sender: 'STUDENT' | 'TUTOR';
+  sender: 'STUDENT' | 'PROFESSOR' | 'TUTOR';
   text: string;
   slides: number[];
+  quote?: SavedQuote | null;
 }
 
 export function Tutor({ lectureId }: { lectureId: string }) {
@@ -306,9 +394,11 @@ function Answer({ text, onSlide, current }: { text: string; onSlide: (n: number)
   );
 }
 
-function Chat({ lectureId }: { lectureId: string }) {
+/** The tutor's chat about one lecture. For a professor (their own course): no study modes, same rules. */
+export function Chat({ lectureId, professor = false }: { lectureId: string; professor?: boolean }) {
   const { t, tf } = usePrefs();
-  const lecture = useLecture(lectureId);
+  const lecture = useChatLecture(lectureId, professor);
+  const api = professor ? '/education/professor' : '/education/student';
   const [mode, setMode] = useState('DIRECT');
   const [sessionId, setSessionId] = useState('');
   const [messages, setMessages] = useState<Message[]>([]);
@@ -317,21 +407,33 @@ function Chat({ lectureId }: { lectureId: string }) {
   const [job, setJob] = useState<Job | null>(null);
   const [error, setError] = useState('');
   const [slide, setSlide] = useState<number | null>(null);
+  const [doc, setDoc] = useState<SavedQuote | null>(null);
+  const [quote, setQuote] = useState<Quote | null>(() => takePending(lectureId));
   const [loading, setLoading] = useState(true);
   const end = useRef<HTMLDivElement>(null);
+  const input = useRef<HTMLInputElement>(null);
   const own = lecture.data ? !lecture.data.course_id : false;
+  const pick = (q: Quote) => {
+    setQuote(q);
+    input.current?.focus();
+  };
+  useEffect(() => {
+    if (quote && !loading) input.current?.focus();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loading]);
 
   const open = async (id: string) => {
-    const chat = await apiFetch<{ mode: string; messages: Message[] }>(`/education/student/tutor/${id}`);
+    const chat = await apiFetch<{ mode: string; messages: Message[] }>(`${api}/tutor/${id}`);
     setSessionId(id);
     setMode(chat.mode);
     setMessages(chat.messages);
   };
   useEffect(() => {
-    apiFetch<{ session_id: string }[]>(`/education/student/lectures/${lectureId}/tutor`)
+    apiFetch<{ session_id: string }[]>(`${api}/lectures/${lectureId}/tutor`)
       .then((list) => (list.length ? open(list[0].session_id) : undefined))
       .catch((e) => setError(e.message))
       .finally(() => setLoading(false));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lectureId]);
   useEffect(() => {
     end.current?.scrollIntoView({ block: 'nearest' });
@@ -354,10 +456,12 @@ function Chat({ lectureId }: { lectureId: string }) {
     try {
       let id = sessionId;
       if (!id) {
-        id = (await apiFetch<{ session_id: string }>(`/education/student/lectures/${lectureId}/tutor`, { method: 'POST', body: JSON.stringify({ mode }) })).session_id;
+        id = (await apiFetch<{ session_id: string }>(`${api}/lectures/${lectureId}/tutor`, { method: 'POST', body: JSON.stringify({ mode }) })).session_id;
         setSessionId(id);
       }
-      const started = await apiFetch<Job>(`/education/student/tutor/${id}/messages`, { method: 'POST', body: JSON.stringify({ text: question }) });
+      const about = quote && { text: quote.text, content_id: quote.content_id, message_id: quote.message_id };
+      const started = await apiFetch<Job>(`${api}/tutor/${id}/messages`, { method: 'POST', body: JSON.stringify({ text: question, quote: about }) });
+      setQuote(null);
       setJob(started);
       await waitForJob(started.job_id, setJob);
       await open(id);
@@ -373,7 +477,8 @@ function Chat({ lectureId }: { lectureId: string }) {
   const cited = [...new Set(messages.flatMap((m) => m.slides))].sort((a, b) => a - b);
 
   return (
-    <WithSlide slide={slide} lecture={lecture.data} onClose={() => setSlide(null)}>
+    <WithSlide slide={slide} doc={doc} lecture={lecture.data} onSlide={setSlide} onClose={() => { setSlide(null); setDoc(null); }}>
+      {!professor && (
       <div className="nx-stack" style={{ gap: 8 }}>
         <span className="nx-label">{t('How should the tutor answer?')}</span>
         <div className="nx-modes" role="group" aria-label={t('How should the tutor answer?')}>
@@ -385,24 +490,33 @@ function Chat({ lectureId }: { lectureId: string }) {
           ))}
         </div>
       </div>
+      )}
 
       <section className="nx-card nx-chat" aria-live="polite" style={{ minHeight: 260 }}>
         {loading && <Loading />}
         {!loading && messages.length === 0 && !asked && (
           <p className="nx-muted">{t(own ? 'Ask about this file' : 'Ask about this lecture')}</p>
         )}
-        {messages.map((m) =>
-          m.sender === 'STUDENT' ? (
-            <div key={m.message_id} className="nx-bubble-me" dir="auto">
-              {m.text}
-            </div>
-          ) : (
-            <div key={m.message_id} className="nx-bubble-ai">
-              <PencilN size={26} />
-              <Answer text={m.text} onSlide={setSlide} current={slide} />
-            </div>
-          ),
-        )}
+        <ReadMode line={false} onAsk={pick}>
+          {messages.map((m) =>
+            m.sender !== 'TUTOR' ? (
+              <div key={m.message_id} className="nx-bubble-me" dir="auto">
+                {m.quote && <div className="nx-faint" style={{ marginBottom: 4 }}><bdi>“{m.quote.text.length > 160 ? `${m.quote.text.slice(0, 160)}…` : m.quote.text}”</bdi></div>}
+                {m.text}
+              </div>
+            ) : (
+              <div key={m.message_id} className="nx-bubble-ai">
+                <PencilN size={26} />
+                <div className="nx-stack" style={{ gap: 8, minWidth: 0, flex: 1 }}>
+                  <Quotable from={t('Tutor answer')} messageId={m.message_id}>
+                    <Answer text={m.text} onSlide={(n) => { setDoc(null); setSlide(n); }} current={slide} />
+                  </Quotable>
+                  <Sources quote={m.quote} own={own} slide={slide} doc={doc} onDoc={(q) => { setSlide(null); setDoc(q); }} onSlide={(n) => { setDoc(null); setSlide(n); }} />
+                </div>
+              </div>
+            ),
+          )}
+        </ReadMode>
         {asked && (
           <>
             <div className="nx-bubble-me" dir="auto">{asked}</div>
@@ -424,8 +538,10 @@ function Chat({ lectureId }: { lectureId: string }) {
       )}
 
       <ErrorLine text={error} />
+      {quote && <QuoteBox quote={quote} onRemove={() => setQuote(null)} />}
       <form onSubmit={send} style={{ display: 'flex', gap: 10 }}>
         <input
+          ref={input}
           className="nx-input"
           dir="auto"
           aria-label={t('Your question')}
@@ -440,9 +556,39 @@ function Chat({ lectureId }: { lectureId: string }) {
         </button>
       </form>
       <p className="nx-ai-line">
-        {t(own ? 'No person checks these answers, so open the page to be sure. Only you can see this chat.' : 'No person checks these answers, so open the slide to be sure. Only you can see this chat.')}
+        {t(own ? 'No person checks these answers, so open the page to be sure. Only you can see this chat.' : 'No person checks these answers, so open the slide to be sure. Only you can see this chat.')}{' '}
+        {t('Select any part of an answer to ask about it.')}
       </p>
     </WithSlide>
+  );
+}
+
+/** Under an answer about a selected part: the text it came from, [Summary] or [Explanation], and its slides. A part of
+ * a tutor answer has only the slide chips. */
+function Sources({ quote, own, slide, doc, onDoc, onSlide }: {
+  quote?: SavedQuote | null;
+  own: boolean;
+  slide: number | null;
+  doc: SavedQuote | null;
+  onDoc: (q: SavedQuote) => void;
+  onSlide: (n: number) => void;
+}) {
+  const { t, tf } = usePrefs();
+  if (!quote) return null;
+  const fromText = quote.kind !== 'ANSWER' && quote.content_id;
+  return (
+    <div className="nx-actions" style={{ gap: 6 }}>
+      {fromText && (
+        <button type="button" className={`nx-chip${doc?.content_id === quote.content_id && doc?.text === quote.text ? ' on' : ''}`} onClick={() => onDoc(quote)}>
+          {t(quote.kind === 'EXPLANATION' ? '[Explanation]' : '[Summary]')}
+        </button>
+      )}
+      {quote.slides.map((n) => (
+        <button key={n} type="button" className={`nx-chip${slide === n ? ' on' : ''}`} onClick={() => onSlide(n)}>
+          [{own ? `${t('Page')} ${n}` : tf('slide', { n })}]
+        </button>
+      ))}
+    </div>
   );
 }
 

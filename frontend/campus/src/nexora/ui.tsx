@@ -106,6 +106,31 @@ export const Icon = {
   ),
 };
 
+/** The side menu's icons (20 px, from the reference screens). */
+const side = (d: ReactNode) => () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" {...stroke} style={{ flex: 'none' }}>
+    {d}
+  </svg>
+);
+export const SideIcon = {
+  home: side(<path d="M4 11l8-7 8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z" />),
+  courses: side(<path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13" />),
+  calendar: side(<><rect x="4" y="5.5" width="16" height="14.5" rx="2" /><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" /></>),
+  drafts: side(<path d="M6 3.5h8.5L19 8v12.5H6zM9 12h6.5M9 16h4" />),
+  tutor: side(<path d="M4 5.5h16v11H11l-4.5 3.5v-3.5H4z" />),
+  progress: side(<path d="M5 19V12M12 19V5M19 19v-9" />),
+  menu: () => (
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" {...stroke} style={{ flex: 'none' }}>
+      <path d="M4 7h16M4 12h16M4 17h16" />
+    </svg>
+  ),
+  close: () => (
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" {...stroke} strokeWidth={2} style={{ flex: 'none' }}>
+      <path d="M6 6l12 12M18 6L6 18" />
+    </svg>
+  ),
+};
+
 /** The pencil N alone: the tutor's sign (logo/icon-education.svg). */
 export function PencilN({ size = 28 }: { size?: number }) {
   return (
@@ -335,3 +360,40 @@ export function Tabs<T extends string>({ tabs, value, onChange, label }: {
 
 /** Text people wrote inside a sentence in another language: numbers and full stops stay in place. */
 export const Own = ({ children }: { children: ReactNode }) => <bdi>{children}</bdi>;
+
+/** One line, one click (spec section 6): a name, a quiet line under it, a status and an arrow. The whole line is the link. */
+export function Line({ to, onClick, title, sub, status, tone }: {
+  to?: string;
+  onClick?: () => void;
+  title: ReactNode;
+  sub?: ReactNode;
+  status?: ReactNode;
+  tone?: 'warn' | 'good';
+}) {
+  const inner = (
+    <>
+      <span>
+        <span className="t"><bdi>{title}</bdi></span>
+        {sub ? <span className="d" dir="auto">{sub}</span> : null}
+      </span>
+      <span className={`s${tone ? ` ${tone}` : ''}`}>{status}</span>
+      <Icon.next />
+    </>
+  );
+  return to ? (
+    <a className="nx-line" href={to}>{inner}</a>
+  ) : (
+    <button type="button" className="nx-line" onClick={onClick}>{inner}</button>
+  );
+}
+
+/** The page title, with a quiet line over it ("Lecture 4") or under it (the course and its professor). */
+export function PageTitle({ title, over, under }: { title: ReactNode; over?: ReactNode; under?: ReactNode }) {
+  return (
+    <div className="nx-title">
+      {over ? <div className="over" dir="auto">{over}</div> : null}
+      <h1 dir="auto">{title}</h1>
+      {under ? <div className="under" dir="auto">{under}</div> : null}
+    </div>
+  );
+}

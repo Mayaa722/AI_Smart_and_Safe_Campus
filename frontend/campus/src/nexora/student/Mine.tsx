@@ -180,11 +180,7 @@ export function MyMaterial() {
                 </div>
                 <div className="nx-actions" style={{ gap: 4 }}>
                   {ok && (
-                    <>
-                      <a className="nx-btn quiet" href={href('reading', f.lecture_id)}>{t('Summary')}</a>
-                      <a className="nx-btn quiet" href={href('tutor', f.lecture_id)}>{t('Ask the tutor')}</a>
-                      <a className="nx-btn quiet" href={href('practice', f.lecture_id)}>{t('Practice')}</a>
-                    </>
+                    <a className="nx-btn quiet" href={href('reading', f.lecture_id)}>{t('Open')}</a>
                   )}
                   {f.file.status === 'FAILED' && (
                     <button type="button" className="nx-btn quiet" onClick={() => run('read', async () => { await apiFetch(`/education/student/own-files/${f.lecture_id}/process`, { method: 'POST' }); await reloadOwn(); })}>
@@ -201,7 +197,7 @@ export function MyMaterial() {
         </ul>
         {ownFiles && ownFiles.length > 0 && <p className="nx-faint">{count(ownFiles.length, 'file')}</p>}
       </section>
-      <p className="nx-ai-line">{t('AI works only from the file you choose, and no professor checks what it writes. Add only files that you are allowed to use.')}</p>
+      <p className="nx-ai-line">{t('Nexora uses only the file you choose, and no professor checks the result. Add only files that you are allowed to use.')}</p>
     </div>
   );
 }

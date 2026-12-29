@@ -1,13 +1,16 @@
-/** The professor's Education website: every page is an address after the #. */
+/** The professor's Education website: every page is an address after the #. One side menu (NAVIGATION-UPDATE):
+ * Home, Courses (with the open course's sections), Calendar, Drafts to review (with the number waiting) and Tutor. */
+import { useEffect, useState } from 'react';
 import type { User } from '../../types';
 import { usePrefs } from '../prefs';
 import { href, useRoute } from '../router';
-import { type Notice, Shell } from '../Shell';
-import { Icon } from '../ui';
+import { type InCourse, InCourseContext, type NavItem, type Notice, Shell } from '../Shell';
+import { SideIcon } from '../ui';
 import { ProfessorCourse } from './Course';
-import { ChangePicture, NewCourse, ProfessorCourses, ProfessorHome } from './Home';
+import { ChangePicture, NewCourse, ProfessorCourses, ProfessorHome, useOverview } from './Home';
 import { HandedIn, ItemEditor, ProfessorCalendar, StudentWork } from './Items';
-import { LectureUpload, NewDraft, ProfessorLecture, ReviewList, ReviewStudio } from './Lectures';
+import { DraftsToReview, LectureUpload, NewDraft, ProfessorLecture, ReviewStudio } from './Lectures';
+import { ProfessorTutor } from './Tutor';
 
 const linkOf = (n: Notice) => {
   const l = n.link ?? {};
@@ -17,41 +20,67 @@ const linkOf = (n: Notice) => {
   return href('home');
 };
 
+/** The pages that belong to one course: they show its sections in the menu. */
+const IN_COURSE = ['course', 'lecture', 'item-new', 'item-edit', 'work', 'picture'];
+
 export function ProfessorApp({ user, onSignedOut }: { user: User; onSignedOut: () => void }) {
   const { t } = usePrefs();
   const { parts } = useRoute();
   const [page = 'home', id = '', more = ''] = parts;
+  const overview = useOverview();
+  const [inCourse, setInCourse] = useState<InCourse | null>(null);
 
-  const nav = [
-    { id: 'home', label: t('Home'), to: href('home'), icon: Icon.home },
-    { id: 'courses', label: t('Courses'), to: href('courses'), icon: Icon.book },
-    { id: 'review', label: t('Review Studio'), to: href('review'), icon: Icon.chat },
-    { id: 'gradebook', label: t('Gradebook'), to: href('gradebook'), icon: Icon.chart },
+  // the number of drafts waiting, fresh after each page change
+  useEffect(() => {
+    const again = () => void overview.reload();
+    window.addEventListener('hashchange', again);
+    return () => window.removeEventListener('hashchange', again);
+  }, [overview.reload]);
+  useEffect(() => {
+    if (page === 'course') setInCourse({ courseId: id, section: more || 'lectures' });
+    else if (page === 'item-new') setInCourse({ courseId: id, section: 'assignments' });
+    else if (!IN_COURSE.includes(page)) setInCourse(null);
+  }, [page, id, more]);
+
+  const course = inCourse && overview.data?.courses.find((c) => c.course_id === inCourse.courseId);
+  const sections = ['announcements', 'lectures', 'assignments', 'students', 'grades'];
+  const names: Record<string, string> = {
+    announcements: t('Announcements'),
+    lectures: t('Lectures'),
+    assignments: t('Assignments'),
+    students: t('Students'),
+    grades: t('Grades'),
+  };
+  const nav: NavItem[] = [
+    { id: 'home', label: t('Home'), to: href('home'), icon: SideIcon.home },
+    {
+      id: 'courses',
+      label: t('Courses'),
+      to: href('courses'),
+      icon: SideIcon.courses,
+      sub: course
+        ? { title: course.title, active: inCourse!.section, items: sections.map((s) => ({ id: s, label: names[s], to: href('course', course.course_id, s) })) }
+        : undefined,
+    },
+    { id: 'calendar', label: t('Calendar'), to: href('calendar'), icon: SideIcon.calendar },
+    { id: 'review', label: t('Drafts to review'), to: href('review'), icon: SideIcon.drafts, count: overview.data?.drafts.length },
+    { id: 'tutor', label: t('Tutor'), to: href('tutor'), icon: SideIcon.tutor },
   ];
   const active =
-    {
-      home: 'home',
-      courses: 'courses',
-      course: 'courses',
-      'new-course': 'courses',
-      picture: 'courses',
-      lecture: 'courses',
-      upload: 'courses',
-      'item-new': 'courses',
-      'item-edit': 'courses',
-      work: 'gradebook',
-      gradebook: 'gradebook',
-      review: 'review',
-      draft: 'review',
-    }[page] ?? '';
+    page === 'courses' || page === 'new-course' || IN_COURSE.includes(page)
+      ? 'courses'
+      : page === 'review' || page === 'draft'
+        ? 'review'
+        : page === 'upload'
+          ? 'home'
+          : ['home', 'calendar', 'tutor'].includes(page)
+            ? page
+            : '';
 
   let body;
   switch (page) {
     case 'courses':
       body = <ProfessorCourses />;
-      break;
-    case 'gradebook':
-      body = <ProfessorCourses title="Gradebook" toTab="grades" />;
       break;
     case 'new-course':
       body = <NewCourse />;
@@ -60,7 +89,7 @@ export function ProfessorApp({ user, onSignedOut }: { user: User; onSignedOut: (
       body = <ChangePicture key={id} courseId={id} />;
       break;
     case 'course':
-      body = <ProfessorCourse key={id} courseId={id} />;
+      body = <ProfessorCourse key={id} courseId={id} section={more || 'lectures'} />;
       break;
     case 'lecture':
       body = <ProfessorLecture key={id} lectureId={id} />;
@@ -72,7 +101,7 @@ export function ProfessorApp({ user, onSignedOut }: { user: User; onSignedOut: (
       body = <NewDraft />;
       break;
     case 'review':
-      body = id ? <ReviewStudio key={id} contentId={id} /> : <ReviewList />;
+      body = id ? <ReviewStudio key={id} contentId={id} /> : <DraftsToReview />;
       break;
     case 'item-new':
       body = <ItemEditor key={id} courseId={id} />;
@@ -86,6 +115,9 @@ export function ProfessorApp({ user, onSignedOut }: { user: User; onSignedOut: (
     case 'calendar':
       body = <ProfessorCalendar />;
       break;
+    case 'tutor':
+      body = <ProfessorTutor lectureId={id} />;
+      break;
     default:
       body = <ProfessorHome />;
   }
@@ -98,8 +130,10 @@ export function ProfessorApp({ user, onSignedOut }: { user: User; onSignedOut: (
   );
 
   return (
-    <Shell user={user} onSignedOut={onSignedOut} nav={nav} active={active} linkOf={linkOf} menuExtra={timetable}>
-      {body}
-    </Shell>
+    <InCourseContext.Provider value={setInCourse}>
+      <Shell user={user} onSignedOut={onSignedOut} nav={nav} active={active} linkOf={linkOf} menuExtra={timetable}>
+        {body}
+      </Shell>
+    </InCourseContext.Provider>
   );
 }

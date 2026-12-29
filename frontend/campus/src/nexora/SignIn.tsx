@@ -1,8 +1,8 @@
 /** Sign in (spec: login). The same login as before, with its three messages. The "For testing only" box is loaded
  * only in development (npm run dev) and is left out of the production build. */
-import { FormEvent, lazy, Suspense, useEffect, useState } from 'react';
+import { FormEvent, lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { loginCampus } from '../api';
-import { NexoraLogo } from '../components/NexoraLogo';
+import { MovingLogo, useMovingLogo } from './MovingLogo';
 import type { User } from '../types';
 import { usePrefs } from './prefs';
 import { LanguageSwitch, ModeSwitch } from './Shell';
@@ -51,6 +51,8 @@ export function SignIn({ onSignedIn }: { onSignedIn: (user: User) => void }) {
     void signIn(email, password);
   };
 
+  const logo = useRef<HTMLDivElement>(null);
+  useMovingLogo(logo);
   return (
     <div className="nx" data-theme={theme}>
       <div className="nx-login">
@@ -59,8 +61,8 @@ export function SignIn({ onSignedIn }: { onSignedIn: (user: User) => void }) {
           <ModeSwitch />
         </div>
         <main className="nx-login-box">
-          <div role="img" aria-label="Nexora" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
-            <NexoraLogo height={48} />
+          <div ref={logo} role="img" aria-label="Nexora" tabIndex={-1} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
+            <MovingLogo height={82} kind="signIn" />
             <p className="nx-muted">{t('Learning, well-being and safety in one place.')}</p>
           </div>
           <form className="nx-card nx-stack" style={{ gap: 16 }} onSubmit={submit}>

@@ -1,12 +1,13 @@
-/** The frame of every Education page (spec section 6): safety line, top bar with the bell and the account menu,
- * the emergency box, and the menu at the bottom on a phone. */
+/** The frame of every Education page (spec section 6, NAVIGATION-UPDATE): the safety line, one side menu with the open
+ * course's sections, the top of the page with light and dark, the bell and the account menu, the emergency box, and on
+ * the student's home page on a phone the menu at the bottom. */
 import { createContext, ReactElement, ReactNode, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { apiFetch, connectCampusSocket, logoutCampus } from '../api';
-import { NexoraLogo } from '../components/NexoraLogo';
+import { MovingLogo, useMovingLogo } from './MovingLogo';
 import type { CampusAlert, User } from '../types';
 import { usePrefs } from './prefs';
 import { href } from './router';
-import { Icon } from './ui';
+import { Icon, SideIcon } from './ui';
 
 interface Session {
   user: User;
@@ -15,11 +16,29 @@ interface Session {
 const SessionContext = createContext<Session | null>(null);
 export const useSession = () => useContext(SessionContext)!;
 
+/** The course a page belongs to, so the side menu shows its name and sections, and which section is marked. */
+export interface InCourse {
+  courseId: string;
+  section: string;
+}
+export const InCourseContext = createContext<(c: InCourse | null) => void>(() => {});
+/** Pages inside a course (a lecture, an assignment, one student's work) keep its section marked. */
+export function useInCourse(courseId: string | null | undefined, section: string) {
+  const set = useContext(InCourseContext);
+  useEffect(() => {
+    if (courseId) set({ courseId, section });
+  }, [courseId, section, set]);
+}
+
 export interface NavItem {
   id: string;
   label: string;
   to: string;
   icon: () => ReactElement;
+  /** a number waiting, like the drafts to review; nothing at 0 */
+  count?: number;
+  /** what opens under it: the open course's sections, or My material under Tutor */
+  sub?: { title?: string; items: { id: string; label: string; to: string }[]; active?: string; menuOnly?: boolean };
 }
 
 interface Props {
@@ -33,6 +52,10 @@ interface Props {
   linkOf: (n: Notice) => string;
   /** Extra line in the account menu (the professor's Timetable line). */
   menuExtra?: ReactNode;
+  /** Below a thin line at the bottom of the side menu (Well-being). */
+  bottom?: NavItem;
+  /** The student's home page keeps its menu at the bottom on a phone. */
+  phoneMenu?: boolean;
   children: ReactNode;
 }
 
@@ -45,7 +68,7 @@ export interface Notice {
   read: boolean;
 }
 
-export function Shell({ user, onSignedOut, nav, active, module = 'education', linkOf, menuExtra, children }: Props) {
+export function Shell({ user, onSignedOut, nav, active, module = 'education', linkOf, menuExtra, bottom, phoneMenu, children }: Props) {
   const { theme, t } = usePrefs();
   const [alerts, setAlerts] = useState<CampusAlert[] | null>(null);
   const [connected, setConnected] = useState(false);
@@ -89,38 +112,86 @@ export function Shell({ user, onSignedOut, nav, active, module = 'education', li
         </a>
         <Safety alerts={activeAlerts} known={alerts !== null && connected} onAcknowledged={(id) =>
           setAlerts((list) => list && list.map((a) => (a.alert_id === id ? { ...a, acknowledged: true } : a)))} />
-        <header className="nx-top">
-          <a className="nx-brand" href={href('home')} aria-label={t('Nexora home')}>
-            <NexoraLogo height={30} />
-            <span className="nx-brand-name">{t(module === 'wellbeing' ? 'Well-being' : 'Education')}</span>
-          </a>
-          <nav className="nx-nav" aria-label={t('Main')}>
-            {nav.map((item) => (
-              <a key={item.id} href={item.to} className={active === item.id ? 'on' : ''} aria-current={active === item.id ? 'page' : undefined}>
+        <div className="nx-shell">
+          <SideMenu nav={nav} active={active} module={module} bottom={bottom} />
+          <div className="nx-body">
+            <div className="nx-top">
+              <ModeSwitch />
+              <Bell linkOf={linkOf} />
+              <Account user={user} onSignOut={signOut} extra={menuExtra} />
+            </div>
+            <main id="nx-main" tabIndex={-1} style={{ outline: 'none', flex: 1, display: 'flex', flexDirection: 'column' }}>
+              {children}
+            </main>
+          </div>
+        </div>
+        {phoneMenu && (
+          <nav className="nx-phone-menu" aria-label={t('Main')}>
+            {[...nav, ...(bottom ? [bottom] : [])].map((item) => (
+              <button key={item.id} type="button" className={active === item.id ? 'on' : ''} aria-current={active === item.id ? 'page' : undefined}
+                onClick={() => (window.location.hash = item.to)}>
+                <item.icon />
                 {item.label}
-              </a>
+              </button>
             ))}
           </nav>
-          <div className="nx-tools">
-            <ModeSwitch />
-            <Bell linkOf={linkOf} />
-            <Account user={user} onSignOut={signOut} extra={menuExtra} />
-          </div>
-        </header>
-        <main id="nx-main" tabIndex={-1} style={{ outline: 'none', flex: 1, display: 'flex', flexDirection: 'column' }}>
-          {children}
-        </main>
-        <nav className="nx-phone-menu" aria-label={t('Main')}>
-          {nav.map((item) => (
-            <button key={item.id} type="button" className={active === item.id ? 'on' : ''} aria-current={active === item.id ? 'page' : undefined}
-              onClick={() => (window.location.hash = item.to)}>
-              <item.icon />
-              {item.label}
-            </button>
-          ))}
-        </nav>
+        )}
       </div>
     </SessionContext.Provider>
+  );
+}
+
+// ---------- the side menu ----------
+
+function SideMenu({ nav, active, module, bottom }: { nav: NavItem[]; active: string; module: string; bottom?: NavItem }) {
+  const { t } = usePrefs();
+  const [open, setOpen] = useState(false); // the phone's "Menu"
+  const brand = useRef<HTMLAnchorElement>(null);
+  useMovingLogo(brand);
+  useEffect(() => {
+    const close = () => setOpen(false);
+    window.addEventListener('hashchange', close);
+    return () => window.removeEventListener('hashchange', close);
+  }, []);
+  const item = (n: NavItem) => (
+    <a className={`nx-i${active === n.id ? ' on' : ''}`} href={n.to} aria-current={active === n.id && !n.sub?.active ? 'page' : undefined}>
+      <n.icon />
+      <span>{n.label}</span>
+      {!!n.count && <b>{n.count}</b>}
+    </a>
+  );
+  return (
+    <aside className="nx-side">
+      <div className={`nx-in${open ? ' open' : ''}`}>
+        <div className="nx-brand">
+          <a ref={brand} href={href('home')} aria-label={t('Nexora home')}>
+            {module === 'education' ? <MovingLogo height={45} /> : null}
+            <span>{t(module === 'wellbeing' ? 'Well-being' : 'Education')}</span>
+          </a>
+          <button type="button" className="nx-burger" aria-expanded={open} aria-label={t('Menu')} onClick={() => setOpen(!open)}>
+            {open ? <SideIcon.close /> : <SideIcon.menu />}
+          </button>
+        </div>
+        <nav className="nx-nav" aria-label={t('Main')}>
+          {nav.map((n) => (
+            <div key={n.id} style={{ display: 'contents' }}>
+              {item(n)}
+              {n.sub && n.sub.items.length > 0 && (
+                <div className={`nx-sub${n.sub.menuOnly ? ' menu-only' : ''}`}>
+                  {n.sub.title && <div className="nx-cn" dir="auto">{n.sub.title}</div>}
+                  {n.sub.items.map((s) => (
+                    <a key={s.id} href={s.to} aria-current={n.sub!.active === s.id ? 'page' : undefined}>
+                      {s.label}
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
+        </nav>
+        {bottom && <div className="nx-well">{item(bottom)}</div>}
+      </div>
+    </aside>
   );
 }
 

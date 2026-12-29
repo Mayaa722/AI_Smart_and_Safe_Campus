@@ -1,12 +1,10 @@
-/** One course, professor side: Lectures, Assignments, Students, Grades and Announcements. */
+/** One course, professor side: its sections (in the side menu) Announcements, Lectures, Assignments, Students, Grades. */
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import { apiFetch } from '../../api';
-import { CoursePicture } from '../CoursePicture';
 import { type Announcement, type Content, type CourseView, type GradeValue, type Item, type Lecture, type Material, type Participant, type Submission, useAction, useLoad } from '../data';
 import { usePrefs } from '../prefs';
-import { href, useRoute, withQuery } from '../router';
-import { Back } from '../student/shared';
-import { Empty, ErrorLine, Failed, Loading, Tabs } from '../ui';
+import { href, withQuery } from '../router';
+import { Empty, ErrorLine, Failed, Line, Loading, PageTitle } from '../ui';
 import type { ProfessorItem } from './Home';
 
 type Tab = 'lectures' | 'assignments' | 'students' | 'grades' | 'announcements';
@@ -21,10 +19,9 @@ interface LectureDetail extends Lecture {
   content: Content[];
 }
 
-export function ProfessorCourse({ courseId }: { courseId: string }) {
+export function ProfessorCourse({ courseId, section }: { courseId: string; section: string }) {
   const { t, count } = usePrefs();
-  const { parts } = useRoute();
-  const tab = (['lectures', 'assignments', 'students', 'grades', 'announcements'].includes(parts[2]) ? parts[2] : 'lectures') as Tab;
+  const tab = (['lectures', 'assignments', 'students', 'grades', 'announcements'].includes(section) ? section : 'lectures') as Tab;
   const courses = useLoad<CourseView[]>('/education/professor/courses');
   const course = courses.data?.find((c) => c.course_id === courseId);
   const lectures = useLoad<Lecture[]>(`/education/professor/courses/${courseId}/lectures`);
@@ -35,45 +32,24 @@ export function ProfessorCourse({ courseId }: { courseId: string }) {
   if (!course) return <div className="nx-main"><Failed text={t('This course is not one of yours.')} /></div>;
   const shown = (lectures.data ?? []).filter((l) => !l.hidden);
   const students = book.data?.participants.length ?? 0;
+  const names: Record<Tab, string> = {
+    announcements: t('Announcements'),
+    lectures: t('Lectures'),
+    assignments: t('Assignments'),
+    students: t('Students'),
+    grades: t('Grades'),
+  };
 
   return (
     <div className="nx-main wide">
-      <Back to={href('courses')} label={t('All courses')} />
-      <div className="nx-split">
-        <div style={{ display: 'flex', gap: 22, alignItems: 'center' }}>
-          <div style={{ width: 150 }}>
-            <CoursePicture course={course} height={84} />
-          </div>
-          <div>
-            <h1 dir="auto">{course.title}</h1>
-            <p className="nx-muted">
-              <bdi>{course.code}</bdi> · {count(shown.length, 'lecture')}, {count(students, 'student')}
-            </p>
-          </div>
-        </div>
+      <div className="nx-split" style={{ alignItems: 'flex-end' }}>
+        <PageTitle title={names[tab]} under={<><bdi>{course.title}</bdi>{tab === 'lectures' || tab === 'students' ? `, ${count(shown.length, 'lecture')}, ${count(students, 'student')}` : ''}</>} />
         <div className="nx-actions">
-          {tab === 'lectures' && (
-            <>
-              <a className="nx-btn" href={withQuery(href('draft'), { course: courseId })}>{t('New draft')}</a>
-              <a className="nx-btn main" href={withQuery(href('upload'), { course: courseId })}>{t('Upload a lecture')}</a>
-            </>
-          )}
+          {tab === 'lectures' && <a className="nx-btn main" href={withQuery(href('upload'), { course: courseId })}>{t('Upload a lecture')}</a>}
           {tab === 'assignments' && <a className="nx-btn main" href={href('item-new', courseId)}>{t('New assignment')}</a>}
         </div>
       </div>
-      <Tabs<Tab>
-        label={course.title}
-        value={tab}
-        onChange={(id) => (window.location.hash = href('course', courseId, id))}
-        tabs={[
-          { id: 'lectures', label: t('Lectures') },
-          { id: 'assignments', label: t('Assignments') },
-          { id: 'students', label: t('Students') },
-          { id: 'grades', label: t('Grades') },
-          { id: 'announcements', label: t('Announcements') },
-        ]}
-      />
-      <div role="tabpanel" className="nx-stack" style={{ gap: 24 }}>
+      <div className="nx-stack" style={{ gap: 24 }}>
         {tab === 'lectures' && <Lectures courseId={courseId} lectures={lectures} />}
         {tab === 'assignments' && <Assignments courseId={courseId} />}
         {tab === 'students' && <Students courseId={courseId} book={book} />}
@@ -120,7 +96,7 @@ function Lectures({ courseId, lectures }: { courseId: string; lectures: ReturnTy
     if (!pub && !todo) return t('None');
     return [pub && `${pub} ${t('published')}`, todo && `${todo} ${t('to review')}`].filter(Boolean).join(', ');
   };
-  const waiting = (d?: LectureDetail) => d?.content.find((c) => c.status === 'VALIDATED' || c.status === 'APPROVED');
+  const warned = (d?: LectureDetail) => d?.content.some((c) => (c.status === 'VALIDATED' || c.status === 'APPROVED') && c.warnings.length > 0);
 
   return (
     <>
@@ -130,69 +106,31 @@ function Lectures({ courseId, lectures }: { courseId: string; lectures: ReturnTy
           <a className="nx-btn main" href={withQuery(href('upload'), { course: courseId })}>{t('Upload a lecture')}</a>
         </Empty>
       ) : (
-        <div className="nx-table-wrap">
-          <table className="nx-table">
-            <thead>
-              <tr>
-                <th scope="col">{t('Lecture')}</th>
-                <th scope="col">{t('Summary')}</th>
-                <th scope="col">{t('Explanations')}</th>
-                <th scope="col">{t('Actions')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {shown.map((l) => {
-                const d = details[l.lecture_id];
-                const draft = waiting(d);
-                return (
-                  <tr key={l.lecture_id}>
-                    <th scope="row" style={{ textAlign: 'start', fontWeight: 500, padding: '14px 16px' }}>
-                      {l.sequence}. <bdi>{l.title}</bdi>
-                    </th>
-                    <td>{summary(d)}</td>
-                    <td>{explanations(d)}</td>
-                    <td>
-                      <div className="nx-actions" style={{ gap: 4 }}>
-                        {draft ? (
-                          <a className="nx-btn quiet" href={href('review', draft.content_id)}>{t('Review')}</a>
-                        ) : (
-                          <a className="nx-btn quiet" href={href('lecture', l.lecture_id)}>{t('Open')}</a>
-                        )}
-                        <button type="button" className="nx-btn quiet" onClick={() => act(l.lecture_id, 'hide')}>{t('Hide')}</button>
-                      </div>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+        <ul className="nx-lines" aria-label={t('Lectures')}>
+          {shown.map((l) => {
+            const d = details[l.lecture_id];
+            return (
+              <li key={l.lecture_id}>
+                <Line to={href('lecture', l.lecture_id)} title={`${l.sequence}. ${l.title}`}
+                  sub={d ? `${t('Summary')}: ${summary(d)}. ${t('Explanations')}: ${explanations(d)}` : ''} tone={warned(d) ? 'warn' : undefined} />
+              </li>
+            );
+          })}
+        </ul>
       )}
       {hidden.length > 0 && (
-        <section className="nx-card">
+        <section className="nx-stack" style={{ gap: 14 }}>
           <h2>{t('Hidden lectures')}</h2>
           <p className="nx-muted nx-small">{t('Students can’t see these. Restoring one brings back everything published in it.')}</p>
-          <ul className="nx-list hair open">
+          <ul className="nx-lines">
             {hidden.map((l) => (
-              <li key={l.lecture_id} className="nx-split">
-                <bdi>{l.title}</bdi>
-                <button type="button" className="nx-btn" onClick={() => act(l.lecture_id, 'restore')}>{t('Restore')}</button>
+              <li key={l.lecture_id}>
+                <Line to={href('lecture', l.lecture_id)} title={`${l.sequence}. ${l.title}`} status={t('Hidden')} />
               </li>
             ))}
           </ul>
         </section>
       )}
-      <section className="nx-card">
-        <h2 style={{ marginBottom: 6 }}>{t('Later in this course')}</h2>
-        <ul className="nx-list hair open">
-          {['Live class quizzes', 'Face attendance', 'Student analytics'].map((x) => (
-            <li key={x} className="nx-split nx-muted">
-              <span>{t(x)}</span>
-              <span className="nx-soon-tag">{t('Coming soon · GRAD II')}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
     </>
   );
 }
@@ -217,43 +155,27 @@ function Assignments({ courseId }: { courseId: string }) {
         <a className="nx-btn main" href={href('item-new', courseId)}>{t('New assignment')}</a>
       </Empty>
     );
+  const status = (i: ProfessorItem) =>
+    i.draft ? t('Draft, only you see it') : i.published_at ? t('Grades shown') : i.to_grade > 0 ? `${t('To grade')}: ${i.to_grade}` : t('Shown to students');
   return (
-    <div className="nx-table-wrap">
-      <table className="nx-table">
-        <thead>
-          <tr>
-            <th scope="col">{t('Assignment')}</th>
-            <th scope="col">{t('Due')}</th>
-            <th scope="col" className="num">{t('Out of')}</th>
-            <th scope="col">{t('Handed in')}</th>
-            <th scope="col">{t('Status')}</th>
-            <th scope="col">{t('Students can review')}</th>
-            <th scope="col">{t('Actions')}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {mine.map((i) => (
-            <tr key={i.item_id}>
-              <th scope="row" style={{ textAlign: 'start', fontWeight: 500, padding: '14px 16px' }}>
-                <bdi>{i.title}</bdi>
-                {i.kind === 'EXAM' && <span className="nx-muted"> · {t('Exam')}</span>}
-              </th>
-              <td>{i.due_at ? date(i.due_at, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—'}</td>
-              <td className="num">{i.max_score}</td>
-              <td>{i.hand_in === 'ELSEWHERE' ? t('Outside Nexora') : tf('ofTotal', { n: i.handed_in, of: i.students })}</td>
-              <td>{i.draft ? t('Draft, only you see it') : i.published_at ? t('Grades shown') : t('Shown to students')}</td>
-              <td>{i.kind === 'EXAM' ? '—' : review[i.review_from]}</td>
-              <td>
-                <div className="nx-actions" style={{ gap: 4 }}>
-                  <a className="nx-btn quiet" href={href('work', i.item_id)}>{t('Open work')}</a>
-                  <a className="nx-btn quiet" href={href('item-edit', i.item_id)}>{t('Edit')}</a>
-                </div>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <ul className="nx-lines" aria-label={t('Assignments')}>
+      {mine.map((i) => (
+        <li key={i.item_id}>
+          <Line
+            to={i.draft ? href('item-edit', i.item_id) : href('work', i.item_id)}
+            title={i.kind === 'EXAM' ? `${i.title} · ${t('Exam')}` : i.title}
+            sub={[
+              i.due_at ? `${t('Due')} ${date(i.due_at, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}` : t('No due date'),
+              `${t('Out of')} ${i.max_score}`,
+              i.hand_in === 'ELSEWHERE' ? t('Outside Nexora') : `${t('Handed in')} ${tf('ofTotal', { n: i.handed_in, of: i.students })}`,
+              i.kind === 'EXAM' ? '' : `${t('Students can review')}: ${review[i.review_from]}`,
+            ].filter(Boolean).join(' · ')}
+            status={status(i)}
+            tone={i.to_grade > 0 && !i.draft ? 'warn' : undefined}
+          />
+        </li>
+      ))}
+    </ul>
   );
 }
 

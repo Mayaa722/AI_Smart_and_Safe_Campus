@@ -62,6 +62,8 @@ export const PLURALS = {
   day: { en: ['day', 'days'], ar: ['يوم واحد', 'يومان', '{n} أيام', '{n} يومًا', '{n} يوم'] },
   hour: { en: ['hour', 'hours'], ar: ['ساعة واحدة', 'ساعتان', '{n} ساعات', '{n} ساعة', '{n} ساعة'] },
   minute: { en: ['minute', 'minutes'], ar: ['دقيقة واحدة', 'دقيقتان', '{n} دقائق', '{n} دقيقة', '{n} دقيقة'] },
+  explanation: { en: ['explanation', 'explanations'], ar: ['شرح واحد', 'شرحان', '{n} شروح', '{n} شرحًا', '{n} شرح'] },
+  draft: { en: ['draft', 'drafts'], ar: ['مسودة واحدة', 'مسودتان', '{n} مسودات', '{n} مسودة', '{n} مسودة'] },
   assignment: { en: ['assignment', 'assignments'], ar: ['تكليف واحد', 'تكليفان', '{n} تكليفات', '{n} تكليفًا', '{n} تكليف'] },
 } as const;
 
