@@ -180,7 +180,7 @@ p { overflow-wrap: anywhere; }
 :root[data-theme='dark'] .lens-gap, .on-watch .lens-gap, .screen .lens-gap { fill: #0f172a; }
 :root[data-theme='dark'] .lens-eye, .on-watch .lens-eye, .screen .lens-eye { fill: #3b78ff; }
 /* Every 30 seconds the lens looks left, looks right, and blinks */
-.lens-lid, .lens-look { transform-box: fill-box; transform-origin: center; }
+.lens-lid, .lens-wink, .lens-look { transform-box: fill-box; transform-origin: center; }
 .lens-lid { animation: lens-blink 30s ease-in-out infinite; }
 .lens-look { animation: lens-look 30s ease-in-out infinite; }
 @keyframes lens-look {
@@ -189,8 +189,13 @@ p { overflow-wrap: anywhere; }
   91%, 94% { transform: translateX(20px); }
 }
 @keyframes lens-blink {
-  0%, 97%, 100% { transform: none; }
-  98.5% { transform: scaleY(0.08); }
+  0%, 98.667%, 100% { transform: none; } /* the last 0.4 seconds */
+  99.333% { transform: scaleY(0.08); }
+}
+/* One blink when the mouse enters */
+.lens-wink { animation: lens-wink 0.4s ease-in-out; }
+@keyframes lens-wink {
+  50% { transform: scaleY(0.08); }
 }
 
 .notice { display: flex; align-items: center; gap: 14px; margin: 10px var(--side) 0; width: calc(100% - 2 * var(--side)); padding: 8px 18px; border-radius: 9px; }
@@ -847,5 +852,5 @@ article:has(.cover:hover) h3 { text-decoration: underline; text-underline-offset
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
-  .warning-window, .lens-lid, .lens-look { animation: none; }
+  .warning-window, .lens-lid, .lens-wink, .lens-look { animation: none; }
 }
