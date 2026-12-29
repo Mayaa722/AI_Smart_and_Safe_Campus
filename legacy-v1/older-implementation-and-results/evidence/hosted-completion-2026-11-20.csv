@@ -1,0 +1,15 @@
+lecture,arm,pages,pages_processed,guide_chapters,summary_generated,guide_generated,quiz_generated,tutor_cases_with_output,tutor_cases_planned,all_features_generated
+iot,gemini,50,50,25,True,True,8,8,8,True
+calculus,gemini,33,33,17,True,True,8,8,8,True
+software,gemini,46,46,23,True,True,8,8,8,True
+big_data,gemini,86,86,43,True,True,8,8,8,True
+cloud,gemini,36,36,18,True,True,8,8,8,True
+data_analysis,gemini,59,59,30,True,True,8,8,8,True
+nlp,gemini,50,50,25,True,True,8,8,8,True
+iot,groq,50,50,4,True,False,8,6,8,False
+calculus,groq,33,33,1,True,False,0,0,8,False
+software,groq,46,24,0,False,False,0,0,8,False
+big_data,groq,86,10,0,False,False,0,0,8,False
+cloud,groq,36,0,0,False,False,0,0,8,False
+data_analysis,groq,59,0,0,False,False,0,0,8,False
+nlp,groq,50,0,0,False,False,0,0,8,False

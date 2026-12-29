@@ -2,6 +2,8 @@
 
 **Completed comparison:** [Thesis handoff, methodology, results and pull instructions](research/benchmarking-handoff/README.md).
 
+**Earlier Abdullah/Montasser prototype:** [Older implementation and results](legacy-v1/older-implementation-and-results/README.md).
+
 Use the **benchmarking** branch for the seven-lecture comparison. Each version has its own launcher. All three share the same retrieval code, lecture evidence, prompts A and B, local checks and Nemotron judge. The [backend](https://github.com/Mayaa722/AI_Smart_and_Safe_Campus/tree/Mohamed_Montasser) runs separately.
 
 | Writer version | Launcher in `benchmark/` | Keys for writing |

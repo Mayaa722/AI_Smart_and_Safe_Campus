@@ -1,0 +1,113 @@
+arm,case,lecture,case_type,gold_pages,retrieved_pages,precision,recall,mrr,ndcg,hit_rate,complete,query_ms
+lexical,I01,iot,diagram,49,49 43 39 8,0.25,1.0,1.0,1.0,1,1,4.704200000560377
+lexical,I02,iot,diagram,50,50 48 14 9,0.25,1.0,1.0,1.0,1,1,2.9881000009481795
+lexical,I03,iot,conceptual,27,27 9 13 49,0.25,1.0,1.0,1.0,1,1,2.756899997621076
+lexical,I04,iot,insufficient,,48 49 9 50,,,,,,,3.056300000025658
+dense,I01,iot,diagram,49,49 43 16 42,0.25,1.0,1.0,1.0,1,1,31.74850000141305
+dense,I02,iot,diagram,50,50 28 9 18,0.25,1.0,1.0,1.0,1,1,20.973200000298675
+dense,I03,iot,conceptual,27,27 40 44 33,0.25,1.0,1.0,1.0,1,1,20.620300001610303
+dense,I04,iot,insufficient,,48 49 50 16,,,,,,,22.942699997656746
+hybrid,I01,iot,diagram,49,49 43 39 8,0.25,1.0,1.0,1.0,1,1,43.55370000121184
+hybrid,I02,iot,diagram,50,50 9 48 18,0.25,1.0,1.0,1.0,1,1,27.868400000443216
+hybrid,I03,iot,conceptual,27,27 22 31 30,0.25,1.0,1.0,1.0,1,1,32.27999999944586
+hybrid,I04,iot,insufficient,,48 49 50 9,,,,,,,29.893800001445925
+hybrid_rerank,I01,iot,diagram,49,49 42 39 43,0.25,1.0,1.0,1.0,1,1,2361.7831000010483
+hybrid_rerank,I02,iot,diagram,50,50 28 48 37,0.25,1.0,1.0,1.0,1,1,1249.5741999991878
+hybrid_rerank,I03,iot,conceptual,27,27 40 44 11,0.25,1.0,1.0,1.0,1,1,1993.8910999990185
+hybrid_rerank,I04,iot,insufficient,,49 50 9 48,,,,,,,1465.7494999992196
+lexical,C01,calculus,formula,8,8 24 7 26,0.25,1.0,1.0,1.0,1,1,5.573200000071665
+lexical,C02,calculus,graph,29,27 29 26 25,0.25,1.0,0.5,0.6309297535714575,1,1,5.198300001211464
+lexical,C03,calculus,multipart_formula,5 6,7 16 8 10,0.0,0.0,0.0,0.0,0,0,4.199999999400461
+lexical,C04,calculus,worked_formula,33,33 21 20 22,0.25,1.0,1.0,1.0,1,1,3.3001999981934205
+dense,C01,calculus,formula,8,8 7 24 3,0.25,1.0,1.0,1.0,1,1,18.88379999945755
+dense,C02,calculus,graph,29,29 27 26 25,0.25,1.0,1.0,1.0,1,1,23.303499998291954
+dense,C03,calculus,multipart_formula,5 6,6 5 16 7,0.5,1.0,1.0,1.0,1,1,37.66399999949499
+dense,C04,calculus,worked_formula,33,33 21 20 19,0.25,1.0,1.0,1.0,1,1,24.699800000234973
+hybrid,C01,calculus,formula,8,8 7 24 26,0.25,1.0,1.0,1.0,1,1,23.781700001563877
+hybrid,C02,calculus,graph,29,27 29 26 25,0.25,1.0,0.5,0.6309297535714575,1,1,28.87379999810946
+hybrid,C03,calculus,multipart_formula,5 6,7 16 8 5,0.25,0.5,0.25,0.2640681225725909,1,0,33.57080000205315
+hybrid,C04,calculus,worked_formula,33,33 21 20 19,0.25,1.0,1.0,1.0,1,1,29.99179999824264
+hybrid_rerank,C01,calculus,formula,8,24 7 8 26,0.25,1.0,0.3333333333333333,0.5,1,1,2623.3627000001434
+hybrid_rerank,C02,calculus,graph,29,29 27 18 15,0.25,1.0,1.0,1.0,1,1,2403.8345999979356
+hybrid_rerank,C03,calculus,multipart_formula,5 6,5 6 7 8,0.5,1.0,1.0,1.0,1,1,2624.207499997283
+hybrid_rerank,C04,calculus,worked_formula,33,33 20 21 19,0.25,1.0,1.0,1.0,1,1,2618.485700000747
+lexical,S01,software,diagram,7,7 9 19 4,0.25,1.0,1.0,1.0,1,1,4.063600001245504
+lexical,S02,software,application,18 19,19 18 44 33,0.5,1.0,1.0,1.0,1,1,4.139699998631841
+lexical,S03,software,conceptual,15,15 13 18 28,0.25,1.0,1.0,1.0,1,1,3.497000001516426
+lexical,S04,software,insufficient,,43 44 11 15,,,,,,,3.714999998919666
+dense,S01,software,diagram,7,7 16 4 25,0.25,1.0,1.0,1.0,1,1,22.735300000931602
+dense,S02,software,application,18 19,19 20 18 11,0.5,1.0,1.0,0.9197207891481876,1,1,26.267400000506314
+dense,S03,software,conceptual,15,15 13 14 8,0.25,1.0,1.0,1.0,1,1,18.297000002348796
+dense,S04,software,insufficient,,43 19 17 7,,,,,,,20.728400002553826
+hybrid,S01,software,diagram,7,7 4 29 25,0.25,1.0,1.0,1.0,1,1,33.327299999655224
+hybrid,S02,software,application,18 19,19 18 20 33,0.5,1.0,1.0,1.0,1,1,30.339500000991393
+hybrid,S03,software,conceptual,15,15 13 14 18,0.25,1.0,1.0,1.0,1,1,25.3828999993857
+hybrid,S04,software,insufficient,,43 44 19 11,,,,,,,28.914000002259854
+hybrid_rerank,S01,software,diagram,7,29 19 7 9,0.25,1.0,0.3333333333333333,0.5,1,1,1321.2314999982482
+hybrid_rerank,S02,software,application,18 19,19 18 20 33,0.5,1.0,1.0,1.0,1,1,1752.1398999997473
+hybrid_rerank,S03,software,conceptual,15,15 13 8 18,0.25,1.0,1.0,1.0,1,1,1348.5454999972717
+hybrid_rerank,S04,software,insufficient,,17 11 2 10,,,,,,,1305.2062999995542
+lexical,B01,big_data,table_application,17,20 17 16 18,0.25,1.0,0.5,0.6309297535714575,1,1,4.112599999643862
+lexical,B02,big_data,graph,23,23 19 29 11,0.25,1.0,1.0,1.0,1,1,4.364000000350643
+lexical,B03,big_data,table_calculation,55,55 50 80 45,0.25,1.0,1.0,1.0,1,1,5.521899998711888
+lexical,B04,big_data,multipage,12,9 11 13 10,0.0,0.0,0.0,0.0,0,0,4.487700000026962
+dense,B01,big_data,table_application,17,20 14 10 18,0.0,0.0,0.0,0.0,0,0,22.586900002352195
+dense,B02,big_data,graph,23,23 19 21 15,0.25,1.0,1.0,1.0,1,1,23.135799998271978
+dense,B03,big_data,table_calculation,55,55 63 51 66,0.25,1.0,1.0,1.0,1,1,30.479599998216145
+dense,B04,big_data,multipage,12,9 11 12 13,0.25,1.0,0.3333333333333333,0.5,1,1,22.951999999349937
+hybrid,B01,big_data,table_application,17,20 17 14 18,0.25,1.0,0.5,0.6309297535714575,1,1,25.891699999192497
+hybrid,B02,big_data,graph,23,23 19 15 11,0.25,1.0,1.0,1.0,1,1,28.118199999880744
+hybrid,B03,big_data,table_calculation,55,55 50 54 66,0.25,1.0,1.0,1.0,1,1,33.29180000218912
+hybrid,B04,big_data,multipage,12,9 11 13 12,0.25,1.0,0.25,0.43067655807339306,1,1,26.657200000045123
+hybrid_rerank,B01,big_data,table_application,17,20 16 17 14,0.25,1.0,0.3333333333333333,0.5,1,1,1498.3016999976826
+hybrid_rerank,B02,big_data,graph,23,23 19 15 21,0.25,1.0,1.0,1.0,1,1,1812.1031999980914
+hybrid_rerank,B03,big_data,table_calculation,55,55 54 50 66,0.25,1.0,1.0,1.0,1,1,3262.4445000001288
+hybrid_rerank,B04,big_data,multipage,12,9 11 13 20,0.0,0.0,0.0,0.0,0,0,1511.4581000016187
+lexical,CL01,cloud,application,16,16 14 7 5,0.25,1.0,1.0,1.0,1,1,3.717999999935273
+lexical,CL02,cloud,multipage,15 17,17 18 15 6,0.5,1.0,1.0,0.9197207891481876,1,1,2.9083000008540694
+lexical,CL03,cloud,factual,23,23 20 27 11,0.25,1.0,1.0,1.0,1,1,2.5740999990375713
+lexical,CL04,cloud,insufficient,,10 25 29 20,,,,,,,2.6250000009895302
+dense,CL01,cloud,application,16,16 14 7 5,0.25,1.0,1.0,1.0,1,1,28.50390000094194
+dense,CL02,cloud,multipage,15 17,18 17 15 5,0.5,1.0,0.5,0.6934264036172708,1,1,25.609399999666493
+dense,CL03,cloud,factual,23,23 27 24 22,0.25,1.0,1.0,1.0,1,1,24.166499999410007
+dense,CL04,cloud,insufficient,,10 14 25 17,,,,,,,38.14250000141328
+hybrid,CL01,cloud,application,16,16 14 7 5,0.25,1.0,1.0,1.0,1,1,34.02480000295327
+hybrid,CL02,cloud,multipage,15 17,17 18 15 6,0.5,1.0,1.0,0.9197207891481876,1,1,29.46969999902649
+hybrid,CL03,cloud,factual,23,23 27 20 22,0.25,1.0,1.0,1.0,1,1,23.57029999984661
+hybrid,CL04,cloud,insufficient,,10 25 14 18,,,,,,,25.350300002173753
+hybrid_rerank,CL01,cloud,application,16,16 14 7 5,0.25,1.0,1.0,1.0,1,1,1914.1832999994222
+hybrid_rerank,CL02,cloud,multipage,15 17,18 17 15 6,0.5,1.0,0.5,0.6934264036172708,1,1,1160.635899999761
+hybrid_rerank,CL03,cloud,factual,23,23 27 19 20,0.25,1.0,1.0,1.0,1,1,975.258100002975
+hybrid_rerank,CL04,cloud,insufficient,,14 17 18 5,,,,,,,900.2029999974184
+lexical,D01,data_analysis,factual,6,6 5 4 32,0.25,1.0,1.0,1.0,1,1,2.9738000012002885
+lexical,D02,data_analysis,graph,35 38,36 30 38 14,0.25,0.5,0.3333333333333333,0.3065735963827292,1,0,4.527199998847209
+lexical,D03,data_analysis,conceptual,22,40 17 4 59,0.0,0.0,0.0,0.0,0,0,2.890700001444202
+lexical,D04,data_analysis,insufficient,,7 3 45 38,,,,,,,2.7044999987992924
+dense,D01,data_analysis,factual,6,6 5 59 3,0.25,1.0,1.0,1.0,1,1,19.081899998127483
+dense,D02,data_analysis,graph,35 38,38 32 35 36,0.5,1.0,1.0,0.9197207891481876,1,1,40.56089999721735
+dense,D03,data_analysis,conceptual,22,38 22 16 14,0.25,1.0,0.5,0.6309297535714575,1,1,31.529700001556193
+dense,D04,data_analysis,insufficient,,36 38 37 35,,,,,,,29.516300000977935
+hybrid,D01,data_analysis,factual,6,6 5 59 3,0.25,1.0,1.0,1.0,1,1,24.86000000135391
+hybrid,D02,data_analysis,graph,35 38,38 30 36 15,0.25,0.5,1.0,0.6131471927654584,1,0,54.34570000215899
+hybrid,D03,data_analysis,conceptual,22,38 40 17 16,0.0,0.0,0.0,0.0,0,0,43.09379999904195
+hybrid,D04,data_analysis,insufficient,,36 38 35 37,,,,,,,36.20539999974426
+hybrid_rerank,D01,data_analysis,factual,6,5 6 59 32,0.25,1.0,0.5,0.6309297535714575,1,1,1267.1583999981522
+hybrid_rerank,D02,data_analysis,graph,35 38,36 15 38 35,0.5,1.0,0.3333333333333333,0.5706417189553201,1,1,3095.5651000003854
+hybrid_rerank,D03,data_analysis,conceptual,22,22 59 40 32,0.25,1.0,1.0,1.0,1,1,1710.1480000019365
+hybrid_rerank,D04,data_analysis,insufficient,,35 37 36 38,,,,,,,1521.025299996836
+lexical,N01,nlp,factual,4,4 5 2 38,0.25,1.0,1.0,1.0,1,1,4.122099999221973
+lexical,N02,nlp,worked_formula,40,40 34 47 48,0.25,1.0,1.0,1.0,1,1,3.7105000010342337
+lexical,N03,nlp,application,24,24 30 47 31,0.25,1.0,1.0,1.0,1,1,4.147299998294329
+lexical,N04,nlp,insufficient,,24 30 13 27,,,,,,,4.145899998547975
+dense,N01,nlp,factual,4,4 5 6 38,0.25,1.0,1.0,1.0,1,1,28.731999998854008
+dense,N02,nlp,worked_formula,40,40 47 48 39,0.25,1.0,1.0,1.0,1,1,22.120800000266172
+dense,N03,nlp,application,24,24 4 30 34,0.25,1.0,1.0,1.0,1,1,30.447700002696365
+dense,N04,nlp,insufficient,,24 30 28 13,,,,,,,30.343300000822637
+hybrid,N01,nlp,factual,4,4 5 38 2,0.25,1.0,1.0,1.0,1,1,35.369499997614184
+hybrid,N02,nlp,worked_formula,40,40 47 48 34,0.25,1.0,1.0,1.0,1,1,34.14189999966766
+hybrid,N03,nlp,application,24,24 30 4 34,0.25,1.0,1.0,1.0,1,1,36.76919999998063
+hybrid,N04,nlp,insufficient,,24 30 13 27,,,,,,,31.58160000020871
+hybrid_rerank,N01,nlp,factual,4,4 5 2 48,0.25,1.0,1.0,1.0,1,1,2108.260100001644
+hybrid_rerank,N02,nlp,worked_formula,40,40 48 47 39,0.25,1.0,1.0,1.0,1,1,1985.7152000004135
+hybrid_rerank,N03,nlp,application,24,24 34 23 27,0.25,1.0,1.0,1.0,1,1,2559.3472000000475
+hybrid_rerank,N04,nlp,insufficient,,24 20 28 27,,,,,,,2735.013200002868

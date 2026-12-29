@@ -1,0 +1,18 @@
+{
+  "notebooks/SmartCampus_Full_Lecture.ipynb": "84c7ff69b71e4132c5f5e6859a8beae89ff4cb35f018dda30ec50145258723d1",
+  "notebooks/SmartCampus_Qwen_Full_Release.ipynb": "8c15fd76647783f2cbba9a40c67a971c56aba6ecb6ee016fb3b6ee13bd5c2b49",
+  "source/classroom_quizzes.py": "076fdd92d8ac08071e9c95b9895149d74a06211550c63ce759cc1c653a4d4e7f",
+  "source/comprehensive_guide.py": "44d6f9c1c8f04c4582ddf3c99c3fe3011658baccf79bbf71a771ae4e8011713e",
+  "source/full_lecture_config.json": "f13950b2e2716e13f691311087c89078cfd57409845100980ca191c131571642",
+  "source/lecture_quiz.py": "baf79421fbf7f6967ee77f6e9d5e1a3e1ddf86a13c38e2d12929a7d7ba37a201",
+  "source/lecture_summary.py": "4fac39e0da695162627f7722436473a31a1f3f558cd3a7d0240647434872138f",
+  "source/lecture_upload.py": "5263cdc17cfb5898b0efe3e040d4162c99ef19647aff8ec27694486e392ff5f6",
+  "source/lecture_worker.py": "90387c2970bc9a79a4b4b8fce95e4b04dd0d0aecc7a7f09c0bab9582f434bdd8",
+  "source/lecture_workflow.py": "1ba267465642afb489bb82141621ccedd5bd2dc9570a2326dd11811499fe90a8",
+  "source/quiz_analytics.py": "39164d73c4d8517be0e8f1227ec79940d033ecf4a797581b454b48bc8dc585b9",
+  "source/request_pacing.py": "fdc6cbf0b66ba67c9c7ea417c66c3f74b617c50d3c6615d2235c7e07e2e43d2b",
+  "source/request_recovery.py": "ce2c5c7b8194af45e4bb00d599e83e4dabf37b9b8f2766f7a265b05cd38be89b",
+  "source/semantic_retrieval.py": "962fac8885d86b8671ee9c5ea3f2a5252330b66e8e34253a39ef9dcbca794560",
+  "source/streamlit_app.py": "3d475b1030009df8c369e519774d8603c8c8f1dfc6d408ae582f2e15ab3cbce5",
+  "source/tutor_core.py": "9ecda33864416c55bd2522c0391d348d21f042f06f20cf2bb36fdc5e15195071"
+}

@@ -1,0 +1,174 @@
+{
+  "gpu": "Tesla T4",
+  "cuda": "13.0",
+  "source_pages": 48,
+  "cached_model_load_seconds": 38.5375729079999,
+  "raw_archive_recovered": false,
+  "status": "gpu_completed_exports_unavailable_locally",
+  "checkpoint_sha256": "e7638f8e583ec97b0aa4f173af908e7a95998b7eb0172ad939b66e7ac629d5b4",
+  "attempts": [
+    {
+      "task": "chapter_01",
+      "status": "validation_error",
+      "reuse": "fresh",
+      "wall_seconds": 54.8
+    },
+    {
+      "task": "chapter_01",
+      "status": "complete",
+      "reuse": "fresh",
+      "wall_seconds": 58.06
+    },
+    {
+      "task": "chapter_02",
+      "status": "complete",
+      "reuse": "fresh",
+      "wall_seconds": 78.35
+    },
+    {
+      "task": "chapter_03",
+      "status": "complete",
+      "reuse": "fresh",
+      "wall_seconds": 64.36
+    },
+    {
+      "task": "chapter_04",
+      "status": "complete",
+      "reuse": "fresh",
+      "wall_seconds": 61.46
+    },
+    {
+      "task": "chapter_05",
+      "status": "complete",
+      "reuse": "fresh",
+      "wall_seconds": 73.55
+    },
+    {
+      "task": "chapter_06",
+      "status": "complete",
+      "reuse": "fresh",
+      "wall_seconds": 60.68
+    },
+    {
+      "task": "chapter_07",
+      "status": "complete",
+      "reuse": "fresh",
+      "wall_seconds": 73.03
+    },
+    {
+      "task": "chapter_08",
+      "status": "complete",
+      "reuse": "fresh",
+      "wall_seconds": 64.14
+    },
+    {
+      "task": "chapter_09",
+      "status": "complete",
+      "reuse": "fresh",
+      "wall_seconds": 77.11
+    },
+    {
+      "task": "chapter_10",
+      "status": "complete",
+      "reuse": "fresh",
+      "wall_seconds": 94.88
+    },
+    {
+      "task": "chapter_11",
+      "status": "complete",
+      "reuse": "fresh",
+      "wall_seconds": 84.96
+    },
+    {
+      "task": "chapter_12",
+      "status": "complete",
+      "reuse": "fresh",
+      "wall_seconds": 73.58
+    },
+    {
+      "task": "summary",
+      "status": "failed",
+      "reuse": "fresh",
+      "wall_seconds": 63.96
+    },
+    {
+      "task": "summary",
+      "status": "failed",
+      "reuse": "fresh",
+      "wall_seconds": 73.48
+    },
+    {
+      "task": "summary",
+      "status": "complete",
+      "reuse": "fresh",
+      "wall_seconds": 44.61
+    },
+    {
+      "task": "quiz_1",
+      "status": "complete",
+      "reuse": "fresh",
+      "wall_seconds": 57.74
+    },
+    {
+      "task": "quiz_2",
+      "status": "complete",
+      "reuse": "fresh",
+      "wall_seconds": 84.84
+    },
+    {
+      "task": "quiz_3",
+      "status": "complete",
+      "reuse": "fresh",
+      "wall_seconds": 64.65
+    },
+    {
+      "task": "quick",
+      "status": "complete",
+      "reuse": "fresh",
+      "wall_seconds": 12.07
+    },
+    {
+      "task": "deep",
+      "status": "complete",
+      "reuse": "fresh",
+      "wall_seconds": 30.54
+    },
+    {
+      "task": "exam_coach",
+      "status": "failed",
+      "reuse": "fresh",
+      "wall_seconds": 40.48
+    },
+    {
+      "task": "exam_coach",
+      "status": "complete",
+      "reuse": "fresh",
+      "wall_seconds": 39.13
+    },
+    {
+      "task": "unsupported",
+      "status": "validation_error",
+      "reuse": "fresh",
+      "wall_seconds": 10.18
+    },
+    {
+      "task": "unsupported",
+      "status": "complete",
+      "reuse": "fresh",
+      "wall_seconds": 5.68
+    }
+  ],
+  "receipt": {
+    "started_utc": "2026-11-25T21:40:42.019658+00:00",
+    "ended_utc": "2026-11-25T22:05:30.526317+00:00",
+    "execution_seconds_excluding_runtime_allocation": 1488.507,
+    "notebook_sha256": "8c15fd76647783f2cbba9a40c67a971c56aba6ecb6ee016fb3b6ee13bd5c2b49",
+    "executed_code_cells": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "exception_type": null
+  }
+}

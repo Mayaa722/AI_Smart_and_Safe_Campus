@@ -1,0 +1,2 @@
+source/** text eol=lf
+notebooks/*.ipynb -text whitespace=cr-at-eol

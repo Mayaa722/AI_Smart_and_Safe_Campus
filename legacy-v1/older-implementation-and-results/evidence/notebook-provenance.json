@@ -1,0 +1,6 @@
+{
+  "file": "notebooks/SmartCampus_Full_Lecture.ipynb",
+  "original_sha256": "63f0567bcd5711c2b0659da5f6b71242a096231d2ad5ff049865fbabc255b4d9",
+  "archive_sha256": "84c7ff69b71e4132c5f5e6859a8beae89ff4cb35f018dda30ec50145258723d1",
+  "change": "Replaced nine workstation-specific path assignments with a placeholder."
+}
