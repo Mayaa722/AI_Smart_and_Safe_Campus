@@ -77,14 +77,59 @@ def _check_parts(lecture_name: str, slides: list[dict], candidate: str, kind: st
     return parts
 
 
-def _invalid_claim(c, by_id):
+def _display_text(text):
+    from .text import squash
+    text = text.replace("’", "'").replace("‘", "'").replace(r"\%", "%")
+    text = re.sub(r"(?<=\w)[ \t]+'s\b", "'s", text)
+    text = re.sub(r"\$([A-Za-z](?:,[A-Za-z])+)\$", r"\1", text)
+    text = re.sub(r"\$([A-Za-z])\\to\s+([A-Za-z])\$", r"\1→\2", text)
+    text = re.sub(r"(?<!\w)\*\*([^*\n]+)\*\*(?!\w)", r"\1", text)
+    text = re.sub(r"(?<![\w$])\$([A-Za-z])\$(?![\w$])", r"\1", text)
+    return squash(text)
+
+
+def _bullet_quote(quote, slide):
+    # Only allow punctuation substitutions exactly where the PDF starts a bullet.
+    text = re.sub(r"(?m)^[ \t]*[•●\uf071\uf0a7\uf034\uf038][ \t]*", "\x01", slide.get("text") or "")
+    lines = [_display_text(t) for t in text.split("\x01") if t.strip()]
+    if not lines:
+        return False
+    if "•" in quote:
+        # An ordered list of complete bullet headings on this same page.
+        headings = [_display_text(part) for part in quote.split("•")]
+        if len(headings) >= 2 and all(len(part) >= 8 for part in headings):
+            remaining = iter(line.split("\n")[0] for line in
+                             (_display_text(t.splitlines()[0]) for t in text.split("\x01") if t.strip()))
+            if all(part in remaining for part in headings):
+                return True
+    fragments = re.split(r"\s*(?:\.\.\.(?!,)|…)\s*", _display_text(quote))
+    if any(len(f) < 8 for f in fragments):
+        return False
+    source = "\x01".join(lines)
+    pos = 0
+    for f in fragments:
+        # Match contiguous text, with ordered gaps only for explicit ellipses.
+        pattern = r"(?: |" + "\x01" + r")"
+        pieces = re.split(r"([.,:;]? )", f)
+        expr = "".join((re.escape(s) if i % 2 == 0 else
+                        pattern if s == " " else "(?:" + re.escape(s[0]) + pattern + "|\x01)")
+                       for i, s in enumerate(pieces))
+        found = re.search(expr, source[pos:])
+        if not found:
+            return False
+        pos += found.end()
+    return True
+
+
+def _invalid_claim(c, by_id, *, display=False):
     ids = c["supporting_ids"]
     if not c["claim"].strip() or (set(ids) | set(c["cited_ids"])) - by_id.keys():
         return True
     if c["label"] in ("additional_teaching", "scope_statement", "not_supported") and not c["quote"] and not ids:
         return False
     return (not ids or c["evidence_type"] == "none" or not c["quote"].strip()
-            or not any(quote_in_slide(c["quote"], by_id[s], include_visual=True) for s in ids))
+            or not any(quote_in_slide(c["quote"], by_id[s], include_visual=True)
+                       or (display and _bullet_quote(c["quote"], by_id[s])) for s in ids))
 
 
 def _claims_once(llm, lecture_name: str, slides: list[dict], candidate: str, kind: str,
@@ -153,7 +198,27 @@ def claim_check(llm, lecture_name: str, slides: list[dict], candidate: str, kind
         claims += part["claims"]
         retried = retried or part["retried"]
         model = part["model"]
-    unverified = [c for c in claims if _invalid_claim(c, by_id)]
+    unverified = [c for c in claims if _invalid_claim(c, by_id, display=True)]
+    if kind == "summary" and unverified and any(
+        (set(c["cited_ids"]) | set(c["supporting_ids"])) - by_id.keys() for c in unverified
+    ):
+        # Never silently drop an invented citation. Re-evaluate only unresolved claims.
+        targets = [c["claim"] for c in unverified]
+        instruction = prompts.get("C1") + (
+            "\nRecheck only these claims. Copy each claim exactly, in this order. "
+            "Use only supplied slide IDs. cited_ids must appear in the candidate. "
+            "Quote one short contiguous passage exactly.\n" + json.dumps(targets, ensure_ascii=False))
+        block = f'<candidate type="{kind}">{content(candidate)}</candidate>'
+        reply = llm.generate(_system(), _user(lecture_name, slides, [block], instruction),
+                             schema=schemas.C1, task="C1")
+        revised = reply.parsed["claims"] if reply.ok else []
+        if ([c["claim"] for c in revised] == targets and
+                all(not _invalid_claim(c, by_id, display=True) and
+                    set(c["cited_ids"]) <= set(inline_citations(candidate)) for c in revised)):
+            replacements = iter(revised)
+            claims = [next(replacements) if c in unverified else c for c in claims]
+            unverified = []
+            retried = True
     if unverified or not claims:
         return dict(ok=False, error="C1 unresolved evidence", claims=claims,
                     unverified_quotes=len(unverified), faithfulness=None, citation_accuracy=None)
@@ -197,23 +262,42 @@ def claims_flagged(check: dict, threshold: float) -> bool:
 
 
 # ---------- C2: key-point coverage ----------
-def coverage_check(llm, lecture_name: str, slides: list[dict], key_points: list[dict], candidate: str, kind: str) -> dict:
+def coverage_check(llm, lecture_name: str, slides: list[dict], key_points: list[dict], candidate: str, kind: str, *, _retry=False) -> dict:
     expected = [p["id"] for p in key_points]
     if not expected or len(set(expected)) != len(expected) or any(not k.strip() for k in expected):
         raise ValueError("Missing or duplicate gold points")
     blocks = ["<key_points>\n" + json.dumps([{k: p[k] for k in ("id", "point", "slide_ids")} for p in key_points],
                                             ensure_ascii=False) + "\n</key_points>",
               f'<candidate type="{kind}">{content(candidate)}</candidate>']
-    response = llm.generate(_system(), _user(lecture_name, slides, blocks, prompts.get("C2")), schema=schemas.C2, task="C2")
+    instruction = prompts.get("C2")
+    if _retry:
+        instruction += ("\nRecheck only the listed IDs. For each non-missing point copy one short, "
+                        "uninterrupted exact substring of the candidate supporting your decision. "
+                        "Prefer a distinctive prose clause. Do not paraphrase, render formulas or join fragments.")
+    response = llm.generate(_system(), _user(lecture_name, slides, blocks, instruction), schema=schemas.C2, task="C2")
+    if _retry and not response.ok and response.error == "Incomplete output (finish reason: error)":
+        # Only a confirmed provider error, never retry an unknown dispatch or a scored response.
+        response = llm.generate(_system(), _user(lecture_name, slides, blocks, instruction + "\nReturn the complete JSON object."),
+                                schema=schemas.C2, task="C2")
     if not response.ok:
         return {"ok": False, "error": response.error}
     from .text import squash
     points = response.parsed["points"]
-    invalid = sorted(p["id"] for p in points) != sorted(expected)
+    invalid = set(expected) if sorted(p["id"] for p in points) != sorted(expected) else set()
     for p in points:
         quote = squash(p["candidate_quote"])
         if p["label"] != "missing" and (not quote or quote not in squash(candidate)):
-            invalid = True
+            rendered = _display_text(p["candidate_quote"])
+            if not rendered or rendered not in _display_text(candidate):
+                invalid.add(p["id"])
+    if invalid and not _retry:
+        retry = coverage_check(llm, lecture_name, slides, [p for p in key_points if p["id"] in invalid],
+                               candidate, kind, _retry=True)
+        if retry["ok"]:
+            merged = {p["id"]: p for p in points if p["id"] not in invalid}
+            merged.update({p["id"]: p for p in retry["points"]})
+            points = [merged[k] for k in expected]
+            invalid.clear()
     if invalid:
         return dict(ok=False, coverage=None, points=points, error="C2 invalid IDs or candidate spans")
     labels = [p["label"] for p in points]

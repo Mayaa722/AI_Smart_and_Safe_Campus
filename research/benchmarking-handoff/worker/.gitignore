@@ -1,0 +1,10 @@
+*.sqlite*
+*.db*
+*.jsonl
+*.tmp
+*.flag
+*.lock
+status.json
+next_writers/Claude/
+next_writers/Gemini/
+restart-*/
