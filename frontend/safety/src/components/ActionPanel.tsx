@@ -6,6 +6,7 @@ import { go, videoPath } from '../lib/route';
 import { duration } from '../lib/time';
 import type { EventType, IncidentItem, MedicalStatus, Severity } from '../types';
 import { Icon } from './Icon';
+import { PlacePicker } from './PlacePicker';
 import { ErrorNote } from './Shell';
 
 const QUESTION: Record<EventType, string> = {
@@ -196,8 +197,9 @@ export function ActionPanel({ incident: i, hasVideo, start, onAlert, onChanged, 
           )}
           {asking ? (
             <form className="form" onSubmit={submit(() => place.trim() && run(() => post(`${base}/medical-request`, { location: place.trim() }), 'Request sent to the Clinic.'))}>
+              <PlacePicker title="Where should the team go?" value={place} onPick={setPlace} />
               <label className="field">
-                <span>Where should the team go?</span>
+                <span>Place, or type it yourself</span>
                 <input value={place} maxLength={200} onChange={(e) => setPlace(e.target.value)} />
               </label>
               <div className="row">

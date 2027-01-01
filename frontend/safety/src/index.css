@@ -614,10 +614,24 @@ article:has(.cover:hover) h3 { text-decoration: underline; text-underline-offset
 .video-grid aside { display: grid; gap: 16px; }
 .video-grid aside h2 { font-size: 18px; }
 .upload { display: grid; grid-template-columns: 1fr auto; gap: 9px 10px; align-items: end; }
-.upload > :is(h2, .drop, .picked, .error-note, .muted), .upload.many > * { grid-column: 1 / -1; }
+.upload > :is(h2, .drop, .picked, .place-picker, .error-note, .muted), .upload.many > * { grid-column: 1 / -1; }
 .upload .field { gap: 3px; }
 .upload .field input { min-height: 42px; padding: 0 12px; }
 .upload .button { padding-inline: 12px; font-size: 15px; }
+/* Quick buttons for a place on the campus */
+.place-picker { display: grid; gap: 7px; }
+.place-picker > b { font-weight: 600; }
+.place-areas { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--told); border-radius: 9px; padding: 3px; }
+.place-areas button { text-align: center; min-height: 36px; border-radius: 7px; font-weight: 600; font-size: 15px; }
+.place-areas button:hover { background: var(--card); }
+.place-areas button[aria-pressed='true'] { background: var(--card); color: var(--accent); box-shadow: 0 1px 3px #0f172a2e; }
+.decision.told .place-areas { background: var(--card); }
+.decision.told .place-areas button:is(:hover, [aria-pressed='true']) { background: var(--told); }
+.place-spots { display: flex; flex-wrap: wrap; gap: 6px; }
+.place-spots button { flex: 1 1 auto; text-align: center; min-height: 36px; padding: 0 4px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--card); font-weight: 500; font-size: 15px; }
+.place-spots button:hover { border-color: var(--accent); }
+.place-spots button[aria-pressed='true'] { background: var(--action); border-color: var(--action); color: var(--on-action); font-weight: 600; }
+
 .drop { position: relative; display: grid; justify-items: center; padding: 9px 12px; border: 2px dashed var(--line-strong); border-radius: 9px; text-align: center; color: var(--accent); cursor: pointer; }
 .drop:hover, .drop.over { background: var(--told); }
 .drop b { font-weight: 600; }

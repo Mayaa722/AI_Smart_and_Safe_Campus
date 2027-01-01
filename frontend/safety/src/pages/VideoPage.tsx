@@ -2,6 +2,7 @@ import { FormEvent, useMemo, useRef, useState } from 'react';
 import { post } from '../api';
 import { Found } from '../components/Found';
 import { Icon, LevelMark } from '../components/Icon';
+import { PlacePicker } from '../components/PlacePicker';
 import { ErrorNote } from '../components/Shell';
 import { VideoStage } from '../components/VideoStage';
 import { inReview, NAME } from '../lib/rules';
@@ -132,7 +133,7 @@ export function VideoPage({ id, seconds, uploads, incidents, ready, hidden, onHi
                 {ready && !id && !uploader.progress && (
                   <p>
                     {uploader.files.length
-                      ? 'Write where it was filmed, then press “Upload and check”.'
+                      ? 'Choose or write where it was filmed, then press “Upload and check”.'
                       : 'Choose a video on the right to check it.'}
                   </p>
                 )}
@@ -226,7 +227,7 @@ function UploadForm({ uploader: up }: { uploader: Uploader }) {
     e.preventDefault();
     if (!up.files.length) return setMissing('Choose a video first.');
     if (!up.place.trim()) {
-      setMissing('Write where it was filmed. The alert needs a place.');
+      setMissing('Choose or write where it was filmed. The alert needs a place.');
       return place.current?.focus();
     }
     setMissing('');
@@ -271,8 +272,18 @@ function UploadForm({ uploader: up }: { uploader: Uploader }) {
           />
         </label>
       )}
+      {!busy && (
+        <PlacePicker
+          title="Where was it filmed?"
+          value={up.place}
+          onPick={(text) => {
+            up.setPlace(text);
+            setMissing('');
+          }}
+        />
+      )}
       <label className="field">
-        <span>Where was it filmed?</span>
+        <span>Place, or type it yourself</span>
         <input
           ref={place}
           value={up.place}
