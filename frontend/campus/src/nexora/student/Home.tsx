@@ -2,9 +2,10 @@
 import { useSession } from '../Shell';
 import { useLoad, type StudentItem } from '../data';
 import { usePrefs } from '../prefs';
-import { href, withQuery } from '../router';
+import { href } from '../router';
 import { ErrorLine, Loading } from '../ui';
-import { CourseCard, DueLine, useStudent } from './shared';
+import { PencilPath } from './PencilPath';
+import { CourseCard, useStudent } from './shared';
 
 export function StudentHome() {
   const { user } = useSession();
@@ -16,48 +17,14 @@ export function StudentHome() {
   const recent = [...(courses ?? [])]
     .sort((a, b) => (b.last_opened_at ?? '').localeCompare(a.last_opened_at ?? '') || a.title.localeCompare(b.title))
     .slice(0, 3);
-  const open = (due.data ?? []).filter((i) => !i.submission).slice(0, 4);
+  const firstLecture = recent[0] ? href('course', recent[0].course_id) : href('courses');
 
   return (
     <div className="nx-main">
       <p className="nx-hello">{user.name ? tf('hello', { name: user.name }) : t('Hello')}</p>
       <ErrorLine text={error} />
 
-      <div className="nx-row">
-        {next ? (
-          <section className="nx-hero">
-            <h1 dir="auto">{tf('reviewNext', { topic: next.topic })}</h1>
-            <p dir="auto">{tf('missedTopic', { lecture: next.lecture, topic: next.topic })}</p>
-            <div className="nx-actions">
-              <a className="nx-btn light" href={href('reading', next.lecture_id)}>
-                {t('Read the section')}
-              </a>
-            </div>
-          </section>
-        ) : (
-          <section className="nx-hero">
-            <h1>{t('Start with one lecture')}</h1>
-            <p>{t('Take a short practice quiz. It shows you what to read again, and only you can see the result.')}</p>
-            <a className="nx-btn light" href={href('courses')}>
-              {t('Choose a lecture')}
-            </a>
-          </section>
-        )}
-
-        <section className="nx-card" style={{ flex: '1 1 320px' }}>
-          <h2 style={{ marginBottom: 8 }}>{t('Due soon')}</h2>
-          {due.error && <ErrorLine text={due.error} />}
-          {due.loading && !due.data && <Loading />}
-          {due.data && open.length === 0 && <p className="nx-muted">{t('Nothing is due this week.')}</p>}
-          <ol className="nx-list open" style={{ listStyle: 'none' }}>
-            {open.map((i) => (
-              <li key={i.item_id} style={{ padding: 0, border: 0 }}>
-                <DueLine to={withQuery(href('course', i.course_id, 'assignments'), { item: i.item_id })} when={i.due_at} title={i.title} sub={i.course_title ?? ''} />
-              </li>
-            ))}
-          </ol>
-        </section>
-      </div>
+      <PencilPath next={next ? { title: tf('reviewNext', { topic: next.topic }), to: href('reading', next.lecture_id), button: t('Read the section') } : null} due={due.data} loading={due.loading} error={due.error} courses={(courses ?? []).map((c) => c.course_id)} firstDay={!next && (progress?.review.length ?? 0) === 0} firstLecture={firstLecture} />
 
       <section className="nx-stack" style={{ gap: 18 }}>
         <h2>{t('Your courses')}</h2>

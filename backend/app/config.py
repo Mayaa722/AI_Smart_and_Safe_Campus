@@ -85,6 +85,10 @@ class Settings(BaseSettings):
     # Extra AI checks. Always on for content a professor publishes. About 3 more calls per quiz question.
     practice_ai_checks: bool = False
     tutor_ai_checks: bool = False
+    # Dalil (update spec D4). Both stay off until Maya has checked them by hand (2027-01-02): the five level books,
+    # and the lit line in the open book.
+    dalil_levels: bool = False
+    dalil_lit_line: bool = False
     weak_concept_below: float = Field(default=0.6, ge=0, le=1)  # share of correct practice answers
 
     # ---- Well-being module ----

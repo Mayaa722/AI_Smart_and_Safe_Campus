@@ -22,6 +22,26 @@ NOT_COVERED = ("I couldn't find this in the lecture slides, so I won't guess. "
                "Try rephrasing your question, or ask about a topic from the lecture.")
 
 
+# Update spec D4 (Maya 2027-01-01): the student says how well they know the lecture (1 to 5). The level changes only
+# the words, the length and the example, never the facts or the source.
+LEVELS = {
+    1: "New to me: use everyday words, explain every term the first time, keep it short, and give one simple "
+       "everyday example.",
+    2: "A little: use plain words, explain the key terms, and give one simple example.",
+    3: "Halfway: use the lecture's terms with a short reminder of what they mean, and give one example from the "
+       "lecture.",
+    4: "Almost: use the lecture's terms freely, be brief, and give an example that shows a detail or a limit.",
+    5: "I can teach it: be precise and brief, use the lecture's terms without explaining them, and give an example "
+       "that connects this idea to another part of the lecture.",
+}
+
+
+def level_block(level: int) -> str:
+    return (f"<student_level>The student rated how well they know this lecture: {level} of 5. {LEVELS[level]} "
+            "The level changes only the words, the length and the example. It never changes the facts, the "
+            "citations or what the slides support.</student_level>")
+
+
 GATE_UNSURE_NOTE = ("<search_note>The search found no slide that clearly matches this question. Answer only "
                     "if the slides below really cover it; otherwise say so and set covered_by_lecture to \"no\"."
                     "</search_note>")
@@ -63,9 +83,14 @@ class ExplanationSession:
 
 
 def answer(lecture, session: ExplanationSession, message: str, mode: str = "direct",
-           version: str | None = None, verify: bool | None = None) -> dict:
+           version: str | None = None, verify: bool | None = None, name: str | None = None,
+           level: int | None = None) -> dict:
+    """`name`: the tutor's name for this student (Dalil, update spec D4); only the name in the system prompt changes.
+    `level`: 1 to 5, or None for no level."""
     if mode not in MODES:
         raise ValueError(f"Unknown mode {mode}")
+    if level is not None and level not in LEVELS:
+        raise ValueError(f"Unknown level {level}")
     if not message.strip():
         raise ValueError("Write a question first.")
     settings = lecture.settings
@@ -105,6 +130,8 @@ def answer(lecture, session: ExplanationSession, message: str, mode: str = "dire
     extra = []
     if gate_unsure:
         extra.append(GATE_UNSURE_NOTE)
+    if level is not None:
+        extra.append(level_block(level))
     if any(not q.get("resolved", True) for q in prepared["questions"]):
         extra.append("<search_note>A reference in the student's message could not be resolved from the "
                      "conversation; ask the student to clarify if needed.</search_note>")
@@ -113,7 +140,10 @@ def answer(lecture, session: ExplanationSession, message: str, mode: str = "dire
                          session.quiz_context, message, extra_blocks=extra)
     base_user = user[: user.rfind(task)].rstrip()
     schema = schemas.explanation(version)
-    response = generator.generate(prompts.get("system"), user, schema=schema, images=images,
+    system = prompts.get("system")
+    if name:
+        system = system.replace("You are SmartCampus Tutor,", f"You are {name}, the tutor,", 1)
+    response = generator.generate(system, user, schema=schema, images=images,
                                   temperature=settings.get("temperature", 0.0), task=f"explain_{mode}")
     turn["generation"] = _meta(response)
     if not response.ok:

@@ -9,6 +9,7 @@ import { usePrefs } from '../prefs';
 import { go, href, withQuery } from '../router';
 import { useSession } from '../Shell';
 import { ErrorLine, Failed, GradTwo, Icon, Line, Loading } from '../ui';
+import { Piles } from './Piles';
 
 export interface OverviewCourse extends CourseView {
   lectures: number;
@@ -125,38 +126,7 @@ export function ProfessorHome() {
         <a className="nx-btn main" href={href('upload')}>{t('Upload a lecture')}</a>
       </div>
 
-      <div className="nx-row">
-        <section className="nx-stack" style={{ flex: '1 1 380px', gap: 14 }}>
-          <h2>{t('To review')}</h2>
-          {drafts.length === 0 ? (
-            <p className="nx-muted">{t('No drafts are waiting')}</p>
-          ) : (
-            <ul className="nx-lines">
-              {drafts.map((d) => (
-                <li key={d.content_id}>
-                  <Line to={href('review', d.content_id)} title={d.content_type === 'SUMMARY' ? d.lecture : d.title ?? d.lecture}
-                    sub={`${d.course}, ${t(d.content_type === 'SUMMARY' ? 'summary' : 'explanation')}`}
-                    status={d.warnings ? count(d.warnings, 'warning') : t('No warnings')} tone={d.warnings ? 'warn' : undefined} />
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-        <section className="nx-stack" style={{ flex: '1 1 380px', gap: 14 }}>
-          <h2>{t('To grade')}</h2>
-          {to_grade.length === 0 ? (
-            <p className="nx-muted">{t('Nothing to grade right now.')}</p>
-          ) : (
-            <ul className="nx-lines">
-              {to_grade.map((i) => (
-                <li key={i.item_id}>
-                  <Line to={href('work', i.item_id)} title={i.title} sub={i.course_title} status={count(i.to_grade, 'student')} />
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-      </div>
+      <Piles drafts={drafts} toGrade={to_grade} />
 
       <section className="nx-stack" style={{ gap: 14 }}>
         <h2>{t('Your courses')}</h2>

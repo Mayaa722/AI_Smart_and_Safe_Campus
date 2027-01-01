@@ -1,0 +1,8 @@
+/* plays once, 4 seconds; with reduced motion Dalil is simply there */
+@keyframes dw{0%{stroke-dashoffset:100;opacity:1}32%{stroke-dashoffset:0;opacity:1}58%{stroke-dashoffset:0;opacity:1}68%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes df{0%,44%{opacity:0}64%,100%{opacity:1}}
+@keyframes dh{0%,54%{opacity:0;transform:scale(.55)}68%{opacity:1;transform:scale(1.05)}76%,100%{opacity:1;transform:scale(1)}}
+@keyframes ds{0%,76%{opacity:0;transform:translateY(-70px) scale(.5)}90%{opacity:1;transform:translateY(4px) scale(1.06)}96%,100%{opacity:1;transform:none}}
+.dalil-hi .d1{animation:dw 4s ease-in-out both}.dalil-hi .d2,.dalil-hi .d5{animation:df 4s ease-in-out both}.dalil-hi .d3{animation:dh 4s ease-in-out both}.dalil-hi .d4{animation:ds 4s ease-in-out both}
+.dalil-hi .d3,.dalil-hi .d4{transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:reduce){.dalil-hi *{animation:none!important}}

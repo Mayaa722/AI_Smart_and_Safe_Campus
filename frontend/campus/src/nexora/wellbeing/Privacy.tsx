@@ -35,6 +35,7 @@ export function Privacy({ consent, onConsent }: { consent: Consent | null; onCon
       <div>
         <h1 className="pt">{t('Privacy and settings')}</h1>
         <p className="q">{t('You can change your mind at any time.')}</p>
+        <p className="q">{t('Dalil can’t see anything you tell Joud.')}</p>
       </div>
       {error && <p className="err" role="alert" style={{ marginTop: 12 }}>{error}</p>}
       {consent === null ? (

@@ -463,3 +463,166 @@ textarea.nx-input { min-height: 110px; resize: vertical; line-height: 1.5; }
   .nx-jc-b { width: calc(100vw - 96px); margin-bottom: 30px; }
 }
 @media print { .nx-jc { display: none; } }
+
+/* ---------- part 5: the quiz is a sheet of paper, the pencil circles the right answer (update spec D1) ---------- */
+.nx-qz-score { display: flex; align-items: center; gap: 12px; color: var(--teal); font-weight: 600; }
+.nx-qz-sheet { background: var(--surface); border: 1px solid var(--hair); border-radius: 6px; box-shadow: 0 8px 24px rgba(15, 23, 42, .08);
+  padding: 44px 56px; display: grid; grid-template-columns: 1fr 300px; gap: 48px; }
+.nx-qz-q { border: 0; padding: 0; margin: 0; min-width: 0; }
+.nx-qz-q legend { font-family: Cairo, sans-serif; font-weight: 700; font-size: 26px; line-height: 1.4; margin-bottom: 20px; padding: 0; }
+.nx-qz-o { position: relative; display: flex; align-items: center; width: 100%; min-height: 56px; padding: 0; padding-inline-start: 28px;
+  border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 21px; text-align: start; cursor: pointer; border-radius: 8px; }
+.nx-qz-o:hover:not(:disabled) { background: var(--off); color: var(--ink); }
+.nx-qz-o:disabled { cursor: default; }
+.nx-qz-o.mine { color: var(--ink); font-weight: 600; }
+.nx-qz-o.right { color: var(--ink); font-weight: 600; }
+.nx-qz-o .nx-qz-circle { position: absolute; inset-inline-start: -30px; top: -10px; width: 190px; height: 76px; overflow: visible; pointer-events: none; }
+[dir='rtl'] .nx-qz-o .nx-qz-circle .ring { transform: scaleX(-1); transform-origin: 95px 38px; }
+.nx-qz-circle .ring { fill: none; stroke: var(--teal); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; animation: nx-qz-draw .9s ease-out 1; }
+@keyframes nx-qz-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .nx-qz-circle .ring { animation: none; } }
+.nx-qz-why { align-self: end; display: flex; flex-direction: column; gap: 14px; border-inline-start: 3px solid var(--teal); padding-inline-start: 20px; font-size: 17px; }
+.nx-qz-why p { margin: 0; }
+.nx-qz-why strong { font-weight: 600; }
+@media (max-width: 899px) {
+  .nx-qz-sheet { grid-template-columns: 1fr; padding: 28px 24px; gap: 24px; }
+  .nx-qz-q legend { font-size: 22px; }
+  .nx-qz-o { font-size: 19px; }
+}
+
+/* ---------- part 5: Dalil, the Tutor (update spec D4). Colours from edu-dalil-room and edu-dalil-tutor ---------- */
+.nx { --dl-arch: #CBEAD4; --dl-chip: #D8F0DF; --dl-chipink: #1F4636; --dl-line: #CFE6D6; --dl-ink2: #3F5D4E;
+  --dl-cover: #3D7A5F; --dl-paper: #FFFDF8; --dl-edge: #F6EBDA; --dl-gutter: #EADCC6; --dl-lit: #FFE08A; --dl-litink: #0F172A; }
+.nx[data-theme='dark'] { --dl-arch: #1E4434; --dl-chip: #1F4636; --dl-chipink: #D5F0DE; --dl-line: #2E4A3E; --dl-ink2: #A9C7B6;
+  --dl-cover: #4E9C7A; --dl-paper: #17262B; --dl-edge: #101C21; --dl-gutter: #2E4450; --dl-lit: #6A5413; --dl-litink: #F1F5F9; }
+.nx-dalil svg { height: 100%; width: auto; overflow: visible; }
+.nx-dl-hello, .nx-dl-room { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; }
+.nx-dl-hello { padding-top: 26px; gap: 18px; }
+.nx-dl-hello h1 { font-family: Cairo, sans-serif; font-weight: 700; font-size: 44px; line-height: 1.25; margin: 0; }
+.nx-dl-hello p { margin: 0; font-size: 20px; line-height: 1.6; max-width: 560px; }
+.nx-dl-room h1 { font-family: Cairo, sans-serif; font-weight: 700; font-size: 36px; line-height: 1.3; margin: 0; }
+.nx-dl-arch { position: relative; width: 320px; height: 212px; display: flex; justify-content: center; align-items: flex-end; }
+.nx-dl-arch::before { content: ''; position: absolute; bottom: 14px; width: 310px; height: 155px; border-radius: 155px 155px 0 0; background: var(--dl-arch); }
+.nx-dl-arch .nx-dalil { position: relative; }
+.nx-dl-sub { margin: 0; color: var(--dl-ink2); font-size: 17px; }
+.nx-dl-ai, .nx-dl-unchecked { margin: 0; font-size: 14px; color: var(--dl-ink2); }
+.nx-dl-levels { display: grid; grid-template-columns: repeat(5, 128px); gap: 12px; margin-top: 8px; }
+.nx-dl-levels button { background: var(--surface); border: 1px solid var(--dl-line); border-radius: 14px; padding: 14px 6px 12px; display: flex;
+  flex-direction: column; align-items: center; gap: 8px; color: var(--ink); font: inherit; font-size: 15px; cursor: pointer; }
+.nx-dl-levels button[aria-pressed='true'] { border: 2px solid var(--ink); }
+.nx-dl-box { width: 700px; max-width: 100%; box-sizing: border-box; background: var(--surface); border: 1px solid var(--dl-line); border-radius: 16px;
+  padding: 10px 10px 10px 20px; display: flex; align-items: center; gap: 14px; margin: 8px auto 0; }
+[dir='rtl'] .nx-dl-box { padding: 10px 20px 10px 10px; }
+.nx-dl-box input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 17px; min-height: 44px; outline: none; }
+.nx-dl-box:focus-within { outline: 2px solid var(--link); outline-offset: 2px; }
+.nx-dl-box button { width: 44px; height: 44px; border-radius: 12px; border: 0; background: var(--primary); color: var(--surface); display: inline-flex;
+  align-items: center; justify-content: center; cursor: pointer; flex: none; }
+.nx-dl-box button:disabled { opacity: .5; cursor: default; }
+.nx-dl-chips { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.nx-dl-chips a, .nx-dl-chips button { min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--dl-chip); color: var(--dl-chipink);
+  text-decoration: none; display: inline-flex; align-items: center; font: inherit; font-weight: 500; border: 0; cursor: pointer; }
+.nx-dl-modes, .nx-dl-earlier { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 700px; max-width: 100%; margin: 0 auto; }
+.nx-dl-earlier .nx-card { width: 100%; box-sizing: border-box; text-align: start; }
+.nx-dl-turns { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.nx-dl-turns [aria-current='true'] { font-weight: 600; }
+.nx-dl-wait { display: flex; flex-direction: column; align-items: center; gap: 16px; padding-top: 24px; text-align: center; }
+.nx-dl-asked { font-family: Cairo, sans-serif; font-weight: 700; font-size: 24px; margin: 0; }
+.nx-dl-book { position: relative; padding-top: 96px; display: flex; flex-direction: column; gap: 22px; }
+.nx-dl-peek { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); z-index: 0; }
+.nx-dl-cover { position: relative; z-index: 1; background: var(--dl-cover); border-radius: 18px; padding: 12px 14px 16px; box-shadow: 0 18px 40px rgba(31, 70, 54, .18); }
+.nx-dl-pages { display: grid; grid-template-columns: 1fr 1fr; background: var(--dl-paper); border-radius: 10px; min-height: 470px; color: var(--ink); }
+.nx-dl-left, .nx-dl-right { padding: 38px 40px; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.nx-dl-left { border-inline-end: 2px solid var(--dl-gutter); background: linear-gradient(to left, var(--dl-edge), var(--dl-paper) 12%); }
+.nx-dl-right { background: linear-gradient(to right, var(--dl-edge), var(--dl-paper) 12%); }
+[dir='rtl'] .nx-dl-left { background: linear-gradient(to right, var(--dl-edge), var(--dl-paper) 12%); }
+[dir='rtl'] .nx-dl-right { background: linear-gradient(to left, var(--dl-edge), var(--dl-paper) 12%); }
+.nx-dl-left h1 { margin: 0; font-family: Cairo, sans-serif; font-weight: 700; font-size: 27px; line-height: 1.35; }
+.nx-dl-left p, .nx-dl-left .nx-stack { font-size: 18px; line-height: 1.75; margin: 0; }
+.nx-dl-left .nx-dl-unchecked { margin-top: auto; font-size: 14px; }
+.nx-dl-right h2 { margin: 0; font-family: Cairo, sans-serif; font-weight: 700; font-size: 24px; }
+.nx-dl-label { margin: 0; color: var(--dl-ink2); font-size: 15px; }
+.nx-dl-text { margin: 0; font-size: 17px; line-height: 2; white-space: pre-line; }
+.nx-dl-text mark { background: var(--dl-lit); color: var(--dl-litink); border-radius: 4px; padding: 3px 2px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.nx-dl-none { margin: auto; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; color: var(--dl-ink2); font-size: 17px; }
+.nx-dl-under { display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center; }
+@media (max-width: 899px) {
+  .nx-dl-levels { grid-template-columns: repeat(3, 1fr); width: 100%; }
+  .nx-dl-pages { grid-template-columns: 1fr; }
+  .nx-dl-left { border-inline-end: 0; border-bottom: 2px solid var(--dl-gutter); }
+  .nx-dl-left, .nx-dl-right { padding: 24px 20px; }
+  .nx-dl-hello h1 { font-size: 34px; }
+  .nx-dl-room h1 { font-size: 28px; }
+  .nx-dl-arch { transform: scale(.85); }
+}
+@media (prefers-reduced-motion: reduce) { .nx-dalil * { animation: none !important; } }
+
+/* ---------- part 5: Home, the pencil draws the path (update spec D1, edu-home) ---------- */
+.nx { --path-bg: #E9F4F1; --path-dots: #9DB8B4; }
+.nx[data-theme='dark'] { --path-bg: #15302F; --path-dots: #55807B; }
+.nx-path { position: relative; height: 380px; background: var(--path-bg); border-radius: 20px; overflow: hidden; }
+.nx-path-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+[dir='rtl'] .nx-path-svg { transform: scaleX(-1); }
+.nx-path-ln { stroke-dasharray: 1; stroke-dashoffset: 0; animation: nx-path-draw 3s ease-out 1; }
+@keyframes nx-path-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .nx-path-ln { animation: none; } }
+.nx-path-here { position: absolute; inset-inline-start: 32px; top: 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; max-width: 46%; }
+.nx-path-here p, .nx-path-here h2 { margin: 0; }
+.nx-path-here h2 { font-family: Cairo, sans-serif; font-weight: 700; font-size: 26px; line-height: 1.3; }
+.nx-path-note { position: absolute; inset-inline-end: 32px; top: 170px; margin: 0; color: var(--muted); }
+.nx-path-stops { list-style: none; margin: 0; padding: 0; }
+.nx-path-stops li { position: absolute; width: 150px; margin-inline-start: -75px; text-align: center; }
+.nx-path-stops a { display: flex; flex-direction: column; color: var(--ink); text-decoration: none; }
+.nx-path-stops a:hover span:last-child { text-decoration: underline; }
+.nx-path-date { font-family: Cairo, sans-serif; font-weight: 700; font-size: 20px; line-height: 1.3; }
+.nx-path-stops span:last-child { font-size: 15px; line-height: 1.4; color: var(--muted); }
+.nx-path-more { position: absolute; inset-inline-end: 24px; bottom: 16px; }
+@media (max-width: 899px) {
+  .nx-path { height: auto; min-height: 380px; padding: 24px 20px; display: flex; flex-direction: column; gap: 16px; }
+  .nx-path-svg { opacity: .55; }
+  .nx-path-here { position: relative; inset: auto; max-width: none; }
+  .nx-path-note { position: relative; inset: auto; }
+  .nx-path-stops { position: relative; display: flex; flex-direction: column; gap: 10px; }
+  .nx-path-stops li { position: static; width: auto; margin: 0; text-align: start; background: var(--surface); border-radius: 12px; padding: 10px 14px; }
+  .nx-path-more { position: relative; inset: auto; }
+}
+
+/* ---------- part 5: Summary as a notebook page (edu-note) ---------- */
+.nx { --note-margin: #F3C2C9; --note-hi: #FCE9BC; }
+.nx[data-theme='dark'] { --note-margin: #7A3A4C; --note-hi: #5C440B; }
+.nx-note { position: relative; background: var(--surface); border: 1px solid var(--hair); border-start-start-radius: 6px; border-end-start-radius: 6px;
+  border-start-end-radius: 16px; border-end-end-radius: 16px; box-shadow: 0 8px 24px rgba(15, 23, 42, .08); padding: 36px 48px 28px 96px;
+  display: flex; flex-direction: column; gap: 26px; }
+[dir='rtl'] .nx-note { padding: 36px 96px 28px 48px; }
+.nx-note::before { content: ''; position: absolute; inset-inline-start: 72px; top: 0; bottom: 0; width: 2px; background: var(--note-margin); }
+.nx-note-hi { margin: 0; font-size: 21px; line-height: 1.7; }
+.nx-note-hi mark { background: var(--note-hi); color: var(--ink); padding: 3px 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.nx-note-idea { display: grid; grid-template-columns: 120px 1fr; gap: 24px; align-items: center; }
+.nx-note-pic svg { width: 120px; height: auto; }
+.nx-note-idea h2 { margin: 0; font-family: Cairo, sans-serif; font-weight: 700; font-size: 22px; }
+.nx-note-idea p { margin: 0; font-size: 18px; line-height: 1.6; }
+@media (max-width: 899px) {
+  .nx-note, [dir='rtl'] .nx-note { padding: 24px 20px 20px 40px; }
+  [dir='rtl'] .nx-note { padding: 24px 40px 20px 20px; }
+  .nx-note::before { inset-inline-start: 24px; }
+  .nx-note-idea { grid-template-columns: 72px 1fr; gap: 14px; }
+  .nx-note-pic svg { width: 72px; }
+}
+
+/* ---------- part 5: the professor's Home, piles of paper (edu-desk) ---------- */
+.nx-desk { background: var(--path-bg); border-radius: 20px; padding: 40px 32px 28px; }
+.nx-desk-empty p { margin: 0; color: var(--muted); text-align: center; }
+.nx-desk ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: end; }
+.nx-desk a { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--ink); text-decoration: none; text-align: center; }
+.nx-desk a:hover .nx-desk-t { text-decoration: underline; }
+.nx-desk-pile { position: relative; width: 150px; display: block; margin-bottom: 14px; }
+.nx-desk-pile i { position: absolute; inset-inline-start: 0; width: 150px; height: 12px; border-radius: 3px; background: var(--surface);
+  border: 1px solid var(--line); box-shadow: 0 1px 0 rgba(15, 23, 42, .05); }
+.nx-desk-t { font-family: Cairo, sans-serif; font-weight: 700; font-size: 20px; line-height: 1.3; }
+.nx-desk-n { font-size: 16px; color: var(--muted); }
+.nx-desk-next { align-items: center; gap: 24px; }
+.nx-desk-next h2 { margin: 0; }
+.nx-desk-next p { margin: 0; }
+@media (max-width: 899px) {
+  .nx-desk ul { grid-template-columns: 1fr; }
+  .nx-desk-pile, .nx-desk-pile i { width: 120px; }
+}

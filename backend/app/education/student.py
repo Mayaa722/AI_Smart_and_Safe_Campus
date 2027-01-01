@@ -16,6 +16,7 @@ from collections import Counter
 from decimal import Decimal
 
 from sqlalchemy import select
+from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session, selectinload
 
 from app.config import settings
@@ -130,10 +131,13 @@ def published_view(c: Content) -> dict:
 
 # ---------- tutor ----------
 
-def start_session(db: Session, student_id: uuid.UUID, lecture_id: uuid.UUID, mode: TutorMode) -> TutorSession:
+def start_session(db: Session, student_id: uuid.UUID, lecture_id: uuid.UUID, mode: TutorMode,
+                  level: int | None = None) -> TutorSession:
+    """`level` (Dalil's five books, update spec D4) is kept only while the setting is on; until Maya has checked it,
+    a level sent by the page is ignored."""
     open_lecture(db, student_id, lecture_id)
     session = TutorSession(session_id=uuid.uuid4(), student_id=student_id, lecture_id=lecture_id, mode=mode.value,
-                           started_at=now())
+                           started_at=now(), level=level if settings.dalil_levels else None)
     db.add(session)
     db.commit()
     return session
@@ -154,12 +158,13 @@ def my_session(db: Session, student_id: uuid.UUID, session_id: uuid.UUID) -> Tut
 
 def session_view(s: TutorSession) -> dict:
     return {"session_id": str(s.session_id), "lecture_id": str(s.lecture_id), "mode": s.mode,
-            "started_at": s.started_at}
+            "level": s.level, "started_at": s.started_at}
 
 
 def message_view(m: TutorMessage) -> dict:
     return {"message_id": str(m.message_id), "sender": m.sender, "text": ai.readable(m.text),
-            "slides": ai.slides_of(m.citations), "quote": m.quote, "sent_at": m.sent_at}
+            "slides": ai.slides_of(m.citations), "quote": m.quote, "sent_at": m.sent_at,
+            "found": m.covered != "no" if m.sender == Sender.TUTOR.value else None}
 
 
 def messages(db: Session, session_id: uuid.UUID) -> list[TutorMessage]:
@@ -273,7 +278,11 @@ def _ask(session_id, material_id, text, attempt_id, question_id, progress, quote
         if quote:
             chat.history.append({"role": "student", "content": _selected(quote), "mode": mode})
         lecture.on_step = progress
-        turn = answer(lecture, chat, text, mode, verify=settings.tutor_ai_checks)
+        # a student's tutor is Dalil (update spec D4); the level only while the setting is on
+        student_tutor = session.student_id is not None
+        turn = answer(lecture, chat, text, mode, verify=settings.tutor_ai_checks,
+                      name="Dalil" if student_tutor else None,
+                      level=session.level if student_tutor and settings.dalil_levels else None)
         output = turn["output"]
         if output is None:
             raise ai.AIError(ai.friendly(turn.get("error")))
@@ -282,7 +291,8 @@ def _ask(session_id, material_id, text, attempt_id, question_id, progress, quote
             reply += "\n\n" + output["follow_up"]
         # both are saved together, so a failed answer leaves no half conversation
         message = TutorMessage(message_id=uuid.uuid4(), session_id=session_id, sender=Sender.TUTOR.value, text=reply,
-                               citations=ai.cited(reply, output["citations"]), quote=quote, sent_at=now())
+                               citations=ai.cited(reply, output["citations"]), quote=quote, sent_at=now(),
+                               covered=output["covered_by_lecture"])
         asker = Sender.STUDENT if session.student_id else Sender.PROFESSOR
         db.add_all([TutorMessage(session_id=session_id, sender=asker.value, text=text, citations=[], quote=quote,
                                  sent_at=asked_at), message])
@@ -472,12 +482,59 @@ def my_attempt(db: Session, student_id: uuid.UUID, attempt_id: uuid.UUID | None,
     return attempt
 
 
+def _locked(db: Session, attempt_id: uuid.UUID) -> dict[uuid.UUID, StudentAnswer]:
+    """Answers already checked one at a time (update spec D1): saved and locked, they can't change any more."""
+    return {a.question_id: a for a in db.scalars(select(StudentAnswer).where(StudentAnswer.attempt_id == attempt_id))}
+
+
+def check_answer(db: Session, student_id: uuid.UUID, attempt_id: uuid.UUID, question_id: uuid.UUID,
+                 option_id: uuid.UUID) -> dict:
+    """The pencil circles the right answer after each question (update spec D1, Maya 2027-01-01).
+    Only on the student's own practice attempt that is still open. The answer is saved and locked FIRST, in one
+    statement, so a second try on the same question (also at the same moment) keeps the first answer. Only then the
+    right answer of THIS question is returned; the other questions' answers are never sent."""
+    attempt = my_attempt(db, student_id, attempt_id, lock=True)  # waits for a submit or another check of this attempt
+    if attempt.status != AttemptStatus.IN_PROGRESS.value:
+        raise Refused("This attempt was already submitted")
+    quiz = my_quiz(db, student_id, attempt.quiz_id)  # SELF_PRACTICE quizzes of this student only
+    question = next((q for q in quiz.questions if q.question_id == question_id), None)
+    if question is None:
+        raise Refused("Unknown question", 404)
+    if option_id not in {o.option_id for o in question.options}:
+        raise Refused("An answer is not one of the question's options", 422)
+    db.execute(insert(StudentAnswer).values(answer_id=uuid.uuid4(), attempt_id=attempt_id, question_id=question_id,
+                                            selected_option_id=option_id)
+               .on_conflict_do_nothing(constraint="uq_student_answer_question"))
+    db.commit()
+    return _checked_view(db, question, _locked(db, attempt_id)[question_id])
+
+
+def _checked_view(db: Session, question: QuizQuestion, given: StudentAnswer) -> dict:
+    key = db.get(AnswerKey, question.question_id)
+    return {"question_id": str(question.question_id), "selected_option_id": str(given.selected_option_id),
+            "correct_option_id": str(key.correct_option_id), "correct": given.selected_option_id == key.correct_option_id,
+            "explanation": ai.readable(key.explanation)}
+
+
+def checked_answers(db: Session, student_id: uuid.UUID, attempt_id: uuid.UUID) -> list[dict]:
+    """The locked answers of an open attempt, for when the student comes back to the page. Only questions that were
+    answered: nothing about the others."""
+    attempt = my_attempt(db, student_id, attempt_id)
+    quiz = my_quiz(db, student_id, attempt.quiz_id)
+    if attempt.status != AttemptStatus.IN_PROGRESS.value:
+        return []
+    locked = _locked(db, attempt_id)
+    return [_checked_view(db, q, locked[q.question_id]) for q in quiz.questions if q.question_id in locked]
+
+
 def submit(db: Session, student_id: uuid.UUID, attempt_id: uuid.UUID, answers: dict[uuid.UUID, uuid.UUID]) -> dict:
-    """Graded by code, not by AI. Every question needs an answer."""
+    """Graded by code, not by AI. Every question needs an answer. An answer checked and locked before keeps its value."""
     attempt = my_attempt(db, student_id, attempt_id, lock=True)
     if attempt.status != AttemptStatus.IN_PROGRESS.value:
         raise Refused("This attempt was already submitted")
     quiz = my_quiz(db, student_id, attempt.quiz_id)
+    locked = _locked(db, attempt_id)
+    answers = {**answers, **{q: a.selected_option_id for q, a in locked.items()}}
     if set(answers) != {q.question_id for q in quiz.questions}:
         raise Refused("Answer every question of this quiz before submitting", 422)
     if any(answers[q.question_id] not in {o.option_id for o in q.options} for q in quiz.questions):
@@ -488,10 +545,12 @@ def submit(db: Session, student_id: uuid.UUID, attempt_id: uuid.UUID, answers: d
         correct = answers[q.question_id] == key.correct_option_id
         points = Decimal(q.points if correct else 0)
         score += points
-        row = StudentAnswer(answer_id=uuid.uuid4(), attempt_id=attempt_id, question_id=q.question_id,
-                            selected_option_id=answers[q.question_id])
-        db.add(row)
-        db.flush()
+        row = locked.get(q.question_id)
+        if row is None:
+            row = StudentAnswer(answer_id=uuid.uuid4(), attempt_id=attempt_id, question_id=q.question_id,
+                                selected_option_id=answers[q.question_id])
+            db.add(row)
+            db.flush()
         db.add(QuestionEvaluation(answer_id=row.answer_id, awarded_points=points, correct=correct,
                                   explanation=key.explanation))
     attempt.status, attempt.submitted_at = AttemptStatus.SUBMITTED.value, now()

@@ -8,6 +8,8 @@ import { useAction, useLoad } from '../data';
 import { usePrefs } from '../prefs';
 import { go, href, withQuery } from '../router';
 import { markQuote, Quotable, type Quote, QuoteBox, ReadMode, type SavedQuote, sendToTutor, takePending } from '../readmode';
+import { Dalil, LevelBook } from '../Dalil';
+import { sketchFor } from '../sketches';
 import { useInCourse } from '../Shell';
 import { AdditionalTeaching, AiText, Empty, ErrorLine, Failed, Loading, PencilJob, PencilN } from '../ui';
 import { Back, progressChanged, useStudent } from './shared';
@@ -153,6 +155,49 @@ function WithSlide({ slide, doc, lecture, onClose, onSlide, children }: {
 
 // ---------- reading ----------
 
+// ---------- Summary as a notebook page (update spec D1, edu-note) ----------
+
+/** Only from the published text a professor approved: the first sentence of the overview is highlighted, and the
+ * first three key points become the three ideas, each with its cited slides and a drawing only if the checked list
+ * has one. Nothing is written by code or AI here: every word is the approved summary's own. */
+function SummaryNote({ text, onSlide }: { text: string; onSlide: (n: number) => void }) {
+  const { t, tf } = usePrefs();
+  const cite = /\[slides?\s*([\d,\s]+)\]/gi;
+  const clean = (s: string) => s.replace(cite, '').replace(/\*\*/g, '').trim();
+  const slidesOf = (s: string) => [...s.matchAll(cite)].flatMap((m) => m[1].split(',').map((n) => Number(n.trim()))).filter(Boolean);
+  const lines = text.split('\n');
+  const body = lines.filter((l) => l.trim() && !l.trim().startsWith('#') && !/^\s*[-*•]/.test(l)).join(' ');
+  const first = clean(body).match(/^[^.!?؟]+[.!?؟]/)?.[0] ?? '';
+  const points = lines.filter((l) => /^\s*[-*•]\s+/.test(l)).slice(0, 3).map((l) => {
+    const raw = l.replace(/^\s*[-*•]\s+/, '');
+    const words = clean(raw);
+    const [head, ...rest] = words.split(/:\s+/);
+    return { head: rest.length ? head : '', said: rest.length ? rest.join(': ') : words, slides: slidesOf(raw) };
+  });
+  if (!first && points.length < 3) return null;
+  return (
+    <section className="nx-note">
+      {first && <p className="nx-note-hi" dir="auto"><mark>{first}</mark></p>}
+      {points.map((p, i) => {
+        const sketch = sketchFor(p.head || p.said);
+        return (
+          <div key={i} className="nx-note-idea">
+            <span className="nx-note-pic" aria-hidden="true" dangerouslySetInnerHTML={sketch ? { __html: sketch } : undefined} />
+            <div>
+              {p.head && <h2 dir="auto">{p.head}</h2>}
+              <p dir="auto">{p.said}</p>
+              {p.slides.map((n) => (
+                <button key={n} type="button" className="nx-link" onClick={() => onSlide(n)}>{tf('slide', { n })}</button>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+      <p className="nx-small nx-muted">{t('The highlighted sentence and the three ideas are taken word for word from the approved summary below.')}</p>
+    </section>
+  );
+}
+
 export function Reading({ lectureId, contentId }: { lectureId: string; contentId: string | null }) {
   const { t, tf, date } = usePrefs();
   const { ownFiles, reloadOwn } = useStudent();
@@ -231,6 +276,7 @@ export function Reading({ lectureId, contentId }: { lectureId: string; contentId
 
           {note && (
             <>
+              {note.content_type === 'SUMMARY' && note.approved_by && data.course_id && <SummaryNote text={note.text} onSlide={setSlide} />}
               <ReadMode onAsk={(q) => sendToTutor(lectureId, q, href('tutor', lectureId))}>
                 <Quotable from={note.content_type === 'SUMMARY' ? `${t('Summary')}: ${data.title}` : `${t('Explanation')}: ${note.title ?? ''}`} contentId={note.content_id}>
                   <AiText text={note.text} onSlide={setSlide} current={slide ?? undefined} />
@@ -356,15 +402,385 @@ interface Message {
   quote?: SavedQuote | null;
 }
 
+// ---------- Dalil, the Tutor (update spec D4) ----------
+
+interface DalilState {
+  seen: boolean;
+  levels: boolean;
+  lit_line: boolean;
+}
+
+interface BookPage {
+  found: boolean;
+  page: number | null;
+  title: string | null;
+  text: string | null;
+  lit: string | null;
+}
+
+interface ChatSession {
+  session_id: string;
+  mode: string;
+  level: number | null;
+  started_at: string;
+}
+
+const LEVEL_NAMES = ['New to me', 'A little', 'Halfway', 'Almost', 'I can teach it'];
+
 export function Tutor({ lectureId }: { lectureId: string }) {
   const { t } = usePrefs();
+  const dalil = useLoad<DalilState>('/education/student/dalil');
+  const [hello, setHello] = useState(false);
   const pick = (id: string) => (window.location.hash = id ? href('tutor', id) : href('tutor'));
+  if (!dalil.data) return <div className="nx-main">{dalil.error ? <Failed text={dalil.error} onRetry={dalil.reload} /> : <Loading />}</div>;
+  // the first visit: once, saved with the account. The text and the button are there from the first moment.
+  if (!dalil.data.seen || hello) {
+    const choose = () => {
+      void apiFetch('/education/student/dalil/seen', { method: 'POST' }).catch(() => {});
+      dalil.data && (dalil.data.seen = true);
+      setHello(false);
+      dalil.reload();
+    };
+    return (
+      <div className="nx-main">
+        <div className="nx-dl-hello">
+          <Dalil holds="first-visit" size={220} className="dalil-hi-wrap" />
+          <h1>{t('Hi, I’m Dalil.')}</h1>
+          <p>
+            {t('My name is {ar} in Arabic. It means guide, and evidence. Ask me about your lecture, and I’ll show you where the answer is.')
+              .split('{ar}')
+              .flatMap((part, i) => (i ? [<span key={i} lang="ar">دليل</span>, part] : [part]))}
+          </p>
+          <button type="button" className="nx-btn main" onClick={choose}>{t('Choose a lecture')}</button>
+          <p className="nx-dl-ai">{t('Dalil is AI and can make mistakes. Check the line it shows you.')}</p>
+        </div>
+      </div>
+    );
+  }
   return (
-    <div className="nx-main wide">
-      <h1>{t('Tutor')}</h1>
-      <Picker value={lectureId} onPick={pick} />
-      {lectureId ? <Chat key={lectureId} lectureId={lectureId} /> : <p className="nx-muted">{t('Choose a lecture or one of your files. The tutor answers from its slides.')}</p>}
+    <div className="nx-main">
+      {lectureId ? (
+        <DalilTutor key={lectureId} lectureId={lectureId} state={dalil.data} onChange={() => pick('')} />
+      ) : (
+        <div className="nx-dl-room">
+          <div className="nx-dl-arch"><Dalil holds="star" size={170} /></div>
+          <h1>{t('Tutor')}</h1>
+          <p className="nx-dl-sub">{t('Choose a lecture or one of your files. The tutor answers from its slides.')}</p>
+          <div style={{ width: '100%', maxWidth: 700, textAlign: 'start' }}>
+            <Picker value={lectureId} onPick={pick} />
+          </div>
+        </div>
+      )}
     </div>
+  );
+}
+
+/** The room (no question yet) and the open book (the answer, with the lecture page beside it). */
+function DalilTutor({ lectureId, state, onChange }: { lectureId: string; state: DalilState; onChange: () => void }) {
+  const { t, tf, date } = usePrefs();
+  const lecture = useChatLecture(lectureId, false);
+  const api = '/education/student';
+  const [sessions, setSessions] = useState<ChatSession[]>([]);
+  const [session, setSession] = useState<ChatSession | null>(null);
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [turn, setTurn] = useState(-1); // which answer of the chat is open; -1: the newest
+  const [mode, setMode] = useState('DIRECT');
+  const [level, setLevel] = useState<number | null>(null);
+  const [modesOpen, setModesOpen] = useState(false);
+  const [earlier, setEarlier] = useState(false);
+  const [asked, setAsked] = useState('');
+  const [text, setText] = useState('');
+  const [job, setJob] = useState<Job | null>(null);
+  const [error, setError] = useState('');
+  const [quote, setQuote] = useState<Quote | null>(() => takePending(lectureId));
+  const [loading, setLoading] = useState(true);
+  const [page, setPage] = useState<BookPage | null>(null);
+  const [slide, setSlide] = useState<number | null>(null);
+  const [doc, setDoc] = useState<SavedQuote | null>(null);
+  const input = useRef<HTMLInputElement>(null);
+  const own = lecture.data ? !lecture.data.course_id : false;
+
+  const open = async (id: string) => {
+    const chat = await apiFetch<ChatSession & { messages: Message[] }>(`${api}/tutor/${id}`);
+    setSession(chat);
+    setMode(chat.mode);
+    setLevel(chat.level);
+    setMessages(chat.messages);
+    setTurn(-1);
+  };
+  const loadSessions = () =>
+    apiFetch<ChatSession[]>(`${api}/lectures/${lectureId}/tutor`).then((list) => {
+      setSessions(list);
+      return list;
+    });
+  useEffect(() => {
+    loadSessions()
+      .then((list) => (list.length ? open(list[0].session_id) : undefined))
+      .catch((e) => setError(e.message))
+      .finally(() => setLoading(false));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lectureId]);
+  useEffect(() => {
+    if (quote && !loading) input.current?.focus();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loading]);
+
+  const answers = messages.filter((m) => m.sender === 'TUTOR');
+  const shown = answers.length ? answers[turn < 0 ? answers.length - 1 : turn] : null;
+  const question = shown ? messages[messages.indexOf(shown) - 1] : null;
+
+  // the lecture side of the book: the page the server picked, and the lit line only if the server found it
+  useEffect(() => {
+    setPage(null);
+    if (!session || !shown) return;
+    apiFetch<BookPage>(`${api}/tutor/${session.session_id}/answers/${shown.message_id}/page`).then(setPage, () =>
+      setPage({ found: true, page: null, title: null, text: null, lit: null }),
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [session?.session_id, shown?.message_id]);
+
+  const newChat = (nextMode: string, nextLevel: number | null) => {
+    setMode(nextMode);
+    setLevel(nextLevel);
+    setSession(null); // a new chat with the new mode or level
+    setMessages([]);
+  };
+
+  const ask = async (words: string) => {
+    const q = words.trim();
+    if (!q || asked) return;
+    setAsked(q);
+    setText('');
+    setError('');
+    setEarlier(false);
+    try {
+      let id = session?.session_id ?? '';
+      if (!id) {
+        const made = await apiFetch<ChatSession>(`${api}/lectures/${lectureId}/tutor`, {
+          method: 'POST',
+          body: JSON.stringify(state.levels && level ? { mode, level } : { mode }),
+        });
+        id = made.session_id;
+        setSession(made);
+      }
+      const about = quote && { text: quote.text, content_id: quote.content_id, message_id: quote.message_id };
+      const started = await apiFetch<Job>(`${api}/tutor/${id}/messages`, { method: 'POST', body: JSON.stringify({ text: q, quote: about }) });
+      setQuote(null);
+      setJob(started);
+      await waitForJob(started.job_id, setJob);
+      await open(id);
+      void loadSessions();
+    } catch (err: any) {
+      setError(err.message);
+      setText(q); // nothing was saved, so it can be sent again
+    } finally {
+      setJob(null);
+      setAsked('');
+    }
+  };
+  const send = (e: FormEvent) => {
+    e.preventDefault();
+    void ask(text);
+  };
+  const remove = async (id: string) => {
+    await apiFetch(`${api}/tutor/${id}`, { method: 'DELETE' });
+    const list = await loadSessions();
+    if (session?.session_id === id) {
+      if (list.length) await open(list[0].session_id);
+      else newChat(mode, level);
+    }
+  };
+
+  const title = lecture.data ? `${lecture.data.course_id ? `${t('Lecture')} ${lecture.data.sequence}, ` : ''}${lecture.data.title}` : '';
+  const box = (placeholder: string) => (
+    <>
+      {quote && <QuoteBox quote={quote} onRemove={() => setQuote(null)} />}
+      <form className="nx-dl-box" onSubmit={send}>
+        <input
+          ref={input}
+          dir="auto"
+          aria-label={t('Your question')}
+          placeholder={placeholder}
+          maxLength={2000}
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          disabled={loading || Boolean(asked)}
+        />
+        <button type="submit" aria-label={t('Ask')} disabled={loading || Boolean(asked) || !text.trim()}>
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 10h12M11 5l5 5-5 5" /></svg>
+        </button>
+      </form>
+    </>
+  );
+  const earlierList = (
+    <div className="nx-dl-earlier">
+      <button type="button" className="nx-link" aria-expanded={earlier} onClick={() => setEarlier(!earlier)}>{t('Earlier pages')}</button>
+      {earlier && (
+        <div className="nx-card nx-stack" style={{ gap: 6 }}>
+          {answers.length > 1 && (
+            <ol className="nx-dl-turns">
+              {answers.map((a, i) => (
+                <li key={a.message_id}>
+                  <button type="button" className="nx-link" aria-current={a === shown} onClick={() => { setTurn(i); setEarlier(false); }}>
+                    <bdi>{messages[messages.indexOf(a) - 1]?.text ?? ''}</bdi>
+                  </button>
+                </li>
+              ))}
+            </ol>
+          )}
+          {sessions.length === 0 && <p className="nx-muted">{t('No earlier chats yet.')}</p>}
+          <ul className="nx-dl-turns">
+            {sessions.map((s) => (
+              <li key={s.session_id} className="nx-split">
+                <button type="button" className="nx-link" aria-current={s.session_id === session?.session_id} onClick={() => { void open(s.session_id); setEarlier(false); }}>
+                  {t('Chat from {date}').replace('{date}', date(s.started_at))}
+                </button>
+                <button type="button" className="nx-btn quiet" onClick={() => void remove(s.session_id)}>{t('Delete')}</button>
+              </li>
+            ))}
+          </ul>
+          <button type="button" className="nx-link" onClick={() => { newChat(mode, level); setEarlier(false); }}>{t('New chat')}</button>
+        </div>
+      )}
+    </div>
+  );
+  const helpLink = (
+    <div className="nx-dl-modes">
+      <button type="button" className="nx-link" aria-expanded={modesOpen} onClick={() => setModesOpen(!modesOpen)}>{t('How should Dalil help?')}</button>
+      {modesOpen && (
+        <div className="nx-modes" role="group" aria-label={t('How should Dalil help?')}>
+          {MODES.map((m) => (
+            <button key={m.id} type="button" aria-pressed={mode === m.id} disabled={Boolean(asked)} onClick={() => m.id !== mode && newChat(m.id, level)}>
+              <span>{t(m.name)}</span>
+              <span className="nx-tiny nx-muted" style={{ fontWeight: 400 }}>{t(m.sub)}</span>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+
+  if (loading) return <Loading />;
+
+  // waiting: the real steps from the backend, with Dalil and the open book
+  if (asked) {
+    return (
+      <div className="nx-dl-wait" aria-live="polite">
+        <Dalil holds="find" size={150} />
+        <p className="nx-dl-asked" dir="auto">{asked}</p>
+        {job ? <PencilJob job={job} title={t('Dalil is looking in the lecture')} /> : <Loading />}
+      </div>
+    );
+  }
+
+  // the room: no answer yet in this chat
+  if (!shown) {
+    return (
+      <div className="nx-dl-room">
+        <div className="nx-dl-arch"><Dalil holds="star" size={170} /></div>
+        <h1>{t(state.levels ? 'How well do you know this lecture?' : 'Ask about this lecture')}</h1>
+        <p className="nx-dl-sub">
+          <bdi>{t('I’m Dalil.')} {title}.</bdi>{' '}
+          <button type="button" className="nx-link" onClick={onChange}>{t('Change')}</button>
+        </p>
+        {state.levels && (
+          <>
+            <div className="nx-dl-levels" role="group" aria-label={t('How well do you know this lecture?')}>
+              {LEVEL_NAMES.map((name, i) => (
+                <button key={name} type="button" aria-pressed={level === i + 1} onClick={() => newChat(mode, level === i + 1 ? null : i + 1)}>
+                  <LevelBook level={i + 1} />
+                  {t(name)}
+                </button>
+              ))}
+            </div>
+            <p className="nx-dl-sub nx-small">{t('Dalil explains at your level. Only you can see this.')}</p>
+          </>
+        )}
+        <ErrorLine text={error} />
+        {box(t(own ? 'Ask about this file' : 'Ask about this lecture'))}
+        {helpLink}
+        <div className="nx-dl-chips">
+          <button type="button" onClick={() => void ask(text.trim() ? `${text.trim()}\n\n${t('Explain it simply.')}` : t('Explain the main idea of this lecture simply.'))}>
+            {t('Explain it simply')}
+          </button>
+          <a href={href('practice', lectureId)}>{t('Test me')}</a>
+          <a href={href('material')}>{t('Summarise my file')}</a>
+        </div>
+        {sessions.length > 0 && earlierList}
+        <p className="nx-dl-ai">{t('Dalil is AI and can make mistakes. Check the line it shows you.')}</p>
+      </div>
+    );
+  }
+
+  // the open book
+  const lit = page?.lit && page.text?.includes(page.lit) ? page.lit : null;
+  const [before, after] = lit && page?.text ? [page.text.slice(0, page.text.indexOf(lit)), page.text.slice(page.text.indexOf(lit) + lit.length)] : [page?.text ?? '', ''];
+  return (
+    <WithSlide slide={slide} doc={doc} lecture={lecture.data} onSlide={setSlide} onClose={() => { setSlide(null); setDoc(null); }}>
+      <div className="nx-dl-book">
+        <div className="nx-dl-peek"><Dalil holds="behind-book" size={130} /></div>
+        <div className="nx-dl-cover">
+          <div className="nx-dl-pages">
+            <section className="nx-dl-left">
+              <p className="nx-dl-label">{t('You asked')}</p>
+              {question?.quote && <p className="nx-faint"><bdi>“{question.quote.text.length > 160 ? `${question.quote.text.slice(0, 160)}…` : question.quote.text}”</bdi></p>}
+              <h1 dir="auto">{question?.text}</h1>
+              <ReadMode line={false} onAsk={(q) => { setQuote(q); input.current?.focus(); }}>
+                <Quotable from={t('Tutor answer')} messageId={shown.message_id}>
+                  <div dir="auto"><Answer text={shown.text} onSlide={(n) => { setDoc(null); setSlide(n); }} current={slide} /></div>
+                </Quotable>
+              </ReadMode>
+              <Sources quote={shown.quote} own={own} slide={slide} doc={doc} onDoc={(q) => { setSlide(null); setDoc(q); }} onSlide={(n) => { setDoc(null); setSlide(n); }} />
+              {page?.found !== false ? (
+                <p>
+                  <button type="button" className="nx-link" onClick={() => void ask(t('Say it simpler.'))}>{t('Say it simpler')}</button>{' '}
+                  {t('or')}{' '}
+                  <a href={href('practice', lectureId)}>{t('test me on it')}</a>
+                </p>
+              ) : (
+                <div className="nx-actions">
+                  <button type="button" className="nx-btn" onClick={onChange}>{t('Another lecture')}</button>
+                </div>
+              )}
+              <p className="nx-dl-unchecked">{t('No person has checked this answer.')}</p>
+            </section>
+            <section className="nx-dl-right">
+              {!page ? (
+                <Loading />
+              ) : !page.found ? (
+                <div className="nx-dl-none">
+                  <Dalil holds="not-found" size={170} />
+                  <p>{t('No line in this lecture answers it.')}</p>
+                </div>
+              ) : page.page === null ? (
+                <p className="nx-muted">{t('This answer cites no page of the lecture.')}</p>
+              ) : (
+                <>
+                  <p className="nx-dl-label">
+                    {(own ? t('Your file, page {page}') : t('Your lecture, page {page}')).replace('{page}', String(page.page))}
+                    {!lit && <> · {t('From this page')}</>}
+                  </p>
+                  {page.title && <h2 dir="auto">{page.title}</h2>}
+                  <p className="nx-dl-text" dir="auto">
+                    {before}
+                    {lit && <mark>{lit}</mark>}
+                    {after}
+                  </p>
+                  <button type="button" className="nx-link" onClick={() => { setDoc(null); setSlide(page.page); }}>{tf('slide', { n: page.page })}</button>
+                </>
+              )}
+            </section>
+          </div>
+        </div>
+        <ErrorLine text={error} />
+        <div className="nx-dl-under">
+          {box(t('Turn the page with a new question'))}
+          {helpLink}
+          {earlierList}
+          <p className="nx-dl-ai">{t(own ? 'No person checks these answers, so open the page to be sure. Only you can see this chat.' : 'No person checks these answers, so open the slide to be sure. Only you can see this chat.')} {t('Select any part of an answer to ask about it.')}</p>
+        </div>
+      </div>
+    </WithSlide>
   );
 }
 
@@ -711,18 +1127,75 @@ interface QuizData {
   questions: { question_id: string; position: number; prompt: string; options: { option_id: string; text: string }[] }[];
 }
 
+interface Checked {
+  question_id: string;
+  selected_option_id: string;
+  correct_option_id: string;
+  correct: boolean;
+  explanation: string;
+}
+
+/** The pencil circling the right answer (update spec D1). Decoration only: the words say it too. */
+function PencilCircle() {
+  return (
+    <svg className="nx-qz-circle" viewBox="0 0 190 76" aria-hidden="true">
+      <path className="ring" d="M104 9C50 2 8 18 10 40C14 66 130 70 142 40C148 20 110 10 70 12" pathLength={1} />
+      <g transform="translate(146 34) scale(.8)">
+        <g transform="rotate(38)">
+          <path d="M0 0L-10 -26H10Z" fill="#F6DDB5" />
+          <path d="M0 0L-4 -10H4Z" fill="#0F172A" />
+          <path d="M-10 -26H10V-118H-10Z" fill="#0F766E" />
+          <path d="M-3.5 -26H3.5V-118H-3.5Z" fill="#2FA39A" />
+          <path d="M-10 -118H10V-128H-10Z" fill="#CBD5E1" />
+          <path d="M-10 -128H10V-140Q10 -146 4 -146H-4Q-10 -146 -10 -140Z" fill="#F08FA0" />
+        </g>
+      </g>
+    </svg>
+  );
+}
+
+/** The score as pencil strokes, five to a bundle, with the number in words beside it. */
+function Strokes({ n }: { n: number }) {
+  if (n === 0) return null;
+  const marks = Array.from({ length: n }, (_, i) => i);
+  return (
+    <svg viewBox={`0 0 ${n * 11 + 14} 40`} width={n * 11 + 14} height={36} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={5} strokeLinecap="round">
+      <path d={marks.map((i) => (i % 5 === 4 ? `M${(i - 4) * 11 + 2} 28L${(i - 1) * 11 + 14} 12` : `M${i * 11 + 8 - (i % 2)} 6L${i * 11 + 6} 35`)).join('')} />
+    </svg>
+  );
+}
+
 export function QuizTake({ quizId }: { quizId: string }) {
   const { t, tf } = usePrefs();
   const quiz = useLoad<QuizData>(`/education/student/quizzes/${quizId}`);
   const [attemptId, setAttemptId] = useState('');
-  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [checked, setChecked] = useState<Record<string, Checked>>({});
   const [at, setAt] = useState(0);
   const { busy, error, run } = useAction();
   const lecture = useLecture(quiz.data?.lecture_id ?? null);
+  const moved = useRef(false);
 
   useEffect(() => {
-    apiFetch<{ attempt_id: string }>(`/education/student/quizzes/${quizId}/attempts`, { method: 'POST' }).then((a) => setAttemptId(a.attempt_id), () => {});
+    apiFetch<{ attempt_id: string }>(`/education/student/quizzes/${quizId}/attempts`, { method: 'POST' }).then(
+      (a) => {
+        setAttemptId(a.attempt_id);
+        // the answers locked before the page was closed are still there (Maya 2027-01-01)
+        apiFetch<Checked[]>(`/education/student/attempts/${a.attempt_id}/checked`).then(
+          (list) => setChecked(Object.fromEntries(list.map((c) => [c.question_id, c]))),
+          () => {},
+        );
+      },
+      () => {},
+    );
   }, [quizId]);
+
+  // coming back: open the first question that has no answer yet
+  useEffect(() => {
+    if (moved.current || !quiz.data || !Object.keys(checked).length) return;
+    moved.current = true;
+    const next = quiz.data.questions.findIndex((x) => !checked[x.question_id]);
+    setAt(next < 0 ? quiz.data.questions.length - 1 : next);
+  }, [quiz.data, checked]);
 
   if (quiz.error) return <div className="nx-main"><Failed text={quiz.error} onRetry={quiz.reload} /></div>;
   if (!quiz.data) return <div className="nx-main"><Loading /></div>;
@@ -730,55 +1203,96 @@ export function QuizTake({ quizId }: { quizId: string }) {
   const q = questions[at];
   const last = at === questions.length - 1;
   const own = lecture.data ? !lecture.data.course_id : false;
+  const done = checked[q.question_id];
+  const right = Object.values(checked).filter((c) => c.correct).length;
+
+  // the server saves and locks the answer first, and only then says which one was right
+  const answer = (optionId: string) =>
+    run('check', async () => {
+      const c = await apiFetch<Checked>(`/education/student/attempts/${attemptId}/check`, {
+        method: 'POST',
+        body: JSON.stringify({ question_id: q.question_id, option_id: optionId }),
+      });
+      setChecked((was) => ({ ...was, [c.question_id]: c }));
+    });
 
   const finish = () =>
     run('submit', async () => {
       await apiFetch(`/education/student/attempts/${attemptId}/submit`, {
         method: 'POST',
-        body: JSON.stringify({ answers: Object.entries(answers).map(([question_id, option_id]) => ({ question_id, option_id })) }),
+        body: JSON.stringify({ answers: Object.values(checked).map((c) => ({ question_id: c.question_id, option_id: c.selected_option_id })) }),
       });
       progressChanged();
       go('result', attemptId);
     });
 
   return (
-    <div className="nx-main narrow">
+    <div className="nx-main">
       <div className="nx-split">
-        <span className="nx-muted" dir="auto">{lecture.data?.title}</span>
-        <span className="nx-muted">{tf('question', { n: at + 1, of: questions.length })}</span>
+        <div>
+          <h1>{tf('question', { n: at + 1, of: questions.length })}</h1>
+          <p className="nx-muted" dir="auto">{lecture.data?.title}</p>
+        </div>
+        <div className="nx-qz-score" aria-live="polite">
+          <Strokes n={right} />
+          {t('{n} right').replace('{n}', String(right))}
+        </div>
       </div>
-      <div role="progressbar" aria-label={t('Quiz progress')} aria-valuemin={0} aria-valuemax={questions.length} aria-valuenow={at + 1} style={{ display: 'flex', gap: 4 }}>
-        {questions.map((x, i) => (
-          <span key={x.question_id} style={{ flex: 1, height: 6, borderRadius: 3, background: i <= at ? 'var(--bar)' : 'var(--line)' }} />
-        ))}
-      </div>
-      <fieldset className="nx-stack" style={{ border: 0, padding: 0, margin: 0, gap: 12 }}>
-        <legend style={{ fontFamily: 'Cairo', fontWeight: 700, fontSize: 24, marginBottom: 12 }}>
-          <AiInline text={q.prompt} />
-        </legend>
-        {q.options.map((o) => (
-          <button key={o.option_id} type="button" className="nx-option" aria-pressed={answers[q.question_id] === o.option_id} onClick={() => setAnswers({ ...answers, [q.question_id]: o.option_id })}>
-            <AiInline text={o.text} />
-          </button>
-        ))}
-      </fieldset>
+      <section className="nx-qz-sheet">
+        <fieldset className="nx-qz-q">
+          <legend>
+            <AiInline text={q.prompt} />
+          </legend>
+          {q.options.map((o) => {
+            const isRight = done?.correct_option_id === o.option_id;
+            const mine = done?.selected_option_id === o.option_id;
+            return (
+              <button
+                key={o.option_id}
+                type="button"
+                className={`nx-qz-o${isRight ? ' right' : ''}${mine ? ' mine' : ''}`}
+                aria-pressed={mine}
+                disabled={Boolean(done) || !attemptId || busy !== ''}
+                onClick={() => answer(o.option_id)}
+              >
+                <AiInline text={o.text} />
+                {isRight && <PencilCircle />}
+                {isRight && <span className="sr">{t('Right answer')}</span>}
+              </button>
+            );
+          })}
+        </fieldset>
+        {done && (
+          <div className="nx-qz-why" aria-live="polite">
+            <Dalil holds="quiz" size={72} />
+            <p>
+              <strong>{t(done.correct ? 'Right.' : 'The right answer is circled.')}</strong>
+            </p>
+            <AiText text={done.explanation} />
+          </div>
+        )}
+      </section>
       <ErrorLine text={error} />
-      <div className="nx-actions">
-        <button type="button" className="nx-btn" disabled={at === 0} onClick={() => setAt(at - 1)}>
-          {t('Back')}
-        </button>
-        {!last && (
-          <button type="button" className="nx-btn main" disabled={!answers[q.question_id]} onClick={() => setAt(at + 1)}>
-            {t('Next question')}
-          </button>
-        )}
-        {last && (
-          <button type="button" className="nx-btn main" disabled={Object.keys(answers).length < questions.length || !attemptId || busy !== ''} onClick={finish}>
-            {t('Finish and see results')}
-          </button>
-        )}
+      <div className="nx-split">
+        <span className="nx-muted nx-small">{t(own ? 'AI wrote these questions from your file, and no person checked them.' : 'AI wrote these questions and no person checked them. Only you can see your answers.')}</span>
+        <div className="nx-actions">
+          {at > 0 && (
+            <button type="button" className="nx-btn" onClick={() => setAt(at - 1)}>
+              {t('Back')}
+            </button>
+          )}
+          {!last && (
+            <button type="button" className="nx-btn main" disabled={!done} onClick={() => setAt(at + 1)}>
+              {t('Next question')}
+            </button>
+          )}
+          {last && (
+            <button type="button" className="nx-btn main" disabled={Object.keys(checked).length < questions.length || !attemptId || busy !== ''} onClick={finish}>
+              {t('Finish and see results')}
+            </button>
+          )}
+        </div>
       </div>
-      <p className="nx-ai-line">{t(own ? 'AI wrote these questions from your file, and no person checked them.' : 'AI wrote these questions and no person checked them. Only you can see your answers.')}</p>
     </div>
   );
 }

@@ -20,7 +20,7 @@ from sqlalchemy.orm import Session
 from app.core.dependencies import AuthContext, require
 from app.core.models import Role, Student, Website
 from app.database import get_db
-from app.education import ai, gradebook, jobs, lectures, own_files, participants, sharing, student
+from app.education import ai, dalil, gradebook, jobs, lectures, own_files, participants, sharing, student
 from app.education.models import (ContentType, GeneratedEducationalContent, Lecture, LectureConcept, LectureMaterial,
                                   TutorMode)
 
@@ -195,6 +195,7 @@ def review_content(content_id: uuid.UUID, action: Literal["approve", "publish", 
 
 class SessionIn(BaseModel):
     mode: TutorMode = TutorMode.DIRECT
+    level: int | None = Field(default=None, ge=1, le=5)  # Dalil's five books; ignored while the setting is off
 
 
 class QuoteIn(BaseModel):
@@ -334,7 +335,7 @@ def practised_concepts(lecture_id: uuid.UUID, auth: AuthContext = Depends(studen
 @student_router.post("/lectures/{lecture_id}/tutor", status_code=status.HTTP_201_CREATED)
 def start_tutor(lecture_id: uuid.UUID, body: SessionIn, auth: AuthContext = Depends(student_only),
                 db: Session = Depends(get_db)):
-    return student.session_view(student.start_session(db, auth.user.user_id, lecture_id, body.mode))
+    return student.session_view(student.start_session(db, auth.user.user_id, lecture_id, body.mode, body.level))
 
 
 @student_router.get("/lectures/{lecture_id}/tutor")
@@ -354,6 +355,28 @@ def ask_tutor(session_id: uuid.UUID, body: MessageIn, auth: AuthContext = Depend
               db: Session = Depends(get_db)):
     return student.ask(db, auth.user.user_id, session_id, body.text, body.attempt_id, body.question_id,
                        body.quote and body.quote.model_dump())
+
+
+@student_router.get("/tutor/{session_id}/answers/{message_id}/page")
+def tutor_answer_page(session_id: uuid.UUID, message_id: uuid.UUID, auth: AuthContext = Depends(student_only),
+                      db: Session = Depends(get_db)):
+    """The open book's lecture side for one answer: the cited page, and the lit line only if code found that sentence
+    in the lecture text (and the setting is on). Not covered: no page."""
+    session = student.my_session(db, auth.user.user_id, session_id)
+    lecture, content = student.open_lecture(db, auth.user.user_id, session.lecture_id)
+    material = db.get(LectureMaterial, student.study_material(db, lecture, content))
+    return dalil.page_of(db, session, message_id, ai.load_document(lectures.doc_id(material)))
+
+
+@student_router.get("/dalil")
+def dalil_state(auth: AuthContext = Depends(student_only), db: Session = Depends(get_db)):
+    """Whether the student saw Dalil's first visit, and which Dalil parts are switched on."""
+    return dalil.state(db, auth.user.user_id)
+
+
+@student_router.post("/dalil/seen", status_code=status.HTTP_204_NO_CONTENT)
+def dalil_seen(auth: AuthContext = Depends(student_only), db: Session = Depends(get_db)):
+    dalil.mark_seen(db, auth.user.user_id)
 
 
 @student_router.delete("/tutor/{session_id}", status_code=status.HTTP_204_NO_CONTENT)
@@ -393,6 +416,24 @@ def submit_attempt(attempt_id: uuid.UUID, body: SubmitIn, auth: AuthContext = De
                    db: Session = Depends(get_db)):
     """Grades the attempt. Only from now on the correct answers and explanations are shown."""
     return student.submit(db, auth.user.user_id, attempt_id, {a.question_id: a.option_id for a in body.answers})
+
+
+class AnswerCheckIn(BaseModel):
+    question_id: uuid.UUID
+    option_id: uuid.UUID
+
+
+@student_router.post("/attempts/{attempt_id}/check")
+def check_answer(attempt_id: uuid.UUID, body: AnswerCheckIn, auth: AuthContext = Depends(student_only),
+                 db: Session = Depends(get_db)):
+    """One answer of the student's own practice quiz: saved and locked first, then its right answer is returned."""
+    return student.check_answer(db, auth.user.user_id, attempt_id, body.question_id, body.option_id)
+
+
+@student_router.get("/attempts/{attempt_id}/checked")
+def checked_answers(attempt_id: uuid.UUID, auth: AuthContext = Depends(student_only), db: Session = Depends(get_db)):
+    """The answers already locked in an open attempt, when the student comes back to the page."""
+    return student.checked_answers(db, auth.user.user_id, attempt_id)
 
 
 @student_router.get("/attempts/{attempt_id}")

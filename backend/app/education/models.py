@@ -9,7 +9,7 @@ from datetime import datetime
 from decimal import Decimal
 
 from sqlalchemy import (BigInteger, Boolean, CheckConstraint, DateTime, ForeignKey, Index, Integer, Numeric,
-                        String, Text, UniqueConstraint, func, text)
+                        SmallInteger, String, Text, UniqueConstraint, func, text)
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -516,6 +516,7 @@ class TutorSession(Base):
     __table_args__ = (
         _one_of("mode", TutorMode, "ck_tutor_session_mode"),
         CheckConstraint("(student_id IS NULL) <> (professor_id IS NULL)", name="ck_tutor_session_owner"),
+        CheckConstraint("level BETWEEN 1 AND 5", name="ck_tutor_session_level"),
         Index("ix_tutor_session_student_id", "student_id"),
         Index("ix_tutor_session_professor_id", "professor_id"),
         {"schema": SCHEMA},
@@ -527,6 +528,9 @@ class TutorSession(Base):
     lecture_id: Mapped[uuid.UUID] = _fk("education.lecture.lecture_id", "CASCADE")
     mode: Mapped[str] = mapped_column(String(20))
     started_at: Mapped[datetime] = _now()
+    # Dalil (update spec D4): how well the student knows the lecture, 1 to 5. Private to the student, not a grade.
+    # Deleting the chat deletes it too.
+    level: Mapped[int | None] = mapped_column(SmallInteger, nullable=True)
 
 
 class TutorMessage(Base):
@@ -544,3 +548,13 @@ class TutorMessage(Base):
     # read mode: the selected part the question is about, checked by the server (kind, id, title, text, slides)
     quote: Mapped[dict | None] = mapped_column(JSONB, nullable=True)
     sent_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    # the AI's covered_by_lecture for an answer (yes, partly, no), so "not found" never depends on the answer's words
+    covered: Mapped[str | None] = mapped_column(String(10), nullable=True)
+
+
+class DalilSeen(Base):
+    """The student saw Dalil's first visit (update spec D4), saved with the account. Education data only."""
+    __tablename__ = "dalil_seen"
+    __table_args__ = {"schema": SCHEMA}
+    student_id: Mapped[uuid.UUID] = _fk("core.student.user_id", "CASCADE", primary_key=True)
+    seen_at: Mapped[datetime] = _now()
