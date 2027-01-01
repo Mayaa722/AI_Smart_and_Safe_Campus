@@ -1,6 +1,6 @@
-"""Violence detection: the S3D model, the YOLO11n people count and groups, and sliding
-windows over a long video. The models and preprocessing are Youssef's (violence_s3d.py). The old model
-Exp C (violence_expc.py) stays as a backup: VIOLENCE_MODEL=expC.
+"""Violence detection: the MobileNetV4-MEAA model, the YOLO11n people count and groups, and sliding
+windows over a long video. The models and preprocessing are Youssef's (violence_mnv4.py). The older models
+stay as a backup: VIOLENCE_MODEL=s3d (violence_s3d.py) and VIOLENCE_MODEL=expC (violence_expc.py).
 
 One window = 16 frames at 7.5 frames per second, about 2 seconds. A new window starts every 2 seconds.
 The people count is only a number to show: a crowd is never an incident.
@@ -17,10 +17,12 @@ import cv2
 import numpy as np
 from ultralytics import YOLO
 
+import violence_mnv4 as mnv4
 import violence_s3d as s3d
 
 NUM_FRAMES, TARGET_FPS, FRAME_SIZE = 16, 7.5, 224
 WINDOW_EVERY_SECONDS = 2.0
+MNV4_FILE = Path("mnv4_meaa_openvino") / "mnv4_meaa.xml"
 OPENVINO_FILE = Path("s3d_violence_openvino") / "s3d_violence.xml"
 CHECKPOINT_FILE = "s3d_kinetics_violence_best.pth"
 PEOPLE_FILE = "yolo11n.pt"
@@ -59,6 +61,11 @@ def sha256(path: Path) -> str:
 class S3DModel:
     """Full frame, RGB only. On the CPU through OpenVINO, on another device with PyTorch."""
     name = "s3d"
+    # Youssef's functions for this model
+    preprocess = staticmethod(s3d.preprocess_16_rgb_for_s3d)
+    temperature = s3d.TEMPERATURE
+    find_groups = staticmethod(s3d.detect_depth_aware_groups)
+    without_calm_bystanders = staticmethod(s3d.without_calm_bystanders)
     people_frames = (0, 5, 10, 15)  # where people are counted, as in the notebook
     evidence = 10                   # the frame Security sees
     full_frames = (0, 5, 9, 10, 15)  # kept in full size. 9 shows who moves in frame 10
@@ -73,6 +80,9 @@ class S3DModel:
         else:
             need(model_dir / CHECKPOINT_FILE, model_dir / PEOPLE_FILE)
             self.model = load_checkpoint(model_dir / CHECKPOINT_FILE).to(device)
+        self._load_people(model_dir, device)
+
+    def _load_people(self, model_dir: Path, device: str) -> None:
         # Without the export (scripts/export_violence_model.py) the original file is used: same people, slower.
         fast_people = device == "cpu" and (model_dir / PEOPLE_OPENVINO).is_dir()
         self.people_model = YOLO(str(model_dir / (PEOPLE_OPENVINO if fast_people else PEOPLE_FILE)), task="detect")
@@ -95,23 +105,46 @@ class S3DModel:
 
     def people_in(self, frame_bgr) -> list:
         """(x1, y1, x2, y2, in_group) of each person in one frame, for the boxes on the playing video."""
-        seen = s3d.detect_depth_aware_groups(self.find_people(cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB)))
+        seen = self.find_groups(self.find_people(cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB)))
         grouped = {i for g in seen["groups"] for i in g["member_idxs"]}
         return [(*box, i in grouped) for i, box in enumerate(seen["boxes"].tolist())]
 
     def score_window(self, frames_rgb, full) -> Score:
         """frames_rgb: the 16 frames, any size. full: position in the window -> the frame in full size."""
-        raw, calibrated = s3d.calibrate_logit(self.logit(s3d.preprocess_16_rgb_for_s3d(frames_rgb)))
-        seen = {k: s3d.detect_depth_aware_groups(self.find_people(full[k])) for k in self.people_frames}
+        raw, calibrated = s3d.calibrate_logit(self.logit(self.preprocess(frames_rgb)), self.temperature)
+        seen = {k: self.find_groups(self.find_people(full[k])) for k in self.people_frames}
         counts = [s["n_persons"] for s in seen.values()]
         shown, violent = seen[self.evidence], calibrated >= self.alert
         groups = shown["groups"]
         if violent:
-            groups = [s3d.without_calm_bystanders(g, shown["boxes"], full[self.evidence], full[self.evidence - 1])
+            groups = [self.without_calm_bystanders(g, shown["boxes"], full[self.evidence], full[self.evidence - 1])
                       for g in groups]
         return Score(raw, calibrated, max(counts), float(np.median(counts)), shown["boxes"].tolist(),
                      people_close=any(s["has_close_pair"] for s in seen.values()), groups=groups,
                      has_group=any(s["groups"] for s in seen.values()), violent=violent)
+
+
+class MNV4Model(S3DModel):
+    """The model in use: MobileNetV4-MEAA, full frame, RGB only, on the CPU through OpenVINO. Its people counter
+    is the one S3D uses: the package has the same YOLO11n weights."""
+    name = "mnv4"
+    preprocess = staticmethod(mnv4.preprocess)
+    temperature = mnv4.TEMPERATURE
+    find_groups = staticmethod(mnv4.find_groups)
+    without_calm_bystanders = staticmethod(mnv4.without_calm_bystanders)
+
+    def __init__(self, model_dir: Path, device: str = "cpu", alert: float = 0.69):
+        if device != "cpu":
+            raise SystemExit("The mnv4 model runs on the CPU here. Use --device cpu.")
+        self.device, self.alert, self.model = device, alert, None
+        file = model_dir / MNV4_FILE
+        need(file, file.with_suffix(".bin"), model_dir / PEOPLE_FILE)
+        for suffix, expected in mnv4.OPENVINO_SHA256.items():
+            if sha256(file.with_suffix(suffix)) != expected:
+                raise SystemExit(f"{file.with_suffix(suffix).name} is not the expected model file (wrong SHA-256).")
+        import openvino as ov
+        self.fast = ov.Core().compile_model(str(file), "CPU")
+        self._load_people(model_dir, device)
 
 
 def load_checkpoint(path: Path):
@@ -169,8 +202,8 @@ class ExpCModel:
                      violent=calibrated >= self.alert)
 
 
-def load_model(name: str, model_dir: Path, device: str = "cpu", alert: float = 0.53):
-    return {"s3d": S3DModel, "expC": ExpCModel}[name](model_dir, device, alert)
+def load_model(name: str, model_dir: Path, device: str = "cpu", alert: float = 0.69):
+    return {"mnv4": MNV4Model, "s3d": S3DModel, "expC": ExpCModel}[name](model_dir, device, alert)
 
 
 # ---------- one window from the middle of a video, as in the notebooks ----------

@@ -8,7 +8,7 @@ from app.safety import uploads
 from app.safety.models import Incident, VideoUpload
 from tests.conftest import bearer
 
-FLOOR, ALERT, FAST = 0.37, 0.53, 0.80
+FLOOR, ALERT, FAST = 0.53, 0.69, 0.85
 NOTE = "Borderline, needs review"
 
 
@@ -36,7 +36,7 @@ def shown(client, security, incident_id):
 def test_default_numbers():
     defaults = {k: f.default for k, f in Settings.model_fields.items()}
     assert [defaults[f"violence_{k}"] for k in ("normal_floor", "alert_threshold", "fast_alert", "0person_override",
-                                                "1person_override")] == [FLOOR, ALERT, FAST, 0.80, 0.59]
+                                                "1person_override")] == [FLOOR, ALERT, FAST, 0.85, 0.75]
     assert defaults["crowd_threshold"] == 6
 
 
@@ -55,9 +55,9 @@ def test_violence_scores(client, db, security, detect, score, result, note):
 
 
 def test_a_stronger_window_removes_the_borderline_mark(client, security, detect):
-    incident_id = detect("VIOLENCE", 0.45)["incident_id"]
+    incident_id = detect("VIOLENCE", 0.60)["incident_id"]
     assert shown(client, security, incident_id)["review_note"] == NOTE
-    assert detect("VIOLENCE", 0.8) == {"result": "upgraded_from_borderline", "incident_id": incident_id}
+    assert detect("VIOLENCE", 0.9) == {"result": "upgraded_from_borderline", "incident_id": incident_id}
     incident = shown(client, security, incident_id)
     assert incident["review_note"] is None and incident["severity"] == "HIGH"
 
@@ -69,41 +69,41 @@ def test_one_window_alone_is_borderline_unless_the_score_is_very_high(client, se
 
 
 def test_a_second_window_confirms_even_with_a_lower_score(client, security, detect):
-    incident_id = detect("VIOLENCE", 0.70)["incident_id"]
-    assert detect("VIOLENCE", 0.60, confirmed=True)["result"] == "upgraded_from_borderline"
+    incident_id = detect("VIOLENCE", 0.80)["incident_id"]
+    assert detect("VIOLENCE", 0.70, confirmed=True)["result"] == "upgraded_from_borderline"
     incident = shown(client, security, incident_id)
-    assert (incident["review_note"], incident["severity"], incident["confidence_score"]) == (None, "HIGH", 0.70)
-    detect("VIOLENCE", 0.75)  # a later single window does not bring the mark back
+    assert (incident["review_note"], incident["severity"], incident["confidence_score"]) == (None, "HIGH", 0.80)
+    detect("VIOLENCE", 0.82)  # a later single window does not bring the mark back
     assert shown(client, security, incident_id)["review_note"] is None
 
 
 def test_a_stronger_borderline_score_stays_medium(client, security, detect):
-    incident_id = detect("VIOLENCE", 0.43)["incident_id"]
-    assert detect("VIOLENCE", 0.47)["result"] == "updated"
+    incident_id = detect("VIOLENCE", 0.58)["incident_id"]
+    assert detect("VIOLENCE", 0.62)["result"] == "updated"
     assert shown(client, security, incident_id)["severity"] == "MEDIUM"
 
 
 def test_a_severity_changed_by_security_is_kept(client, security, detect):
-    incident_id = detect("VIOLENCE", 0.45)["incident_id"]
+    incident_id = detect("VIOLENCE", 0.60)["incident_id"]
     client.patch(f"/safety/incidents/{incident_id}/severity", headers=bearer(security[1]), json={"severity": "LOW"})
-    detect("VIOLENCE", 0.8)
+    detect("VIOLENCE", 0.9)
     assert shown(client, security, incident_id)["severity"] == "LOW"
 
 
 def test_a_confirmed_borderline_incident_is_not_changed(client, security, detect):
-    incident_id = detect("VIOLENCE", 0.45)["incident_id"]
+    incident_id = detect("VIOLENCE", 0.60)["incident_id"]
     answer = client.post(f"/safety/incidents/{incident_id}/confirm", headers=bearer(security[1]),
                          json={"action_type": "AVOID_AREA", "instructions": "Keep away from the gym."})
     assert answer.status_code == 200, answer.text
     assert detect("VIOLENCE", 0.9)["result"] == "updated"
     incident = shown(client, security, incident_id)
-    assert (incident["severity"], incident["confidence_score"]) == ("MEDIUM", 0.45)
+    assert (incident["severity"], incident["confidence_score"]) == ("MEDIUM", 0.60)
 
 
 # ---------- 0 or 1 person needs a higher score ----------
 
 @pytest.mark.parametrize("people, score, created", [
-    (0, 0.7999, False), (0, 0.80, True), (1, 0.5899, False), (1, 0.59, True), (2, FLOOR, True), (5, ALERT, True)])
+    (0, 0.8499, False), (0, 0.85, True), (1, 0.7499, False), (1, 0.75, True), (2, FLOOR, True), (5, ALERT, True)])
 def test_few_people_need_a_higher_score(db, detect, people, score, created):
     answer = detect("VIOLENCE", score, people_count=people, confirmed=True)
     assert answer["result"] == ("created" if created else "logged_too_few_people")
@@ -123,10 +123,10 @@ def test_the_score_is_logged_with_its_video_and_time(client, db, upload_id):
 
 
 def test_too_few_people_cannot_strengthen_an_open_incident(client, security, detect):
-    incident_id = detect("VIOLENCE", 0.45)["incident_id"]
-    detect("VIOLENCE", 0.75, people_count=0, confirmed=True)
+    incident_id = detect("VIOLENCE", 0.60)["incident_id"]
+    detect("VIOLENCE", 0.80, people_count=0, confirmed=True)
     incident = shown(client, security, incident_id)
-    assert (incident["severity"], incident["confidence_score"], incident["detection_count"]) == ("MEDIUM", 0.45, 1)
+    assert (incident["severity"], incident["confidence_score"], incident["detection_count"]) == ("MEDIUM", 0.60, 1)
 
 
 def test_scores_below_borderline_are_not_logged(db, detect):
@@ -143,7 +143,7 @@ def test_the_people_rule_is_a_setting(detect, monkeypatch):
 # ---------- violence while a fire is open at the same place ----------
 
 @pytest.mark.parametrize("score, close, people, created", [
-    (0.90, True, 2, True), (0.80, True, 3, True), (0.79, True, 2, False), (0.95, False, 2, False), (0.95, False, 0, False)])
+    (0.90, True, 2, True), (0.85, True, 3, True), (0.84, True, 2, False), (0.95, False, 2, False), (0.95, False, 0, False)])
 def test_an_open_fire_hides_violence(db, detect, score, close, people, created):
     detect("FIRE", 0.9)
     answer = detect("VIOLENCE", score, people_count=people, people_close=close, confirmed=True)
@@ -152,11 +152,11 @@ def test_an_open_fire_hides_violence(db, detect, score, close, people, created):
 
 
 def test_hidden_violence_does_not_touch_an_open_violence_incident(client, security, detect):
-    incident_id = detect("VIOLENCE", 0.45)["incident_id"]
+    incident_id = detect("VIOLENCE", 0.60)["incident_id"]
     detect("FIRE", 0.9)
-    detect("VIOLENCE", 0.75, confirmed=True)
+    detect("VIOLENCE", 0.80, confirmed=True)
     incident = shown(client, security, incident_id)
-    assert (incident["confidence_score"], incident["review_note"], incident["detection_count"]) == (0.45, NOTE, 1)
+    assert (incident["confidence_score"], incident["review_note"], incident["detection_count"]) == (0.60, NOTE, 1)
 
 
 def test_a_dismissed_fire_and_smoke_hide_nothing(client, security, detect):
@@ -198,7 +198,7 @@ def test_security_sees_the_mark_live(client, security, detect):
     from tests.test_safety_live import connect
     ws, socket = connect(client, "/ws/safety", security[1])
     try:
-        detect("VIOLENCE", 0.45)
+        detect("VIOLENCE", 0.60)
         message = socket.receive_json()
         assert message["type"] == "INCIDENT_NEW" and message["data"]["review_note"] == NOTE
         detect("VIOLENCE", 0.9)

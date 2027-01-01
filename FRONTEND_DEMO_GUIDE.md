@@ -58,8 +58,8 @@ curl.exe -fL "https://raw.githubusercontent.com/Mayaa722/AI_Smart_and_Safe_Campu
 curl.exe -fL "https://raw.githubusercontent.com/Mayaa722/AI_Smart_and_Safe_Campus/fire-smoke/inference-demo/safety_ai/fire_smoke/Yolo_Fire_inference/models/studentA_best_openvino_model/studentA_best.xml" -o "$env:USERPROFILE\.smart_campus\models\studentA_best_openvino_model\studentA_best.xml"
 curl.exe -fL "https://raw.githubusercontent.com/Mayaa722/AI_Smart_and_Safe_Campus/fire-smoke/inference-demo/safety_ai/fire_smoke/Yolo_Fire_inference/models/studentA_best_openvino_model/studentA_best.bin" -o "$env:USERPROFILE\.smart_campus\models\studentA_best_openvino_model\studentA_best.bin"
 
-# S3D Violence + YOLO11n Crowd model (from violence-and-crowd-changes)
-curl.exe -fL "https://raw.githubusercontent.com/Mayaa722/AI_Smart_and_Safe_Campus/violence-and-crowd-changes/changes/models/s3d_kinetics_violence_best.pth" -o "$env:USERPROFILE\.smart_campus\models\violence\s3d_kinetics_violence_best.pth"
+# Violence model: not in git. Get CrowdViolenceModel_Final.zip from Youssef and follow README, "Violence on uploaded videos".
+# YOLO11n people counter (from violence-and-crowd-changes)
 curl.exe -fL "https://raw.githubusercontent.com/Mayaa722/AI_Smart_and_Safe_Campus/violence-and-crowd-changes/changes/models/yolo11n.pt" -o "$env:USERPROFILE\.smart_campus\models\violence\yolo11n.pt"
 ```
 
@@ -100,9 +100,9 @@ $v = "$env:USERPROFILE\.smart_campus\venvs\safety_service"
 python -m venv $v
 & "$v\Scripts\python.exe" -m pip install --extra-index-url https://download.pytorch.org/whl/cpu -r safety_service\requirements.txt
 
-# One-time export of S3D to OpenVINO
+# One-time export of the people counter to OpenVINO
 cd safety_service
-& "$v\Scripts\python.exe" scripts\export_violence_model.py
+& "$v\Scripts\python.exe" scripts\export_violence_model.py --people
 
 # Run Safety AI service
 & "$v\Scripts\uvicorn.exe" main:app --host 127.0.0.1 --port 8100

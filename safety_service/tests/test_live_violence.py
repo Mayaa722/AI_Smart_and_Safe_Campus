@@ -76,11 +76,11 @@ def test_a_window_covers_the_last_two_seconds_and_a_new_one_comes_every_two_seco
 
 
 def test_the_second_window_in_a_row_confirms_violence():
-    scene = Scene(FakeModel(0.6, 0.6))
+    scene = Scene(FakeModel(0.7, 0.7))
     assert scene.film(2.125)["alarm"] == "POSSIBLE_VIOLENCE"
     assert scene.film(2)["alarm"] == "VIOLENCE"
     assert [(d["event_type"], d["confidence"], d["confirmed"]) for d in scene.sent] == [
-        ("VIOLENCE", 0.6, False), ("VIOLENCE", 0.6, True)]
+        ("VIOLENCE", 0.7, False), ("VIOLENCE", 0.7, True)]
 
 
 def test_a_very_high_score_is_violence_at_once_with_evidence():
@@ -93,8 +93,8 @@ def test_a_very_high_score_is_violence_at_once_with_evidence():
 
 
 @pytest.mark.parametrize("score, people, alarm", [
-    (0.36, 2, None), (0.37, 2, "POSSIBLE_VIOLENCE"), (0.58, 1, None), (0.59, 1, "POSSIBLE_VIOLENCE"),
-    (0.79, 0, None), (0.80, 0, "VIOLENCE")])
+    (0.52, 2, None), (0.53, 2, "POSSIBLE_VIOLENCE"), (0.74, 1, None), (0.75, 1, "POSSIBLE_VIOLENCE"),
+    (0.84, 0, None), (0.85, 0, "VIOLENCE")])
 def test_the_people_rules_of_uploads(score, people, alarm):
     assert Scene(FakeModel(score, people=people)).film(2.125)["alarm"] == alarm
 

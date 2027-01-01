@@ -57,7 +57,7 @@ def test_detection_below_the_model_threshold_is_ignored(detect, db):
 
 
 @pytest.mark.parametrize("event_type, confidence, severity", [
-    ("FIRE", 0.30, "HIGH"), ("SMOKE", 0.60, "MEDIUM"), ("VIOLENCE", 0.80, "HIGH")])
+    ("FIRE", 0.30, "HIGH"), ("SMOKE", 0.60, "MEDIUM"), ("VIOLENCE", 0.90, "HIGH")])
 def test_new_incident_goes_to_review_with_default_severity(detect, db, event_type, confidence, severity):
     result = detect(event_type, confidence)
     incident = _incident(db, result["incident_id"])

@@ -17,6 +17,8 @@ How to read "tested":
 
 **Security must check every violence incident**, because the model can give false alarms (section 10). On 19 December the old model (Exp C) was replaced by a new one (S3D). On 27 December we uploaded 24 short clips: all 7 fights were found, and none of the other 17 gave a violence incident. This is a small check, not an accuracy figure.
 
+> **Update, 2 January 2027.** The violence model is now MobileNetV4-MEAA (Youssef's package `CrowdViolenceModel_Final`). Its limits are 0.53 (borderline), 0.69 (violence with the second window in a row), 0.85 (violence at once), 0.75 with 1 person and 0.85 with nobody. The rest of this report describes S3D, which is kept as a backup. See the README for the present rules.
+
 ## 2. Features by role
 
 ### Security
