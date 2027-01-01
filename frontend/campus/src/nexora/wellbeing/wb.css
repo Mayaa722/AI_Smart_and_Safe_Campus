@@ -155,3 +155,23 @@
 @media (prefers-reduced-motion: reduce) {
   .nx[data-module='wellbeing'] .nx-body, .nx-wb * { transition: none !important; animation: none !important; }
 }
+
+/* the streak (spec A3): the chip at the top, the card after a check-in, the card on My mood */
+.nx-wb .sk { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 8px; border-radius: 8px; color: var(--ink);
+  font-weight: 600; text-decoration: none; }
+.nx-wb .sk:hover { background: var(--sky2); color: var(--ink); }
+.nx-wb .sk.en { color: var(--warn, #b45309); }
+.nx-wb .orb.dm { background: radial-gradient(circle at 38% 32%, #fff3cf, #e3c48a 55%, #c29a5e); box-shadow: none; opacity: .5; }
+.nx-wb .svs { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 18px 20px; gap: 12px; }
+.nx-wb .svs h2 { font-size: 24px; line-height: 1.3; margin: 0; }
+.nx-wb .li { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; width: 100%; max-width: 440px; list-style: none; margin: 0; padding: 0;
+  font-size: 14px; color: var(--muted); }
+.nx-wb .li li { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.nx-wb .li .orb, .nx-wb .li .ns { width: 28px; height: 28px; }
+.nx-wb .ns { display: inline-block; border-radius: 50%; border: 1.5px dashed var(--line); box-sizing: border-box; }
+.nx-wb .stk { display: flex; gap: 16px; align-items: center; margin-bottom: 16px; }
+.nx-wb .stk .orb { width: 44px; height: 44px; }
+.nx-wb .stk h2 { font-size: 22px; line-height: 1.35; margin: 0; }
+/* Joud asks once */
+.nx-wb .ask { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.nx-wb .ask .row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }

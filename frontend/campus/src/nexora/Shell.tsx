@@ -60,6 +60,8 @@ interface Props {
   bottom?: NavItem;
   /** The student's home page keeps its menu at the bottom on a phone. */
   phoneMenu?: boolean;
+  /** A message from Joud at the top of the bell (students only). */
+  bellTop?: ReactNode;
   children: ReactNode;
 }
 
@@ -72,7 +74,7 @@ export interface Notice {
   read: boolean;
 }
 
-export function Shell({ user, onSignedOut, nav, active, module = 'education', linkOf, menuExtra, bottom, phoneMenu, children }: Props) {
+export function Shell({ user, onSignedOut, nav, active, module = 'education', linkOf, menuExtra, bottom, phoneMenu, bellTop, children }: Props) {
   const { theme, t } = usePrefs();
   const [alerts, setAlerts] = useState<CampusAlert[] | null>(null);
   const [, setConnected] = useState(false);
@@ -125,7 +127,7 @@ export function Shell({ user, onSignedOut, nav, active, module = 'education', li
           <div className="nx-body">
             <div className="nx-top">
               <ModeSwitch />
-              <Bell linkOf={linkOf} />
+              <Bell linkOf={linkOf} top={bellTop} />
               <Account user={user} onSignOut={signOut} extra={menuExtra} />
             </div>
             <main id="nx-main" tabIndex={-1} style={{ outline: 'none', flex: 1, display: 'flex', flexDirection: 'column' }}>
@@ -277,7 +279,8 @@ const KIND: Record<string, string> = {
   HANDED_IN: 'Handed in',
 };
 
-function Bell({ linkOf }: { linkOf: (n: Notice) => string }) {
+/** The bell. `top`: a message from Joud above the list (the student's evening reminder), with its own dot. */
+function Bell({ linkOf, top }: { linkOf: (n: Notice) => string; top?: ReactNode }) {
   const { t, date } = usePrefs();
   const { open, setOpen, box } = useMenu();
   const [data, setData] = useState<{ unread: number; notifications: Notice[] } | null>(null);
@@ -301,17 +304,18 @@ function Bell({ linkOf }: { linkOf: (n: Notice) => string }) {
   };
 
   const unread = data?.unread ?? 0;
-  const label = unread ? `${t('Notifications')}, ${unread} ${t('new')}` : t('Notifications');
+  const label = unread || top ? `${t('Notifications')}, ${unread + (top ? 1 : 0)} ${t('new')}` : t('Notifications');
   return (
     <div className={`nx-menu${open ? ' open' : ''}`} ref={box}>
       <button type="button" aria-label={label} aria-expanded={open} onClick={toggle}>
         <Icon.bell />
-        {unread > 0 && <span className="nx-dot" />}
+        {(unread > 0 || !!top) && <span className="nx-dot" />}
       </button>
       {open && (
         <div className="nx-pop">
           <strong>{t('New')}</strong>
-          {!data?.notifications.length && <p className="nx-muted" style={{ padding: '6px 12px 12px' }}>{t('Nothing new')}</p>}
+          {top}
+          {!data?.notifications.length && !top && <p className="nx-muted" style={{ padding: '6px 12px 12px' }}>{t('Nothing new')}</p>}
           {data?.notifications.map((n) => (
             <a key={n.notification_id} href={linkOf(n)} className={n.read ? '' : 'unread'}>
               <span dir="auto">{n.title}</span>

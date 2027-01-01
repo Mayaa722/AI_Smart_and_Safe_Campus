@@ -17,7 +17,8 @@ from sqlalchemy.orm import Session
 from app.core.dependencies import AuthContext, require
 from app.core.models import Role, Website
 from app.database import get_db
-from app.wellbeing import alerts, chats, consent, crypto
+from app.database import SessionLocal
+from app.wellbeing import alerts, chats, consent, crypto, streak
 from app.wellbeing.bloom import fixed_texts, schedule_tools
 from app.wellbeing.models import AlertStatus, DecisionType, StudySchedule
 
@@ -128,6 +129,17 @@ def mark_state(name: Annotated[str, Path(pattern="^(hello|streak|reminder|popups
     return consent.mark(db, who.student_id, name)
 
 
+@student_router.get("/streak")
+def get_streak(who: Student, db: Db):
+    """The streak and tonight's reminder, worked out from the saved days (update spec A3)."""
+    return streak.streak(db, who.student_id)
+
+
+@student_router.post("/streak/reminder/close", status_code=status.HTTP_204_NO_CONTENT)
+def close_reminder(who: Student, db: Db):
+    streak.close_reminder(db, who.student_id)
+
+
 @student_router.delete("/data")
 def delete_my_data(who: Student, db: Db):
     """"Delete my data": every check-in (also older hidden ones), every chat, and what Joud showed or asked.
@@ -138,6 +150,7 @@ def delete_my_data(who: Student, db: Db):
     # My schedule lives only in memory with its chat (cleared above); these tables are for GRAD II and stay empty,
     # but nothing of this student may remain in them either.
     db.execute(delete(StudySchedule).where(StudySchedule.student_id == who.student_id))
+    streak.delete_days(db, who.student_id)
     db.commit()
     return {"check_ins": check_ins, "chats": chats_deleted}
 
@@ -197,7 +210,11 @@ def end_chat(conversation_id: uuid.UUID, who: Student, db: Db):
 @student_router.post("/chats/{conversation_id}/messages")
 def send_message(conversation_id: uuid.UUID, body: MessageIn, who: Student):
     """kind: REPLY, HELP (a fixed help reply) or NO_REPLY (Bloom could not answer, send the message again)."""
-    return chats.send(who, conversation_id, body.text, body.client_now)
+    answer = chats.send(who, conversation_id, body.text, body.client_now)
+    if answer.get("kind") != "NO_REPLY":
+        with SessionLocal() as db:  # one message to Joud lights the day: only the date is kept
+            streak.note_chat_day(db, who.student_id)
+    return answer
 
 
 @student_router.post("/chats/{conversation_id}/activity")

@@ -29,6 +29,24 @@ export interface CheckIn {
   submitted_at: string;
   day: string | null; // the Cairo day, YYYY-MM-DD
 }
+/** The streak, worked out by the server from the saved days (spec A3). Not shown: the switches are off, or the
+ * server has a reason it does not give. */
+export type StreakState = 'good' | 'waiting' | 'dim' | 'ends' | 'out' | 'none' | 'care';
+export type Streak =
+  | { shown: false; reminder: null }
+  | {
+      shown: true;
+      state: StreakState;
+      days: number;
+      back: boolean;
+      week: { day: string; lit: boolean }[];
+      reminder: { kind: 'dim' | 'ends' | 'care'; at: string } | null;
+    };
+/** One of the approved lines, the same all day (the day picks it). */
+export const pick = <T,>(list: T[], day: string) => list[[...day].reduce((n, c) => n + c.charCodeAt(0), 0) % list.length];
+export const DIM_LINES = ['One word about your day is enough.', 'Your light is a little dim. One check-in brings it back.', 'Not every day has to be good. How was this one?'];
+export const ENDS_LINES = ['{days} of light. Let’s not let it go out tonight.', 'I’m keeping your light until midnight. Just say hi.', 'Your streak ends at midnight. One check-in keeps it.'];
+
 export interface ChatMessage {
   sender: 'STUDENT' | 'BLOOM';
   kind: 'MESSAGE' | 'HELP' | 'ACTIVITY' | 'NO_REPLY';

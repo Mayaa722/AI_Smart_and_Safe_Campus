@@ -6,6 +6,7 @@ import { usePrefs } from '../prefs';
 import { href, useRoute } from '../router';
 import { type InCourse, InCourseContext, type NavItem, type Notice, Shell } from '../Shell';
 import { Icon, SideIcon } from '../ui';
+import { useJoudReminder } from '../wellbeing/Reminder';
 import { WB_PAGES, type WbPage, WellbeingPage, wbPage as toWbPage } from '../wellbeing/WellbeingPages';
 import { joudName } from '../texts';
 import { StudentAssignment, StudentCourse, StudentCourses, StudentLecture } from './Courses';
@@ -40,6 +41,7 @@ function Pages({ user, onSignedOut }: { user: User; onSignedOut: () => void }) {
   const { parts, query } = useRoute();
   const [page = 'home', id = '', section = ''] = parts;
   const [inCourse, setInCourse] = useState<InCourse | null>(null);
+  const reminder = useJoudReminder(true);
 
   useEffect(() => {
     if (page === 'course') setInCourse({ courseId: id, section: section || 'lectures' });
@@ -144,7 +146,7 @@ function Pages({ user, onSignedOut }: { user: User; onSignedOut: () => void }) {
   return (
     <InCourseContext.Provider value={setInCourse}>
       <Shell user={user} onSignedOut={onSignedOut} nav={nav} active={active} linkOf={linkOf} phoneMenu={page === 'home' || page === ''}
-        module={wbPage ? 'wellbeing' : 'education'} bottom={bottom}>
+        module={wbPage ? 'wellbeing' : 'education'} bottom={bottom} bellTop={reminder}>
         {body}
       </Shell>
     </InCourseContext.Provider>

@@ -9,7 +9,10 @@ import { useEmergency } from '../Shell';
 import { joudName } from '../texts';
 import { type StudentItem, useLoad } from '../data';
 import { docxText } from './readFile';
-import { type ChatMessage, type CheckIn, type Consent, Face, MOODS, STRESS, WB, cairoToday, joudOf, localNow } from './wbData';
+import {
+  type ChatMessage, type CheckIn, type Consent, DIM_LINES, ENDS_LINES, Face, type JoudState, MOODS, STRESS, type Streak, WB, cairoToday, joudOf,
+  localNow, pick,
+} from './wbData';
 
 const STARTERS = ['I need to talk', 'Feeling overwhelmed', 'Finding motivation', 'Time management'];
 
@@ -68,11 +71,25 @@ export function Hello({ onStart }: { onStart: () => void }) {
 
 // ---------- the page ----------
 
-export function Talk({ consent }: { consent: Consent | null }) {
+/** The streak words with the real number: "8 days of light", "8-day streak" (Arabic plurals from usePrefs.count). */
+export function useDays() {
+  const { t, count } = usePrefs();
+  return (text: string, days: number) => t(text).split('{days}').join(count(days, 'day')).split('{n}').join(String(days));
+}
+
+export function Talk({ consent, state, onConsent, onState }: {
+  consent: Consent | null;
+  state: JoudState;
+  onConsent: (c: Consent) => void;
+  onState: (s: JoudState) => void;
+}) {
   const { t } = usePrefs();
   const named = useNamed();
+  const days = useDays();
   const emergency = useEmergency();
   const [today, setToday] = useState<CheckIn | null | undefined>(undefined); // undefined = not known yet
+  const [streak, setStreak] = useState<Streak | null>(null);
+  const [asking, setAsking] = useState<'' | 'streak' | 'reminder'>('');
   const [skipped, setSkipped] = useState(false);
   const [justSaved, setJustSaved] = useState(false);
   const [chatId, setChatId] = useState('');
@@ -85,11 +102,13 @@ export function Talk({ consent }: { consent: Consent | null }) {
   const field = useRef<HTMLTextAreaElement>(null);
   const end = useRef<HTMLDivElement>(null);
 
+  const loadStreak = useCallback(() => apiFetch<Streak>(`${WB}/streak`).then(setStreak, () => setStreak(null)), []);
   useEffect(() => {
     apiFetch<CheckIn[]>(`${WB}/check-ins?limit=1`)
       .then((list) => setToday(list[0]?.day === cairoToday() ? list[0] : null))
       .catch(() => setToday(null));
-  }, []);
+    void loadStreak();
+  }, [loadStreak]);
   // the space takes the light of today's mood
   useEffect(() => {
     const root = document.querySelector<HTMLElement>('.nx');
@@ -171,7 +190,10 @@ export function Talk({ consent }: { consent: Consent | null }) {
       if (res.kind === 'NO_REPLY') {
         setMessages([...before, { sender: 'BLOOM', kind: 'NO_REPLY', text: res.reply }]);
         setInput(text); // nothing was saved: the text comes back
-      } else setMessages([...asked, { sender: 'BLOOM', kind: res.kind === 'HELP' ? 'HELP' : 'MESSAGE', text: res.reply }]);
+      } else {
+        setMessages([...asked, { sender: 'BLOOM', kind: res.kind === 'HELP' ? 'HELP' : 'MESSAGE', text: res.reply }]);
+        void loadStreak(); // one message to Joud lights the day
+      }
     } catch (e) {
       if (turn.current !== mine) return;
       setMessages(before);
@@ -187,6 +209,35 @@ export function Talk({ consent }: { consent: Consent | null }) {
 
   const talking = messages.length > 0 || busy;
   const mood = today?.mood ?? 0;
+  const lit = streak?.shown ? streak : null;
+  const day = cairoToday();
+  // Joud holds the light as it is: dim, almost out, or out, until today's check-in
+  const joud = !mood && lit && !emergency && (lit.state === 'dim' || lit.state === 'ends' || lit.state === 'out') ? lit.state : undefined;
+  const intro = !lit || emergency ? named('I’m {name}, and I’m here to listen.')
+    : lit.state === 'dim' ? t(pick(DIM_LINES, day))
+    : lit.state === 'ends' ? days(pick(ENDS_LINES, day), lit.days)
+    : lit.state === 'out' ? t('Your light went out, and that’s okay. Light it again today.')
+    : lit.state === 'care' ? t('How are you today? I’m here.')
+    : named('I’m {name}, and I’m here to listen.');
+
+  /** Joud asks once, after a check-in that was not low, and never during an emergency (Maya, 2027-01-01). */
+  const afterCheckIn = (c: CheckIn) => {
+    if (emergency || c.mood <= 2 || !consent) return;
+    if (!state.streak && !consent.streak) setAsking('streak');
+  };
+  const answer = async (name: 'streak' | 'reminder', yes: boolean) => {
+    setAsking(name === 'streak' && yes && !state.reminder && !consent?.reminder ? 'reminder' : '');
+    try {
+      if (yes) {
+        const wanted = name === 'streak' ? { streak: true, trends: true } : { reminder: true };
+        onConsent(await apiFetch<Consent>(`${WB}/consent`, { method: 'PUT', body: JSON.stringify(wanted) }));
+      }
+      onState(await apiFetch<JoudState>(`${WB}/state/${name}`, { method: 'POST' })); // asked: never again
+      void loadStreak();
+    } catch {
+      /* nothing changes; Joud may ask another day */
+    }
+  };
   // After a safety reply, no playful tone and no check-in: only the help
   const safety = messages[messages.length - 1]?.kind === 'HELP';
 
@@ -201,6 +252,12 @@ export function Talk({ consent }: { consent: Consent | null }) {
         ) : (
           <span />
         )}
+        {!talking && lit && !emergency && lit.days > 0 && lit.state !== 'care' && !(justSaved && lit.state === 'good') && (
+          <a className={`sk${lit.state === 'ends' ? ' en' : ''}`} href={href('wellbeing', 'mood')}>
+            {lit.state === 'ends' ? <HourglassIcon /> : <span className={`orb${lit.state === 'dim' ? ' dm' : ''}`} />}
+            {days(lit.state === 'dim' ? '{n}-day streak, getting dim' : lit.state === 'ends' ? '{n}-day streak, ends tonight' : '{n}-day streak', lit.days)}
+          </a>
+        )}
         {talking && (
           <button type="button" className="nx-btn" onClick={newChat}>
             {t('New chat')}
@@ -211,25 +268,62 @@ export function Talk({ consent }: { consent: Consent | null }) {
       {!talking ? (
         <>
           <div className="art">
-            <Joud mood={joudOf(mood)} size={158} />
+            <Joud mood={joud ?? joudOf(mood)} size={158} />
           </div>
           <div className="hi">
             <h1>{t('How are you feeling today?')}</h1>
-            {!emergency && <p className="q">{named('I’m {name}, and I’m here to listen.')}</p>}
+            {!emergency && <p className="q">{intro}</p>}
           </div>
           {today === null && !skipped && !emergency && (
             <CheckInCard
               onSaved={(c) => {
                 setToday(c);
                 setJustSaved(true);
+                afterCheckIn(c);
+                void loadStreak();
               }}
               onSkip={() => setSkipped(true)}
             />
           )}
-          {today && justSaved && (
+          {today && justSaved && !asking && (lit?.state === 'good' && mood > 2 ? (
+            <div className="sv svs" role="status">
+              <h2>{lit.back ? t('Welcome back') : days('{n}-day streak', lit.days)}</h2>
+              <ul className="li" aria-label={t('This week')}>
+                {lit.week.map((w) => (
+                  <li key={w.day}>
+                    <span className={w.lit ? 'orb' : lit.back ? 'ns' : 'orb dm'} role="img" aria-label={w.lit ? t('Lit') : t('No light')} />
+                    <WeekDay day={w.day} />
+                  </li>
+                ))}
+              </ul>
+              <p className="q">{lit.back ? t('Good to see you. Your first new light is on.') : t('Saved. Thanks for checking in today.')}</p>
+              <a href={href('wellbeing', 'mood')}>{t('See my mood')}</a>
+            </div>
+          ) : (
             <p className="sv" role="status">
               {t('Saved. Thanks for checking in today.')} <a href={href('wellbeing', 'mood')}>{t('See my mood')}</a>
             </p>
+          ))}
+          {asking && !emergency && (
+            <div className="sv ask" role="status">
+              {asking === 'streak' ? (
+                <>
+                  <p>{t('Want to keep a light for each day? It shows your mood over time, only to you.')}</p>
+                  <div className="row">
+                    <button type="button" className="nx-btn main" onClick={() => void answer('streak', true)}>{t('Yes, show it')}</button>
+                    <button type="button" className="nx-btn" onClick={() => void answer('streak', false)}>{t('Not now')}</button>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <p>{t('A small reminder in the evening?')}</p>
+                  <div className="row">
+                    <button type="button" className="nx-btn main" onClick={() => void answer('reminder', true)}>{t('Yes')}</button>
+                    <button type="button" className="nx-btn" onClick={() => void answer('reminder', false)}>{t('No, thanks')}</button>
+                  </div>
+                </>
+              )}
+            </div>
           )}
         </>
       ) : (
@@ -315,6 +409,20 @@ export function Talk({ consent }: { consent: Consent | null }) {
         />
       )}
     </>
+  );
+}
+
+/** A short weekday name of a Cairo day, in the page's language. */
+function WeekDay({ day }: { day: string }) {
+  const { date } = usePrefs();
+  return <>{date(`${day}T12:00:00Z`, { weekday: 'short', timeZone: 'UTC' })}</>;
+}
+
+function HourglassIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M6 3.5h12M6 20.5h12M7.5 3.5c0 5 9 6 9 17M16.5 3.5c0 5-9 6-9 17" />
+    </svg>
   );
 }
 

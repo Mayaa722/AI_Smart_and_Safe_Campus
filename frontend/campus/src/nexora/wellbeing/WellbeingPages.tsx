@@ -46,7 +46,7 @@ export function WellbeingPage({ page }: { page: WbPage }) {
       ) : page === 'breathe' ? (
         <Breathe consent={consent} />
       ) : state ? (
-        <Talk consent={consent} />
+        <Talk consent={consent} state={state} onConsent={setConsent} onState={setState} />
       ) : null}
     </div>
   );

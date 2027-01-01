@@ -5,8 +5,8 @@ import { apiFetch } from '../../api';
 import { usePrefs } from '../prefs';
 import { href } from '../router';
 import { Tree } from './Tree';
-import { HelpLine } from './Talk';
-import { type CheckIn, type Consent, Face, MOODS, WB, cairoToday } from './wbData';
+import { HelpLine, useDays } from './Talk';
+import { type CheckIn, type Consent, Face, MOODS, type Streak, WB, cairoToday } from './wbData';
 
 /** The most common mood, 1 to 5. In a tie, the one nearest the average (Manar's rule). */
 function common(moods: number[]): number {
@@ -25,11 +25,16 @@ export function Mood({ consent }: { consent: Consent | null }) {
   const [list, setList] = useState<CheckIn[] | null>(null);
   const [error, setError] = useState('');
   const [tab, setTab] = useState<'week' | 'month' | 'year'>('week');
+  const [streak, setStreak] = useState<Streak | null>(null);
+  const days = useDays();
 
   useEffect(() => {
     if (!consent?.trends) return;
     apiFetch<CheckIn[]>(`${WB}/check-ins?limit=365`).then(setList, (e) => setError((e as Error).message));
-  }, [consent?.trends]);
+    apiFetch<Streak>(`${WB}/streak`).then(setStreak, () => setStreak(null));
+  }, [consent?.trends, consent?.streak]);
+  // the day after a very low day, and while the light is out, the page says nothing about the streak
+  const lit = streak?.shown && streak.days > 0 && streak.state !== 'care' ? streak : null;
 
   const locale = lang === 'ar' ? 'ar-EG' : 'en-GB';
   const [y, m, d] = cairoToday().split('-').map(Number);
@@ -69,6 +74,15 @@ export function Mood({ consent }: { consent: Consent | null }) {
               <p className="q">{t('A good day adds a leaf. Any other day adds water. Your tree never wilts.')}</p>
             </div>
           </div>
+          {lit && (
+            <div className="card stk">
+              <span className={`orb${lit.state === 'dim' || lit.state === 'ends' ? ' dm' : ''}`} aria-hidden="true" />
+              <div>
+                <h2>{days('{n}-day streak', lit.days)}</h2>
+                <p className="q">{t('Miss one day and your light gets dim. Miss two days in a row and it goes out.')}</p>
+              </div>
+            </div>
+          )}
           <div className="seg" role="group" aria-label={t('Period')}>
             {(['week', 'month', 'year'] as const).map((p) => (
               <button key={p} type="button" aria-pressed={tab === p} onClick={() => setTab(p)}>

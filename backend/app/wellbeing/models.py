@@ -114,6 +114,16 @@ class StudentState(Base):
     streak_asked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))  # "keep a light for each day?"
     reminder_asked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))  # "a small reminder?"
     popups_asked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))  # "may I say a small word here?"
+    reminder_closed_on: Mapped[date | None] = mapped_column(Date)  # the Cairo day the student closed Joud's reminder
+
+
+class ChatDay(Base):
+    """A day the student wrote to Joud, for the streak. Only the Cairo date is kept: never the text, never the time.
+    Saved only while "Show my streak" and "Show my mood over time" are on."""
+    __tablename__ = "chat_day"
+    __table_args__ = {"schema": SCHEMA}
+    student_id: Mapped[uuid.UUID] = _student(primary_key=True)
+    day: Mapped[date] = mapped_column(Date, primary_key=True)
 
 
 # ---------- chat ----------
