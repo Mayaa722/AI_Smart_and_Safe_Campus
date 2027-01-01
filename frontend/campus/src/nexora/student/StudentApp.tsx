@@ -16,6 +16,7 @@ import { MyMaterial, MyProgress, StudentCalendar } from './Mine';
 import { StudentDataProvider, useStudent } from './shared';
 import { PracticeSetup, QuizResult, QuizTake, Reading, Tutor } from './Study';
 import { MiniTimer, StudyTimer } from './Timer';
+import { Stuck } from './Stuck';
 import { startTimer, useTimer } from './timerStore';
 
 const linkOf = (n: Notice) => {
@@ -93,7 +94,7 @@ function Pages({ user, onSignedOut }: { user: User; onSignedOut: () => void }) {
       ? 'wellbeing'
       : page === 'courses' || IN_COURSE.includes(page)
       ? 'courses'
-      : page === 'tutor' || page === 'material'
+      : page === 'tutor' || page === 'material' || page === 'stuck'
         ? 'tutor'
         : page === 'progress' || page === 'practice' || page === 'quiz' || page === 'result'
           ? 'progress'
@@ -119,6 +120,9 @@ function Pages({ user, onSignedOut }: { user: User; onSignedOut: () => void }) {
       break;
     case 'reading':
       body = <Reading key={id} lectureId={id} contentId={query.get('content')} />;
+      break;
+    case 'stuck':
+      body = <Stuck key={id} lectureId={id} />;
       break;
     case 'timer':
       body = <StudyTimer key={id} lectureId={id} />;
@@ -156,7 +160,7 @@ function Pages({ user, onSignedOut }: { user: User; onSignedOut: () => void }) {
     : page === 'lecture' || page === 'timer' ? 'lecture'
     : page === 'assignment' || page === 'calendar' || page === 'progress' || page === 'home' ? page
     : page === 'reading' ? 'read'
-    : page === 'tutor' || page === 'material' ? 'tutor'
+    : page === 'tutor' || page === 'material' || page === 'stuck' ? 'tutor'
     : page === 'practice' || page === 'quiz' ? 'quiz'
     : page === 'result' ? 'progress'
     : 'other';

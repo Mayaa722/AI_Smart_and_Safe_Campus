@@ -680,3 +680,37 @@ textarea.nx-input { min-height: 110px; resize: vertical; line-height: 1.5; }
   .nx-tm-log .nx-small { font-size: 11px; text-align: center; }
   .nx-tm-mini { padding: 6px 12px; }
 }
+
+/* ---------- part 7: Dalil's notes, "What is in the way?", study days (edu-dalil-note, edu-dalil-stuck, edu-gaps) ---------- */
+.nx-dn .nx-jc-b { background: var(--surface); }
+.nx-st-head { display: flex; align-items: center; gap: 22px; }
+.nx-st-head h1 { margin: 0; }
+.nx-st-head > div { min-width: 0; }
+.nx-st-head p { overflow-wrap: anywhere; }
+.nx-st-reasons { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.nx-st-reasons button { min-height: 56px; padding: 0 14px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 16px; cursor: pointer; }
+.nx-st-reasons button[aria-pressed='true'] { border: 2px solid var(--ink); font-weight: 600; }
+.nx-st-ways { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; }
+.nx-st-way { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; width: 100%; padding: 0; border: 0; background: none; color: var(--ink); text-decoration: none; font: inherit; text-align: start; cursor: pointer; }
+.nx-st-way b { font-family: Cairo, sans-serif; font-size: 20px; margin-top: 10px; }
+.nx-st-pic { display: flex; align-items: center; justify-content: center; width: 100%; height: 170px; border-radius: 16px; }
+.nx-st-pic.teal { background: var(--tm-bg); color: var(--teal); }
+.nx-st-pic.amber { background: #FDF1DC; color: #B45309; }
+.nx-st-pic.blue { background: #E6EDFD; color: #1D4ED8; }
+.nx[data-theme='dark'] .nx-st-pic.amber { background: #3A2A12; color: #F4B860; }
+.nx[data-theme='dark'] .nx-st-pic.blue { background: #1B2A4A; color: #93B4F8; }
+.nx-st-pic .f { fill: currentColor; }
+a.nx-st-way:hover b, button.nx-st-way:hover b { text-decoration: underline; }
+.nx-st-drawing { margin: 0; padding: 24px; border-radius: 16px; background: #FDF1DC; color: #7C3A07; display: flex; align-items: center; gap: 24px; }
+.nx[data-theme='dark'] .nx-st-drawing { background: #3A2A12; color: #F4D9A8; }
+.nx-st-drawing > div { width: 160px; height: 128px; }
+.nx-st-drawing svg { width: 100%; height: 100%; }
+.nx-gaps { background: var(--tm-bg); border-radius: 20px; padding: 24px; }
+[dir='rtl'] .nx-gaps svg { transform: scaleX(-1); }
+@media (max-width: 760px) {
+  .nx-st-head { gap: 12px; }
+  .nx-dn .nx-jc-b { width: calc(100vw - 140px); }
+  .nx-st-reasons { grid-template-columns: 1fr 1fr; }
+  .nx-st-pic { height: 130px; }
+  .nx-gaps { padding: 10px; }
+}

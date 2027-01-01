@@ -8,6 +8,7 @@ import { href, withQuery } from '../router';
 import { Empty, ErrorLine, Icon, Loading } from '../ui';
 import { useStudent } from './shared';
 import { StudyStrokes } from './Timer';
+import { StudyDays } from './StudyDays';
 
 export function MyProgress() {
   const { t, tf, date } = usePrefs();
@@ -90,6 +91,8 @@ export function MyProgress() {
           </div>
         )}
       </section>
+
+      <StudyDays />
 
       <StudyStrokes />
     </div>

@@ -9,6 +9,7 @@ import { usePrefs } from '../prefs';
 import { href, withQuery } from '../router';
 import { useEmergency } from '../Shell';
 import { useDays, useNamed } from './Talk';
+import { DalilNote, type DalilNoteData } from '../student/DalilNote';
 import { type CheckIn, type Consent, type JoudState, WB, cairoToday } from './wbData';
 
 export type Place = 'home' | 'course' | 'lecture' | 'grades' | 'assignment' | 'calendar' | 'progress' | 'material' | 'other' | 'quiz' | 'read' | 'tutor';
@@ -17,6 +18,7 @@ interface Popup {
   shown_id: string;
   id: string;
   days?: number;
+  source?: 'dalil';
 }
 
 /** The approved words (texts/joud-popups.json): the first sentence is the title. Buttons: [label, where]. */
@@ -135,6 +137,8 @@ export function JoudCorner({ place, courseId, itemId, timer = false }: { place: 
     );
   }
   if (!consent.popups) return null;
+  // a note from Dalil: Dalil speaks, and Joud waits (only one speaks at a time)
+  if (popup?.source === 'dalil' && open) return <DalilNote note={popup as unknown as DalilNoteData} onClose={close} />;
 
   const p = popup && POPUPS[popup.id];
   const text = p ? (popup!.days ? days(p.text, popup!.days) : named(p.text)) : '';

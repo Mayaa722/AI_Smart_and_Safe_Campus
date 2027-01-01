@@ -23,7 +23,7 @@ from app.core.dependencies import AuthContext, require
 from app.core.models import Role, Student, Website
 from app.database import get_db
 from app.education import (ai, dalil, gradebook, jobs, lectures, own_files, participants, sharing, student,
-                           study_timer)
+                           study_days, study_timer)
 from app.education.models import (ContentType, GeneratedEducationalContent, Lecture, LectureConcept, LectureMaterial,
                                   TutorMode)
 
@@ -509,3 +509,9 @@ def save_study_round(body: RoundIn, auth: AuthContext = Depends(student_only), d
 def my_study_time(auth: AuthContext = Depends(student_only), db: Session = Depends(get_db)):
     """This week's finished rounds by day and by course. Only the student's own."""
     return study_timer.study_time(db, auth.user.user_id)
+
+
+@student_router.get("/study-days")
+def my_study_days(auth: AuthContext = Depends(student_only), db: Session = Depends(get_db)):
+    """This month's Cairo days with a finished quiz, a Tutor question or a finished timer round. Only the student's."""
+    return study_days.study_days(db, auth.user.user_id)

@@ -5,7 +5,8 @@ The server decides and counts, so the rules hold on every page and every device:
 - Never during a quiz, in read mode, on the Tutor, during a timer round, or while an emergency is on.
 - One at a time, at most two a day, shared with Dalil's notes; the one after an emergency does not count.
   Closed twice in one day: quiet until tomorrow.
-- Order: emergency over, very low check-in yesterday, low grade, then the rest.
+- Order: emergency over, very low check-in yesterday, low grade, then the rest; Dalil's notes after Joud's
+  (update spec E1: one speaks at a time; after a low grade Dalil is quiet, see app/education/dalil_notes.py).
 - Grades and due dates are read only with "Let Joud notice my grades and due dates" on, only to choose the
   message, and never copied: a pop-up is saved by its key (which item, which day), never with a grade.
 - The words are on the page, from the approved list; the server sends only which one.
@@ -20,6 +21,7 @@ from sqlalchemy.orm import Session
 from app.core import limits
 from app.core.cairo_time import cairo, cairo_day
 from app.core.service import now
+from app.education import dalil_notes
 from app.education.models import (Enrollment, EnrollmentStatus, Grade, GradeItem, HandIn, ItemKind, Participant,
                                   Submission)
 from app.safety.models import Alert, AlertDelivery, Incident, IncidentStatus
@@ -202,6 +204,16 @@ def popup(db: Session, student_id: uuid.UUID, where: str, course_id: uuid.UUID |
             if shown_id is None:
                 continue  # each one once
             return {"shown_id": str(shown_id), "id": popup_id, **extra}
+        # Dalil's small notes: the same switch, quiet places and limit of two a day
+        seen = db.get(StudentState, student_id)
+        first_visit = seen is None or seen.last_seen_on is None or seen.last_seen_on < today
+        for note_id, key, extra in dalil_notes.candidates(db, student_id, moment, first_visit):
+            if not may_show(db, student_id, today, True):
+                break
+            shown_id = record(db, student_id, key, "dalil", True, moment)
+            if shown_id is None:
+                continue  # each one once
+            return {"shown_id": str(shown_id), "id": note_id, "source": "dalil", **extra}
         return None
     finally:
         _remember_visit(db, student_id, today)

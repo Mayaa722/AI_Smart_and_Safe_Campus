@@ -489,7 +489,8 @@ function DalilTutor({ lectureId, state, onChange }: { lectureId: string; state: 
   const [modesOpen, setModesOpen] = useState(false);
   const [earlier, setEarlier] = useState(false);
   const [asked, setAsked] = useState('');
-  const [text, setText] = useState('');
+  // a question from "What is in the way?" waits in the box: the student still presses send
+  const [text, setText] = useState(() => new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('ask') ?? '');
   const [job, setJob] = useState<Job | null>(null);
   const [error, setError] = useState('');
   const [quote, setQuote] = useState<Quote | null>(() => takePending(lectureId));
@@ -706,6 +707,7 @@ function DalilTutor({ lectureId, state, onChange }: { lectureId: string; state: 
           <a href={href('practice', lectureId)}>{t('Test me')}</a>
           <a href={href('material')}>{t('Summarise my file')}</a>
         </div>
+        {!own && <a className="nx-link" href={href('stuck', lectureId)}>{t('What is in the way?')}</a>}
         {sessions.length > 0 && earlierList}
         <p className="nx-dl-ai">{t('Dalil is AI and can make mistakes. Check the line it shows you.')}</p>
       </div>
