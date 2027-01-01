@@ -9,7 +9,7 @@ from datetime import date, datetime
 from decimal import Decimal
 
 from sqlalchemy import (Boolean, CheckConstraint, Date, DateTime, ForeignKey, Index, Integer, Numeric, SmallInteger, String,
-                        Text, func)
+                        Text, UniqueConstraint, func)
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -115,6 +115,7 @@ class StudentState(Base):
     reminder_asked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))  # "a small reminder?"
     popups_asked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))  # "may I say a small word here?"
     reminder_closed_on: Mapped[date | None] = mapped_column(Date)  # the Cairo day the student closed Joud's reminder
+    last_seen_on: Mapped[date | None] = mapped_column(Date)  # the last Cairo day on Nexora, for "back after a week"
 
 
 class ChatDay(Base):
@@ -145,6 +146,46 @@ class CalmingActivity(Base):
     title: Mapped[str] = mapped_column(String(80))
     steps: Mapped[list] = mapped_column(JSONB)
     duration_minutes: Mapped[int] = mapped_column(Integer)
+    # part 4 (update spec C): how it is shown, which feelings it is for, and who approved the words (empty: waiting
+    # for the therapist)
+    kind: Mapped[str | None] = mapped_column(String(20))
+    feelings: Mapped[list | None] = mapped_column(JSONB)
+    approved_by: Mapped[str | None] = mapped_column(String(120))
+
+
+class ActivityFeedback(Base):
+    """"Did this help?" after an activity (update spec C). Only the student sees it."""
+    __tablename__ = "activity_feedback"
+    __table_args__ = (
+        CheckConstraint("answer IN ('YES', 'A_LITTLE', 'NOT_TODAY')", name="ck_activity_feedback_answer"),
+        Index("ix_activity_feedback_student", "student_id", "answered_at"),
+        {"schema": SCHEMA},
+    )
+    feedback_id: Mapped[uuid.UUID] = _id()
+    student_id: Mapped[uuid.UUID] = _student()
+    activity_id: Mapped[uuid.UUID] = _fk(f"{SCHEMA}.calming_activity.activity_id", "CASCADE")
+    answer: Mapped[str] = mapped_column(String(10))
+    answered_at: Mapped[datetime] = _now()
+
+
+class PopupShown(Base):
+    """A pop-up from Joud or a note from Dalil that was shown (update spec B1, E1), for the shared limit of two a day.
+    Only a key, never a grade, a course or a mood."""
+    __tablename__ = "popup_shown"
+    __table_args__ = (
+        UniqueConstraint("student_id", "key", name="uq_popup_shown_key"),
+        CheckConstraint("source IN ('joud', 'dalil')", name="ck_popup_shown_source"),
+        Index("ix_popup_shown_day", "student_id", "day"),
+        {"schema": SCHEMA},
+    )
+    shown_id: Mapped[uuid.UUID] = _id()
+    student_id: Mapped[uuid.UUID] = _student()
+    day: Mapped[date] = mapped_column(Date)
+    key: Mapped[str] = mapped_column(String(120))
+    source: Mapped[str] = mapped_column(String(10))
+    counts: Mapped[bool] = mapped_column(Boolean)
+    shown_at: Mapped[datetime] = _now()
+    closed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class Conversation(Base):

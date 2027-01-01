@@ -175,3 +175,43 @@
 /* Joud asks once */
 .nx-wb .ask { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
 .nx-wb .ask .row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+
+/* activities (spec part C): what do you need, I'm here with you, the story, the lamps, writing */
+.nx-wb .fe { grid-template-columns: repeat(5, 1fr); margin-top: 20px; max-width: none; }
+.nx-wb .fe button { min-height: 76px; }
+.nx-wb .ac { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+.nx-wb .ac > * { text-align: start; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 14px; padding: 16px;
+  display: flex; flex-direction: column; gap: 4px; text-decoration: none; }
+.nx-wb .ac > *:hover { border-color: var(--violet); }
+.nx-wb .ac b { font-weight: 600; font-size: 17px; line-height: 1.35; }
+.nx-wb .ac span { color: var(--muted); font-size: 15px; }
+.nx-wb .ac em { font-style: normal; font-size: 14px; color: var(--violet); margin-top: 4px; }
+.nx-wb .sec { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid var(--line); border-radius: 8px;
+  padding: 0 16px; background: var(--surface); color: var(--link); font-weight: 600; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+.nx-wb .cl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 22px; }
+.nx-wb .cl > * { min-height: 60px; font-size: 17px; }
+.nx-wb .mh { margin-top: 20px; background: var(--surface); border-radius: 12px; padding: 14px 18px; }
+.nx-wb .mh strong { color: var(--bad); }
+.nx-wb .ty { display: flex; flex-direction: column; gap: 14px; font-size: 19px; line-height: 1.8; margin: 0; }
+.nx-wb .ty p { margin: 0; }
+.nx-wb .dd { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 24px; }
+.nx-wb .gm + .dd { justify-content: center; }
+.nx-wb .dd span { margin-inline-end: 8px; }
+.nx-wb .gm { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; max-width: 420px; margin: 24px auto 0; }
+.nx-wb .gm label { position: relative; display: flex; align-items: center; justify-content: center; height: 84px; cursor: pointer; }
+.nx-wb .gm input { position: absolute; opacity: 0; width: 72px; height: 72px; margin: 0; cursor: pointer; }
+.nx-wb .gm i { width: 60px; height: 60px; border-radius: 50%; background: var(--hill); transition: background .5s, box-shadow .5s; }
+.nx-wb .gm input:checked + i { background: radial-gradient(circle at 38% 32%, #fffbe6, #ffd877 50%, #f5a93a); box-shadow: 0 0 28px rgba(245, 169, 58, .6); }
+.nx-wb .gm input:focus-visible + i { outline: 3px solid var(--link); outline-offset: 3px; }
+.nx-wb .gm .al { grid-column: 1 / -1; font-weight: 600; font-size: 18px; margin: 0; }
+.nx-wb .wt, .nx-wb .wi { width: 100%; box-sizing: border-box; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--surface);
+  color: var(--ink); font: inherit; margin-top: 12px; }
+.nx-wb .wi { flex: 1; margin: 0; min-height: 44px; }
+.nx-wb .kp { display: flex; gap: 8px; align-items: center; margin-top: 10px; min-height: 44px; }
+.nx-wb .kp input { width: 20px; height: 20px; }
+.nx-wb .wc { font-size: 20px; margin: 16px 0; color: var(--muted); }
+.nx-wb .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+@media (max-width: 720px) {
+  .nx-wb .fe { grid-template-columns: 1fr 1fr; }
+  .nx-wb .ac, .nx-wb .cl { grid-template-columns: 1fr; }
+}

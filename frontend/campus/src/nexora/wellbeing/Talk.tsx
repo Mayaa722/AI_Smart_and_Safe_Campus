@@ -97,7 +97,9 @@ export function Talk({ consent, state, onConsent, onState }: {
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const [dialog, setDialog] = useState<'' | 'chats' | 'schedule'>('');
+  // "Plan my study" in Joud's pop-up opens My schedule (#/wellbeing/talk?schedule=1)
+  const [dialog, setDialog] = useState<'' | 'chats' | 'schedule'>(() =>
+    new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('schedule') ? 'schedule' : '');
   const turn = useRef(0);
   const field = useRef<HTMLTextAreaElement>(null);
   const end = useRef<HTMLDivElement>(null);
@@ -368,7 +370,7 @@ export function Talk({ consent, state, onConsent, onState }: {
         />
         <div className="cr">
           {!safety && (
-            <a className="pl" href={href('wellbeing', 'breathe')}>
+            <a className="pl" href={href('wellbeing', 'do')}>
               <PlayIcon />
               {t('Activities')}
             </a>

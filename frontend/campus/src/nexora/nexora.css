@@ -439,3 +439,27 @@ textarea.nx-input { min-height: 110px; resize: vertical; line-height: 1.5; }
 .nx-pop .nx-jr-b a.main { color: #fff; background: var(--primary); border-color: var(--primary); }
 .nx-pop .nx-jr-x { position: absolute; inset-inline-end: 6px; top: 6px; width: 36px; height: 36px; padding: 0; display: flex; align-items: center;
   justify-content: center; font-size: 22px; line-height: 1; background: none; border: 0; color: var(--muted); cursor: pointer; }
+
+/* Joud in the corner of the student's Education pages (update spec part B): the end side, never mirrored */
+.nx-jc { position: fixed; inset-inline-end: 24px; bottom: 16px; z-index: 40; display: flex; align-items: flex-end; gap: 12px; pointer-events: none; }
+.nx-jc > * { pointer-events: auto; }
+.nx-jc-j { display: block; border-radius: 50%; }
+.nx-jc .nx-joud { display: block; }
+.nx-jc-b { position: relative; width: min(400px, calc(100vw - 140px)); box-sizing: border-box; background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; box-shadow: 0 12px 30px rgba(15, 23, 42, .14); margin-bottom: 40px; }
+.nx-jc-h { margin: 0; font-weight: 600; font-size: 17px; padding-inline-end: 28px; }
+.nx-jc-p { margin: 6px 0 0; color: var(--muted); }
+.nx-jc-r { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.nx-btn.vio { background: var(--violet); border-color: var(--violet); color: #fff; }
+.nx[data-theme='dark'] .nx-btn.vio { color: #1b1433; }
+.nx-jc-x { position: absolute; inset-inline-end: 8px; top: 8px; width: 36px; height: 36px; border: 0; background: none; color: var(--muted);
+  font-size: 22px; line-height: 1; cursor: pointer; border-radius: 8px; }
+.nx-jc-w { position: relative; margin: 0 0 30px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px 44px 12px 18px;
+  padding-inline: 18px 44px; box-shadow: 0 8px 22px rgba(15, 23, 42, .1); max-width: 320px; }
+.nx-jc-w .nx-jc-x { top: 50%; transform: translateY(-50%); }
+@media (max-width: 720px) {
+  .nx-jc { inset-inline-end: 8px; bottom: 76px; }
+  .nx-jc .nx-joud svg { height: 64px !important; }
+  .nx-jc-b { width: calc(100vw - 96px); margin-bottom: 30px; }
+}
+@media print { .nx-jc { display: none; } }

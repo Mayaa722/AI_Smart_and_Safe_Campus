@@ -61,6 +61,7 @@ export function Privacy({ consent, onConsent }: { consent: Consent | null; onCon
             <Switch {...common} k="streak" title={t('Show my streak')} text={t('Needs “Show my mood over time”. Hiding it deletes nothing.')}
               off={consent.trends ? undefined : t('Turn on “Show my mood over time” first.')} />
             <Switch {...common} k="reminder" title={named('Evening reminder from {name}')} text={t('At most one message a day, in the Nexora bell.')} />
+            <Switch {...common} k="grades" title={named('Let {name} notice my grades and due dates')} text={named('Used only by {name}, to choose a kind word. Professors, therapists and staff get nothing from it.')} />
             <Switch {...common} k="popups" title={named('{name}’s pop-ups around Nexora')} text={named('At most two a day. When this is off, {name} stays in Well-being.')} />
           </section>
           <section className="card" style={{ marginTop: 16 }}>
@@ -136,7 +137,7 @@ function DeleteData({ onClose, onDone }: { onClose: () => void; onDone: () => vo
   };
   return (
     <Dialog title={t('Delete my data?')} onClose={() => !busy && onClose()}>
-      <p>{t('This deletes your chats, check-ins and the colour of this space, and a schedule you added to a chat. It can’t be undone. Your switches stay as they are, and so do your courses and grades.')}</p>
+      <p>{t('This deletes your chats, check-ins and the colour of this space, a schedule you added to a chat, what you kept in the worry box or a list, your “Did this help?” answers and which pop-ups you saw. It can’t be undone. Your switches stay as they are, and so do your courses and grades.')}</p>
       {error && <p className="err" role="alert" style={{ marginTop: 8 }}>{error}</p>}
       <div className="row">
         <button type="button" className="nx-btn red" disabled={busy} onClick={confirm}>{busy ? t('Deleting…') : t('Delete')}</button>

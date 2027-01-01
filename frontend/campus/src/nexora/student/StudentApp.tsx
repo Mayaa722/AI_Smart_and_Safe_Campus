@@ -6,6 +6,7 @@ import { usePrefs } from '../prefs';
 import { href, useRoute } from '../router';
 import { type InCourse, InCourseContext, type NavItem, type Notice, Shell } from '../Shell';
 import { Icon, SideIcon } from '../ui';
+import { JoudCorner, type Place, tookABreak } from '../wellbeing/JoudCorner';
 import { useJoudReminder } from '../wellbeing/Reminder';
 import { WB_PAGES, type WbPage, WellbeingPage, wbPage as toWbPage } from '../wellbeing/WellbeingPages';
 import { joudName } from '../texts';
@@ -81,7 +82,7 @@ function Pages({ user, onSignedOut }: { user: User; onSignedOut: () => void }) {
     label: t('Well-being'),
     to: href('wellbeing', 'talk'),
     icon: Icon.petals,
-    sub: wbPage ? { active: wbPage === 'breathe' ? 'talk' : wbPage, items: WB_PAGES.map((p) => ({ id: p, label: wbNames[p], to: href('wellbeing', p) })) } : undefined,
+    sub: wbPage ? { active: (WB_PAGES as readonly string[]).includes(wbPage) ? wbPage : 'talk', items: WB_PAGES.map((p) => ({ id: p, label: wbNames[p], to: href('wellbeing', p) })) } : undefined,
   };
   const active =
     wbPage
@@ -137,17 +138,30 @@ function Pages({ user, onSignedOut }: { user: User; onSignedOut: () => void }) {
       body = <MyMaterial />;
       break;
     case 'wellbeing':
-      body = <WellbeingPage key={wbPage!} page={wbPage!} />;
+      body = <WellbeingPage key={`${wbPage}/${section}`} page={wbPage!} sub={section} />;
       break;
     default:
       body = <StudentHome />;
   }
+
+  // Joud in the corner (update spec part B): where the student is, so the server can keep quiet where it must
+  const place: Place = page === 'course' ? (section === 'grades' ? 'grades' : 'course')
+    : page === 'lecture' || page === 'assignment' || page === 'calendar' || page === 'progress' || page === 'home' ? page
+    : page === 'reading' ? 'read'
+    : page === 'tutor' || page === 'material' ? 'tutor'
+    : page === 'practice' || page === 'quiz' ? 'quiz'
+    : page === 'result' ? 'progress'
+    : 'other';
+  useEffect(() => {
+    if (wbPage) tookABreak(); // a visit to Well-being is a break from study
+  }, [wbPage]);
 
   return (
     <InCourseContext.Provider value={setInCourse}>
       <Shell user={user} onSignedOut={onSignedOut} nav={nav} active={active} linkOf={linkOf} phoneMenu={page === 'home' || page === ''}
         module={wbPage ? 'wellbeing' : 'education'} bottom={bottom} bellTop={reminder}>
         {body}
+        {!wbPage && <JoudCorner key={`${page}/${id}/${section}`} place={place} courseId={page === 'course' ? id : undefined} itemId={page === 'assignment' ? id : undefined} />}
       </Shell>
     </InCourseContext.Provider>
   );

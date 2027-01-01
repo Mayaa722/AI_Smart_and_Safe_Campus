@@ -11,16 +11,17 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, FastAPI, Path, Query, Request, status
 from fastapi.responses import JSONResponse
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StrictBool, StringConstraints
-from sqlalchemy import delete
+from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from app.core.dependencies import AuthContext, require
 from app.core.models import Role, Website
 from app.database import get_db
 from app.database import SessionLocal
-from app.wellbeing import alerts, chats, consent, crypto, streak
+from app.wellbeing import activities, alerts, chats, consent, crypto, joud_around, streak
 from app.wellbeing.bloom import fixed_texts, schedule_tools
-from app.wellbeing.models import AlertStatus, DecisionType, StudySchedule
+from app.wellbeing.models import (ActivityFeedback, AlertStatus, CalmingActivity, DecisionType, JournalEntry, PopupShown,
+                                  StudySchedule)
 
 student_only = require(Website.CAMPUS, Role.STUDENT)
 therapist_only = require(Website.CAMPUS, Role.THERAPIST)
@@ -151,6 +152,8 @@ def delete_my_data(who: Student, db: Db):
     # but nothing of this student may remain in them either.
     db.execute(delete(StudySchedule).where(StudySchedule.student_id == who.student_id))
     streak.delete_days(db, who.student_id)
+    for table in (ActivityFeedback, PopupShown, JournalEntry):  # "Did this help?", closed pop-ups, kept writing
+        db.execute(delete(table).where(table.student_id == who.student_id))
     db.commit()
     return {"check_ins": check_ins, "chats": chats_deleted}
 
@@ -173,8 +176,85 @@ def help_options(who: Student):
 
 
 @student_router.get("/activities")
-def activities(who: Student):
-    return [fixed_texts.activity_view(activity_id) for activity_id in fixed_texts.ACTIVITIES]
+def list_activities(who: Student, db: Db, every: bool = False):
+    """Without `every`: the three fixed activities, as before (the chat's activity buttons). With `every` (update part
+    C): also Joud's new ones, with kind, feelings, approved_by (empty: still waiting for the therapist) and what helped
+    this student last time."""
+    if not every:
+        return [fixed_texts.activity_view(activity_id) for activity_id in fixed_texts.ACTIVITIES]
+    helped = set(db.scalars(select(ActivityFeedback.activity_id).where(
+        ActivityFeedback.student_id == who.student_id, ActivityFeedback.answer == "YES")))
+    return [{**a, "helped_last": uuid.UUID(a["activity_id"]) in helped} for a in activities.listed(db)]
+
+
+class FeedbackIn(BaseModel):
+    answer: Annotated[str, Field(pattern="^(YES|A_LITTLE|NOT_TODAY)$")]
+
+
+@student_router.post("/activities/{activity_id}/feedback", status_code=status.HTTP_201_CREATED)
+def activity_feedback(activity_id: uuid.UUID, body: FeedbackIn, who: Student, db: Db):
+    """"Did this help?" Only the student's own answer, used to offer what helped before."""
+    if not activities.known(activity_id):
+        raise consent.Refused("Unknown activity", 404)
+    if db.get(CalmingActivity, activity_id) is None:  # not copied yet (the app copies the list at start)
+        activities.copy_to_database(db)
+    db.add(ActivityFeedback(student_id=who.student_id, activity_id=activity_id, answer=body.answer))
+    db.commit()
+    return {"saved": True}
+
+
+class JournalIn(BaseModel):
+    text: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=4000)]
+    kind: Annotated[str, Field(pattern="^(worry|list|hello)$")]
+
+
+@student_router.post("/journal", status_code=status.HTTP_201_CREATED)
+def keep_writing(body: JournalIn, who: Student, db: Db):
+    """Writing the student chose to keep ("Put the worry in a box", tomorrow's list, a hello): encrypted like chats."""
+    entry = JournalEntry(student_id=who.student_id, encrypted_text=f"{body.kind}\n{body.text}")
+    db.add(entry)
+    db.commit()
+    return {"entry_id": str(entry.entry_id)}
+
+
+@student_router.get("/journal")
+def my_writing(who: Student, db: Db):
+    rows = db.scalars(select(JournalEntry).where(JournalEntry.student_id == who.student_id)
+                      .order_by(JournalEntry.created_at.desc())).all()
+    out = []
+    for r in rows:
+        kind, _, text = r.encrypted_text.partition("\n")
+        out.append({"entry_id": str(r.entry_id), "kind": kind, "text": text, "created_at": r.created_at})
+    return out
+
+
+@student_router.delete("/journal/{entry_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_writing(entry_id: uuid.UUID, who: Student, db: Db):
+    if not db.execute(delete(JournalEntry).where(JournalEntry.entry_id == entry_id,
+                                                 JournalEntry.student_id == who.student_id)).rowcount:
+        raise consent.Refused("Not found", 404)
+    db.commit()
+
+
+# ---------- student: Joud around Nexora ----------
+
+@student_router.get("/popup")
+def get_popup(who: Student, db: Db,
+              where: Annotated[str, Query(pattern="^(" + "|".join(sorted(joud_around.PLACES)) + ")$")] = "other",
+              course: uuid.UUID | None = None, item: uuid.UUID | None = None,
+              studied: Annotated[int, Query(ge=0, le=24 * 60)] = 0, timer: bool = False):
+    """At most one pop-up for this page, or none. The server keeps every rule of spec B3."""
+    return {"popup": joud_around.popup(db, who.student_id, where, course, item, studied, timer)}
+
+
+class CloseIn(BaseModel):
+    with_x: StrictBool = False
+
+
+@student_router.post("/popup/{shown_id}/close", status_code=status.HTTP_204_NO_CONTENT)
+def close_popup(shown_id: uuid.UUID, body: CloseIn, who: Student, db: Db):
+    if not joud_around.close(db, who.student_id, shown_id, body.with_x):
+        raise consent.Refused("Not found", 404)
 
 
 @student_router.post("/chats", status_code=status.HTTP_201_CREATED)

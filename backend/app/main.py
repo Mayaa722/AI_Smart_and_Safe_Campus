@@ -23,7 +23,7 @@ from app.safety.dev_page import dev_router
 from app.safety.live_camera import camera_router
 from app.safety.router import (campus_router as campus_alerts_router, internal_router,
                                register_error_handlers, safety_router)
-from app.wellbeing import chats
+from app.wellbeing import activities, chats
 from app.wellbeing.bloom import fixed_texts
 from app.wellbeing.router import register_error_handlers as register_wellbeing_errors
 from app.wellbeing.router import student_router as wellbeing_student_router
@@ -47,6 +47,7 @@ def copy_wellbeing_texts() -> None:
     try:
         with SessionLocal() as db:
             fixed_texts.copy_to_database(db)
+            activities.copy_to_database(db)  # Joud's activities (update part C), next to the fixed ones
     except Exception as error:  # the app still starts, and the help replies do not need the copy
         logger.error("The well-being texts could not be copied to the database: %s", type(error).__name__)
 

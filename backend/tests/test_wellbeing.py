@@ -575,7 +575,7 @@ def wellbeing_routes():
 
 def test_every_route_is_closed_to_every_other_role(client, person):
     routes = wellbeing_routes()
-    assert len(routes) == 27  # 22, the update's state (2), delete my data, and the streak (2)
+    assert len(routes) == 33  # 22, the update's state (2), delete my data, the streak (2), "Did this help?", writing (3) and pop-ups (2)
     callers = {role: person(role) for role in Role}
     for method, path in routes:
         allowed = Role.STUDENT if path.startswith(ME) else Role.THERAPIST
