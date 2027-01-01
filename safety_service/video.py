@@ -7,8 +7,8 @@
 - Violence is checked in the same pass, one 2-second window at a time (violence.py), in its own thread, so
   fire and smoke do not wait for it.
 - Every checked frame also goes to on_frame, for the boxes Security sees on the playing video (track.py).
-- A video that browsers cannot play (AVI, MKV, unusual codecs) is copied to WebM next to the check, in its own
-  thread (jobs.py), so Security can watch it after a few seconds and the alerts do not wait for the copy.
+- A video that browsers cannot play (AVI, MKV, unusual codecs) is copied to WebM first, in its own thread. The
+  check starts when the copy is there, or after a few seconds when the video is long (jobs.py).
 """
 import time
 from dataclasses import dataclass, field

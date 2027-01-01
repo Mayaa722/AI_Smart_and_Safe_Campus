@@ -284,8 +284,18 @@ def test_a_video_browsers_cannot_play_is_copied(tmp_path):
     assert count == 30 and (copy.get(cv2.CAP_PROP_FRAME_WIDTH), copy.get(cv2.CAP_PROP_FPS)) == (640, 15)
 
 
-def test_the_copy_is_there_while_the_models_still_work(tmp_path):
-    """Security watches the video after a few seconds, not only when the check ends."""
+def test_the_copy_is_there_before_the_first_alert(tmp_path):
+    backend = FakeBackend(make_video(tmp_path / "a.avi", seconds=2, fps=25))
+    copies_at_alert = []
+    send = backend.detection
+    backend.detection = lambda body: (copies_at_alert.append(len(backend.copies)), send(body))[1]
+    jobs.run_job(str(uuid.uuid4()), 600, FakeModel(lambda k: [fire(0.5)]).find, backend)
+    assert copies_at_alert and set(copies_at_alert) == {1}
+
+
+def test_the_check_does_not_wait_for_the_copy_of_a_long_video(tmp_path, monkeypatch):
+    """The copy comes while the models work, not only when the check ends."""
+    monkeypatch.setattr(jobs, "COPY_FIRST_SECONDS", 0)
     backend, arrived = FakeBackend(make_video(tmp_path / "a.avi", seconds=2, fps=25)), threading.Event()
     save = backend.playable_copy
     backend.playable_copy = lambda *args: (save(*args), arrived.set())
@@ -309,6 +319,7 @@ def test_no_copy_is_sent_for_a_video_that_was_refused(tmp_path, monkeypatch):
         return False
 
     monkeypatch.setattr(jobs, "write_copy", slow_copy)
+    monkeypatch.setattr(jobs, "COPY_FIRST_SECONDS", 0.1)
     backend = FakeBackend(make_video(tmp_path / "a.avi", seconds=3, fps=25))
     assert jobs.run_job(str(uuid.uuid4()), 2, FakeModel().find, backend)["status"] == "FAILED"
     assert started.is_set() and backend.copies == []

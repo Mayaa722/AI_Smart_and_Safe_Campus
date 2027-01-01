@@ -19,6 +19,10 @@ from violence_rules import Confirmation, Rules
 
 logger = logging.getLogger("safety_service")
 
+# The check of an uploaded video waits this long for the copy, so Security sees the video before its alert.
+# Videos that browsers can play need no copy and do not wait. The live camera never comes here.
+COPY_FIRST_SECONDS = 10
+
 
 class Backend:
     """The backend's /internal routes, called with the service key."""
@@ -84,7 +88,8 @@ def run_job(upload_id: str, max_seconds: float, find, backend, sample_fps: float
         try:
             backend.download(upload_id, path)
             backend.status(upload_id, status="PROCESSING", progress_percent=0)
-            copying.start()  # next to the check, so Security can watch the video while the models work
+            copying.start()
+            copying.join(COPY_FIRST_SECONDS)  # a long video: the rest of the copy is made next to the check
 
             shown = dict(limits or {})
             if violence:
