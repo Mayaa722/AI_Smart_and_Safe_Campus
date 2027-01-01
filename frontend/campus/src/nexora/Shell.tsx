@@ -21,6 +21,10 @@ export interface InCourse {
   courseId: string;
   section: string;
 }
+/** True while Security has a confirmed alert open: Joud and Dalil say nothing then (update spec A2, B3). */
+export const EmergencyContext = createContext(false);
+export const useEmergency = () => useContext(EmergencyContext);
+
 export const InCourseContext = createContext<(c: InCourse | null) => void>(() => {});
 /** Pages inside a course (a lecture, an assignment, one student's work) keep its section marked. */
 export function useInCourse(courseId: string | null | undefined, section: string) {
@@ -109,6 +113,7 @@ export function Shell({ user, onSignedOut, nav, active, module = 'education', li
 
   return (
     <SessionContext.Provider value={{ user, signOut }}>
+      <EmergencyContext.Provider value={activeAlerts.length > 0}>
       <div className="nx" data-module={module} data-theme={theme}>
         <a className="sr" href="#nx-main" onClick={(e) => { e.preventDefault(); document.getElementById('nx-main')?.focus(); }}>
           {t('Skip to the page')}
@@ -140,6 +145,7 @@ export function Shell({ user, onSignedOut, nav, active, module = 'education', li
           </nav>
         )}
       </div>
+      </EmergencyContext.Provider>
     </SessionContext.Provider>
   );
 }

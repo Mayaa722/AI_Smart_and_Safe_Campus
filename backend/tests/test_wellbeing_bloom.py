@@ -276,7 +276,8 @@ def test_encryption(monkeypatch):
 
 
 TABLES = {"consent_record", "safety_reply", "calming_activity", "conversation", "message", "study_schedule",
-          "study_task", "journal_entry", "check_in", "wellbeing_trend", "wellbeing_alert", "therapist_decision"}
+          "study_task", "journal_entry", "check_in", "wellbeing_trend", "wellbeing_alert", "therapist_decision",
+          "student_state"}
 
 
 def test_the_tables_match_the_models():

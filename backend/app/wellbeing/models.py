@@ -5,10 +5,10 @@ GRAD II, tables only for now: study_schedule, study_task, journal_entry, wellbei
 """
 import enum
 import uuid
-from datetime import datetime
+from datetime import date, datetime
 from decimal import Decimal
 
-from sqlalchemy import (Boolean, CheckConstraint, DateTime, ForeignKey, Index, Integer, Numeric, SmallInteger, String,
+from sqlalchemy import (Boolean, CheckConstraint, Date, DateTime, ForeignKey, Index, Integer, Numeric, SmallInteger, String,
                         Text, func)
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column
@@ -97,7 +97,23 @@ class ConsentRecord(Base):
     chat_history_allowed: Mapped[bool] = _off()
     therapist_access_allowed: Mapped[bool] = _off()
     academic_sharing_allowed: Mapped[bool] = _off()
+    # update spec A3, B, C: used only by Joud, all off at first
+    grades_allowed: Mapped[bool] = _off()  # "Let Joud notice my grades and due dates"
+    streak_shown: Mapped[bool] = _off()  # "Show my streak" (needs "Show my mood over time")
+    reminder_allowed: Mapped[bool] = _off()  # "Evening reminder from Joud"
+    popups_allowed: Mapped[bool] = _off()  # "Joud's pop-ups around Nexora"
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class StudentState(Base):
+    """What Joud already showed or asked this student, saved with the account so nothing is asked twice."""
+    __tablename__ = "student_state"
+    __table_args__ = {"schema": SCHEMA}
+    student_id: Mapped[uuid.UUID] = _student(primary_key=True)
+    hello_seen_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))  # the first-visit animation
+    streak_asked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))  # "keep a light for each day?"
+    reminder_asked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))  # "a small reminder?"
+    popups_asked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))  # "may I say a small word here?"
 
 
 # ---------- chat ----------
@@ -192,12 +208,15 @@ class CheckIn(Base):
     __table_args__ = (
         CheckConstraint("mood BETWEEN 1 AND 5", name="ck_check_in_mood"),
         CheckConstraint("stress BETWEEN 1 AND 5", name="ck_check_in_stress"),
-        Index("ix_check_in_student", "student_id", "submitted_at"), {"schema": SCHEMA})
+        Index("ix_check_in_student", "student_id", "submitted_at"),
+        # one check-in a day in Cairo time; older extra rows of a day keep day = NULL and are not shown
+        Index("ux_check_in_student_day", "student_id", "day", unique=True), {"schema": SCHEMA})
     check_in_id: Mapped[uuid.UUID] = _id()
     student_id: Mapped[uuid.UUID] = _student()
     mood: Mapped[int] = mapped_column(SmallInteger)
     stress: Mapped[int] = mapped_column(SmallInteger)
     submitted_at: Mapped[datetime] = _now()
+    day: Mapped[date | None] = mapped_column(Date, nullable=True)  # the Cairo day; NULL = an older extra row of a day
 
 
 class WellbeingTrend(Base):

@@ -66,11 +66,6 @@ export const TEMPLATES = {
 
 /** Arabic for interface texts that the design file does not have. */
 export const AR_EXTRA: Record<string, string> = {
-  'Talk to': 'اتكلم مع',
-  'My mood': 'مزاجي',
-  'Privacy and settings': 'الخصوصية والإعدادات',
-  '{name} is AI support, not a therapist.': '{name} دعم بالذكاء الاصطناعي، مش معالج نفسي.',
-  'In danger? Call': 'في خطر؟ اتصل على',
   'All topics': 'كل المواضيع',
   'Write the drafts': 'اكتب المسودات',
   'Check these points against the slides:': 'راجع هذه النقاط على الشرائح:',

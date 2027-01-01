@@ -42,3 +42,22 @@ def seed_demo_users(db: Session, settings: Settings) -> list[str]:
         report.append(f"created  {role.value:<10} {email}")
     db.commit()
     return report
+
+
+# For the demo only, and only for the local demo student: Joud's switches on, so the streak, the evening
+# reminder and the pop-ups can be shown. Real students start with every switch off.
+DEMO_STUDENT = "student@campus.test"
+DEMO_SWITCHES = {"grades": True, "streak": True, "reminder": True, "popups": True,
+                 "trends": True}  # the streak needs "Show my mood over time" too
+
+
+def seed_demo_wellbeing(db: Session) -> str:
+    from app.wellbeing import consent  # here, so the core seed does not load Well-being at import
+
+    student = db.scalar(select(User).where(User.email == DEMO_STUDENT))
+    if student is None:
+        return "skipped  demo student's Joud switches (no demo student)"
+    if all(consent.current(db, student.user_id)[name] for name in DEMO_SWITCHES):
+        return "exists   demo student's Joud switches"
+    consent.change(db, student.user_id, DEMO_SWITCHES)
+    return "set      demo student's Joud switches"

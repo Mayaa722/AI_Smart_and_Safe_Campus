@@ -8,6 +8,7 @@
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { apiFetch, getToken } from '../api';
 import ar from './ar.json';
+import { AR_UPDATE } from './ar-update';
 import { AR_EXTRA, TEMPLATES } from './texts';
 
 export type Theme = 'light' | 'dark';
@@ -18,7 +19,7 @@ const LANG_KEY = 'nx-lang';
 /** Set when the choice was made before signing in: then it is sent to the account instead of replaced by it. */
 const CHOSEN_KEY = 'nx-chosen-signed-out';
 
-const AR: Record<string, string> = { ...(ar as Record<string, string>), ...AR_EXTRA };
+const AR: Record<string, string> = { ...(ar as Record<string, string>), ...AR_EXTRA, ...AR_UPDATE };
 
 const readTheme = (): Theme => (localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light');
 const readLang = (): Lang => (localStorage.getItem(LANG_KEY) === 'ar' ? 'ar' : 'en');

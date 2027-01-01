@@ -6,7 +6,7 @@ import { usePrefs } from '../prefs';
 import { href, useRoute } from '../router';
 import { type InCourse, InCourseContext, type NavItem, type Notice, Shell } from '../Shell';
 import { Icon, SideIcon } from '../ui';
-import { WB_PAGES, type WbPage, WellbeingPage } from '../wellbeing/WellbeingPages';
+import { WB_PAGES, type WbPage, WellbeingPage, wbPage as toWbPage } from '../wellbeing/WellbeingPages';
 import { joudName } from '../texts';
 import { StudentAssignment, StudentCourse, StudentCourses, StudentLecture } from './Courses';
 import { StudentHome } from './Home';
@@ -72,14 +72,14 @@ function Pages({ user, onSignedOut }: { user: User; onSignedOut: () => void }) {
     { id: 'progress', label: t('My progress'), to: href('progress'), icon: SideIcon.progress },
   ];
   // Well-being, below the thin line: one item in Education, its three pages open under it on Well-being pages
-  const wbPage: WbPage | null = page === 'wellbeing' ? ((WB_PAGES as readonly string[]).includes(id) ? (id as WbPage) : 'talk') : null;
-  const wbNames: Record<WbPage, string> = { talk: `${t('Talk to')} ${joudName(lang)}`, mood: t('My mood'), privacy: t('Privacy and settings') };
+  const wbPage: WbPage | null = page === 'wellbeing' ? toWbPage(id) : null;
+  const wbNames: Record<(typeof WB_PAGES)[number], string> = { talk: `${t('Talk to')} ${joudName(lang)}`, mood: t('My mood'), privacy: t('Privacy and settings') };
   const bottom: NavItem = {
     id: 'wellbeing',
     label: t('Well-being'),
     to: href('wellbeing', 'talk'),
     icon: Icon.petals,
-    sub: wbPage ? { active: wbPage, items: WB_PAGES.map((p) => ({ id: p, label: wbNames[p], to: href('wellbeing', p) })) } : undefined,
+    sub: wbPage ? { active: wbPage === 'breathe' ? 'talk' : wbPage, items: WB_PAGES.map((p) => ({ id: p, label: wbNames[p], to: href('wellbeing', p) })) } : undefined,
   };
   const active =
     wbPage

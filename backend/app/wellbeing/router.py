@@ -8,7 +8,7 @@ No other role has a route here. What a student types is never written to the ser
 import uuid
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, FastAPI, Query, Request, status
+from fastapi import APIRouter, Depends, FastAPI, Path, Query, Request, status
 from fastapi.responses import JSONResponse
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StrictBool, StringConstraints
 from sqlalchemy.orm import Session
@@ -68,6 +68,10 @@ class ConsentIn(BaseModel):
     chat: StrictBool | None = None
     therapist: StrictBool | None = None
     academic: StrictBool | None = None
+    grades: StrictBool | None = None
+    streak: StrictBool | None = None
+    reminder: StrictBool | None = None
+    popups: StrictBool | None = None
 
 
 class CheckInIn(BaseModel):
@@ -77,7 +81,7 @@ class CheckInIn(BaseModel):
 
 def _check_in(row) -> dict:
     return {"check_in_id": str(row.check_in_id), "mood": row.mood, "stress": row.stress,
-            "submitted_at": row.submitted_at}
+            "submitted_at": row.submitted_at, "day": row.day and row.day.isoformat()}  # the Cairo day
 
 
 @student_router.get("/consent")
@@ -108,7 +112,30 @@ def delete_check_ins(who: Student, db: Db):
 
 @student_router.delete("/check-ins/{check_in_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_check_in(check_in_id: uuid.UUID, who: Student, db: Db):
+    """Deletes the whole Cairo day of this check-in."""
     consent.delete_check_in(db, who.student_id, check_in_id)
+
+
+@student_router.get("/state")
+def my_state(who: Student, db: Db):
+    """What Joud already showed or asked: the first visit, and the three questions that are asked only once."""
+    return consent.state(db, who.student_id)
+
+
+@student_router.post("/state/{name}")
+def mark_state(name: Annotated[str, Path(pattern="^(hello|streak|reminder|popups)$")], who: Student, db: Db):
+    return consent.mark(db, who.student_id, name)
+
+
+@student_router.delete("/data")
+def delete_my_data(who: Student, db: Db):
+    """"Delete my data": every check-in (also older hidden ones), every chat, and what Joud showed or asked.
+    The consent choices stay: they are the record of what the student allowed."""
+    check_ins = consent.delete_check_ins(db, who.student_id)
+    chats_deleted = chats.delete_all(db, who)
+    consent.delete_state(db, who.student_id)
+    db.commit()
+    return {"check_ins": check_ins, "chats": chats_deleted}
 
 
 # ---------- student: Bloom ----------

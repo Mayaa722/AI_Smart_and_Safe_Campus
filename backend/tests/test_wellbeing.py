@@ -22,7 +22,8 @@ from app.wellbeing.models import (ConsentRecord, Conversation, JournalEntry, Mes
 from tests.conftest import bearer, login, wait_until
 
 ME, THERAPIST = "/wellbeing/student", "/wellbeing/therapist"
-OFF = {"analysis": False, "trends": False, "chat": False, "therapist": False, "academic": False}
+OFF = {"analysis": False, "trends": False, "chat": False, "therapist": False, "academic": False,
+       "grades": False, "streak": False, "reminder": False, "popups": False}
 SAD = "I feel lonely today"
 RISKY, THREAT = "RISKY words of the student", "THREAT words of the student"
 
@@ -128,14 +129,18 @@ def test_unclear_consent_is_refused(student, body):
 
 def test_check_ins(student, person):
     first = student.call("POST", f"{ME}/check-ins", {"mood": 2, "stress": 5}, 201)
-    student.call("POST", f"{ME}/check-ins", {"mood": 4, "stress": 1}, 201)
-    assert [(c["mood"], c["stress"]) for c in student.call("GET", f"{ME}/check-ins")] == [(4, 1), (2, 5)]
+    second = student.call("POST", f"{ME}/check-ins", {"mood": 4, "stress": 1}, 201)  # the same day: changes the first
+    assert second["check_in_id"] == first["check_in_id"]
+    assert [(c["mood"], c["stress"]) for c in student.call("GET", f"{ME}/check-ins")] == [(4, 1)]
     for body in ({"mood": 0, "stress": 3}, {"mood": 3, "stress": 6}, {"mood": 3}, {"mood": "3", "stress": 3}):
         student.call("POST", f"{ME}/check-ins", body, 422)
     other = person(Role.STUDENT)
     assert other.call("GET", f"{ME}/check-ins") == []
     other.call("DELETE", f"{ME}/check-ins/{first['check_in_id']}", code=404)
+    student.call("POST", f"{ME}/check-ins", {"mood": 3, "stress": 3}, 201)
     student.call("DELETE", f"{ME}/check-ins/{first['check_in_id']}", code=204)
+    assert student.call("GET", f"{ME}/check-ins") == []
+    student.call("POST", f"{ME}/check-ins", {"mood": 3, "stress": 3}, 201)
     assert other.call("DELETE", f"{ME}/check-ins") == {"deleted": 0}
     assert student.call("DELETE", f"{ME}/check-ins") == {"deleted": 1}
 
@@ -570,13 +575,14 @@ def wellbeing_routes():
 
 def test_every_route_is_closed_to_every_other_role(client, person):
     routes = wellbeing_routes()
-    assert len(routes) == 22
+    assert len(routes) == 25  # 22, and the update's state (2) and delete my data
     callers = {role: person(role) for role in Role}
     for method, path in routes:
         allowed = Role.STUDENT if path.startswith(ME) else Role.THERAPIST
         url = path
         for name in ("{conversation_id}", "{check_in_id}", "{alert_id}"):
             url = url.replace(name, str(uuid.uuid4()))
+        url = url.replace("{name}", "hello")
         assert client.request(method, url).status_code == 401, (method, path)
         for role, caller in callers.items():
             code = client.request(method, url, headers=caller.headers).status_code
