@@ -53,15 +53,31 @@ def draw(frame, boxes):
     """Boxes and labels on a copy of the frame (same look as the Flask demo)."""
     out = frame.copy()
     s = max(out.shape[:2]) / 1000
-    line, font, size = max(2, round(3 * s)), cv2.FONT_HERSHEY_SIMPLEX, max(0.45, 0.7 * s)
+    line = max(2, round(3 * s))
     for c, p, x1, y1, x2, y2 in boxes:
-        text = f"{NAMES[c]} {p:.0%}"
-        (w, h), _ = cv2.getTextSize(text, font, size, 1)
-        top = max(y1 - h - 10, 0)
         cv2.rectangle(out, (x1, y1), (x2, y2), COLORS[c], line)
-        cv2.rectangle(out, (x1, top), (x1 + w + 10, top + h + 10), COLORS[c], -1)
-        cv2.putText(out, text, (x1 + 5, top + h + 4), font, size, (255, 255, 255), 1, cv2.LINE_AA)
+    draw_names(out, [(f"{NAMES[c]} {p:.0%}", x1, y1, COLORS[c]) for c, p, x1, y1, x2, y2 in boxes])
     return out
+
+
+def draw_names(picture, names) -> None:
+    """Writes (text, x, y, color) above the corner x, y of each box. A name that would cover another one goes lower,
+    and is left out when there is no room, so the names around it stay readable."""
+    s = max(picture.shape[:2]) / 1000
+    font, size, taken = cv2.FONT_HERSHEY_SIMPLEX, max(0.45, 0.7 * s), []
+    for text, x, y, color in names:
+        (w, h), _ = cv2.getTextSize(text, font, size, 1)
+        w, h = w + 10, h + 10
+        left = max(0, min(int(x), picture.shape[1] - w))
+        first = max(int(y) - h, 0)
+        places = [first + k * h for k in range(8) if first + (k + 1) * h <= picture.shape[0]]
+        top = next((t for t in places if all(left >= x2 or x1 >= left + w or abs(t - y1) >= h for x1, x2, y1 in taken)),
+                   None)
+        if top is None:
+            continue
+        taken.append((left, left + w, top))
+        cv2.rectangle(picture, (left, top), (left + w, top + h), color, -1)
+        cv2.putText(picture, text, (left + 5, top + h - 6), font, size, (255, 255, 255), 1, cv2.LINE_AA)
 
 
 def jpeg(frame) -> bytes:

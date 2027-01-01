@@ -43,6 +43,8 @@ interface LiveViolence {
   people?: number; // the most people at once in the last 2 seconds
 }
 
+const NOTHING_SEEN: RunningCamera['seen']['current'] = { width: 0, height: 0, boxes: [], peopleName: null };
+
 type Seen = { score: number; at: number };
 type State = 'off' | 'ok' | 'seen' | 'maybe';
 
@@ -96,7 +98,7 @@ export function LiveCameraPanel({ cameras, away, wanted, onExpired, onProblem, o
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const overlayRef = useRef<HTMLCanvasElement | null>(null);
-  const lastSeen = useRef<RunningCamera['seen']['current']>({ width: 0, height: 0, boxes: [] });
+  const lastSeen = useRef<RunningCamera['seen']['current']>(NOTHING_SEEN);
   const wsRef = useRef<WebSocket | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const timerRef = useRef<number | null>(null);
@@ -115,8 +117,8 @@ export function LiveCameraPanel({ cameras, away, wanted, onExpired, onProblem, o
     streamRef.current?.getTracks().forEach((t) => t.stop());
     streamRef.current = null;
     if (videoRef.current) videoRef.current.srcObject = null;
-    lastSeen.current = { width: 0, height: 0, boxes: [] };
-    drawBoxes(overlayRef.current, lastSeen.current, [], false);
+    lastSeen.current = NOTHING_SEEN;
+    drawBoxes(overlayRef.current, lastSeen.current, [], null);
     setPhase('off');
     setViolence(null);
     setSeen({ fire: null, smoke: null });
@@ -137,7 +139,7 @@ export function LiveCameraPanel({ cameras, away, wanted, onExpired, onProblem, o
     let handle = 0;
     const draw = () => {
       handle = requestAnimationFrame(draw);
-      drawBoxes(overlayRef.current, lastSeen.current, lastSeen.current.boxes, true);
+      drawBoxes(overlayRef.current, lastSeen.current, lastSeen.current.boxes, lastSeen.current.peopleName);
     };
     draw();
     return () => cancelAnimationFrame(handle);
@@ -217,7 +219,12 @@ export function LiveCameraPanel({ cameras, away, wanted, onExpired, onProblem, o
             Math.round(1000 / fps),
           );
         } else if (msg.type === 'BOXES') {
-          lastSeen.current = { width: msg.width, height: msg.height, boxes: shared(msg.boxes || [], msg.people || [], msg.width, msg.height) };
+          lastSeen.current = {
+            width: msg.width,
+            height: msg.height,
+            boxes: shared(msg.boxes || [], msg.people || [], msg.width, msg.height),
+            peopleName: msg.violence?.alarm === 'POSSIBLE_VIOLENCE' ? 'Possible violence' : 'Violence',
+          };
           remember(msg.boxes || []);
           setViolence(msg.violence || null);
           setError('');

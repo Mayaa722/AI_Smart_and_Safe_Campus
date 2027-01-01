@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { apiFetch } from '../api';
 import type { IncidentItem } from '../types';
-import { alarmsIn, drawBoxes, frameAt, PREPARING, type Boxes } from '../lib/boxes';
+import { alarmsIn, drawBoxes, frameAt, peopleNameAt, PREPARING, type Boxes } from '../lib/boxes';
 import { ClipPlayer } from './ClipPlayer';
 import { Evidence } from './Evidence';
 import { Icon } from './Icon';
@@ -65,8 +65,8 @@ function VideoMoment({ incident, uploadId }: { incident: IncidentItem; uploadId:
       const seen = boxes.current;
       if (!playing || !seen) return;
       const t = playing.currentTime;
-      const violent = alarmsIn(seen).VIOLENCE.some((s) => t >= s.start && t <= s.end);
-      drawBoxes(canvas.current, { width: playing.videoWidth, height: playing.videoHeight }, frameAt(seen.frames, t)?.boxes ?? [], violent);
+      const name = peopleNameAt(alarmsIn(seen).VIOLENCE, t);
+      drawBoxes(canvas.current, { width: playing.videoWidth, height: playing.videoHeight }, frameAt(seen.frames, t)?.boxes ?? [], name);
     };
     draw();
     return () => cancelAnimationFrame(handle);
@@ -120,6 +120,6 @@ export function Footage({ incident, live, hasVideo }: Props) {
   if (live) return <LiveMirror camera={live} />;
   if (hasVideo && incident.upload_id) return <VideoMoment key={incident.upload_id} incident={incident} uploadId={incident.upload_id} />;
   const clip = incident.clips?.[incident.clips.length - 1];
-  if (clip) return <ClipPlayer key={clip.clip_id} clip={clip} small />;
+  if (clip) return <ClipPlayer key={clip.clip_id} clip={clip} possible={Boolean(incident.review_note)} small />;
   return <Evidence incident={incident} />;
 }

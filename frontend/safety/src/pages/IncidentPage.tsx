@@ -169,7 +169,7 @@ export function IncidentPage({ id, start, version, uploads, cameras, live, start
             </div>
           )}
           {clip ? (
-            <ClipPlayer key={clip.clip_id} clip={clip} />
+            <ClipPlayer key={clip.clip_id} clip={clip} possible={Boolean(i.review_note)} />
           ) : live && view === 'moving' ? (
             <LiveMirror camera={live} />
           ) : hasVideo && upload && view === 'moving' ? (

@@ -19,6 +19,7 @@ from ultralytics import YOLO
 
 import violence_mnv4 as mnv4
 import violence_s3d as s3d
+from video import draw_names
 
 NUM_FRAMES, TARGET_FPS, FRAME_SIZE = 16, 7.5, 224
 WINDOW_EVERY_SECONDS = 2.0
@@ -30,6 +31,7 @@ PEOPLE_OPENVINO = "yolo11n_openvino_model"  # the same model, about 2.5 times fa
 EXPC_FILE = "expC_ssl_rucf101_finetune_best.pth"
 EXPC_PEOPLE_FILE = "yolov8n_spatial_gate_ultralytics2023_104fps.pt"
 GROUP_COLOR, VIOLENT_COLOR = (248, 189, 56), (68, 68, 239)
+NAME_COLOR = {False: (150, 90, 0), True: (30, 30, 190)}  # darker, so the white text is easy to read
 
 
 @dataclass
@@ -277,18 +279,20 @@ def window_indices(fps: float, total: int):
         yield frames(total - 1 - span)
 
 
-def draw_people(frame_bgr, score: Score):
+def draw_people(frame_bgr, score: Score, confirmed: bool = False):
     """The people of each group with a line around them, or everybody when there is no group. Others get no box:
-    counting boxes next to a fight are confusing. Red when the score is at the alert level."""
+    counting boxes next to a fight are confusing. Red when the score is at the alert level. The name on each box says what it is."""
     out = frame_bgr.copy()
     line = max(2, round(3 * max(out.shape[:2]) / 1000))
     group_color = VIOLENT_COLOR if score.violent else GROUP_COLOR
     in_group = {i for g in score.groups for i in g["member_idxs"]}
-    for i, (x1, y1, x2, y2) in enumerate(score.people_boxes):
-        if i in in_group or not in_group:
-            cv2.rectangle(out, (int(x1), int(y1)), (int(x2), int(y2)), group_color, line)
+    shown = [box for i, box in enumerate(score.people_boxes) if i in in_group or not in_group]
+    for x1, y1, x2, y2 in shown:
+        cv2.rectangle(out, (int(x1), int(y1)), (int(x2), int(y2)), group_color, line)
     for group in score.groups:
         cv2.polylines(out, [group["hull"]], True, group_color, line)
+    name = "Violence" if confirmed else "Possible violence"
+    draw_names(out, [(name, x1, y1, NAME_COLOR[score.violent]) for x1, y1, *_ in shown])
     return out
 
 

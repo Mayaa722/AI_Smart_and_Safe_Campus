@@ -32,12 +32,14 @@ function read(file: ArrayBuffer): Clip {
 
 interface Props {
   clip: ClipItem;
+  /** The violence was borderline */
+  possible?: boolean;
   /** In the pop-up: only the seconds around the danger, without buttons */
   small?: boolean;
 }
 
 /** Plays the recorded moment of a live danger, with the boxes of the models, again and again. */
-export function ClipPlayer({ clip, small = false }: Props) {
+export function ClipPlayer({ clip, possible = false, small = false }: Props) {
   const [data, setData] = useState<Clip | null>(null);
   const [problem, setProblem] = useState('');
   const [attempt, setAttempt] = useState(0);
@@ -111,14 +113,14 @@ export function ClipPlayer({ clip, small = false }: Props) {
             loading = false;
           });
       }
-      drawBoxes(overlay.current, canvas, frameAt(data.checked, position.current)?.boxes ?? [], true);
+      drawBoxes(overlay.current, canvas, frameAt(data.checked, position.current)?.boxes ?? [], possible ? 'Possible violence' : 'Violence');
     };
     handle = requestAnimationFrame(draw);
     return () => {
       stopped = true;
       cancelAnimationFrame(handle);
     };
-  }, [data, playing, from, to]);
+  }, [data, playing, from, to, possible]);
 
   const name = NAME[clip.event_type].toLowerCase();
   return (

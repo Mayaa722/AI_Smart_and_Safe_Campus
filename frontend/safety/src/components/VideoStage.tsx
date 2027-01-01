@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { apiFetch } from '../api';
-import { alarmsIn, drawBoxes, frameAt, HOLD, peopleText, PREPARING, type Box, type Boxes, type Kind } from '../lib/boxes';
+import { alarmsIn, drawBoxes, frameAt, HOLD, peopleNameAt, peopleText, PREPARING, type Box, type Boxes, type Kind } from '../lib/boxes';
 import { duration as clock } from '../lib/time';
 import type { VideoUploadItem } from '../types';
 import { Icon, type IconName } from './Icon';
@@ -174,8 +174,8 @@ export function VideoStage({ upload, jump, loop = false, children }: Props) {
         setTime(t);
       }
       const seen = dataRef.current;
-      const violent = Boolean(spansRef.current?.VIOLENCE.some((s) => t >= s.start && t <= s.end));
-      drawBoxes(canvas, { width: video.videoWidth, height: video.videoHeight }, (seen && frameAt(seen.frames, t)?.boxes) || [], violent);
+      const name = peopleNameAt(spansRef.current?.VIOLENCE ?? [], t);
+      drawBoxes(canvas, { width: video.videoWidth, height: video.videoHeight }, (seen && frameAt(seen.frames, t)?.boxes) || [], name);
     };
     handle = requestAnimationFrame(draw);
     return () => cancelAnimationFrame(handle);

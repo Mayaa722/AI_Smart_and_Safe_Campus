@@ -138,7 +138,7 @@ class LiveViolence:
         confirmed = confirmation.add(score.calibrated, score.people, seconds)
         alarm, off_by_fire = ALARMS.get(self.rules.state(score.calibrated, score.people, confirmed)), False
         if score.calibrated >= self.rules.floor:
-            answer = self._send(score, draw_people(window[self.model.evidence], score), confirmed)
+            answer = self._send(score, draw_people(window[self.model.evidence], score, confirmed), confirmed)
             off_by_fire = answer == "logged_suppressed_fire_active"
         return {"status": CHECKING, "alarm": None if off_by_fire else alarm, "off_by_fire": off_by_fire,
                 "score": round(score.calibrated, 3), "people": score.people}

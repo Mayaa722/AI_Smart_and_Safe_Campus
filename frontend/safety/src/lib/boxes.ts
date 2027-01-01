@@ -80,15 +80,25 @@ export function frameAt(frames: Boxes['frames'], t: number) {
   return frame && t - frame.t < HOLD ? frame : null;
 }
 
+/** The name on the boxes around people. null: no violence now, so people get no boxes. */
+export type PeopleName = 'Violence' | 'Possible violence' | null;
+
+/** The name for this moment of a video. */
+export function peopleNameAt(violence: Span[], t: number): PeopleName {
+  const now = violence.filter((s) => t >= s.start && t <= s.end);
+  return now.length === 0 ? null : now.every((s) => s.possible) ? 'Possible violence' : 'Violence';
+}
+
 /**
- * Draws the boxes over a picture that fills its frame without being cut. The text keeps its size on a small picture.
+ * Draws the boxes over a picture that fills its frame without being cut. The text stays readable on a small picture.
+ * Every box has its name on top, so nobody has to remember the colors. Names do not cover each other.
  * People get a box only during violence: the group when there is one, otherwise everybody. Counting them needs no boxes.
  */
 export function drawBoxes(
   canvas: HTMLCanvasElement | null,
   picture: { width: number; height: number },
   boxes: Box[],
-  violent: boolean,
+  peopleName: PeopleName,
 ) {
   const ctx = canvas?.getContext('2d');
   if (!canvas || !ctx) return;
@@ -109,22 +119,42 @@ export function drawBoxes(
   const left = (width - w) / 2;
   const top = (height - h) / 2;
   const anyGroup = boxes.some((b) => b.group);
-  const people = violent ? boxes.filter((b) => b.label === 'PERSON' && (b.group || !anyGroup)) : [];
-  ctx.font = '600 14px "IBM Plex Sans", sans-serif';
+  const people = peopleName ? boxes.filter((b) => b.label === 'PERSON' && (b.group || !anyGroup)) : [];
+  // Smaller names on a small picture, like the one in the warning window, so they do not hide the people.
+  const small = w < 420;
+  const labelHeight = small ? 17 : 24;
+  const padding = small ? 4 : 6;
+  ctx.font = `600 ${small ? 11 : 14}px "IBM Plex Sans", sans-serif`;
   ctx.textBaseline = 'middle';
-  for (const b of [...people, ...boxes.filter((x) => x.label !== 'PERSON')]) {
+  const names: { text: string; color: string; x: number; y: number; bottom: number }[] = [];
+  for (const b of [...boxes.filter((x) => x.label !== 'PERSON'), ...people]) {
     const color = COLOR[b.label === 'PERSON' ? 'VIOLENCE' : b.label];
     const x = left + b.x1 * w;
     const y = top + b.y1 * h;
     ctx.strokeStyle = color;
     ctx.lineWidth = 3;
     ctx.strokeRect(x, y, (b.x2 - b.x1) * w, (b.y2 - b.y1) * h);
-    if (b.label === 'PERSON') continue;
-    const text = `${b.label === 'FIRE' ? 'Fire' : 'Smoke'} ${Math.round((b.confidence ?? 0) * 100)}%`;
-    const labelTop = Math.max(top, y - 24);
+    const text =
+      b.label === 'PERSON' ? peopleName! : `${b.label === 'FIRE' ? 'Fire' : 'Smoke'} ${Math.round((b.confidence ?? 0) * 100)}%`;
+    names.push({ text, color, x, y, bottom: top + b.y2 * h });
+  }
+  // The names come last, so no box line crosses them.
+  const taken: { x: number; y: number; width: number }[] = [];
+  for (const { text, color, x, y, bottom } of names) {
+    const textWidth = ctx.measureText(text).width + 2 * padding;
+    const labelLeft = Math.max(left, Math.min(x - 1.5, left + w - textWidth));
+    const free = (at: number) =>
+      at >= top &&
+      at + labelHeight <= top + h &&
+      taken.every((o) => labelLeft >= o.x + o.width || o.x >= labelLeft + textWidth || Math.abs(o.y - at) >= labelHeight);
+    // Above the box. When another name is there: inside at the top, lower in the box, below it, or higher above it.
+    const places = [y - labelHeight, y, y + labelHeight, y + 2 * labelHeight, bottom, bottom + labelHeight, y - 2 * labelHeight, y - 3 * labelHeight];
+    const labelTop = places.find(free);
+    if (labelTop === undefined) continue; // no room left: the names around it stay readable
+    taken.push({ x: labelLeft, y: labelTop, width: textWidth });
     ctx.fillStyle = color;
-    ctx.fillRect(x - 1.5, labelTop, ctx.measureText(text).width + 12, 24);
+    ctx.fillRect(labelLeft, labelTop, textWidth, labelHeight);
     ctx.fillStyle = '#0f172a';
-    ctx.fillText(text, x + 4.5, labelTop + 12.5);
+    ctx.fillText(text, labelLeft + padding, labelTop + labelHeight / 2 + 0.5);
   }
 }

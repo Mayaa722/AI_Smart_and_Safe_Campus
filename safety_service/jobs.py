@@ -124,7 +124,7 @@ def run_job(upload_id: str, max_seconds: float, find, backend, sample_fps: float
                     confirmed = confirmation.add(score.calibrated, score.people, score.offset)
                     answer = None
                     if score.calibrated >= rules.floor:
-                        answer = send_violence(score.calibrated, jpeg(shrink(draw_people(frame, score))), score.offset,
+                        answer = send_violence(score.calibrated, jpeg(shrink(draw_people(frame, score, confirmed))), score.offset,
                                                people_count=score.people, people_close=score.people_close,
                                                confirmed=confirmed)
                     track.add_window(score, rules.state(score.calibrated, score.people, confirmed),

@@ -440,10 +440,27 @@ def test_the_group_stays_when_nobody_moves_or_it_has_only_three_people():
 def test_evidence_shows_the_group_and_no_boxes_around_others():
     boxes = people(0, 100, 200, 470)
     score = Score(0.9, 0.9, 4, 4, boxes.tolist(), groups=s3d.detect_depth_aware_groups(boxes)["groups"], violent=True)
-    image = violence.draw_people(np.zeros((340, 560, 3), np.uint8), score)
+    image = violence.draw_people(np.zeros((340, 560, 3), np.uint8), score, confirmed=True)
     colors = {tuple(int(v) for v in c) for c in image.reshape(-1, 3)}
-    assert colors == {(0, 0, 0), violence.VIOLENT_COLOR}
+    assert {violence.VIOLENT_COLOR, violence.NAME_COLOR[True]} <= colors and violence.GROUP_COLOR not in colors
     assert not image[:, 440:].any()  # the fourth person stands apart
+
+
+@pytest.mark.parametrize("confirmed, name", [(True, "Violence"), (False, "Possible violence")])
+def test_every_box_on_a_saved_picture_has_its_name(monkeypatch, confirmed, name):
+    written = []
+    monkeypatch.setattr(violence, "draw_names", lambda picture, names: written.extend(names))
+    boxes = people(0, 300)
+    violence.draw_people(np.zeros((340, 560, 3), np.uint8), Score(0.9, 0.9, 2, 2, boxes.tolist()), confirmed)
+    assert [(n[0], n[1], n[2]) for n in written] == [(name, 0, 100), (name, 300, 100)]
+
+
+def test_names_do_not_cover_each_other(monkeypatch):
+    tops = []
+    original = cv2.rectangle
+    monkeypatch.setattr(video.cv2, "rectangle", lambda p, a, b, *rest: tops.append((a[1], b[1])) or original(p, a, b, *rest))
+    video.draw_names(np.zeros((340, 560, 3), np.uint8), [("Violence", x, 100, (0, 0, 190)) for x in (50, 60, 70)])
+    assert all(low[1] <= high[0] for low, high in zip(tops, tops[1:])) and len(tops) == 3
 
 
 # ---------- model files ----------
