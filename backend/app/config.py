@@ -74,6 +74,10 @@ class Settings(BaseSettings):
     live_max_fps: float = Field(default=8, gt=0)  # the violence model needs 7.5
     live_max_frame_kb: int = 500
     live_service_timeout_seconds: float = 10
+    # Recorded moments of live dangers, saved in the clips folder inside upload_dir. 0 and 0 = no recordings.
+    clip_seconds_before: float = Field(default=10, ge=0, le=60)
+    clip_seconds_after: float = Field(default=10, ge=0, le=60)
+    clip_retention_days: int = 30
     dev_test_page: bool = False  # /dev/live-camera, never on in production
 
     # ---- Education module ----

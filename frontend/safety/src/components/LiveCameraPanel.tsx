@@ -1,18 +1,38 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { getToken } from '../api';
+import { drawBoxes, peopleText, type Box } from '../lib/boxes';
 import type { CameraItem } from '../types';
 import { LensPicture } from './Brand';
 import { Icon, type IconName } from './Icon';
 import type { RunningCamera } from './LiveMirror';
 import { ErrorNote } from './Shell';
 
-interface Box {
-  label: string;
-  confidence: number;
+interface Corners {
   x1: number;
   y1: number;
   x2: number;
   y2: number;
+}
+
+interface LiveBox extends Corners {
+  label: string;
+  confidence: number;
+}
+
+/** Only sent during violence */
+interface LivePerson extends Corners {
+  group: boolean;
+}
+
+/** The model counts in pixels of the smaller picture that was sent; the website counts in parts of the picture. */
+function shared(boxes: LiveBox[], people: LivePerson[], width: number, height: number): Box[] {
+  const corners = (b: Corners) => ({ x1: b.x1 / width, y1: b.y1 / height, x2: b.x2 / width, y2: b.y2 / height });
+  return [
+    ...people.map((p): Box => ({ label: 'PERSON', confidence: null, group: p.group, ...corners(p) })),
+    ...boxes.map(
+      (b): Box => ({ label: b.label.toLowerCase().includes('fire') ? 'FIRE' : 'SMOKE', confidence: b.confidence, ...corners(b) }),
+    ),
+  ];
 }
 
 interface LiveViolence {
@@ -20,6 +40,7 @@ interface LiveViolence {
   alarm?: 'VIOLENCE' | 'POSSIBLE_VIOLENCE' | null;
   off_by_fire?: boolean;
   score?: number | null;
+  people?: number; // the most people at once in the last 2 seconds
 }
 
 type Seen = { score: number; at: number };
@@ -75,6 +96,7 @@ export function LiveCameraPanel({ cameras, away, wanted, onExpired, onProblem, o
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const overlayRef = useRef<HTMLCanvasElement | null>(null);
+  const lastSeen = useRef<RunningCamera['seen']['current']>({ width: 0, height: 0, boxes: [] });
   const wsRef = useRef<WebSocket | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const timerRef = useRef<number | null>(null);
@@ -93,8 +115,8 @@ export function LiveCameraPanel({ cameras, away, wanted, onExpired, onProblem, o
     streamRef.current?.getTracks().forEach((t) => t.stop());
     streamRef.current = null;
     if (videoRef.current) videoRef.current.srcObject = null;
-    const canvas = overlayRef.current;
-    canvas?.getContext('2d')?.clearRect(0, 0, canvas.width, canvas.height);
+    lastSeen.current = { width: 0, height: 0, boxes: [] };
+    drawBoxes(overlayRef.current, lastSeen.current, [], false);
     setPhase('off');
     setViolence(null);
     setSeen({ fire: null, smoke: null });
@@ -106,36 +128,22 @@ export function LiveCameraPanel({ cameras, away, wanted, onExpired, onProblem, o
   reportRunning.current = onRunning;
   useEffect(() => {
     const stream = streamRef.current;
-    const boxes = overlayRef.current;
-    reportRunning.current(phase === 'on' && stream && boxes ? { cameraId, stream, boxes } : null);
+    reportRunning.current(phase === 'on' && stream ? { cameraId, stream, seen: lastSeen } : null);
   }, [phase, cameraId]);
 
-  const drawBoxes = (boxes: Box[], width: number, height: number) => {
-    const canvas = overlayRef.current;
-    if (!canvas) return;
-    // The boxes belong to the smaller picture that was sent, not to the camera's own size.
-    canvas.width = width;
-    canvas.height = height;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.font = '600 14px "IBM Plex Sans", sans-serif';
-    ctx.textBaseline = 'middle';
-    for (const b of boxes) {
-      const { x1, y1, x2, y2 } = b;
-      const fire = b.label.toLowerCase().includes('fire');
-      const text = `${fire ? 'Fire' : 'Smoke'} ${percent(b.confidence)}`;
-      const top = Math.max(0, y1 - 22);
-      ctx.strokeStyle = ctx.fillStyle = fire ? '#ff8a6d' : '#9cc9ff';
-      ctx.lineWidth = 3;
-      ctx.strokeRect(x1, y1, x2 - x1, y2 - y1);
-      ctx.fillRect(x1 - 1.5, top, ctx.measureText(text).width + 12, 22);
-      ctx.fillStyle = '#0f172a';
-      ctx.fillText(text, x1 + 4.5, top + 11.5);
-    }
-  };
+  // The boxes are drawn all the time, because the picture also changes its size: here, in the corner and on full screen.
+  useEffect(() => {
+    if (phase !== 'on') return;
+    let handle = 0;
+    const draw = () => {
+      handle = requestAnimationFrame(draw);
+      drawBoxes(overlayRef.current, lastSeen.current, lastSeen.current.boxes, true);
+    };
+    draw();
+    return () => cancelAnimationFrame(handle);
+  }, [phase]);
 
-  const remember = (boxes: Box[]) => {
+  const remember = (boxes: LiveBox[]) => {
     const now = Date.now();
     const best = (fire: boolean) =>
       boxes.filter((b) => b.label.toLowerCase().includes('fire') === fire).reduce((m, b) => Math.max(m, b.confidence), 0);
@@ -209,7 +217,7 @@ export function LiveCameraPanel({ cameras, away, wanted, onExpired, onProblem, o
             Math.round(1000 / fps),
           );
         } else if (msg.type === 'BOXES') {
-          drawBoxes(msg.boxes || [], msg.width, msg.height);
+          lastSeen.current = { width: msg.width, height: msg.height, boxes: shared(msg.boxes || [], msg.people || [], msg.width, msg.height) };
           remember(msg.boxes || []);
           setViolence(msg.violence || null);
           setError('');
@@ -298,7 +306,7 @@ export function LiveCameraPanel({ cameras, away, wanted, onExpired, onProblem, o
           {on && (
             <span className="live-badge">
               <i />
-              Live
+              Live{violence?.people ? `, ${peopleText(violence.people)}` : ''}
             </span>
           )}
           {on && away && (

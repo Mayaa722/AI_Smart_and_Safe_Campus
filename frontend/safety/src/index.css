@@ -130,7 +130,7 @@ p { overflow-wrap: anywhere; }
 .button.on-dark:hover:not(:disabled) { background: #dfe6f5; border-color: #dfe6f5; }
 .button:disabled { background: var(--line); border-color: var(--line); color: var(--muted); }
 .icon-button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 9px; flex: none; }
-.icon-button.sound:not(.on) { display: flex; align-items: center; gap: 8px; width: auto; padding: 0 12px; color: #ffcc4d; font-weight: 600; white-space: nowrap; }
+.icon-button.sound { display: flex; align-items: center; gap: 8px; width: auto; padding: 0 12px; color: #ffcc4d; font-weight: 600; white-space: nowrap; }
 .icon-button:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
 .text-button { color: var(--accent); font-weight: 600; min-height: 40px; text-decoration: underline; text-underline-offset: 4px; }
 
@@ -427,6 +427,7 @@ article:has(.cover:hover) h3 { text-decoration: underline; text-underline-offset
 .warning-window .what.no-image { grid-template-columns: 1fr; }
 .warning-window .picture { height: 190px; border-radius: 7px; }
 .warning-window .screen { height: 190px; aspect-ratio: auto; border-radius: 7px; }
+.warning-window .recorded-badge { right: 8px; top: 8px; padding: 3px 9px; font-size: 14px; }
 .warning-window .live-badge { left: 8px; top: 8px; padding: 3px 9px; font-size: 14px; }
 .warning-window .place { font-size: 25px; font-weight: 700; line-height: 1.2; margin-bottom: 8px; }
 #warning-text { color: var(--muted); }
@@ -567,6 +568,18 @@ article:has(.cover:hover) h3 { text-decoration: underline; text-underline-offset
 .player .play:disabled { background: var(--line); color: var(--muted); }
 .player input { width: 100%; height: 36px; accent-color: var(--action); }
 .player time { font-weight: 600; }
+/* The recorded moment of a live danger */
+.recorded-badge { position: absolute; right: 18px; top: 18px; background: #0f172ae0; font-weight: 600; border-radius: 9px; padding: 7px 13px; }
+.clip .player { align-items: start; }
+.clip .player > * { margin-top: 0; }
+.clip .player time { line-height: 44px; }
+.clip-line { position: relative; padding-bottom: 34px; }
+.clip-line input { height: 44px; margin: 0; }
+.clip-moment { --kind: var(--fire); position: absolute; top: 34px; transform: translateX(-50%); padding-top: 12px; font-size: 14.5px; font-weight: 700; white-space: nowrap; color: var(--kind); }
+.clip-moment::before { content: ''; position: absolute; left: 50%; top: 0; width: 3px; height: 12px; margin-left: -1.5px; background: var(--kind); }
+.clip-moment.smoke { --kind: var(--smoke); }
+.clip-moment.violence { --kind: var(--violence); }
+.clip-moment:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 .fire { --kind: var(--fire); }
 .smoke { --kind: var(--smoke); }

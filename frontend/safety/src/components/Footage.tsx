@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { apiFetch } from '../api';
 import type { IncidentItem } from '../types';
+import { alarmsIn, drawBoxes, frameAt, type Boxes } from '../lib/boxes';
+import { ClipPlayer } from './ClipPlayer';
 import { Evidence } from './Evidence';
 import { LiveMirror, type RunningCamera } from './LiveMirror';
 
@@ -23,6 +25,45 @@ function VideoMoment({ incident, uploadId }: { incident: IncidentItem; uploadId:
       cancelled = true;
     };
   }, [uploadId]);
+
+  // The boxes of this moment. The danger can arrive a little before them, so they are asked for until they are there.
+  const boxes = useRef<Boxes | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    let timer = 0;
+    let tries = 0;
+    const load = () =>
+      apiFetch<Boxes>(`/safety/uploads/${uploadId}/boxes`)
+        .then((next) => {
+          if (!cancelled) boxes.current = next;
+        })
+        .catch(() => {})
+        .finally(() => {
+          const last = boxes.current?.frames[boxes.current.frames.length - 1]?.t ?? 0;
+          if (!cancelled && last < from + BEFORE + AFTER && ++tries < 60) timer = window.setTimeout(load, 1000);
+        });
+    load();
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [uploadId, from]);
+
+  const canvas = useRef<HTMLCanvasElement | null>(null);
+  useEffect(() => {
+    let handle = 0;
+    const draw = () => {
+      handle = requestAnimationFrame(draw);
+      const playing = video.current;
+      const seen = boxes.current;
+      if (!playing || !seen) return;
+      const t = playing.currentTime;
+      const violent = alarmsIn(seen).VIOLENCE.some((s) => t >= s.start && t <= s.end);
+      drawBoxes(canvas.current, { width: playing.videoWidth, height: playing.videoHeight }, frameAt(seen.frames, t)?.boxes ?? [], violent);
+    };
+    draw();
+    return () => cancelAnimationFrame(handle);
+  }, []);
 
   const again = () => {
     if (!video.current) return;
@@ -48,6 +89,7 @@ function VideoMoment({ incident, uploadId }: { incident: IncidentItem; uploadId:
           onError={() => setFailed(true)}
         />
       )}
+      <canvas ref={canvas} />
     </div>
   );
 }
@@ -59,9 +101,12 @@ interface Props {
   hasVideo: boolean;
 }
 
-/** What the pop-up window shows: the live camera or the video. The saved picture only when there is neither. */
+/** What the pop-up window shows: the live camera or the video. With the camera off,
+ *  its recording. The saved picture only when there is nothing else. */
 export function Footage({ incident, live, hasVideo }: Props) {
   if (live) return <LiveMirror camera={live} />;
   if (hasVideo && incident.upload_id) return <VideoMoment key={incident.upload_id} incident={incident} uploadId={incident.upload_id} />;
+  const clip = incident.clips?.[incident.clips.length - 1];
+  if (clip) return <ClipPlayer key={clip.clip_id} clip={clip} small />;
   return <Evidence incident={incident} />;
 }

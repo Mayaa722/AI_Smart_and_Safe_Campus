@@ -398,12 +398,13 @@ def test_the_group_stays_when_nobody_moves_or_it_has_only_three_people():
     assert s3d.without_calm_bystanders(group, three, *moving(three, [0, 1]))["size"] == 3
 
 
-def test_evidence_shows_people_and_groups():
+def test_evidence_shows_the_group_and_no_boxes_around_others():
     boxes = people(0, 100, 200, 470)
     score = Score(0.9, 0.9, 4, 4, boxes.tolist(), groups=s3d.detect_depth_aware_groups(boxes)["groups"], violent=True)
     image = violence.draw_people(np.zeros((340, 560, 3), np.uint8), score)
     colors = {tuple(int(v) for v in c) for c in image.reshape(-1, 3)}
-    assert violence.VIOLENT_COLOR in colors and violence.PERSON_COLOR in colors
+    assert colors == {(0, 0, 0), violence.VIOLENT_COLOR}
+    assert not image[:, 440:].any()  # the fourth person stands apart
 
 
 # ---------- model files ----------

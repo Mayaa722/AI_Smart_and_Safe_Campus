@@ -91,6 +91,13 @@ export async function apiFetch<T = any>(
 export const post = <T = any>(path: string, body?: unknown) =>
   apiFetch<T>(path, { method: 'POST', body: body === undefined ? undefined : JSON.stringify(body) });
 
+/** A file that needs the token. */
+export async function fetchFile(path: string): Promise<Blob> {
+  const res = await send(path);
+  if (!res.ok) throw new ApiError(res.status === 404 ? 'It is no longer stored.' : 'Try again in a moment.', res.status);
+  return res.blob();
+}
+
 /** A picture that needs the token, or null when there is none. */
 export async function fetchImage(path: string): Promise<Blob | null> {
   const res = await send(path);

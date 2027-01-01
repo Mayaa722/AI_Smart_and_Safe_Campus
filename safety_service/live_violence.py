@@ -22,6 +22,7 @@ logger = logging.getLogger("safety_service")
 
 SPAN = (NUM_FRAMES - 1) / TARGET_FPS  # 2 seconds
 BREAK_SECONDS = 1.0    # no frame for this long: what came before is another scene
+PEOPLE_SECONDS = 1.5    # boxes around people stay this long. On a busy computer one search takes half a second
 FEWEST_FRAMES = 12     # different frames in one window. With fewer (below 6 per second) the movement is not clear
 STARTING, CHECKING, TOO_FEW_FRAMES, FAILED = "STARTING", "CHECKING", "TOO_FEW_FRAMES", "FAILED"
 
@@ -72,6 +73,8 @@ class LiveViolence:
         self.confirmation = Confirmation(rules)
         self.worker = ThreadPoolExecutor(max_workers=1)
         self.running = None
+        self.finder = ThreadPoolExecutor(max_workers=1)
+        self.finding, self.people = None, (float("-inf"), [])  # when, and who
         self.now = {"status": STARTING}
 
     def add(self, frame_bgr) -> None:
@@ -93,6 +96,27 @@ class LiveViolence:
             self.confirmation, self.now = Confirmation(self.rules), {"status": TOO_FEW_FRAMES}
             return
         self.running = self.worker.submit(self._check, window, now, self.scene, self.confirmation)
+
+    def people_on(self, frame_bgr) -> list:
+        """The people on the picture while there is a violence alarm, otherwise nobody. They are searched in another
+        thread, so the fire and smoke boxes never wait: the answer is the newest result."""
+        if not self.now.get("alarm"):
+            self.people = (float("-inf"), [])
+            return []
+        now = self.clock()
+        if self.finding is None or self.finding.done():
+            self.finding = self.finder.submit(self._find_people, frame_bgr, now)
+        seconds, people = self.people
+        return people if now - seconds <= PEOPLE_SECONDS else []
+
+    def _find_people(self, frame_bgr, now: float) -> None:
+        try:
+            people = [{"x1": round(x1), "y1": round(y1), "x2": round(x2), "y2": round(y2), "group": bool(g)}
+                      for x1, y1, x2, y2, g in self.model.people_in(frame_bgr)]
+            if people:  # missed in one picture of a fight: the last boxes stay, so they do not flicker
+                self.people = (now, people)
+        except Exception as error:
+            logger.warning("Live people boxes failed: %s", type(error).__name__)
 
     def _window(self, now: float) -> list:
         """The frame closest to each of the 16 moments."""
@@ -133,3 +157,4 @@ class LiveViolence:
     def close(self) -> None:
         """Lets the window that is being checked finish, so its detection is not lost."""
         self.worker.shutdown(wait=True)
+        self.finder.shutdown(wait=True)

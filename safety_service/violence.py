@@ -27,7 +27,7 @@ PEOPLE_FILE = "yolo11n.pt"
 PEOPLE_OPENVINO = "yolo11n_openvino_model"  # the same model, about 2.5 times faster on the CPU
 EXPC_FILE = "expC_ssl_rucf101_finetune_best.pth"
 EXPC_PEOPLE_FILE = "yolov8n_spatial_gate_ultralytics2023_104fps.pt"
-PERSON_COLOR, GROUP_COLOR, VIOLENT_COLOR = (169, 217, 56), (248, 189, 56), (68, 68, 239)
+GROUP_COLOR, VIOLENT_COLOR = (248, 189, 56), (68, 68, 239)
 
 
 @dataclass
@@ -245,13 +245,15 @@ def window_indices(fps: float, total: int):
 
 
 def draw_people(frame_bgr, score: Score):
-    """Every person, and a line around each group: red when the score is at the alert level."""
+    """The people of each group with a line around them, or everybody when there is no group. Others get no box:
+    counting boxes next to a fight are confusing. Red when the score is at the alert level."""
     out = frame_bgr.copy()
     line = max(2, round(3 * max(out.shape[:2]) / 1000))
     group_color = VIOLENT_COLOR if score.violent else GROUP_COLOR
     in_group = {i for g in score.groups for i in g["member_idxs"]}
     for i, (x1, y1, x2, y2) in enumerate(score.people_boxes):
-        cv2.rectangle(out, (int(x1), int(y1)), (int(x2), int(y2)), group_color if i in in_group else PERSON_COLOR, line)
+        if i in in_group or not in_group:
+            cv2.rectangle(out, (int(x1), int(y1)), (int(x2), int(y2)), group_color, line)
     for group in score.groups:
         cv2.polylines(out, [group["hull"]], True, group_color, line)
     return out

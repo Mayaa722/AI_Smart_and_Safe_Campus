@@ -66,6 +66,15 @@ export interface MedicalRequestItem {
   created_at: string;
 }
 
+/** The recorded moment of a live danger. Smoke that became fire has two. */
+export interface ClipItem {
+  clip_id: string;
+  event_type: EventType;
+  seconds: number;
+  moment_seconds: number; // when in the recording the danger was detected
+  complete: boolean; // the seconds after the danger are in it as well
+}
+
 export interface IncidentItem {
   incident_id: string;
   event_type: EventType;
@@ -83,6 +92,7 @@ export interface IncidentItem {
   escalated_at: string | null;
   reviewed_at: string | null;
   closed_at: string | null;
+  clips?: ClipItem[]; // oldest first
   // Only in the detail of one incident
   dismissal_reason?: string | null;
   final_outcome?: string | null;

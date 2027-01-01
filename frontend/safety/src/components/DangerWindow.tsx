@@ -61,7 +61,7 @@ export function WarningWindow({ alarm, alarmId, tone, title, clock, picture, pla
         </div>
       </div>
       <footer>
-        {sound !== 'on' && <p>{sound === 'off' ? 'The sound is off' : 'Click anywhere to hear the alarm'}</p>}
+        {sound === 'blocked' && <p>Click anywhere to hear the alarm</p>}
         <button
           type="button"
           onClick={() => {

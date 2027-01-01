@@ -1,43 +1,9 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { apiFetch } from '../api';
+import { alarmsIn, drawBoxes, frameAt, HOLD, peopleText, type Box, type Boxes, type Kind } from '../lib/boxes';
 import { duration as clock } from '../lib/time';
 import type { VideoUploadItem } from '../types';
 import { Icon, type IconName } from './Icon';
-
-interface Box {
-  label: 'FIRE' | 'SMOKE' | 'PERSON';
-  confidence: number | null;
-  x1: number; // 0 to 1, part of the picture
-  y1: number;
-  x2: number;
-  y2: number;
-  group: boolean;
-}
-
-interface Boxes {
-  available: boolean;
-  frames: { t: number; boxes: Box[] }[];
-  windows: {
-    start: number;
-    end: number;
-    score: number;
-    people: number;
-    alarm: 'VIOLENCE' | 'POSSIBLE_VIOLENCE' | null;
-    off_by_fire: boolean;
-  }[];
-  fire_from: number | null;
-  crowd_threshold: number;
-  /** The scores from which each model reports something. Missing for videos checked before they were kept. */
-  limits?: Partial<Record<'fire' | 'smoke' | 'violence' | 'possible_violence', number>> | null;
-}
-
-type Kind = 'FIRE' | 'SMOKE' | 'VIOLENCE' | 'CROWD';
-
-interface Span {
-  start: number;
-  end: number;
-  possible?: boolean;
-}
 
 interface Props {
   upload: VideoUploadItem;
@@ -55,43 +21,8 @@ const KINDS: { kind: Kind; name: string; icon: IconName }[] = [
   { kind: 'VIOLENCE', name: 'Violence', icon: 'violence' },
   { kind: 'CROWD', name: 'Crowd', icon: 'crowd' },
 ];
-// Boxes are drawn on the video, so these colors are light in both themes.
-const COLOR: Record<Kind, string> = { FIRE: '#ff8a6d', SMOKE: '#9cc9ff', VIOLENCE: '#e9a9f2', CROWD: '#f5c86b' };
-const PERSON = '#7fe0b5';
 const POLL_MS = 1000; // while the models work, their newest boxes are asked for this often
 const AT_THE_END = 0.15; // seconds: closer than this to the last checked frame, the video waits
-const HOLD = 0.6; // seconds a box or an alarm stays, so it does not flicker between two checked frames
-
-function alarmsIn(data: Boxes): Record<Kind, Span[]> {
-  const spans: Record<Kind, Span[]> = { FIRE: [], SMOKE: [], VIOLENCE: [], CROWD: [] };
-  const add = (kind: Kind, start: number, end: number, possible = false) => {
-    const last = spans[kind][spans[kind].length - 1];
-    if (last && start <= last.end + 0.4 && Boolean(last.possible) === possible) last.end = Math.max(last.end, end);
-    else spans[kind].push({ start, end, possible });
-  };
-  for (const f of data.frames) {
-    if (f.boxes.some((b) => b.label === 'FIRE')) add('FIRE', f.t, f.t + HOLD);
-    if (f.boxes.some((b) => b.label === 'SMOKE')) add('SMOKE', f.t, f.t + HOLD);
-    if (f.boxes.filter((b) => b.label === 'PERSON').length >= data.crowd_threshold) add('CROWD', f.t, f.t + HOLD);
-  }
-  for (const w of data.windows) {
-    if (w.alarm) add('VIOLENCE', w.start, w.end, w.alarm === 'POSSIBLE_VIOLENCE');
-  }
-  return spans;
-}
-
-/** The newest checked frame at this time, or null when the models have not reached it yet. */
-function frameAt(frames: Boxes['frames'], t: number) {
-  let low = 0;
-  let high = frames.length;
-  while (low < high) {
-    const middle = (low + high) >> 1;
-    if (frames[middle].t <= t + 0.02) low = middle + 1;
-    else high = middle;
-  }
-  const frame = frames[low - 1];
-  return frame && t - frame.t < HOLD ? frame : null;
-}
 
 const at = (seconds: number) => clock(seconds * 1000);
 const score = (value: number) => `${Math.round(value * 100)}%`;
@@ -236,55 +167,15 @@ export function VideoStage({ upload, jump, loop = false, children }: Props) {
       handle = requestAnimationFrame(draw);
       const video = videoRef.current;
       const canvas = canvasRef.current;
-      const ctx = canvas?.getContext('2d');
-      if (!video || !canvas || !ctx) return;
-      const ratio = window.devicePixelRatio || 1;
-      const width = video.clientWidth;
-      const height = video.clientHeight;
-      if (canvas.width !== Math.round(width * ratio) || canvas.height !== Math.round(height * ratio)) {
-        canvas.width = Math.round(width * ratio);
-        canvas.height = Math.round(height * ratio);
-      }
-      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      ctx.clearRect(0, 0, width, height);
+      if (!video || !canvas) return;
       const t = video.currentTime;
       if (Math.abs(t - shown) > 0.1) {
         shown = t;
         setTime(t);
       }
       const seen = dataRef.current;
-      const frame = seen && frameAt(seen.frames, t);
-      if (!frame || !video.videoWidth) return;
-      // The picture inside the player, without the black bars.
-      const scale = Math.min(width / video.videoWidth, height / video.videoHeight);
-      const w = video.videoWidth * scale;
-      const h = video.videoHeight * scale;
-      const left = (width - w) / 2;
-      const top = (height - h) / 2;
-      const violent = spansRef.current?.VIOLENCE.some((s) => t >= s.start && t <= s.end);
-      const people = frame.boxes.filter((b) => b.label === 'PERSON');
-      const anyGroup = people.some((b) => b.group);
-      const crowded = people.length >= (seen?.crowd_threshold ?? Infinity);
-      ctx.font = '600 14px "IBM Plex Sans", sans-serif';
-      ctx.textBaseline = 'middle';
-      for (const b of [...people, ...frame.boxes.filter((x) => x.label !== 'PERSON')]) {
-        let color = PERSON;
-        if (b.label !== 'PERSON') color = COLOR[b.label];
-        else if (violent && (b.group || !anyGroup)) color = COLOR.VIOLENCE;
-        else if (crowded || b.group) color = COLOR.CROWD;
-        const x = left + b.x1 * w;
-        const y = top + b.y1 * h;
-        ctx.strokeStyle = color;
-        ctx.lineWidth = b.label === 'PERSON' ? 2 : 3;
-        ctx.strokeRect(x, y, (b.x2 - b.x1) * w, (b.y2 - b.y1) * h);
-        if (b.label === 'PERSON') continue;
-        const text = `${b.label === 'FIRE' ? 'Fire' : 'Smoke'} ${Math.round((b.confidence ?? 0) * 100)}%`;
-        const labelTop = Math.max(top, y - 24);
-        ctx.fillStyle = color;
-        ctx.fillRect(x - 1.5, labelTop, ctx.measureText(text).width + 12, 24);
-        ctx.fillStyle = '#0f172a';
-        ctx.fillText(text, x + 4.5, labelTop + 12.5);
-      }
+      const violent = Boolean(spansRef.current?.VIOLENCE.some((s) => t >= s.start && t <= s.end));
+      drawBoxes(canvas, { width: video.videoWidth, height: video.videoHeight }, (seen && frameAt(seen.frames, t)?.boxes) || [], violent);
     };
     handle = requestAnimationFrame(draw);
     return () => cancelAnimationFrame(handle);
@@ -322,7 +213,7 @@ export function VideoStage({ upload, jump, loop = false, children }: Props) {
     },
     {
       kind: 'CROWD',
-      value: fireOff ? 'Off' : `${people} ${people === 1 ? 'person' : 'people'}`,
+      value: fireOff ? 'Off' : peopleText(people),
       note: `crowd from ${data?.crowd_threshold ?? ''}`,
       on: Boolean(now('CROWD')),
     },
@@ -365,6 +256,7 @@ export function VideoStage({ upload, jump, loop = false, children }: Props) {
             />
           )}
           <canvas ref={canvasRef} />
+          {people > 0 && !problem && <span className="live-badge">{peopleText(people)}</span>}
           {problem && (
             <div className="screen-message">
               <Icon name="video" size={34} />

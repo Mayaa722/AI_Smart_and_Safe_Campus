@@ -38,7 +38,7 @@ class LiveCamera:
         model_ms = round((time.perf_counter() - started) * 1000)
         self._collect(frame, boxes)
         height, width = frame.shape[:2]
-        more = {"violence": self.violence.now} if self.violence else {}
+        more = {"violence": self.violence.now, "people": self.violence.people_on(frame)} if self.violence else {}
         return {"width": width, "height": height, "model_ms": model_ms, **more,
                 "boxes": [{"label": NAMES[c], "confidence": round(p, 3), "x1": x1, "y1": y1, "x2": x2, "y2": y2}
                           for c, p, x1, y1, x2, y2 in boxes]}

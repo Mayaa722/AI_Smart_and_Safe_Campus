@@ -24,7 +24,7 @@ from sqlalchemy.orm import Session
 
 from app.config import settings
 from app.core.service import audit, now
-from app.safety import alert_texts, evidence, live, states
+from app.safety import alert_texts, clips, evidence, live, states
 from app.safety.models import (SEVERITY_ORDER, Camera, EventType, Incident, IncidentStatus as S,
                                OPEN_STATUSES, REVIEWED_STATUSES, Priority, Severity, SourceType,
                                VideoUpload, hazard_group)
@@ -113,6 +113,7 @@ def summary(incident: Incident) -> dict:
         "video_offset_seconds": incident.video_offset_seconds,
         "escalated_at": incident.escalated_at, "reviewed_at": incident.reviewed_at,
         "closed_at": incident.closed_at,
+        "clips": [clips.summary(c) for c in incident.clips if c.deleted_at is None],
     }
 
 
@@ -179,6 +180,8 @@ def _handle(db: Session, d: DetectionIn, location: str, image) -> dict:
     if open_incident is not None:
         result, event, extra = _update_open(db, open_incident, d, image, current)
         db.commit()
+        if result == "upgraded_to_fire":
+            _record(db, open_incident)
         if event:
             live.publish(live.to_security(event, {**summary(open_incident), **extra}))
         return {"result": result, "incident_id": str(open_incident.incident_id)}
@@ -216,9 +219,16 @@ def _handle(db: Session, d: DetectionIn, location: str, image) -> dict:
     states.move(db, incident, target, performed_by=None)
     db.commit()
     if target == S.PENDING_REVIEW:
+        _record(db, incident)
         live.publish(live.to_security("INCIDENT_NEW", summary(incident)))
         return {"result": "created", "incident_id": str(incident.incident_id)}
     return {"result": "logged", "incident_id": str(incident.incident_id)}
+
+
+def _record(db: Session, incident: Incident) -> None:
+    """Live cameras only. An uploaded video can be watched anyway."""
+    clips.start(incident.camera_id, incident.incident_id, incident.event_type)
+    db.refresh(incident, ["clips"])
 
 
 def _update_open(db: Session, incident: Incident, d: DetectionIn, image, current) -> tuple[str, str | None, dict]:

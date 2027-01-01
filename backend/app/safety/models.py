@@ -7,7 +7,7 @@ import uuid
 from datetime import datetime
 
 from sqlalchemy import (BigInteger, Boolean, CheckConstraint, Computed, DateTime, Float, ForeignKey, Index,
-                        Integer, String, Text, func, text)
+                        Integer, String, Text, UniqueConstraint, func, text)
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -190,6 +190,26 @@ class Incident(Base):
 
     medical_request: Mapped["MedicalRequest | None"] = relationship(back_populates="incident")
     alerts: Mapped[list["Alert"]] = relationship(back_populates="incident")
+    clips: Mapped[list["IncidentClip"]] = relationship(order_by="IncidentClip.recorded_at", lazy="selectin")
+
+
+class IncidentClip(Base):
+    """New table (not in the ERD): the recorded moment of a live danger. Smoke that became fire has two."""
+    __tablename__ = "incident_clip"
+    __table_args__ = (
+        CheckConstraint(f"event_type IN ({_values(EventType)})", name="ck_incident_clip_event_type"),
+        UniqueConstraint("incident_id", "event_type", name="uq_incident_clip"),
+        {"schema": SCHEMA},
+    )
+    clip_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    incident_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey(f"{SCHEMA}.incident.incident_id", ondelete="CASCADE"))
+    event_type: Mapped[str] = mapped_column(String(20))
+    seconds: Mapped[float] = mapped_column(Float)
+    moment_seconds: Mapped[float] = mapped_column(Float)  # when in the clip the danger was detected
+    complete: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
+    recorded_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
 
 class Alert(Base):

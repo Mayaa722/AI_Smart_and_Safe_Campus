@@ -3,6 +3,7 @@ import { ApiError, apiFetch } from '../api';
 import { ActionPanel } from '../components/ActionPanel';
 import { AlertDialog } from '../components/AlertDialog';
 import { LensPicture } from '../components/Brand';
+import { ClipPlayer } from '../components/ClipPlayer';
 import { Deliveries } from '../components/Deliveries';
 import { Evidence } from '../components/Evidence';
 import { Icon, LevelMark } from '../components/Icon';
@@ -36,7 +37,7 @@ export function IncidentPage({ id, start, version, uploads, cameras, live, start
   const [error, setError] = useState('');
   const [missing, setMissing] = useState(false);
   const [alertKind, setAlertKind] = useState<'confirm' | 'update' | null>(null);
-  const [saved, setSaved] = useState(false); // the saved picture is shown, not the live camera or the video
+  const [chosen, setChosen] = useState<string | null>(null); // what the person wants to see: 'moving', 'picture' or a recording
   const now = useNow();
   const writing = alertKind !== null;
 
@@ -103,6 +104,10 @@ export function IncidentPage({ id, start, version, uploads, cameras, live, start
   // An open incident of a camera shows that camera, never a picture instead of it without being asked.
   const cameraOff = Boolean(i.camera_id && !live && !isFinished(i));
   const moving = Boolean(live || hasVideo || cameraOff);
+  const clips = i.clips ?? [];
+  // Live first. With the camera off or the incident finished, the recording opens by itself.
+  const view = chosen ?? (live || hasVideo ? 'moving' : clips.length ? clips[clips.length - 1].clip_id : moving ? 'moving' : 'picture');
+  const clip = clips.find((c) => c.clip_id === view);
   const urgent = isUrgent(i);
   const finished = isFinished(i);
   const camera = cameras.find((c) => c.camera_id === i.camera_id);
@@ -144,23 +149,32 @@ export function IncidentPage({ id, start, version, uploads, cameras, live, start
       <StepBar incident={i} />
       <div className="incident-grid">
         <section className="evidence" aria-label="Evidence">
-          {moving && (
+          {(moving || clips.length > 0) && (
             <div className="filter picture-choice" role="group" aria-label="Picture">
               <div>
-                <button type="button" aria-pressed={!saved} onClick={() => setSaved(false)}>
-                  {live || cameraOff ? 'Live camera' : 'Video'}
-                </button>
-                <button type="button" aria-pressed={saved} onClick={() => setSaved(true)}>
+                {moving && (
+                  <button type="button" aria-pressed={view === 'moving'} onClick={() => setChosen('moving')}>
+                    {live || cameraOff ? 'Live camera' : 'Video'}
+                  </button>
+                )}
+                {clips.map((c) => (
+                  <button key={c.clip_id} type="button" aria-pressed={view === c.clip_id} onClick={() => setChosen(c.clip_id)}>
+                    {clips.length > 1 ? `Recorded ${NAME[c.event_type].toLowerCase()}` : 'Recorded moment'}
+                  </button>
+                ))}
+                <button type="button" aria-pressed={view === 'picture'} onClick={() => setChosen('picture')}>
                   Saved picture
                 </button>
               </div>
             </div>
           )}
-          {live && !saved ? (
+          {clip ? (
+            <ClipPlayer key={clip.clip_id} clip={clip} />
+          ) : live && view === 'moving' ? (
             <LiveMirror camera={live} />
-          ) : hasVideo && upload && !saved ? (
+          ) : hasVideo && upload && view === 'moving' ? (
             <VideoStage key={upload.upload_id} upload={upload} jump={jump} loop />
-          ) : cameraOff && !saved ? (
+          ) : cameraOff && view === 'moving' ? (
             <div className="screen">
               <div className="screen-message opaque">
                 <LensPicture size={90} />
@@ -169,7 +183,10 @@ export function IncidentPage({ id, start, version, uploads, cameras, live, start
                   type="button"
                   className="button on-dark big"
                   disabled={starting}
-                  onClick={() => i.camera_id && onStartCamera(i.camera_id)}
+                  onClick={() => {
+                    setChosen(null); // the live picture opens when the camera is ready
+                    if (i.camera_id) onStartCamera(i.camera_id);
+                  }}
                 >
                   <Icon name="camera" />
                   Start the live camera
@@ -180,7 +197,7 @@ export function IncidentPage({ id, start, version, uploads, cameras, live, start
             <div className="evidence-picture">
               <Evidence incident={i} />
               {hasVideo && (
-                <button type="button" className="button on-picture" onClick={() => setSaved(false)}>
+                <button type="button" className="button on-picture" onClick={() => setChosen('moving')}>
                   <Icon name="play" />
                   Watch in video{i.video_offset_seconds != null && ` at ${duration(i.video_offset_seconds * 1000)}`}
                 </button>

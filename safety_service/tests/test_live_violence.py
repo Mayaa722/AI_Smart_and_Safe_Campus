@@ -27,6 +27,9 @@ class FakeModel:
     def __init__(self, *scores, people=2, close=False):
         self.scores, self.people, self.close, self.windows = scores or (0.1,), people, close, []
 
+    def people_in(self, frame):
+        return [(5.4, 5, 20, 40, False)]
+
     def score_window(self, frames, full):
         self.windows.append((frames, full))
         score = self.scores[min(len(self.windows), len(self.scores)) - 1]
@@ -94,6 +97,22 @@ def test_a_very_high_score_is_violence_at_once_with_evidence():
     (0.79, 0, None), (0.80, 0, "VIOLENCE")])
 def test_the_people_rules_of_uploads(score, people, alarm):
     assert Scene(FakeModel(score, people=people)).film(2.125)["alarm"] == alarm
+
+
+def test_people_get_boxes_only_during_violence():
+    scene = Scene(FakeModel(0.9, 0.1))
+    frame = np.zeros((48, 64, 3), np.uint8)
+
+    def people():
+        scene.violence.people_on(frame)
+        if scene.violence.finding:
+            scene.violence.finding.result(5)
+        return scene.violence.people_on(frame)
+
+    assert people() == [] and scene.violence.finding is None  # nobody is searched without an alarm
+    scene.film(2.125)
+    assert people() == [{"x1": 5, "y1": 5, "x2": 20, "y2": 40, "group": False}]
+    assert scene.film(2)["alarm"] is None and people() == []
 
 
 def test_violence_during_a_fire_is_not_shown_as_an_alarm():
