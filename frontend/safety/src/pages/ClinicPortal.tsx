@@ -184,6 +184,8 @@ export function ClinicPortal({ user, onSignOut, onExpired }: Props) {
       )}
       {unseen && (
         <WarningWindow
+          alarm="clinic"
+          alarmId={unseen.request_id}
           key={unseen.request_id}
           tone="fire"
           title="New medical request"

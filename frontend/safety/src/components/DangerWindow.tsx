@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react';
+import { silence, useAlarm, useSoundState, type Alarm } from '../lib/alarm';
 import { becameFire, dangerName, isLate, NAME, REVIEW_SECONDS } from '../lib/rules';
 import { duration, since, useNow } from '../lib/time';
 import type { IncidentItem } from '../types';
@@ -15,16 +16,21 @@ interface WindowProps {
   children: ReactNode;
   button: string;
   onOpen: () => void;
+  alarm: Alarm;
+  /** What it rings for. The same in every tab. */
+  alarmId: string;
 }
 
-/** A window over the page that cannot be put away: the only way on is its button. */
-export function WarningWindow({ tone, title, clock, picture, place, children, button, onOpen }: WindowProps) {
+/** A window over the page that cannot be put away: the only way on is its button. It rings until then. */
+export function WarningWindow({ alarm, alarmId, tone, title, clock, picture, place, children, button, onOpen }: WindowProps) {
   const dialog = useRef<HTMLDialogElement | null>(null);
   const show = () => {
     const element = dialog.current;
     if (element?.isConnected && !element.open) element.showModal();
   };
   useEffect(show, []);
+  useAlarm(alarm, alarmId);
+  const sound = useSoundState();
 
   return (
     <dialog
@@ -55,7 +61,15 @@ export function WarningWindow({ tone, title, clock, picture, place, children, bu
         </div>
       </div>
       <footer>
-        <button type="button" onClick={onOpen} autoFocus>
+        {sound !== 'on' && <p>{sound === 'off' ? 'The sound is off' : 'Click anywhere to hear the alarm'}</p>}
+        <button
+          type="button"
+          onClick={() => {
+            silence(alarmId);
+            onOpen();
+          }}
+          autoFocus
+        >
           {button}
         </button>
       </footer>
@@ -94,6 +108,8 @@ export function DangerWindow({
 
   return (
     <WarningWindow
+      alarm="security"
+      alarmId={`${i.incident_id} ${i.priority} ${i.event_type}`}
       tone={fire || late ? 'fire' : i.event_type.toLowerCase()}
       title={fire ? 'Smoke became fire' : late ? `Urgent ${NAME[i.event_type].toLowerCase()}` : `${dangerName(i)} detected`}
       clock={fire ? undefined : duration(late ? passed : Math.max(0, REVIEW_SECONDS * 1000 - passed))}

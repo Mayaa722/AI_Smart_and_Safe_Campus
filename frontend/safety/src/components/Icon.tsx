@@ -36,6 +36,8 @@ const SHAPES = {
   ),
   horn: <path d="M4 10v4h3l8 5V5l-8 5zM19 9v6" />,
   hornOff: <path d="M4 10v4h3l8 5V5l-8 5zM19 10l3 4M22 10l-3 4" />,
+  sound: <path d="M4 10v4h3l5 4V6l-5 4zM15.5 9a4.5 4.5 0 0 1 0 6M18.3 6.5a8 8 0 0 1 0 11" />,
+  soundOff: <path d="M4 10v4h3l5 4V6l-5 4zM16 9.5l5 5M21 9.5l-5 5" />,
   medical: <path d="M9 4h6v5h5v6h-5v5H9v-5H4V9h5z" />,
   check: <path d="m5 12 5 5 9-10" />,
   next: <path d="m9 5 7 7-7 7" />,

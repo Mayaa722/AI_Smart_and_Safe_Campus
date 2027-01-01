@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
+import { setSoundOff, useSoundState, type SoundState } from '../lib/alarm';
 import { isUrgent, NAME, whyUrgent } from '../lib/rules';
 import { go, incidentPath } from '../lib/route';
 import { useTheme } from '../lib/theme';
@@ -11,6 +12,36 @@ export function ThemeButton() {
   return (
     <button type="button" className="icon-button" onClick={toggle} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}>
       <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={22} />
+    </button>
+  );
+}
+
+const SOUND: Record<SoundState, { text: string; label: string }> = {
+  on: { text: '', label: 'Turn the alarm sound off' },
+  off: { text: 'Sound off', label: 'Sound off. Turn the alarm sound on' },
+  blocked: { text: 'Click for sound', label: 'Click for sound. The browser needs one click first' },
+};
+
+function SoundButton() {
+  const state = useSoundState();
+  // The first click on the page already unblocks the sound, so the same click must not turn it off.
+  const before = useRef(state);
+  const remember = () => {
+    before.current = state;
+  };
+  const { text, label } = SOUND[state];
+  return (
+    <button
+      type="button"
+      className={`icon-button sound ${state}`}
+      onPointerDownCapture={remember}
+      onKeyDownCapture={remember}
+      onClick={() => before.current !== 'blocked' && setSoundOff(state !== 'off')}
+      aria-label={label}
+      title={label}
+    >
+      <Icon name={state === 'on' ? 'sound' : 'soundOff'} size={22} />
+      {text && <span>{text}</span>}
     </button>
   );
 }
@@ -45,6 +76,7 @@ export function Taskbar({ area, userName, connected, links, onRefresh, onSignOut
             <i />
             {connected ? 'Live' : connected === null ? 'Connecting' : 'Reconnecting'}
           </span>
+          <SoundButton />
           <ThemeButton />
           <button type="button" className="icon-button" onClick={onRefresh} aria-label="Refresh" title="Refresh">
             <Icon name="refresh" />

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ApiError, apiFetch, clearSession, getSavedUser, getToken, logoutSafety, onSessionEnded } from './api';
 import { forgetPictures } from './components/Evidence';
+import { setSoundOff } from './lib/alarm';
 import { forgetDrafts } from './lib/drafts';
 import { forgetMet } from './lib/met';
 import './lib/theme';
@@ -19,6 +20,7 @@ export function App() {
     forgetPictures();
     forgetMet();
     forgetDrafts();
+    setSoundOff(false); // the next person starts with the sound on
     setEnded(sessionEnded);
     setUser(null);
   }, []);
