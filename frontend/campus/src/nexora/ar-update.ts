@@ -126,8 +126,8 @@ export const AR_UPDATE: Record<string, string> = {
   'Soft lavender': 'لافندر',
   'Delete my data': 'مسح بياناتي',
   'Delete my data?': 'مسح بياناتي؟',
-  'This deletes your chats, check-ins and the colour of this space in Well-being. It can’t be undone. Your switches, courses and grades stay.':
-    'ده بيمسح محادثاتك وتسجيلاتك ولون المساحة دي في الرفاهية. ومينفعش يرجع. الاختيارات والمقررات والدرجات بتفضل زي ما هي.',
+  'This deletes your chats, check-ins and the colour of this space, and a schedule you added to a chat. It can’t be undone. Your switches stay as they are, and so do your courses and grades.':
+    'ده بيمسح محادثاتك وتسجيلاتك ولون المساحة دي، والجدول اللي اتضاف لمحادثة. ومينفعش يرجع. الاختيارات بتفضل زي ما هي، وكمان المقررات والدرجات.',
   'Deleting…': 'بنمسح…',
   'Not everything was deleted. Please try again.': 'مش كل حاجة اتمسحت. ممكن المحاولة تاني.',
   'Your Well-being data was deleted.': 'بيانات الرفاهية اتمسحت.',

@@ -11,6 +11,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, FastAPI, Path, Query, Request, status
 from fastapi.responses import JSONResponse
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StrictBool, StringConstraints
+from sqlalchemy import delete
 from sqlalchemy.orm import Session
 
 from app.core.dependencies import AuthContext, require
@@ -18,7 +19,7 @@ from app.core.models import Role, Website
 from app.database import get_db
 from app.wellbeing import alerts, chats, consent, crypto
 from app.wellbeing.bloom import fixed_texts, schedule_tools
-from app.wellbeing.models import AlertStatus, DecisionType
+from app.wellbeing.models import AlertStatus, DecisionType, StudySchedule
 
 student_only = require(Website.CAMPUS, Role.STUDENT)
 therapist_only = require(Website.CAMPUS, Role.THERAPIST)
@@ -134,6 +135,9 @@ def delete_my_data(who: Student, db: Db):
     check_ins = consent.delete_check_ins(db, who.student_id)
     chats_deleted = chats.delete_all(db, who)
     consent.delete_state(db, who.student_id)
+    # My schedule lives only in memory with its chat (cleared above); these tables are for GRAD II and stay empty,
+    # but nothing of this student may remain in them either.
+    db.execute(delete(StudySchedule).where(StudySchedule.student_id == who.student_id))
     db.commit()
     return {"check_ins": check_ins, "chats": chats_deleted}
 

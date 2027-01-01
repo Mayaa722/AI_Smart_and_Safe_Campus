@@ -13,7 +13,7 @@ from app.core.models import Role, User
 from app.core.seed import DEMO_SWITCHES, seed_demo_users, seed_demo_wellbeing
 from app.database import SessionLocal
 from app.wellbeing import consent
-from app.wellbeing.models import CheckIn, StudentState
+from app.wellbeing.models import CheckIn, StudentState, StudySchedule
 from tests.conftest import bearer
 from tests.test_education_models import TEST_PASSWORDS
 
@@ -143,6 +143,14 @@ def test_delete_my_data_deletes_every_row_and_what_joud_asked(student, db):
     assert db.get(StudentState, student.id) is None
     student("GET", f"/chats/{chat}", code=404)
     assert student("GET", "/consent")["chat"] is True  # the record of what was allowed stays
+
+
+def test_delete_my_data_deletes_a_saved_schedule_too(student, db):
+    db.add(StudySchedule(student_id=student.id))
+    db.commit()
+    student("DELETE", "/data")
+    db.rollback()
+    assert db.scalar(select(func.count()).select_from(StudySchedule).where(StudySchedule.student_id == student.id)) == 0
 
 
 # ---------- switches and what Joud asked ----------

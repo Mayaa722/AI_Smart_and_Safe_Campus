@@ -136,7 +136,7 @@ function DeleteData({ onClose, onDone }: { onClose: () => void; onDone: () => vo
   };
   return (
     <Dialog title={t('Delete my data?')} onClose={() => !busy && onClose()}>
-      <p>{t('This deletes your chats, check-ins and the colour of this space in Well-being. It can’t be undone. Your switches, courses and grades stay.')}</p>
+      <p>{t('This deletes your chats, check-ins and the colour of this space, and a schedule you added to a chat. It can’t be undone. Your switches stay as they are, and so do your courses and grades.')}</p>
       {error && <p className="err" role="alert" style={{ marginTop: 8 }}>{error}</p>}
       <div className="row">
         <button type="button" className="nx-btn red" disabled={busy} onClick={confirm}>{busy ? t('Deleting…') : t('Delete')}</button>
