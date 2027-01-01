@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { DangerWindow } from '../components/DangerWindow';
 import { ErrorNote, OfflineBar, Taskbar, UrgentBar } from '../components/Shell';
 import type { RunningCamera } from '../components/LiveMirror';
@@ -39,6 +39,17 @@ export function SecurityPortal({ user, onSignOut, onExpired }: Props) {
   const mirrored = Boolean(camera && opened && opened.camera_id === camera.cameraId && !isFinished(opened));
   const [writing, setWriting] = useState(false); // the alert window is open: nothing covers it
   const [danger, meet] = useDanger(incidents, page === 'incidents' ? id : undefined);
+  // Closing the alert window is an answer too, sent or not: the danger asks again a minute later, not at once.
+  const atHand = useRef({ opened, writing });
+  atHand.current = { opened, writing };
+  const onWriting = useCallback(
+    (open: boolean) => {
+      const before = atHand.current;
+      if (before.writing && !open && before.opened) meet([before.opened]);
+      setWriting(open);
+    },
+    [meet],
+  );
   const dangerVideo = uploads.find((u) => u.upload_id === danger?.upload_id);
   const others = danger ? incidents.filter((i) => inReview(i) && i !== danger) : [];
   const fromLog = Boolean(opened && isFinished(opened));
@@ -110,7 +121,7 @@ export function SecurityPortal({ user, onSignOut, onExpired }: Props) {
           onStartCamera={(cameraId) => setWanted({ cameraId })}
           reload={reload}
           toast={toast}
-          onWriting={setWriting}
+          onWriting={onWriting}
         />
       ) : (
         <AlertsPage incidents={incidents} ready={ready} />

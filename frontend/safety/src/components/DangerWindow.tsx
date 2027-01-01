@@ -77,7 +77,7 @@ export function WarningWindow({ alarm, alarmId, tone, title, clock, picture, pla
   );
 }
 
-/** Opens for every new danger, again when nobody reviewed it in time, and when smoke became fire. */
+/** Opens for every new danger, again every minute when nobody decides in time, and when smoke became fire. */
 export function DangerWindow({
   incident: i,
   live,
@@ -96,10 +96,11 @@ export function DangerWindow({
   const fire = becameFire(i);
   const late = isLate(i);
   const passed = since(i.detected_at, now);
+  const minutes = Math.floor(passed / 60_000);
   const text = fire
     ? 'The campus was told about smoke. Tell them it is a fire.'
     : late
-      ? 'Nobody has reviewed it for over a minute. The campus does not know yet.'
+      ? `Nobody has decided for over ${minutes > 1 ? `${minutes} minutes` : 'a minute'}. The campus does not know yet.`
       : {
           FIRE: 'Review it before the time runs out.',
           SMOKE: 'Smoke can become a fire. Review it before the time runs out.',
