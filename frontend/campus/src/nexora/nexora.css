@@ -13,6 +13,7 @@ html[data-nx-theme='dark'] { background: #0f172a; }
   --good: #06734f; --warn: #92400e; --warnbg: #fff7e6; --warnline: #d9a55b;
   --bad: #7f1d36; --badbg: #f7e3e5; --badline: #e3b4bc; --note: #5c440b; --notebg: #f7edd2; --noteline: #e0cc95;
   --petal: #7c3aed; --glass: #2563eb; --primary: #2563eb; --alarm: #b42318;
+  --vio: #f1ebfe; --violet: #6d28d9; /* Well-being: the tint and the text of the open page */
   color-scheme: light;
   min-height: 100vh;
   box-sizing: border-box;
@@ -33,6 +34,7 @@ html[data-nx-theme='dark'] { background: #0f172a; }
   --good: #7dddb0; --warn: #f6c177; --warnbg: #362a14; --warnline: #8a6a2f;
   --bad: #f9b4c0; --badbg: #3d1d29; --badline: #7a3a4c; --note: #f3d58a; --notebg: #362a14; --noteline: #8a6a2f;
   --petal: #c4b5fd; --glass: #93b4fd;
+  --vio: #2c2850; --violet: #c4b5fd;
   color-scheme: dark;
 }
 .nx *, .nx *::before, .nx *::after { box-sizing: border-box; }
@@ -100,7 +102,11 @@ html[data-nx-theme='dark'] { background: #0f172a; }
   color: var(--ink); overflow-wrap: anywhere; }
 .nx .nx-sub a { min-height: 44px; padding: 0 12px; border-radius: 8px; display: flex; align-items: center; font-size: 15px; color: var(--muted);
   text-decoration: none; white-space: nowrap; }
-.nx-well { border-top: 1px solid var(--hair); padding-top: 12px; }
+.nx-well { border-top: 1px solid var(--hair); padding-top: 12px; display: flex; flex-direction: column; }
+.nx[data-module='wellbeing'] .nx-well .nx-i.on { font-weight: 600; }
+.nx .nx-well .nx-i.on svg { color: var(--petal); }
+.nx[data-module='wellbeing'] .nx-sub [aria-current='page'] { background: var(--vio); color: var(--violet); }
+.nx-joud svg { height: 100%; width: auto; overflow: visible; }
 .nx-body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .nx-top { display: flex; justify-content: flex-end; align-items: center; gap: 4px; padding: 14px 40px 0; font-size: 15px; color: var(--muted);
   position: relative; z-index: 10; }
@@ -116,10 +122,12 @@ html[data-nx-theme='dark'] { background: #0f172a; }
   .nx-brand { padding: 0; min-height: 52px; }
   .nx-brand a { gap: 2px; font-size: 14px; line-height: 18px; }
   .nx-brand a svg.nx-lg { height: 38px; width: auto; margin-top: -1px; }
+  .nx-brand a svg.nx-logo-wellbeing { height: 30px; width: auto; }
   .nx-burger { display: flex; margin-inline-end: -10px; }
   .nx-top { position: absolute; top: 12px; inset-inline-end: 54px; padding: 0; gap: 0; }
-  .nx .nx-nav .nx-i, .nx .nx-well { display: none; }
-  .nx .nx-in.open .nx-nav .nx-i, .nx .nx-in.open .nx-well { display: flex; }
+  .nx .nx-nav .nx-i, .nx .nx-well .nx-i { display: none; }
+  .nx .nx-in.open .nx-nav .nx-i, .nx .nx-in.open .nx-well .nx-i { display: flex; }
+  .nx-in:not(.open) .nx-well { border: 0; padding: 0; }
   .nx-in:not(.open) .nx-sub { margin: 0 -16px; padding: 0 16px 4px; border: 0; flex-direction: row; overflow-x: auto; }
   .nx-in:not(.open) .nx-cn, .nx-in:not(.open) .nx-sub.menu-only { display: none; }
 }

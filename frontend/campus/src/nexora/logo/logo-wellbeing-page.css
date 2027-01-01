@@ -1,0 +1,6 @@
+/* The X opens once: on the first page of a session, on mouse-over and on keyboard focus. It never loops. */
+.nx-logo-wellbeing { --ink: #0F172A; --petal: #7C3AED; --surface: #FFFFFF; overflow: visible; }
+[data-theme="dark"] .nx-logo-wellbeing { --ink: #FFFFFF; --petal: #C4B5FD; --surface: #0F172A; }
+@keyframes fl{0%,100%{transform:scale(1)}30%{transform:scale(1.12)}65%{transform:scale(.82)}}
+.nx-logo-wellbeing.go .fl { animation: fl 4.4s ease-in-out 1; }
+@media (prefers-reduced-motion: reduce) { .nx-logo-wellbeing .fl { animation: none !important; } }

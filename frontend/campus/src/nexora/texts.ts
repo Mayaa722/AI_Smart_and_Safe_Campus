@@ -7,6 +7,15 @@ export const STEP_NAMES: Record<string, string> = {
   'Checking it against the slides': 'Checking every sentence',
 };
 
+/** The characters' names, in one place for each language (update spec A1, D4). The AI prompts hold the same names:
+ * backend/app/wellbeing/bloom/prompt_files/agent_shared.txt (Joud). */
+export const NAMES = {
+  joud: { en: 'Joud', ar: 'جود' },
+  dalil: { en: 'Dalil', ar: 'دليل' },
+} as const;
+export const joudName = (lang: 'en' | 'ar') => NAMES.joud[lang];
+export const dalilName = (lang: 'en' | 'ar') => NAMES.dalil[lang];
+
 export const TEMPLATES = {
   reviewedBy: { en: 'Reviewed and approved by {name}', ar: 'راجعه واعتمده {name}' },
   slidesFrom: { en: 'The slides from {name}', ar: 'شرائح {name}' },
@@ -57,6 +66,11 @@ export const TEMPLATES = {
 
 /** Arabic for interface texts that the design file does not have. */
 export const AR_EXTRA: Record<string, string> = {
+  'Talk to': 'اتكلم مع',
+  'My mood': 'مزاجي',
+  'Privacy and settings': 'الخصوصية والإعدادات',
+  '{name} is AI support, not a therapist.': '{name} دعم بالذكاء الاصطناعي، مش معالج نفسي.',
+  'In danger? Call': 'في خطر؟ اتصل على',
   'All topics': 'كل المواضيع',
   'Write the drafts': 'اكتب المسودات',
   'Check these points against the slides:': 'راجع هذه النقاط على الشرائح:',

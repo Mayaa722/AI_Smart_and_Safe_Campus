@@ -75,6 +75,9 @@ export function Shell({ user, onSignedOut, nav, active, module = 'education', li
 
   useEffect(() => {
     document.title = module === 'wellbeing' ? 'Nexora Well-being' : 'Nexora Education';
+    // the tab icon: the violet flower on Well-being pages, the pencil again back in Education (update spec A0)
+    const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"][type="image/svg+xml"]');
+    if (icon) icon.href = module === 'wellbeing' ? '/favicon-wellbeing.svg' : '/favicon-education.svg';
   }, [module]);
 
   const loadAlerts = useCallback(async () => {
@@ -160,12 +163,23 @@ function SideMenu({ nav, active, module, bottom }: { nav: NavItem[]; active: str
       {!!n.count && <b>{n.count}</b>}
     </a>
   );
+  const sub = (n: NavItem) =>
+    n.sub && n.sub.items.length > 0 ? (
+      <div className={`nx-sub${n.sub.menuOnly ? ' menu-only' : ''}`}>
+        {n.sub.title && <div className="nx-cn" dir="auto">{n.sub.title}</div>}
+        {n.sub.items.map((s) => (
+          <a key={s.id} href={s.to} aria-current={n.sub!.active === s.id ? 'page' : undefined}>
+            {s.label}
+          </a>
+        ))}
+      </div>
+    ) : null;
   return (
     <aside className="nx-side">
       <div className={`nx-in${open ? ' open' : ''}`}>
         <div className="nx-brand">
           <a ref={brand} href={href('home')} aria-label={t('Nexora home')}>
-            {module === 'education' ? <MovingLogo height={45} /> : null}
+            {module === 'wellbeing' ? <MovingLogo height={36} kind="wellbeing" /> : <MovingLogo height={45} />}
             <span>{t(module === 'wellbeing' ? 'Well-being' : 'Education')}</span>
           </a>
           <button type="button" className="nx-burger" aria-expanded={open} aria-label={t('Menu')} onClick={() => setOpen(!open)}>
@@ -176,20 +190,16 @@ function SideMenu({ nav, active, module, bottom }: { nav: NavItem[]; active: str
           {nav.map((n) => (
             <div key={n.id} style={{ display: 'contents' }}>
               {item(n)}
-              {n.sub && n.sub.items.length > 0 && (
-                <div className={`nx-sub${n.sub.menuOnly ? ' menu-only' : ''}`}>
-                  {n.sub.title && <div className="nx-cn" dir="auto">{n.sub.title}</div>}
-                  {n.sub.items.map((s) => (
-                    <a key={s.id} href={s.to} aria-current={n.sub!.active === s.id ? 'page' : undefined}>
-                      {s.label}
-                    </a>
-                  ))}
-                </div>
-              )}
+              {sub(n)}
             </div>
           ))}
         </nav>
-        {bottom && <div className="nx-well">{item(bottom)}</div>}
+        {bottom && (
+          <div className="nx-well">
+            {item(bottom)}
+            {sub(bottom)}
+          </div>
+        )}
       </div>
     </aside>
   );

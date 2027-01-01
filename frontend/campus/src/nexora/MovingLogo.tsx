@@ -5,6 +5,8 @@ import { useEffect, useRef } from 'react';
 import './logo/logo-moving.css';
 import pages from './logo/logo-education-moving.svg?raw';
 import signIn from './logo/logo-sign-in-moving.svg?raw';
+import './logo/logo-wellbeing-page.css';
+import wellbeing from './logo/logo-wellbeing-page.svg?raw';
 
 const LENGTH = 4450;
 const SESSION_KEY = 'nexora-logo';
@@ -20,7 +22,7 @@ export function useMovingLogo(box: React.RefObject<HTMLElement | null>) {
   useEffect(() => {
     const el = box.current;
     if (!el) return;
-    const svg = () => el.querySelector<SVGElement>('.nx-lg');
+    const svg = () => el.querySelector<SVGElement>('.nx-lg, .nx-logo-wellbeing');
     const onEnter = (e: PointerEvent) => e.pointerType === 'mouse' && play(svg());
     const onFocus = () => el.matches(':focus-visible') && play(svg());
     el.addEventListener('pointerenter', onEnter);
@@ -43,8 +45,9 @@ export function useMovingLogo(box: React.RefObject<HTMLElement | null>) {
   }, [box]);
 }
 
-/** The SVG itself, inline so it takes the page's colours. `kind`: pages (side menu) or signIn (full colour). */
-export function MovingLogo({ height, kind = 'pages' }: { height: number; kind?: 'pages' | 'signIn' }) {
+/** The SVG itself, inline so it takes the page's colours. `kind`: pages (Education side menu), wellbeing (the X as
+ * four violet petals; its flower opens and closes once, update spec A0) or signIn (full colour). */
+export function MovingLogo({ height, kind = 'pages' }: { height: number; kind?: 'pages' | 'signIn' | 'wellbeing' }) {
   const box = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const svg = box.current?.querySelector('svg');
@@ -55,6 +58,6 @@ export function MovingLogo({ height, kind = 'pages' }: { height: number; kind?: 
   }, [height, kind]);
   return (
     <span ref={box} className="nx-lg-box" style={{ display: 'inline-flex', flex: 'none' }}
-      dangerouslySetInnerHTML={{ __html: kind === 'signIn' ? signIn : pages }} />
+      dangerouslySetInnerHTML={{ __html: kind === 'signIn' ? signIn : kind === 'wellbeing' ? wellbeing : pages }} />
   );
 }

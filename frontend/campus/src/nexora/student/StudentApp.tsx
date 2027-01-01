@@ -5,7 +5,9 @@ import type { User } from '../../types';
 import { usePrefs } from '../prefs';
 import { href, useRoute } from '../router';
 import { type InCourse, InCourseContext, type NavItem, type Notice, Shell } from '../Shell';
-import { SideIcon } from '../ui';
+import { Icon, SideIcon } from '../ui';
+import { WB_PAGES, type WbPage, WellbeingPage } from '../wellbeing/WellbeingPages';
+import { joudName } from '../texts';
 import { StudentAssignment, StudentCourse, StudentCourses, StudentLecture } from './Courses';
 import { StudentHome } from './Home';
 import { MyMaterial, MyProgress, StudentCalendar } from './Mine';
@@ -33,7 +35,7 @@ export function StudentApp({ user, onSignedOut }: { user: User; onSignedOut: () 
 }
 
 function Pages({ user, onSignedOut }: { user: User; onSignedOut: () => void }) {
-  const { t } = usePrefs();
+  const { t, lang } = usePrefs();
   const { courses } = useStudent();
   const { parts, query } = useRoute();
   const [page = 'home', id = '', section = ''] = parts;
@@ -69,8 +71,20 @@ function Pages({ user, onSignedOut }: { user: User; onSignedOut: () => void }) {
     },
     { id: 'progress', label: t('My progress'), to: href('progress'), icon: SideIcon.progress },
   ];
+  // Well-being, below the thin line: one item in Education, its three pages open under it on Well-being pages
+  const wbPage: WbPage | null = page === 'wellbeing' ? ((WB_PAGES as readonly string[]).includes(id) ? (id as WbPage) : 'talk') : null;
+  const wbNames: Record<WbPage, string> = { talk: `${t('Talk to')} ${joudName(lang)}`, mood: t('My mood'), privacy: t('Privacy and settings') };
+  const bottom: NavItem = {
+    id: 'wellbeing',
+    label: t('Well-being'),
+    to: href('wellbeing', 'talk'),
+    icon: Icon.petals,
+    sub: wbPage ? { active: wbPage, items: WB_PAGES.map((p) => ({ id: p, label: wbNames[p], to: href('wellbeing', p) })) } : undefined,
+  };
   const active =
-    page === 'courses' || IN_COURSE.includes(page)
+    wbPage
+      ? 'wellbeing'
+      : page === 'courses' || IN_COURSE.includes(page)
       ? 'courses'
       : page === 'tutor' || page === 'material'
         ? 'tutor'
@@ -120,13 +134,17 @@ function Pages({ user, onSignedOut }: { user: User; onSignedOut: () => void }) {
     case 'material':
       body = <MyMaterial />;
       break;
+    case 'wellbeing':
+      body = <WellbeingPage key={wbPage!} page={wbPage!} />;
+      break;
     default:
       body = <StudentHome />;
   }
 
   return (
     <InCourseContext.Provider value={setInCourse}>
-      <Shell user={user} onSignedOut={onSignedOut} nav={nav} active={active} linkOf={linkOf} phoneMenu={page === 'home' || page === ''}>
+      <Shell user={user} onSignedOut={onSignedOut} nav={nav} active={active} linkOf={linkOf} phoneMenu={page === 'home' || page === ''}
+        module={wbPage ? 'wellbeing' : 'education'} bottom={bottom}>
         {body}
       </Shell>
     </InCourseContext.Provider>
