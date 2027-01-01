@@ -62,6 +62,8 @@ interface Props {
   phoneMenu?: boolean;
   /** A message from Joud at the top of the bell (students only). */
   bellTop?: ReactNode;
+  /** At the start of the top bar: the small study timer. */
+  topStart?: ReactNode;
   children: ReactNode;
 }
 
@@ -74,7 +76,7 @@ export interface Notice {
   read: boolean;
 }
 
-export function Shell({ user, onSignedOut, nav, active, module = 'education', linkOf, menuExtra, bottom, phoneMenu, bellTop, children }: Props) {
+export function Shell({ user, onSignedOut, nav, active, module = 'education', linkOf, menuExtra, bottom, phoneMenu, bellTop, topStart, children }: Props) {
   const { theme, t } = usePrefs();
   const [alerts, setAlerts] = useState<CampusAlert[] | null>(null);
   const [, setConnected] = useState(false);
@@ -126,6 +128,7 @@ export function Shell({ user, onSignedOut, nav, active, module = 'education', li
           <SideMenu nav={nav} active={active} module={module} bottom={bottom} />
           <div className="nx-body">
             <div className="nx-top">
+              {topStart}
               <ModeSwitch />
               <Bell linkOf={linkOf} top={bellTop} />
               <Account user={user} onSignOut={signOut} extra={menuExtra} />

@@ -22,11 +22,13 @@ APPROVED = {"course", "course_assignment", "enrollment", "lecture", "lecture_mat
             # Nexora, branch Nexora_EDU_branch
             "submission_file", "item_question", "item_answer", "item_comment", "notification",
             # Nexora update, branch NEXORA_EDU_WELLBEING_FINAL: Dalil's first visit (part 5)
-            "dalil_seen"}
+            "dalil_seen",
+            # the study timer's finished rounds (part 6)
+            "study_round"}
 
 
 def test_exactly_the_approved_tables_exist(migrated):
-    assert set(inspect(engine).get_table_names(schema="education")) == APPROVED and len(APPROVED) == 28
+    assert set(inspect(engine).get_table_names(schema="education")) == APPROVED and len(APPROVED) == 29
 
 
 def test_only_the_answer_key_table_holds_the_correct_option(migrated):

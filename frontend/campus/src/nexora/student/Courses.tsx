@@ -151,6 +151,10 @@ export function StudentLecture({ lectureId }: { lectureId: string }) {
           <b>{t('Practice quiz')}</b>
           <span>{t('3 to 15 questions')}</span>
         </a>
+        <a className="nx-tile" href={href('timer', lectureId)}>
+          <b>{t('Study timer')}</b>
+          <span>{t('Rounds of study and rest')}</span>
+        </a>
       </div>
       <section className="nx-stack" style={{ gap: 14 }}>
         <h2>{t('Also in this lecture')}</h2>

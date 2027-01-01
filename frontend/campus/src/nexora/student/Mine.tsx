@@ -7,6 +7,7 @@ import { usePrefs } from '../prefs';
 import { href, withQuery } from '../router';
 import { Empty, ErrorLine, Icon, Loading } from '../ui';
 import { useStudent } from './shared';
+import { StudyStrokes } from './Timer';
 
 export function MyProgress() {
   const { t, tf, date } = usePrefs();
@@ -89,6 +90,8 @@ export function MyProgress() {
           </div>
         )}
       </section>
+
+      <StudyStrokes />
     </div>
   );
 }

@@ -5,10 +5,10 @@ they live in the search service (ChromaDB).
 """
 import enum
 import uuid
-from datetime import datetime
+from datetime import date, datetime
 from decimal import Decimal
 
-from sqlalchemy import (BigInteger, Boolean, CheckConstraint, DateTime, ForeignKey, Index, Integer, Numeric,
+from sqlalchemy import (BigInteger, Boolean, CheckConstraint, Date, DateTime, ForeignKey, Index, Integer, Numeric,
                         SmallInteger, String, Text, UniqueConstraint, func, text)
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -558,3 +558,23 @@ class DalilSeen(Base):
     __table_args__ = {"schema": SCHEMA}
     student_id: Mapped[uuid.UUID] = _fk("core.student.user_id", "CASCADE", primary_key=True)
     seen_at: Mapped[datetime] = _now()
+
+
+class StudyRound(Base):
+    """A finished round of the study timer (update spec D3): course, Cairo day and length. Only the student sees it;
+    it is not a grade. The browser makes round_id, so a round sent twice is saved once. A round stopped early is not
+    saved."""
+    __tablename__ = "study_round"
+    __table_args__ = (
+        CheckConstraint("minutes BETWEEN 1 AND 120", name="ck_study_round_minutes"),
+        Index("ix_study_round_student_day", "student_id", "day"),
+        {"schema": SCHEMA},
+    )
+    round_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True)
+    student_id: Mapped[uuid.UUID] = _fk("core.student.user_id", "CASCADE", nullable=False)
+    lecture_id: Mapped[uuid.UUID | None] = _fk("education.lecture.lecture_id", "SET NULL", nullable=True)
+    course_id: Mapped[uuid.UUID | None] = _fk("education.course.course_id", "SET NULL", nullable=True)
+    minutes: Mapped[int] = mapped_column(SmallInteger, nullable=False)
+    ended_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    day: Mapped[date] = mapped_column(Date, nullable=False)
+    created_at: Mapped[datetime] = _now()

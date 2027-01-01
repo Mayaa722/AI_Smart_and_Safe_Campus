@@ -15,6 +15,8 @@ import { StudentHome } from './Home';
 import { MyMaterial, MyProgress, StudentCalendar } from './Mine';
 import { StudentDataProvider, useStudent } from './shared';
 import { PracticeSetup, QuizResult, QuizTake, Reading, Tutor } from './Study';
+import { MiniTimer, StudyTimer } from './Timer';
+import { startTimer, useTimer } from './timerStore';
 
 const linkOf = (n: Notice) => {
   const l = n.link ?? {};
@@ -26,7 +28,7 @@ const linkOf = (n: Notice) => {
 };
 
 /** The pages that belong to one course: they show its sections in the menu. */
-const IN_COURSE = ['course', 'lecture', 'assignment', 'reading'];
+const IN_COURSE = ['course', 'lecture', 'assignment', 'reading', 'timer'];
 
 export function StudentApp({ user, onSignedOut }: { user: User; onSignedOut: () => void }) {
   return (
@@ -43,6 +45,8 @@ function Pages({ user, onSignedOut }: { user: User; onSignedOut: () => void }) {
   const [page = 'home', id = '', section = ''] = parts;
   const [inCourse, setInCourse] = useState<InCourse | null>(null);
   const reminder = useJoudReminder(true);
+  const timer = useTimer();
+  useEffect(() => startTimer(user.user_id), [user.user_id]);
 
   useEffect(() => {
     if (page === 'course') setInCourse({ courseId: id, section: section || 'lectures' });
@@ -116,6 +120,9 @@ function Pages({ user, onSignedOut }: { user: User; onSignedOut: () => void }) {
     case 'reading':
       body = <Reading key={id} lectureId={id} contentId={query.get('content')} />;
       break;
+    case 'timer':
+      body = <StudyTimer key={id} lectureId={id} />;
+      break;
     case 'tutor':
       body = <Tutor lectureId={id} />;
       break;
@@ -146,7 +153,8 @@ function Pages({ user, onSignedOut }: { user: User; onSignedOut: () => void }) {
 
   // Joud in the corner (update spec part B): where the student is, so the server can keep quiet where it must
   const place: Place = page === 'course' ? (section === 'grades' ? 'grades' : 'course')
-    : page === 'lecture' || page === 'assignment' || page === 'calendar' || page === 'progress' || page === 'home' ? page
+    : page === 'lecture' || page === 'timer' ? 'lecture'
+    : page === 'assignment' || page === 'calendar' || page === 'progress' || page === 'home' ? page
     : page === 'reading' ? 'read'
     : page === 'tutor' || page === 'material' ? 'tutor'
     : page === 'practice' || page === 'quiz' ? 'quiz'
@@ -159,9 +167,10 @@ function Pages({ user, onSignedOut }: { user: User; onSignedOut: () => void }) {
   return (
     <InCourseContext.Provider value={setInCourse}>
       <Shell user={user} onSignedOut={onSignedOut} nav={nav} active={active} linkOf={linkOf} phoneMenu={page === 'home' || page === ''}
-        module={wbPage ? 'wellbeing' : 'education'} bottom={bottom} bellTop={reminder}>
+        module={wbPage ? 'wellbeing' : 'education'} bottom={bottom} bellTop={reminder}
+        topStart={page !== 'timer' && !wbPage ? <MiniTimer /> : undefined}>
         {body}
-        {!wbPage && <JoudCorner key={`${page}/${id}/${section}`} place={place} courseId={page === 'course' ? id : undefined} itemId={page === 'assignment' ? id : undefined} />}
+        {!wbPage && <JoudCorner key={`${page}/${id}/${section}`} place={place} courseId={page === 'course' ? id : undefined} itemId={page === 'assignment' ? id : undefined} timer={timer.roundActive || page === 'timer'} />}
       </Shell>
     </InCourseContext.Provider>
   );

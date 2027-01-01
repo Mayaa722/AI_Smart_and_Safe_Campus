@@ -8,6 +8,7 @@ Routes that use AI answer 202 with a job; ask the job route until its state is D
 """
 import logging
 import uuid
+from datetime import datetime
 from typing import Annotated, Literal
 from urllib.parse import quote
 
@@ -17,10 +18,12 @@ from pydantic import BaseModel, Field, StringConstraints, model_validator
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.core import limits
 from app.core.dependencies import AuthContext, require
 from app.core.models import Role, Student, Website
 from app.database import get_db
-from app.education import ai, dalil, gradebook, jobs, lectures, own_files, participants, sharing, student
+from app.education import (ai, dalil, gradebook, jobs, lectures, own_files, participants, sharing, student,
+                           study_timer)
 from app.education.models import (ContentType, GeneratedEducationalContent, Lecture, LectureConcept, LectureMaterial,
                                   TutorMode)
 
@@ -481,3 +484,28 @@ def professor_delete_tutor_chat(session_id: uuid.UUID, auth: AuthContext = Depen
                                 db: Session = Depends(get_db)):
     db.delete(student.professor_session(db, auth.user.user_id, session_id))
     db.commit()
+
+
+class RoundIn(BaseModel):
+    round_id: uuid.UUID
+    lecture_id: uuid.UUID
+    minutes: int = Field(ge=limits.TIMER_STUDY_MIN, le=limits.TIMER_STUDY_MAX)
+    ended_at: datetime
+
+
+@student_router.get("/timer")
+def timer_limits(auth: AuthContext = Depends(student_only)):
+    """The study timer's limits, from the one settings file."""
+    return study_timer.timer_limits()
+
+
+@student_router.post("/study-rounds", status_code=status.HTTP_201_CREATED)
+def save_study_round(body: RoundIn, auth: AuthContext = Depends(student_only), db: Session = Depends(get_db)):
+    """One finished round of the study timer. Sent twice, saved once."""
+    return study_timer.save_round(db, auth.user.user_id, body.round_id, body.lecture_id, body.minutes, body.ended_at)
+
+
+@student_router.get("/study-time")
+def my_study_time(auth: AuthContext = Depends(student_only), db: Session = Depends(get_db)):
+    """This week's finished rounds by day and by course. Only the student's own."""
+    return study_timer.study_time(db, auth.user.user_id)
