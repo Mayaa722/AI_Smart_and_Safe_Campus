@@ -24,7 +24,14 @@ export interface Boxes {
   crowd_threshold: number;
   /** The scores from which each model reports something. Missing for videos checked before they were kept. */
   limits?: Partial<Record<'fire' | 'smoke' | 'violence' | 'possible_violence', number>> | null;
+  /** There is a copy of this video that every browser can play */
+  copy_ready?: boolean;
+  /** The models are still working on it, so a copy can still come */
+  checking?: boolean;
 }
+
+/** Shown when the browser cannot play a video, for example AVI, until its copy is there. */
+export const PREPARING = 'Preparing the video. It starts by itself when it is ready.';
 
 /** How many people, for the top of the picture. */
 export const peopleText = (count: number) => `${count} ${count === 1 ? 'person' : 'people'}`;

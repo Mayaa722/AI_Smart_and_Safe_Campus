@@ -1,5 +1,7 @@
 """Safety AI service with a fake model and a fake backend: frame sampling, one detection per
 class per second, thresholds per class, progress, too long or broken videos, and the /jobs route."""
+import threading
+import time
 import uuid
 from types import SimpleNamespace
 
@@ -271,14 +273,60 @@ def test_boxes_of_every_checked_frame_are_sent_in_parts(tmp_path):
 
 
 def test_a_video_browsers_cannot_play_is_copied(tmp_path):
-    backend = FakeBackend(make_video(tmp_path / "a.avi", seconds=2, fps=25))
+    backend = FakeBackend(make_video(tmp_path / "a.avi", seconds=2, fps=30, size=(1280, 720)))
     jobs.run_job(str(uuid.uuid4()), 600, FakeModel().find, backend)
     (tmp_path / "copy.webm").write_bytes(backend.copies[0])
     copy = cv2.VideoCapture(str(tmp_path / "copy.webm"))
     count = 0
     while copy.read()[0]:
         count += 1
-    assert count == 50 and (copy.get(cv2.CAP_PROP_FRAME_WIDTH), copy.get(cv2.CAP_PROP_FPS)) == (320, 25)
+    # Smaller and with half of the frames, but just as long, so the boxes stay in time.
+    assert count == 30 and (copy.get(cv2.CAP_PROP_FRAME_WIDTH), copy.get(cv2.CAP_PROP_FPS)) == (640, 15)
+
+
+def test_the_copy_is_there_while_the_models_still_work(tmp_path):
+    """Security watches the video after a few seconds, not only when the check ends."""
+    backend, arrived = FakeBackend(make_video(tmp_path / "a.avi", seconds=2, fps=25)), threading.Event()
+    save = backend.playable_copy
+    backend.playable_copy = lambda *args: (save(*args), arrived.set())
+    in_time = []
+
+    def find(frame):
+        in_time.append(arrived.wait(20))  # the check waits here, so the copy has to come by itself
+        return []
+
+    assert jobs.run_job(str(uuid.uuid4()), 600, find, backend)["status"] == "DONE"
+    assert in_time and all(in_time) and len(backend.copies) == 1
+
+
+def test_no_copy_is_sent_for_a_video_that_was_refused(tmp_path, monkeypatch):
+    started = threading.Event()
+
+    def slow_copy(path, target, stop):
+        started.set()
+        while not stop():
+            time.sleep(0.01)
+        return False
+
+    monkeypatch.setattr(jobs, "write_copy", slow_copy)
+    backend = FakeBackend(make_video(tmp_path / "a.avi", seconds=3, fps=25))
+    assert jobs.run_job(str(uuid.uuid4()), 2, FakeModel().find, backend)["status"] == "FAILED"
+    assert started.is_set() and backend.copies == []
+
+
+def test_a_copy_stops_when_it_is_told_to(tmp_path):
+    clip, asked = make_video(tmp_path / "a.avi", seconds=2, fps=25), []
+    assert video.write_copy(clip, tmp_path / "c.webm", lambda: asked.append(1) or len(asked) > 5) is False
+    assert len(asked) == 6
+
+
+def test_a_problem_with_the_copy_does_not_stop_the_check(tmp_path, monkeypatch):
+    def broken(*_):
+        raise RuntimeError("no encoder")
+
+    monkeypatch.setattr(jobs, "write_copy", broken)
+    backend = FakeBackend(make_video(tmp_path / "a.avi", seconds=1, fps=25))
+    assert jobs.run_job(str(uuid.uuid4()), 600, FakeModel().find, backend)["status"] == "DONE"
 
 
 @pytest.mark.parametrize("start, codec, expected", [

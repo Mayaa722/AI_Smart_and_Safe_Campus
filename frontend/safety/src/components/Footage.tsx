@@ -1,18 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
 import { apiFetch } from '../api';
 import type { IncidentItem } from '../types';
-import { alarmsIn, drawBoxes, frameAt, type Boxes } from '../lib/boxes';
+import { alarmsIn, drawBoxes, frameAt, PREPARING, type Boxes } from '../lib/boxes';
 import { ClipPlayer } from './ClipPlayer';
 import { Evidence } from './Evidence';
+import { Icon } from './Icon';
 import { LiveMirror, type RunningCamera } from './LiveMirror';
 
 const BEFORE = 1; // seconds shown before the detection
 const AFTER = 5; // seconds shown after it, then again from the start
 
-/** The video around the moment of the detection, again and again. When it cannot play, the saved picture is shown. */
+/** The video around the moment of the detection, again and again. When this browser cannot play it, it waits for the
+ *  playable copy. The saved picture is shown only when there is no copy either. */
 function VideoMoment({ incident, uploadId }: { incident: IncidentItem; uploadId: string }) {
   const [url, setUrl] = useState('');
   const [failed, setFailed] = useState(false);
+  const [copy, setCopy] = useState<'no need' | 'waiting' | 'loaded'>('no need');
+  const waiting = copy === 'waiting';
   const video = useRef<HTMLVideoElement | null>(null);
   const [from] = useState(Math.max(0, (incident.video_offset_seconds ?? 0) - BEFORE));
 
@@ -23,8 +27,9 @@ function VideoMoment({ incident, uploadId }: { incident: IncidentItem; uploadId:
       .catch(() => !cancelled && setFailed(true));
     return () => {
       cancelled = true;
+      setUrl('');
     };
-  }, [uploadId]);
+  }, [uploadId, waiting]);
 
   // The boxes of this moment. The danger can arrive a little before them, so they are asked for until they are there.
   const boxes = useRef<Boxes | null>(null);
@@ -35,19 +40,21 @@ function VideoMoment({ incident, uploadId }: { incident: IncidentItem; uploadId:
     const load = () =>
       apiFetch<Boxes>(`/safety/uploads/${uploadId}/boxes`)
         .then((next) => {
-          if (!cancelled) boxes.current = next;
+          if (cancelled) return;
+          boxes.current = next;
+          if (waiting && (next.copy_ready || !next.checking)) setCopy('loaded');
         })
         .catch(() => {})
         .finally(() => {
           const last = boxes.current?.frames[boxes.current.frames.length - 1]?.t ?? 0;
-          if (!cancelled && last < from + BEFORE + AFTER && ++tries < 60) timer = window.setTimeout(load, 1000);
+          if (!cancelled && (waiting || (last < from + BEFORE + AFTER && ++tries < 60))) timer = window.setTimeout(load, 1000);
         });
     load();
     return () => {
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [uploadId, from]);
+  }, [uploadId, from, waiting]);
 
   const canvas = useRef<HTMLCanvasElement | null>(null);
   useEffect(() => {
@@ -74,7 +81,13 @@ function VideoMoment({ incident, uploadId }: { incident: IncidentItem; uploadId:
   if (failed) return <Evidence incident={incident} />;
   return (
     <div className="screen">
-      {url && (
+      {waiting && (
+        <div className="screen-message">
+          <Icon name="video" size={34} />
+          <p>{PREPARING}</p>
+        </div>
+      )}
+      {url && !waiting && (
         <video
           ref={video}
           src={url}
@@ -86,7 +99,7 @@ function VideoMoment({ incident, uploadId }: { incident: IncidentItem; uploadId:
           onLoadedMetadata={again}
           onTimeUpdate={(e) => e.currentTarget.currentTime > from + BEFORE + AFTER && again()}
           onEnded={again}
-          onError={() => setFailed(true)}
+          onError={() => (copy === 'no need' ? setCopy('waiting') : setFailed(true))}
         />
       )}
       <canvas ref={canvas} />

@@ -7,8 +7,8 @@
 - Violence is checked in the same pass, one 2-second window at a time (violence.py), in its own thread, so
   fire and smoke do not wait for it.
 - Every checked frame also goes to on_frame, for the boxes Security sees on the playing video (track.py).
-- A video that browsers cannot play (AVI, MKV, unusual codecs) is copied to WebM after the check, because
-  writing the copy is slower than the models and would delay the alerts.
+- A video that browsers cannot play (AVI, MKV, unusual codecs) is copied to WebM next to the check, in its own
+  thread (jobs.py), so Security can watch it after a few seconds and the alerts do not wait for the copy.
 """
 import time
 from dataclasses import dataclass, field
@@ -18,6 +18,7 @@ import cv2
 from fire_smoke import NAMES
 
 MAX_SIDE = 1280  # same as the Flask demo
+COPY_MAX_SIDE, COPY_FPS = 640, 15  # a light copy is ready in seconds and does not slow the models down
 EVENT_TYPES = {0: "SMOKE", 1: "FIRE"}
 COLORS = {0: (255, 170, 40), 1: (0, 0, 255)}  # same as the demo
 EVIDENCE_MAX_BYTES = 2_000_000  # the backend refuses bigger images
@@ -42,9 +43,9 @@ class Result:
     max_people: int | None = None             # None when people were not counted
 
 
-def shrink(frame):
+def shrink(frame, side=MAX_SIDE):
     """Copied from the Flask demo (app.py)."""
-    s = MAX_SIDE / max(frame.shape[:2])
+    s = side / max(frame.shape[:2])
     return cv2.resize(frame, None, fx=s, fy=s, interpolation=cv2.INTER_AREA) if s < 1 else frame
 
 
@@ -79,19 +80,35 @@ def browser_can_play(path, cap) -> bool:
     return mp4 and codec in (b"avc1", b"h264", b"avc3", b"x264", b"av01", b"vp09", b"vp90")
 
 
-def write_copy(path, target, fps: float) -> None:
-    """A WebM copy with a fixed number of frames per second."""
+def frames_per_second(cap) -> float:
+    fps = cap.get(cv2.CAP_PROP_FPS)
+    return fps if fps and 0 < fps <= 1000 else 25  # same fallback as the demo
+
+
+def write_copy(path, target, stop=lambda: False) -> bool:
+    """A light WebM copy with a fixed number of frames per second, only when browsers cannot play the video.
+    It is only for watching: the models always check the original. Returns True when there is a complete copy. stop() is asked before every frame."""
     cap, copy = cv2.VideoCapture(str(path)), None
     try:
-        while True:
-            ok, frame = cap.read()
+        if not cap.isOpened() or browser_can_play(path, cap):
+            return False
+        fps, n = frames_per_second(cap), 0
+        every = max(1, round(fps / COPY_FPS))  # 30 frames per second become 15
+        while cap.grab():
+            if stop():
+                return False
+            n += 1
+            if (n - 1) % every:
+                continue
+            ok, frame = cap.retrieve()
             if not ok:
                 break
-            small = shrink(frame)
+            small = shrink(frame, COPY_MAX_SIDE)
             if copy is None:
-                copy = cv2.VideoWriter(str(target), cv2.VideoWriter_fourcc(*"VP80"), fps,
+                copy = cv2.VideoWriter(str(target), cv2.VideoWriter_fourcc(*"VP80"), fps / every,
                                        (small.shape[1], small.shape[0]))
             copy.write(small)
+        return copy is not None
     finally:
         cap.release()
         if copy is not None:
@@ -100,19 +117,16 @@ def write_copy(path, target, fps: float) -> None:
 
 def process(path, find, send, progress=lambda percent, duration: None,
             sample_fps: float = 5, max_seconds: float = 600, start_violence=None,
-            on_frame=None, copy_to=None) -> Result:
+            on_frame=None) -> Result:
     """find(frame) -> boxes; send(event_type, confidence, jpeg_bytes, offset_seconds);
     progress(percent, duration_seconds), every 5% and every second. Raises VideoError for a bad or too long video.
     start_violence(fps, total_frames, send) -> ViolenceScan, or None to skip violence.
-    on_frame(seconds, frame, boxes) is called for every checked frame. copy_to: where to write the WebM copy
-    when browsers cannot play the video."""
+    on_frame(seconds, frame, boxes) is called for every checked frame."""
     cap, scan = cv2.VideoCapture(str(path)), None
     try:
         if not cap.isOpened():
             raise VideoError("Could not read this video")
-        fps = cap.get(cv2.CAP_PROP_FPS)
-        if not fps or fps <= 0 or fps > 1000:
-            fps = 25  # same fallback as the demo
+        fps = frames_per_second(cap)
         total = cap.get(cv2.CAP_PROP_FRAME_COUNT)
         result = Result(duration_seconds=round(total / fps, 2) if total > 0 else None)
         too_long = f"Video is longer than {max_seconds / 60:g} minutes"
@@ -143,7 +157,7 @@ def process(path, find, send, progress=lambda percent, duration: None,
 
         scan = start_violence(fps, int(total), send_violence) if start_violence else None
 
-        copying = copy_to is not None and not browser_can_play(path, cap)
+        copied = not browser_can_play(path, cap)  # Security watches the copy, see write_copy
 
         while True:
             ok, frame = cap.read()
@@ -157,7 +171,7 @@ def process(path, find, send, progress=lambda percent, duration: None,
                 flush()
                 second = int(n / fps)
             # The browser shows a frame at its own time. The copy has a fixed number of frames per second.
-            shown_at = 0 if copying else cap.get(cv2.CAP_PROP_POS_MSEC) / 1000
+            shown_at = 0 if copied else cap.get(cv2.CAP_PROP_POS_MSEC) / 1000
             if scan:
                 scan.add(n, frame)
             if n < next_sample:
@@ -189,8 +203,6 @@ def process(path, find, send, progress=lambda percent, duration: None,
             raise VideoError("Could not read this video")
         if result.duration_seconds is None:
             result.duration_seconds = round(result.frames_read / fps, 2)
-        if copying:
-            write_copy(path, copy_to, fps)
         return result
     finally:
         if scan:

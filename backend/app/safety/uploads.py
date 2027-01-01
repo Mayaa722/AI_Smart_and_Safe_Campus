@@ -157,7 +157,10 @@ def boxes_of(upload: VideoUpload) -> dict:
             fire_from = part["fire_from"] if fire_from is None else fire_from
             limits = part.get("limits") or limits  # files from before the limits were kept have none
     return {"available": available, "frames": frames, "windows": windows, "fire_from": fire_from,
-            "crowd_threshold": settings.crowd_threshold, "limits": limits}
+            "crowd_threshold": settings.crowd_threshold, "limits": limits,
+            # For a video browsers cannot play: the website waits for the copy while the check is going on.
+            "copy_ready": _copy_file(upload).is_file(),
+            "checking": upload.status in (U.UPLOADED.value, U.PROCESSING.value)}
 
 
 async def save_playable_copy(upload: VideoUpload, chunks: AsyncIterator[bytes]) -> None:

@@ -478,6 +478,22 @@ def test_security_watches_the_playable_copy_and_the_service_the_original(client,
     assert client.get(f"/internal/uploads/{upload_id}/video", headers=SERVICE_HEADERS).content == VIDEO
 
 
+def test_the_website_knows_when_the_copy_is_ready(client, security, fake_service):
+    upload_id = upload(client, security[1], name="clip.avi").json()["upload_id"]
+
+    def state():
+        seen = client.get(f"/safety/uploads/{upload_id}/boxes", headers=bearer(security[1])).json()
+        return seen["copy_ready"], seen["checking"]
+
+    assert state() == (False, True)
+    report(client, upload_id, status="PROCESSING")
+    assert state() == (False, True)
+    client.put(f"/internal/uploads/{upload_id}/playable", content=b"webm bytes", headers=SERVICE_HEADERS)
+    assert state() == (True, True)
+    report(client, upload_id, status="DONE")
+    assert state() == (True, False)
+
+
 def test_boxes_and_copy_go_when_the_video_is_tried_again_or_deleted(client, db, security, fake_service):
     upload_id = upload(client, security[1]).json()["upload_id"]
 

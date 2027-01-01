@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { apiFetch } from '../api';
-import { alarmsIn, drawBoxes, frameAt, HOLD, peopleText, type Box, type Boxes, type Kind } from '../lib/boxes';
+import { alarmsIn, drawBoxes, frameAt, HOLD, peopleText, PREPARING, type Box, type Boxes, type Kind } from '../lib/boxes';
 import { duration as clock } from '../lib/time';
 import type { VideoUploadItem } from '../types';
 import { Icon, type IconName } from './Icon';
@@ -47,7 +47,7 @@ export function VideoStage({ upload, jump, loop = false, children }: Props) {
 
   // The video. When this browser cannot play it, it is loaded again once the playable copy is ready.
   const [needsCopy, setNeedsCopy] = useState(false);
-  const reload = needsCopy && !running;
+  const reload = needsCopy && (Boolean(data?.copy_ready) || !running);
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     let cancelled = false;
@@ -246,12 +246,8 @@ export function VideoStage({ upload, jump, loop = false, children }: Props) {
               onPlay={() => setPlaying(true)}
               onPause={() => setPlaying(false)}
               onError={() => {
-                if (running) setNeedsCopy(true);
-                setProblem(
-                  running
-                    ? 'This browser cannot play this format. A copy it can play will appear when the check ends.'
-                    : 'The video stopped loading, or this browser cannot play it.',
-                );
+                setNeedsCopy(true);
+                setProblem(running && !reload ? PREPARING : 'The video stopped loading, or this browser cannot play it.');
               }}
             />
           )}
@@ -261,7 +257,7 @@ export function VideoStage({ upload, jump, loop = false, children }: Props) {
             <div className="screen-message">
               <Icon name="video" size={34} />
               <p>{problem}</p>
-              {!running && (
+              {problem !== PREPARING && (
                 <button type="button" className="button on-dark" onClick={() => setAttempt((n) => n + 1)}>
                   Try again
                 </button>

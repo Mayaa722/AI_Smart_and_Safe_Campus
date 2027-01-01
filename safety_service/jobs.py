@@ -14,7 +14,7 @@ from pathlib import Path
 import httpx2
 
 from track import Track
-from video import VideoError, jpeg, process, shrink
+from video import VideoError, jpeg, process, shrink, write_copy
 from violence_rules import Confirmation, Rules
 
 logger = logging.getLogger("safety_service")
@@ -73,9 +73,18 @@ def run_job(upload_id: str, max_seconds: float, find, backend, sample_fps: float
             except httpx2.HTTPError as error:
                 logger.warning("Upload %s: %s was not saved (%s)", upload_id, what.__name__, type(error).__name__)
 
+        def make_copy():
+            try:
+                if write_copy(path, copy, stop.is_set):
+                    optional(backend.playable_copy, copy)
+            except Exception:
+                logger.exception("Upload %s: the copy for the browser could not be made", upload_id)
+
+        stop, copying = threading.Event(), threading.Thread(target=make_copy, daemon=True)
         try:
             backend.download(upload_id, path)
             backend.status(upload_id, status="PROCESSING", progress_percent=0)
+            copying.start()  # next to the check, so Security can watch the video while the models work
 
             shown = dict(limits or {})
             if violence:
@@ -129,10 +138,9 @@ def run_job(upload_id: str, max_seconds: float, find, backend, sample_fps: float
 
             result = process(path, find, send, progress, sample_fps=sample_fps, max_seconds=max_seconds,
                              start_violence=start_violence if violence else None,
-                             on_frame=track.add_frame, copy_to=copy)
+                             on_frame=track.add_frame)
             track.send()
-            if copy.is_file():
-                optional(backend.playable_copy, copy)
+            copying.join()  # the backend takes the copy only until the video is DONE
             people = {k: v for k, v in counted.items() if k == "max_people_count"}
             backend.status(upload_id, status="DONE", duration_seconds=result.duration_seconds, **people)
             outcome = {"status": "DONE", "result": result}
@@ -145,6 +153,10 @@ def run_job(upload_id: str, max_seconds: float, find, backend, sample_fps: float
                       else "The video could not be processed")
             _report_failure(backend, upload_id, reason)
             outcome = {"status": "FAILED", "reason": reason}
+        finally:
+            stop.set()
+            if copying.ident:
+                copying.join()  # it still uses the files of this folder
     outcome["seconds"] = round(time.perf_counter() - started, 2)
     return outcome
 
