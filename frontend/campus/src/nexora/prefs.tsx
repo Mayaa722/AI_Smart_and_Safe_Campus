@@ -75,7 +75,9 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(readTheme);
   const [lang, setLangState] = useState<Lang>(readLang);
 
-  useEffect(() => apply(theme, lang), [theme, lang]);
+  useEffect(() => {
+    apply(theme, lang);
+  }, [theme, lang]);
 
   // another tab changed the choice
   useEffect(() => {

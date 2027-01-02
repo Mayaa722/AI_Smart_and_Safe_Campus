@@ -5,7 +5,7 @@ import { apiFetch } from '../../api';
 import { Calm, Lamps, Rather, Steps, Story, WhatDoYouNeed, Words, Write } from './Activities';
 import { Mood } from './Mood';
 import { Privacy } from './Privacy';
-import { Breathe, Hello, Talk } from './Talk';
+import { Breathe, HelpLine, Hello, Talk } from './Talk';
 import { type Consent, type JoudState, WB, useColour } from './wbData';
 import './wb.css';
 
@@ -37,6 +37,7 @@ export function WellbeingPage({ page, sub = '' }: { page: WbPage; sub?: string }
     return (
       <div className="nx-wb">
         <Hello onStart={() => apiFetch<JoudState>(`${WB}/state/hello`, { method: 'POST' }).then(setState, () => setState({ ...state, hello: true }))} />
+        <HelpLine consent={consent} />
       </div>
     );
   return (

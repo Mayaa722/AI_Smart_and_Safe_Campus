@@ -2,6 +2,7 @@
 import { useEffect } from 'react';
 import { apiFetch } from '../../api';
 import { Calendar } from '../Calendar';
+import { Dalil } from '../Dalil';
 import { kb, type StudentItem, useAction, useLoad } from '../data';
 import { usePrefs } from '../prefs';
 import { href, withQuery } from '../router';
@@ -22,13 +23,16 @@ export function MyProgress() {
 
   return (
     <div className="nx-main">
-      <div>
+      <div className="nx-st-head">
+        <Dalil holds="practised" size={96} />
+        <div>
         <h1>{review.length ? `${t('Concepts to go back to')}: ${review.length}` : t('Nothing to go back to yet')}</h1>
         <p className="nx-muted">
           {progress.totals.quizzes
             ? `${t('From your practice quizzes')} (${progress.totals.quizzes}). ${t('Only you can see this page.')}`
             : t('Take a practice quiz. Then this page shows what to read again. Only you can see it.')}
         </p>
+        </div>
       </div>
 
       {review.length > 0 && (
@@ -149,9 +153,12 @@ export function MyMaterial() {
 
   return (
     <div className="nx-main narrow">
-      <div>
-        <h1>{t('My material')}</h1>
-        <p className="nx-muted">{t('Your own files, also from outside your courses. Only you can see them.')}</p>
+      <div className="nx-st-head">
+        <Dalil holds="own-file" size={96} />
+        <div>
+          <h1>{t('My material')}</h1>
+          <p className="nx-muted">{t('Your own files, also from outside your courses. Only you can see them.')}</p>
+        </div>
       </div>
       <section aria-label={t('Add material')}>
         <label className="nx-choice" style={{ alignItems: 'center', borderStyle: 'dashed', padding: '22px 20px' }}>

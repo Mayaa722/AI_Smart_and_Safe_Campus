@@ -12,6 +12,7 @@ const W = 944;
 const H = 380;
 const HERE = 150;
 const MAX_STOPS = 5;
+const BUSY_WEEK = 4; // this many things due in the next 7 days make a busy week (picture edu-days)
 
 export function Pencil({ x, y, scale = 0.85 }: { x: number; y: number; scale?: number }) {
   return (
@@ -55,6 +56,10 @@ export function PencilPath({ next, due, loading, error, courses, firstDay, first
   const first = firstDay && nothingDue;
   const tomorrow = new Date(Date.now() + 86400000).toDateString();
   const examTomorrow = stops.find((i) => i.kind === 'EXAM' && new Date(i.due_at!).toDateString() === tomorrow);
+  const week = open.filter((i) => Date.parse(i.due_at!) <= Date.now() + 7 * 86400000).length;
+  // picture edu-days: the exam comes first; a busy week otherwise
+  const dayLine = first ? '' : examTomorrow ? t('One short review, then close the notebook.')
+    : week >= BUSY_WEEK ? t('{n} things are due this week. Start with the smallest one.').replace('{n}', String(week)) : '';
   const xs = stops.map((_, i) => Math.round(HERE + 200 + (i * (W - HERE - 260)) / Math.max(1, stops.length - 1 || 1)));
   const pts: [number, number][] = [[-10, 320], [first ? 40 : HERE, 262], ...xs.map((x, i) => [x, YS[i]] as [number, number]), [W + 16, 200]];
   const solid = curve(pts.slice(0, 2));
@@ -62,8 +67,49 @@ export function PencilPath({ next, due, loading, error, courses, firstDay, first
   const colour = (courseId: string) => COLOURS[Math.max(0, courses.indexOf(courseId)) % COLOURS.length];
   const here = pts[1];
 
+  const hereBlock = (main: boolean) => (
+    <>
+      <p className="nx-muted">{t(first ? 'Your path starts here' : 'You are here')}</p>
+      <h2 id={main ? 'nx-path-h' : undefined} dir="auto">{first ? t('Open your first lecture') : next ? next.title : t('Start with one lecture')}</h2>
+      {dayLine && <p className="nx-path-day">{examTomorrow && <strong>{t('Exam tomorrow')}. </strong>}{dayLine}</p>}
+      <a className="nx-btn main" href={first ? firstLecture : next ? next.to : href('courses')}>
+        {first ? t('Open the lecture') : next ? next.button : t('Choose a lecture')}
+      </a>
+    </>
+  );
+
   return (
-    <section className="nx-path" aria-labelledby="nx-path-h">
+    <section className="nx-path" aria-label={t(first ? 'Your path starts here' : 'You are here')}>
+      {/* on a phone the path runs from top to bottom: the pencil in the first row, then one stop in each row */}
+      <div className="nx-path-v">
+        <div className="nx-pv-row nx-pv-here">
+          <svg className="nx-pv-pen" viewBox="0 0 90 170" aria-hidden="true">
+            <path className="nx-path-ln" d="M30 0C30 50 34 80 36 122" pathLength={1} fill="none" stroke="var(--teal)" strokeWidth="5" strokeLinecap="round" />
+            <path d="M36 122C37 145 34 160 34 170" fill="none" stroke="var(--path-dots)" strokeWidth="3" strokeDasharray="2 9" strokeLinecap="round" />
+            <Pencil x={36} y={122} scale={0.62} />
+          </svg>
+          <div className="nx-pv-text">{hereBlock(false)}</div>
+        </div>
+        {loading && !due && <Loading />}
+        {error && <ErrorLine text={error} />}
+        {nothingDue && !first && <p className="nx-muted">{t('Nothing is due this week.')}</p>}
+        {stops.map((i, n) => (
+          <a key={i.item_id} className="nx-pv-row nx-pv-stop" href={withQuery(href('course', i.course_id, 'assignments'), { item: i.item_id })}>
+            <span className="nx-pv-rail" aria-hidden="true">
+              <svg viewBox="0 0 90 100" preserveAspectRatio="none">
+                <path d={`M34 0C34 30 ${n % 2 ? 58 : 22} 30 ${n % 2 ? 58 : 22} 50S34 70 34 100`} fill="none" stroke="var(--path-dots)" strokeWidth="3"
+                  strokeDasharray="2 9" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+              </svg>
+              <span className="nx-pv-dot" style={{ insetInlineStart: n % 2 ? 50 : 14, borderColor: colour(i.course_id) }} />
+            </span>
+            <span className="nx-pv-text">
+              <span className="nx-path-date" style={{ color: colour(i.course_id) }}>{i === examTomorrow ? t('Exam tomorrow') : date(i.due_at!)}</span>
+              <span dir="auto">{i.title}</span>
+            </span>
+          </a>
+        ))}
+        {open.length > MAX_STOPS && <a className="nx-link" href={href('calendar')}>{t('See all in the calendar')}</a>}
+      </div>
       <svg className="nx-path-svg" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMinYMid slice" aria-hidden="true">
         <path d={all} fill="none" stroke="var(--path-dots)" strokeWidth="3" strokeDasharray="2 11" strokeLinecap="round" />
         <path className="nx-path-ln" d={solid} pathLength={1} fill="none" stroke="var(--teal)" strokeWidth="6" strokeLinecap="round" />
@@ -88,13 +134,7 @@ export function PencilPath({ next, due, loading, error, courses, firstDay, first
           <Pencil x={here[0]} y={here[1]} />
         </g>
       </svg>
-      <div className="nx-path-here">
-        <p className="nx-muted">{t(first ? 'Your path starts here' : 'You are here')}</p>
-        <h2 id="nx-path-h" dir="auto">{first ? t('Open your first lecture') : next ? next.title : t('Start with one lecture')}</h2>
-        <a className="nx-btn main" href={first ? firstLecture : next ? next.to : href('courses')}>
-          {first ? t('Open the lecture') : next ? next.button : t('Choose a lecture')}
-        </a>
-      </div>
+      <div className="nx-path-here">{hereBlock(true)}</div>
       {loading && !due && <div className="nx-path-note"><Loading /></div>}
       {error && <div className="nx-path-note"><ErrorLine text={error} /></div>}
       {nothingDue && !first && <p className="nx-path-note">{t('Nothing is due this week.')}</p>}

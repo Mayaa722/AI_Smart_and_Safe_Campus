@@ -105,7 +105,9 @@ function DangerWindow({ alert, ringing, onClose }: { alert: CampusAlert; ringing
   const { t, date } = usePrefs();
   const { text, sign: Sign } = order(alert);
   const list = steps(alert.instructions);
-  useEffect(() => (ringing ? play('alarm') : undefined), [ringing]);
+  useEffect(() => {
+    if (ringing) return play('alarm'); // play gives back the function that stops the sound
+  }, [ringing]);
   return (
     <SignWindow kind="danger" sign={<Sign />} order={t(text)} title={t(title(alert).long)} place={alert.location} button={t('I understand')} onClose={onClose}>
       {list.length > 1 ? (
@@ -124,7 +126,9 @@ function DangerWindow({ alert, ringing, onClose }: { alert: CampusAlert; ringing
 
 function ClearWindow({ alert, onClose }: { alert: CampusAlert; onClose: () => void }) {
   const { t } = usePrefs();
-  useEffect(() => play('clear'), []);
+  useEffect(() => {
+    return play('clear');
+  }, []);
   return (
     <SignWindow kind="clear" sign={<CheckSign />} order={t('You are safe to return')} title={t('All clear')} place={alert.location} button={t('OK')} onClose={onClose}>
       <p id="nxs-d">{t('The incident is over. You can return to normal activity.')}</p>

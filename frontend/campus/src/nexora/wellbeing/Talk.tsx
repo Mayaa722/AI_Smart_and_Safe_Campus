@@ -4,13 +4,14 @@ import { type FormEvent, useCallback, useEffect, useLayoutEffect, useRef, useSta
 import { apiFetch } from '../../api';
 import { Joud } from '../Joud';
 import { usePrefs } from '../prefs';
-import { go, href } from '../router';
+import { go, href, useRoute } from '../router';
+import { type Activity, DidThisHelp, SUBTITLE, activityHref, useActivities } from './Activities';
 import { useEmergency } from '../Shell';
 import { joudName } from '../texts';
 import { type StudentItem, useLoad } from '../data';
 import { docxText } from './readFile';
 import {
-  type ChatMessage, type CheckIn, type Consent, DIM_LINES, ENDS_LINES, Face, type JoudState, MOODS, STRESS, type Streak, WB, cairoToday, joudOf,
+  type ChatCard, type ChatMessage, type CheckIn, type Consent, DIM_LINES, ENDS_LINES, Face, type JoudState, MOODS, STRESS, type Streak, WB, cairoToday, joudOf,
   localNow, pick,
 } from './wbData';
 
@@ -92,6 +93,11 @@ export function Talk({ consent, state, onConsent, onState }: {
   const [asking, setAsking] = useState<'' | 'streak' | 'reminder'>('');
   const [skipped, setSkipped] = useState(false);
   const [justSaved, setJustSaved] = useState(false);
+  const [editing, setEditing] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [opener, setOpener] = useState<Activity | null>(null); // "One good memory", "One tiny task", "One small plan"
+  const { query } = useRoute();
+  const activities = useActivities();
   const [chatId, setChatId] = useState('');
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState('');
@@ -126,13 +132,36 @@ export function Talk({ consent, state, onConsent, onState }: {
     area.style.height = 'auto';
     area.style.height = `${Math.min(Math.max(area.scrollHeight, 52), 160)}px`;
   }, [input]);
+  // braces: in new browsers scrollIntoView returns a Promise, and an effect may return only a clean-up function
   useEffect(() => {
-    end.current?.scrollIntoView({ block: 'end' }); // newer browsers return a promise here, which is no clean-up function
+    end.current?.scrollIntoView({ block: 'end' });
   }, [messages, busy]);
+  // #/wellbeing/talk?start=memory: Joud starts a new chat with the fixed sentence of that activity
+  const start = query.get('start') ?? '';
+  useEffect(() => {
+    if (!start || !activities || emergency) return;
+    const a = activities.find((x) => x.key === start && (x.kind === 'talk' || x.kind === 'plan'));
+    window.history.replaceState(null, '', href('wellbeing', 'talk'));
+    if (!a) return;
+    const mine = ++turn.current;
+    void (async () => {
+      try {
+        const { conversation_id: id } = await apiFetch<{ conversation_id: string }>(`${WB}/chats`, { method: 'POST' });
+        const res = await apiFetch<{ reply: string }>(`${WB}/chats/${id}/activity`, { method: 'POST', body: JSON.stringify({ activity_id: a.activity_id }) });
+        if (turn.current !== mine) return;
+        setChatId(id);
+        setMessages([{ sender: 'BLOOM', kind: 'ACTIVITY', text: res.reply }]);
+        setOpener(a);
+      } catch (e) {
+        if (turn.current === mine) setError((e as Error).message);
+      }
+    })();
+  }, [start, activities, emergency]);
 
   const endChat = (id: string) => apiFetch(`${WB}/chats/${id}/end`, { method: 'POST' }).catch(() => {});
   const show = (id: string, list: ChatMessage[]) => {
     turn.current += 1;
+    setOpener(null);
     setChatId(id);
     setMessages(list);
     setBusy(false);
@@ -186,7 +215,7 @@ export function Talk({ consent, state, onConsent, onState }: {
     try {
       const id = await readyChat(mine);
       if (!id) return;
-      const res = await apiFetch<{ kind: string; reply: string }>(`${WB}/chats/${id}/messages`, {
+      const res = await apiFetch<{ kind: string; reply: string; activities?: ChatCard[]; calm?: boolean }>(`${WB}/chats/${id}/messages`, {
         method: 'POST',
         body: JSON.stringify({ text, client_now: localNow() }),
       });
@@ -195,7 +224,9 @@ export function Talk({ consent, state, onConsent, onState }: {
         setMessages([...before, { sender: 'BLOOM', kind: 'NO_REPLY', text: res.reply }]);
         setInput(text); // nothing was saved: the text comes back
       } else {
-        setMessages([...asked, { sender: 'BLOOM', kind: res.kind === 'HELP' ? 'HELP' : 'MESSAGE', text: res.reply }]);
+        setMessages([...asked, res.kind === 'HELP'
+          ? { sender: 'BLOOM', kind: 'HELP', text: res.reply }
+          : { sender: 'BLOOM', kind: 'MESSAGE', text: res.reply, activities: res.activities, calm: res.calm }]);
         void loadStreak(); // one message to Joud lights the day
       }
     } catch (e) {
@@ -244,6 +275,21 @@ export function Talk({ consent, state, onConsent, onState }: {
   };
   // After a safety reply, no playful tone and no check-in: only the help
   const safety = messages[messages.length - 1]?.kind === 'HELP';
+  const hadSafety = messages.some((m) => m.kind === 'HELP'); // no activity cards in this chat any more
+  const removeToday = async () => {
+    if (!today) return;
+    setError('');
+    try {
+      await apiFetch(`${WB}/check-ins/${today.check_in_id}`, { method: 'DELETE' });
+      setToday(null);
+      setSkipped(false);
+      setJustSaved(false);
+      setDeleting(false);
+      void loadStreak();
+    } catch (e) {
+      setError((e as Error).message);
+    }
+  };
 
   return (
     <>
@@ -278,15 +324,17 @@ export function Talk({ consent, state, onConsent, onState }: {
             <h1>{t('How are you feeling today?')}</h1>
             {!emergency && <p className="q">{intro}</p>}
           </div>
-          {today === null && !skipped && !emergency && (
+          {((today === null && !skipped) || (today && editing)) && !emergency && (
             <CheckInCard
+              was={editing ? today ?? undefined : undefined}
               onSaved={(c) => {
                 setToday(c);
                 setJustSaved(true);
-                afterCheckIn(c);
+                if (!editing) afterCheckIn(c);
+                setEditing(false);
                 void loadStreak();
               }}
-              onSkip={() => setSkipped(true)}
+              onSkip={() => (editing ? setEditing(false) : setSkipped(true))}
             />
           )}
           {today && justSaved && !asking && (lit?.state === 'good' && mood > 2 ? (
@@ -308,6 +356,23 @@ export function Talk({ consent, state, onConsent, onState }: {
               {t('Saved. Thanks for checking in today.')} <a href={href('wellbeing', 'mood')}>{t('See my mood')}</a>
             </p>
           ))}
+          {today && !editing && !asking && !emergency && (
+            <div className="tc">
+              {deleting ? (
+                <>
+                  <span>{t('Delete today’s check-in?')}</span>
+                  <button type="button" className="txt" onClick={() => void removeToday()}>{t('Delete')}</button>
+                  <button type="button" className="txt" onClick={() => setDeleting(false)}>{t('Cancel')}</button>
+                </>
+              ) : (
+                <>
+                  <span>{t('Today’s check-in: {mood}').replace('{mood}', t(MOODS[today.mood - 1]))}</span>
+                  <button type="button" className="txt" onClick={() => { setEditing(true); setJustSaved(false); }}>{t('Change')}</button>
+                  <button type="button" className="txt" onClick={() => setDeleting(true)}>{t('Delete')}</button>
+                </>
+              )}
+            </div>
+          )}
           {asking && !emergency && (
             <div className="sv ask" role="status">
               {asking === 'streak' ? (
@@ -333,8 +398,9 @@ export function Talk({ consent, state, onConsent, onState }: {
       ) : (
         <div className="ms" role="log" aria-live="polite">
           {messages.map((m, i) => (
-            <Bubble key={i} message={m} />
+            <Bubble key={i} message={m} cards={!hadSafety} />
           ))}
+          {opener && messages.some((m) => m.sender === 'STUDENT') && !busy && !hadSafety && <DidThisHelp activity={opener} />}
           {busy && (
             <div className="ra">
               <Joud mood="okay" size={44} />
@@ -430,7 +496,8 @@ function HourglassIcon() {
   );
 }
 
-function Bubble({ message: { sender, kind, text } }: { message: ChatMessage }) {
+function Bubble({ message: { sender, kind, text, activities, calm }, cards }: { message: ChatMessage; cards: boolean }) {
+  const { t } = usePrefs();
   if (sender === 'STUDENT')
     return (
       <div className="me" dir="auto">
@@ -448,11 +515,28 @@ function Bubble({ message: { sender, kind, text } }: { message: ChatMessage }) {
     <div className="ra">
       <Joud mood="okay" size={44} />
       <div dir="auto">
-        {text.split(/\n{2,}/).map((p, i) => (
+        {/* an activity's words are fixed texts of the approved list, so they have a translation */}
+        {(kind === 'ACTIVITY' ? t(text) : text).split(/\n{2,}/).map((p, i) => (
           <p key={i} style={{ whiteSpace: 'pre-wrap' }}>
             {p}
           </p>
         ))}
+        {cards && activities && activities.length > 0 && (
+          <div className="ac cc">
+            {activities.map((a) => (
+              <a key={a.activity_id} href={activityHref(a as Activity)}>
+                <b>{t(a.title)}</b>
+                <span>{a.key && SUBTITLE[a.key] ? t(SUBTITLE[a.key]).replace('{n}', String(a.duration_minutes)) : ''}</span>
+                {a.helped_last && <em>{t('Helped you last time')}</em>}
+              </a>
+            ))}
+          </div>
+        )}
+        {cards && calm && (
+          <p style={{ marginTop: 10 }}>
+            <a className="nx-btn" href={href('wellbeing', 'calm')}>{t('I’m here with you')}</a>
+          </p>
+        )}
       </div>
     </div>
   );
@@ -460,10 +544,10 @@ function Bubble({ message: { sender, kind, text } }: { message: ChatMessage }) {
 
 // ---------- the check-in: mood first, then stress ----------
 
-function CheckInCard({ onSaved, onSkip }: { onSaved: (c: CheckIn) => void; onSkip: () => void }) {
+function CheckInCard({ was, onSaved, onSkip }: { was?: CheckIn; onSaved: (c: CheckIn) => void; onSkip: () => void }) {
   const { t } = usePrefs();
-  const [mood, setMood] = useState(0);
-  const [stress, setStress] = useState(0);
+  const [mood, setMood] = useState(was?.mood ?? 0);
+  const [stress, setStress] = useState(was?.stress ?? 0);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const save = async () => {
@@ -510,9 +594,12 @@ function CheckInCard({ onSaved, onSkip }: { onSaved: (c: CheckIn) => void; onSki
             {t('Save check-in')}
           </button>
         )}
-        <button type="button" className="txt" onClick={onSkip}>
-          {t('Not now')}
-        </button>
+        {/* "Not now" comes only after a mood is chosen, as in the picture; Cancel always shows when changing a check-in */}
+        {(was || mood > 0) && (
+          <button type="button" className="txt" onClick={onSkip}>
+            {was ? t('Cancel') : t('Not now')}
+          </button>
+        )}
       </div>
       {error && <p className="err" role="alert" style={{ textAlign: 'center' }}>{error}</p>}
     </div>
@@ -710,6 +797,8 @@ export function Breathe({ consent }: { consent: Consent | null }) {
   const { t } = usePrefs();
   const named = useNamed();
   const [inhale, setInhale] = useState(true);
+  const [done, setDone] = useState(false);
+  const activities = useActivities();
   useEffect(() => {
     // 4 seconds in, 6 out: the words follow the light
     let inhaling = true;
@@ -734,9 +823,16 @@ export function Breathe({ consent }: { consent: Consent | null }) {
         <br />
         {t('Stop if you feel dizzy or uncomfortable.')}
       </p>
-      <button type="button" className="nx-btn main" onClick={() => go('wellbeing', 'talk')}>
-        {t('I’m done')}
-      </button>
+      {done ? (
+        <>
+          <DidThisHelp activity={activities?.find((a) => a.kind === 'breathe')} />
+          <a className="nx-btn" href={href('wellbeing', 'talk')}>{named('Back to {name}')}</a>
+        </>
+      ) : (
+        <button type="button" className="nx-btn main" onClick={() => setDone(true)}>
+          {t('I’m done')}
+        </button>
+      )}
       <HelpLine consent={consent} />
     </div>
   );

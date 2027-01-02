@@ -23,10 +23,10 @@ from sqlalchemy.orm import Session
 from app.config import PLACEHOLDER_HELP_NUMBER, settings
 from app.core.service import audit, now
 from app.database import SessionLocal
-from app.wellbeing import alerts, consent, crypto
+from app.wellbeing import activities, alerts, consent, crypto, feeling_words
 from app.wellbeing.bloom import agents, client, fixed_texts, prompts, risk, schedule_tools
 from app.wellbeing.consent import Refused
-from app.wellbeing.models import Agent, Conversation, Message, RiskLabel, Sender
+from app.wellbeing.models import ActivityFeedback, Agent, CalmingActivity, Conversation, Message, RiskLabel, Sender
 
 logger = logging.getLogger(__name__)
 WINDOW = 48         # messages Bloom sees word for word
@@ -88,6 +88,10 @@ Key = tuple[Who, uuid.UUID]
 _memory: dict[Key, Chat] = {}
 _schedules: dict[Key, list[dict]] = {}
 _used: dict[Key, datetime] = {}
+# activity cards in the chat: (the Joud reply they were shown under, counted from 1; the feeling), per chat
+_cards: dict[uuid.UUID, tuple[int, str]] = {}
+_no_cards: set[uuid.UUID] = set()  # chats that had a safety reply: no cards for the rest of the chat
+CARDS_EVERY = 3  # at most once every three Joud replies
 _lock = threading.RLock()
 _writing: "weakref.WeakValueDictionary[uuid.UUID, threading.Lock]" = weakref.WeakValueDictionary()
 
@@ -103,6 +107,8 @@ def forget_old() -> None:
 def _forget(key: Key) -> None:
     for store in (_memory, _schedules, _used):
         store.pop(key, None)
+    _cards.pop(key[1], None)
+    _no_cards.discard(key[1])
 
 
 def _forget_chats(who: Who, conversation_id: uuid.UUID | None = None) -> bool:
@@ -295,6 +301,7 @@ def send(who: Who, conversation_id: uuid.UUID, text: str, client_now: str | None
     label = risk.check(chat.history(), text)
     question = Turn(STUDENT, text, asked_at, risk_label=label)
     if label != RiskLabel.SAFE:
+        _no_cards.add(conversation_id)
         reply = _help(who, label)
         return _answer("HELP", reply, _add(who, chat, [question, Turn(BLOOM, reply, now(), help_label=label)]))
 
@@ -308,6 +315,7 @@ def send(who: Who, conversation_id: uuid.UUID, text: str, client_now: str | None
         agent, _ = agents.route(text, chat.history(), chat.last_agent())
         _shorten(chat)
         reply = _write(who, chat, agent, text, client_now)
+        cards = _cards_for(who, chat, text) if agent == Agent.SUPPORT.value else {}
         saved = _add(who, chat, [question, Turn(BLOOM, reply, now(), agent=agent)])
     except client.CloudflareError as error:  # nothing is saved: the student sends the message again
         logger.warning("Bloom could not answer: %s", error)
@@ -315,8 +323,37 @@ def send(who: Who, conversation_id: uuid.UUID, text: str, client_now: str | None
                                    f"{fixed_texts.help_line()}", False)
     finally:
         writing.release()
-    return _answer("REPLY", reply, saved,
-                   ("KEEP_TALKING", "CALMING_ACTIVITY") if agent == Agent.SUPPORT.value else ())
+    return {**_answer("REPLY", reply, saved,
+                      ("KEEP_TALKING", "CALMING_ACTIVITY") if agent == Agent.SUPPORT.value else ()), **cards}
+
+
+def _cards_for(who: Who, chat: Chat, text: str) -> dict:
+    """Activity cards under Joud's reply, chosen by code (Maya, 2027-01-02). Called before the reply is added.
+    Nothing after a safety reply, for the rest of the chat. Only when the student's own message names a feeling
+    (feeling_words.py). Panic: no cards, only the button to "I'm here with you". Otherwise two or three cards for
+    that feeling, at most once every three Joud replies, and never twice in a row for the same feeling."""
+    conversation_id = chat.conversation_id
+    if conversation_id in _no_cards or any(t.help_label for t in chat.turns):
+        return {}
+    feeling = feeling_words.feeling_of(text)
+    if feeling is None:
+        return {}
+    if feeling == "panic":
+        return {"calm": True}
+    reply_no = 1 + sum(1 for t in chat.turns if t.sender == BLOOM and not t.help_label and not t.activity_id)
+    with _lock:
+        last = _cards.get(conversation_id)
+    if last and (reply_no - last[0] < CARDS_EVERY or last[1] == feeling):
+        return {}
+    with SessionLocal() as db:
+        helped = set(db.scalars(select(ActivityFeedback.activity_id).where(
+            ActivityFeedback.student_id == who.student_id, ActivityFeedback.answer == "YES")))
+        cards = activities.offers(db, feeling, helped)
+    if not cards:
+        return {}
+    with _lock:
+        _cards[conversation_id] = (reply_no, feeling)
+    return {"activities": cards}
 
 
 def _write(who: Who, chat: Chat, agent: str, text: str, client_now: str | None) -> str:
@@ -365,6 +402,8 @@ def _shorten(chat: Chat) -> None:
 # ---------- calming activity and schedule ----------
 
 def show_activity(who: Who, conversation_id: uuid.UUID, activity_id: uuid.UUID) -> dict:
+    if activity_id in activities.OPENER_IDS:
+        return _open_with(who, conversation_id, activity_id)
     if activity_id not in fixed_texts.ACTIVITIES:
         raise Refused("Unknown activity", 404)
     with SessionLocal() as db:
@@ -375,6 +414,22 @@ def show_activity(who: Who, conversation_id: uuid.UUID, activity_id: uuid.UUID) 
     return {**_answer("ACTIVITY", text, saved), "activity": activity}
 
 
+def _open_with(who: Who, conversation_id: uuid.UUID, activity_id: uuid.UUID) -> dict:
+    """"One good memory", "One tiny task", "One small plan": Joud starts the chat with the fixed sentence of the list.
+    No AI call, and only in a chat that has nothing in it yet."""
+    with SessionLocal() as db:
+        chat = load(db, who, conversation_id)
+        if not any(a["activity_id"] == str(activity_id) for a in activities.visible(db)):
+            raise Refused("Unknown activity", 404)
+        if db.get(CalmingActivity, activity_id) is None:  # the message points at the activity's row
+            activities.copy_to_database(db)
+    if chat.turns:
+        raise Refused("This chat has already started", 409)
+    text = activities.OPENERS[activities.OPENER_IDS[activity_id]]
+    saved = _add(who, chat, [Turn(BLOOM, text, now(), activity_id=activity_id)])
+    return {**_answer("ACTIVITY", text, saved), "activity": {"activity_id": str(activity_id), "opener": text}}
+
+
 def set_schedule(who: Who, conversation_id: uuid.UUID, text: str, client_now: str | None) -> dict:
     """Reads a schedule the student typed. Kept in memory for this chat only, never in the database."""
     check_ready()
@@ -382,6 +437,7 @@ def set_schedule(who: Who, conversation_id: uuid.UUID, text: str, client_now: st
         chat = load(db, who, conversation_id)
     label = risk.check([], text)
     if label != RiskLabel.SAFE:
+        _no_cards.add(conversation_id)
         return {"items": [], "dropped": 0, "starters": [], "help": _answer("HELP", _help(who, label), False)}
     try:
         answer = client.complete(prompts.read("schedule_extract"), text, task="schedule", max_tokens=2048,

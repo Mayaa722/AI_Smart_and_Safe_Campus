@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ApiError, apiFetch, clearSession, getSavedUser, getToken, logoutSafety, onSessionEnded } from './api';
 import { forgetPictures } from './components/Evidence';
 import { forgetDrafts } from './lib/drafts';
@@ -16,6 +16,8 @@ export function App() {
   const [user, setUser] = useState<User | null>(() => (getToken() ? getSavedUser() : null));
   const [checking, setChecking] = useState(() => Boolean(getToken()));
 
+  const signingOut = useRef(false);
+
   const leave = useCallback((sessionEnded: boolean) => {
     clearSession();
     forgetPictures();
@@ -24,7 +26,8 @@ export function App() {
     if (sessionEnded) sessionStorage.setItem(SESSION_ENDED_KEY, '1'); // the sign-in page says it
     setUser(null);
   }, []);
-  const expired = useCallback(() => leave(true), [leave]);
+  // a request that was still running while somebody signed out is refused too: that is no ended session
+  const expired = useCallback(() => leave(!signingOut.current), [leave]);
 
   useEffect(() => onSessionEnded(expired), [expired]);
 
@@ -44,6 +47,7 @@ export function App() {
   if (checking || !user) return <p className="restoring">Opening your page</p>;
 
   const signOut = async () => {
+    signingOut.current = true;
     await logoutSafety();
     leave(false);
   };

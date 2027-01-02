@@ -35,6 +35,16 @@ export function useInCourse(courseId: string | null | undefined, section: string
   }, [courseId, section, set]);
 }
 
+/** A lecture's pages mark its course; an own file (no course) marks My material under Tutor. */
+export function useLectureMenu(data: { course_id: string | null } | null | undefined) {
+  const set = useContext(InCourseContext);
+  const loaded = !!data;
+  const courseId = data?.course_id ?? null;
+  useEffect(() => {
+    if (loaded) set(courseId ? { courseId, section: 'lectures' } : { courseId: '', section: 'material' });
+  }, [loaded, courseId, set]);
+}
+
 export interface NavItem {
   id: string;
   label: string;

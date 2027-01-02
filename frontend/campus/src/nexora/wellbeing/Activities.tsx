@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { apiFetch } from '../../api';
 import { Joud } from '../Joud';
 import { usePrefs } from '../prefs';
-import { go, href } from '../router';
+import { go, href, withQuery } from '../router';
 import { HelpLine, useNamed } from './Talk';
 import { type Consent, WB } from './wbData';
 
@@ -28,8 +28,19 @@ const FEELINGS: [string, string][] = [
   ['sleep', 'I can’t sleep'],
   ['low', 'I feel low'],
   ['bored', 'I’m bored'],
+  ['study', 'I’m stressed by study'],
 ];
-const SUBTITLE: Record<string, string> = {
+/** Part C: the two or three activities Joud offers for each feeling, in this order (the same list as the server's
+ * activities.OFFERS, which chooses the chat's cards). */
+const OFFERS: Record<string, string[]> = {
+  anxious: ['worry', 'plan', 'walk'],
+  sleep: ['story', 'list', 'words'],
+  low: ['memory', 'story', 'tiny'],
+  bored: ['lamps', 'rather', 'hello'],
+  study: ['plan', 'dalil', 'lamps'],
+};
+export const SUBTITLE: Record<string, string> = {
+  walk: 'Five minutes, outside or along a corridor',
   story: 'The lamp keeper, {n} minutes',
   list: 'Put it here, so your head can rest',
   words: 'Easy words, no winning',
@@ -54,7 +65,7 @@ export function useActivities() {
 /** Where an activity opens. */
 export function activityHref(a: Activity): string {
   if (a.kind === 'breathe') return href('wellbeing', 'breathe');
-  if (a.kind === 'talk' || a.kind === 'plan') return href('wellbeing', 'talk');
+  if ((a.kind === 'talk' || a.kind === 'plan') && a.key) return withQuery(href('wellbeing', 'talk'), { start: a.key });
   if (a.kind === 'dalil') return href('tutor');
   if (a.kind === 'steps') return href('wellbeing', 'steps', a.activity_id);
   return href('wellbeing', a.key ?? 'do', a.kind === 'write' ? a.key : undefined);
@@ -67,7 +78,7 @@ export function WhatDoYouNeed({ consent }: { consent: Consent | null }) {
   const named = useNamed();
   const list = useActivities();
   const [feeling, setFeeling] = useState('');
-  const offers = (list ?? []).filter((a) => a.feelings.includes(feeling) && a.key).slice(0, 3);
+  const offers = (OFFERS[feeling] ?? []).map((k) => (list ?? []).find((a) => a.key === k)).filter((a): a is Activity => !!a).slice(0, 3);
   return (
     <>
       <h1 className="pt">{t('What do you need right now?')}</h1>

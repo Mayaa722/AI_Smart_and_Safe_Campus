@@ -5,12 +5,16 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { apiFetch } from '../../api';
 import { Joud } from '../Joud';
+import { useDalilOnPage } from '../Dalil';
 import { usePrefs } from '../prefs';
 import { href, withQuery } from '../router';
 import { useEmergency } from '../Shell';
 import { useDays, useNamed } from './Talk';
 import { DalilNote, type DalilNoteData } from '../student/DalilNote';
 import { type CheckIn, type Consent, type JoudState, WB, cairoToday } from './wbData';
+import type { StudentItem } from '../data';
+
+const EXAM_WEEK_DAYS = 7; // an exam in the calendar within this many days (as EXAM_CLOSE_DAYS in backend/app/core/limits.py)
 
 export type Place = 'home' | 'course' | 'lecture' | 'grades' | 'assignment' | 'calendar' | 'progress' | 'material' | 'other' | 'quiz' | 'read' | 'tutor';
 
@@ -27,7 +31,7 @@ const POPUPS: Record<string, { text: string; buttons: [string, string][] }> = {
   very_low_yesterday: { text: 'How are you today? I’m here.', buttons: [['Talk', 'talk'], ['Check in', 'talk']] },
   low_grade: { text: 'One grade doesn’t decide who you are. Practice makes it easier. If it feels heavy, we can talk, or plan your study time.', buttons: [['Talk about it', 'talk'], ['Plan my study', 'schedule']] },
   streak_ends: { text: '{days} of light. Let’s not let it go out tonight.', buttons: [['Check in', 'talk'], ['Talk', 'talk']] },
-  missed_check_in: { text: 'One word about your day is enough.', buttons: [['Check in', 'talk'], ['Talk', 'talk']] },
+  missed_check_in: { text: 'One word about your day is enough.', buttons: [['Check in', 'talk'], ['Talk to Joud', 'talk']] },
   deadlines_close: { text: 'Three things are due soon. Let’s make them smaller.', buttons: [['Make a plan', 'schedule'], ['Not now', '']] },
   missed_deadline: { text: 'One late task isn’t the whole term. Let’s find the next step.', buttons: [['Find the next step', 'schedule'], ['Talk', 'talk']] },
   exam_tomorrow: { text: 'Tomorrow is a big day. Want a short review, then a quiet night?', buttons: [['Short review', 'tutor'], ['Help me relax', 'do']] },
@@ -51,11 +55,14 @@ function studiedMinutes(): number {
 }
 export const tookABreak = () => sessionStorage.removeItem('nx_study_since');
 
-/** The small words of a normal day (spec B2), chosen from what the page knows; none when nothing fits. */
-function smallWord(place: Place, now = new Date()): string {
+/** The small words of a normal day (spec B2), chosen from what the page knows; none when nothing fits.
+ * "Exam weeks" only with a real exam in the calendar and the grades switch on (examWeek). "Between lectures" is not
+ * used: Nexora has no lecture times (missing data). */
+function smallWord(place: Place, examWeek: boolean, now = new Date()): string {
   const h = Number(new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hourCycle: 'h23', timeZone: 'Africa/Cairo' }).format(now));
   const day = new Intl.DateTimeFormat('en-GB', { weekday: 'short', timeZone: 'Africa/Cairo' }).format(now);
   if (place === 'lecture') return 'Stuck on a part? Take a breath, then ask Dalil.';
+  if (examWeek) return 'One topic at a time. Want a small plan?';
   if (day === 'Fri' || day === 'Sat') return 'No lectures today. Tell me something good.'; // the Egyptian weekend
   if (h >= 5 && h < 12) return 'Good morning. What’s one thing you want from today?';
   if (h >= 18) return 'Long day? I have a two-minute story.';
@@ -72,9 +79,11 @@ export function JoudCorner({ place, courseId, itemId, timer = false }: { place: 
   const [lowToday, setLowToday] = useState(false);
   const [popup, setPopup] = useState<Popup | null>(null);
   const [word, setWord] = useState('');
+  const [examWeek, setExamWeek] = useState(false);
   const [open, setOpen] = useState(true);
   const wasEmergency = useRef(emergency);
   const hidden = place === 'tutor' || place === 'quiz' || place === 'read' || timer;
+  const dalilHere = useDalilOnPage();
 
   useEffect(() => {
     apiFetch<Consent>(`${WB}/consent`).then(setConsent, () => setConsent(null));
@@ -94,10 +103,23 @@ export function JoudCorner({ place, courseId, itemId, timer = false }: { place: 
     }, () => setPopup(null));
   }, [consent?.popups, hidden, emergency, place, courseId, itemId, timer]);
 
+  // "Let Joud notice my grades and due dates": only then does Joud look for an exam in the calendar
+  useEffect(() => {
+    if (!consent?.grades) {
+      setExamWeek(false);
+      return;
+    }
+    apiFetch<StudentItem[]>('/education/student/deadlines').then((items) => {
+      const soon = Date.now() + EXAM_WEEK_DAYS * 86_400_000;
+      setExamWeek(items.some((i) => i.kind === 'EXAM' && i.due_at && Date.parse(i.due_at) >= Date.now() && Date.parse(i.due_at) <= soon));
+    }, () => setExamWeek(false));
+  }, [consent?.grades]);
   useEffect(() => {
     ask();
-    setWord(smallWord(place));
-  }, [ask, place]);
+  }, [ask]);
+  useEffect(() => {
+    setWord(smallWord(place, examWeek));
+  }, [place, examWeek]);
   // the emergency ended while the page was open: the server knows if it was real and closed by Security
   useEffect(() => {
     if (wasEmergency.current && !emergency) ask();
@@ -139,6 +161,8 @@ export function JoudCorner({ place, courseId, itemId, timer = false }: { place: 
   if (!consent.popups) return null;
   // a note from Dalil: Dalil speaks, and Joud waits (only one speaks at a time)
   if (popup?.source === 'dalil' && open) return <DalilNote note={popup as unknown as DalilNoteData} onClose={close} />;
+  // Dalil is already on this page: Joud's corner stays away (Joud and Dalil are never on the same page)
+  if (dalilHere) return null;
 
   const p = popup && POPUPS[popup.id];
   const text = p ? (popup!.days ? days(p.text, popup!.days) : named(p.text)) : '';
@@ -168,7 +192,6 @@ export function JoudCorner({ place, courseId, itemId, timer = false }: { place: 
       {open && !p && word && (
         <p className="nx-jc-w" role="status">
           {t(word)}
-          <button type="button" className="nx-jc-x" aria-label={t('Close')} onClick={() => setOpen(false)}>×</button>
         </p>
       )}
       <a className="nx-jc-j" href={href('wellbeing', 'talk')} aria-label={named('Talk to {name}')}>

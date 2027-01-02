@@ -513,7 +513,9 @@ def _checked_view(db: Session, question: QuizQuestion, given: StudentAnswer) -> 
     key = db.get(AnswerKey, question.question_id)
     return {"question_id": str(question.question_id), "selected_option_id": str(given.selected_option_id),
             "correct_option_id": str(key.correct_option_id), "correct": given.selected_option_id == key.correct_option_id,
-            "explanation": ai.readable(key.explanation)}
+            "explanation": ai.readable(key.explanation),
+            # only after the answer is locked: the page shows a drawing from the checked set when one fits the concept
+            "concept": concept.name if (concept := question.concept_id and db.get(LectureConcept, question.concept_id)) else None}
 
 
 def checked_answers(db: Session, student_id: uuid.UUID, attempt_id: uuid.UUID) -> list[dict]:

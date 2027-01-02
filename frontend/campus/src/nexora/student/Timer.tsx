@@ -22,14 +22,19 @@ interface LectureHead {
   course_id: string | null;
 }
 
-function Rounds({ done, of }: { done: number; of: number }) {
+/** A mark fills only when its round is finished. During a round the line names that round: "Round 1 of 4". */
+function Rounds({ done, of, during }: { done: number; of: number; during: boolean }) {
   const { t } = usePrefs();
   return (
     <div className="nx-tm-rounds">
       <span aria-hidden="true">
         {Array.from({ length: of }, (_, i) => <i key={i} className={i < done ? 'on' : ''} />)}
       </span>
-      <span>{t('{n} of {of} rounds').replace('{n}', String(done)).replace('{of}', String(of))}</span>
+      <span>
+        {during
+          ? t('Round {n} of {of}').replace('{n}', String(Math.min(done + 1, of))).replace('{of}', String(of))
+          : t('{n} of {of} rounds').replace('{n}', String(done)).replace('{of}', String(of))}
+      </span>
     </div>
   );
 }
@@ -127,7 +132,7 @@ export function StudyTimer({ lectureId }: { lectureId: string }) {
               : phase === 'paused' ? t('Paused. The drawing waits for you.')
               : t('{study} minutes of study, then {rest} of rest.').replace('{study}', String(s.study)).replace('{rest}', String(s.rest))}
           </p>
-          <Rounds done={next} of={limits.rounds_in_a_set} />
+          <Rounds done={next} of={limits.rounds_in_a_set} during={!other && (phase === 'study' || phase === 'paused')} />
           {choosing && (
             <>
               <div className="nx-tm-choice" role="group" aria-label={t('Length of a round')}>

@@ -10,8 +10,8 @@ import { go, href, withQuery } from '../router';
 import { markQuote, Quotable, type Quote, QuoteBox, ReadMode, type SavedQuote, sendToTutor, takePending } from '../readmode';
 import { Dalil, LevelBook } from '../Dalil';
 import { sketchFor } from '../sketches';
-import { useInCourse } from '../Shell';
-import { AdditionalTeaching, AiText, Empty, ErrorLine, Failed, Loading, PencilJob, PencilN } from '../ui';
+import { useLectureMenu } from '../Shell';
+import { AdditionalTeaching, AiText, Empty, MathLine, ErrorLine, Failed, Loading, PencilJob, PencilN } from '../ui';
 import { Back, progressChanged, useStudent } from './shared';
 
 interface LectureData {
@@ -102,7 +102,9 @@ function DocAside({ quote, lecture, onSlide, current, onClose }: { quote: SavedQ
   const box = useRef<HTMLDivElement>(null);
   const doc = lecture.content.find((c) => c.content_id === quote.content_id);
   const summary = quote.kind !== 'EXPLANATION';
-  useEffect(() => markQuote(box.current, quote.text), [quote.text, doc?.content_id]);
+  useEffect(() => {
+    markQuote(box.current, quote.text);
+  }, [quote.text, doc?.content_id]);
   const own = !lecture.course_id;
   return (
     <aside className="nx-card nx-stack" aria-label={t('Cited part of the text')} style={{ position: 'sticky', top: 16, maxHeight: 'calc(100vh - 32px)', overflow: 'auto' }}>
@@ -167,7 +169,8 @@ function SummaryNote({ text, onSlide }: { text: string; onSlide: (n: number) => 
   const slidesOf = (s: string) => [...s.matchAll(cite)].flatMap((m) => m[1].split(',').map((n) => Number(n.trim()))).filter(Boolean);
   const lines = text.split('\n');
   const body = lines.filter((l) => l.trim() && !l.trim().startsWith('#') && !/^\s*[-*•]/.test(l)).join(' ');
-  const first = clean(body).match(/^[^.!?؟]+[.!?؟]/)?.[0] ?? '';
+  // the first sentence, never cut inside a formula ($...$ or \\(...\\))
+  const first = clean(body).match(/^(?:\$[^$]*\$|\\\([\s\S]*?\\\)|[^.!?؟$\\])+[.!?؟]/)?.[0] ?? '';
   const points = lines.filter((l) => /^\s*[-*•]\s+/.test(l)).slice(0, 3).map((l) => {
     const raw = l.replace(/^\s*[-*•]\s+/, '');
     const words = clean(raw);
@@ -177,15 +180,15 @@ function SummaryNote({ text, onSlide }: { text: string; onSlide: (n: number) => 
   if (!first && points.length < 3) return null;
   return (
     <section className="nx-note">
-      {first && <p className="nx-note-hi" dir="auto"><mark>{first}</mark></p>}
+      {first && <p className="nx-note-hi" dir="auto"><mark><MathLine text={first} /></mark></p>}
       {points.map((p, i) => {
         const sketch = sketchFor(p.head || p.said);
         return (
           <div key={i} className="nx-note-idea">
             <span className="nx-note-pic" aria-hidden="true" dangerouslySetInnerHTML={sketch ? { __html: sketch } : undefined} />
             <div>
-              {p.head && <h2 dir="auto">{p.head}</h2>}
-              <p dir="auto">{p.said}</p>
+              {p.head && <h2 dir="auto"><MathLine text={p.head} /></h2>}
+              <p dir="auto"><MathLine text={p.said} /></p>
               {p.slides.map((n) => (
                 <button key={n} type="button" className="nx-link" onClick={() => onSlide(n)}>{tf('slide', { n })}</button>
               ))}
@@ -202,7 +205,7 @@ export function Reading({ lectureId, contentId }: { lectureId: string; contentId
   const { t, tf, date } = usePrefs();
   const { ownFiles, reloadOwn } = useStudent();
   const lecture = useLecture(lectureId);
-  useInCourse(lecture.data?.course_id, 'lectures');
+  useLectureMenu(lecture.data);
   const [slide, setSlide] = useState<number | null>(null);
   const [job, setJob] = useState<Job | null>(null);
   const { busy, error, run } = useAction();
@@ -235,13 +238,26 @@ export function Reading({ lectureId, contentId }: { lectureId: string; contentId
       {data.course_id ? <Back to={href('lecture', lectureId)} label={`${data.sequence}. ${data.title}`} /> : <Back to={href('material')} label={t('My material')} />}
       <WithSlide slide={slide} lecture={data} onClose={() => setSlide(null)}>
         <article className="nx-stack" style={{ gap: 18, maxWidth: 760 }}>
-          <div>
-            <h1 dir="auto">{note ? name(note) : data.title}</h1>
-            <p className="nx-muted" dir="auto">
-              {data.course_id ? `${t('Lecture')} ${data.sequence}. ` : ''}
-              {data.title}
-            </p>
+          {data.course_id && note?.content_type === 'SUMMARY' && note.approved_by ? (
+            // the approved summary as a notebook: the lecture is the heading, and who approved it is said above it
+            <div>
+              <p className="nx-muted nx-note-over" dir="auto">
+                {t('Lecture')} {data.sequence}. {tf('reviewedBy', { name: note.approved_by })}.
+              </p>
+              <h1 dir="auto">{data.title}</h1>
+            </div>
+          ) : (
+          <div className={data.course_id ? undefined : 'nx-st-head'}>
+            {!data.course_id && <Dalil holds="summary" size={96} />}
+            <div>
+              <h1 dir="auto">{note ? name(note) : data.title}</h1>
+              <p className="nx-muted" dir="auto">
+                {data.course_id ? `${t('Lecture')} ${data.sequence}. ` : ''}
+                {data.title}
+              </p>
+            </div>
           </div>
+          )}
           {data.content.length > 1 && (
             <nav className="nx-seg" aria-label={t('Published for this lecture')}>
               {data.content.map((c) => (
@@ -322,7 +338,9 @@ function Picker({ value, onPick }: { value: string; onPick: (id: string) => void
   const ownReady = (ownFiles ?? []).filter((f) => f.file.status === 'READY');
   const isOwn = ownFiles?.some((f) => f.lecture_id === value) ?? false;
   const [kind, setKind] = useState<'course' | 'own'>(isOwn ? 'own' : 'course');
-  useEffect(() => setKind(isOwn ? 'own' : 'course'), [isOwn]);
+  useEffect(() => {
+    setKind(isOwn ? 'own' : 'course');
+  }, [isOwn]);
 
   const courseOfValue = courses?.find((c) => lecturesOf(c.course_id)?.some((l) => l.lecture_id === value));
   const [courseId, setCourseId] = useState('');
@@ -494,6 +512,8 @@ function DalilTutor({ lectureId, state, onChange }: { lectureId: string; state: 
   const [job, setJob] = useState<Job | null>(null);
   const [error, setError] = useState('');
   const [quote, setQuote] = useState<Quote | null>(() => takePending(lectureId));
+  const [quoted, setQuoted] = useState(false); // the question being answered is about a selected part
+  const [drawn, setDrawn] = useState(false); // "Draw it for me" in the room
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState<BookPage | null>(null);
   const [slide, setSlide] = useState<number | null>(null);
@@ -565,6 +585,7 @@ function DalilTutor({ lectureId, state, onChange }: { lectureId: string; state: 
         setSession(made);
       }
       const about = quote && { text: quote.text, content_id: quote.content_id, message_id: quote.message_id };
+      setQuoted(Boolean(quote));
       const started = await apiFetch<Job>(`${api}/tutor/${id}/messages`, { method: 'POST', body: JSON.stringify({ text: q, quote: about }) });
       setQuote(null);
       setJob(started);
@@ -667,7 +688,7 @@ function DalilTutor({ lectureId, state, onChange }: { lectureId: string; state: 
   if (asked) {
     return (
       <div className="nx-dl-wait" aria-live="polite">
-        <Dalil holds="find" size={150} />
+        <Dalil holds={quoted ? 'selected-part' : 'find'} size={150} />
         <p className="nx-dl-asked" dir="auto">{asked}</p>
         {job ? <PencilJob job={job} title={t('Dalil is looking in the lecture')} /> : <Loading />}
       </div>
@@ -676,9 +697,12 @@ function DalilTutor({ lectureId, state, onChange }: { lectureId: string; state: 
 
   // the room: no answer yet in this chat
   if (!shown) {
+    // "Draw it for me" only when the checked list has a drawing for this lecture (matched by its title, as the timer
+    // and "What is in the way?" do). No drawing: no button.
+    const drawing = !own && lecture.data ? sketchFor(lecture.data.title) : null;
     return (
       <div className="nx-dl-room">
-        <div className="nx-dl-arch"><Dalil holds="star" size={170} /></div>
+        <div className="nx-dl-arch"><Dalil holds={drawn && drawing ? 'draw' : quote ? 'selected-part' : 'star'} size={170} /></div>
         <h1>{t(state.levels ? 'How well do you know this lecture?' : 'Ask about this lecture')}</h1>
         <p className="nx-dl-sub">
           <bdi>{t('I’m Dalil.')} {title}.</bdi>{' '}
@@ -704,9 +728,18 @@ function DalilTutor({ lectureId, state, onChange }: { lectureId: string; state: 
           <button type="button" onClick={() => void ask(text.trim() ? `${text.trim()}\n\n${t('Explain it simply.')}` : t('Explain the main idea of this lecture simply.'))}>
             {t('Explain it simply')}
           </button>
+          {drawing && (
+            <button type="button" aria-expanded={drawn} onClick={() => setDrawn(!drawn)}>{t('Draw it for me')}</button>
+          )}
           <a href={href('practice', lectureId)}>{t('Test me')}</a>
           <a href={href('material')}>{t('Summarise my file')}</a>
         </div>
+        {drawn && drawing && lecture.data && (
+          <figure className="nx-st-drawing nx-dl-drawing">
+            <div aria-hidden="true" dangerouslySetInnerHTML={{ __html: drawing.replace(/#0F172A/gi, 'currentColor') }} />
+            <figcaption dir="auto">{lecture.data.title}. {t('A drawing from the checked set.')}</figcaption>
+          </figure>
+        )}
         {!own && <a className="nx-link" href={href('stuck', lectureId)}>{t('What is in the way?')}</a>}
         {sessions.length > 0 && earlierList}
         <p className="nx-dl-ai">{t('Dalil is AI and can make mistakes. Check the line it shows you.')}</p>
@@ -720,18 +753,35 @@ function DalilTutor({ lectureId, state, onChange }: { lectureId: string; state: 
   return (
     <WithSlide slide={slide} doc={doc} lecture={lecture.data} onSlide={setSlide} onClose={() => { setSlide(null); setDoc(null); }}>
       <div className="nx-dl-book">
-        <div className="nx-dl-peek"><Dalil holds="behind-book" size={130} /></div>
+        {/* "I can't find it": Dalil is shown once, inside the book with the closed book */}
+        {page?.found !== false && <><div className="nx-dl-peek"><Dalil holds="behind-book" size={196} /></div><span className="nx-dl-paw" aria-hidden="true" /><span className="nx-dl-paw nx-dl-paw2" aria-hidden="true" /></>}
         <div className="nx-dl-cover">
           <div className="nx-dl-pages">
             <section className="nx-dl-left">
               <p className="nx-dl-label">{t('You asked')}</p>
-              {question?.quote && <p className="nx-faint"><bdi>“{question.quote.text.length > 160 ? `${question.quote.text.slice(0, 160)}…` : question.quote.text}”</bdi></p>}
+              {question?.quote && (
+                <div className="nx-dl-quoted">
+                  <Dalil holds="selected-part" size={56} />
+                  <p className="nx-faint"><bdi>“{question.quote.text.length > 160 ? `${question.quote.text.slice(0, 160)}…` : question.quote.text}”</bdi></p>
+                </div>
+              )}
               <h1 dir="auto">{question?.text}</h1>
+              {page?.found === false ? (
+                // nothing from the lecture answers it: one plain sentence, no general teaching and no guessed topic
+                <p className="nx-dl-nf">
+                  <strong dir="auto">
+                    {own || !lecture.data
+                      ? t('I can’t find this in your file, so I won’t guess.')
+                      : t('I can’t find this in lecture {n}, so I won’t guess.').replace('{n}', String(lecture.data.sequence))}
+                  </strong>
+                </p>
+              ) : (
               <ReadMode line={false} onAsk={(q) => { setQuote(q); input.current?.focus(); }}>
                 <Quotable from={t('Tutor answer')} messageId={shown.message_id}>
                   <div dir="auto"><Answer text={shown.text} onSlide={(n) => { setDoc(null); setSlide(n); }} current={slide} /></div>
                 </Quotable>
               </ReadMode>
+              )}
               <Sources quote={shown.quote} own={own} slide={slide} doc={doc} onDoc={(q) => { setSlide(null); setDoc(q); }} onSlide={(n) => { setDoc(null); setSlide(n); }} />
               {page?.found !== false ? (
                 <p>
@@ -1021,6 +1071,7 @@ export function PracticeSetup({ lectureId, topic: startTopic }: { lectureId: str
   const [job, setJob] = useState<Job | null>(null);
   const { busy, error, run } = useAction();
   const lecture = useLecture(lectureId || null);
+  useLectureMenu(lecture.data);
   const own = lecture.data ? !lecture.data.course_id : false;
   const weak = (progress?.review ?? []).filter((r) => r.lecture_id === lectureId).map((r) => r.topic);
 
@@ -1135,6 +1186,7 @@ interface Checked {
   correct_option_id: string;
   correct: boolean;
   explanation: string;
+  concept?: string | null; // only after the answer is locked
 }
 
 /** The pencil circling the right answer (update spec D1). Decoration only: the words say it too. */
@@ -1175,6 +1227,7 @@ export function QuizTake({ quizId }: { quizId: string }) {
   const [at, setAt] = useState(0);
   const { busy, error, run } = useAction();
   const lecture = useLecture(quiz.data?.lecture_id ?? null);
+  useLectureMenu(lecture.data);
   const moved = useRef(false);
 
   useEffect(() => {
@@ -1266,6 +1319,11 @@ export function QuizTake({ quizId }: { quizId: string }) {
         </fieldset>
         {done && (
           <div className="nx-qz-why" aria-live="polite">
+            {(() => {
+              // a small drawing beside the explanation only when the checked list has one for this concept
+              const sketch = done.concept ? sketchFor(done.concept) : null;
+              return sketch ? <span className="nx-qz-pic" aria-hidden="true" dangerouslySetInnerHTML={{ __html: sketch }} /> : null;
+            })()}
             <Dalil holds="quiz" size={72} />
             <p>
               <strong>{t(done.correct ? 'Right.' : 'The right answer is circled.')}</strong>
@@ -1341,6 +1399,7 @@ export function QuizResult({ attemptId }: { attemptId: string }) {
   const result = useLoad<Result>(`/education/student/attempts/${attemptId}`);
   const quiz = useLoad<QuizData>(result.data ? `/education/student/quizzes/${result.data.quiz_id}` : null);
   const lecture = useLecture(quiz.data?.lecture_id ?? null);
+  useLectureMenu(lecture.data);
   const [slide, setSlide] = useState<number | null>(null);
 
   if (result.error) return <div className="nx-main"><Failed text={result.error} onRetry={result.reload} /></div>;

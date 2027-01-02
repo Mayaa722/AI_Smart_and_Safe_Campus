@@ -47,10 +47,21 @@ export const pick = <T,>(list: T[], day: string) => list[[...day].reduce((n, c) 
 export const DIM_LINES = ['One word about your day is enough.', 'Your light is a little dim. One check-in brings it back.', 'Not every day has to be good. How was this one?'];
 export const ENDS_LINES = ['{days} of light. Let’s not let it go out tonight.', 'I’m keeping your light until midnight. Just say hi.', 'Your streak ends at midnight. One check-in keeps it.'];
 
+export interface ChatCard {
+  activity_id: string;
+  key?: string;
+  kind: string;
+  title: string;
+  duration_minutes: number;
+  helped_last: boolean;
+}
+
 export interface ChatMessage {
   sender: 'STUDENT' | 'BLOOM';
   kind: 'MESSAGE' | 'HELP' | 'ACTIVITY' | 'NO_REPLY';
   text: string;
+  activities?: ChatCard[]; // chosen by the server's code, never by the AI (update spec A2 "Chat")
+  calm?: boolean; // panic words: one button to "I'm here with you"
 }
 
 export const MOODS = ['Very low', 'Low', 'Okay', 'Good', 'Very good'];

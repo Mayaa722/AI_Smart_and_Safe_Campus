@@ -92,3 +92,6 @@ jobs:
       - name: Check the types and build
         run: npm run build
         working-directory: frontend/${{ matrix.site }}
+      - name: Run the website's own tests
+        run: npm test --if-present
+        working-directory: frontend/${{ matrix.site }}
