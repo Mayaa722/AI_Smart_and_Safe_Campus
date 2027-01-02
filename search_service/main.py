@@ -70,6 +70,14 @@ class Engine:
             retriever = self.retrievers[doc_id]
             return retriever.search(queries[0], top_k) if len(queries) == 1 else retriever.search_many(queries)
 
+    def similarity(self, texts: list[str], candidates: list[str]) -> list[list[float]]:
+        """How close in meaning each text is to each candidate: cosine of the bge-m3 embeddings (multilingual, so an
+        Arabic sentence can match an English one). Used for Dalil's lit line."""
+        from smartcampus.index import embedder
+        with self.lock:
+            model = embedder(self.settings["embedding_model"])
+            return (model.encode(texts) @ model.encode(candidates).T).round(4).tolist()
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -95,6 +103,11 @@ class LectureIn(BaseModel):
     pages: list[dict] = Field(min_length=1, max_length=200)
 
 
+class SimilarityIn(BaseModel):
+    texts: list[str] = Field(min_length=1, max_length=40)
+    candidates: list[str] = Field(min_length=1, max_length=400)
+
+
 class SearchIn(BaseModel):
     queries: list[str] = Field(min_length=1, max_length=4)
     top_k: int | None = Field(default=None, ge=1, le=30)
@@ -118,6 +131,14 @@ def search(body: SearchIn, doc_id: str = Path(pattern=DOC_ID)):
         return app.state.engine.search(doc_id, body.queries, body.top_k)
     except LookupError as error:
         raise HTTPException(status.HTTP_404_NOT_FOUND, str(error))
+
+
+@app.post("/similarity", dependencies=[Depends(service_key)])
+def similarity(body: SimilarityIn):
+    """Added for Dalil's lit line (Maya, 2 January 2027). Only compares the texts it is sent; nothing is saved."""
+    if any(len(t) > 2000 or not re.search(r"\w", t) for t in body.texts + body.candidates):
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Empty or too long text")
+    return {"scores": app.state.engine.similarity(body.texts, body.candidates)}
 
 
 @app.get("/health")

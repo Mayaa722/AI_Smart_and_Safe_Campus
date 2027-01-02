@@ -13,6 +13,14 @@ import { sketchFor } from '../sketches';
 import { useLectureMenu } from '../Shell';
 import { AdditionalTeaching, AiText, Empty, MathLine, ErrorLine, Failed, Loading, PencilJob, PencilN } from '../ui';
 import { Back, progressChanged, useStudent } from './shared';
+import { AR_UPDATE } from '../ar-update';
+
+/** Arabic when at least a third of the words are Arabic (as language_of in smartcampus/text.py). */
+export function isArabic(text: string | undefined): boolean {
+  const words = (text ?? '').match(/\p{L}+/gu) ?? [];
+  const arabic = words.filter((w) => /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/.test(w));
+  return words.length > 0 && arabic.length * 3 >= words.length;
+}
 
 interface LectureData {
   lecture_id: string;
@@ -768,11 +776,14 @@ function DalilTutor({ lectureId, state, onChange }: { lectureId: string; state: 
               <h1 dir="auto">{question?.text}</h1>
               {page?.found === false ? (
                 // nothing from the lecture answers it: one plain sentence, no general teaching and no guessed topic
+                // in the language of the question, whatever the page language is (Maya, 2 January 2027)
                 <p className="nx-dl-nf">
                   <strong dir="auto">
-                    {own || !lecture.data
-                      ? t('I can’t find this in your file, so I won’t guess.')
-                      : t('I can’t find this in lecture {n}, so I won’t guess.').replace('{n}', String(lecture.data.sequence))}
+                    {(() => {
+                      const key = own || !lecture.data ? 'I can’t find this in your file, so I won’t guess.' : 'I can’t find this in lecture {n}, so I won’t guess.';
+                      const said = isArabic(question?.text) ? (AR_UPDATE[key] ?? key) : key;
+                      return said.replace('{n}', String(lecture.data?.sequence ?? ''));
+                    })()}
                   </strong>
                 </p>
               ) : (
@@ -836,17 +847,27 @@ function DalilTutor({ lectureId, state, onChange }: { lectureId: string; state: 
   );
 }
 
-/** Paragraphs that cite no slide go into an "Additional teaching" block. */
-function Answer({ text, onSlide, current }: { text: string; onSlide: (n: number) => void; current: number | null }) {
-  const cites = /\[(?:slides?|Slides?)\s*[\d,\s]+\]/;
-  const parts = text.split(/\n{2,}/);
+/** What the tutor itself labels "Additional teaching:" (the prompt asks for that label) is shown under
+ * "Not from your lecture" (Maya, 2 January 2027). An addition without the label is only reported, never guessed. */
+export const EXTRA_LABEL = /^\s*(?:\*\*)?\s*(?:Additional teaching|شرح إضافي|تعليم إضافي)\s*:\s*(?:\*\*)?\s*/i;
+
+// the label can also come after a sentence in the middle of a paragraph (gemini, 2 January 2027)
+const INLINE_LABEL = /([.!?\u061f\]])[ \t]+(?=(?:\*\*)?\s*(?:Additional teaching|شرح إضافي|تعليم إضافي)\s*:)/gi;
+
+export function answerGroups(text: string): { cited: boolean; text: string }[] {
   const groups: { cited: boolean; text: string }[] = [];
-  parts.forEach((p) => {
-    const cited = cites.test(p) || /^\s*#/.test(p);
+  text.replace(INLINE_LABEL, '$1\n\n').split(/\n{2,}/).forEach((p) => {
+    const cited = !EXTRA_LABEL.test(p);
+    const shown = cited ? p : p.replace(EXTRA_LABEL, '');
     const last = groups[groups.length - 1];
-    if (last && last.cited === cited) last.text += `\n\n${p}`;
-    else groups.push({ cited, text: p });
+    if (last && last.cited === cited) last.text += `\n\n${shown}`;
+    else groups.push({ cited, text: shown });
   });
+  return groups;
+}
+
+function Answer({ text, onSlide, current }: { text: string; onSlide: (n: number) => void; current: number | null }) {
+  const groups = answerGroups(text);
   return (
     <div className="nx-stack" style={{ gap: 10, minWidth: 0, flex: 1 }}>
       {groups.map((g, i) =>

@@ -7,14 +7,19 @@ import re
 
 from . import prompts, schemas
 from .evidence import attr
-from .text import word_count
+from .text import document_language, language_of, word_count
 
 # "why" is not a reference word: "Why is cosh^2 x - sinh^2 x = 1?" is complete, and rewriting it lost the formula (2026-11-29)
 REFERENCE_START = re.compile(r"^\s*(it|this|that|these|those|they|them|and|also|what about|how about)\b", re.I)
 
 
-def needs_rewrite(message: str, history: list[dict], quiz_context: dict | None) -> bool:
-    return bool(history or quiz_context or message.count("?") > 1 or REFERENCE_START.search(message))
+def needs_rewrite(message: str, history: list[dict], quiz_context: dict | None,
+                  lecture_language: str = "English") -> bool:
+    """A question in another language than the lecture always goes through the query step, which writes the search
+    query in the lecture's language (Maya, 2 January 2027). The Arabic question mark counts like "?"."""
+    marks = message.count("?") + message.count("\u061f")
+    return bool(history or quiz_context or marks > 1 or REFERENCE_START.search(message)
+                or language_of(message) != lecture_language)
 
 
 def format_history(history: list[dict], turns: int = 6, reply_chars: int = 300) -> str:
@@ -32,12 +37,13 @@ def format_history(history: list[dict], turns: int = 6, reply_chars: int = 300) 
 
 
 def prepare_queries(llm, document: dict, message: str, history: list[dict],
-                    quiz_context: dict | None = None, language: str = "English", force: bool = False) -> dict:
+                    quiz_context: dict | None = None, language: str | None = None, force: bool = False) -> dict:
     """force=True rewrites even a standalone question (used when the evidence gate is unsure)."""
     fallback = {"needs_lecture": True, "questions": [{"standalone_question": message, "search_query": message,
                                                       "is_followup": False, "resolved": True}],
                 "used_model": False}
-    if not force and not needs_rewrite(message, history, quiz_context):
+    language = language or document_language(document)
+    if not force and not needs_rewrite(message, history, quiz_context, language):
         return fallback
     sections = list(dict.fromkeys(p.get("section", "") for p in document["pages"] if p.get("section")))
     user = (f'<lecture name="{attr(document["name"])}" language="{attr(language)}">\n'
@@ -57,8 +63,12 @@ def prepare_queries(llm, document: dict, message: str, history: list[dict],
     # (big data q18), so the tutor got no slides and wrongly said "not covered" (2026-11-30).
     out["needs_lecture"] = bool(out["needs_lecture"] or out["questions"])
     limit = 3 * word_count(message) + 40
+    # A question in another language than the lecture: the model sometimes gives only the lecture's term ("dropout"
+    # for an Egyptian Arabic question, 2 January 2027). That term searches far better than the untranslated
+    # question, so one or two words are allowed here; in the lecture's own language the 3-20 words stay.
+    shortest = 1 if language_of(message) != language else 3
     valid = (len(out["questions"]) <= 4 and (out["questions"] or not out["needs_lecture"])
-             and all(3 <= word_count(q["search_query"]) <= 20 and word_count(q["standalone_question"]) <= limit
+             and all(shortest <= word_count(q["search_query"]) <= 20 and word_count(q["standalone_question"]) <= limit
                      for q in out["questions"]))
     if not valid:
         return {**fallback, "error": "rewrite failed code checks"}

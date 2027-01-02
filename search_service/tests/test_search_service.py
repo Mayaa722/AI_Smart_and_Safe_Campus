@@ -109,3 +109,12 @@ def test_does_not_start_without_a_key(monkeypatch):
     monkeypatch.setattr(main.settings, "search_service_key", "")
     with pytest.raises(SystemExit, match="SEARCH_SERVICE_KEY"):
         asyncio.run(main.lifespan(main.app).__aenter__())
+
+
+def test_similarity_compares_meanings_and_saves_nothing(client):
+    scores = client.post("/similarity", headers=KEY, json={
+        "texts": ["TCP delivery ordered"], "candidates": [TEXTS[1], TEXTS[3]]}).json()["scores"]
+    assert len(scores) == 1 and len(scores[0]) == 2 and scores[0][0] > scores[0][1]
+    assert client.post("/similarity", json={"texts": ["a b"], "candidates": ["a b"]}).status_code == 401
+    assert client.post("/similarity", headers=KEY, json={"texts": [" "], "candidates": ["a"]}).status_code == 422
+    assert client.post("/similarity", headers=KEY, json={"texts": [], "candidates": ["a"]}).status_code == 422

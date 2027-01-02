@@ -256,7 +256,7 @@ export function AdditionalTeaching({ children }: { children: ReactNode }) {
   const { t } = usePrefs();
   return (
     <div className="nx-extra">
-      <div className="nx-extra-label">{t('Additional teaching')}</div>
+      <div className="nx-extra-label">{t('Not from your lecture')}</div>
       {children}
     </div>
   );

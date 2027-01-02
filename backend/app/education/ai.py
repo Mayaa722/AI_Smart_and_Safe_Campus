@@ -54,6 +54,20 @@ def search_request(method: str, path: str, body: dict) -> httpx2.Response:
                           headers={"X-Service-Key": settings.search_service_key}, timeout=600)
 
 
+def similarity(texts: list[str], candidates: list[str]) -> list[list[float]] | None:
+    """How close in meaning each text is to each candidate, from the search service's multilingual model (Dalil's
+    lit line). None when the service cannot answer: then no line is lit."""
+    try:
+        response = search_request("POST", "/similarity", {"texts": texts[:40], "candidates": candidates[:400]})
+    except httpx2.HTTPError as error:
+        logger.warning("Search service unreachable for the lit line: %s", type(error).__name__)
+        return None
+    if response.status_code != 200:
+        logger.warning("Search service answered %s for the lit line", response.status_code)
+        return None
+    return response.json()["scores"]
+
+
 class RemoteRetriever:
     """Same methods as smartcampus.retrieve.Retriever, answered by the search service."""
 

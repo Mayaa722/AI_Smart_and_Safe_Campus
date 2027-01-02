@@ -89,3 +89,22 @@ def looks_garbled(text: str) -> bool:
 
 def word_count(text: str) -> int:
     return len(re.findall(r"\w+", text or ""))
+
+
+# ---------- language (Maya, 2 January 2027: Dalil in Arabic) ----------
+_ARABIC = re.compile(r"[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]")
+_WORD = re.compile(r"[^\W\d_]+")
+
+
+def language_of(text: str) -> str:
+    """"Arabic" when at least a third of the words are Arabic, else "English" (the lectures and questions we have).
+    Words, not letters: "الـ learning rate" is an Arabic question that keeps the English term."""
+    words = _WORD.findall(text or "")
+    if not words:
+        return "English"
+    return "Arabic" if sum(bool(_ARABIC.search(w)) for w in words) * 3 >= len(words) else "English"
+
+
+def document_language(document: dict) -> str:
+    """The main language of a lecture, from the text of its pages."""
+    return language_of(" ".join(p.get("text") or "" for p in document.get("pages", [])))

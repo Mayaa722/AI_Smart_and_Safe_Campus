@@ -421,4 +421,6 @@ export const AR_UPDATE: Record<string, string> = {
   'Round {n} of {of}': 'جولة {n} من {of}',
   'I can’t find this in lecture {n}, so I won’t guess.': 'ملقتش ده في محاضرة {n}، فمش هخمّن.',
   'I can’t find this in your file, so I won’t guess.': 'ملقتش ده في ملفك، فمش هخمّن.',
+  // Dalil in Arabic (Maya, 2 January 2027)
+  'Not from your lecture': 'مش من محاضرتك',
 };
