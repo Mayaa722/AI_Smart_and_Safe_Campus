@@ -187,7 +187,6 @@ export function ClinicPortal({ user, onSignOut, onExpired }: Props) {
           alarm="clinic"
           alarmId={unseen.request_id}
           key={unseen.request_id}
-          tone="fire"
           title="New medical request"
           clock={duration(since(unseen.created_at, now))}
           place={unseen.location}

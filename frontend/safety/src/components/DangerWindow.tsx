@@ -7,8 +7,7 @@ import { Footage } from './Footage';
 import type { RunningCamera } from './LiveMirror';
 
 interface WindowProps {
-  /** Its color: fire, smoke, violence, or clinic. Urgent is always red, like fire. */
-  tone: string;
+  /** Always red, also for smoke and violence: the other colors do not catch the eye. */
   title: string;
   clock?: string;
   picture?: ReactNode;
@@ -22,7 +21,7 @@ interface WindowProps {
 }
 
 /** A window over the page that cannot be put away: the only way on is its button. It rings until then. */
-export function WarningWindow({ alarm, alarmId, tone, title, clock, picture, place, children, button, onOpen }: WindowProps) {
+export function WarningWindow({ alarm, alarmId, title, clock, picture, place, children, button, onOpen }: WindowProps) {
   const dialog = useRef<HTMLDialogElement | null>(null);
   const show = () => {
     const element = dialog.current;
@@ -35,7 +34,7 @@ export function WarningWindow({ alarm, alarmId, tone, title, clock, picture, pla
   return (
     <dialog
       ref={dialog}
-      className={`warning-window ${tone}`}
+      className="warning-window"
       role="alertdialog"
       aria-labelledby="warning-title"
       aria-describedby="warning-text"
@@ -111,7 +110,6 @@ export function DangerWindow({
     <WarningWindow
       alarm="security"
       alarmId={`${i.incident_id} ${i.priority} ${i.event_type}`}
-      tone={fire || late ? 'fire' : i.event_type.toLowerCase()}
       title={fire ? 'Smoke became fire' : late ? `Urgent ${NAME[i.event_type].toLowerCase()}` : `${dangerName(i)} detected`}
       clock={fire ? undefined : duration(late ? passed : Math.max(0, REVIEW_SECONDS * 1000 - passed))}
       picture={<Footage incident={i} live={live} hasVideo={hasVideo} />}
