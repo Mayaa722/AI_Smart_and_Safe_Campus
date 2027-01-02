@@ -10,6 +10,7 @@ import uuid
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.config import settings
 from app.wellbeing.bloom import fixed_texts
 from app.wellbeing.models import CalmingActivity
 
@@ -44,11 +45,12 @@ IDS = {key: _id(key) for key in NEW}
 
 def _fixed_rows() -> list[dict]:
     """The three fixed activities, with the feelings they fit."""
-    fits = {"Slow breathing": (["panic"], "breathe"), "Five senses": (["panic"], "steps"), "Short walk": (["anxious"], "steps")}
+    fits = {"Slow breathing": (["panic"], "breathe", "breathe"), "Five senses": (["panic"], "steps", "senses"),
+            "Short walk": (["anxious"], "steps", "walk")}
     rows = []
     for activity_id, a in fixed_texts.ACTIVITIES.items():
-        feelings, kind = fits.get(a["title"], ([], "steps"))
-        rows.append({"activity_id": activity_id, "kind": kind, "feelings": feelings, **a})
+        feelings, kind, key = fits.get(a["title"], ([], "steps", None))
+        rows.append({"activity_id": activity_id, "key": key, "kind": kind, "feelings": feelings, **a})
     return rows
 
 
@@ -78,6 +80,40 @@ def listed(db: Session) -> list[dict]:
     approved = dict(db.execute(select(CalmingActivity.activity_id, CalmingActivity.approved_by)).all())
     return [{**{k: v for k, v in r.items() if k != "activity_id"}, "activity_id": str(r["activity_id"]),
              "approved_by": approved.get(r["activity_id"])} for r in all_rows()]
+
+
+def visible(db: Session) -> list[dict]:
+    """What students may see (Maya, 2027-01-02): with DEMO_MODE on, also the activities still waiting for the
+    therapist; with it off, only those with approved_by set. The Activities page and the chat cards both use this."""
+    return [a for a in listed(db) if settings.demo_mode or a["approved_by"]]
+
+
+# Part C: the two or three activities Joud offers for each feeling, in this order
+OFFERS = {
+    "anxious": ("worry", "plan", "walk"),
+    "sleep": ("story", "list", "words"),
+    "low": ("memory", "story", "tiny"),
+    "bored": ("lamps", "rather", "hello"),
+    "study": ("plan", "dalil", "lamps"),
+}
+
+
+def offers(db: Session, feeling: str, helped: set[uuid.UUID]) -> list[dict]:
+    """The cards for one feeling: only visible activities, what helped this student before first, at most three."""
+    shown = {a["key"]: a for a in visible(db) if a.get("key")}
+    chosen = [shown[k] for k in OFFERS.get(feeling, ()) if k in shown]
+    chosen.sort(key=lambda a: uuid.UUID(a["activity_id"]) not in helped)  # stable: keeps the Part C order otherwise
+    return [{**a, "helped_last": uuid.UUID(a["activity_id"]) in helped} for a in chosen[:3]]
+
+
+# "One good memory", "One tiny task" and "One small plan" open a chat. Joud starts it with a fixed sentence, so the
+# student is not left with an empty chat. Waiting for the therapist like every other sentence here.
+OPENERS = {
+    "memory": "Tell me about one good moment, big or small. I’m listening.",
+    "tiny": "Let’s find one small thing you can finish in two minutes. What is on your mind?",
+    "plan": "What is the next thing you need to do? We’ll make the first step smaller together.",
+}
+OPENER_IDS = {IDS[key]: key for key in OPENERS}
 
 
 def known(activity_id: uuid.UUID) -> bool:

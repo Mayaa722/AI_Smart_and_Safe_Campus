@@ -1,6 +1,6 @@
 /** Privacy and settings (update spec A2): the five switches, the new ones below (all off at first), the colour of the
  * space, and "Delete my data". Switches that do nothing yet stay marked "Coming soon · GRAD II". */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { apiFetch } from '../../api';
 import { usePrefs } from '../prefs';
 import { Dialog, HelpLine, useNamed } from './Talk';
@@ -62,9 +62,9 @@ export function Privacy({ consent, onConsent }: { consent: Consent | null; onCon
             <Switch {...common} k="streak" title={t('Show my streak')} text={t('Needs “Show my mood over time”. Hiding it deletes nothing.')}
               off={consent.trends ? undefined : t('Turn on “Show my mood over time” first.')} />
             <Switch {...common} k="reminder" title={named('Evening reminder from {name}')} text={t('At most one message a day, in the Nexora bell.')} />
-            <Switch {...common} k="grades" title={named('Let {name} notice my grades and due dates')} text={named('Used only by {name}, to choose a kind word. Professors, therapists and staff get nothing from it.')} />
             <Switch {...common} k="popups" title={named('{name}’s pop-ups around Nexora')} text={named('At most two a day. When this is off, {name} stays in Well-being.')} />
           </section>
+          <KeptWriting refresh={deleted} />
           <section className="card" style={{ marginTop: 16 }}>
             <h2 style={{ marginBottom: 12 }} id="nx-colour">{t('Colour of this space')}</h2>
             <div className="co" role="group" aria-labelledby="nx-colour">
@@ -86,6 +86,65 @@ export function Privacy({ consent, onConsent }: { consent: Consent | null; onCon
       <HelpLine consent={consent} />
       {deleting && <DeleteData onClose={() => setDeleting(false)} onDone={() => { forgetColour(); setDeleted(true); }} />}
     </>
+  );
+}
+
+interface Kept {
+  entry_id: string;
+  kind: 'worry' | 'list' | 'hello';
+  text: string;
+  created_at: string;
+}
+const KIND: Record<Kept['kind'], string> = { worry: 'Put the worry in a box', list: 'Write tomorrow’s list', hello: 'Write a hello to a friend' };
+
+/** What the student kept from "Put the worry in a box", tomorrow's list and a hello (GET /journal). Only the student
+ * can open it; it is stored encrypted, and "Delete my data" deletes all of it. */
+function KeptWriting({ refresh }: { refresh: boolean }) {
+  const { t, date } = usePrefs();
+  const [list, setList] = useState<Kept[] | null>(null);
+  const [open, setOpen] = useState('');
+  const [error, setError] = useState('');
+  useEffect(() => {
+    apiFetch<Kept[]>(`${WB}/journal`).then(setList, () => setList(null));
+  }, [refresh]);
+  const remove = async (id: string) => {
+    setError('');
+    try {
+      await apiFetch(`${WB}/journal/${id}`, { method: 'DELETE' });
+      setList((l) => (l ?? []).filter((k) => k.entry_id !== id));
+    } catch (e) {
+      setError((e as Error).message);
+    }
+  };
+  if (list === null) return null;
+  return (
+    <section className="card kw" style={{ marginTop: 16 }} aria-labelledby="nx-kept">
+      <h2 id="nx-kept">{t('What you kept')}</h2>
+      <p className="q" style={{ marginBottom: 8 }}>{t('Only you can open it. It is stored locked.')}</p>
+      {list.length === 0 ? (
+        <p className="q">{t('Nothing kept yet. When you write in the worry box, a list or a hello, you can choose to keep it.')}</p>
+      ) : (
+        <ul>
+          {list.map((k) => (
+            <li key={k.entry_id}>
+              <div className="kw-h">
+                <span>
+                  <b>{t(KIND[k.kind] ?? k.kind)}</b> · {date(k.created_at)}
+                </span>
+                <span className="row">
+                  <button type="button" className="nx-btn" aria-expanded={open === k.entry_id} onClick={() => setOpen(open === k.entry_id ? '' : k.entry_id)}>
+                    {open === k.entry_id ? t('Close') : t('Open')}
+                  </button>
+                  <button type="button" className="nx-btn" style={{ color: 'var(--bad)' }} onClick={() => void remove(k.entry_id)}>{t('Delete')}</button>
+                </span>
+              </div>
+              {open === k.entry_id && <p className="kw-t" dir="auto">{k.text}</p>}
+            </li>
+          ))}
+        </ul>
+      )}
+      {error && <p className="err" role="alert">{error}</p>}
+    </section>
   );
 }
 

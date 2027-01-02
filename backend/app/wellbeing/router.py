@@ -179,12 +179,12 @@ def help_options(who: Student):
 def list_activities(who: Student, db: Db, every: bool = False):
     """Without `every`: the three fixed activities, as before (the chat's activity buttons). With `every` (update part
     C): also Joud's new ones, with kind, feelings, approved_by (empty: still waiting for the therapist) and what helped
-    this student last time."""
+    this student last time. Waiting activities only while DEMO_MODE is on (activities.visible)."""
     if not every:
         return [fixed_texts.activity_view(activity_id) for activity_id in fixed_texts.ACTIVITIES]
     helped = set(db.scalars(select(ActivityFeedback.activity_id).where(
         ActivityFeedback.student_id == who.student_id, ActivityFeedback.answer == "YES")))
-    return [{**a, "helped_last": uuid.UUID(a["activity_id"]) in helped} for a in activities.listed(db)]
+    return [{**a, "helped_last": uuid.UUID(a["activity_id"]) in helped} for a in activities.visible(db)]
 
 
 class FeedbackIn(BaseModel):

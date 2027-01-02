@@ -9,7 +9,7 @@ from sqlalchemy import func, select
 from app.database import SessionLocal
 from app.core.models import Role
 from app.education import student as education_student
-from app.education.models import AnswerKey, Quiz, StudentAnswer
+from app.education.models import AnswerKey, LectureConcept, QuizQuestion, Quiz, StudentAnswer
 from tests.conftest import bearer
 from tests.test_education import (PROF, STUD, Caller, assert_no_answers, campus, fake_ai, published, quiz,  # noqa: F401
                                   ready, search)
@@ -155,3 +155,13 @@ def test_a_quiz_that_is_not_the_students_practice_quiz_is_never_checked(quiz, db
     _check(quiz.student, attempt_id, first["question_id"], _right(db, first), 404)
     quiz.student.get(f"{STUD}/attempts/{attempt_id}/checked", 404)
     assert db.scalar(select(func.count()).select_from(StudentAnswer)) == 0
+
+
+def test_the_concept_comes_back_only_with_the_checked_answer(quiz, db):
+    """For the small drawing beside the explanation (fix of 2027-01-02): the concept's name, after the answer is locked."""
+    attempt_id, [first, *_] = _start(quiz)
+    assert "concept" not in first  # not before the answer
+    checked = _check(quiz.student, attempt_id, first["question_id"], _wrong(db, first))
+    question = db.get(QuizQuestion, uuid.UUID(first["question_id"]))
+    expected = db.get(LectureConcept, question.concept_id).name if question.concept_id else None
+    assert checked["concept"] == expected

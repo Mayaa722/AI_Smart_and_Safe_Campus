@@ -235,12 +235,15 @@ export function Reading({ lectureId, contentId }: { lectureId: string; contentId
       {data.course_id ? <Back to={href('lecture', lectureId)} label={`${data.sequence}. ${data.title}`} /> : <Back to={href('material')} label={t('My material')} />}
       <WithSlide slide={slide} lecture={data} onClose={() => setSlide(null)}>
         <article className="nx-stack" style={{ gap: 18, maxWidth: 760 }}>
-          <div>
-            <h1 dir="auto">{note ? name(note) : data.title}</h1>
-            <p className="nx-muted" dir="auto">
-              {data.course_id ? `${t('Lecture')} ${data.sequence}. ` : ''}
-              {data.title}
-            </p>
+          <div className={data.course_id ? undefined : 'nx-st-head'}>
+            {!data.course_id && <Dalil holds="summary" size={96} />}
+            <div>
+              <h1 dir="auto">{note ? name(note) : data.title}</h1>
+              <p className="nx-muted" dir="auto">
+                {data.course_id ? `${t('Lecture')} ${data.sequence}. ` : ''}
+                {data.title}
+              </p>
+            </div>
           </div>
           {data.content.length > 1 && (
             <nav className="nx-seg" aria-label={t('Published for this lecture')}>
@@ -494,6 +497,8 @@ function DalilTutor({ lectureId, state, onChange }: { lectureId: string; state: 
   const [job, setJob] = useState<Job | null>(null);
   const [error, setError] = useState('');
   const [quote, setQuote] = useState<Quote | null>(() => takePending(lectureId));
+  const [quoted, setQuoted] = useState(false); // the question being answered is about a selected part
+  const [drawn, setDrawn] = useState(false); // "Draw it for me" in the room
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState<BookPage | null>(null);
   const [slide, setSlide] = useState<number | null>(null);
@@ -565,6 +570,7 @@ function DalilTutor({ lectureId, state, onChange }: { lectureId: string; state: 
         setSession(made);
       }
       const about = quote && { text: quote.text, content_id: quote.content_id, message_id: quote.message_id };
+      setQuoted(Boolean(quote));
       const started = await apiFetch<Job>(`${api}/tutor/${id}/messages`, { method: 'POST', body: JSON.stringify({ text: q, quote: about }) });
       setQuote(null);
       setJob(started);
@@ -667,7 +673,7 @@ function DalilTutor({ lectureId, state, onChange }: { lectureId: string; state: 
   if (asked) {
     return (
       <div className="nx-dl-wait" aria-live="polite">
-        <Dalil holds="find" size={150} />
+        <Dalil holds={quoted ? 'selected-part' : 'find'} size={150} />
         <p className="nx-dl-asked" dir="auto">{asked}</p>
         {job ? <PencilJob job={job} title={t('Dalil is looking in the lecture')} /> : <Loading />}
       </div>
@@ -676,9 +682,12 @@ function DalilTutor({ lectureId, state, onChange }: { lectureId: string; state: 
 
   // the room: no answer yet in this chat
   if (!shown) {
+    // "Draw it for me" only when the checked list has a drawing for this lecture (matched by its title, as the timer
+    // and "What is in the way?" do). No drawing: no button.
+    const drawing = !own && lecture.data ? sketchFor(lecture.data.title) : null;
     return (
       <div className="nx-dl-room">
-        <div className="nx-dl-arch"><Dalil holds="star" size={170} /></div>
+        <div className="nx-dl-arch"><Dalil holds={drawn && drawing ? 'draw' : quote ? 'selected-part' : 'star'} size={170} /></div>
         <h1>{t(state.levels ? 'How well do you know this lecture?' : 'Ask about this lecture')}</h1>
         <p className="nx-dl-sub">
           <bdi>{t('I’m Dalil.')} {title}.</bdi>{' '}
@@ -704,9 +713,18 @@ function DalilTutor({ lectureId, state, onChange }: { lectureId: string; state: 
           <button type="button" onClick={() => void ask(text.trim() ? `${text.trim()}\n\n${t('Explain it simply.')}` : t('Explain the main idea of this lecture simply.'))}>
             {t('Explain it simply')}
           </button>
+          {drawing && (
+            <button type="button" aria-expanded={drawn} onClick={() => setDrawn(!drawn)}>{t('Draw it for me')}</button>
+          )}
           <a href={href('practice', lectureId)}>{t('Test me')}</a>
           <a href={href('material')}>{t('Summarise my file')}</a>
         </div>
+        {drawn && drawing && lecture.data && (
+          <figure className="nx-st-drawing nx-dl-drawing">
+            <div aria-hidden="true" dangerouslySetInnerHTML={{ __html: drawing.replace(/#0F172A/gi, 'currentColor') }} />
+            <figcaption dir="auto">{lecture.data.title}. {t('A drawing from the checked set.')}</figcaption>
+          </figure>
+        )}
         {!own && <a className="nx-link" href={href('stuck', lectureId)}>{t('What is in the way?')}</a>}
         {sessions.length > 0 && earlierList}
         <p className="nx-dl-ai">{t('Dalil is AI and can make mistakes. Check the line it shows you.')}</p>
@@ -725,7 +743,12 @@ function DalilTutor({ lectureId, state, onChange }: { lectureId: string; state: 
           <div className="nx-dl-pages">
             <section className="nx-dl-left">
               <p className="nx-dl-label">{t('You asked')}</p>
-              {question?.quote && <p className="nx-faint"><bdi>“{question.quote.text.length > 160 ? `${question.quote.text.slice(0, 160)}…` : question.quote.text}”</bdi></p>}
+              {question?.quote && (
+                <div className="nx-dl-quoted">
+                  <Dalil holds="selected-part" size={56} />
+                  <p className="nx-faint"><bdi>“{question.quote.text.length > 160 ? `${question.quote.text.slice(0, 160)}…` : question.quote.text}”</bdi></p>
+                </div>
+              )}
               <h1 dir="auto">{question?.text}</h1>
               <ReadMode line={false} onAsk={(q) => { setQuote(q); input.current?.focus(); }}>
                 <Quotable from={t('Tutor answer')} messageId={shown.message_id}>
@@ -1135,6 +1158,7 @@ interface Checked {
   correct_option_id: string;
   correct: boolean;
   explanation: string;
+  concept?: string | null; // only after the answer is locked
 }
 
 /** The pencil circling the right answer (update spec D1). Decoration only: the words say it too. */
@@ -1266,6 +1290,11 @@ export function QuizTake({ quizId }: { quizId: string }) {
         </fieldset>
         {done && (
           <div className="nx-qz-why" aria-live="polite">
+            {(() => {
+              // a small drawing beside the explanation only when the checked list has one for this concept
+              const sketch = done.concept ? sketchFor(done.concept) : null;
+              return sketch ? <span className="nx-qz-pic" aria-hidden="true" dangerouslySetInnerHTML={{ __html: sketch }} /> : null;
+            })()}
             <Dalil holds="quiz" size={72} />
             <p>
               <strong>{t(done.correct ? 'Right.' : 'The right answer is circled.')}</strong>

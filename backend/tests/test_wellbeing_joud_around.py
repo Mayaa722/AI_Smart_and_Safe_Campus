@@ -6,6 +6,7 @@ from decimal import Decimal
 import pytest
 from sqlalchemy import func, select, text
 
+from app.config import settings
 from app.core.cairo_time import at
 from app.core.models import Role
 from app.education.models import (Course, Enrollment, Grade, GradeItem, Participant, Submission)
@@ -34,6 +35,12 @@ def student(client, signed_in, db):
 
 
 @pytest.fixture
+def demo(monkeypatch):
+    """Waiting activities are shown only while DEMO_MODE is on (activities.visible, Maya 2027-01-02)."""
+    monkeypatch.setattr(settings, "demo_mode", True)
+
+
+@pytest.fixture
 def clock(monkeypatch):
     def set_to(moment: datetime):
         monkeypatch.setattr(joud_around, "now", lambda: moment)
@@ -49,7 +56,7 @@ def popup(student, **params):
 
 # ---------- activities ----------
 
-def test_the_activities_are_the_approved_list_and_wait_for_the_therapist(student):
+def test_the_activities_are_the_approved_list_and_wait_for_the_therapist(student, demo):
     listed = student("GET", "/activities?every=true")
     titles = {a["title"] for a in listed}
     assert {"Slow breathing", "Five senses", "Short walk", "Light the lamps", "A quiet story",
@@ -58,7 +65,7 @@ def test_the_activities_are_the_approved_list_and_wait_for_the_therapist(student
     assert all(set(a["feelings"]) <= set(activities.FEELINGS) for a in listed)
 
 
-def test_did_this_help_is_kept_and_shows_what_helped_last_time(student, db):
+def test_did_this_help_is_kept_and_shows_what_helped_last_time(student, db, demo):
     story = next(a for a in student("GET", "/activities?every=true") if a.get("key") == "story")
     student("POST", f"/activities/{story['activity_id']}/feedback", {"answer": "YES"}, 201)
     student("POST", f"/activities/{story['activity_id']}/feedback", {"answer": "maybe"}, 422)
@@ -78,7 +85,7 @@ def test_private_writing_is_kept_only_when_chosen_and_encrypted(student, db):
     assert student("GET", "/journal") == []
 
 
-def test_delete_my_data_deletes_the_new_data_of_part_4(student, db):
+def test_delete_my_data_deletes_the_new_data_of_part_4(student, db, demo):
     story = next(a for a in student("GET", "/activities?every=true") if a.get("key") == "story")
     student("POST", f"/activities/{story['activity_id']}/feedback", {"answer": "A_LITTLE"}, 201)
     student("POST", "/journal", {"text": "milk, bread", "kind": "list"}, 201)

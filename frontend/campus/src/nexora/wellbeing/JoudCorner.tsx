@@ -11,6 +11,9 @@ import { useEmergency } from '../Shell';
 import { useDays, useNamed } from './Talk';
 import { DalilNote, type DalilNoteData } from '../student/DalilNote';
 import { type CheckIn, type Consent, type JoudState, WB, cairoToday } from './wbData';
+import type { StudentItem } from '../data';
+
+const EXAM_WEEK_DAYS = 7; // an exam in the calendar within this many days (as EXAM_CLOSE_DAYS in backend/app/core/limits.py)
 
 export type Place = 'home' | 'course' | 'lecture' | 'grades' | 'assignment' | 'calendar' | 'progress' | 'material' | 'other' | 'quiz' | 'read' | 'tutor';
 
@@ -51,11 +54,14 @@ function studiedMinutes(): number {
 }
 export const tookABreak = () => sessionStorage.removeItem('nx_study_since');
 
-/** The small words of a normal day (spec B2), chosen from what the page knows; none when nothing fits. */
-function smallWord(place: Place, now = new Date()): string {
+/** The small words of a normal day (spec B2), chosen from what the page knows; none when nothing fits.
+ * "Exam weeks" only with a real exam in the calendar and the grades switch on (examWeek). "Between lectures" is not
+ * used: Nexora has no lecture times (missing data). */
+function smallWord(place: Place, examWeek: boolean, now = new Date()): string {
   const h = Number(new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hourCycle: 'h23', timeZone: 'Africa/Cairo' }).format(now));
   const day = new Intl.DateTimeFormat('en-GB', { weekday: 'short', timeZone: 'Africa/Cairo' }).format(now);
   if (place === 'lecture') return 'Stuck on a part? Take a breath, then ask Dalil.';
+  if (examWeek) return 'One topic at a time. Want a small plan?';
   if (day === 'Fri' || day === 'Sat') return 'No lectures today. Tell me something good.'; // the Egyptian weekend
   if (h >= 5 && h < 12) return 'Good morning. What’s one thing you want from today?';
   if (h >= 18) return 'Long day? I have a two-minute story.';
@@ -72,6 +78,7 @@ export function JoudCorner({ place, courseId, itemId, timer = false }: { place: 
   const [lowToday, setLowToday] = useState(false);
   const [popup, setPopup] = useState<Popup | null>(null);
   const [word, setWord] = useState('');
+  const [examWeek, setExamWeek] = useState(false);
   const [open, setOpen] = useState(true);
   const wasEmergency = useRef(emergency);
   const hidden = place === 'tutor' || place === 'quiz' || place === 'read' || timer;
@@ -94,10 +101,23 @@ export function JoudCorner({ place, courseId, itemId, timer = false }: { place: 
     }, () => setPopup(null));
   }, [consent?.popups, hidden, emergency, place, courseId, itemId, timer]);
 
+  // "Let Joud notice my grades and due dates": only then does Joud look for an exam in the calendar
+  useEffect(() => {
+    if (!consent?.grades) {
+      setExamWeek(false);
+      return;
+    }
+    apiFetch<StudentItem[]>('/education/student/deadlines').then((items) => {
+      const soon = Date.now() + EXAM_WEEK_DAYS * 86_400_000;
+      setExamWeek(items.some((i) => i.kind === 'EXAM' && i.due_at && Date.parse(i.due_at) >= Date.now() && Date.parse(i.due_at) <= soon));
+    }, () => setExamWeek(false));
+  }, [consent?.grades]);
   useEffect(() => {
     ask();
-    setWord(smallWord(place));
-  }, [ask, place]);
+  }, [ask]);
+  useEffect(() => {
+    setWord(smallWord(place, examWeek));
+  }, [place, examWeek]);
   // the emergency ended while the page was open: the server knows if it was real and closed by Security
   useEffect(() => {
     if (wasEmergency.current && !emergency) ask();

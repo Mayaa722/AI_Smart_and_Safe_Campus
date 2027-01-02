@@ -215,3 +215,19 @@
   .nx-wb .fe { grid-template-columns: 1fr 1fr; }
   .nx-wb .ac, .nx-wb .cl { grid-template-columns: 1fr; }
 }
+
+/* fixes of 2027-01-02: six feelings, cards under Joud's reply, today's check-in, what you kept */
+.nx-wb .row5.fe { grid-template-columns: repeat(3, 1fr); max-width: 620px; }
+.nx-wb .ac.cc { margin-top: 12px; max-width: 600px; }
+.nx-wb .ac.cc > * { padding: 14px; }
+.nx-wb .tc { display: flex; align-items: center; justify-content: center; gap: 4px 12px; flex-wrap: wrap; margin: 12px auto 0; color: var(--muted); }
+.nx-wb .tc .txt { min-height: 36px; padding: 0 4px; }
+.nx-wb .br .dd { justify-content: center; margin-top: 8px; }
+.nx-wb .kw ul { list-style: none; margin: 0; padding: 0; }
+.nx-wb .kw li { border-top: 1px solid var(--hair); padding: 12px 0; }
+.nx-wb .kw-h { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.nx-wb .kw-t { white-space: pre-wrap; margin-top: 8px; background: var(--bg, transparent); border-radius: 10px; padding: 10px 12px; border: 1px solid var(--hair); }
+@media (max-width: 720px) {
+  .nx-wb .row5.fe { grid-template-columns: 1fr 1fr; }
+  .nx-wb .ac.cc { grid-template-columns: 1fr; }
+}

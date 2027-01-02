@@ -12,6 +12,7 @@ const W = 944;
 const H = 380;
 const HERE = 150;
 const MAX_STOPS = 5;
+const BUSY_WEEK = 4; // this many things due in the next 7 days make a busy week (picture edu-days)
 
 export function Pencil({ x, y, scale = 0.85 }: { x: number; y: number; scale?: number }) {
   return (
@@ -55,6 +56,10 @@ export function PencilPath({ next, due, loading, error, courses, firstDay, first
   const first = firstDay && nothingDue;
   const tomorrow = new Date(Date.now() + 86400000).toDateString();
   const examTomorrow = stops.find((i) => i.kind === 'EXAM' && new Date(i.due_at!).toDateString() === tomorrow);
+  const week = open.filter((i) => Date.parse(i.due_at!) <= Date.now() + 7 * 86400000).length;
+  // picture edu-days: the exam comes first; a busy week otherwise
+  const dayLine = first ? '' : examTomorrow ? t('One short review, then close the notebook.')
+    : week >= BUSY_WEEK ? t('{n} things are due this week. Start with the smallest one.').replace('{n}', String(week)) : '';
   const xs = stops.map((_, i) => Math.round(HERE + 200 + (i * (W - HERE - 260)) / Math.max(1, stops.length - 1 || 1)));
   const pts: [number, number][] = [[-10, 320], [first ? 40 : HERE, 262], ...xs.map((x, i) => [x, YS[i]] as [number, number]), [W + 16, 200]];
   const solid = curve(pts.slice(0, 2));
@@ -91,6 +96,7 @@ export function PencilPath({ next, due, loading, error, courses, firstDay, first
       <div className="nx-path-here">
         <p className="nx-muted">{t(first ? 'Your path starts here' : 'You are here')}</p>
         <h2 id="nx-path-h" dir="auto">{first ? t('Open your first lecture') : next ? next.title : t('Start with one lecture')}</h2>
+        {dayLine && <p className="nx-path-day">{examTomorrow && <strong>{t('Exam tomorrow')}. </strong>}{dayLine}</p>}
         <a className="nx-btn main" href={first ? firstLecture : next ? next.to : href('courses')}>
           {first ? t('Open the lecture') : next ? next.button : t('Choose a lecture')}
         </a>
