@@ -126,7 +126,9 @@ export function Talk({ consent, state, onConsent, onState }: {
     area.style.height = 'auto';
     area.style.height = `${Math.min(Math.max(area.scrollHeight, 52), 160)}px`;
   }, [input]);
-  useEffect(() => end.current?.scrollIntoView({ block: 'end' }), [messages, busy]);
+  useEffect(() => {
+    end.current?.scrollIntoView({ block: 'end' }); // newer browsers return a promise here, which is no clean-up function
+  }, [messages, busy]);
 
   const endChat = (id: string) => apiFetch(`${WB}/chats/${id}/end`, { method: 'POST' }).catch(() => {});
   const show = (id: string, list: ChatMessage[]) => {
