@@ -15,6 +15,7 @@ export interface AiSettingsView {
   keys: Record<'gemini' | 'groq' | 'openai' | 'openrouter', KeyState>;
   paid_today: { used: number; limit: number };
   paid_failure: { at: string; message: string } | null;
+  students_may_choose: boolean;
 }
 
 export const WRITER_LABEL: Record<Writer, string> = { gemini: 'Free: Gemini', luna: 'Paid: OpenAI Luna' };
@@ -36,6 +37,11 @@ export function AiSettings() {
   if (load.loading && !view) return <Loading />;
   if (!view) return <Failed text={load.error} onRetry={load.reload} />;
 
+  const letStudents = (on: boolean) =>
+    void run('students', async () => {
+      setFresh(await apiFetch<AiSettingsView>('/education/professor/ai-settings', { method: 'PUT', body: JSON.stringify({ students_may_choose: on }) }));
+    });
+
   const choose = (to: Writer) => {
     if (to === view.writer) return;
     if (needsAsking(view.writer, to) && !window.confirm(t('This uses paid calls. Continue?'))) return;
@@ -45,7 +51,7 @@ export function AiSettings() {
   };
 
   return (
-    <div className="nx-stack">
+    <div className="nx-main narrow">
       <PageTitle title={t('AI settings')} under={t('Who writes the summaries, explanations, tutor answers and quizzes.')} />
 
       {view.writer === 'luna' && view.paid_failure && (
@@ -72,6 +78,13 @@ export function AiSettings() {
           {t('The change is at once. Work that already started finishes with its old writer.')}{' '}
           {tf('startsAgainWith', { writer: t(WRITER_LABEL[view.default]) })}
         </p>
+        <label className="nx-aiset-let">
+          <input type="checkbox" checked={view.students_may_choose} disabled={busy !== ''} onChange={(e) => letStudents(e.target.checked)} />
+          <span>
+            <strong>{t('Let students choose Free or Paid')}</strong>
+            <small className="nx-muted">{t('Off when the backend starts again. Paid calls of everyone count in the same daily limit.')}</small>
+          </span>
+        </label>
       </section>
 
       <section className="nx-card nx-stack" aria-label={t('Keys')}>

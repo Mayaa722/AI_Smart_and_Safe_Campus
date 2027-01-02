@@ -90,6 +90,7 @@ class LectureIn(BaseModel):
 
 class ContentIn(BaseModel):
     content_type: ContentType
+    writer: Literal["gemini", "luna"] | None = None  # the page's Free / Paid switch; None = AI settings
     topic: Title | None = None
     # after a rejection: what the professor wants changed, shown on the new draft
     note: Annotated[str, StringConstraints(strip_whitespace=True, max_length=2000)] | None = None
@@ -106,7 +107,22 @@ class ReviewIn(BaseModel):
 
 
 class WriterIn(BaseModel):
-    writer: Literal["gemini", "luna"]
+    writer: Literal["gemini", "luna"] | None = None
+    students_may_choose: bool | None = None  # "Let students choose Free or Paid"
+
+
+class PageWriterIn(BaseModel):
+    writer: Literal["gemini", "luna"] | None = None  # the page's Free / Paid switch; None = AI settings
+
+
+def page_writer(auth: AuthContext, requested: str | None) -> str | None:
+    """The page's Free / Paid switch. The server refuses paid from a student unless a professor allows it."""
+    try:
+        return ai.page_writer(requested, auth.role == Role.PROFESSOR)
+    except PermissionError as error:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, str(error)) from None
+    except ai.AIError as error:
+        raise HTTPException(status.HTTP_409_CONFLICT, str(error)) from None
 
 
 @professor_router.get("/ai-settings")
@@ -118,12 +134,22 @@ def ai_settings(auth: AuthContext = Depends(professor_only)):
 @professor_router.put("/ai-settings")
 def choose_ai(body: WriterIn, auth: AuthContext = Depends(professor_only)):
     """Changes the writer at once, without a restart; work that already started keeps its writer."""
-    try:
-        ai.choose(body.writer)
-    except ai.AIError as error:
-        raise HTTPException(status.HTTP_409_CONFLICT, str(error)) from None
-    logger.info("AI writer changed to %s by a professor", body.writer)
+    if body.writer:
+        try:
+            ai.choose(body.writer)
+        except ai.AIError as error:
+            raise HTTPException(status.HTTP_409_CONFLICT, str(error)) from None
+        logger.info("AI writer changed to %s by a professor", body.writer)
+    if body.students_may_choose is not None:
+        ai.set_students_may_choose(body.students_may_choose)
+        logger.info("Students may choose Free or Paid: %s", body.students_may_choose)
     return ai.ai_settings()
+
+
+@professor_router.get("/ai-choice")
+def professor_ai_choice(auth: AuthContext = Depends(professor_only)):
+    """For the Free / Paid switch on the pages that use AI. Professors always see it."""
+    return {**ai.choice(), "can_choose": True}
 
 
 @professor_router.get("/courses")
@@ -196,7 +222,8 @@ def process_material(material_id: uuid.UUID, auth: AuthContext = Depends(profess
 def generate_content(lecture_id: uuid.UUID, body: ContentIn, auth: AuthContext = Depends(professor_only),
                      db: Session = Depends(get_db)):
     """Writes a summary, or an explanation of a topic. Checked by a second AI model before it is saved."""
-    return lectures.generate(db, auth.user.user_id, lecture_id, body.content_type, body.topic, body.note)
+    return lectures.generate(db, auth.user.user_id, lecture_id, body.content_type, body.topic, body.note,
+                             writer=page_writer(auth, body.writer))
 
 
 @professor_router.get("/content/{content_id}")
@@ -238,6 +265,7 @@ class QuoteIn(BaseModel):
 
 class MessageIn(BaseModel):
     text: Question
+    writer: Literal["gemini", "luna"] | None = None  # the page's Free / Paid switch; None = AI settings
     # "Ask about this question" after a quiz: both ids
     attempt_id: uuid.UUID | None = None
     question_id: uuid.UUID | None = None
@@ -252,6 +280,7 @@ class MessageIn(BaseModel):
 
 class PracticeIn(BaseModel):
     questions: int = Field(default=8, ge=3, le=15)
+    writer: Literal["gemini", "luna"] | None = None  # the page's Free / Paid switch; None = AI settings
     topic: Title | None = None
 
 
@@ -332,10 +361,16 @@ def process_own_file(lecture_id: uuid.UUID, auth: AuthContext = Depends(student_
 
 
 @student_router.post("/own-files/{lecture_id}/summary", status_code=ACCEPTED)
-def summarize_own_file(lecture_id: uuid.UUID, auth: AuthContext = Depends(student_only),
-                       db: Session = Depends(get_db)):
+def summarize_own_file(lecture_id: uuid.UUID, body: PageWriterIn | None = None,
+                       auth: AuthContext = Depends(student_only), db: Session = Depends(get_db)):
     """An AI summary that passed the automatic checks but that no professor reviewed."""
-    return own_files.summarize(db, auth.user.user_id, lecture_id)
+    return own_files.summarize(db, auth.user.user_id, lecture_id, writer=page_writer(auth, body and body.writer))
+
+
+@student_router.get("/ai-choice")
+def student_ai_choice(auth: AuthContext = Depends(student_only)):
+    """Students see the Free / Paid switch only when a professor lets them."""
+    return {**ai.choice(), "can_choose": ai.students_may_choose}
 
 
 @student_router.delete("/own-files/{lecture_id}", status_code=status.HTTP_204_NO_CONTENT)
@@ -378,7 +413,7 @@ def tutor_history(session_id: uuid.UUID, auth: AuthContext = Depends(student_onl
 def ask_tutor(session_id: uuid.UUID, body: MessageIn, auth: AuthContext = Depends(student_only),
               db: Session = Depends(get_db)):
     return student.ask(db, auth.user.user_id, session_id, body.text, body.attempt_id, body.question_id,
-                       body.quote and body.quote.model_dump())
+                       body.quote and body.quote.model_dump(), writer=page_writer(auth, body.writer))
 
 
 @student_router.get("/tutor/{session_id}/answers/{message_id}/page")
@@ -413,7 +448,8 @@ def delete_tutor_chat(session_id: uuid.UUID, auth: AuthContext = Depends(student
 @student_router.post("/lectures/{lecture_id}/quizzes", status_code=ACCEPTED)
 def new_practice_quiz(lecture_id: uuid.UUID, body: PracticeIn, auth: AuthContext = Depends(student_only),
                       db: Session = Depends(get_db)):
-    return student.new_quiz(db, auth.user.user_id, lecture_id, body.questions, body.topic)
+    return student.new_quiz(db, auth.user.user_id, lecture_id, body.questions, body.topic,
+                            writer=page_writer(auth, body.writer))
 
 
 @student_router.get("/lectures/{lecture_id}/quizzes")
@@ -469,6 +505,7 @@ def attempt_result(attempt_id: uuid.UUID, auth: AuthContext = Depends(student_on
 
 class ProfessorMessageIn(BaseModel):
     text: Question
+    writer: Literal["gemini", "luna"] | None = None  # the page's Free / Paid switch; None = AI settings
     quote: QuoteIn | None = None
 
 
@@ -497,7 +534,8 @@ def professor_tutor_history(session_id: uuid.UUID, auth: AuthContext = Depends(p
 @professor_router.post("/tutor/{session_id}/messages", status_code=ACCEPTED)
 def professor_ask_tutor(session_id: uuid.UUID, body: ProfessorMessageIn, auth: AuthContext = Depends(professor_only),
                         db: Session = Depends(get_db)):
-    return student.professor_ask(db, auth.user.user_id, session_id, body.text, body.quote and body.quote.model_dump())
+    return student.professor_ask(db, auth.user.user_id, session_id, body.text, body.quote and body.quote.model_dump(),
+                                 writer=page_writer(auth, body.writer))
 
 
 @professor_router.delete("/tutor/{session_id}", status_code=status.HTTP_204_NO_CONTENT)

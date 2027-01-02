@@ -453,4 +453,13 @@ export const AR_UPDATE: Record<string, string> = {
   'Use free': 'استخدم المجاني',
   'The AI could not give a usable answer. Please try again.': 'الذكاء الاصطناعي ماقدرش يدي إجابة تنفع. جرّب تاني.',
   'The free daily AI limit is reached. Please try again tomorrow.': 'وصلنا للحد اليومي المجاني للذكاء الاصطناعي. جرّب بكرة.',
+  // the Free / Paid switch on the pages that use AI (Maya 2 January 2027)
+  Free: 'مجاني',
+  Paid: 'مدفوع',
+  'Free or Paid': 'مجاني أو مدفوع',
+  'Written by': 'كتبه',
+  'Let students choose Free or Paid': 'خلّي الطلاب يختاروا مجاني أو مدفوع',
+  'Off when the backend starts again. Paid calls of everyone count in the same daily limit.': 'بيتقفل لما الخادم يشتغل من الأول. الطلبات المدفوعة لكل الناس بتتحسب في نفس الحد اليومي.',
+  'The daily limit of paid calls is reached. Use free, or try again tomorrow.': 'وصلنا للحد اليومي للطلبات المدفوعة. استخدم المجاني، أو جرّب بكرة.',
+  'Only your professor can let students use Paid.': 'الدكتور بس هو اللي يقدر يسمح للطلاب يستخدموا المدفوع.',
 };

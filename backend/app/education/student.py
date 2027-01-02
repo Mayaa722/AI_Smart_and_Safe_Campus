@@ -126,7 +126,7 @@ def lectures(db: Session, student_id: uuid.UUID, course_id: uuid.UUID) -> list[d
 def published_view(c: Content) -> dict:
     return {"content_id": str(c.content_id), "content_type": c.content_type, "title": c.body.get("title"),
             "text": ai.readable(c.body.get("text")), "slides": ai.slides_of(c.citations), "file_id": str(c.material_id),
-            "uncertainties": [ai.readable(u) for u in c.body.get("uncertainties", [])], "published_at": c.published_at}
+            "uncertainties": [ai.readable(u) for u in c.body.get("uncertainties", [])], "published_at": c.published_at, "writer": c.writer}
 
 
 # ---------- tutor ----------
@@ -164,7 +164,7 @@ def session_view(s: TutorSession) -> dict:
 def message_view(m: TutorMessage) -> dict:
     return {"message_id": str(m.message_id), "sender": m.sender, "text": ai.readable(m.text),
             "slides": ai.slides_of(m.citations), "quote": m.quote, "sent_at": m.sent_at,
-            "found": m.covered != "no" if m.sender == Sender.TUTOR.value else None}
+            "found": m.covered != "no" if m.sender == Sender.TUTOR.value else None, "writer": m.writer}
 
 
 def messages(db: Session, session_id: uuid.UUID) -> list[TutorMessage]:
@@ -173,7 +173,7 @@ def messages(db: Session, session_id: uuid.UUID) -> list[TutorMessage]:
 
 
 def ask(db: Session, student_id: uuid.UUID, session_id: uuid.UUID, text: str, attempt_id: uuid.UUID | None,
-        question_id: uuid.UUID | None, quote: dict | None = None) -> dict:
+        question_id: uuid.UUID | None, quote: dict | None = None, writer: str | None = None) -> dict:
     session = my_session(db, student_id, session_id)
     lecture, content = open_lecture(db, student_id, session.lecture_id)  # still enrolled and still published
     material_id = study_material(db, lecture, content)
@@ -189,7 +189,8 @@ def ask(db: Session, student_id: uuid.UUID, session_id: uuid.UUID, text: str, at
                       lambda progress: _ask(session_id, material_id, text, attempt_id, question_id, progress,
                                             checked),
                       about=session.lecture_id,
-                      steps=(ai.FIND, ai.WRITE, ai.CHECK) if settings.tutor_ai_checks else (ai.FIND, ai.WRITE))
+                      steps=(ai.FIND, ai.WRITE, ai.CHECK) if settings.tutor_ai_checks else (ai.FIND, ai.WRITE),
+                      writer=writer)
 
 
 # ---------- read mode: a question about a selected part ----------
@@ -340,7 +341,7 @@ def professor_session(db: Session, professor_id: uuid.UUID, session_id: uuid.UUI
 
 
 def professor_ask(db: Session, professor_id: uuid.UUID, session_id: uuid.UUID, text: str,
-                  quote: dict | None = None) -> dict:
+                  quote: dict | None = None, writer: str | None = None) -> dict:
     session = professor_session(db, professor_id, session_id)
     material = newest_ready(db, session.lecture_id)
     if material is None:
@@ -350,17 +351,20 @@ def professor_ask(db: Session, professor_id: uuid.UUID, session_id: uuid.UUID, t
     return jobs.start(professor_id, "TUTOR",
                       lambda progress: _ask(session_id, material.material_id, text, None, None, progress, checked),
                       about=session.lecture_id,
-                      steps=(ai.FIND, ai.WRITE, ai.CHECK) if settings.tutor_ai_checks else (ai.FIND, ai.WRITE))
+                      steps=(ai.FIND, ai.WRITE, ai.CHECK) if settings.tutor_ai_checks else (ai.FIND, ai.WRITE),
+                      writer=writer)
 
 
 # ---------- practice quizzes ----------
 
-def new_quiz(db: Session, student_id: uuid.UUID, lecture_id: uuid.UUID, questions: int, topic: str | None) -> dict:
+def new_quiz(db: Session, student_id: uuid.UUID, lecture_id: uuid.UUID, questions: int, topic: str | None,
+             writer: str | None = None) -> dict:
     lecture, content = open_lecture(db, student_id, lecture_id)
     material_id = study_material(db, lecture, content)
     return jobs.start(student_id, "PRACTICE_QUIZ",
                       lambda progress: _new_quiz(student_id, material_id, questions, topic, progress),
-                      about=lecture_id, steps=(ai.WRITE, ai.CHECK) if settings.practice_ai_checks else (ai.WRITE,))
+                      about=lecture_id, steps=(ai.WRITE, ai.CHECK) if settings.practice_ai_checks else (ai.WRITE,),
+                      writer=writer)
 
 
 def _new_quiz(student_id, material_id, count: int, topic: str | None, progress) -> dict:
@@ -441,7 +445,7 @@ def my_quiz(db: Session, student_id: uuid.UUID, quiz_id: uuid.UUID) -> Quiz:
 def quiz_view(quiz: Quiz) -> dict:
     """Before submitting: questions and options only. No key, explanation, cited slides or concept."""
     return {"quiz_id": str(quiz.quiz_id), "lecture_id": str(quiz.lecture_id), "difficulty": quiz.difficulty,
-            "created_at": quiz.created_at,
+            "created_at": quiz.created_at, "writer": quiz.writer,
             "questions": [{"question_id": str(q.question_id), "position": q.position, "prompt": q.prompt,
                            "points": q.points,
                            "options": [{"option_id": str(o.option_id), "text": o.text} for o in q.options]}

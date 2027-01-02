@@ -65,14 +65,14 @@ def process(db: Session, student_id: uuid.UUID, lecture_id: uuid.UUID) -> dict:
     return lectures.process(student_id, mine(db, student_id, lecture_id)[1])
 
 
-def summarize(db: Session, student_id: uuid.UUID, lecture_id: uuid.UUID) -> dict:
+def summarize(db: Session, student_id: uuid.UUID, lecture_id: uuid.UUID, writer: str | None = None) -> dict:
     _, material = mine(db, student_id, lecture_id)
     if material.status != MaterialStatus.READY.value:
         raise Refused("This file is not ready yet. Wait until it is processed.")
     material_id = material.material_id
     return jobs.start(student_id, "SUMMARIZE_OWN_FILE",
                       lambda progress: lectures.write_content(None, material_id, ContentType.SUMMARY, None, progress),
-                      about=lecture_id, steps=lectures.SUMMARY_STEPS)
+                      about=lecture_id, steps=lectures.SUMMARY_STEPS, writer=writer)
 
 
 def remove(db: Session, student_id: uuid.UUID, lecture_id: uuid.UUID) -> None:

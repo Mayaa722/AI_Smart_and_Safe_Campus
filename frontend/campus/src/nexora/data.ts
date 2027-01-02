@@ -171,6 +171,8 @@ export interface Content {
   reviewed_at: string | null;
   published_at: string | null;
   review_note: string | null;
+  /** gemini or luna; empty before 2 January 2027 */
+  writer?: string | null;
 }
 
 export interface Participant {

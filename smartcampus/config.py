@@ -4,6 +4,7 @@ from __future__ import annotations
 import copy
 import json
 import os
+import threading
 from pathlib import Path
 
 PACKAGE = Path(__file__).resolve().parent
@@ -55,6 +56,7 @@ class WriterNotReady(RuntimeError):
 
 
 _chosen: str | None = None  # set by a professor in AI settings; back to .env when the backend starts again
+_this_request = threading.local()  # the Free / Paid switch of one page: only for the request it started
 
 
 def env_writer() -> str:
@@ -66,19 +68,37 @@ def env_writer() -> str:
 
 
 def writer() -> str:
-    """The writer in use: the one a professor chose in AI settings, or else the one in .env."""
-    return _chosen or env_writer()
+    """The writer in use: the page's Free / Paid switch for this request, else AI settings, else .env."""
+    return getattr(_this_request, "name", None) or _chosen or env_writer()
+
+
+def writer_ready(name: str) -> None:
+    """A writer without its key is refused, never replaced."""
+    if name not in WRITERS:
+        raise WriterNotReady(f"{name} is not known. Use gemini or luna.")
+    key = WRITER_KEYS.get(name)
+    if key and not api_key(key):
+        raise WriterNotReady(f"{name} needs {key} in .env, and it is empty.")
+
+
+class for_this_request:
+    """with for_this_request("luna"): ... makes one job's AI calls use that writer; others keep theirs."""
+    def __init__(self, name: str | None):
+        self.name = name
+
+    def __enter__(self):
+        self.before = getattr(_this_request, "name", None)
+        _this_request.name = self.name
+
+    def __exit__(self, *exc):
+        _this_request.name = self.before
 
 
 def choose_writer(name: str) -> str:
     """AI settings: changes the writer at once, for work that starts after this. Only in memory (no table), so
     .env wins again after a restart. A writer without its key is refused, never replaced."""
     global _chosen
-    if name not in WRITERS:
-        raise WriterNotReady(f"{name} is not known. Use gemini or luna.")
-    key = WRITER_KEYS.get(name)
-    if key and not api_key(key):
-        raise WriterNotReady(f"{name} needs {key} in .env, and it is empty.")
+    writer_ready(name)
     _chosen = name
     return name
 

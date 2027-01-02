@@ -819,3 +819,13 @@ a.nx-st-way:hover b, button.nx-st-way:hover b { text-decoration: underline; }
 .nx-aiset-fail { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 16px 20px; border-radius: 12px;
   background: var(--badbg); border: 1px solid var(--badline); color: var(--ink); }
 .nx-aiset-fail strong { color: var(--bad); }
+.nx-aiset-let { display: flex; gap: 12px; align-items: flex-start; padding-top: 14px; border-top: 1px solid var(--hair); cursor: pointer; }
+.nx-aiset-let input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--primary); flex: none; }
+.nx-aiset-let span { display: flex; flex-direction: column; gap: 4px; }
+/* the Free / Paid switch on the pages that use AI */
+.nx-writer { align-self: center; }
+.nx-writer button { min-height: 32px; font-size: 14px; }
+.nx-writer button.on { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.nx-writer-tag { display: inline-block; margin-inline-start: 8px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--hair);
+  font-size: 12px; font-weight: 500; color: var(--muted); vertical-align: middle; font-family: inherit; }
+.nx-dl-box + .nx-writer { margin-top: 8px; }

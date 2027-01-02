@@ -12,6 +12,7 @@ import { useInCourse, useSession } from '../Shell';
 import { Back } from '../student/shared';
 import { AiText, Empty, ErrorLine, Failed, Icon, Line, Loading, PageTitle, PencilJob } from '../ui';
 import { draftName, useOverview, useRunningJob } from './Home';
+import { PageError, usePageWriter, WriterSwitch, WriterTag } from '../WriterSwitch';
 
 interface LectureDetail extends Lecture {
   materials: Material[];
@@ -185,6 +186,7 @@ export function NewDraft() {
   const [note, setNote] = useState(query.get('note') ?? '');
   const [job, setJob] = useState<Job | null>(null);
   const { busy, error, run } = useAction();
+  const w = usePageWriter('/education/professor');
   const ready = detail.data?.materials.some((m) => m.status === 'READY');
 
   const concepts = detail.data?.concepts ?? [];
@@ -197,14 +199,14 @@ export function NewDraft() {
         for (const c of concepts)
           await apiFetch<Job>(`/education/professor/lectures/${lecture}/content`, {
             method: 'POST',
-            body: JSON.stringify({ content_type: 'EXPLANATION', topic: c.name, note: note.trim() || null }),
+            body: JSON.stringify({ content_type: 'EXPLANATION', topic: c.name, note: note.trim() || null, ...w.body() }),
           });
         go('review');
         return;
       }
       const started = await apiFetch<Job>(`/education/professor/lectures/${lecture}/content`, {
         method: 'POST',
-        body: JSON.stringify({ content_type: type, topic: type === 'EXPLANATION' ? topic.trim() : null, note: note.trim() || null }),
+        body: JSON.stringify({ content_type: type, topic: type === 'EXPLANATION' ? topic.trim() : null, note: note.trim() || null, ...w.body() }),
       });
       setJob(started);
       const result = await waitForJob(started.job_id, setJob).finally(() => setJob(null));
@@ -289,9 +291,10 @@ export function NewDraft() {
               {type === 'SUMMARY' && <span className="nx-help">{t('The summary writer does not take notes. Your note is kept with the draft so you can check it.')}</span>}
             </div>
           )}
-          <ErrorLine text={error} />
+          <PageError w={w} error={error} />
           <div className="nx-actions">
             <button type="button" className="nx-btn main" disabled={!ready || busy !== '' || (type === 'EXPLANATION' && !each && !topic.trim())} onClick={write}>{t(each ? 'Write the drafts' : 'Write the draft')}</button>
+            <WriterSwitch w={w} />
             <span className="nx-muted nx-small">{t('This can take several minutes. You can leave this page, and we’ll tell you when the draft is ready.')}</span>
           </div>
         </>
@@ -484,7 +487,7 @@ export function ReviewStudio({ contentId }: { contentId: string }) {
       <div className="nx-split">
         <div>
           <h1 dir="auto">{draftName({ ...c, lecture: lecture.data?.title ?? '' }, t)}</h1>
-          <p className="nx-muted" dir="auto">{lectureName} · {t('Version')} {c.version}</p>
+          <p className="nx-muted" dir="auto">{lectureName} · {t('Version')} {c.version} <WriterTag writer={c.writer} /></p>
         </div>
         <span className={`nx-msg ${c.status === 'PUBLISHED' ? 'good' : c.status === 'REJECTED' ? 'bad' : 'note'}`} style={{ padding: '6px 12px' }}>
           {{ VALIDATED: t('New draft'), APPROVED: t('Approved, not published yet'), PUBLISHED: t('Published'), REJECTED: t('Rejected') }[c.status]}

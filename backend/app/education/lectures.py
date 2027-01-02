@@ -99,7 +99,7 @@ def content_view(c: Content) -> dict:
             "title": c.body.get("title"), "text": ai.readable(c.body.get("text")), "slides": ai.slides_of(c.citations),
             "uncertainties": [ai.readable(u) for u in c.body.get("uncertainties", [])],
             "warnings": c.body.get("warnings", []), "created_at": c.created_at, "reviewed_at": c.reviewed_at,
-            "published_at": c.published_at, "review_note": c.review_note}
+            "published_at": c.published_at, "review_note": c.review_note, "writer": c.writer}
 
 
 # ---------- lectures and files ----------
@@ -286,7 +286,7 @@ def newest_ready(db: Session, lecture_id: uuid.UUID) -> LectureMaterial | None:
 
 
 def generate(db: Session, professor_id: uuid.UUID, lecture_id: uuid.UUID, content_type: ContentType,
-             topic: str | None, note: str | None = None) -> dict:
+             topic: str | None, note: str | None = None, writer: str | None = None) -> dict:
     my_lecture(db, professor_id, lecture_id)
     material = newest_ready(db, lecture_id)
     if material is None:
@@ -294,7 +294,8 @@ def generate(db: Session, professor_id: uuid.UUID, lecture_id: uuid.UUID, conten
     material_id = material.material_id
     return jobs.start(professor_id, f"GENERATE_{content_type.value}",
                       lambda progress: write_content(professor_id, material_id, content_type, topic, progress, note),
-                      about=lecture_id, steps=SUMMARY_STEPS if content_type == ContentType.SUMMARY else EXPLAIN_STEPS)
+                      about=lecture_id, steps=SUMMARY_STEPS if content_type == ContentType.SUMMARY else EXPLAIN_STEPS,
+                      writer=writer)
 
 
 def _write(lecture, content_type: ContentType, topic: str | None,

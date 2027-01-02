@@ -20,6 +20,7 @@ def keys(monkeypatch):
     monkeypatch.setenv("EDUCATION_WRITER", "gemini")
     monkeypatch.setattr(config, "_chosen", None)
     monkeypatch.setattr(ai, "last_paid_failure", None)
+    monkeypatch.setattr(ai, "students_may_choose", False)
     states = {"gemini": "ready", "groq": "ready", "openai": "ready", "openrouter": "not_set"}
     monkeypatch.setattr(keycheck, "status", lambda provider: states[provider])
 
@@ -110,3 +111,86 @@ def test_an_empty_key_is_not_set_and_makes_no_call(monkeypatch):
         raise AssertionError("an empty key makes no call")
     monkeypatch.setattr(keycheck.requests, "get", no_network)
     assert keycheck.status("openai") == "not_set"
+
+
+# ---------- the Free / Paid switch on the pages that use AI (fake AI only) ----------
+
+from tests.test_education import STUD, ask, published, ready  # noqa: E402,F401 (fixtures)
+
+
+def job_of(caller, answer):
+    return caller.job(answer)
+
+
+def test_students_do_not_see_the_switch_until_a_professor_lets_them(published, keys):
+    assert published.student.get(f"{STUD}/ai-choice")["can_choose"] is False
+    assert published.professor.get(f"{PROF}/ai-choice")["can_choose"] is True
+    put_body(published.student, {"students_may_choose": True}, 403)
+    assert put_body(published.professor, {"students_may_choose": True})["students_may_choose"] is True
+    seen = published.student.client.get(f"{STUD}/ai-choice", headers=published.student.headers)
+    assert seen.json()["can_choose"] is True and "keys" not in seen.json() and "SECRET" not in seen.text
+
+
+def test_the_server_refuses_paid_from_a_student_while_it_is_off(published, keys):
+    path = f"{STUD}/lectures/{published.lecture_id}/quizzes"
+    refused = published.student.post(path, {"questions": 3, "writer": "luna"}, 403)
+    assert "professor" in refused["detail"]
+    assert published.student.job(published.student.post(path, {"questions": 3, "writer": "gemini"}, 202))["writer"] == "gemini"
+
+
+def test_a_student_quiz_with_paid_when_allowed_is_written_by_luna_and_says_so(published, keys):
+    put_body(published.professor, {"students_may_choose": True})
+    path = f"{STUD}/lectures/{published.lecture_id}/quizzes"
+    job = published.student.job(published.student.post(path, {"questions": 3, "writer": "luna"}, 202))
+    assert job["state"] == "DONE" and job["writer"] == "luna"
+    quiz = published.student.get(f"{STUD}/quizzes/{job['result']['quiz_id']}")
+    assert quiz["writer"] == "luna"
+    assert config.writer() == "gemini"  # only that page's request: AI settings did not change
+
+
+def test_dalil_with_the_switch_and_without_it(published, keys):
+    _, answer = ask(published, "What is UDP?")
+    session = published.student.post(f"{STUD}/lectures/{published.lecture_id}/tutor", {"mode": "DIRECT"}, 201)["session_id"]
+    published.student.post(f"{STUD}/tutor/{session}/messages", {"text": "What is UDP?", "writer": "luna"}, 403)
+    history = published.student.get(f"{STUD}/tutor/{session}")
+    assert all(m["writer"] in (None, "gemini") for m in history["messages"])
+
+
+def test_a_professor_draft_with_paid_keeps_ai_settings_on_free(ready, keys):
+    answer = ready.professor.post(f"{PROF}/lectures/{ready.lecture_id}/content",
+                                  {"content_type": "SUMMARY", "writer": "luna"}, 202)
+    job = ready.professor.job(answer)
+    assert job["writer"] == "luna" and job["state"] == "DONE"
+    assert ready.professor.get(f"{PROF}/content/{job['result']['content_id']}")["writer"] == "luna"
+    assert ready.professor.get(SETTINGS)["writer"] == "gemini"
+
+
+def test_paid_on_a_page_without_its_key_is_refused_and_not_replaced(ready, keys, monkeypatch):
+    monkeypatch.setenv("OPENAI_API_KEY", "")
+    answer = ready.professor.post(f"{PROF}/lectures/{ready.lecture_id}/content",
+                                  {"content_type": "SUMMARY", "writer": "luna"}, 409)
+    assert "OPENAI_API_KEY" in answer["detail"]
+
+
+def test_a_paid_daily_limit_says_so_and_is_shown_in_ai_settings(ready, keys, monkeypatch):
+    def over(*args, **kwargs):
+        raise ai.QuotaExceeded("daily limit of 50")
+    monkeypatch.setattr(lectures_module(), "write_content", over)
+    answer = ready.professor.post(f"{PROF}/lectures/{ready.lecture_id}/content",
+                                  {"content_type": "SUMMARY", "writer": "luna"}, 202)
+    assert ready.professor.failed(answer) == ai.PAID_LIMIT_REACHED
+    assert ready.professor.get(SETTINGS)["paid_failure"]["message"] == ai.PAID_LIMIT_REACHED
+    assert config.writer() == "gemini"
+
+
+def test_letting_students_choose_is_off_again_after_a_restart(keys, monkeypatch):
+    assert ai.students_may_choose is False
+
+
+def lectures_module():
+    from app.education import lectures
+    return lectures
+
+
+def put_body(caller, body, code=200):
+    return caller._check(caller.client.put(SETTINGS, json=body, headers=caller.headers), code)

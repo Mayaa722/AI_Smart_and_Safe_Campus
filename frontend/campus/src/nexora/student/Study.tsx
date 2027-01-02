@@ -14,6 +14,7 @@ import { useLectureMenu } from '../Shell';
 import { AdditionalTeaching, AiText, Empty, MathLine, ErrorLine, Failed, Loading, PencilJob, PencilN } from '../ui';
 import { Back, progressChanged, useStudent } from './shared';
 import { AR_UPDATE } from '../ar-update';
+import { PageError, usePageWriter, WriterSwitch, WriterTag } from '../WriterSwitch';
 
 /** Arabic when at least a third of the words are Arabic (as language_of in smartcampus/text.py). */
 export function isArabic(text: string | undefined): boolean {
@@ -38,6 +39,7 @@ interface LectureData {
     uncertainties: string[];
     published_at: string;
     approved_by?: string | null;
+    writer?: string | null;
   }[];
   /** where its files open: the student's route, or the professor's for their own files */
   file_base?: string;
@@ -218,6 +220,7 @@ export function Reading({ lectureId, contentId }: { lectureId: string; contentId
   const [job, setJob] = useState<Job | null>(null);
   const { busy, error, run } = useAction();
   const own = ownFiles?.find((f) => f.lecture_id === lectureId);
+  const w = usePageWriter('/education/student');
 
   const follow = (started: Job) =>
     run('summary', async () => {
@@ -262,6 +265,7 @@ export function Reading({ lectureId, contentId }: { lectureId: string; contentId
               <p className="nx-muted" dir="auto">
                 {data.course_id ? `${t('Lecture')} ${data.sequence}. ` : ''}
                 {data.title}
+                {!data.course_id && note && <WriterTag writer={note.writer} />}
               </p>
             </div>
           </div>
@@ -285,15 +289,16 @@ export function Reading({ lectureId, contentId }: { lectureId: string; contentId
               ) : (
                 <>
                   <p>{t('Made from your file. No professor checked it.')}</p>
-                  <div>
-                    <button type="button" className="nx-btn main" disabled={busy !== ''} onClick={() => run('summary', async () => { await follow(await apiFetch<Job>(`/education/student/own-files/${lectureId}/summary`, { method: 'POST' })); await reloadOwn(); })}>
+                  <div className="nx-actions">
+                    <button type="button" className="nx-btn main" disabled={busy !== ''} onClick={() => run('summary', async () => { await follow(await apiFetch<Job>(`/education/student/own-files/${lectureId}/summary`, { method: 'POST', body: JSON.stringify(w.body()) })); await reloadOwn(); })}>
                       {t('Write the summary')}
                     </button>
+                    <WriterSwitch w={w} />
                   </div>
                   <p className="nx-help">{t('This can take several minutes.')}</p>
                 </>
               )}
-              <ErrorLine text={error} />
+              <PageError w={w} error={error} />
             </section>
           )}
           {!note && !own && <Empty title={t('Nothing published yet')} />}
@@ -426,6 +431,7 @@ interface Message {
   text: string;
   slides: number[];
   quote?: SavedQuote | null;
+  writer?: string | null;
 }
 
 // ---------- Dalil, the Tutor (update spec D4) ----------
@@ -506,6 +512,7 @@ function DalilTutor({ lectureId, state, onChange }: { lectureId: string; state: 
   const { t, tf, date } = usePrefs();
   const lecture = useChatLecture(lectureId, false);
   const api = '/education/student';
+  const w = usePageWriter(api);
   const [sessions, setSessions] = useState<ChatSession[]>([]);
   const [session, setSession] = useState<ChatSession | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
@@ -594,7 +601,7 @@ function DalilTutor({ lectureId, state, onChange }: { lectureId: string; state: 
       }
       const about = quote && { text: quote.text, content_id: quote.content_id, message_id: quote.message_id };
       setQuoted(Boolean(quote));
-      const started = await apiFetch<Job>(`${api}/tutor/${id}/messages`, { method: 'POST', body: JSON.stringify({ text: q, quote: about }) });
+      const started = await apiFetch<Job>(`${api}/tutor/${id}/messages`, { method: 'POST', body: JSON.stringify({ text: q, quote: about, ...w.body() }) });
       setQuote(null);
       setJob(started);
       await waitForJob(started.job_id, setJob);
@@ -640,6 +647,7 @@ function DalilTutor({ lectureId, state, onChange }: { lectureId: string; state: 
           <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 10h12M11 5l5 5-5 5" /></svg>
         </button>
       </form>
+      <WriterSwitch w={w} />
     </>
   );
   const earlierList = (
@@ -729,7 +737,7 @@ function DalilTutor({ lectureId, state, onChange }: { lectureId: string; state: 
             <p className="nx-dl-sub nx-small">{t('Dalil explains at your level. Only you can see this.')}</p>
           </>
         )}
-        <ErrorLine text={error} />
+        <PageError w={w} error={error} />
         {box(t(own ? 'Ask about this file' : 'Ask about this lecture'))}
         {helpLink}
         <div className="nx-dl-chips">
@@ -785,11 +793,13 @@ function DalilTutor({ lectureId, state, onChange }: { lectureId: string; state: 
                       return said.replace('{n}', String(lecture.data?.sequence ?? ''));
                     })()}
                   </strong>
+                  <WriterTag writer={shown.writer} />
                 </p>
               ) : (
               <ReadMode line={false} onAsk={(q) => { setQuote(q); input.current?.focus(); }}>
                 <Quotable from={t('Tutor answer')} messageId={shown.message_id}>
                   <div dir="auto"><Answer text={shown.text} onSlide={(n) => { setDoc(null); setSlide(n); }} current={slide} /></div>
+                  <WriterTag writer={shown.writer} />
                 </Quotable>
               </ReadMode>
               )}
@@ -835,7 +845,7 @@ function DalilTutor({ lectureId, state, onChange }: { lectureId: string; state: 
             </section>
           </div>
         </div>
-        <ErrorLine text={error} />
+        <PageError w={w} error={error} />
         <div className="nx-dl-under">
           {box(t('Turn the page with a new question'))}
           {helpLink}
@@ -888,6 +898,7 @@ export function Chat({ lectureId, professor = false }: { lectureId: string; prof
   const { t, tf } = usePrefs();
   const lecture = useChatLecture(lectureId, professor);
   const api = professor ? '/education/professor' : '/education/student';
+  const w = usePageWriter(api);
   const [mode, setMode] = useState('DIRECT');
   const [sessionId, setSessionId] = useState('');
   const [messages, setMessages] = useState<Message[]>([]);
@@ -949,7 +960,7 @@ export function Chat({ lectureId, professor = false }: { lectureId: string; prof
         setSessionId(id);
       }
       const about = quote && { text: quote.text, content_id: quote.content_id, message_id: quote.message_id };
-      const started = await apiFetch<Job>(`${api}/tutor/${id}/messages`, { method: 'POST', body: JSON.stringify({ text: question, quote: about }) });
+      const started = await apiFetch<Job>(`${api}/tutor/${id}/messages`, { method: 'POST', body: JSON.stringify({ text: question, quote: about, ...w.body() }) });
       setQuote(null);
       setJob(started);
       await waitForJob(started.job_id, setJob);
@@ -1000,6 +1011,7 @@ export function Chat({ lectureId, professor = false }: { lectureId: string; prof
                   <Quotable from={t('Tutor answer')} messageId={m.message_id}>
                     <Answer text={m.text} onSlide={(n) => { setDoc(null); setSlide(n); }} current={slide} />
                   </Quotable>
+                  <WriterTag writer={m.writer} />
                   <Sources quote={m.quote} own={own} slide={slide} doc={doc} onDoc={(q) => { setSlide(null); setDoc(q); }} onSlide={(n) => { setDoc(null); setSlide(n); }} />
                 </div>
               </div>
@@ -1026,7 +1038,7 @@ export function Chat({ lectureId, professor = false }: { lectureId: string; prof
         </div>
       )}
 
-      <ErrorLine text={error} />
+      <PageError w={w} error={error} />
       {quote && <QuoteBox quote={quote} onRemove={() => setQuote(null)} />}
       <form onSubmit={send} style={{ display: 'flex', gap: 10 }}>
         <input
@@ -1044,6 +1056,7 @@ export function Chat({ lectureId, professor = false }: { lectureId: string; prof
           {t('Ask')}
         </button>
       </form>
+      <WriterSwitch w={w} />
       <p className="nx-ai-line">
         {t(own ? 'No person checks these answers, so open the page to be sure. Only you can see this chat.' : 'No person checks these answers, so open the slide to be sure. Only you can see this chat.')}{' '}
         {t('Select any part of an answer to ask about it.')}
@@ -1091,6 +1104,7 @@ export function PracticeSetup({ lectureId, topic: startTopic }: { lectureId: str
   const [n, setN] = useState(5);
   const [job, setJob] = useState<Job | null>(null);
   const { busy, error, run } = useAction();
+  const w = usePageWriter('/education/student');
   const lecture = useLecture(lectureId || null);
   useLectureMenu(lecture.data);
   const own = lecture.data ? !lecture.data.course_id : false;
@@ -1112,7 +1126,7 @@ export function PracticeSetup({ lectureId, topic: startTopic }: { lectureId: str
     run('make', async () => {
       const started = await apiFetch<Job>(`/education/student/lectures/${lectureId}/quizzes`, {
         method: 'POST',
-        body: JSON.stringify({ questions: n, topic: cover === 'topic' && topic.trim() ? topic.trim() : null }),
+        body: JSON.stringify({ questions: n, topic: cover === 'topic' && topic.trim() ? topic.trim() : null, ...w.body() }),
       });
       setJob(started);
       const made = await waitForJob(started.job_id, setJob).finally(() => setJob(null));
@@ -1179,12 +1193,13 @@ export function PracticeSetup({ lectureId, topic: startTopic }: { lectureId: str
           <span className="nx-muted nx-small">{t('From 3 to 15')}</span>
         </div>
       </section>
-      <ErrorLine text={error} />
+      <PageError w={w} error={error} />
       <div className="nx-actions">
         <button type="button" className="nx-btn main" disabled={!lectureId || busy !== '' || (cover === 'topic' && !topic.trim())} onClick={make}>
           {t('Make my quiz')}
         </button>
         <span className="nx-muted nx-small">{count(n, 'question')}</span>
+        <WriterSwitch w={w} />
       </div>
       <p className="nx-ai-line">
         {t(own ? '3 questions take about a minute, and more take longer. AI writes them from your file, and no person checks them.' : '3 questions take about a minute, and more take longer. AI writes them from the slides, and no person checks them.')}
@@ -1198,6 +1213,7 @@ export function PracticeSetup({ lectureId, topic: startTopic }: { lectureId: str
 interface QuizData {
   quiz_id: string;
   lecture_id: string;
+  writer?: string | null;
   questions: { question_id: string; position: number; prompt: string; options: { option_id: string; text: string }[] }[];
 }
 
@@ -1307,7 +1323,7 @@ export function QuizTake({ quizId }: { quizId: string }) {
       <div className="nx-split">
         <div>
           <h1>{tf('question', { n: at + 1, of: questions.length })}</h1>
-          <p className="nx-muted" dir="auto">{lecture.data?.title}</p>
+          <p className="nx-muted" dir="auto">{lecture.data?.title} <WriterTag writer={quiz.data?.writer} /></p>
         </div>
         <span className="nx-muted nx-small" aria-live="polite">
           {tf('ofTotal', { n: Object.keys(chosen).length, of: questions.length })} {t('answered')}

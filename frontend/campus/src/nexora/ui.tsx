@@ -167,6 +167,9 @@ export function Pencil({ part, label, big = false }: { part: number; label: stri
 }
 
 /** An AI request that is running: the pencil follows the server's own steps. */
+/** The requests whose writer the page can choose, so the small "Gemini" or "Luna" shows while they work. */
+const WRITES = ['TUTOR', 'PRACTICE_QUIZ', 'GENERATE', 'SUMMARIZE_OWN_FILE'];
+
 export function PencilJob({ job, title, note }: { job: Job; title: string; note?: string }) {
   const { t, tf } = usePrefs();
   const steps = job.steps.length ? job.steps : [t('Waiting to start')];
@@ -176,7 +179,12 @@ export function PencilJob({ job, title, note }: { job: Job; title: string; note?
   return (
     <section className="nx-working" aria-live="polite">
       <div className="nx-split">
-        <h2 style={{ fontSize: 19 }}>{title}</h2>
+        <h2 style={{ fontSize: 19 }}>
+          {title}
+          {job.writer && WRITES.includes(job.kind.replace(/_(SUMMARY|EXPLANATION)$/, '')) && (
+            <span className="nx-writer-tag">{job.writer === 'luna' ? 'Luna' : 'Gemini'}</span>
+          )}
+        </h2>
         {!queued && count > 1 && <span className="nx-small">{tf('stepOf', { n: job.step + 1, of: count })}</span>}
       </div>
       <Pencil part={done} label={queued ? t('Waiting to start') : t(steps[job.step] ?? '')} big />
