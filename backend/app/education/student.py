@@ -486,18 +486,17 @@ def my_attempt(db: Session, student_id: uuid.UUID, attempt_id: uuid.UUID | None,
     return attempt
 
 
-def _locked(db: Session, attempt_id: uuid.UUID) -> dict[uuid.UUID, StudentAnswer]:
-    """Answers already checked one at a time (update spec D1): saved and locked, they can't change any more."""
+def _saved(db: Session, attempt_id: uuid.UUID) -> dict[uuid.UUID, StudentAnswer]:
+    """The choices saved so far in this attempt. They can change until the student presses Finish."""
     return {a.question_id: a for a in db.scalars(select(StudentAnswer).where(StudentAnswer.attempt_id == attempt_id))}
 
 
 def check_answer(db: Session, student_id: uuid.UUID, attempt_id: uuid.UUID, question_id: uuid.UUID,
                  option_id: uuid.UUID) -> dict:
-    """The pencil circles the right answer after each question (update spec D1, Maya 2027-01-01).
-    Only on the student's own practice attempt that is still open. The answer is saved and locked FIRST, in one
-    statement, so a second try on the same question (also at the same moment) keeps the first answer. Only then the
-    right answer of THIS question is returned; the other questions' answers are never sent."""
-    attempt = my_attempt(db, student_id, attempt_id, lock=True)  # waits for a submit or another check of this attempt
+    """Saves one choice of the student's own practice attempt that is still open, so the quiz can go on later
+    (Maya 2027-01-02: step 4). A new choice for the same question replaces the old one. It says nothing about whether
+    the choice is right: the answers come only after Finish."""
+    attempt = my_attempt(db, student_id, attempt_id, lock=True)  # waits for a submit or another save of this attempt
     if attempt.status != AttemptStatus.IN_PROGRESS.value:
         raise Refused("This attempt was already submitted")
     quiz = my_quiz(db, student_id, attempt.quiz_id)  # SELF_PRACTICE quizzes of this student only
@@ -508,41 +507,42 @@ def check_answer(db: Session, student_id: uuid.UUID, attempt_id: uuid.UUID, ques
         raise Refused("An answer is not one of the question's options", 422)
     db.execute(insert(StudentAnswer).values(answer_id=uuid.uuid4(), attempt_id=attempt_id, question_id=question_id,
                                             selected_option_id=option_id)
-               .on_conflict_do_nothing(constraint="uq_student_answer_question"))
+               .on_conflict_do_update(constraint="uq_student_answer_question",
+                                      set_={"selected_option_id": option_id}))
     db.commit()
-    return _checked_view(db, question, _locked(db, attempt_id)[question_id])
+    return _saved_view(_saved(db, attempt_id)[question_id])
 
 
-def _checked_view(db: Session, question: QuizQuestion, given: StudentAnswer) -> dict:
-    key = db.get(AnswerKey, question.question_id)
-    return {"question_id": str(question.question_id), "selected_option_id": str(given.selected_option_id),
-            "correct_option_id": str(key.correct_option_id), "correct": given.selected_option_id == key.correct_option_id,
-            "explanation": ai.readable(key.explanation),
-            # only after the answer is locked: the page shows a drawing from the checked set when one fits the concept
-            "concept": concept.name if (concept := question.concept_id and db.get(LectureConcept, question.concept_id)) else None}
+def _saved_view(given: StudentAnswer) -> dict:
+    return {"question_id": str(given.question_id), "selected_option_id": str(given.selected_option_id)}
 
 
 def checked_answers(db: Session, student_id: uuid.UUID, attempt_id: uuid.UUID) -> list[dict]:
-    """The locked answers of an open attempt, for when the student comes back to the page. Only questions that were
-    answered: nothing about the others."""
+    """The saved choices of an open attempt, for when the student comes back to the page: only the choices, nothing
+    about whether they are right."""
     attempt = my_attempt(db, student_id, attempt_id)
     quiz = my_quiz(db, student_id, attempt.quiz_id)
     if attempt.status != AttemptStatus.IN_PROGRESS.value:
         return []
-    locked = _locked(db, attempt_id)
-    return [_checked_view(db, q, locked[q.question_id]) for q in quiz.questions if q.question_id in locked]
+    saved = _saved(db, attempt_id)
+    return [_saved_view(saved[q.question_id]) for q in quiz.questions if q.question_id in saved]
 
 
 def submit(db: Session, student_id: uuid.UUID, attempt_id: uuid.UUID, answers: dict[uuid.UUID, uuid.UUID]) -> dict:
-    """Graded by code, not by AI. Every question needs an answer. An answer checked and locked before keeps its value."""
+    """Graded by code, not by AI. Every question needs an answer. The answers sent now win over the saved choices; a
+    saved choice counts for a question that is not sent. After this nothing can change any more."""
     attempt = my_attempt(db, student_id, attempt_id, lock=True)
     if attempt.status != AttemptStatus.IN_PROGRESS.value:
         raise Refused("This attempt was already submitted")
     quiz = my_quiz(db, student_id, attempt.quiz_id)
-    locked = _locked(db, attempt_id)
-    answers = {**answers, **{q: a.selected_option_id for q, a in locked.items()}}
-    if set(answers) != {q.question_id for q in quiz.questions}:
-        raise Refused("Answer every question of this quiz before submitting", 422)
+    saved = _saved(db, attempt_id)
+    answers = {**{q: a.selected_option_id for q, a in saved.items()}, **answers}
+    if set(answers) - {q.question_id for q in quiz.questions}:
+        raise Refused("An answer is not one of the question's options", 422)
+    empty = [q.position for q in quiz.questions if q.question_id not in answers]
+    if empty:
+        raise Refused("Answer every question of this quiz before submitting. Not answered yet: "
+                      + ", ".join(map(str, empty)), 422)
     if any(answers[q.question_id] not in {o.option_id for o in q.options} for q in quiz.questions):
         raise Refused("An answer is not one of the question's options", 422)
     score = Decimal(0)
@@ -551,12 +551,13 @@ def submit(db: Session, student_id: uuid.UUID, attempt_id: uuid.UUID, answers: d
         correct = answers[q.question_id] == key.correct_option_id
         points = Decimal(q.points if correct else 0)
         score += points
-        row = locked.get(q.question_id)
+        row = saved.get(q.question_id)
         if row is None:
             row = StudentAnswer(answer_id=uuid.uuid4(), attempt_id=attempt_id, question_id=q.question_id,
                                 selected_option_id=answers[q.question_id])
             db.add(row)
-            db.flush()
+        row.selected_option_id = answers[q.question_id]
+        db.flush()
         db.add(QuestionEvaluation(answer_id=row.answer_id, awarded_points=points, correct=correct,
                                   explanation=key.explanation))
     attempt.status, attempt.submitted_at = AttemptStatus.SUBMITTED.value, now()
@@ -614,10 +615,13 @@ def review(db: Session, student_id: uuid.UUID, attempt_id: uuid.UUID) -> dict:
                       "awarded_points": float(evaluation.awarded_points),
                       "explanation": ai.readable(evaluation.explanation), "slides": ai.slides_of(q.citations),
                       "concept": concept.name if concept else None})
+    concepts = concept_views(practised, _readable_now(db, student_id, quiz.lecture_id))
     return {"attempt_id": str(attempt_id), "quiz_id": str(quiz.quiz_id), "submitted_at": attempt.submitted_at,
             "score": float(total.score), "max_score": float(total.max_score), "items": items,
-            "revision": [c for c in concept_views(practised, _readable_now(db, student_id, quiz.lecture_id))
-                         if c["weak"]]}
+            "revision": [c for c in concepts if c["weak"]],
+            # every concept of this quiz, for the "Concepts in this quiz" table (weakest first)
+            "concepts": [{"concept": c["concept"], "answered": c["answered"], "correct": c["correct"], "weak": c["weak"]}
+                         for c in concepts]}
 
 
 def _readable_now(db: Session, student_id: uuid.UUID, lecture_id: uuid.UUID) -> list[Content]:

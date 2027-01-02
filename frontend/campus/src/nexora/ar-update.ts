@@ -423,4 +423,8 @@ export const AR_UPDATE: Record<string, string> = {
   'I can’t find this in your file, so I won’t guess.': 'ملقتش ده في ملفك، فمش هخمّن.',
   // Dalil in Arabic (Maya, 2 January 2027)
   'Not from your lecture': 'مش من محاضرتك',
+  // the quiz: answers only after Finish (step 4, Maya 2 January 2027)
+  answered: 'متجاوب',
+  'You can change your answer until you press Finish. The answers come after Finish.': 'الإجابة ممكن تتغير لحد ما نضغط إنهاء. الإجابات الصح بتظهر بعد الإنهاء.',
+  'Why the other options are wrong': 'ليه الاختيارات التانية غلط',
 };

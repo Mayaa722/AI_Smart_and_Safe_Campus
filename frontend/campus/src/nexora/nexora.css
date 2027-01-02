@@ -486,8 +486,38 @@ textarea.nx-input { min-height: 110px; resize: vertical; line-height: 1.5; }
 .nx-qz-why { align-self: end; display: flex; flex-direction: column; gap: 14px; border-inline-start: 3px solid var(--teal); padding-inline-start: 20px; font-size: 17px; }
 .nx-qz-why p { margin: 0; }
 .nx-qz-why strong { font-weight: 600; }
+/* step 4 (Maya 2027-01-02): the choice is only marked as chosen; the pencil circles the right answer after Finish */
+button.nx-qz-o.mine { background: var(--off); box-shadow: inset 0 0 0 2px var(--teal); }
+.nx-qz-note { align-self: end; margin: 0; }
+.nx-qz-result { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+.nx-qz-result > aside { flex: 1 1 300px; }
+.nx-qz-list { flex: 999 1 560px; min-width: 0; margin: 0; padding: 0; list-style: none; background: var(--surface);
+  border: 1px solid var(--hair); border-radius: 16px; }
+.nx-qz-item { padding: 22px 28px; display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; }
+.nx-qz-item + .nx-qz-item { border-top: 1px solid var(--hair); }
+.nx-qz-n { font-family: Cairo, sans-serif; font-weight: 700; font-size: 17px; color: var(--muted); }
+.nx-qz-all { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.nx-qz-o.static { cursor: default; font-size: 17px; min-height: 48px; flex-wrap: wrap; gap: 4px 12px; padding-inline-end: 8px; }
+.nx-qz-t { position: relative; display: inline-block; max-width: 100%; }
+.nx-qz-o.static .nx-qz-circle.fit { position: absolute; inset-inline-start: -24px; top: -13px; width: calc(100% + 48px);
+  height: calc(100% + 26px); }
+[dir='rtl'] .nx-qz-o.static .nx-qz-circle.fit .ring { transform-origin: 77px 37px; }
+.nx-qz-tag { font-size: 14px; font-weight: 600; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 0 8px; }
+.nx-qz-reason { display: flex; gap: 14px; align-items: flex-start; color: var(--muted); }
+.nx-qz-reason.warm { background: var(--warnbg); color: var(--ink); border-radius: 8px; padding: 12px 14px; }
+.nx-qz-reason .nx-qz-pic { flex: none; width: 96px; height: 76px; }
+.nx-qz-others summary { cursor: pointer; color: var(--linkh, var(--teal)); font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.nx-qz-others ul { margin: 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 10px; }
+.nx-qz-concepts { width: 100%; border-collapse: collapse; font-size: 16px; }
+.nx-qz-concepts th { text-align: start; font-weight: 400; }
+.nx-qz-concepts th, .nx-qz-concepts td { padding: 10px 0; border-top: 1px solid var(--hair); }
+.nx-qz-concepts td { text-align: end; font-weight: 600; white-space: nowrap; }
+/* drawn when the question comes into view; simply there with reduced motion */
+.nx-qz-wait .nx-qz-circle .ring { animation: none; stroke-dashoffset: 1; }
+@media (prefers-reduced-motion: reduce) { .nx-qz-wait .nx-qz-circle .ring { stroke-dashoffset: 0; } }
 @media (max-width: 899px) {
   .nx-qz-sheet { grid-template-columns: 1fr; padding: 28px 24px; gap: 24px; }
+  .nx-qz-item { padding: 18px 16px; }
   .nx-qz-q legend { font-size: 22px; }
   .nx-qz-o { font-size: 19px; }
 }
