@@ -427,4 +427,12 @@ export const AR_UPDATE: Record<string, string> = {
   answered: 'متجاوب',
   'You can change your answer until you press Finish. The answers come after Finish.': 'الإجابة ممكن تتغير لحد ما نضغط إنهاء. الإجابات الصح بتظهر بعد الإنهاء.',
   'Why the other options are wrong': 'ليه الاختيارات التانية غلط',
+  // the calendar key (Maya 2 January 2027)
+  Key: 'معنى الرموز',
+  // the gradebook (Maya 2 January 2027)
+  'All grades': 'كل الدرجات',
+  'Edit grades': 'تعديل الدرجات',
+  Email: 'الإيميل',
+  Hidden: 'مخفية',
+  'Shown: students can see the grades of that column. Hidden: only you can see them.': 'ظاهرة: الطلاب يقدروا يشوفوا درجات العمود ده. مخفية: محدش يشوفها غيرك.',
 };

@@ -557,6 +557,9 @@ export function ProfessorCalendar() {
       sub: `${i.course_title}, ${date(i.due_at!, { hour: '2-digit', minute: '2-digit' })}`,
       to: href('work', i.item_id),
       note: i.draft ? t('draft, only you see it') : i.kind === 'EXAM' ? t('exam') : i.to_grade ? `${i.to_grade} ${t('to grade')}` : undefined,
+      kind: i.kind,
+      courseId: i.course_id,
+      course: i.course_title,
     }));
   return <Calendar entries={entries} title={t('Calendar')} />;
 }

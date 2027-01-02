@@ -11,7 +11,7 @@ from app.config import settings
 from app.database import engine
 from app.education.models import (Course, CourseAssignment, Enrollment, GeneratedEducationalContent, Lecture,
                                   LectureMaterial)
-from app.education.seed import seed_demo_course
+from app.education.seed import seed_demo_course, seed_demo_work
 from tests.test_roles import TEST_PASSWORDS
 
 APPROVED = {"course", "course_assignment", "enrollment", "lecture", "lecture_material", "lecture_concept",
@@ -70,3 +70,16 @@ def test_demo_course_is_safe_to_create_twice(db):
     assert seed_demo_course(db).startswith("created") and seed_demo_course(db).startswith("exists")
     for table in (Course, CourseAssignment, Enrollment):
         assert db.scalar(select(func.count()).select_from(table)) == 1
+
+
+def test_demo_work_is_safe_to_create_twice_and_keeps_the_draft_from_students(db):
+    from app.education.models import Grade, GradeItem, Participant, Submission
+    seed_demo_users(db, settings.model_copy(update=TEST_PASSWORDS))
+    seed_demo_course(db)
+    assert seed_demo_work(db).startswith("created") and seed_demo_work(db).startswith("exists")
+    counts = {t.__name__: db.scalar(select(func.count()).select_from(t)) for t in (Participant, GradeItem, Grade, Submission)}
+    assert counts == {"Participant": 5, "GradeItem": 4, "Grade": 10, "Submission": 1}
+    items = {i.title: i for i in db.scalars(select(GradeItem))}
+    assert sum(i.shown_at is None for i in items.values()) == 1  # one draft
+    assert items["Assignment 1: Activation functions"].published_at is not None  # graded and shown
+    assert items["Midterm exam"].published_at is None  # graded, still hidden

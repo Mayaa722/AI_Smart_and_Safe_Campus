@@ -486,6 +486,11 @@ textarea.nx-input { min-height: 110px; resize: vertical; line-height: 1.5; }
 .nx-qz-why { align-self: end; display: flex; flex-direction: column; gap: 14px; border-inline-start: 3px solid var(--teal); padding-inline-start: 20px; font-size: 17px; }
 .nx-qz-why p { margin: 0; }
 .nx-qz-why strong { font-weight: 600; }
+/* the calendar: an icon for each kind, and its key (Maya 2027-01-02) */
+.nx-cal a .nx-cal-ic { flex: none; vertical-align: -2px; margin-inline-end: 4px; }
+.nx-cal-ic { color: var(--teal); }
+.nx-cal-key { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--muted); font-size: 14px; }
+.nx-cal-key li { display: inline-flex; align-items: center; gap: 6px; }
 /* step 4 (Maya 2027-01-02): the choice is only marked as chosen; the pencil circles the right answer after Finish */
 button.nx-qz-o.mine { background: var(--off); box-shadow: inset 0 0 0 2px var(--teal); }
 .nx-qz-note { align-self: end; margin: 0; }
