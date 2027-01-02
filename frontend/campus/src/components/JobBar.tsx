@@ -15,6 +15,8 @@ export interface Job {
   seconds: number;
   result: any;
   error: string | null;
+  /** Who writes: gemini (free) or luna (paid), fixed when the request started. */
+  writer?: 'gemini' | 'luna';
 }
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;

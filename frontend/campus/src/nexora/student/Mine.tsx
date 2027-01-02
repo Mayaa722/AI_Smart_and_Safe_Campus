@@ -116,6 +116,9 @@ export function StudentCalendar() {
       sub: `${i.course_title ?? ''}, ${date(i.due_at!, { hour: '2-digit', minute: '2-digit' })}`,
       to: i.kind === 'EXAM' ? href('course', i.course_id, 'assignments') : href('assignment', i.item_id),
       note: i.kind === 'EXAM' ? t('exam') : i.submission ? t('handed in') : t('to hand in'),
+      kind: i.kind,
+      courseId: i.course_id,
+      course: i.course_title ?? i.course_code ?? '',
     }));
   return <Calendar entries={entries} title={t('Calendar')} />;
 }

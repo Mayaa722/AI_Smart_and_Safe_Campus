@@ -7,6 +7,9 @@ import logging
 import os
 import re
 import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
 from pathlib import Path
 
 import httpx2
@@ -20,10 +23,11 @@ if str(ROOT) not in sys.path:
 
 from smartcampus import calls  # noqa: E402
 from smartcampus.checks import CITATION, SLIDE_ID, inline_citations  # noqa: E402
-from smartcampus.config import WriterNotReady, check_writer, load_settings  # noqa: E402
+from smartcampus.config import (RUNS_DIR, WriterNotReady, check_writer, choose_writer, env_writer,  # noqa: E402
+                                 for_this_request, load_models, load_settings, writer, writer_ready)
 from smartcampus.ingest import ingest, lecture_dir, load_document  # noqa: E402
 from smartcampus.lecture import Lecture as AILecture  # noqa: E402
-from smartcampus.llm import QuotaExceeded  # noqa: E402
+from smartcampus.llm import Ledger, QuotaExceeded  # noqa: E402
 
 logger = logging.getLogger(__name__)
 calls.set_limit(settings.ai_daily_call_limit)
@@ -34,6 +38,7 @@ class AIError(Exception):
 
 
 LIMIT_REACHED = "The free daily AI limit is reached. Please try again tomorrow."
+PAID_LIMIT_REACHED = "The daily limit of paid calls is reached. Use free, or try again tomorrow."
 
 
 def friendly(error: str | None) -> str:
@@ -52,6 +57,20 @@ def friendly(error: str | None) -> str:
 def search_request(method: str, path: str, body: dict) -> httpx2.Response:
     return httpx2.request(method, settings.search_service_url.rstrip("/") + path, json=body,
                           headers={"X-Service-Key": settings.search_service_key}, timeout=600)
+
+
+def similarity(texts: list[str], candidates: list[str]) -> list[list[float]] | None:
+    """How close in meaning each text is to each candidate, from the search service's multilingual model (Dalil's
+    lit line). None when the service cannot answer: then no line is lit."""
+    try:
+        response = search_request("POST", "/similarity", {"texts": texts[:40], "candidates": candidates[:400]})
+    except httpx2.HTTPError as error:
+        logger.warning("Search service unreachable for the lit line: %s", type(error).__name__)
+        return None
+    if response.status_code != 200:
+        logger.warning("Search service answered %s for the lit line", response.status_code)
+        return None
+    return response.json()["scores"]
 
 
 class RemoteRetriever:
@@ -137,6 +156,75 @@ def check_ai_writer() -> str:
         raise
     logger.info("Education writer: %s", name)
     return name
+
+
+# ---------- AI settings (professors): free gemini or paid luna ----------
+
+PAID_MODEL = "gpt-6-luna"
+last_paid_failure: dict | None = None  # {"at", "message"}: shown in AI settings with "Use free", never acted on alone
+
+
+def note_failure(reason: str, used: str | None = None) -> None:
+    """A request failed while the paid writer was in use: AI settings says so."""
+    global last_paid_failure
+    if (used or writer()) == "luna":
+        last_paid_failure = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "message": reason}
+
+
+def choose(name: str) -> str:
+    global last_paid_failure
+    try:
+        chosen = choose_writer(name)
+    except WriterNotReady as error:
+        raise AIError(str(error)) from None
+    last_paid_failure = None
+    logger.info("Education writer: %s (chosen in AI settings)", chosen)
+    return chosen
+
+
+students_may_choose = False  # "Let students choose Free or Paid": off at start, and off again after a restart
+
+
+def set_students_may_choose(on: bool) -> None:
+    global students_may_choose
+    students_may_choose = on
+
+
+def page_writer(requested: str | None, is_professor: bool) -> str | None:
+    """A page's Free / Paid switch. None keeps AI settings. Students may ask for paid only when a professor lets
+    them; a writer without its key is refused, never replaced."""
+    if requested is None:
+        return None
+    if requested == "luna" and not is_professor and not students_may_choose:
+        raise PermissionError("Only your professor can let students use Paid.")
+    try:
+        writer_ready(requested)
+    except WriterNotReady as error:
+        raise AIError(str(error)) from None
+    return requested
+
+
+def paid_today() -> dict:
+    """Paid calls in the last 24 hours and the daily limit, from the same ledger that stops them."""
+    spec = load_models().get(PAID_MODEL, {})
+    ledger = Ledger(Path(RUNS_DIR) / "ledger" / f"{PAID_MODEL}.json", 1, spec.get("rpd", 0), 1,
+                    spec.get("daily_reset") or "rolling")
+    return {"used": ledger.day_count(ledger._load(), time.time()), "limit": spec.get("rpd", 0)}
+
+
+def ai_settings() -> dict:
+    """What the AI settings page shows. Key states only: never a key or any part of one."""
+    from smartcampus import keycheck
+    names = ("gemini", "groq", "openai", "openrouter")
+    with ThreadPoolExecutor(max_workers=len(names)) as pool:
+        states = dict(zip(names, pool.map(keycheck.status, names)))
+    return {"writer": writer(), "default": env_writer(), "keys": states, "paid_today": paid_today(),
+            "paid_failure": last_paid_failure, "students_may_choose": students_may_choose}
+
+
+def choice() -> dict:
+    """For the pages' Free / Paid switch: no key states, nothing secret."""
+    return {"writer": writer(), "students_may_choose": students_may_choose, "paid_today": paid_today()}
 
 
 def make_llms() -> dict | None:

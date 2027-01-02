@@ -53,7 +53,7 @@ export function ProfessorCourse({ courseId, section }: { courseId: string; secti
         {tab === 'lectures' && <Lectures courseId={courseId} lectures={lectures} />}
         {tab === 'assignments' && <Assignments courseId={courseId} />}
         {tab === 'students' && <Students courseId={courseId} book={book} />}
-        {tab === 'grades' && <Grades book={book} />}
+        {tab === 'grades' && <Grades book={book} name={course?.code ?? 'course'} />}
         {tab === 'announcements' && <Announcements courseId={courseId} />}
       </div>
     </div>
@@ -284,7 +284,84 @@ function Students({ courseId, book }: { courseId: string; book: ReturnType<typeo
 
 // ---------- grades ----------
 
-function Grades({ book }: { book: ReturnType<typeof useLoad<Book>> }) {
+/** One cell of the downloaded file. A cell that starts with = + - @ or a tab would run as a formula in Excel, so it
+ * gets a ' in front; quotes are doubled. */
+export function csvCell(value: string | number): string {
+  const text = String(value);
+  const safe = /^[=+\-@\t\r]/.test(text) ? `'${text}` : text;
+  return `"${safe.replace(/"/g, '""')}"`;
+}
+
+/** The whole gradebook as CSV, with a byte order mark so Excel opens Arabic names correctly. */
+export function gradebookCsv(book: Book, items: Item[], head: string[]): string {
+  const rows = [
+    [...head, ...items.map((i) => `${i.title} (/${i.max_score})`)],
+    ...book.participants.map((p) => [p.student_number, p.name, p.email, ...items.map((i) => p.grades[i.item_id]?.score ?? '')]),
+  ];
+  return '\uFEFF' + rows.map((r) => r.map(csvCell).join(',')).join('\r\n') + '\r\n';
+}
+
+/** Every student and every exam or assignment in one table; each column shown to students or hidden. */
+function GradeTable({ book, items, name, reload }: { book: Book; items: Item[]; name: string; reload: () => Promise<unknown> }) {
+  const { t } = usePrefs();
+  const { busy, error, run } = useAction();
+  const show = (item: Item, visible: boolean) =>
+    run(item.item_id, async () => {
+      await apiFetch(`/education/professor/items/${item.item_id}/${visible ? 'publish' : 'unpublish'}`, { method: 'POST' });
+      await reload();
+    });
+  const download = () => {
+    const file = new Blob([gradebookCsv(book, items, [t('Student ID'), t('Name'), t('Email')])], { type: 'text/csv;charset=utf-8' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(file);
+    link.download = `${name} grades.csv`;
+    link.click();
+    URL.revokeObjectURL(link.href);
+  };
+  return (
+    <section className="nx-stack" style={{ gap: 12 }}>
+      <div className="nx-split">
+        <h2>{t('All grades')}</h2>
+        <button type="button" className="nx-btn" onClick={download}>{t('Download')} (CSV)</button>
+      </div>
+      <div className="nx-table-wrap">
+        <table className="nx-table">
+          <thead>
+            <tr>
+              <th scope="col">{t('Name')}</th>
+              {items.map((i) => (
+                <th key={i.item_id} scope="col" className="num">
+                  <bdi>{i.title}</bdi> <span className="nx-muted">/{i.max_score}</span>
+                  <div>
+                    <button type="button" className="nx-btn quiet nx-small" aria-pressed={Boolean(i.published_at)} disabled={busy !== ''}
+                      aria-label={`${i.title}: ${t(i.published_at ? 'Shown' : 'Hidden')}`}
+                      onClick={() => show(i, !i.published_at)}>
+                      {t(i.published_at ? 'Shown' : 'Hidden')}
+                    </button>
+                  </div>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {book.participants.map((p) => (
+              <tr key={p.participant_id}>
+                <th scope="row" style={{ fontWeight: 400 }}><bdi>{p.name}</bdi></th>
+                {items.map((i) => (
+                  <td key={i.item_id} className="num">{p.grades[i.item_id]?.score ?? '—'}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <ErrorLine text={error} />
+      <p className="nx-muted nx-small">{t('Shown: students can see the grades of that column. Hidden: only you can see them.')}</p>
+    </section>
+  );
+}
+
+function Grades({ book, name }: { book: ReturnType<typeof useLoad<Book>>; name: string }) {
   const { t } = usePrefs();
   const items = (book.data?.items ?? []).filter((i) => !i.draft);
   const [itemId, setItemId] = useState('');
@@ -317,6 +394,8 @@ function Grades({ book }: { book: ReturnType<typeof useLoad<Book>> }) {
 
   return (
     <>
+      <GradeTable book={book.data} items={items} name={name} reload={book.reload} />
+      <h2>{t('Edit grades')}</h2>
       <div className="nx-seg" role="group" aria-label={t('Assignment')}>
         {items.map((i) => (
           <button key={i.item_id} type="button" aria-pressed={i.item_id === item.item_id} onClick={() => setItemId(i.item_id)}>

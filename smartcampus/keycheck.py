@@ -42,6 +42,23 @@ def check(provider: str) -> str:
     return WORKS if response.status_code == 200 else MISSING
 
 
+READY, NOT_SET, REFUSED = "ready", "not_set", "refused"
+
+
+def status(provider: str) -> str:
+    """For AI settings: ready, not_set or refused. Never any part of the key. The OpenAI key answers 403 to the
+    list of models but writes answers, so 403 from OpenAI counts as ready (Maya, 2027-01-02)."""
+    key_env, url, headers = PROVIDERS[provider]
+    key = api_key(key_env)
+    if not key:
+        return NOT_SET
+    try:
+        code = requests.get(url, headers=headers(key), timeout=20).status_code
+    except Exception:
+        return REFUSED
+    return READY if code == 200 or (provider == "openai" and code == 403) else REFUSED
+
+
 def main(argv: list[str] | None = None) -> int:
     names = argv if argv else list(PROVIDERS)
     unknown = [n for n in names if n not in PROVIDERS]

@@ -13,6 +13,15 @@ import { sketchFor } from '../sketches';
 import { useLectureMenu } from '../Shell';
 import { AdditionalTeaching, AiText, Empty, MathLine, ErrorLine, Failed, Loading, PencilJob, PencilN } from '../ui';
 import { Back, progressChanged, useStudent } from './shared';
+import { AR_UPDATE } from '../ar-update';
+import { PageError, usePageWriter, WriterSwitch, WriterTag } from '../WriterSwitch';
+
+/** Arabic when at least a third of the words are Arabic (as language_of in smartcampus/text.py). */
+export function isArabic(text: string | undefined): boolean {
+  const words = (text ?? '').match(/\p{L}+/gu) ?? [];
+  const arabic = words.filter((w) => /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/.test(w));
+  return words.length > 0 && arabic.length * 3 >= words.length;
+}
 
 interface LectureData {
   lecture_id: string;
@@ -30,6 +39,7 @@ interface LectureData {
     uncertainties: string[];
     published_at: string;
     approved_by?: string | null;
+    writer?: string | null;
   }[];
   /** where its files open: the student's route, or the professor's for their own files */
   file_base?: string;
@@ -210,6 +220,7 @@ export function Reading({ lectureId, contentId }: { lectureId: string; contentId
   const [job, setJob] = useState<Job | null>(null);
   const { busy, error, run } = useAction();
   const own = ownFiles?.find((f) => f.lecture_id === lectureId);
+  const w = usePageWriter('/education/student');
 
   const follow = (started: Job) =>
     run('summary', async () => {
@@ -254,6 +265,7 @@ export function Reading({ lectureId, contentId }: { lectureId: string; contentId
               <p className="nx-muted" dir="auto">
                 {data.course_id ? `${t('Lecture')} ${data.sequence}. ` : ''}
                 {data.title}
+                {!data.course_id && note && <WriterTag writer={note.writer} />}
               </p>
             </div>
           </div>
@@ -277,15 +289,16 @@ export function Reading({ lectureId, contentId }: { lectureId: string; contentId
               ) : (
                 <>
                   <p>{t('Made from your file. No professor checked it.')}</p>
-                  <div>
-                    <button type="button" className="nx-btn main" disabled={busy !== ''} onClick={() => run('summary', async () => { await follow(await apiFetch<Job>(`/education/student/own-files/${lectureId}/summary`, { method: 'POST' })); await reloadOwn(); })}>
+                  <div className="nx-actions">
+                    <button type="button" className="nx-btn main" disabled={busy !== ''} onClick={() => run('summary', async () => { await follow(await apiFetch<Job>(`/education/student/own-files/${lectureId}/summary`, { method: 'POST', body: JSON.stringify(w.body()) })); await reloadOwn(); })}>
                       {t('Write the summary')}
                     </button>
+                    <WriterSwitch w={w} />
                   </div>
                   <p className="nx-help">{t('This can take several minutes.')}</p>
                 </>
               )}
-              <ErrorLine text={error} />
+              <PageError w={w} error={error} />
             </section>
           )}
           {!note && !own && <Empty title={t('Nothing published yet')} />}
@@ -418,6 +431,7 @@ interface Message {
   text: string;
   slides: number[];
   quote?: SavedQuote | null;
+  writer?: string | null;
 }
 
 // ---------- Dalil, the Tutor (update spec D4) ----------
@@ -498,6 +512,7 @@ function DalilTutor({ lectureId, state, onChange }: { lectureId: string; state: 
   const { t, tf, date } = usePrefs();
   const lecture = useChatLecture(lectureId, false);
   const api = '/education/student';
+  const w = usePageWriter(api);
   const [sessions, setSessions] = useState<ChatSession[]>([]);
   const [session, setSession] = useState<ChatSession | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
@@ -586,7 +601,7 @@ function DalilTutor({ lectureId, state, onChange }: { lectureId: string; state: 
       }
       const about = quote && { text: quote.text, content_id: quote.content_id, message_id: quote.message_id };
       setQuoted(Boolean(quote));
-      const started = await apiFetch<Job>(`${api}/tutor/${id}/messages`, { method: 'POST', body: JSON.stringify({ text: q, quote: about }) });
+      const started = await apiFetch<Job>(`${api}/tutor/${id}/messages`, { method: 'POST', body: JSON.stringify({ text: q, quote: about, ...w.body() }) });
       setQuote(null);
       setJob(started);
       await waitForJob(started.job_id, setJob);
@@ -632,6 +647,7 @@ function DalilTutor({ lectureId, state, onChange }: { lectureId: string; state: 
           <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 10h12M11 5l5 5-5 5" /></svg>
         </button>
       </form>
+      <WriterSwitch w={w} />
     </>
   );
   const earlierList = (
@@ -721,7 +737,7 @@ function DalilTutor({ lectureId, state, onChange }: { lectureId: string; state: 
             <p className="nx-dl-sub nx-small">{t('Dalil explains at your level. Only you can see this.')}</p>
           </>
         )}
-        <ErrorLine text={error} />
+        <PageError w={w} error={error} />
         {box(t(own ? 'Ask about this file' : 'Ask about this lecture'))}
         {helpLink}
         <div className="nx-dl-chips">
@@ -768,17 +784,22 @@ function DalilTutor({ lectureId, state, onChange }: { lectureId: string; state: 
               <h1 dir="auto">{question?.text}</h1>
               {page?.found === false ? (
                 // nothing from the lecture answers it: one plain sentence, no general teaching and no guessed topic
+                // in the language of the question, whatever the page language is (Maya, 2 January 2027)
                 <p className="nx-dl-nf">
                   <strong dir="auto">
-                    {own || !lecture.data
-                      ? t('I can’t find this in your file, so I won’t guess.')
-                      : t('I can’t find this in lecture {n}, so I won’t guess.').replace('{n}', String(lecture.data.sequence))}
+                    {(() => {
+                      const key = own || !lecture.data ? 'I can’t find this in your file, so I won’t guess.' : 'I can’t find this in lecture {n}, so I won’t guess.';
+                      const said = isArabic(question?.text) ? (AR_UPDATE[key] ?? key) : key;
+                      return said.replace('{n}', String(lecture.data?.sequence ?? ''));
+                    })()}
                   </strong>
+                  <WriterTag writer={shown.writer} />
                 </p>
               ) : (
               <ReadMode line={false} onAsk={(q) => { setQuote(q); input.current?.focus(); }}>
                 <Quotable from={t('Tutor answer')} messageId={shown.message_id}>
                   <div dir="auto"><Answer text={shown.text} onSlide={(n) => { setDoc(null); setSlide(n); }} current={slide} /></div>
+                  <WriterTag writer={shown.writer} />
                 </Quotable>
               </ReadMode>
               )}
@@ -824,7 +845,7 @@ function DalilTutor({ lectureId, state, onChange }: { lectureId: string; state: 
             </section>
           </div>
         </div>
-        <ErrorLine text={error} />
+        <PageError w={w} error={error} />
         <div className="nx-dl-under">
           {box(t('Turn the page with a new question'))}
           {helpLink}
@@ -836,17 +857,27 @@ function DalilTutor({ lectureId, state, onChange }: { lectureId: string; state: 
   );
 }
 
-/** Paragraphs that cite no slide go into an "Additional teaching" block. */
-function Answer({ text, onSlide, current }: { text: string; onSlide: (n: number) => void; current: number | null }) {
-  const cites = /\[(?:slides?|Slides?)\s*[\d,\s]+\]/;
-  const parts = text.split(/\n{2,}/);
+/** What the tutor itself labels "Additional teaching:" (the prompt asks for that label) is shown under
+ * "Not from your lecture" (Maya, 2 January 2027). An addition without the label is only reported, never guessed. */
+export const EXTRA_LABEL = /^\s*(?:\*\*)?\s*(?:Additional teaching|شرح إضافي|تعليم إضافي)\s*:\s*(?:\*\*)?\s*/i;
+
+// the label can also come after a sentence in the middle of a paragraph (gemini, 2 January 2027)
+const INLINE_LABEL = /([.!?\u061f\]])[ \t]+(?=(?:\*\*)?\s*(?:Additional teaching|شرح إضافي|تعليم إضافي)\s*:)/gi;
+
+export function answerGroups(text: string): { cited: boolean; text: string }[] {
   const groups: { cited: boolean; text: string }[] = [];
-  parts.forEach((p) => {
-    const cited = cites.test(p) || /^\s*#/.test(p);
+  text.replace(INLINE_LABEL, '$1\n\n').split(/\n{2,}/).forEach((p) => {
+    const cited = !EXTRA_LABEL.test(p);
+    const shown = cited ? p : p.replace(EXTRA_LABEL, '');
     const last = groups[groups.length - 1];
-    if (last && last.cited === cited) last.text += `\n\n${p}`;
-    else groups.push({ cited, text: p });
+    if (last && last.cited === cited) last.text += `\n\n${shown}`;
+    else groups.push({ cited, text: shown });
   });
+  return groups;
+}
+
+function Answer({ text, onSlide, current }: { text: string; onSlide: (n: number) => void; current: number | null }) {
+  const groups = answerGroups(text);
   return (
     <div className="nx-stack" style={{ gap: 10, minWidth: 0, flex: 1 }}>
       {groups.map((g, i) =>
@@ -867,6 +898,7 @@ export function Chat({ lectureId, professor = false }: { lectureId: string; prof
   const { t, tf } = usePrefs();
   const lecture = useChatLecture(lectureId, professor);
   const api = professor ? '/education/professor' : '/education/student';
+  const w = usePageWriter(api);
   const [mode, setMode] = useState('DIRECT');
   const [sessionId, setSessionId] = useState('');
   const [messages, setMessages] = useState<Message[]>([]);
@@ -928,7 +960,7 @@ export function Chat({ lectureId, professor = false }: { lectureId: string; prof
         setSessionId(id);
       }
       const about = quote && { text: quote.text, content_id: quote.content_id, message_id: quote.message_id };
-      const started = await apiFetch<Job>(`${api}/tutor/${id}/messages`, { method: 'POST', body: JSON.stringify({ text: question, quote: about }) });
+      const started = await apiFetch<Job>(`${api}/tutor/${id}/messages`, { method: 'POST', body: JSON.stringify({ text: question, quote: about, ...w.body() }) });
       setQuote(null);
       setJob(started);
       await waitForJob(started.job_id, setJob);
@@ -979,6 +1011,7 @@ export function Chat({ lectureId, professor = false }: { lectureId: string; prof
                   <Quotable from={t('Tutor answer')} messageId={m.message_id}>
                     <Answer text={m.text} onSlide={(n) => { setDoc(null); setSlide(n); }} current={slide} />
                   </Quotable>
+                  <WriterTag writer={m.writer} />
                   <Sources quote={m.quote} own={own} slide={slide} doc={doc} onDoc={(q) => { setSlide(null); setDoc(q); }} onSlide={(n) => { setDoc(null); setSlide(n); }} />
                 </div>
               </div>
@@ -1005,7 +1038,7 @@ export function Chat({ lectureId, professor = false }: { lectureId: string; prof
         </div>
       )}
 
-      <ErrorLine text={error} />
+      <PageError w={w} error={error} />
       {quote && <QuoteBox quote={quote} onRemove={() => setQuote(null)} />}
       <form onSubmit={send} style={{ display: 'flex', gap: 10 }}>
         <input
@@ -1023,6 +1056,7 @@ export function Chat({ lectureId, professor = false }: { lectureId: string; prof
           {t('Ask')}
         </button>
       </form>
+      <WriterSwitch w={w} />
       <p className="nx-ai-line">
         {t(own ? 'No person checks these answers, so open the page to be sure. Only you can see this chat.' : 'No person checks these answers, so open the slide to be sure. Only you can see this chat.')}{' '}
         {t('Select any part of an answer to ask about it.')}
@@ -1070,6 +1104,7 @@ export function PracticeSetup({ lectureId, topic: startTopic }: { lectureId: str
   const [n, setN] = useState(5);
   const [job, setJob] = useState<Job | null>(null);
   const { busy, error, run } = useAction();
+  const w = usePageWriter('/education/student');
   const lecture = useLecture(lectureId || null);
   useLectureMenu(lecture.data);
   const own = lecture.data ? !lecture.data.course_id : false;
@@ -1091,7 +1126,7 @@ export function PracticeSetup({ lectureId, topic: startTopic }: { lectureId: str
     run('make', async () => {
       const started = await apiFetch<Job>(`/education/student/lectures/${lectureId}/quizzes`, {
         method: 'POST',
-        body: JSON.stringify({ questions: n, topic: cover === 'topic' && topic.trim() ? topic.trim() : null }),
+        body: JSON.stringify({ questions: n, topic: cover === 'topic' && topic.trim() ? topic.trim() : null, ...w.body() }),
       });
       setJob(started);
       const made = await waitForJob(started.job_id, setJob).finally(() => setJob(null));
@@ -1158,12 +1193,13 @@ export function PracticeSetup({ lectureId, topic: startTopic }: { lectureId: str
           <span className="nx-muted nx-small">{t('From 3 to 15')}</span>
         </div>
       </section>
-      <ErrorLine text={error} />
+      <PageError w={w} error={error} />
       <div className="nx-actions">
         <button type="button" className="nx-btn main" disabled={!lectureId || busy !== '' || (cover === 'topic' && !topic.trim())} onClick={make}>
           {t('Make my quiz')}
         </button>
         <span className="nx-muted nx-small">{count(n, 'question')}</span>
+        <WriterSwitch w={w} />
       </div>
       <p className="nx-ai-line">
         {t(own ? '3 questions take about a minute, and more take longer. AI writes them from your file, and no person checks them.' : '3 questions take about a minute, and more take longer. AI writes them from the slides, and no person checks them.')}
@@ -1177,33 +1213,22 @@ export function PracticeSetup({ lectureId, topic: startTopic }: { lectureId: str
 interface QuizData {
   quiz_id: string;
   lecture_id: string;
+  writer?: string | null;
   questions: { question_id: string; position: number; prompt: string; options: { option_id: string; text: string }[] }[];
 }
 
-interface Checked {
+/** A saved choice. Before Finish the server says nothing about whether it is right (step 4, Maya 2027-01-02). */
+interface Saved {
   question_id: string;
   selected_option_id: string;
-  correct_option_id: string;
-  correct: boolean;
-  explanation: string;
-  concept?: string | null; // only after the answer is locked
 }
 
-/** The pencil circling the right answer (update spec D1). Decoration only: the words say it too. */
-function PencilCircle() {
+/** In the results list: the pencil's ring alone, stretched around the answer's text, so it never covers another
+ * option. Decoration only: "Right answer" is said in words for screen readers. */
+function RingAround() {
   return (
-    <svg className="nx-qz-circle" viewBox="0 0 190 76" aria-hidden="true">
-      <path className="ring" d="M104 9C50 2 8 18 10 40C14 66 130 70 142 40C148 20 110 10 70 12" pathLength={1} />
-      <g transform="translate(146 34) scale(.8)">
-        <g transform="rotate(38)">
-          <path d="M0 0L-10 -26H10Z" fill="#F6DDB5" />
-          <path d="M0 0L-4 -10H4Z" fill="#0F172A" />
-          <path d="M-10 -26H10V-118H-10Z" fill="#0F766E" />
-          <path d="M-3.5 -26H3.5V-118H-3.5Z" fill="#2FA39A" />
-          <path d="M-10 -118H10V-128H-10Z" fill="#CBD5E1" />
-          <path d="M-10 -128H10V-140Q10 -146 4 -146H-4Q-10 -146 -10 -140Z" fill="#F08FA0" />
-        </g>
-      </g>
+    <svg className="nx-qz-circle fit" viewBox="4 2 146 70" preserveAspectRatio="none" aria-hidden="true">
+      <path className="ring" d="M104 9C50 2 8 18 10 40C14 66 130 70 142 40C148 20 110 10 70 12" pathLength={1} vectorEffect="non-scaling-stroke" />
     </svg>
   );
 }
@@ -1223,8 +1248,11 @@ export function QuizTake({ quizId }: { quizId: string }) {
   const { t, tf } = usePrefs();
   const quiz = useLoad<QuizData>(`/education/student/quizzes/${quizId}`);
   const [attemptId, setAttemptId] = useState('');
-  const [checked, setChecked] = useState<Record<string, Checked>>({});
+  const [chosen, setChosen] = useState<Record<string, string>>({});
   const [at, setAt] = useState(0);
+  const [empty, setEmpty] = useState<number[]>([]);
+  // the choices saved before the page was closed; used once, to open the first question without an answer
+  const [restored, setRestored] = useState<Record<string, string> | null>(null);
   const { busy, error, run } = useAction();
   const lecture = useLecture(quiz.data?.lecture_id ?? null);
   useLectureMenu(lecture.data);
@@ -1234,9 +1262,13 @@ export function QuizTake({ quizId }: { quizId: string }) {
     apiFetch<{ attempt_id: string }>(`/education/student/quizzes/${quizId}/attempts`, { method: 'POST' }).then(
       (a) => {
         setAttemptId(a.attempt_id);
-        // the answers locked before the page was closed are still there (Maya 2027-01-01)
-        apiFetch<Checked[]>(`/education/student/attempts/${a.attempt_id}/checked`).then(
-          (list) => setChecked(Object.fromEntries(list.map((c) => [c.question_id, c]))),
+        // the choices saved before the page was closed are still there, and can still change
+        apiFetch<Saved[]>(`/education/student/attempts/${a.attempt_id}/checked`).then(
+          (list) => {
+            const saved = Object.fromEntries(list.map((c) => [c.question_id, c.selected_option_id]));
+            setChosen((now) => ({ ...saved, ...now }));
+            setRestored(saved);
+          },
           () => {},
         );
       },
@@ -1244,13 +1276,14 @@ export function QuizTake({ quizId }: { quizId: string }) {
     );
   }, [quizId]);
 
-  // coming back: open the first question that has no answer yet
+  // coming back: open the first question that had no answer yet (only once, and only with saved choices)
   useEffect(() => {
-    if (moved.current || !quiz.data || !Object.keys(checked).length) return;
+    if (moved.current || !quiz.data || !restored) return;
     moved.current = true;
-    const next = quiz.data.questions.findIndex((x) => !checked[x.question_id]);
+    if (!Object.keys(restored).length) return;
+    const next = quiz.data.questions.findIndex((x) => !restored[x.question_id]);
     setAt(next < 0 ? quiz.data.questions.length - 1 : next);
-  }, [quiz.data, checked]);
+  }, [quiz.data, restored]);
 
   if (quiz.error) return <div className="nx-main"><Failed text={quiz.error} onRetry={quiz.reload} /></div>;
   if (!quiz.data) return <div className="nx-main"><Loading /></div>;
@@ -1258,80 +1291,76 @@ export function QuizTake({ quizId }: { quizId: string }) {
   const q = questions[at];
   const last = at === questions.length - 1;
   const own = lecture.data ? !lecture.data.course_id : false;
-  const done = checked[q.question_id];
-  const right = Object.values(checked).filter((c) => c.correct).length;
+  const mine = chosen[q.question_id];
 
-  // the server saves and locks the answer first, and only then says which one was right
-  const answer = (optionId: string) =>
-    run('check', async () => {
-      const c = await apiFetch<Checked>(`/education/student/attempts/${attemptId}/check`, {
+  // the server only saves the choice; whether it is right is shown after Finish
+  const choose = (optionId: string) =>
+    run('save', async () => {
+      const c = await apiFetch<Saved>(`/education/student/attempts/${attemptId}/check`, {
         method: 'POST',
         body: JSON.stringify({ question_id: q.question_id, option_id: optionId }),
       });
-      setChecked((was) => ({ ...was, [c.question_id]: c }));
+      setChosen((was) => ({ ...was, [c.question_id]: c.selected_option_id }));
+      setEmpty((was) => was.filter((n) => n !== q.position));
     });
 
-  const finish = () =>
+  const finish = () => {
+    const missing = questions.filter((x) => !chosen[x.question_id]).map((x) => x.position);
+    setEmpty(missing);
+    if (missing.length) return; // Finish refuses and names the empty questions
     run('submit', async () => {
       await apiFetch(`/education/student/attempts/${attemptId}/submit`, {
         method: 'POST',
-        body: JSON.stringify({ answers: Object.values(checked).map((c) => ({ question_id: c.question_id, option_id: c.selected_option_id })) }),
+        body: JSON.stringify({ answers: Object.entries(chosen).map(([question_id, option_id]) => ({ question_id, option_id })) }),
       });
       progressChanged();
       go('result', attemptId);
     });
+  };
 
   return (
     <div className="nx-main">
       <div className="nx-split">
         <div>
           <h1>{tf('question', { n: at + 1, of: questions.length })}</h1>
-          <p className="nx-muted" dir="auto">{lecture.data?.title}</p>
+          <p className="nx-muted" dir="auto">{lecture.data?.title} <WriterTag writer={quiz.data?.writer} /></p>
         </div>
-        <div className="nx-qz-score" aria-live="polite">
-          <Strokes n={right} />
-          {t('{n} right').replace('{n}', String(right))}
-        </div>
+        <span className="nx-muted nx-small" aria-live="polite">
+          {tf('ofTotal', { n: Object.keys(chosen).length, of: questions.length })} {t('answered')}
+        </span>
       </div>
       <section className="nx-qz-sheet">
         <fieldset className="nx-qz-q">
           <legend>
             <AiInline text={q.prompt} />
           </legend>
-          {q.options.map((o) => {
-            const isRight = done?.correct_option_id === o.option_id;
-            const mine = done?.selected_option_id === o.option_id;
-            return (
-              <button
-                key={o.option_id}
-                type="button"
-                className={`nx-qz-o${isRight ? ' right' : ''}${mine ? ' mine' : ''}`}
-                aria-pressed={mine}
-                disabled={Boolean(done) || !attemptId || busy !== ''}
-                onClick={() => answer(o.option_id)}
-              >
-                <AiInline text={o.text} />
-                {isRight && <PencilCircle />}
-                {isRight && <span className="sr">{t('Right answer')}</span>}
-              </button>
-            );
-          })}
+          {q.options.map((o) => (
+            <button
+              key={o.option_id}
+              type="button"
+              className={`nx-qz-o${mine === o.option_id ? ' mine' : ''}`}
+              aria-pressed={mine === o.option_id}
+              disabled={!attemptId || busy !== ''}
+              onClick={() => choose(o.option_id)}
+            >
+              <AiInline text={o.text} />
+            </button>
+          ))}
         </fieldset>
-        {done && (
-          <div className="nx-qz-why" aria-live="polite">
-            {(() => {
-              // a small drawing beside the explanation only when the checked list has one for this concept
-              const sketch = done.concept ? sketchFor(done.concept) : null;
-              return sketch ? <span className="nx-qz-pic" aria-hidden="true" dangerouslySetInnerHTML={{ __html: sketch }} /> : null;
-            })()}
-            <Dalil holds="quiz" size={72} />
-            <p>
-              <strong>{t(done.correct ? 'Right.' : 'The right answer is circled.')}</strong>
-            </p>
-            <AiText text={done.explanation} />
-          </div>
-        )}
+        <p className="nx-muted nx-small nx-qz-note">{t('You can change your answer until you press Finish. The answers come after Finish.')}</p>
       </section>
+      {empty.length > 0 && (
+        <div className="nx-msg" role="alert">
+          <p>{tf('notAnswered', { list: empty.join(', ') })}</p>
+          <div className="nx-actions">
+            {empty.map((n) => (
+              <button key={n} type="button" className="nx-btn" onClick={() => setAt(n - 1)}>
+                {tf('question', { n, of: questions.length })}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
       <ErrorLine text={error} />
       <div className="nx-split">
         <span className="nx-muted nx-small">{t(own ? 'AI wrote these questions from your file, and no person checked them.' : 'AI wrote these questions and no person checked them. Only you can see your answers.')}</span>
@@ -1342,12 +1371,12 @@ export function QuizTake({ quizId }: { quizId: string }) {
             </button>
           )}
           {!last && (
-            <button type="button" className="nx-btn main" disabled={!done} onClick={() => setAt(at + 1)}>
+            <button type="button" className="nx-btn main" onClick={() => setAt(at + 1)}>
               {t('Next question')}
             </button>
           )}
           {last && (
-            <button type="button" className="nx-btn main" disabled={Object.keys(checked).length < questions.length || !attemptId || busy !== ''} onClick={finish}>
+            <button type="button" className="nx-btn main" disabled={!attemptId || busy !== ''} onClick={finish}>
               {t('Finish and see results')}
             </button>
           )}
@@ -1377,10 +1406,11 @@ interface Result {
     question_id: string;
     position: number;
     prompt: string;
-    options: { option_id: string; text: string }[];
+    options: { option_id: string; text: string; why_wrong: string | null }[];
     selected_option_id: string;
     correct_option_id: string;
     correct: boolean;
+    why_right: string;
     explanation: string;
     slides: number[];
     concept: string | null;
@@ -1392,6 +1422,89 @@ interface Result {
     read_again: { content_id: string; content_type: string; title: string | null; section: string | null }[];
     message: string | null;
   }[];
+  concepts?: { concept: string; answered: number; correct: number; weak: boolean }[];
+}
+
+/** The circles are drawn when the question comes into view; with reduced motion they are simply there. */
+function useSeen<T extends Element>() {
+  const ref = useRef<T>(null);
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || seen) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setSeen(true);
+      return;
+    }
+    const watch = new IntersectionObserver((list) => {
+      if (list.some((e) => e.isIntersecting)) {
+        setSeen(true);
+        watch.disconnect();
+      }
+    }, { threshold: 0.3 });
+    watch.observe(el);
+    return () => watch.disconnect();
+  }, [seen]);
+  return { ref, seen };
+}
+
+function ResultItem({ q, slide, onSlide }: { q: Result['items'][number]; slide: number | null; onSlide: (n: number) => void }) {
+  const { t } = usePrefs();
+  const { ref, seen } = useSeen<HTMLLIElement>();
+  const others = q.options.filter((o) => o.option_id !== q.correct_option_id && o.why_wrong);
+  // a small drawing beside the reason only when the checked set has one for this concept
+  const sketch = q.concept ? sketchFor(q.concept) : null;
+  return (
+    <li ref={ref} className={`nx-qz-item ${seen ? 'nx-qz-seen' : 'nx-qz-wait'}`}>
+      <span className="nx-qz-n">{q.position}</span>
+      <div className="nx-stack" style={{ gap: 10, minWidth: 0 }}>
+        <div className="nx-split" style={{ alignItems: 'flex-start' }}>
+          <h3 style={{ margin: 0, flex: '1 1 320px' }}><AiInline text={q.prompt} /></h3>
+          <strong className={q.correct ? 'nx-right' : 'nx-wrong'}>
+            {q.correct && (
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style={{ marginInlineEnd: 6, verticalAlign: '-2px' }}>
+                <path d="M3 8.5L6.5 12L13 4.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            )}
+            {t(q.correct ? 'Right' : 'Not quite')}
+          </strong>
+        </div>
+        <ul className="nx-qz-all">
+          {q.options.map((o) => {
+            const right = o.option_id === q.correct_option_id;
+            const mine = o.option_id === q.selected_option_id;
+            return (
+              <li key={o.option_id} className={`nx-qz-o static${right ? ' right' : ''}${mine ? ' mine' : ''}`}>
+                <span className="nx-qz-t">
+                  <AiInline text={o.text} />
+                  {right && <RingAround />}
+                </span>
+                {right && <span className="sr">{t('Right answer')}</span>}
+                {mine && <span className="nx-qz-tag">{t('Your answer')}</span>}
+              </li>
+            );
+          })}
+        </ul>
+        <div className={`nx-qz-reason${q.correct ? '' : ' warm'}`}>
+          {sketch && <span className="nx-qz-pic" aria-hidden="true" dangerouslySetInnerHTML={{ __html: sketch }} />}
+          <AiText text={q.why_right || q.explanation} onSlide={onSlide} current={slide ?? undefined} />
+        </div>
+        {others.length > 0 && (
+          <details className="nx-qz-others">
+            <summary>{t('Why the other options are wrong')}</summary>
+            <ul>
+              {others.map((o) => (
+                <li key={o.option_id}>
+                  <strong><AiInline text={o.text} /></strong>
+                  <AiText text={o.why_wrong ?? ''} onSlide={onSlide} current={slide ?? undefined} />
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+      </div>
+    </li>
+  );
 }
 
 export function QuizResult({ attemptId }: { attemptId: string }) {
@@ -1408,61 +1521,74 @@ export function QuizResult({ attemptId }: { attemptId: string }) {
   const right = r.items.filter((i) => i.correct).length;
   const weak = r.revision[0];
   const lectureId = quiz.data?.lecture_id ?? '';
-  const textOf = (q: Result['items'][number], id: string) => q.options.find((o) => o.option_id === id)?.text ?? '';
+  const concepts = r.concepts ?? [];
 
   return (
     <div className="nx-main wide">
       <WithSlide slide={slide} lecture={lecture.data} onClose={() => setSlide(null)}>
-        <div>
-          <p className="nx-muted" dir="auto">
-            {t('Practice quiz')}
-            {lecture.data && <> · {lecture.data.course_id ? `${t('Lecture')} ${lecture.data.sequence}. ` : ''}{lecture.data.title}</>}
-          </p>
-          <h1>{tf('score', { n: right, of: r.items.length })}</h1>
-        </div>
-        {weak && (
-          <section className="nx-card nx-stack" style={{ borderColor: 'var(--warnline)' }}>
-            <h2>{t('Read this section again')}</h2>
-            <p>
-              <strong><bdi>{weak.concept}</bdi></strong>: {tf('ofTotal', { n: weak.correct, of: weak.answered })} {t('right')}
+        <div className="nx-split" style={{ alignItems: 'flex-end' }}>
+          <div className="nx-stack" style={{ gap: 6 }}>
+            <p className="nx-muted" dir="auto" style={{ margin: 0 }}>
+              {t('Practice quiz')}
+              {lecture.data && <> · {lecture.data.course_id ? `${t('Lecture')} ${lecture.data.sequence}. ` : ''}{lecture.data.title}</>}
             </p>
-            {weak.read_again[0] ? (
-              <a className="nx-link" href={withQuery(href('reading', lectureId), { content: weak.read_again[0].content_id })}>
-                <bdi>{weak.read_again[0].section ?? weak.read_again[0].title ?? t('Summary')}</bdi>
-              </a>
-            ) : (
-              <p className="nx-muted">{t('No published summary or explanation covers this concept yet.')}</p>
-            )}
-            <div className="nx-actions">
-              <a className="nx-btn main" href={withQuery(href('practice', lectureId), { topic: weak.concept })}>
+            <div className="nx-qz-score">
+              <Dalil holds="quiz" size={64} />
+              <Strokes n={right} />
+              <h1 style={{ margin: 0 }}>{tf('score', { n: right, of: r.items.length })}</h1>
+            </div>
+          </div>
+          <div className="nx-actions">
+            {weak && (
+              <a className="nx-btn" href={withQuery(href('practice', lectureId), { topic: weak.concept })}>
                 <span dir="auto">{tf('quizOn', { topic: weak.concept })}</span>
               </a>
-              <a className="nx-btn" href={href('tutor', lectureId)}>
-                {t('Ask the tutor')}
-              </a>
-            </div>
-          </section>
-        )}
-        <ol className="nx-stack" style={{ listStyle: 'none', padding: 0, margin: 0, gap: 16 }}>
-          {r.items.map((q) => (
-            <li key={q.question_id} className="nx-card nx-stack" style={{ gap: 8 }}>
-              <div className="nx-split">
-                <span className="nx-muted">{q.position}</span>
-                <strong className={q.correct ? 'nx-right' : 'nx-wrong'}>{t(q.correct ? 'Right' : 'Not quite')}</strong>
-              </div>
-              <h3><AiInline text={q.prompt} /></h3>
-              <div className="nx-small">
-                {t('Your answer')}: <AiInline text={textOf(q, q.selected_option_id)} />
-              </div>
-              {!q.correct && (
-                <div className="nx-small nx-right">
-                  {t('Right answer')}: <AiInline text={textOf(q, q.correct_option_id)} />
-                </div>
-              )}
-              <AiText text={q.explanation} onSlide={setSlide} current={slide ?? undefined} />
-            </li>
-          ))}
-        </ol>
+            )}
+            <a className="nx-btn main" href={href('tutor', lectureId)}>
+              {t('Ask the tutor')}
+            </a>
+          </div>
+        </div>
+        <div className="nx-qz-result">
+          <ol className="nx-qz-list">
+            {r.items.map((q) => (
+              <ResultItem key={q.question_id} q={q} slide={slide} onSlide={setSlide} />
+            ))}
+          </ol>
+          <aside className="nx-stack" style={{ gap: 20, minWidth: 0 }}>
+            {weak && (
+              <section className="nx-card nx-stack" style={{ gap: 12 }}>
+                <h2>{t('Read this section again')}</h2>
+                <p>
+                  <strong><bdi>{weak.concept}</bdi></strong>: {tf('ofTotal', { n: weak.correct, of: weak.answered })} {t('right')}
+                </p>
+                {weak.read_again[0] ? (
+                  <a className="nx-btn main" href={withQuery(href('reading', lectureId), { content: weak.read_again[0].content_id })}>
+                    <bdi>{weak.read_again[0].section ?? weak.read_again[0].title ?? t('Summary')}</bdi>
+                  </a>
+                ) : (
+                  <p className="nx-muted">{t('No published summary or explanation covers this concept yet.')}</p>
+                )}
+              </section>
+            )}
+            {concepts.length > 0 && (
+              <section className="nx-card">
+                <h2 style={{ marginBottom: 8 }}>{t('Concepts in this quiz')}</h2>
+                <table className="nx-qz-concepts">
+                  <tbody>
+                    {concepts.map((c) => (
+                      <tr key={c.concept}>
+                        <th scope="row"><bdi>{c.concept}</bdi></th>
+                        <td className={c.weak ? 'nx-wrong' : 'nx-right'}>{tf('ofTotal', { n: c.correct, of: c.answered })}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </section>
+            )}
+            <p className="nx-ai-line">{t('Only you can see this result. AI wrote the questions and no person checked them, so trust the slide if they disagree.')}</p>
+          </aside>
+        </div>
         <div className="nx-actions">
           <a className="nx-btn" href={href('practice', lectureId)}>
             {t('New quiz')}
@@ -1471,7 +1597,6 @@ export function QuizResult({ attemptId }: { attemptId: string }) {
             {t('My progress')}
           </a>
         </div>
-        <p className="nx-ai-line">{t('Only you can see this result. AI wrote the questions and no person checked them, so trust the slide if they disagree.')}</p>
       </WithSlide>
     </div>
   );

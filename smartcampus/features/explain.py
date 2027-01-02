@@ -16,11 +16,28 @@ from ..evidence import feature_input
 from ..llm import QuotaExceeded
 from ..query import format_history, prepare_queries
 from ..repair import format_repair, repair_explanation
+from ..text import language_of
 from ..verify import claim_check, claim_findings, claims_flagged, claims_unscored
 
 MODES = ("direct", "hint", "socratic", "practice")
 NOT_COVERED = ("I couldn't find this in the lecture slides, so I won't guess. "
                "Try rephrasing your question, or ask about a topic from the lecture.")
+# The same fixed sentence for a question in Arabic (Maya, 2 January 2027; waiting in texts-to-approve.md). No gender.
+NOT_COVERED_AR = "ملقتش ده في شرايح المحاضرة، فمش هخمّن. ممكن نكتب السؤال بطريقة تانية، أو نسأل عن موضوع من المحاضرة."
+
+
+def not_covered(message: str) -> str:
+    """"Not in the lecture" always gets a fixed sentence, in the language of the question."""
+    return NOT_COVERED_AR if language_of(message) == "Arabic" else NOT_COVERED
+
+
+# Only when the question is in Arabic, like the level block. The five prompt files stay as they are.
+ARABIC_BLOCK = ("<student_language>The student wrote in Arabic. Write the answer in simple Egyptian Arabic, the way a "
+                "student talks with a friend, not in formal Arabic. Never show a gender for the student: do not use "
+                "a male or female form for them (no \"تحب\" or \"تحبي\"); use \"إحنا\" (we), or say it without "
+                "addressing them. Keep technical terms in English, as on the slides (for example filters, dropout, "
+                "learning rate, batch size). Keep every number, formula and slide citation exactly as the rules say. "
+                "Write the follow_up in the same Egyptian Arabic.</student_language>")
 
 
 # Update spec D4 (Maya 2027-01-01): the student says how well they know the lecture (1 to 5). The level changes only
@@ -118,7 +135,7 @@ def answer(lecture, session: ExplanationSession, message: str, mode: str = "dire
         outcome, rewritten, retrieval, log = gate_retry(lecture, message, session.history, retrieval)
         turn["gate_retry"] = log
         if outcome == "refuse":
-            output = {"answer": NOT_COVERED, "citations": [], "covered_by_lecture": "no", "follow_up": ""}
+            output = {"answer": not_covered(message), "citations": [], "covered_by_lecture": "no", "follow_up": ""}
             return _finish(session, turn, output, mode, status="not_covered_gate")
         if rewritten:
             prepared = rewritten
@@ -133,6 +150,8 @@ def answer(lecture, session: ExplanationSession, message: str, mode: str = "dire
         extra.append(GATE_UNSURE_NOTE)
     if level is not None:
         extra.append(level_block(level))
+    if language_of(message) == "Arabic":
+        extra.append(ARABIC_BLOCK)
     if any(not q.get("resolved", True) for q in prepared["questions"]):
         extra.append("<search_note>A reference in the student's message could not be resolved from the "
                      "conversation; ask the student to clarify if needed.</search_note>")
@@ -170,6 +189,9 @@ def answer(lecture, session: ExplanationSession, message: str, mode: str = "dire
         # A refusal ("the slides do not cover X") cannot be supported by slides, so the claim checker would
         # mark it unfaithful and repair it (2026-11-27 test run). Never check it, even when a check is forced;
         # the benchmark scores refusals by correct abstention instead.
+        # The student gets the fixed sentence in the language of the question; the model's own words are kept.
+        turn["model_not_covered"] = output["answer"]
+        output = {**output, "answer": not_covered(message), "citations": [], "follow_up": ""}
         return _finish(session, turn, output, mode, status="not_covered", slide_ids=[s["source_id"] for s in slides])
     do_verify = verify if verify is not None else (
         vcfg.get("enabled", True) and slides

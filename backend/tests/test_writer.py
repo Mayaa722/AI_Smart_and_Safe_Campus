@@ -41,7 +41,8 @@ def reasons_of(db, quiz_id):
 
 
 def test_the_default_writer_is_gemini_with_prompt_a_for_everything(monkeypatch):
-    monkeypatch.delenv("EDUCATION_WRITER", raising=False)
+    # empty, not removed: an environment variable wins over .env, so the laptop's own .env choice is not read here
+    monkeypatch.setenv("EDUCATION_WRITER", "")
     s = load_settings()
     assert (s["writer"], s["models"]["generator"], s["prompt_version"], s["quiz_prompt_version"],
             s["quiz_choice_ids"]) == ("gemini", "gemini-3.5-flash-lite", "A", "A", False)

@@ -36,12 +36,13 @@ class Job:
     started: float | None = None
     result: dict | None = None
     error: str | None = None
+    writer: str = "gemini"        # who writes, fixed when the job starts: work that started keeps its writer
 
     def view(self) -> dict:
         return {"job_id": str(self.job_id), "kind": self.kind, "state": self.state, "about": self.about,
                 "steps": list(self.steps), "step": self.step, "part": self.part, "detail": self.detail,
                 "seconds": int(time.monotonic() - self.started) if self.started else 0,
-                "result": self.result, "error": self.error}
+                "result": self.result, "error": self.error, "writer": self.writer}
 
 
 _jobs: OrderedDict[uuid.UUID, Job] = OrderedDict()
@@ -49,13 +50,14 @@ _lock = threading.Lock()
 _worker = ThreadPoolExecutor(max_workers=1, thread_name_prefix="education-ai")
 
 
-def start(user_id: uuid.UUID, kind: str, work, on_error=None, about=None, steps: tuple[str, ...] = ()) -> dict:
+def start(user_id: uuid.UUID, kind: str, work, on_error=None, about=None, steps: tuple[str, ...] = (),
+          writer: str | None = None) -> dict:
     """work(progress) returns the result (ids and codes, never answer keys). One open job per user.
     It calls progress(step, detail) when a step begins; a detail with "(4/12)" also shows how far the step is."""
     with _lock:
         if any(j.user_id == user_id and j.state in ("QUEUED", "RUNNING") for j in _jobs.values()):
             raise Busy("Your previous request is still running. Please wait for it to finish.")
-        job = Job(user_id, kind, about=about and str(about), steps=steps)
+        job = Job(user_id, kind, about=about and str(about), steps=steps, writer=writer or ai.writer())
         _jobs[job.job_id] = job
         while len(_jobs) > KEEP and next(iter(_jobs.values())).state in ("DONE", "FAILED"):
             _jobs.popitem(last=False)
@@ -75,17 +77,21 @@ def _run(job: Job, work, on_error) -> None:
 
     job.started, job.state = time.monotonic(), "RUNNING"
     try:
-        job.result = work(progress)
+        with ai.for_this_request(job.writer):
+            job.result = work(progress)
         job.state = "DONE"
         return
     except ai.AIError as error:
         reason = str(error)
     except ai.QuotaExceeded as error:
         reason = ai.friendly(f"daily limit: {error}")
+        if job.writer == "luna":
+            reason = ai.PAID_LIMIT_REACHED
     except Exception as error:
         # the type only: the message could contain a student's question
         logger.error("Education job %s failed: %s", job.kind, type(error).__name__)
         reason = "Something went wrong. Please try again."
+    ai.note_failure(reason, job.writer)
     try:
         if on_error:
             on_error(reason)

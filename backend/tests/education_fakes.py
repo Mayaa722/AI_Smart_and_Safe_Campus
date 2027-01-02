@@ -148,6 +148,12 @@ class FakeSearch:
         if self.down:
             raise httpx2.ConnectError("refused")
         self.sent.append(body)
+        if path == "/similarity":  # meaning stands in as shared words (cosine of the word sets)
+            def close(a, b):
+                x, y = set(tokens(a)), set(tokens(b))
+                return len(x & y) / ((len(x) * len(y)) ** 0.5 or 1)
+            return httpx2.Response(200, json={"scores": [[close(t, c) for c in body["candidates"]]
+                                                         for t in body["texts"]]})
         doc = path.split("/")[2]
         if method == "PUT":
             self.lectures[doc] = body["pages"]

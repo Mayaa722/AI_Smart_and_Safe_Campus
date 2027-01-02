@@ -90,17 +90,90 @@ PAGE = {"page": 12, "title": "When accuracy misleads", "text": (
     "This is why we also report recall.")}
 
 
+def words_alike(texts, candidates):
+    """Stands in for the search service's meaning model: shared words (cosine of the word sets)."""
+    from tests.education_fakes import FakeSearch
+    return FakeSearch().request("POST", "/similarity", {"texts": texts, "candidates": candidates}).json()["scores"]
+
+
 def test_the_lit_line_is_a_sentence_of_the_lecture_itself():
     answer = "A model can look accurate and still miss the rare class: when one class is rare, accuracy can look high."
-    page, line = dalil.lit_line(answer, [PAGE])
+    page, line = dalil.lit_line(answer, [PAGE], words_alike)
     assert line == "When one class is rare, accuracy can look high and still miss it."
     assert line in PAGE["text"]
 
 
 def test_no_lit_line_when_no_sentence_is_close_enough():
-    page, line = dalil.lit_line("Precision counts the false alarms.", [PAGE])
+    page, line = dalil.lit_line("Precision counts the false alarms.", [PAGE], words_alike)
     assert page["page"] == 12 and line is None  # "From this page"
-    assert dalil.lit_line("anything", []) is None
+    assert dalil.lit_line("anything", [], words_alike) is None
+
+
+def test_no_lit_line_when_the_meaning_cannot_be_measured():
+    answer = "When one class is rare, accuracy can look high and still miss it."
+    assert dalil.lit_line(answer, [PAGE], lambda texts, candidates: None) == (PAGE, None)
+
+
+BATCHES = {"page": 2, "title": "", "text": (
+    "CSCI 461 - Deep Learning - Lecture 4 notes (sample test document) Page 2 of 2\n3. Optimizers and Batches\n•\n"
+    "Batch size is the number of samples used for one update. One epoch is one full pass over the training set; "
+    "with 60,000 images and a batch size of 64, one epoch has 938 iterations (60,000 / 64 rounded up).")}
+
+
+def test_a_heading_is_never_part_of_the_lit_sentence():
+    assert "Batch size is the number of samples used for one update." in dalil.sentences(BATCHES["text"])
+    assert not any("Optimizers and Batches" in s for s in dalil.sentences(BATCHES["text"]))
+
+
+def test_the_sentence_with_the_answers_number_comes_first():
+    answer = "One epoch has 938 iterations [slide 2]. Batch size is the number of samples used for one update [slide 2]."
+    everything_close = lambda texts, candidates: [[0.9] * len(candidates) for _ in texts]  # noqa: E731
+    _, line = dalil.lit_line(answer, [BATCHES], everything_close)
+    assert "938 iterations" in line
+
+
+def test_a_far_weaker_sentence_does_not_win_only_by_its_number():
+    answer = "Batch size is the number of samples used for one update, for example 64 [slide 2]."
+    def scores(texts, candidates):
+        return [[0.95 if c.startswith("Batch size is") else 0.75 for c in candidates] for _ in texts]
+    _, line = dalil.lit_line(answer, [BATCHES], scores)
+    assert line == "Batch size is the number of samples used for one update."
+
+
+def test_the_follow_up_question_and_additional_teaching_are_not_compared():
+    said = dalil.answer_sentences("TCP keeps the order of segments [slide 2].\n\nAdditional teaching: QUIC also does "
+                                  "this.\n\nWould you like an example?\n\nهل نكمل مع بعض؟")
+    assert said == ["TCP keeps the order of segments ."]
+
+
+def test_the_meaning_is_asked_only_while_the_lit_line_is_on(published, search, monkeypatch):
+    session, result = _ask(published)
+    path = f"{STUD}/tutor/{session['session_id']}/answers/{result['message']['message_id']}/page"
+    published.student.get(path)
+    assert not any("candidates" in body for body in search.sent)
+
+
+def test_arabic_is_searched_in_the_lectures_language_and_answered_in_egyptian(published, fake_ai):
+    from smartcampus.features.explain import ARABIC_BLOCK
+    before = fake_ai.count("query")
+    _ask(published, "يعني إيه TCP وبيضمن إيه؟")
+    assert fake_ai.count("query") == before + 1  # the query step writes an English search query
+    asked = [user for kind, user in fake_ai.calls if kind == "explain"][-1]
+    assert ARABIC_BLOCK in asked
+    before = fake_ai.count("query")
+    _ask(published, "What does TCP guarantee?")
+    assert fake_ai.count("query") == before  # an English first question on an English lecture: as before
+    asked = [user for kind, user in fake_ai.calls if kind == "explain"][-1]
+    assert ARABIC_BLOCK not in asked
+
+
+def test_not_in_the_lecture_gets_a_fixed_sentence_in_the_language_of_the_question(published, fake_ai, db):
+    from smartcampus.features.explain import NOT_COVERED, NOT_COVERED_AR
+    fake_ai.covered = "no"
+    _, result = _ask(published, "Who won the football match?")
+    assert result["message"]["text"] == NOT_COVERED
+    _, result = _ask(published, "مين كسب الماتش إمبارح؟")
+    assert result["message"]["text"] == NOT_COVERED_AR and result["message"]["slides"] == []
 
 
 def test_the_page_comes_with_the_answer_and_the_lit_line_only_while_its_setting_is_on(published, fake_ai, monkeypatch):
@@ -170,3 +243,25 @@ def test_dalil_never_reads_wellbeing():
 def test_joud_never_reads_tutor_chats():
     used = _imports(APP / "wellbeing")
     assert not [name for name in used if name.endswith(("TutorSession", "TutorMessage")) or "education.student" in name]
+
+
+def test_additional_teaching_in_the_middle_of_a_paragraph_is_not_compared():
+    said = dalil.answer_sentences("Dropout is turned off at test time [slide 2]. Additional teaching: it also "
+                                  "acts like training many smaller networks.")
+    assert said == ["Dropout is turned off at test time ."]
+
+
+def test_formulas_count_only_when_nothing_is_close_without_them():
+    # gemini said Adam's defaults only in formulas (Arabic test, 2 January 2027)
+    answer = r"The defaults of the optimizer are $\eta = 0.001$ and $\beta_1 = 0.9$ [slide 2]."
+    assert dalil.answer_sentences(answer, formulas=True) == ["The defaults of the optimizer are η = 0.001 and β 1 = 0.9 ."]
+    page = {"page": 2, "text": "Adam is the default optimizer for all labs. Its defaults are η = 0.001 and β1 = 0.9."}
+    def scores(texts, candidates):  # only the sentence with the formulas is close to the defaults
+        return [[0.9 if "η" in t and "η" in c else 0.5 for c in candidates] for t in texts]
+    _, line = dalil.lit_line(answer, [page], scores)
+    assert line == "Its defaults are η = 0.001 and β1 = 0.9."
+    def without_formulas_close(texts, candidates):
+        return [[0.8 if "η" not in t and c.startswith("Adam") else 0.99 if "η" in t else 0.5 for c in candidates]
+                for t in texts]
+    _, line = dalil.lit_line(answer, [page], without_formulas_close)
+    assert line == "Adam is the default optimizer for all labs."
