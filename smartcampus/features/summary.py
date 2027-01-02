@@ -10,6 +10,7 @@ import copy
 
 from .. import prompts, schemas
 from ..checks import summary_findings
+from ..config import ai_checks
 from ..evidence import evidence_block, feature_input
 from ..llm import QuotaExceeded
 from ..repair import format_repair, repair_summary
@@ -69,6 +70,8 @@ def summarize(lecture, version: str | None = None, verify: bool | None = None) -
     status = "unchecked"
     vcfg = settings.get("verify", {})
     do_verify = vcfg.get("enabled", True) if verify is None else verify
+    if not ai_checks(settings):  # luna: only the Python checks above, no AI fact checker
+        do_verify, status = False, "code_checked"
     if do_verify:
         checker = lecture.llm("checker")
         try:

@@ -4,7 +4,9 @@ import uuid
 from datetime import datetime, timedelta, timezone
 
 from sqlalchemy import select
+from sqlalchemy.exc import InvalidRequestError
 from sqlalchemy.orm import Session
+from sqlalchemy.orm.exc import StaleDataError
 
 from app.config import settings
 from app.core import security
@@ -171,6 +173,11 @@ def _still_valid(db: Session, session: AuthSession | None, touch: bool) -> AuthS
 
     if touch:
         session.last_activity_at = current
-        db.commit()
+        try:
+            db.commit()
+            db.refresh(session)
+        except (StaleDataError, InvalidRequestError):  # the user signed out while this request was starting
+            db.rollback()
+            raise SessionInvalid()
     return session
 

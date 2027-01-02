@@ -12,6 +12,24 @@
     "max_input_tokens": 200000,
     "max_output_tokens": 4096
   },
+  "gpt-6-luna": {
+    "_note": "The writer when EDUCATION_WRITER=luna (from the final-education-module-pipeline branch, config/models.json). Paid: OPENAI_API_KEY.",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "key_env": "OPENAI_API_KEY",
+    "base_url": "https://api.openai.com/v1",
+    "vision": true,
+    "schema_mode": "json_schema",
+    "extra_body": {
+      "reasoning_effort": "none",
+      "service_tier": "default"
+    },
+    "rpm": 10,
+    "rpd": 500,
+    "tpm": 200000,
+    "max_input_tokens": 200000,
+    "max_output_tokens": 4096
+  },
   "groq-gpt-oss-120b": {
     "provider": "openai_compat",
     "model": "openai/gpt-oss-120b",

@@ -13,6 +13,7 @@ from app.core.router import campus_router as campus_auth_router
 from app.core.router import safety_router as safety_auth_router
 from app.core.router import shared_router as shared_auth_router
 from app.database import SessionLocal
+from app.education.ai import check_ai_writer as ai_writer_check
 from app.education import lectures as education
 from app.education.course_routes import professor_courses_router, shared_router as education_shared_router, student_courses_router
 from app.education.router import jobs_router, professor_router, student_router
@@ -76,6 +77,7 @@ async def background_jobs() -> None:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    ai_writer_check()  # EDUCATION_WRITER=luna without OPENAI_API_KEY: stop here with a clear message
     live.set_loop(asyncio.get_running_loop())
     await run_in_threadpool(copy_wellbeing_texts)
     if settings.background_jobs:

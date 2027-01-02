@@ -9,21 +9,28 @@ def attr(value) -> str:
     return escape(str(value or ""), quote=True)
 
 
+def content(text) -> str:
+    """Slide text, tables and the student's words go inside tags: a "<" that could open or close a tag is written as
+    "&lt;", so text from a slide can never end its block or start an instruction (final-education-module-pipeline)."""
+    import re
+    return re.sub(r"<(?=/?[A-Za-z!])", "&lt;", str(text))
+
+
 def slide_block(slide: dict, include_description: bool = True) -> str:
     lines = [f'<slide id="{attr(slide["source_id"])}" page="{slide["page"]}" section="{attr(slide.get("section", ""))}">',
-             f"<text>{slide.get('text') or '(no extractable text)'}</text>"]
+             f"<text>{content(slide.get('text') or '(no extractable text)')}</text>"]
     for table in slide.get("tables", []):
-        lines.append(f"<table>\n{table}\n</table>")
+        lines.append(f"<table>\n{content(table)}\n</table>")
     description = slide.get("description") if include_description else None
     if description:
         for table in description.get("tables", []):
-            lines.append(f'<table source="model-transcribed" caption="{attr(table["caption"])}">\n{table["markdown"]}\n</table>')
+            lines.append(f'<table source="model-transcribed" caption="{attr(table["caption"])}">\n{content(table["markdown"])}\n</table>')
         body = description.get("description", "")
         if description.get("transcription"):
             body += "\nTranscription: " + description["transcription"]
         if description.get("text_conflicts") or description.get("unreadable"):
             body += "\nUncertain: " + "; ".join(description.get("text_conflicts", []) + description.get("unreadable", []))
-        lines.append(f'<visual_description source="AI-generated from the slide image">{body}</visual_description>')
+        lines.append(f'<visual_description source="AI-generated from the slide image">{content(body)}</visual_description>')
     lines.append("</slide>")
     return "\n".join(lines)
 
@@ -45,7 +52,7 @@ def feature_input(lecture_name: str, slides: list[dict], task: str, attached: li
     if history is not None:
         parts.append(f"<conversation_history>{history or '(none)'}</conversation_history>")
     if student_request is not None:
-        parts.append(f"<student_request>{student_request}</student_request>")
+        parts.append(f"<student_request>{content(student_request)}</student_request>")
     parts += extra_blocks or []
     parts.append(task)
     return "\n\n".join(parts)

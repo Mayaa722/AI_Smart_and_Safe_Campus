@@ -1,4 +1,4 @@
-"""One client for every model: Gemini (native REST) and OpenAI-compatible APIs (Groq, OpenRouter).
+"""One client for every model: Gemini (native REST), OpenAI (gpt-6-luna) and OpenAI-compatible APIs (Groq, OpenRouter).
 
 Features: structured JSON output + schema validation, a persistent response cache (identical
 requests never cost quota twice), a persistent per-model request ledger enforcing RPM/RPD/TPM,
@@ -281,7 +281,13 @@ class LLMClient:
                 result.parsed = {"text": result.text}
         if result.ok and self.cache:
             self.cache_dir.mkdir(parents=True, exist_ok=True)
-            cache_path.write_text(json.dumps(result.to_dict(), ensure_ascii=False), encoding="utf-8")
+            # written aside first, so a second process never reads half a reply
+            pending = cache_path.with_suffix(f".{os.getpid()}.{threading.get_ident()}.tmp")
+            pending.write_text(json.dumps(result.to_dict(), ensure_ascii=False), encoding="utf-8")
+            try:
+                pending.replace(cache_path)
+            finally:
+                pending.unlink(missing_ok=True)
         return result
 
     # ----- providers -----
@@ -312,7 +318,9 @@ class LLMClient:
         for source_id, path in images:
             content += [{"type": "text", "text": f"Image for slide [{source_id}]:"},
                         {"type": "image_url", "image_url": {"url": f"data:{_mime(path)};base64,{_b64(path)}"}}]
-        payload = {"model": self.spec["model"], "temperature": temperature, "max_tokens": max_out,
+        # OpenAI's own API names the output limit max_completion_tokens (final-education-module-pipeline branch)
+        length_field = "max_completion_tokens" if self.spec["provider"] == "openai" else "max_tokens"
+        payload = {"model": self.spec["model"], "temperature": temperature, length_field: max_out,
                    "messages": [{"role": "system", "content": system},
                                 {"role": "user", "content": content if images else user}]}
         if schema is not None:
@@ -398,6 +406,13 @@ def _raise_for_status(response: requests.Response, api_key: str) -> None:
         retry_after = float(response.headers.get("Retry-After", ""))
     except ValueError:
         pass
+    # no credits or the spend limit reached (OpenAI): retrying cannot help (final-education-module-pipeline branch)
+    if response.status_code == 429 and re.search(
+        r'"code"\s*:\s*"(?:credit_balance_exhausted|insufficient_quota|'
+        r'(?:organization|project|api_key)_spend_limit_exceeded|organization_usage_limit_exceeded)"',
+        response.text,
+    ):
+        raise _Fatal("API credits or spend limit reached. Check billing and usage limits before restarting.")
     # search the full body: Gemini names its daily quota ("...PerDay...") after the first 400 characters
     if response.status_code == 429 and re.search(r"per[ -]day|PerDay|RPD|TPD|daily", response.text, re.I):
         raise QuotaExceeded(f"Provider daily quota reached: {message}")
@@ -407,7 +422,7 @@ def _raise_for_status(response: requests.Response, api_key: str) -> None:
         except (ValueError, AttributeError):
             failed = None
         raise _FormatError(f"HTTP 400: {message}", failed if isinstance(failed, str) else None)
-    if response.status_code in (429, 500, 502, 503, 504):
+    if response.status_code in (408, 429, 500, 502, 503, 504):
         raise _Retryable(f"HTTP {response.status_code}: {message}", retry_after, response.status_code)
     raise _Fatal(f"HTTP {response.status_code}: {message}")
 

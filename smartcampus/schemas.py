@@ -60,11 +60,30 @@ BLUEPRINT_ITEM = obj({"concept": S, "slide_ids": STRINGS, "bloom_level": BLOOM,
                       "key_fact_quote": S, "misconceptions": STRINGS})
 
 
-def quiz(version: str, concept_ids: list[str] | None = None) -> dict:
+# With quiz_choice_ids (luna): four options A-D, and the reason for each wrong option names its letter
+# (final-education-module-pipeline branch). Code then puts the reasons in the usual order of the wrong options.
+QUIZ_CHOICE_IDS = "ABCD"
+CHOICE_QUESTION = obj({
+    **QUESTION["properties"],
+    "options": {**STRINGS, "minItems": 4, "maxItems": 4},
+    "answer_index": {**I, "minimum": 0, "maximum": 3},
+    "explanation": {**S, "minLength": 1},
+    "distractor_rationales": {
+        **arr(obj({"choice_id": enum(*QUIZ_CHOICE_IDS), "explanation": {**S, "minLength": 1}})),
+        "minItems": 3, "maxItems": 3,
+    },
+})
+
+
+def _question(choice_ids: bool) -> dict:
+    return CHOICE_QUESTION if choice_ids else QUESTION
+
+
+def quiz(version: str, concept_ids: list[str] | None = None, *, choice_ids: bool = False) -> dict:
     props = {}
-    question = QUESTION
+    question = _question(choice_ids)
     if concept_ids:
-        question = copy.deepcopy(QUESTION)
+        question = copy.deepcopy(question)
         question["properties"]["concept_id"] = enum(*concept_ids)
         question["required"].append("concept_id")
     if version == "B":
@@ -146,8 +165,8 @@ def with_repair_notes(schema: dict) -> dict:
     return result
 
 
-def quiz_item_repair(version: str) -> dict:
-    props = {"question": QUESTION}
+def quiz_item_repair(version: str, *, choice_ids: bool = False) -> dict:
+    props = {"question": _question(choice_ids)}
     if version == "B":
         props["blueprint_item"] = BLUEPRINT_ITEM
     props["repair_notes"] = REPAIR_NOTES

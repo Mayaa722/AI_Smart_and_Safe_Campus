@@ -60,3 +60,21 @@ def test_failures_here_and_on_the_old_page_count_together(client, make_user):
 
     assert sign_in(client, user.email).status_code == 429
     assert sign_in(client, "nobody@campus.test", "x").status_code in (401, 429)
+
+
+def test_a_request_that_meets_a_sign_out_is_refused_and_is_no_server_error(client, signed_in, monkeypatch):
+    """A page still asks for something while the user signs out: the session disappears between the two steps."""
+    from sqlalchemy import delete
+    from app.core import service
+    from app.core.models import AuthSession
+    _, token = signed_in(Role.SECURITY)
+    real = service.now
+
+    def sign_out_meanwhile():
+        with SessionLocal() as other:
+            other.execute(delete(AuthSession))
+            other.commit()
+        return real()
+
+    monkeypatch.setattr(service, "now", sign_out_meanwhile)
+    assert client.get("/auth/safety/me", headers=bearer(token)).status_code == 401

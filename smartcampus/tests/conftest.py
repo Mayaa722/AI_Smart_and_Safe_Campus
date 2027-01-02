@@ -4,6 +4,11 @@ from pathlib import Path
 
 # Isolate all generated files before the package is imported.
 os.environ["SMARTCAMPUS_RUNS"] = tempfile.mkdtemp(prefix="smartcampus_test_")
+# Empty keys and the default settings, whatever the real .env says: no test can make a real call.
+for _name in ("GEMINI_API_KEY", "GROQ_API_KEY", "OPENROUTER_API_KEY", "OPENAI_API_KEY",
+              "NEMOTRON_MODEL", "NEMOTRON_DAILY_LIMIT", "OPENAI_DAILY_LIMIT"):
+    os.environ[_name] = ""
+os.environ["EDUCATION_WRITER"] = "gemini"
 
 import pymupdf  # noqa: E402
 import pytest  # noqa: E402

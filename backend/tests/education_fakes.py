@@ -44,6 +44,7 @@ class FakeAI:
         self.concepts = [("Transport protocols", 1), ("IP addressing", 2), ("Multipath", 3)]
         self.question_concepts = True  # False = the AI names no concept
         self.tutor_answer = "TCP keeps the order of segments"
+        self.quiz_tasks: list[str] = []  # the user prompt of every quiz request
 
     def llms(self) -> dict:
         outer = self
@@ -112,12 +113,25 @@ class FakeAI:
             named = question["concept_id"]["enum"][0] if "concept_id" in question and self.question_concepts else None
             if "concept_id" in question and not named:
                 named = question["concept_id"]["enum"][-1]
-            return {"notes": "", **repair, "questions": [{
+            reasons = [SECRET_RATIONALE, "It maps addresses", "It maps names"]
+            if question["distractor_rationales"]["items"].get("type") == "object":  # quiz_choice_ids (luna):
+                # each reason names its wrong option's letter, given out of order on purpose
+                reasons = [{"choice_id": "D", "explanation": "It maps names"},
+                           {"choice_id": "B", "explanation": SECRET_RATIONALE},
+                           {"choice_id": "C", "explanation": "It maps addresses"}]
+            # a quote word for word from the first slide: the stricter checks of luna refuse "image: ..."
+            text = re.search(rf'<slide id="{re.escape(ids[0])}"[^>]*>\s*<text>(.*?)</text>', user, re.S) if ids else None
+            quote = " ".join(text.group(1).split()[:6]) if text else "image: slide"
+            blueprint = {"blueprint": [{"concept": "TCP", "slide_ids": ids[:1], "bloom_level": "understand",
+                                        "key_fact_quote": quote, "misconceptions": ["a", "b", "c"]}
+                                       for _ in range(count)]} if "blueprint" in schema["properties"] else {}
+            self.quiz_tasks.append(user)
+            return {"notes": "", **repair, **blueprint, "questions": [{
                 "stem": f"Which protocol keeps segments in order ({made}.{n})?",
                 "options": ["The TCP protocol", "The UDP protocol", "The ARP protocol", "The DNS protocol"],
                 "answer_index": 0, "bloom_level": "understand", "difficulty": "easy",
                 "explanation": f"{SECRET_EXPLANATION} [{ids[0]}].",
-                "distractor_rationales": [SECRET_RATIONALE, "It maps addresses", "It maps names"],
+                "distractor_rationales": reasons,
                 "citations": ids[:1], **({"concept_id": named} if named else {})} for n in range(count)]}
         raise AssertionError(f"Unexpected AI request: {list(schema['properties'])}")
 
