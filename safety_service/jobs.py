@@ -14,10 +14,14 @@ from pathlib import Path
 import httpx2
 
 from track import Track
-from video import VideoError, jpeg, process, shrink
+from video import VideoError, jpeg, process, shrink, write_copy
 from violence_rules import Confirmation, Rules
 
 logger = logging.getLogger("safety_service")
+
+# The check of an uploaded video waits this long for the copy, so Security sees the video before its alert.
+# Videos that browsers can play need no copy and do not wait. The live camera never comes here.
+COPY_FIRST_SECONDS = 10
 
 
 class Backend:
@@ -58,9 +62,10 @@ class Backend:
 
 
 def run_job(upload_id: str, max_seconds: float, find, backend, sample_fps: float = 5,
-            violence=None, rules: Rules = Rules()) -> dict:
+            violence=None, rules: Rules = Rules(), limits: dict | None = None) -> dict:
     """Processes one uploaded video from start to end. Returns a short summary.
-    violence is the loaded ViolenceModel, or None to check fire and smoke only."""
+    violence is the loaded ViolenceModel, or None to check fire and smoke only.
+    limits: the fire and smoke scores from which something is reported, only to show them."""
     started = time.perf_counter()
     with tempfile.TemporaryDirectory(prefix="safety-job-") as folder:
         path, copy = Path(folder) / "video", Path(folder) / "copy.webm"
@@ -72,13 +77,33 @@ def run_job(upload_id: str, max_seconds: float, find, backend, sample_fps: float
             except httpx2.HTTPError as error:
                 logger.warning("Upload %s: %s was not saved (%s)", upload_id, what.__name__, type(error).__name__)
 
+        def make_copy():
+            try:
+                if write_copy(path, copy, stop.is_set):
+                    optional(backend.playable_copy, copy)
+            except Exception:
+                logger.exception("Upload %s: the copy for the browser could not be made", upload_id)
+
+        stop, copying = threading.Event(), threading.Thread(target=make_copy, daemon=True)
         try:
             backend.download(upload_id, path)
             backend.status(upload_id, status="PROCESSING", progress_percent=0)
+            copying.start()
+            copying.join(COPY_FIRST_SECONDS)  # a long video: the rest of the copy is made next to the check
 
-            track = Track(lambda part: optional(backend.boxes, part), getattr(violence, "people_in", None))
+            shown = dict(limits or {})
+            if violence:
+                shown.update(violence=rules.alert, possible_violence=rules.floor)
+            track = Track(lambda part: optional(backend.boxes, part), getattr(violence, "people_in", None), shown)
+            scan, counted = None, {}  # people are not counted any more once there is a fire
+            fire_seen, percent_sent = False, 0
 
             def send(event_type, confidence, image, offset, **more):
+                nonlocal fire_seen
+                if event_type == "FIRE" and not fire_seen:
+                    fire_seen = True
+                    if scan:
+                        scan.wait()  # a fight before the fire is reported before it, or the fire would hide it
                 answer = backend.detection({
                     "source_type": "UPLOAD", "upload_id": upload_id, "event_type": event_type,
                     "confidence": round(confidence, 6), "video_offset_seconds": offset,
@@ -86,8 +111,6 @@ def run_job(upload_id: str, max_seconds: float, find, backend, sample_fps: float
                 if event_type == "FIRE":
                     track.fire_reported(offset, answer)
                 return answer
-
-            scan, counted = None, {}  # people are not counted any more once there is a fire
 
             def start_violence(fps, total, send_violence):
                 nonlocal scan
@@ -101,26 +124,28 @@ def run_job(upload_id: str, max_seconds: float, find, backend, sample_fps: float
                     confirmed = confirmation.add(score.calibrated, score.people, score.offset)
                     answer = None
                     if score.calibrated >= rules.floor:
-                        answer = send_violence(score.calibrated, jpeg(shrink(draw_people(frame, score))), score.offset,
+                        answer = send_violence(score.calibrated, jpeg(shrink(draw_people(frame, score, confirmed))), score.offset,
                                                people_count=score.people, people_close=score.people_close,
                                                confirmed=confirmed)
                     track.add_window(score, rules.state(score.calibrated, score.people, confirmed),
                                      answer == "logged_suppressed_fire_active")
 
-                scan = ViolenceScan(violence, fps, total, on_window)
+                scan = ViolenceScan(violence, fps, total, on_window, in_background=True)
                 return scan
 
             def progress(percent, duration):
+                nonlocal percent_sent
                 track.send()
-                backend.status(upload_id, status="PROCESSING", progress_percent=percent,
-                               duration_seconds=duration, **counted)
+                if percent > percent_sent:
+                    percent_sent = percent
+                    backend.status(upload_id, status="PROCESSING", progress_percent=percent,
+                                   duration_seconds=duration, **counted)
 
             result = process(path, find, send, progress, sample_fps=sample_fps, max_seconds=max_seconds,
                              start_violence=start_violence if violence else None,
-                             on_frame=track.add_frame, copy_to=copy)
+                             on_frame=track.add_frame)
             track.send()
-            if copy.is_file():
-                optional(backend.playable_copy, copy)
+            copying.join()  # the backend takes the copy only until the video is DONE
             people = {k: v for k, v in counted.items() if k == "max_people_count"}
             backend.status(upload_id, status="DONE", duration_seconds=result.duration_seconds, **people)
             outcome = {"status": "DONE", "result": result}
@@ -133,6 +158,10 @@ def run_job(upload_id: str, max_seconds: float, find, backend, sample_fps: float
                       else "The video could not be processed")
             _report_failure(backend, upload_id, reason)
             outcome = {"status": "FAILED", "reason": reason}
+        finally:
+            stop.set()
+            if copying.ident:
+                copying.join()  # it still uses the files of this folder
     outcome["seconds"] = round(time.perf_counter() - started, 2)
     return outcome
 
@@ -147,9 +176,10 @@ def _report_failure(backend, upload_id: str, reason: str) -> None:
 class Worker:
     """One background thread, one video at a time (the model is not shared between threads)."""
 
-    def __init__(self, find, backend, sample_fps: float, violence=None, rules: Rules = Rules()):
+    def __init__(self, find, backend, sample_fps: float, violence=None, rules: Rules = Rules(),
+                 limits: dict | None = None):
         self.find, self.backend, self.sample_fps = find, backend, sample_fps
-        self.violence, self.rules = violence, rules
+        self.violence, self.rules, self.limits = violence, rules, limits
         self.queue: queue.Queue = queue.Queue()
         self.busy = False
         self.thread = threading.Thread(target=self._loop, daemon=True)
@@ -167,7 +197,7 @@ class Worker:
             self.busy = True
             try:
                 outcome = run_job(upload_id, max_seconds, self.find, self.backend, self.sample_fps,
-                                  self.violence, self.rules)
+                                  self.violence, self.rules, self.limits)
                 result = outcome.get("result")
                 details = (f"{result.frames_checked} frames checked, {result.violence_windows} violence windows, "
                            f"most people {result.max_people}, best {result.best or 'none'}, "

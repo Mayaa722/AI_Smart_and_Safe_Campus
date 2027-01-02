@@ -1,0 +1,52 @@
+/* The campus alerts: the red and green windows, and the red line at the top while the danger lasts. */
+.nxs-line, .nxs-window { --fill: #c4122f; --deep: #8f0b20; --on: #fff; }
+.nxs-window.clear { --fill: #13713f; --deep: #0b5230; }
+
+.nxs-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 18px; min-height: 52px; padding: 8px 20px;
+  background: var(--fill); color: var(--on); font-size: 16px; text-align: center; }
+.nxs-line b { font-weight: 600; }
+.nxs-line button { min-height: 36px; padding: 0 14px; border: 1.5px solid currentColor; border-radius: 8px; background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+.nxs-line button:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+
+.nxs-window { --paper: #fff; --text: #0f172a; --quiet: #475569; --rule: #dfe4ec; width: calc(100% - 40px); max-width: 900px; max-height: calc(100dvh - 32px); margin: auto;
+  padding: 0; border: 0; border-radius: 16px; overflow: auto; background: var(--paper); color: var(--text); font-size: 18px; line-height: 1.55;
+  box-shadow: 0 30px 80px rgb(5 10 30 / 0.5); animation: nxs-in 0.35s cubic-bezier(0.2, 1.4, 0.4, 1); }
+.nxs-window[open] { display: grid; grid-template-columns: 300px minmax(0, 1fr); }
+.nx[data-theme='dark'] .nxs-window { --paper: #182338; --text: #f1f5f9; --quiet: #b6c2d2; --rule: #33425a; }
+.nxs-window.danger { animation: nxs-in 0.35s cubic-bezier(0.2, 1.4, 0.4, 1), nxs-glow 1.4s ease-in-out 0.35s infinite; }
+.nxs-window::backdrop { background: rgb(13 20 43 / 0.5); animation: nxs-dim 0.2s; }
+.nxs-window * { box-sizing: border-box; margin: 0; min-width: 0; }
+.nxs-window .sign { display: grid; place-content: center; justify-items: center; gap: 18px; padding: 30px 20px; background: var(--fill); color: var(--on); text-align: center; }
+.nxs-window .sign svg { width: 190px; height: 190px; display: block; }
+.nxs-window .sign p { font: 700 27px/1.2 'Cairo', sans-serif; text-wrap: balance; }
+.nxs-window .body { display: grid; align-content: center; padding: 30px 32px 28px; }
+.nx .nxs-window h2 { font: 700 38px/1.15 'Cairo', sans-serif; color: inherit; }
+.nxs-window .place { margin-top: 6px; font-weight: 600; font-size: 24px; line-height: 1.25; overflow-wrap: anywhere; }
+.nxs-window ol { list-style: none; padding: 0; margin-top: 18px; border-bottom: 1px solid var(--rule); counter-reset: step; }
+.nxs-window li { counter-increment: step; display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 14px; align-items: center; min-height: 58px; padding: 9px 0;
+  border-top: 1px solid var(--rule); font-weight: 500; line-height: 1.4; overflow-wrap: anywhere; }
+.nxs-window li::before { content: counter(step); display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--fill); color: var(--on); font: 700 18px/1 'Cairo', sans-serif; }
+.nxs-window p#nxs-d { margin-top: 14px; overflow-wrap: anywhere; }
+.nxs-window .from { padding-top: 14px; color: var(--quiet); font-size: 15px; }
+.nxs-window .ok { width: 100%; min-height: 60px; margin-top: 16px; border: 0; border-radius: 10px; background: var(--fill); color: var(--on); font: inherit; font-weight: 600; font-size: 20px; line-height: 1.2; cursor: pointer; }
+.nxs-window .ok:hover { background: var(--deep); }
+.nxs-window .ok:focus-visible { outline: 3px solid #1f5fd6; outline-offset: 3px; }
+.nx[data-theme='dark'] .nxs-window .ok:focus-visible { outline-color: #a9c4ff; }
+
+@keyframes nxs-dim { from { opacity: 0; } }
+@keyframes nxs-in { from { transform: scale(0.85); opacity: 0; } }
+@keyframes nxs-glow { 50% { box-shadow: 0 0 0 12px color-mix(in srgb, var(--fill) 50%, transparent), 0 30px 80px rgb(5 10 30 / 0.5); } }
+
+@media (max-width: 760px) {
+  .nxs-window { width: calc(100% - 24px); max-height: calc(100dvh - 24px); font-size: 17px; }
+  .nxs-window[open] { grid-template-columns: minmax(0, 1fr); }
+  .nxs-window .sign { grid-template-columns: 84px auto; gap: 16px; padding: 14px 18px; align-items: center; text-align: start; }
+  .nxs-window .sign svg { width: 84px; height: 84px; }
+  .nxs-window .sign p { font-size: 23px; }
+  .nxs-window .body { padding: 18px; }
+  .nx .nxs-window h2 { font-size: 29px; }
+  .nxs-window .place { font-size: 20px; }
+  .nxs-window ol { margin-top: 12px; }
+  .nxs-window li { min-height: 50px; padding: 7px 0; }
+}
+@media (prefers-reduced-motion: reduce) { .nxs-window, .nxs-window.danger, .nxs-window::backdrop { animation: none; } }

@@ -23,12 +23,12 @@ class Settings(BaseSettings):
     sample_fps: float = 5
     # Violence model. The backend reads the same numbers from .env (explained in .env.example).
     violence_model_dir: Path = Path.home() / ".smart_campus" / "models" / "violence"
-    violence_model: Literal["s3d", "expC"] = "s3d"  # expC = the old model, kept as a backup
-    violence_normal_floor: float = Field(default=0.37, ge=0, le=1)
-    violence_alert_threshold: float = Field(default=0.53, ge=0, le=1)
-    violence_fast_alert: float = Field(default=0.80, ge=0, le=1)
-    violence_0person_override: float = Field(default=0.80, ge=0, le=1)
-    violence_1person_override: float = Field(default=0.59, ge=0, le=1)
+    violence_model: Literal["mnv4", "s3d", "expC"] = "mnv4"  # the other two are older, kept as a backup
+    violence_normal_floor: float = Field(default=0.53, ge=0, le=1)
+    violence_alert_threshold: float = Field(default=0.69, ge=0, le=1)
+    violence_fast_alert: float = Field(default=0.85, ge=0, le=1)
+    violence_0person_override: float = Field(default=0.85, ge=0, le=1)
+    violence_1person_override: float = Field(default=0.75, ge=0, le=1)
     crowd_threshold: int = 6
 
 

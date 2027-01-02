@@ -1,10 +1,12 @@
 export type CampusRole = 'STUDENT' | 'PROFESSOR' | 'THERAPIST';
+/** Their pages are the Safety website, at /safety/ on the same address. */
+export type SafetyRole = 'SECURITY' | 'CLINIC';
 
 export interface User {
   user_id: string;
   name: string;
   email: string;
-  role: CampusRole;
+  role: CampusRole | SafetyRole;
   theme?: string;
   language?: string;
 }
@@ -19,6 +21,7 @@ export interface LoginResponse {
 export interface CampusAlert {
   alert_id: string;
   incident_id?: string;
+  event_type?: string; // FIRE, SMOKE or VIOLENCE
   action_type: string;
   instructions: string;
   location?: string;
@@ -80,8 +83,8 @@ export interface CheckIn {
 export interface BloomChatSummary {
   conversation_id: string;
   started_at: string;
-  ended_at?: string | null;
-  saved?: boolean;
+  ended_at: string | null;
+  messages: number;
 }
 
 export interface TherapistAlert {

@@ -3,7 +3,7 @@
 Run from the safety_service folder:
     python scripts/violence_scores.py <folder>                  one window from the middle, as the notebook
     python scripts/violence_scores.py <folder> --windows        all windows, with the rules of the app
-    python scripts/violence_scores.py <folder> --model expC     the old model (backup) with its old rules
+    python scripts/violence_scores.py <folder> --model s3d      an older model (backup) with its own rules, or expC
     python scripts/violence_scores.py <folder> --device cuda    GPU in half precision, as the notebook
     python scripts/violence_scores.py <folder> --csv scores.csv also save the table
 
@@ -28,7 +28,8 @@ EXTENSIONS = {".mp4", ".avi", ".mov", ".mkv"}
 COLUMNS = ["video", "raw score", "calibrated score", "people count", "final state", "model alone", "notebook state",
            "second"]
 STRENGTH = [NO_VIOLENCE, TOO_FEW, BORDERLINE, VIOLENCE]
-# The old model with the rules it had: violence from 0.49306 in any window, at least 2 people
+S3D_RULES = Rules(floor=0.37, alert=0.53, fast=0.80, nobody=0.80, one_person=0.59)
+# The oldest model with the rules it had: violence from 0.49306 in any window, at least 2 people
 EXPC_RULES = Rules(floor=0.49306 - 0.08, alert=0.49306, fast=0.49306, nobody=2, one_person=2)
 
 
@@ -87,7 +88,7 @@ def main(arguments=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("folder", type=Path)
     parser.add_argument("--windows", action="store_true")
-    parser.add_argument("--model", choices=["s3d", "expC"], default=settings.violence_model)
+    parser.add_argument("--model", choices=["mnv4", "s3d", "expC"], default=settings.violence_model)
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--csv", type=Path)
     options = parser.parse_args(arguments)
@@ -97,7 +98,7 @@ def main(arguments=None):
     if not videos:
         raise SystemExit(f"No videos ({', '.join(sorted(EXTENSIONS))}) in {options.folder}")
 
-    rules = EXPC_RULES if options.model == "expC" else Rules.of(settings)
+    rules = {"s3d": S3D_RULES, "expC": EXPC_RULES}.get(options.model) or Rules.of(settings)
     model = load_model(options.model, settings.violence_model_dir, options.device, rules.alert)
     print(f"{options.model} on {options.device} | violence from {rules.alert:g}, borderline from {rules.floor:g} | "
           f"{'all windows, as the app' if options.windows else 'middle window, as the notebook'}\n")

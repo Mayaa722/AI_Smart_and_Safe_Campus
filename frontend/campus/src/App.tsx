@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { apiFetch, clearSession, getSavedUser, getToken } from './api';
+import { apiFetch, clearSession, getSavedUser, getToken, isSafetyStaff, openSafety, signedInToSafety } from './api';
 import { usePrefs } from './nexora/prefs';
 import { ProfessorApp } from './nexora/professor/ProfessorApp';
 import { SESSION_ENDED_KEY, SignIn } from './nexora/SignIn';
@@ -11,6 +11,11 @@ export function App() {
   const { adopt, t, theme } = usePrefs();
   const [user, setUser] = useState<User | null>(getSavedUser);
   const [checking, setChecking] = useState<boolean>(Boolean(getToken()));
+  const [leaving, setLeaving] = useState(() => !getToken() && signedInToSafety());
+
+  useEffect(() => {
+    if (leaving) openSafety(); // Security and Clinic have their own website at /safety/
+  }, [leaving]);
 
   useEffect(() => {
     if (!getToken()) {
@@ -33,6 +38,7 @@ export function App() {
   }, []);
 
   const signedIn = (u: User) => {
+    if (isSafetyStaff(u)) return setLeaving(true);
     adopt(u);
     window.location.hash = '#/home';
     setUser(u);
@@ -43,7 +49,7 @@ export function App() {
     setUser(null);
   }, []);
 
-  if (checking) {
+  if (checking || leaving) {
     return (
       <div className="nx" data-theme={theme} style={{ display: 'grid', placeItems: 'center' }}>
         <p className="nx-muted" role="status">{t('Loading…')}</p>

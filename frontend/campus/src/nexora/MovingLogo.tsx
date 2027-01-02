@@ -1,6 +1,6 @@
 /** The moving Education logo (spec section 3), used exactly as drawn in logo/education/. The pencil leaves the N,
- * draws a line under the name, rubs it out and goes back. 4.4 s, once each time, never in a loop: once per browser
- * session, and when the mouse is on it or it gets the keyboard focus. "Reduce motion" keeps it still (in the CSS). */
+ * draws a line under the name, rubs it out and goes back. 4.4 s: once when the website opens, every 30 seconds, and when
+ * the mouse is on it or it gets the keyboard focus. "Reduce motion" keeps it still (in the CSS). */
 import { useEffect, useRef } from 'react';
 import './logo/logo-moving.css';
 import pages from './logo/logo-education-moving.svg?raw';
@@ -9,6 +9,7 @@ import './logo/logo-wellbeing-page.css';
 import wellbeing from './logo/logo-wellbeing-page.svg?raw';
 
 const LENGTH = 4450;
+const EVERY = 30_000;
 const SESSION_KEY = 'nexora-logo';
 
 function play(svg: SVGElement | null | undefined) {
@@ -17,7 +18,8 @@ function play(svg: SVGElement | null | undefined) {
   window.setTimeout(() => svg.classList.remove('go'), LENGTH);
 }
 
-/** Plays it on mouse-over and keyboard focus of `box` (the link around it), and once per session. */
+/** Plays it on mouse-over and keyboard focus of `box` (the link around it), once per session, and every 30 seconds.
+ * The 30 seconds count from the moment the website opened, so opening another page does not start them again. */
 export function useMovingLogo(box: React.RefObject<HTMLElement | null>) {
   useEffect(() => {
     const el = box.current;
@@ -37,10 +39,19 @@ export function useMovingLogo(box: React.RefObject<HTMLElement | null>) {
       }
       if (!seen) play(svg());
     }, 700);
+    let next = 0;
+    const again = () => {
+      next = window.setTimeout(() => {
+        play(svg());
+        again();
+      }, EVERY - (performance.now() % EVERY));
+    };
+    again();
     return () => {
       el.removeEventListener('pointerenter', onEnter);
       el.removeEventListener('focus', onFocus);
       window.clearTimeout(first);
+      window.clearTimeout(next);
     };
   }, [box]);
 }

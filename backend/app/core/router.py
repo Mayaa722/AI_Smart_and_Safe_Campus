@@ -2,6 +2,7 @@
 
 Website 1 (campus): POST /auth/campus/login   Student, Professor, Therapist
 Website 2 (safety): POST /auth/safety/login   Security, Clinic
+Shared sign-in page: POST /auth/login          everybody; the role decides the website of the session
 There is no sign-up route: accounts are created by the seed script.
 """
 import uuid
@@ -52,23 +53,33 @@ def _user_out(user) -> UserOut:
                    theme=user.theme or "light", language=user.language or "en")
 
 
+def _login(body: LoginRequest, request: Request, db: Session, website: Website | None) -> LoginResponse:
+    ip = request.client.host if request.client else "unknown"
+    try:
+        token, user = service.login(db, email=body.email, password=body.password, website=website, ip=ip)
+    except service.TooManyAttempts:
+        raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, "Too many failed attempts. Please try again later.")
+    except service.LoginFailed:
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, LOGIN_ERROR)
+    return LoginResponse(access_token=token, idle_timeout_minutes=settings.session_idle_minutes,
+                         user=_user_out(user))
+
+
+shared_router = APIRouter(prefix="/auth", tags=["auth"])
+
+
+@shared_router.post("/login", response_model=LoginResponse)
+def shared_login(body: LoginRequest, request: Request, db: Session = Depends(get_db)):
+    return _login(body, request, db, website=None)
+
+
 def make_router(website: Website) -> APIRouter:
     router = APIRouter(prefix=f"/auth/{website.value}", tags=[f"auth ({website.value})"])
     signed_in = require(website)
 
     @router.post("/login", response_model=LoginResponse)
     def login(body: LoginRequest, request: Request, db: Session = Depends(get_db)):
-        ip = request.client.host if request.client else "unknown"
-        try:
-            token, user = service.login(db, email=body.email, password=body.password,
-                                        website=website, ip=ip)
-        except service.TooManyAttempts:
-            raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS,
-                                "Too many failed attempts. Please try again later.")
-        except service.LoginFailed:
-            raise HTTPException(status.HTTP_401_UNAUTHORIZED, LOGIN_ERROR)
-        return LoginResponse(access_token=token, idle_timeout_minutes=settings.session_idle_minutes,
-                             user=_user_out(user))
+        return _login(body, request, db, website)
 
     @router.post("/logout", status_code=status.HTTP_204_NO_CONTENT)
     def logout(auth: AuthContext = Depends(signed_in), db: Session = Depends(get_db)):

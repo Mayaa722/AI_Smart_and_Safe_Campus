@@ -1,0 +1,21 @@
+/** Arabic drafts for the campus alerts and the shared sign-in, in one place for a person to review. */
+export const AR_SAFETY: Record<string, string> = {
+  'Fire on campus': 'حريق في الحرم الجامعي',
+  Fire: 'حريق',
+  'Smoke on campus': 'دخان في الحرم الجامعي',
+  Smoke: 'دخان',
+  'Security incident': 'حادث أمني',
+  'Leave now if you are near': 'اخرج الآن إذا كنت قريبًا',
+  'Stay away': 'ابتعد عن المكان',
+  'Stay inside': 'ابقَ في الداخل',
+  'All clear': 'زال الخطر',
+  'You are safe to return': 'يمكنك العودة بأمان',
+  'The incident is over. You can return to normal activity.': 'انتهى الحادث. يمكنك العودة إلى نشاطك المعتاد.',
+  'Security closed this incident.': 'أنهى الأمن هذا الحادث.',
+  OK: 'حسنًا',
+  'You go straight to your own page.': 'تنتقل مباشرة إلى صفحتك.',
+  'Demo accounts': 'حسابات تجريبية',
+  Therapist: 'المعالج النفسي',
+  Security: 'الأمن',
+  Clinic: 'العيادة',
+};

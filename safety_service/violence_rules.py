@@ -2,11 +2,11 @@
 which applies the people rule and the fire rule again before it creates an incident.
 
 Score (calibrated)      2 or more people
-below 0.37              nothing
-0.37 to 0.53            borderline, needs review
-0.53 to 0.80            borderline in one window, violence from the second window in a row
-0.80 and higher         violence at once
-With 1 person only scores from 0.59 count, with 0 people only scores from 0.80.
+below 0.53              nothing
+0.53 to 0.69            borderline, needs review
+0.69 to 0.85            borderline in one window, violence from the second window in a row
+0.85 and higher         violence at once
+With 1 person only scores from 0.75 count, with 0 people only scores from 0.85.
 """
 from dataclasses import dataclass
 
@@ -20,11 +20,11 @@ TOO_FEW = "Too few people, only logged"
 
 @dataclass(frozen=True)
 class Rules:
-    floor: float = 0.37
-    alert: float = 0.53
-    fast: float = 0.80
-    nobody: float = 0.80
-    one_person: float = 0.59
+    floor: float = 0.53
+    alert: float = 0.69
+    fast: float = 0.85
+    nobody: float = 0.85
+    one_person: float = 0.75
 
     @classmethod
     def of(cls, settings):

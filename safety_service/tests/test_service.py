@@ -1,5 +1,7 @@
 """Safety AI service with a fake model and a fake backend: frame sampling, one detection per
 class per second, thresholds per class, progress, too long or broken videos, and the /jobs route."""
+import threading
+import time
 import uuid
 from types import SimpleNamespace
 
@@ -189,7 +191,7 @@ def test_model_is_warmed_up_before_the_first_real_frame(tmp_path, monkeypatch):
     monkeypatch.setattr(fire_smoke, "load", lambda sel, device: ("model", device))
     monkeypatch.setattr(fire_smoke, "detect", lambda model, frame, sel, device: (seen.append(frame.shape), ([], 1.0))[1])
     fire_smoke.Detector(tmp_path, None, None, "intel:cpu")
-    assert seen == [(480, 640, 3)]
+    assert seen == [(480, 640, 3), (720, 1280, 3), (1280, 720, 3)]
 
 
 # ---------- a full job with a fake backend ----------
@@ -271,19 +273,76 @@ def test_boxes_of_every_checked_frame_are_sent_in_parts(tmp_path):
 
 
 def test_a_video_browsers_cannot_play_is_copied(tmp_path):
-    backend = FakeBackend(make_video(tmp_path / "a.avi", seconds=2, fps=25))
+    backend = FakeBackend(make_video(tmp_path / "a.avi", seconds=2, fps=30, size=(1280, 720)))
     jobs.run_job(str(uuid.uuid4()), 600, FakeModel().find, backend)
     (tmp_path / "copy.webm").write_bytes(backend.copies[0])
     copy = cv2.VideoCapture(str(tmp_path / "copy.webm"))
     count = 0
     while copy.read()[0]:
         count += 1
-    assert count == 50 and (copy.get(cv2.CAP_PROP_FRAME_WIDTH), copy.get(cv2.CAP_PROP_FPS)) == (320, 25)
+    # Smaller and with half of the frames, but just as long, so the boxes stay in time.
+    assert count == 30 and (copy.get(cv2.CAP_PROP_FRAME_WIDTH), copy.get(cv2.CAP_PROP_FPS)) == (640, 15)
+
+
+def test_the_copy_is_there_before_the_first_alert(tmp_path):
+    backend = FakeBackend(make_video(tmp_path / "a.avi", seconds=2, fps=25))
+    copies_at_alert = []
+    send = backend.detection
+    backend.detection = lambda body: (copies_at_alert.append(len(backend.copies)), send(body))[1]
+    jobs.run_job(str(uuid.uuid4()), 600, FakeModel(lambda k: [fire(0.5)]).find, backend)
+    assert copies_at_alert and set(copies_at_alert) == {1}
+
+
+def test_the_check_does_not_wait_for_the_copy_of_a_long_video(tmp_path, monkeypatch):
+    """The copy comes while the models work, not only when the check ends."""
+    monkeypatch.setattr(jobs, "COPY_FIRST_SECONDS", 0)
+    backend, arrived = FakeBackend(make_video(tmp_path / "a.avi", seconds=2, fps=25)), threading.Event()
+    save = backend.playable_copy
+    backend.playable_copy = lambda *args: (save(*args), arrived.set())
+    in_time = []
+
+    def find(frame):
+        in_time.append(arrived.wait(20))  # the check waits here, so the copy has to come by itself
+        return []
+
+    assert jobs.run_job(str(uuid.uuid4()), 600, find, backend)["status"] == "DONE"
+    assert in_time and all(in_time) and len(backend.copies) == 1
+
+
+def test_no_copy_is_sent_for_a_video_that_was_refused(tmp_path, monkeypatch):
+    started = threading.Event()
+
+    def slow_copy(path, target, stop):
+        started.set()
+        while not stop():
+            time.sleep(0.01)
+        return False
+
+    monkeypatch.setattr(jobs, "write_copy", slow_copy)
+    monkeypatch.setattr(jobs, "COPY_FIRST_SECONDS", 0.1)
+    backend = FakeBackend(make_video(tmp_path / "a.avi", seconds=3, fps=25))
+    assert jobs.run_job(str(uuid.uuid4()), 2, FakeModel().find, backend)["status"] == "FAILED"
+    assert started.is_set() and backend.copies == []
+
+
+def test_a_copy_stops_when_it_is_told_to(tmp_path):
+    clip, asked = make_video(tmp_path / "a.avi", seconds=2, fps=25), []
+    assert video.write_copy(clip, tmp_path / "c.webm", lambda: asked.append(1) or len(asked) > 5) is False
+    assert len(asked) == 6
+
+
+def test_a_problem_with_the_copy_does_not_stop_the_check(tmp_path, monkeypatch):
+    def broken(*_):
+        raise RuntimeError("no encoder")
+
+    monkeypatch.setattr(jobs, "write_copy", broken)
+    backend = FakeBackend(make_video(tmp_path / "a.avi", seconds=1, fps=25))
+    assert jobs.run_job(str(uuid.uuid4()), 600, FakeModel().find, backend)["status"] == "DONE"
 
 
 @pytest.mark.parametrize("start, codec, expected", [
     (b"\0\0\0\x18ftypmp42", "avc1", True), (b"\0\0\0\x18ftypqt  ", "h264", True),
-    (b"\0\0\0\x18ftypmp42", "hvc1", False), (b"RIFF\0\0\0\0AVI ", "H264", False)])
+    (b"\0\0\0\x18ftypisom", "av01", True), (b"\0\0\0\x18ftypmp42", "hvc1", False), (b"RIFF\0\0\0\0AVI ", "H264", False)])
 def test_which_videos_browsers_can_play(tmp_path, start, codec, expected):
     (tmp_path / "v").write_bytes(start)
     cap = SimpleNamespace(get=lambda prop: float(cv2.VideoWriter_fourcc(*codec)))

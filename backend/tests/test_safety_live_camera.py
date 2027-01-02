@@ -100,6 +100,19 @@ def test_security_sends_frames_and_gets_boxes(client, db, camera, security, ai):
     assert ai.closed == 1
 
 
+def test_the_violence_result_reaches_the_browser(client, camera, security, ai):
+    violence = {"status": "CHECKING", "alarm": "POSSIBLE_VIOLENCE", "off_by_fire": False, "score": 0.6, "people": 2}
+    ai.answer = {"width": 640, "height": 480, "model_ms": 5, "boxes": [], "violence": violence}
+    with client.websocket_connect(URL) as socket:
+        start(socket, security[1], camera.camera_id)
+        socket.send_bytes(JPEG)
+        assert socket.receive_json()["violence"] == violence
+
+
+def test_the_default_rate_is_enough_for_the_violence_model():
+    assert type(settings).model_fields["live_max_fps"].default >= 7.5
+
+
 def test_a_cut_off_connection_still_finishes_its_cleanup(client, db, camera, security, ai, monkeypatch):
     """The test client cancels the connection right after closing it, here in the middle of the cleanup."""
     @asynccontextmanager

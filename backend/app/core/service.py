@@ -63,17 +63,25 @@ def create_user(db: Session, *, name: str, email: str, password: str, role: Role
 
 # ---------- login / logout ----------
 
-def login(db: Session, *, email: str, password: str, website: Website, ip: str) -> tuple[str, User]:
-    """Returns (session token, user). Raises LoginFailed or TooManyAttempts."""
+def website_of(role: Role) -> Website:
+    return next(website for website, roles in WEBSITE_ROLES.items() if role in roles)
+
+def login(db: Session, *, email: str, password: str, website: Website | None, ip: str) -> tuple[str, User]:
+    """Returns (session token, user). Raises LoginFailed or TooManyAttempts.
+    website=None: the shared sign-in page. The role decides the website, so the session opens exactly what it
+    would open after signing in on that website."""
     email = normalize_email(email)
     if limiter.is_blocked(email, ip):
-        audit(db, "LOGIN_BLOCKED", details={"website": website.value, "ip": ip})
+        audit(db, "LOGIN_BLOCKED", details={"website": website.value if website else None, "ip": ip})
         db.commit()
         raise TooManyAttempts()
 
     user = db.scalar(select(User).where(User.email == email))
     # Always run one password check, even for an unknown email (same response time).
     password_ok = security.verify_password(password, user.password_hash if user else None)
+
+    if website is None and user is not None:
+        website = website_of(Role(user.role))
 
     reason = None
     if user is None:
@@ -89,7 +97,7 @@ def login(db: Session, *, email: str, password: str, website: Website, ip: str) 
         limiter.record_failure(email, ip)
         # The reason is kept only in the audit log, never sent to the browser.
         audit(db, "LOGIN_FAILED", performed_by=user.user_id if user else None,
-              details={"website": website.value, "ip": ip, "reason": reason})
+              details={"website": website.value if website else None, "ip": ip, "reason": reason})
         db.commit()
         raise LoginFailed()
 

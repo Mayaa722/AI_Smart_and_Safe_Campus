@@ -2,6 +2,8 @@
 the score script, with a fake model. The last tests use the real models and are skipped without them."""
 import csv
 import sys
+import threading
+import time
 import uuid
 from pathlib import Path
 
@@ -11,8 +13,10 @@ import pytest
 
 import jobs
 import main
+import video
 import violence
 import violence_expc as expc
+import violence_mnv4 as mnv4
 import violence_s3d as s3d
 from config import Settings, settings
 from video import process
@@ -22,7 +26,7 @@ from violence_rules import Confirmation, Rules
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import violence_scores  # noqa: E402
 
-FLOOR, ALERT, FAST = 0.37, 0.53, 0.80
+FLOOR, ALERT, FAST = 0.53, 0.69, 0.85
 REAL = Settings.model_fields["violence_model_dir"].default
 
 
@@ -30,6 +34,7 @@ def needs(*files):
     return pytest.mark.skipif(not all((REAL / f).is_file() for f in files), reason="model files are not on this computer")
 
 
+needs_mnv4 = needs(violence.MNV4_FILE, violence.PEOPLE_FILE)
 needs_s3d = needs(violence.OPENVINO_FILE, violence.CHECKPOINT_FILE, violence.PEOPLE_FILE)
 needs_expc = needs(violence.EXPC_FILE, violence.EXPC_PEOPLE_FILE)
 
@@ -149,16 +154,16 @@ def test_scores_from_borderline_up_are_sent_with_evidence_and_time(tmp_path):
 
 
 def test_the_second_window_in_a_row_is_confirmed(tmp_path):
-    model = FakeViolence(scores=(0.6, 0.6, 0.2, 0.6, 0.45, 0.6), people=(2,))
+    model = FakeViolence(scores=(0.7, 0.7, 0.2, 0.7, 0.58, 0.7), people=(2,))
     _, backend = job(make_video(tmp_path / "a.avi", 12.1), model)
     assert [(d["confidence"], d["confirmed"]) for d in backend.detections] == [
-        (0.6, False), (0.6, True), (0.6, False), (0.45, False), (0.6, False)]
+        (0.7, False), (0.7, True), (0.7, False), (0.58, False), (0.7, False)]
 
 
 # ---------- fire and violence in one video ----------
 
 def test_both_models_show_what_they_see_until_there_is_a_fire(tmp_path):
-    model = FakeViolence(scores=(0.6, 0.6, 0.6, 0.1), people=(3,))
+    model = FakeViolence(scores=(0.7, 0.7, 0.7, 0.1), people=(3,))
     model.people_in = lambda frame: [(0, 0, 160, 120, True)]
     calls = []
 
@@ -210,31 +215,86 @@ def test_a_fire_the_backend_ignored_turns_nothing_off(tmp_path):
     assert all(len(f["boxes"]) == 2 for p in backend.parts for f in p["frames"])
 
 
+def test_a_slow_violence_window_does_not_hold_up_fire_and_smoke(tmp_path):
+    model, busy, overlapped = FakeViolence(people=(2,)), threading.Event(), []
+    original = model.score_window
+
+    def slow(frames, full):
+        busy.set()
+        time.sleep(0.3)
+        busy.clear()
+        return original(frames, full)
+
+    model.score_window = slow
+    job(make_video(tmp_path / "a.avi", 6.1), model, lambda frame: overlapped.append(busy.is_set()) or [])
+    assert any(overlapped)
+
+
+def test_a_fight_before_the_fire_is_reported_before_it(tmp_path):
+    model = FakeViolence(scores=(0.9, 0.1), people=(2,))
+    original, calls = model.score_window, []
+    model.score_window = lambda *args: time.sleep(0.4) or original(*args)
+
+    def find(frame):  # the fire starts at 2.4 s, while the first window is still being scored
+        calls.append(1)
+        return [(1, 0.7, 0, 0, 32, 24)] if len(calls) > 12 else []
+
+    _, backend = job(make_video(tmp_path / "a.avi", 4.1), model, find)
+    assert [d["event_type"] for d in backend.detections][:2] == ["VIOLENCE", "FIRE"]
+
+
+def test_a_problem_in_a_background_window_fails_the_job(tmp_path):
+    model = FakeViolence()
+
+    def broken(*_):
+        raise RuntimeError("model")
+
+    model.score_window = broken
+    outcome, backend = job(make_video(tmp_path / "a.avi", 4.1), model)
+    assert outcome["status"] == "FAILED" and backend.statuses[-1]["status"] == "FAILED"
+
+
+def test_the_limits_go_with_the_boxes_and_people_are_found_in_every_second_frame(tmp_path):
+    model, counted = FakeViolence(), []
+    model.people_in = lambda frame: counted.append(1) or [(0, 0, 160, 120, False)]
+    backend = FakeBackend(make_video(tmp_path / "a.avi", 2))
+    jobs.run_job(str(uuid.uuid4()), 600, lambda f: [], backend, violence=model, limits={"fire": 0.21, "smoke": 0.29})
+    frames = [f for p in backend.parts for f in p["frames"]]
+    assert len(frames) == 10 and len(counted) == 5 and all(len(f["boxes"]) == 1 for f in frames)
+    assert backend.parts[0]["limits"] == {"fire": 0.21, "smoke": 0.29, "violence": ALERT, "possible_violence": FLOOR}
+
+
+def test_a_slow_check_is_reported_every_second(tmp_path, monkeypatch):
+    monkeypatch.setattr(video, "REPORT_SECONDS", 0.0)
+    _, backend = job(make_video(tmp_path / "a.avi", 2), None)
+    assert len(backend.parts) == 10  # after every checked frame
+
+
 # ---------- the score rules ----------
 
 def test_the_default_rules_are_the_handoffs_numbers():
-    assert Rules.of(Settings(_env_file=None)) == Rules() == Rules(0.37, 0.53, 0.80, 0.80, 0.59)
+    assert Rules.of(Settings(_env_file=None)) == Rules() == Rules(0.53, 0.69, 0.85, 0.85, 0.75)
 
 
 @pytest.mark.parametrize("score, people, confirmed, state", [
-    (0.3699, 5, False, "No violence"), (0.37, 2, False, "Borderline, needs review"),
-    (0.5299, 2, False, "Borderline, needs review"), (0.53, 2, False, "Borderline, needs review"),
-    (0.53, 2, True, "Violence"), (0.58, 1, False, "Too few people, only logged"),
-    (0.59, 1, True, "Violence"), (0.79, 0, False, "Too few people, only logged"), (0.80, 0, True, "Violence")])
+    (0.5299, 5, False, "No violence"), (0.53, 2, False, "Borderline, needs review"),
+    (0.6899, 2, False, "Borderline, needs review"), (0.69, 2, False, "Borderline, needs review"),
+    (0.69, 2, True, "Violence"), (0.74, 1, False, "Too few people, only logged"),
+    (0.75, 1, True, "Violence"), (0.84, 0, False, "Too few people, only logged"), (0.85, 0, True, "Violence")])
 def test_state(score, people, confirmed, state):
     assert Rules().state(score, people, confirmed) == state
 
 
 @pytest.mark.parametrize("windows, expected", [
-    ([(0.80, 2, 1)], [True]),                                        # very high: at once
-    ([(0.79, 2, 1)], [False]),
-    ([(0.53, 2, 1), (0.53, 2, 3)], [False, True]),
-    ([(0.6, 2, 1), (0.52, 2, 3), (0.6, 2, 5)], [False, False, False]),  # not in a row
-    ([(0.55, 1, 1), (0.6, 2, 3)], [False, False]),                   # 1 person needs 0.59, so it does not count
-    ([(0.59, 1, 1), (0.6, 2, 3)], [False, True]),
-    ([(0.80, 0, 1), (0.55, 2, 3)], [True, True]),
-    ([(0.6, 2, 1), (0.6, 2, 1.4)], [False, False]),                  # almost the same moment
-    ([(0.6, 2, 1), (0.6, 2, 3), (0.6, 2, 3.2)], [False, True, True])])
+    ([(0.85, 2, 1)], [True]),                                        # very high: at once
+    ([(0.84, 2, 1)], [False]),
+    ([(0.69, 2, 1), (0.69, 2, 3)], [False, True]),
+    ([(0.8, 2, 1), (0.68, 2, 3), (0.8, 2, 5)], [False, False, False]),  # not in a row
+    ([(0.74, 1, 1), (0.8, 2, 3)], [False, False]),                   # 1 person needs 0.75, so it does not count
+    ([(0.75, 1, 1), (0.8, 2, 3)], [False, True]),
+    ([(0.85, 0, 1), (0.7, 2, 3)], [True, True]),
+    ([(0.8, 2, 1), (0.8, 2, 1.4)], [False, False]),                  # almost the same moment
+    ([(0.8, 2, 1), (0.8, 2, 3), (0.8, 2, 3.2)], [False, True, True])])
 def test_confirmation(windows, expected):
     confirmation = Confirmation(Rules())
     assert [confirmation.add(*w) for w in windows] == expected
@@ -267,7 +327,7 @@ def test_the_service_gives_the_worker_the_rules(monkeypatch):
     monkeypatch.setattr(main.app.state, "violence", model, raising=False)
     with TestClient(main.app):
         worker = main.app.state.worker
-        assert worker.violence is model
+        assert worker.violence.shared.model is model
         assert worker.rules == Rules.of(settings)
 
 
@@ -289,6 +349,43 @@ def test_calibration_gives_the_handoffs_threshold():
 
 def people(*xs, height=200, y=300):
     return np.array([[x, y - height, x + 80, y] for x in xs], np.float32)
+
+
+# ---------- the new model: its own preprocessing and groups ----------
+
+def test_mnv4_preprocessing():
+    frames = [np.full((60, 80, 3), (255, 0, 51), np.uint8)] * 16
+    x = mnv4.preprocess(frames)
+    assert x.shape == (1, 3, 16, 224, 224) and x.dtype == np.float32
+    assert x[0, :, 3, 100, 100] == pytest.approx([(1 - 0.485) / 0.229, -0.456 / 0.224, (0.2 - 0.406) / 0.225], abs=1e-5)
+
+
+def test_mnv4_groups():
+    found = mnv4.find_groups(people(0, 100, 200))
+    assert [g["member_idxs"] for g in found["groups"]] == [[0, 1, 2]] and found["has_close_pair"]
+    pair = mnv4.find_groups(people(0, 100))
+    assert pair["groups"] == [] and pair["has_close_pair"]
+    assert not mnv4.find_groups(people(0, 2000))["has_close_pair"]
+    for few in (np.zeros((0, 4)), people(0)):
+        assert mnv4.find_groups(few)["groups"] == []
+
+
+def test_mnv4_leaves_calm_people_out_of_a_violent_group_of_three_too():
+    boxes = people(0, 100, 200)
+    [group] = mnv4.find_groups(boxes)["groups"]
+    assert mnv4.without_calm_bystanders(group, boxes, *moving(boxes, [0, 1]))["member_idxs"] == [0, 1]
+    assert mnv4.without_calm_bystanders(group, boxes, *moving(boxes, []))["size"] == 3
+
+
+def test_another_mnv4_file_is_refused(tmp_path):
+    file = tmp_path / violence.MNV4_FILE
+    file.parent.mkdir()
+    for path in (file, file.with_suffix(".bin"), tmp_path / violence.PEOPLE_FILE):
+        path.write_bytes(b"something else")
+    with pytest.raises(SystemExit, match="wrong SHA-256"):
+        violence.load_model("mnv4", tmp_path)
+    with pytest.raises(SystemExit, match="runs on the CPU"):
+        violence.load_model("mnv4", tmp_path, "cuda")
 
 
 def test_three_people_close_together_are_a_group():
@@ -340,18 +437,36 @@ def test_the_group_stays_when_nobody_moves_or_it_has_only_three_people():
     assert s3d.without_calm_bystanders(group, three, *moving(three, [0, 1]))["size"] == 3
 
 
-def test_evidence_shows_people_and_groups():
+def test_evidence_shows_the_group_and_no_boxes_around_others():
     boxes = people(0, 100, 200, 470)
     score = Score(0.9, 0.9, 4, 4, boxes.tolist(), groups=s3d.detect_depth_aware_groups(boxes)["groups"], violent=True)
-    image = violence.draw_people(np.zeros((340, 560, 3), np.uint8), score)
+    image = violence.draw_people(np.zeros((340, 560, 3), np.uint8), score, confirmed=True)
     colors = {tuple(int(v) for v in c) for c in image.reshape(-1, 3)}
-    assert violence.VIOLENT_COLOR in colors and violence.PERSON_COLOR in colors
+    assert {violence.VIOLENT_COLOR, violence.NAME_COLOR[True]} <= colors and violence.GROUP_COLOR not in colors
+    assert not image[:, 440:].any()  # the fourth person stands apart
+
+
+@pytest.mark.parametrize("confirmed, name", [(True, "Violence"), (False, "Possible violence")])
+def test_every_box_on_a_saved_picture_has_its_name(monkeypatch, confirmed, name):
+    written = []
+    monkeypatch.setattr(violence, "draw_names", lambda picture, names: written.extend(names))
+    boxes = people(0, 300)
+    violence.draw_people(np.zeros((340, 560, 3), np.uint8), Score(0.9, 0.9, 2, 2, boxes.tolist()), confirmed)
+    assert [(n[0], n[1], n[2]) for n in written] == [(name, 0, 100), (name, 300, 100)]
+
+
+def test_names_do_not_cover_each_other(monkeypatch):
+    tops = []
+    original = cv2.rectangle
+    monkeypatch.setattr(video.cv2, "rectangle", lambda p, a, b, *rest: tops.append((a[1], b[1])) or original(p, a, b, *rest))
+    video.draw_names(np.zeros((340, 560, 3), np.uint8), [("Violence", x, 100, (0, 0, 190)) for x in (50, 60, 70)])
+    assert all(low[1] <= high[0] for low, high in zip(tops, tops[1:])) and len(tops) == 3
 
 
 # ---------- model files ----------
 
 def test_missing_model_files_stop_with_a_clear_message(tmp_path):
-    for name in ("s3d", "expC"):
+    for name in ("mnv4", "s3d", "expC"):
         with pytest.raises(SystemExit, match="Model not found"):
             violence.load_model(name, tmp_path)
 
@@ -377,20 +492,20 @@ def test_score_script_prints_and_saves_the_table(tmp_path, script):
     make_video(tmp_path / "a.avi", 1)
     (tmp_path / "broken.mp4").write_bytes(b"x")
     (tmp_path / "notes.txt").write_text("ignored")
-    printed = script(tmp_path, FakeViolence(scores=(0.45,), people=(7,)), "--csv", str(tmp_path / "out.csv"))
+    printed = script(tmp_path, FakeViolence(scores=(0.6,), people=(7,)), "--csv", str(tmp_path / "out.csv"))
     assert "could not be read" in printed and "Final state, 1 videos: Borderline, needs review 1" in printed
     rows = list(csv.reader((tmp_path / "out.csv").open(encoding="utf-8-sig")))
     assert rows[0] == violence_scores.COLUMNS and len(rows) == 3
-    assert rows[1] == ["a.avi", "0.5000", "0.4500", "7", "Borderline, needs review (crowded)",
+    assert rows[1] == ["a.avi", "0.5000", "0.6000", "7", "Borderline, needs review (crowded)",
                        "Borderline, needs review", "UNKNOWN", "0.97"]
 
 
 @pytest.mark.parametrize("scores, people, score, state, alone", [
     ((0.2, 0.9), (8, 2), "0.9000", "Violence (crowded)", "Violence"),
-    ((0.6, 0.6), (2,), "0.6000", "Violence", "Violence"),                              # two in a row
-    ((0.2, 0.6), (2,), "0.6000", "Borderline, needs review", "Violence"),
-    ((0.79, 0.4), (0, 2), "0.4000", "Borderline, needs review", "Borderline, needs review"),  # strongest result first
-    ((0.79, 0.2), (0,), "0.7900", "Too few people, only logged", "Violence")])
+    ((0.7, 0.7), (2,), "0.7000", "Violence", "Violence"),                              # two in a row
+    ((0.2, 0.7), (2,), "0.7000", "Borderline, needs review", "Violence"),
+    ((0.84, 0.6), (0, 2), "0.6000", "Borderline, needs review", "Borderline, needs review"),  # strongest result first
+    ((0.84, 0.2), (0,), "0.8400", "Too few people, only logged", "Violence")])
 def test_score_script_with_all_windows_follows_the_rules(tmp_path, script, scores, people, score, state, alone):
     make_video(tmp_path / "a.avi", 4.1)
     printed = script(tmp_path, FakeViolence(scores=scores, people=people), "--windows", "--csv", str(tmp_path / "o.csv"))
@@ -412,6 +527,18 @@ def real():
     return violence.load_model("s3d", REAL)
 
 
+@needs_mnv4
+def test_the_new_model_in_the_app(tmp_path):
+    """The whole path of an upload with the real files, which also checks their SHA-256."""
+    model = violence.load_model("mnv4", REAL)
+    clip, ours = make_video(tmp_path / "a.avi", 61 / 30, size=(640, 360)), []
+    process(clip, lambda f: [], None,
+            start_violence=lambda fps, total, send: ViolenceScan(model, fps, total, lambda s, f: ours.append(s)))
+    [ours], middle = ours, violence.score_center(model, clip)
+    assert ours.calibrated == pytest.approx(middle.calibrated, abs=1e-5)
+    assert ours.calibrated < FLOOR and not ours.violent  # a moving box is not a fight
+
+
 @needs_s3d
 def test_the_model_files_are_the_ones_from_the_handoff():
     assert violence.sha256(REAL / violence.CHECKPOINT_FILE) == s3d.S3D_SHA256
@@ -425,6 +552,21 @@ def test_openvino_scores_equal_pytorch(real, tmp_path):
         frames = list(np.random.default_rng(seed).integers(0, 255, (16, 90, 160, 3), np.uint8))
         x = s3d.preprocess_16_rgb_for_s3d(frames)
         assert real.logit(x) == pytest.approx(violence.torch_logit(model, x), abs=1e-3)
+
+
+@needs_s3d
+@pytest.mark.skipif(not (REAL / violence.PEOPLE_OPENVINO).is_dir(), reason="the people counter is not exported")
+def test_the_fast_people_counter_finds_the_same_people(real):
+    from ultralytics.utils import ASSETS
+    assert real.people_device == "intel:cpu"
+    street = cv2.cvtColor(cv2.imread(str(ASSETS / "bus.jpg")), cv2.COLOR_BGR2RGB)
+    for picture in (street, street[300:900], cv2.resize(street, (640, 480))):  # other shapes: tall, wide, camera
+        original = violence.YOLO(str(REAL / violence.PEOPLE_FILE)).predict(
+            cv2.cvtColor(picture, cv2.COLOR_RGB2BGR), classes=[0], conf=s3d.YOLO_CONF, iou=s3d.YOLO_IOU,
+            imgsz=s3d.YOLO_IMGSZ, device="cpu", verbose=False)[0].boxes.xyxy.numpy()
+        found = real.find_people(picture)
+        assert len(found) == len(original) > 0
+        assert np.allclose(found, original, atol=2)
 
 
 @needs_s3d

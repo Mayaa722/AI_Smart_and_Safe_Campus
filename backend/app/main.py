@@ -11,6 +11,7 @@ from starlette.concurrency import run_in_threadpool
 from app.config import settings
 from app.core.router import campus_router as campus_auth_router
 from app.core.router import safety_router as safety_auth_router
+from app.core.router import shared_router as shared_auth_router
 from app.database import SessionLocal
 from app.education import lectures as education
 from app.education.course_routes import professor_courses_router, shared_router as education_shared_router, student_courses_router
@@ -18,7 +19,7 @@ from app.education.router import jobs_router, professor_router, student_router
 from app.education.router import register_error_handlers as register_education_errors
 from app.safety import live
 from app.safety import service as safety_service
-from app.safety import uploads
+from app.safety import clips, uploads
 from app.safety.dev_page import dev_router
 from app.safety.live_camera import camera_router
 from app.safety.router import (campus_router as campus_alerts_router, internal_router,
@@ -36,6 +37,7 @@ VIDEO_CLEANUP_EVERY_SECONDS = 3600
 def delete_old_videos() -> None:
     with SessionLocal() as db:
         uploads.delete_old_videos(db)
+        clips.delete_old_clips(db)
 
 
 def reset_interrupted_lectures() -> None:
@@ -89,6 +91,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="AI Smart & Safe Campus API", version="0.5.0", lifespan=lifespan)
 
+app.include_router(shared_auth_router)
 app.include_router(campus_auth_router)
 app.include_router(safety_auth_router)
 app.include_router(internal_router)

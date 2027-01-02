@@ -34,15 +34,15 @@ class Settings(BaseSettings):
     # Below the model's own threshold a detection is ignored (studentA preset fa_5).
     model_min_confidence_fire: float = 0.21
     model_min_confidence_smoke: float = 0.29
-    # Violence (S3D, calibrated score). Below the floor: ignored. From the floor up to the alert score:
+    # Violence (MobileNetV4-MEAA, calibrated score). Below the floor: ignored. From the floor up to the alert score:
     # borderline, it also goes to Security, clearly marked. From the alert score: violence, when two windows
     # in a row show it. From the fast alert score: violence at once.
-    violence_normal_floor: float = Field(default=0.37, ge=0, le=1)
-    violence_alert_threshold: float = Field(default=0.53, ge=0, le=1)
-    violence_fast_alert: float = Field(default=0.80, ge=0, le=1)
+    violence_normal_floor: float = Field(default=0.53, ge=0, le=1)
+    violence_alert_threshold: float = Field(default=0.69, ge=0, le=1)
+    violence_fast_alert: float = Field(default=0.85, ge=0, le=1)
     # With 0 or 1 person in the window the score must be at least this. Lower ones are only logged.
-    violence_0person_override: float = Field(default=0.80, ge=0, le=1)
-    violence_1person_override: float = Field(default=0.59, ge=0, le=1)
+    violence_0person_override: float = Field(default=0.85, ge=0, le=1)
+    violence_1person_override: float = Field(default=0.75, ge=0, le=1)
     # From this many people a video is shown as crowded. A crowd is never an incident.
     crowd_threshold: int = 6
     # Smoke below this is LOW severity and only logged.
@@ -51,7 +51,8 @@ class Settings(BaseSettings):
     severity_smoke: str = "MEDIUM"
     severity_violence: str = "HIGH"
     severity_violence_borderline: str = "MEDIUM"
-    incident_cooldown_seconds: int = 60
+    incident_cooldown_seconds: int = 60  # a camera is quiet this long after an incident is closed
+    dismissed_cooldown_seconds: int = 600  # and this long after Security dismissed one
     review_timeout_seconds: int = 60
     alert_retry_seconds: int = 10
     alert_max_attempts: int = 3
@@ -70,9 +71,13 @@ class Settings(BaseSettings):
     upload_max_minutes: float = 10
     upload_retention_days: int = 30
     # Live browser camera (step 2C)
-    live_max_fps: float = Field(default=5, gt=0)
+    live_max_fps: float = Field(default=8, gt=0)  # the violence model needs 7.5
     live_max_frame_kb: int = 500
     live_service_timeout_seconds: float = 10
+    # Recorded moments of live dangers, saved in the clips folder inside upload_dir. 0 and 0 = no recordings.
+    clip_seconds_before: float = Field(default=10, ge=0, le=60)
+    clip_seconds_after: float = Field(default=10, ge=0, le=60)
+    clip_retention_days: int = 30
     dev_test_page: bool = False  # /dev/live-camera, never on in production
 
     # ---- Education module ----

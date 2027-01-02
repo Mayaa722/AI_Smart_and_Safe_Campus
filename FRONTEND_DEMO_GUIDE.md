@@ -15,12 +15,12 @@
 
 ## 1. Architecture Overview
 
-One FastAPI backend (`:8000`) + Safety AI microservice (`:8100`) serving **two separate websites**:
+One FastAPI backend (`:8000`) + Safety AI microservice (`:8100`) serving two websites **on one address, with one sign-in page**. Everybody signs in at `http://localhost:5173`, and the account decides which page opens:
 
 | Website | Folder | Local URL | Roles | Login Route | WebSocket |
 |---|---|---|---|---|---|
-| **Campus** (Education + Well-being) | `frontend/campus` | `http://localhost:5173` | Student, Professor, Therapist | `POST /auth/campus/login` | `/ws/campus` |
-| **Safety** (Operations + Clinic) | `frontend/safety` | `http://localhost:5174` | Security, Clinic | `POST /auth/safety/login` | `/ws/safety`, `/ws/safety/camera` |
+| **Campus** (Education + Well-being) | `frontend/campus` | `http://localhost:5173` | Student, Professor, Therapist | `POST /auth/login` | `/ws/campus` |
+| **Safety** (Operations + Clinic) | `frontend/safety` | `http://localhost:5173/safety/` | Security, Clinic | `POST /auth/login` | `/ws/safety`, `/ws/safety/camera` |
 
 Both Vite dev servers proxy `/api/*` → `http://127.0.0.1:8000` and `/ws/*` → `ws://127.0.0.1:8000`, so no backend CORS changes are required for local testing.
 
@@ -58,8 +58,8 @@ curl.exe -fL "https://raw.githubusercontent.com/Mayaa722/AI_Smart_and_Safe_Campu
 curl.exe -fL "https://raw.githubusercontent.com/Mayaa722/AI_Smart_and_Safe_Campus/fire-smoke/inference-demo/safety_ai/fire_smoke/Yolo_Fire_inference/models/studentA_best_openvino_model/studentA_best.xml" -o "$env:USERPROFILE\.smart_campus\models\studentA_best_openvino_model\studentA_best.xml"
 curl.exe -fL "https://raw.githubusercontent.com/Mayaa722/AI_Smart_and_Safe_Campus/fire-smoke/inference-demo/safety_ai/fire_smoke/Yolo_Fire_inference/models/studentA_best_openvino_model/studentA_best.bin" -o "$env:USERPROFILE\.smart_campus\models\studentA_best_openvino_model\studentA_best.bin"
 
-# S3D Violence + YOLO11n Crowd model (from violence-and-crowd-changes)
-curl.exe -fL "https://raw.githubusercontent.com/Mayaa722/AI_Smart_and_Safe_Campus/violence-and-crowd-changes/changes/models/s3d_kinetics_violence_best.pth" -o "$env:USERPROFILE\.smart_campus\models\violence\s3d_kinetics_violence_best.pth"
+# Violence model: not in git. Get CrowdViolenceModel_Final.zip from Youssef and follow README, "Violence on uploaded videos".
+# YOLO11n people counter (from violence-and-crowd-changes)
 curl.exe -fL "https://raw.githubusercontent.com/Mayaa722/AI_Smart_and_Safe_Campus/violence-and-crowd-changes/changes/models/yolo11n.pt" -o "$env:USERPROFILE\.smart_campus\models\violence\yolo11n.pt"
 ```
 
@@ -100,9 +100,9 @@ $v = "$env:USERPROFILE\.smart_campus\venvs\safety_service"
 python -m venv $v
 & "$v\Scripts\python.exe" -m pip install --extra-index-url https://download.pytorch.org/whl/cpu -r safety_service\requirements.txt
 
-# One-time export of S3D to OpenVINO
+# One-time export of the people counter to OpenVINO
 cd safety_service
-& "$v\Scripts\python.exe" scripts\export_violence_model.py
+& "$v\Scripts\python.exe" scripts\export_violence_model.py --people
 
 # Run Safety AI service
 & "$v\Scripts\uvicorn.exe" main:app --host 127.0.0.1 --port 8100
@@ -113,14 +113,14 @@ Verify at `http://127.0.0.1:8100/health`. *(Tip: set `OV_DEVICE=cpu` in `.env` i
 
 ## 7. Start Both Frontends (Terminals 3 & 4)
 
-**Website 1 — Campus (`http://localhost:5173`):**
+**Website 1 — Campus and the sign-in page (`http://localhost:5173`):**
 ```powershell
 cd frontend\campus
 npm install
 npm run dev
 ```
 
-**Website 2 — Safety (`http://localhost:5174`):**
+**Website 2 — Safety (open it at `http://localhost:5173/safety/`; the campus server passes it on from port 5174):**
 ```powershell
 cd frontend\safety
 npm install
@@ -138,8 +138,12 @@ Use the `DEMO_PASSWORD_*` values you set in your local `.env`:
 | Student | `student@campus.test` | `http://localhost:5173` |
 | Professor | `professor@campus.test` | `http://localhost:5173` |
 | Therapist | `therapist@campus.test` | `http://localhost:5173` |
-| Security | `security@campus.test` | `http://localhost:5174` |
-| Clinic | `clinic@campus.test` | `http://localhost:5174` |
+| Security | `security@campus.test` | `http://localhost:5173` |
+| Clinic | `clinic@campus.test` | `http://localhost:5173` |
+
+The sign-in page has a button for each demo account. In the demo on the presenter's laptop one click signs in; anywhere else it fills in the email and you type the password.
+
+**If your database already has `0010_incident_clip`** (made with the `Safety_UI` branch): the recordings table is now `0017_incident_clip`, after the Education and Well-being changes. Use a new database, or on your own test database set `alembic_version` to `0009_course_management`, run `alembic upgrade 0016_study_timer`, then `alembic stamp 0017_incident_clip`.
 
 ---
 

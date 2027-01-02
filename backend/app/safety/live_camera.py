@@ -30,7 +30,7 @@ from app.config import settings
 from app.core.models import Role, Website
 from app.core.service import audit
 from app.database import SessionLocal
-from app.safety import live
+from app.safety import clips, live
 from app.safety.models import Camera
 
 logger = logging.getLogger(__name__)
@@ -102,7 +102,7 @@ def _problem_with(frame: bytes) -> str | None:
     return None
 
 
-async def _read_frames(ws: WebSocket, newest: NewestFrame) -> None:
+async def _read_frames(ws: WebSocket, newest: NewestFrame, memory: clips.CameraMemory) -> None:
     """Ends when the browser disconnects."""
     while True:
         message = await ws.receive()
@@ -114,9 +114,10 @@ async def _read_frames(ws: WebSocket, newest: NewestFrame) -> None:
             await ws.send_json({"type": "ERROR", "detail": problem})
         else:
             newest.put(frame)
+            memory.add(frame)
 
 
-async def _check_frames(ws: WebSocket, newest: NewestFrame, link) -> None:
+async def _check_frames(ws: WebSocket, newest: NewestFrame, link, memory: clips.CameraMemory) -> None:
     """Sends the newest frame to the model, waits for its boxes, then takes the next one."""
     shortest_gap = 1 / settings.live_max_fps
     while True:
@@ -126,6 +127,7 @@ async def _check_frames(ws: WebSocket, newest: NewestFrame, link) -> None:
         if "error" in answer:
             await ws.send_json({"type": "ERROR", "detail": answer["error"]})
         else:
+            memory.saw(frame, answer)
             await ws.send_json({"type": "BOXES", "frame": number, "dropped": newest.dropped, **answer})
         await asyncio.sleep(max(0.0, shortest_gap - (time.monotonic() - started)))
 
@@ -181,14 +183,15 @@ async def camera_socket(ws: WebSocket):
 async def _stream(ws: WebSocket, token: str, user_id: uuid.UUID, camera_id: uuid.UUID) -> None:
     tasks: list[asyncio.Task] = []
     started = False
+    memory = clips.open_camera(camera_id)
     try:
         async with service_link(camera_id) as link:
             await run_in_threadpool(_audit, "LIVE_CAMERA_STARTED", user_id, camera_id)
             started = True
             await ws.send_json({"type": "READY", "max_fps": settings.live_max_fps})
             newest = NewestFrame()
-            reading = asyncio.create_task(_read_frames(ws, newest))
-            checking = asyncio.create_task(_check_frames(ws, newest, link))
+            reading = asyncio.create_task(_read_frames(ws, newest, memory))
+            checking = asyncio.create_task(_check_frames(ws, newest, link, memory))
             session = asyncio.create_task(_watch_session(token))
             tasks = [reading, checking, session]
             done, _ = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
@@ -215,5 +218,7 @@ async def _stream(ws: WebSocket, token: str, user_id: uuid.UUID, camera_id: uuid
             for task in tasks:
                 task.cancel()
             await asyncio.gather(*tasks, return_exceptions=True)
+            memory.stop()
+            asyncio.get_running_loop().call_later(clips.KEEP_AFTER_STOP, clips.forget, camera_id, memory)
             if started:
                 await run_in_threadpool(_audit, "LIVE_CAMERA_STOPPED", user_id, camera_id)

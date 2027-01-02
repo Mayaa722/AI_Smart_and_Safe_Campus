@@ -1,12 +1,14 @@
-"""Violence detection on uploaded videos: the S3D model, the YOLO11n people count and groups, and sliding
-windows over a long video. The models and preprocessing are Youssef's (violence_s3d.py). The old model
-Exp C (violence_expc.py) stays as a backup: VIOLENCE_MODEL=expC.
+"""Violence detection: the MobileNetV4-MEAA model, the YOLO11n people count and groups, and sliding
+windows over a long video. The models and preprocessing are Youssef's (violence_mnv4.py). The older models
+stay as a backup: VIOLENCE_MODEL=s3d (violence_s3d.py) and VIOLENCE_MODEL=expC (violence_expc.py).
 
 One window = 16 frames at 7.5 frames per second, about 2 seconds. A new window starts every 2 seconds.
 The people count is only a number to show: a crowd is never an incident.
 """
 import hashlib
 import math
+import threading
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from itertools import count
 from pathlib import Path
@@ -15,16 +17,21 @@ import cv2
 import numpy as np
 from ultralytics import YOLO
 
+import violence_mnv4 as mnv4
 import violence_s3d as s3d
+from video import draw_names
 
 NUM_FRAMES, TARGET_FPS, FRAME_SIZE = 16, 7.5, 224
 WINDOW_EVERY_SECONDS = 2.0
+MNV4_FILE = Path("mnv4_meaa_openvino") / "mnv4_meaa.xml"
 OPENVINO_FILE = Path("s3d_violence_openvino") / "s3d_violence.xml"
 CHECKPOINT_FILE = "s3d_kinetics_violence_best.pth"
 PEOPLE_FILE = "yolo11n.pt"
+PEOPLE_OPENVINO = "yolo11n_openvino_model"  # the same model, about 2.5 times faster on the CPU
 EXPC_FILE = "expC_ssl_rucf101_finetune_best.pth"
 EXPC_PEOPLE_FILE = "yolov8n_spatial_gate_ultralytics2023_104fps.pt"
-PERSON_COLOR, GROUP_COLOR, VIOLENT_COLOR = (169, 217, 56), (248, 189, 56), (68, 68, 239)
+GROUP_COLOR, VIOLENT_COLOR = (248, 189, 56), (68, 68, 239)
+NAME_COLOR = {False: (150, 90, 0), True: (30, 30, 190)}  # darker, so the white text is easy to read
 
 
 @dataclass
@@ -56,6 +63,11 @@ def sha256(path: Path) -> str:
 class S3DModel:
     """Full frame, RGB only. On the CPU through OpenVINO, on another device with PyTorch."""
     name = "s3d"
+    # Youssef's functions for this model
+    preprocess = staticmethod(s3d.preprocess_16_rgb_for_s3d)
+    temperature = s3d.TEMPERATURE
+    find_groups = staticmethod(s3d.detect_depth_aware_groups)
+    without_calm_bystanders = staticmethod(s3d.without_calm_bystanders)
     people_frames = (0, 5, 10, 15)  # where people are counted, as in the notebook
     evidence = 10                   # the frame Security sees
     full_frames = (0, 5, 9, 10, 15)  # kept in full size. 9 shows who moves in frame 10
@@ -70,7 +82,16 @@ class S3DModel:
         else:
             need(model_dir / CHECKPOINT_FILE, model_dir / PEOPLE_FILE)
             self.model = load_checkpoint(model_dir / CHECKPOINT_FILE).to(device)
-        self.people_model = YOLO(str(model_dir / PEOPLE_FILE))
+        self._load_people(model_dir, device)
+
+    def _load_people(self, model_dir: Path, device: str) -> None:
+        # Without the export (scripts/export_violence_model.py) the original file is used: same people, slower.
+        fast_people = device == "cpu" and (model_dir / PEOPLE_OPENVINO).is_dir()
+        self.people_model = YOLO(str(model_dir / (PEOPLE_OPENVINO if fast_people else PEOPLE_FILE)), task="detect")
+        self.people_device = "intel:cpu" if fast_people else "cpu"
+        self.people_lock = threading.Lock()  # the windows and the people boxes count in different threads
+        # The first picture is slow (the model is loaded then), so do it now, not during the first live fight.
+        self.find_people(np.zeros((480, 640, 3), np.uint8))
 
     def logit(self, tensor: np.ndarray) -> float:
         if self.fast:
@@ -78,29 +99,54 @@ class S3DModel:
         return torch_logit(self.model, tensor, self.device)
 
     def find_people(self, frame_rgb) -> np.ndarray:
-        found = self.people_model.predict(cv2.cvtColor(frame_rgb, cv2.COLOR_RGB2BGR), classes=[0], conf=s3d.YOLO_CONF,
-                                          iou=s3d.YOLO_IOU, imgsz=s3d.YOLO_IMGSZ, device="cpu", verbose=False)[0]
-        return found.boxes.xyxy.cpu().numpy().reshape(-1, 4)
+        with self.people_lock:
+            found = self.people_model.predict(cv2.cvtColor(frame_rgb, cv2.COLOR_RGB2BGR), classes=[0],
+                                              conf=s3d.YOLO_CONF, iou=s3d.YOLO_IOU, imgsz=s3d.YOLO_IMGSZ,
+                                              device=self.people_device, verbose=False)[0]
+            return found.boxes.xyxy.cpu().numpy().reshape(-1, 4)
 
     def people_in(self, frame_bgr) -> list:
         """(x1, y1, x2, y2, in_group) of each person in one frame, for the boxes on the playing video."""
-        seen = s3d.detect_depth_aware_groups(self.find_people(cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB)))
+        seen = self.find_groups(self.find_people(cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB)))
         grouped = {i for g in seen["groups"] for i in g["member_idxs"]}
         return [(*box, i in grouped) for i, box in enumerate(seen["boxes"].tolist())]
 
     def score_window(self, frames_rgb, full) -> Score:
         """frames_rgb: the 16 frames, any size. full: position in the window -> the frame in full size."""
-        raw, calibrated = s3d.calibrate_logit(self.logit(s3d.preprocess_16_rgb_for_s3d(frames_rgb)))
-        seen = {k: s3d.detect_depth_aware_groups(self.find_people(full[k])) for k in self.people_frames}
+        raw, calibrated = s3d.calibrate_logit(self.logit(self.preprocess(frames_rgb)), self.temperature)
+        seen = {k: self.find_groups(self.find_people(full[k])) for k in self.people_frames}
         counts = [s["n_persons"] for s in seen.values()]
         shown, violent = seen[self.evidence], calibrated >= self.alert
         groups = shown["groups"]
         if violent:
-            groups = [s3d.without_calm_bystanders(g, shown["boxes"], full[self.evidence], full[self.evidence - 1])
+            groups = [self.without_calm_bystanders(g, shown["boxes"], full[self.evidence], full[self.evidence - 1])
                       for g in groups]
         return Score(raw, calibrated, max(counts), float(np.median(counts)), shown["boxes"].tolist(),
                      people_close=any(s["has_close_pair"] for s in seen.values()), groups=groups,
                      has_group=any(s["groups"] for s in seen.values()), violent=violent)
+
+
+class MNV4Model(S3DModel):
+    """The model in use: MobileNetV4-MEAA, full frame, RGB only, on the CPU through OpenVINO. Its people counter
+    is the one S3D uses: the package has the same YOLO11n weights."""
+    name = "mnv4"
+    preprocess = staticmethod(mnv4.preprocess)
+    temperature = mnv4.TEMPERATURE
+    find_groups = staticmethod(mnv4.find_groups)
+    without_calm_bystanders = staticmethod(mnv4.without_calm_bystanders)
+
+    def __init__(self, model_dir: Path, device: str = "cpu", alert: float = 0.69):
+        if device != "cpu":
+            raise SystemExit("The mnv4 model runs on the CPU here. Use --device cpu.")
+        self.device, self.alert, self.model = device, alert, None
+        file = model_dir / MNV4_FILE
+        need(file, file.with_suffix(".bin"), model_dir / PEOPLE_FILE)
+        for suffix, expected in mnv4.OPENVINO_SHA256.items():
+            if sha256(file.with_suffix(suffix)) != expected:
+                raise SystemExit(f"{file.with_suffix(suffix).name} is not the expected model file (wrong SHA-256).")
+        import openvino as ov
+        self.fast = ov.Core().compile_model(str(file), "CPU")
+        self._load_people(model_dir, device)
 
 
 def load_checkpoint(path: Path):
@@ -158,8 +204,8 @@ class ExpCModel:
                      violent=calibrated >= self.alert)
 
 
-def load_model(name: str, model_dir: Path, device: str = "cpu", alert: float = 0.53):
-    return {"s3d": S3DModel, "expC": ExpCModel}[name](model_dir, device, alert)
+def load_model(name: str, model_dir: Path, device: str = "cpu", alert: float = 0.69):
+    return {"mnv4": MNV4Model, "s3d": S3DModel, "expC": ExpCModel}[name](model_dir, device, alert)
 
 
 # ---------- one window from the middle of a video, as in the notebooks ----------
@@ -233,16 +279,20 @@ def window_indices(fps: float, total: int):
         yield frames(total - 1 - span)
 
 
-def draw_people(frame_bgr, score: Score):
-    """Every person, and a line around each group: red when the score is at the alert level."""
+def draw_people(frame_bgr, score: Score, confirmed: bool = False):
+    """The people of each group with a line around them, or everybody when there is no group. Others get no box:
+    counting boxes next to a fight are confusing. Red when the score is at the alert level. The name on each box says what it is."""
     out = frame_bgr.copy()
     line = max(2, round(3 * max(out.shape[:2]) / 1000))
     group_color = VIOLENT_COLOR if score.violent else GROUP_COLOR
     in_group = {i for g in score.groups for i in g["member_idxs"]}
-    for i, (x1, y1, x2, y2) in enumerate(score.people_boxes):
-        cv2.rectangle(out, (int(x1), int(y1)), (int(x2), int(y2)), group_color if i in in_group else PERSON_COLOR, line)
+    shown = [box for i, box in enumerate(score.people_boxes) if i in in_group or not in_group]
+    for x1, y1, x2, y2 in shown:
+        cv2.rectangle(out, (int(x1), int(y1)), (int(x2), int(y2)), group_color, line)
     for group in score.groups:
         cv2.polylines(out, [group["hull"]], True, group_color, line)
+    name = "Violence" if confirmed else "Possible violence"
+    draw_names(out, [(name, x1, y1, NAME_COLOR[score.violent]) for x1, y1, *_ in shown])
     return out
 
 
@@ -261,9 +311,12 @@ class _Window:
 
 class ViolenceScan:
     """Receives every frame of one video and scores each window as soon as it is complete.
-    on_window(score, evidence_frame_bgr) is called for every window."""
+    on_window(score, evidence_frame_bgr) is called for every window.
+    in_background: score in another thread. At most one window waits, so the scan never falls far behind."""
 
-    def __init__(self, model, fps: float, total: int, on_window):
+    def __init__(self, model, fps: float, total: int, on_window, in_background: bool = False):
+        self.worker = ThreadPoolExecutor(max_workers=1) if in_background else None
+        self.running = None
         self.model, self.fps, self.on_window = model, fps, on_window
         self.windows = window_indices(fps, total)
         self.upcoming = next(self.windows)
@@ -279,12 +332,30 @@ class ViolenceScan:
             if n in window.needed:
                 window.add(n, frame_bgr)
         for window in [w for w in self.open if w.last <= n]:
-            self._score(window)
+            self._start(window)
             self.open.remove(window)
+
+    def _start(self, window: _Window) -> None:
+        self.wait()
+        if self.worker:
+            self.running = self.worker.submit(self._score, window)
+        else:
+            self._score(window)
+
+    def wait(self) -> None:
+        """Until the window in the background is reported. A problem in it is raised here."""
+        running, self.running = self.running, None
+        if running:
+            running.result()
+
+    def close(self) -> None:
+        if self.worker:
+            self.worker.shutdown(wait=True)
 
     def finish(self) -> None:
         """The video ended inside a window (wrong or unknown length): score it when at least half of
         its frames were read, or when it is the only one. Missing frames repeat the last one."""
+        self.wait()
         for window in self.open:
             if window.small and (len(window.small) >= NUM_FRAMES // 2 or self.scored == 0):
                 self._score(window)

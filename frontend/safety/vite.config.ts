@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
+  base: '/safety/', // one address for all of Nexora: the campus website and the sign-in page are at /
   server: {
     port: 5174,
     proxy: {

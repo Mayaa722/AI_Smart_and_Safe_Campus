@@ -7,6 +7,7 @@ import { MovingLogo, useMovingLogo } from './MovingLogo';
 import type { CampusAlert, User } from '../types';
 import { usePrefs } from './prefs';
 import { href } from './router';
+import { SafetyAlerts } from './safety/SafetyAlerts';
 import { Icon, SideIcon } from './ui';
 
 interface Session {
@@ -122,7 +123,7 @@ export function Shell({ user, onSignedOut, nav, active, module = 'education', li
         <a className="sr" href="#nx-main" onClick={(e) => { e.preventDefault(); document.getElementById('nx-main')?.focus(); }}>
           {t('Skip to the page')}
         </a>
-        <Safety alerts={activeAlerts} onAcknowledged={(id) =>
+        <SafetyAlerts key={user.user_id} userId={user.user_id} alerts={alerts} onAcknowledged={(id) =>
           setAlerts((list) => list && list.map((a) => (a.alert_id === id ? { ...a, acknowledged: true } : a)))} />
         <div className="nx-shell">
           <SideMenu nav={nav} active={active} module={module} bottom={bottom} />
@@ -358,116 +359,6 @@ function Account({ user, onSignOut, extra }: { user: User; onSignOut: () => void
           </button>
         </div>
       )}
-    </div>
-  );
-}
-
-// ---------- safety ----------
-
-const ACTION: Record<string, string> = {
-  EVACUATE: 'Evacuate',
-  AVOID_AREA: 'Avoid the area',
-  SHELTER_IN_PLACE: 'Shelter in place',
-};
-
-const SEEN_KEY = 'nx-understood';
-const understood = (): string[] => {
-  try {
-    return JSON.parse(localStorage.getItem(SEEN_KEY) || '[]');
-  } catch {
-    return [];
-  }
-};
-
-/** Nothing while all is clear; a red bar and a pop-up box while Security has a confirmed alert. */
-function Safety({ alerts, onAcknowledged }: { alerts: CampusAlert[]; onAcknowledged: (id: string) => void }) {
-  const { t } = usePrefs();
-  const [seen, setSeen] = useState<string[]>(understood);
-  const [shown, setShown] = useState<string>(''); // "See the details" opens a box again
-
-  const open = alerts.find((a) => a.alert_id === shown) ?? alerts.find((a) => !seen.includes(a.alert_id));
-
-  const close = (alert: CampusAlert) => {
-    const next = [...new Set([...seen, alert.alert_id])].slice(-50);
-    localStorage.setItem(SEEN_KEY, JSON.stringify(next));
-    setSeen(next);
-    setShown('');
-    if (!alert.acknowledged) {
-      apiFetch(`/campus/alerts/${alert.alert_id}/acknowledge`, { method: 'POST' }).then(() => onAcknowledged(alert.alert_id), () => {});
-    }
-  };
-
-  if (alerts.length) {
-    return (
-      <>
-        {alerts.map((a) => (
-          <div key={a.alert_id} className="nx-alarm" role="alert">
-            <strong>
-              {t('Safety alert')}: {t(ACTION[a.action_type] ?? a.action_type)}
-              {a.location && <>, <bdi>{a.location}</bdi></>}
-            </strong>
-            <span dir="auto">{a.instructions}</span>
-            <button type="button" onClick={() => setShown(a.alert_id)}>
-              {t('See the details')}
-            </button>
-          </div>
-        ))}
-        {open && <EmergencyBox alert={open} onClose={() => close(open)} />}
-      </>
-    );
-  }
-  return null; // nothing is shown while there is no alert
-}
-
-function EmergencyBox({ alert, onClose }: { alert: CampusAlert; onClose: () => void }) {
-  const { t, date } = usePrefs();
-  const button = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    const before = document.activeElement as HTMLElement | null;
-    button.current?.focus();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Tab') {
-        e.preventDefault(); // one button: focus stays on it
-        button.current?.focus();
-      }
-    };
-    document.addEventListener('keydown', onKey);
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      before?.focus?.();
-    };
-  }, [alert.alert_id]);
-  return (
-    <div className="nx-veil">
-      <div className="nx-sos" role="alertdialog" aria-modal="true" aria-labelledby="nx-sos-t" aria-describedby="nx-sos-d">
-        <div className="nx-sos-head">
-          <Icon.alert />
-          <h2 id="nx-sos-t">
-            {t('Emergency')}: {t(ACTION[alert.action_type] ?? alert.action_type)}
-          </h2>
-        </div>
-        <div className="nx-sos-body">
-          {alert.location && (
-            <p>
-              <strong>{t('Where')}:</strong> <bdi>{alert.location}</bdi>
-            </p>
-          )}
-          <p id="nx-sos-d" dir="auto" style={{ fontSize: 18 }}>
-            {alert.instructions}
-          </p>
-          <p className="nx-muted nx-small">
-            {t('Security confirmed this alert.')} {date(alert.sent_at, { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' })}
-          </p>
-          <p className="nx-small">
-            {t('Help line')}: <strong>123456 (DEMO NUMBER, NOT REAL)</strong>
-          </p>
-          <div className="nx-actions">
-            <button ref={button} type="button" className="nx-btn main" onClick={onClose}>
-              {t('I understand')}
-            </button>
-          </div>
-        </div>
-      </div>
     </div>
   );
 }

@@ -165,16 +165,6 @@ html[data-nx-theme='dark'] { background: #0f172a; }
 .nx-safe { background: var(--safe); color: var(--good); font-size: 14px; font-weight: 500; min-height: 32px; display: flex;
   align-items: center; justify-content: center; gap: 8px; }
 .nx-safe i { width: 8px; height: 8px; border-radius: 50%; background: var(--good); }
-.nx-alarm { background: var(--alarm); color: #fff; font-size: 15px; font-weight: 600; min-height: 40px; display: flex; flex-wrap: wrap;
-  align-items: center; justify-content: center; gap: 6px 14px; padding: 6px 16px; text-align: center; }
-.nx-alarm a, .nx-alarm button { color: #fff; text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; cursor: pointer; font-weight: 500; }
-.nx-alarm a:hover { color: #fff; }
-.nx-veil { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.62); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 20px; }
-.nx-sos { width: 100%; max-width: 560px; background: var(--surface); color: var(--ink); border-radius: 16px; overflow: hidden; border: 1px solid var(--line); }
-.nx-sos-head { background: var(--alarm); color: #fff; padding: 22px 28px; display: flex; gap: 16px; align-items: center; }
-.nx-sos-head h2 { color: #fff; font-size: 24px; }
-.nx-sos-body { padding: 22px 28px 26px; display: flex; flex-direction: column; gap: 14px; }
-
 /* ---------- page ---------- */
 .nx-main { width: 100%; max-width: 1200px; margin: 0; padding: 16px 40px 56px; display: flex; flex-direction: column; gap: 32px; flex: 1; }
 .nx-title { display: flex; flex-direction: column; gap: 2px; }
@@ -419,7 +409,10 @@ textarea.nx-input { min-height: 110px; resize: vertical; line-height: 1.5; }
 .nx-login { min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 20px 24px 40px; }
 .nx-login-top { width: 100%; display: flex; justify-content: flex-end; gap: 8px; align-items: center; }
 .nx-login-box { width: 100%; max-width: 440px; margin-top: 6vh; display: flex; flex-direction: column; gap: 20px; }
-.nx-test { border: 1.5px dashed var(--strong); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.nx-demo { display: grid; gap: 10px; justify-items: center; }
+.nx-demo h2 { font-size: 15px; font-weight: 500; color: var(--muted); }
+.nx-demo > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.nx-demo .nx-btn { min-height: 44px; padding: 0 11px; font-size: 15px; }
 
 /* a section without its own dark design: the old Campus styles keep their light colours inside the new shell */
 .nx .legacy { --surface: #ffffff; --teal: #0f766e; color: #0f172a; background: #f8fafc; color-scheme: light; }

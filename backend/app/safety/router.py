@@ -20,9 +20,9 @@ from app.core.dependencies import AuthContext, require
 from app.core.models import Role, Website
 from app.core.service import SessionInvalid, check_watch_ticket, watch_ticket
 from app.database import get_db
-from app.safety import deliveries, evidence, service, uploads
+from app.safety import clips, deliveries, evidence, service, uploads
 from app.safety.detections import DetectionIn, SourceNotFound, handle_detection, summary
-from app.safety.models import (ActionType, Alert, AlertDelivery, Camera, Incident, IncidentStatus,
+from app.safety.models import (ActionType, Alert, AlertDelivery, Camera, Incident, IncidentClip, IncidentStatus,
                                MedicalRequest, MedicalStatus, OPEN_STATUSES, Severity, VideoUpload)
 from app.safety.states import InvalidTransition
 
@@ -253,6 +253,15 @@ def get_evidence(incident_id: uuid.UUID, auth: AuthContext = Depends(security_on
     if path is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "No evidence image")
     return FileResponse(path, headers={"Cache-Control": "no-store"})
+
+
+@safety_router.get("/clips/{clip_id}")
+def get_clip(clip_id: uuid.UUID, auth: AuthContext = Depends(security_only), db: Session = Depends(get_db)):
+    """The recorded moment of a live danger. The website plays its pictures, see clips.py."""
+    path = clips.path_of(db.get(IncidentClip, clip_id))
+    if path is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "This recording is no longer stored")
+    return FileResponse(path, media_type="application/octet-stream", headers={"Cache-Control": "no-store"})
 
 
 @safety_router.patch("/incidents/{incident_id}/severity")

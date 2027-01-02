@@ -20,7 +20,7 @@ INSTRUCTION = {
     ActionType.EVACUATE: ("If you are in or near {location}, leave now by the nearest safe exit. "
                           "Do not use the lifts. Go to the assembly point and follow security staff "
                           "instructions. Everyone else, stay away from this area."),
-    ActionType.AVOID_AREA: "Stay away from this area until further notice and follow security staff instructions.",
+    ActionType.AVOID_AREA: "Stay away from this area until further notice. Follow security staff instructions.",
     ActionType.SHELTER_IN_PLACE: ("Stay where you are in a safe indoor place, keep doors closed "
                                   "and wait for instructions from security staff."),
 }

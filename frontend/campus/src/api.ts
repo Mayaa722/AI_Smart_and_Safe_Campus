@@ -67,16 +67,51 @@ export async function apiFetch<T = any>(
   return data as T;
 }
 
-export async function loginCampus(
-  email: string,
-  password: string,
-): Promise<LoginResponse> {
-  const res = await apiFetch<LoginResponse>('/auth/campus/login', {
+/** The names the Safety website reads (frontend/safety/src/api.ts). Both websites share one address, so one tab. */
+const SAFETY_TOKEN_KEY = 'safety_token';
+const SAFETY_USER_KEY = 'safety_user';
+const SAFETY_ADDRESS = '/safety/';
+
+export const isSafetyStaff = (user: User) => user.role === 'SECURITY' || user.role === 'CLINIC';
+
+/** True when this tab is signed in as Security or Clinic: their pages are the Safety website. */
+export const signedInToSafety = () => Boolean(sessionStorage.getItem(SAFETY_TOKEN_KEY));
+export const openSafety = () => window.location.replace(SAFETY_ADDRESS);
+
+function keepSession(res: LoginResponse) {
+  clearSession();
+  sessionStorage.removeItem(SAFETY_TOKEN_KEY);
+  sessionStorage.removeItem(SAFETY_USER_KEY);
+  if (isSafetyStaff(res.user)) {
+    sessionStorage.setItem(SAFETY_TOKEN_KEY, res.access_token);
+    sessionStorage.setItem(SAFETY_USER_KEY, JSON.stringify(res.user));
+  } else saveSession(res);
+}
+
+/** One sign-in for everybody. The account decides which page opens and what it may see. */
+export async function login(email: string, password: string): Promise<LoginResponse> {
+  const res = await apiFetch<LoginResponse>('/auth/login', {
     method: 'POST',
     body: JSON.stringify({ email, password }),
   });
-  saveSession(res);
+  keepSession(res);
   return res;
+}
+
+/**
+ * One-click sign-in for the demo. The demo server on the presenter's laptop signs in and keeps the password;
+ * it is never in this website. Anywhere else this gives null and the person types the password.
+ */
+export async function loginDemo(name: string): Promise<LoginResponse | null> {
+  try {
+    const res = await fetch(`/demo-login/${name.toLowerCase()}`, { method: 'POST', headers: { 'X-Demo': '1' } });
+    if (!res.ok || !res.headers.get('content-type')?.includes('json')) return null;
+    const session = (await res.json()) as LoginResponse;
+    keepSession(session);
+    return session;
+  } catch {
+    return null;
+  }
 }
 
 export async function logoutCampus(): Promise<void> {

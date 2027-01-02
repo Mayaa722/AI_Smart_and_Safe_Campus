@@ -57,7 +57,7 @@ def test_detection_below_the_model_threshold_is_ignored(detect, db):
 
 
 @pytest.mark.parametrize("event_type, confidence, severity", [
-    ("FIRE", 0.30, "HIGH"), ("SMOKE", 0.60, "MEDIUM"), ("VIOLENCE", 0.80, "HIGH")])
+    ("FIRE", 0.30, "HIGH"), ("SMOKE", 0.60, "MEDIUM"), ("VIOLENCE", 0.90, "HIGH")])
 def test_new_incident_goes_to_review_with_default_severity(detect, db, event_type, confidence, severity):
     result = detect(event_type, confidence)
     incident = _incident(db, result["incident_id"])
@@ -223,11 +223,35 @@ def test_detections_are_ignored_during_the_cooldown_after_dismissal(detect, db, 
     assert detect("FIRE", 0.90)["result"] == "ignored_cooldown"
     assert detect("SMOKE", 0.35)["result"] == "ignored_cooldown"
 
-    # After the cooldown a still-burning fire opens a new incident
-    db.execute(update(Incident).values(closed_at=now() - timedelta(seconds=61)))
+    # Ten minutes later a still-burning fire opens a new incident
+    db.execute(update(Incident).values(closed_at=now() - timedelta(seconds=599)))
+    db.commit()
+    assert detect("FIRE", 0.90)["result"] == "ignored_cooldown"
+    db.execute(update(Incident).values(closed_at=now() - timedelta(seconds=601)))
     db.commit()
     again = detect("FIRE", 0.90)
     assert again["result"] == "created" and again["incident_id"] != fire["incident_id"]
+
+
+def test_fire_after_dismissed_smoke_is_reported_at_once(detect, signed_in, client):
+    _, token = signed_in(Role.SECURITY)
+    smoke = detect("SMOKE", 0.80)
+    client.post(f"/safety/incidents/{smoke['incident_id']}/dismiss", headers=bearer(token), json={"reason": "Steam"})
+    assert detect("SMOKE", 0.80)["result"] == "ignored_cooldown"
+    assert detect("FIRE", 0.80)["result"] == "created"
+
+
+def test_after_a_closed_incident_a_camera_is_quiet_for_one_minute(detect, db, signed_in, client):
+    _, token = signed_in(Role.SECURITY)
+    fire = detect("FIRE", 0.80)
+    _confirm(client, token, fire["incident_id"])
+    for step, body in (("respond", {}), ("close", {"final_outcome": "Put out"})):
+        response = client.post(f"/safety/incidents/{fire['incident_id']}/{step}", headers=bearer(token), json=body)
+        assert response.status_code == 200, response.text
+    assert detect("FIRE", 0.90)["result"] == "ignored_cooldown"
+    db.execute(update(Incident).values(closed_at=now() - timedelta(seconds=61)))
+    db.commit()
+    assert detect("FIRE", 0.90)["result"] == "created"
 
 
 def test_bad_evidence_image_is_refused(client, camera):

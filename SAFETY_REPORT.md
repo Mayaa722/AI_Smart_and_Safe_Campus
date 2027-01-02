@@ -15,7 +15,9 @@ How to read "tested":
 5. If someone is hurt, Security sends a medical request to the Clinic.
 6. This is the backend only: there is no website screen yet.
 
-**Violence detection is EXPERIMENTAL.** It gives false alarms (section 10). On 19 December the old model (Exp C) was replaced by a new one (S3D). We have not tested it on real fights ourselves.
+**Security must check every violence incident**, because the model can give false alarms (section 10). On 19 December the old model (Exp C) was replaced by a new one (S3D). On 27 December we uploaded 24 short clips: all 7 fights were found, and none of the other 17 gave a violence incident. This is a small check, not an accuracy figure.
+
+> **Update, 2 January 2027.** The violence model is now MobileNetV4-MEAA (Youssef's package `CrowdViolenceModel_Final`). Its limits are 0.53 (borderline), 0.69 (violence with the second window in a row), 0.85 (violence at once), 0.75 with 1 person and 0.85 with nobody. The rest of this report describes S3D, which is kept as a backup. See the README for the present rules.
 
 ## 2. Features by role
 
@@ -28,7 +30,7 @@ All routes start with `/safety`.
 | Sees cameras | `GET /cameras` |
 | Uploads a video with its place, sees uploads and progress | `POST` or `GET /uploads`, `GET /uploads/{id}` |
 | Watches an uploaded video, or processes it again after a failure | `GET /uploads/{id}/video`, `POST /uploads/{id}/process` |
-| Uses the browser camera with live boxes (fire and smoke) | `/ws/safety/camera` |
+| Uses the browser camera with live boxes (fire and smoke) and a live violence check | `/ws/safety/camera` |
 | Gets new and changed incidents live | `/ws/safety` |
 | Sees incidents, one incident, its picture | `GET /incidents`, `GET /incidents/{id}`, `GET /incidents/{id}/evidence` |
 | Changes the severity | `PATCH /incidents/{id}/severity` |
@@ -58,7 +60,7 @@ Source: `AI_Smart_Safe_Campus_Thesis_Ch1-5_v8_1_5 2.pdf`, Table 3.5 (functional)
 |---|---|---|---|---|---|
 | FR-SAF-01 | Detect fire in real time from campus cameras | Partly done | `detector.py`, `live.py`, `video.py` | Real and fake model | Uploaded videos and the browser camera. No campus camera is connected |
 | FR-SAF-02 | Detect smoke in real time | Partly done | same | Real and fake model | Same |
-| FR-SAF-03 | Detect fights | Partly done | `violence.py`, `violence_rules.py`, `detections.py` | Fake model, real model on fire videos only | EXPERIMENTAL. Uploaded videos only, not live |
+| FR-SAF-03 | Detect fights | Partly done | `violence.py`, `violence_rules.py`, `detections.py` | Fake model, real model on fire videos and 24 short clips | Uploaded videos and the browser camera (`live_violence.py`) |
 | FR-SAF-04 | Detect a knife | GRAD II | none | Not tested | |
 | FR-SAF-05 | Detect a gun | GRAD II | none | Not tested | |
 | FR-SAF-06 | Detect a fallen person | GRAD II | none | Not tested | |
@@ -75,7 +77,7 @@ Source: `AI_Smart_Safe_Campus_Thesis_Ch1-5_v8_1_5 2.pdf`, Table 3.5 (functional)
 
 | ID | Category | Requirement (short) | Status | Where | Tested | Notes |
 |---|---|---|---|---|---|---|
-| NFR-SAF-01 | Performance | Alert at Security within 5 seconds | Partly done | `live_camera.py` | Not measured | Live fire and smoke are checked up to 5 times per second. Violence is not live |
+| NFR-SAF-01 | Performance | Alert at Security within 5 seconds | Partly done | `live_camera.py` | Not measured | Live fire and smoke are checked up to 8 times per second, violence every 2 seconds |
 | NFR-SAF-02 | AI quality | Every detection has a score | Done | `detections.py` | Automatic tests | |
 | NFR-SAF-03 | AI oversight | No campus alert without Security | Done | `states.py`, `service.py` | Automatic tests | |
 | NFR-SAF-04 | AI quality | Accuracy and false alarm rate, as defined in evaluation | Partly done | `scripts/violence_scores.py` | Real model | No target is set. We measured false alarms on 50 fire videos only |
@@ -133,7 +135,7 @@ The thesis (sections 4.1 and 4.6) describes the old model. Its results there are
 | High-score or severe events are urgent | Every incident becomes URGENT if nobody reviews it within 60 seconds. So does smoke that turns into fire after Security confirmed it |
 | Security asks the camera system for footage | Security marks that it is reviewing. An uploaded video can be watched |
 | One incident per event | Fire and smoke from one source share one incident. Violence has its own |
-| Every dismissed event can be detected again | The same source is quiet for 60 seconds after an incident ends |
+| Every dismissed event can be detected again | A camera is quiet about the same danger for 10 minutes after Security dismisses it (60 seconds after an incident is closed). Fire after dismissed smoke is always reported. An uploaded video never reports a danger again that Security already dealt with; upload it again to check it again |
 | Incident comes from a camera | From a camera or an uploaded video |
 
 ### In the code, missing in the thesis
@@ -198,8 +200,8 @@ Not measured for the new violence model. The model author measured about 0.35 se
 | Job | Model | Runs on |
 |---|---|---|
 | Fire and smoke | YOLO, student A, preset fa_5 | Uploads (5 frames per second) and browser camera |
-| Violence | S3D, 16 frames at 7.5 per second, whole picture | Uploads, a new window every 2 seconds |
-| People and groups | YOLO11n, 4 frames per window | Uploads |
+| Violence | S3D, 16 frames at 7.5 per second, whole picture | Uploads and browser camera, a new window every 2 seconds |
+| People and groups | YOLO11n, 4 frames per window | Uploads and browser camera |
 
 All run on this laptop through OpenVINO or PyTorch, without internet. The old model (Exp C with YOLOv8n) is kept as a backup: `VIOLENCE_MODEL=expC` plus its own five numbers in `.env`.
 
@@ -280,7 +282,7 @@ So 1 alert is correct and 6 are false alarms. The borderline one (`fxXpufNar-o`,
 |---|---|
 | OpenVINO and PyTorch on the 4 demo clips (0.9092, 0.0618, 0.1150, 0.0619) | **Skipped.** The clips are not on this laptop |
 | Real violence clips from before | **There were none.** Step 2D used only the fire videos |
-| Live camera with violence | Not built |
+| Live camera with violence | Built on 27 December. Tried with one real fight clip, accuracy not measured |
 
 ### The model author's own results
 From his report. **We did not measure these.**
@@ -297,7 +299,7 @@ From his report. **We did not measure these.**
 
 | Problem | Effect | State |
 |---|---|---|
-| **Not tested on real fights** | We do not know how many fights it finds on our side | Open. We need clips from the model author |
+| **Only 7 fight clips tested** (all found) | Too few to say how many fights it finds on our side | Open. We need more clips |
 | **Fights filmed by hand can be missed** | On one of the author's test sets it found fewer than half | Open |
 | **False alarms** | 6 of 50 fire videos give a false violence alert in the app. Crowds, close people and moving cameras are enough. Long videos have more windows, so more chances | Open. Security checks every incident |
 | **Score of 0.80 does not mean sure** | 5 of the 6 false alerts were above 0.80, so they need no second window | Open. No number was changed |
@@ -340,13 +342,12 @@ From his report. **We did not measure these.**
 ## 13. What is left
 
 ### GRAD I
-- Decide whether violence stays EXPERIMENTAL.
-- Get the 4 demo clips and some real fight clips, then test.
+- Test violence on more real fight clips.
 - Run `alembic upgrade head` on the demo database.
 - The website screens for Security and Clinic.
 - Decide how long incident pictures are kept.
 
 ### GRAD II
 - Knives, guns and falls. 3D evacuation routes. Scores for each group of people.
-- Campus cameras, violence on live video, and faulty cameras.
+- Campus cameras and faulty cameras.
 - Alerts by area.

@@ -1,13 +1,12 @@
-/** Sign in (spec: login). The same login as before, with its three messages. The "For testing only" box is loaded
- * only in development (npm run dev) and is left out of the production build. */
-import { FormEvent, lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { loginCampus } from '../api';
+/** Sign in (spec: login): one page for students, professors, therapists, Security and Clinic. */
+import { FormEvent, useEffect, useRef, useState } from 'react';
+import { login, loginDemo } from '../api';
 import { MovingLogo, useMovingLogo } from './MovingLogo';
 import type { User } from '../types';
 import { usePrefs } from './prefs';
 import { LanguageSwitch, ModeSwitch } from './Shell';
 
-const TestBox = import.meta.env.DEV ? lazy(() => import('./TestBox')) : null;
+const DEMO = ['Student', 'Professor', 'Therapist', 'Security', 'Clinic'];
 
 const EMAIL_KEY = 'nx-email';
 export const SESSION_ENDED_KEY = 'nx-session-ended';
@@ -31,7 +30,7 @@ export function SignIn({ onSignedIn }: { onSignedIn: (user: User) => void }) {
     setBusy(true);
     setProblem('');
     try {
-      const res = await loginCampus(address.trim(), secret);
+      const res = await login(address.trim(), secret);
       onSignedIn(res.user);
     } catch (err: any) {
       if (err.status === 429) setProblem('many');
@@ -42,6 +41,17 @@ export function SignIn({ onSignedIn }: { onSignedIn: (user: User) => void }) {
       }
       setBusy(false);
     }
+  };
+
+  const passwordBox = useRef<HTMLInputElement>(null);
+  const demo = async (name: string) => {
+    setBusy(true);
+    setProblem('');
+    const session = await loginDemo(name);
+    if (session) return onSignedIn(session.user);
+    setBusy(false);
+    setEmail(`${name.toLowerCase()}@campus.test`); // not the demo laptop: only the password is missing
+    passwordBox.current?.focus();
   };
 
   const submit = (e: FormEvent) => {
@@ -71,7 +81,7 @@ export function SignIn({ onSignedIn }: { onSignedIn: (user: User) => void }) {
             <h1 style={{ fontSize: 28 }}>{t('Sign in')}</h1>
             {problem === 'wrong' && (
               <div className="nx-msg bad" role="alert">
-                <strong>{t('Wrong email or password.')}</strong> {t('Security and clinic staff sign in on the Safety website.')}
+                <strong>{t('Wrong email or password.')}</strong>
               </div>
             )}
             {problem === 'many' && (
@@ -92,7 +102,7 @@ export function SignIn({ onSignedIn }: { onSignedIn: (user: User) => void }) {
             <div className="nx-field">
               <label htmlFor="nx-pw">{t('Password')}</label>
               <div style={{ display: 'flex', gap: 8 }}>
-                <input id="nx-pw" className="nx-input" type={show ? 'text' : 'password'} dir="ltr" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
+                <input id="nx-pw" ref={passwordBox} className="nx-input" type={show ? 'text' : 'password'} dir="ltr" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
                 <button type="button" className="nx-btn" aria-label={t(show ? 'Hide password' : 'Show password')} aria-pressed={show} onClick={() => setShow(!show)}>
                   {t(show ? 'Hide' : 'Show')}
                 </button>
@@ -105,13 +115,18 @@ export function SignIn({ onSignedIn }: { onSignedIn: (user: User) => void }) {
             <button type="submit" className="nx-btn main" disabled={busy}>
               {busy ? t('Signing in…') : t('Sign in')}
             </button>
-            <p className="nx-muted nx-small">{t('You go straight to your own page, as a student, professor or therapist.')}</p>
+            <p className="nx-muted nx-small">{t('You go straight to your own page.')}</p>
           </form>
-          {TestBox && (
-            <Suspense fallback={null}>
-              <TestBox onPick={(address, secret) => void signIn(address, secret)} busy={busy} />
-            </Suspense>
-          )}
+          <section className="nx-demo" aria-label={t('Demo accounts')}>
+            <h2>{t('Demo accounts')}</h2>
+            <div>
+              {DEMO.map((name) => (
+                <button key={name} type="button" className="nx-btn" disabled={busy} onClick={() => void demo(name)}>
+                  {t(name)}
+                </button>
+              ))}
+            </div>
+          </section>
         </main>
       </div>
     </div>
