@@ -450,7 +450,9 @@ export function ReviewStudio({ contentId }: { contentId: string }) {
   const [rejecting, setRejecting] = useState(false);
   const [note, setNote] = useState('');
   const { busy, error, run } = useAction();
-  useEffect(() => setRead(new Set()), [contentId]);
+  useEffect(() => {
+    setRead(new Set());
+  }, [contentId]);
 
   if (content.error) return <div className="nx-main"><Failed text={content.error} onRetry={content.reload} /></div>;
   if (!content.data) return <div className="nx-main"><Loading /></div>;

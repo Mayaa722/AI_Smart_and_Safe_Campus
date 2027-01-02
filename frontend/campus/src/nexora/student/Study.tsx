@@ -102,7 +102,9 @@ function DocAside({ quote, lecture, onSlide, current, onClose }: { quote: SavedQ
   const box = useRef<HTMLDivElement>(null);
   const doc = lecture.content.find((c) => c.content_id === quote.content_id);
   const summary = quote.kind !== 'EXPLANATION';
-  useEffect(() => markQuote(box.current, quote.text), [quote.text, doc?.content_id]);
+  useEffect(() => {
+    markQuote(box.current, quote.text);
+  }, [quote.text, doc?.content_id]);
   const own = !lecture.course_id;
   return (
     <aside className="nx-card nx-stack" aria-label={t('Cited part of the text')} style={{ position: 'sticky', top: 16, maxHeight: 'calc(100vh - 32px)', overflow: 'auto' }}>
@@ -325,7 +327,9 @@ function Picker({ value, onPick }: { value: string; onPick: (id: string) => void
   const ownReady = (ownFiles ?? []).filter((f) => f.file.status === 'READY');
   const isOwn = ownFiles?.some((f) => f.lecture_id === value) ?? false;
   const [kind, setKind] = useState<'course' | 'own'>(isOwn ? 'own' : 'course');
-  useEffect(() => setKind(isOwn ? 'own' : 'course'), [isOwn]);
+  useEffect(() => {
+    setKind(isOwn ? 'own' : 'course');
+  }, [isOwn]);
 
   const courseOfValue = courses?.find((c) => lecturesOf(c.course_id)?.some((l) => l.lecture_id === value));
   const [courseId, setCourseId] = useState('');

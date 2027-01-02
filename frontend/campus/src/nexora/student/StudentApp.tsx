@@ -47,7 +47,9 @@ function Pages({ user, onSignedOut }: { user: User; onSignedOut: () => void }) {
   const [inCourse, setInCourse] = useState<InCourse | null>(null);
   const reminder = useJoudReminder(true);
   const timer = useTimer();
-  useEffect(() => startTimer(user.user_id), [user.user_id]);
+  useEffect(() => {
+    startTimer(user.user_id);
+  }, [user.user_id]);
 
   useEffect(() => {
     if (page === 'course') setInCourse({ courseId: id, section: section || 'lectures' });

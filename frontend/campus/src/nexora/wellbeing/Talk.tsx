@@ -132,7 +132,10 @@ export function Talk({ consent, state, onConsent, onState }: {
     area.style.height = 'auto';
     area.style.height = `${Math.min(Math.max(area.scrollHeight, 52), 160)}px`;
   }, [input]);
-  useEffect(() => end.current?.scrollIntoView({ block: 'end' }), [messages, busy]);
+  // braces: in new browsers scrollIntoView returns a Promise, and an effect may return only a clean-up function
+  useEffect(() => {
+    end.current?.scrollIntoView({ block: 'end' });
+  }, [messages, busy]);
   // #/wellbeing/talk?start=memory: Joud starts a new chat with the fixed sentence of that activity
   const start = query.get('start') ?? '';
   useEffect(() => {
