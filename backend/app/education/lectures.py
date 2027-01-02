@@ -324,7 +324,8 @@ def write_content(professor_id: uuid.UUID | None, material_id, content_type: Con
         record, output, body, error = _write(lecture, content_type, topic, note)
         if output is None:
             raise ai.AIError(ai.friendly(error))
-        if record["status"] != "verified":
+        # luna has no AI fact checker (Maya): there the Python checks decide ("code_checked")
+        if record["status"] not in ("verified", "code_checked"):
             if record.get("check_error"):
                 raise ai.AIError("The text could not be checked, so it was not saved. "
                                  + ai.friendly(record["check_error"]))
@@ -340,7 +341,7 @@ def write_content(professor_id: uuid.UUID | None, material_id, content_type: Con
         content = Content(content_id=uuid.uuid4(), lecture_id=material.lecture_id, material_id=material_id,
                           content_type=content_type.value, version=version, body=body,
                           citations=ai.cited(body["text"], output["citations"]), status=C.VALIDATED.value,
-                          review_note=note)
+                          review_note=note, **ai.made_by(lecture))
         db.add(content)
         audit(db, "CONTENT_GENERATED", professor_id, "generated_educational_content", content.content_id,
               {"content_type": content_type.value, "version": version})

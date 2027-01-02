@@ -8,7 +8,7 @@ import re
 
 from . import prompts, schemas
 from .checks import inline_citations, quote_in_slide
-from .evidence import evidence_block
+from .evidence import content, evidence_block
 from .llm import estimate_tokens
 
 LETTERS = "ABCD"
@@ -130,7 +130,7 @@ def _claims_once(llm, lecture_name: str, slides: list[dict], candidate: str, kin
     by_id = {s["source_id"]: s for s in slides}
 
     def ask(text: str, note: str = ""):
-        return llm.generate(_system(), _user(lecture_name, slides, [f'<candidate type="{kind}">{text}</candidate>'],
+        return llm.generate(_system(), _user(lecture_name, slides, [f'<candidate type="{kind}">{content(text)}</candidate>'],
                                              prompts.get("C1") + note), schema=schemas.C1, task="C1",
                             max_output_tokens=max_output_tokens)
 
@@ -188,7 +188,7 @@ def claim_check(llm, lecture_name: str, slides: list[dict], candidate: str, kind
     by_id = {s["source_id"]: s for s in slides}
     budget = input_budget(llm, reply_room(llm, len(_units(candidate))))
     whole = estimate_tokens(_system(), _user(lecture_name, slides,
-                                             [f'<candidate type="{kind}">{candidate}</candidate>'], prompts.get("C1")))
+                                             [f'<candidate type="{kind}">{content(candidate)}</candidate>'], prompts.get("C1")))
     if budget is None or whole <= budget:
         parts = [(slides, candidate)]
     else:  # too large for the checker's per-request limit: check it in pieces
@@ -245,7 +245,7 @@ def claims_flagged(check: dict, threshold: float) -> bool:
 def coverage_check(llm, lecture_name: str, slides: list[dict], key_points: list[dict], candidate: str, kind: str) -> dict:
     blocks = ["<key_points>\n" + json.dumps([{k: p[k] for k in ("id", "point", "slide_ids")} for p in key_points],
                                             ensure_ascii=False) + "\n</key_points>",
-              f'<candidate type="{kind}">{candidate}</candidate>']
+              f'<candidate type="{kind}">{content(candidate)}</candidate>']
     response = llm.generate(_system(), _user(lecture_name, slides, blocks, prompts.get("C2")), schema=schemas.C2, task="C2")
     if not response.ok:
         return {"ok": False, "error": response.error}

@@ -11,6 +11,7 @@ from dataclasses import dataclass, field
 
 from .. import prompts, schemas
 from ..checks import explanation_findings
+from ..config import ai_checks
 from ..evidence import feature_input
 from ..llm import QuotaExceeded
 from ..query import format_history, prepare_queries
@@ -174,6 +175,8 @@ def answer(lecture, session: ExplanationSession, message: str, mode: str = "dire
         vcfg.get("enabled", True) and slides
         and (output["covered_by_lecture"] == "partly" or random.random() < vcfg.get("tutor_sample_rate", 0.25)))
     status = "unchecked"
+    if not ai_checks(settings):  # luna: only the Python checks above, no AI fact checker
+        do_verify, status = False, "code_checked"
     if do_verify:
         checker = lecture.llm("checker")
         try:

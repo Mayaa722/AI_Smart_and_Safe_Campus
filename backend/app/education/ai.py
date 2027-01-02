@@ -20,7 +20,7 @@ if str(ROOT) not in sys.path:
 
 from smartcampus import calls  # noqa: E402
 from smartcampus.checks import CITATION, SLIDE_ID, inline_citations  # noqa: E402
-from smartcampus.config import load_settings  # noqa: E402
+from smartcampus.config import WriterNotReady, check_writer, load_settings  # noqa: E402
 from smartcampus.ingest import ingest, lecture_dir, load_document  # noqa: E402
 from smartcampus.lecture import Lecture as AILecture  # noqa: E402
 from smartcampus.llm import QuotaExceeded  # noqa: E402
@@ -127,6 +127,18 @@ class CampusLecture(AILecture):
         return Path("not-saved")
 
 
+def check_ai_writer() -> str:
+    """At start: the writer chosen with EDUCATION_WRITER must be able to run. With luna and no OPENAI_API_KEY the
+    backend does not start, and the other writer is never used in its place."""
+    try:
+        name = check_writer()
+    except WriterNotReady as error:  # the server then says "Application startup failed" and exits
+        logger.error("%s", error)
+        raise
+    logger.info("Education writer: %s", name)
+    return name
+
+
 def make_llms() -> dict | None:
     """None = the real models of smartcampus/settings. The tests return fake ones."""
     return None
@@ -158,6 +170,13 @@ def open_lecture(doc_id: str, name: str) -> CampusLecture:
         return _open(load_document(doc_id), name)
     except FileNotFoundError:
         raise AIError("The processed slides are missing. The professor must process the file again.") from None
+
+
+def made_by(lecture, kind: str = "text") -> dict:
+    """Which writer (EDUCATION_WRITER) and which prompt made a new summary, explanation, answer ("text") or quiz."""
+    s = lecture.settings
+    prompt = s.get("quiz_prompt_version", s.get("prompt_version", "A")) if kind == "quiz" else s.get("prompt_version", "A")
+    return {"writer": s.get("writer", "gemini"), "prompt": prompt}
 
 
 # ---------- slide ids ----------

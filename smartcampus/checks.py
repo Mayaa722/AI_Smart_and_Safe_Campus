@@ -34,12 +34,20 @@ def _loose(text: str) -> str:
     return " ".join(re.sub(r"[^0-9a-z]+", " ", squash(text)).split())
 
 
-def quote_in_slide(quote: str, slide: dict, include_visual: bool = False) -> bool:
+def _strict_loose(text: str) -> str:
+    """Abdullah's stricter match (final-education-module-pipeline): only a word broken across lines and bullets are
+    forgiven; other punctuation must match."""
+    return squash(re.sub(r"-\s*\n\s*", "-", text).replace("\u2022", " "))
+
+
+def quote_in_slide(quote: str, slide: dict, include_visual: bool = False, strict: bool = False) -> bool:
+    """strict (EDUCATION_WRITER=luna): a quote "image: ..." is not accepted without a check, and the looser matching
+    of fragments is Abdullah's stricter one."""
     exact = squash(quote)
     if not exact:
         return False
     if exact.startswith("image:"):
-        return True
+        return not strict
     haystack = [slide.get("text", ""), *slide.get("tables", [])]
     if include_visual:
         description = slide.get("description") or {}
@@ -48,8 +56,9 @@ def quote_in_slide(quote: str, slide: dict, include_visual: bool = False) -> boo
     if any(exact in squash(h) for h in haystack):
         return True
     # Checkers often quote several slide lines at once, skipping the lines in between: each line must be on the slide.
-    fragments = [f for f in (_loose(p) for p in re.split(r"\n+|\s*(?:\.\.\.|…)\s*", quote)) if f]
-    loose = [_loose(h) for h in haystack]
+    fold = _strict_loose if strict else _loose
+    fragments = [f for f in (fold(p) for p in re.split(r"\n+|\s*(?:\.\.\.|…)\s*", quote)) if f]
+    loose = [fold(h) for h in haystack]
     return (any(len(f) >= 8 for f in fragments)
             and all(any(f in h for h in loose) for f in fragments))
 
@@ -121,9 +130,14 @@ def summary_findings(output: dict, allowed: set[str], content_ids: list[str], ve
 
 
 # ---------- quiz ----------
-def question_findings(q: dict, allowed: set[str]) -> list[str]:
+def question_findings(q: dict, allowed: set[str], strict: bool = False) -> list[str]:
     issues = []
     options = q.get("options", [])
+    if strict:  # Abdullah's stricter checks (EDUCATION_WRITER=luna)
+        if not q.get("stem", "").strip() or not q.get("explanation", "").strip():
+            issues.append("Empty stem or explanation")
+        if any(not str(s).strip() for s in options + q.get("distractor_rationales", [])):
+            issues.append("Empty option or rationale")
     if len(options) != 4:
         issues.append("Needs exactly 4 options")
     if len({squash(o) for o in options}) != len(options):
@@ -151,17 +165,18 @@ def question_findings(q: dict, allowed: set[str]) -> list[str]:
     return issues
 
 
-def quiz_findings(output: dict, allowed: set[str], slides: dict[str, dict], version: str = "A") -> list[dict]:
+def quiz_findings(output: dict, allowed: set[str], slides: dict[str, dict], version: str = "A",
+                  strict: bool = False) -> list[dict]:
     found = []
     stems = [squash(q["stem"]) for q in output.get("questions", [])]
     for i, q in enumerate(output.get("questions", []), 1):
-        for issue in question_findings(q, allowed):
+        for issue in question_findings(q, allowed, strict):
             found.append(finding(f"Question {i}: {issue}", q["stem"][:160], q.get("citations", [])))
         if stems.count(squash(q["stem"])) > 1:
             found.append(finding(f"Question {i}: duplicate stem", q["stem"][:160]))
     if version == "B":
         for i, item in enumerate(output.get("blueprint", []), 1):
-            ok = any(quote_in_slide(item["key_fact_quote"], slides[sid])
+            ok = any(quote_in_slide(item["key_fact_quote"], slides[sid], strict=strict)
                      for sid in item["slide_ids"] if sid in slides)
             if not ok:
                 found.append(finding(f"Blueprint item {i}: key_fact_quote not found word for word",

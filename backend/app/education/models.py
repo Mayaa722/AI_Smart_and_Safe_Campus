@@ -397,6 +397,9 @@ class GeneratedEducationalContent(Base):
     published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     # why the professor rejected it; on a new draft: what the professor asked to change
     review_note: Mapped[str | None] = mapped_column(Text, nullable=True)
+    # which writer (EDUCATION_WRITER: gemini or luna) and which prompt (A or B) made it; empty before 2 January 2027
+    writer: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    prompt: Mapped[str | None] = mapped_column(String(5), nullable=True)
 
 
 # ---------- quizzes ----------
@@ -419,6 +422,9 @@ class Quiz(Base):
     frozen: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
     created_by: Mapped[uuid.UUID] = _fk("core.user.user_id", "CASCADE")
     created_at: Mapped[datetime] = _now()
+    # which writer (EDUCATION_WRITER: gemini or luna) and which prompt (A or B) made it; empty before 2 January 2027
+    writer: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    prompt: Mapped[str | None] = mapped_column(String(5), nullable=True)
     questions: Mapped[list["QuizQuestion"]] = relationship(order_by="QuizQuestion.position")
 
 
@@ -460,6 +466,8 @@ class AnswerKey(Base):
     question_id: Mapped[uuid.UUID] = _fk("education.quiz_question.question_id", "CASCADE", primary_key=True)
     correct_option_id: Mapped[uuid.UUID] = _fk("education.answer_option.option_id", "CASCADE")
     explanation: Mapped[str] = mapped_column(Text)
+    # {option_id: why this option is wrong}, from the writer; empty for quizzes made before 2 January 2027
+    wrong_reasons: Mapped[dict | None] = mapped_column(JSONB, nullable=True)
 
 
 class QuizAttempt(Base):
@@ -550,6 +558,9 @@ class TutorMessage(Base):
     sent_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     # the AI's covered_by_lecture for an answer (yes, partly, no), so "not found" never depends on the answer's words
     covered: Mapped[str | None] = mapped_column(String(10), nullable=True)
+    # which writer (EDUCATION_WRITER: gemini or luna) and which prompt (A or B) made it; empty before 2 January 2027
+    writer: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    prompt: Mapped[str | None] = mapped_column(String(5), nullable=True)
 
 
 class DalilSeen(Base):

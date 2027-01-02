@@ -26,9 +26,11 @@ def _run(llm, base_user: str, blocks: list[str], task: str, schema: dict, images
     return response.parsed, log
 
 
-def format_repair(llm, base_user: str, original: dict, findings: list[dict], schema: dict, images=None):
+def format_repair(llm, base_user: str, original: dict, findings: list[dict], schema: dict, images=None,
+                  *, quiz_choice_ids: bool = False):
     """R0: fix code-check failures. base_user = the data blocks the original generation received."""
-    out, log = _run(llm, base_user, _blocks(original, findings, "code"), prompts.get("R0"),
+    task = prompts.get("R0") + ("\n\n" + prompts.QUIZ_CHOICE_ID_RULE if quiz_choice_ids else "")
+    out, log = _run(llm, base_user, _blocks(original, findings, "code"), task,
                     schemas.with_repair_notes(schema), images, "R0")
     return ({k: v for k, v in out.items() if k != "repair_notes"} if out else None), log
 
@@ -47,12 +49,13 @@ def repair_summary(llm, base_user: str, original: dict, findings: list[dict], ve
 
 
 def replacement_question(llm, base_user: str, withheld: dict, reasons: list[str], other_stems: list[str],
-                         version: str):
+                         version: str, *, choice_ids: bool = False):
     """R4: a NEW question in place of a withheld one (the withheld one is not repaired again)."""
     blocks = [f"<withheld_question>{json.dumps(withheld, ensure_ascii=False)}</withheld_question>",
               f"<withheld_reasons>{json.dumps(reasons, ensure_ascii=False)}</withheld_reasons>",
               f"<other_stems>{json.dumps(other_stems, ensure_ascii=False)}</other_stems>"]
-    out, log = _run(llm, base_user, blocks, prompts.get("R4"), schemas.quiz_item_repair(version), None, "R4")
+    task = prompts.get("R4") + ("\n\n" + prompts.QUIZ_CHOICE_ID_RULE if choice_ids else "")
+    out, log = _run(llm, base_user, blocks, task, schemas.quiz_item_repair(version, choice_ids=choice_ids), None, "R4")
     if out is None:
         return None, log
     removed = any(n["action"] == "removed" for n in out.get("repair_notes", []))
@@ -60,11 +63,12 @@ def replacement_question(llm, base_user: str, withheld: dict, reasons: list[str]
 
 
 def repair_question(llm, base_user: str, item: dict, findings: list[dict], item_results: dict,
-                    other_stems: list[str], version: str):
+                    other_stems: list[str], version: str, *, choice_ids: bool = False):
     extra = [f"<item_results>{json.dumps(item_results, ensure_ascii=False)}</item_results>",
              f"<other_stems>{json.dumps(other_stems, ensure_ascii=False)}</other_stems>"]
-    out, log = _run(llm, base_user, _blocks(item, findings, "C3+C4", extra), prompts.get("R3"),
-                    schemas.quiz_item_repair(version), None, "R3")
+    task = prompts.get("R3") + ("\n\n" + prompts.QUIZ_CHOICE_ID_RULE if choice_ids else "")
+    out, log = _run(llm, base_user, _blocks(item, findings, "C3+C4", extra), task,
+                    schemas.quiz_item_repair(version, choice_ids=choice_ids), None, "R3")
     if out is None:
         return None, log
     removed = any(n["action"] == "removed" for n in out.get("repair_notes", []))

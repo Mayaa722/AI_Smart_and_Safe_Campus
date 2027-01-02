@@ -142,17 +142,23 @@ def take(caller, db, quiz_id, right=True):
 
 # ---------- models, keys and limits ----------
 
-def test_only_the_agreed_models_and_providers():
+def test_only_the_agreed_models_and_providers(monkeypatch):
     models = {name: (m["model"], m["key_env"]) for name, m in load_models().items()}
     assert models == {
         "gemini-3.5-flash-lite": ("gemini-3.5-flash-lite", "GEMINI_API_KEY"),
+        "gpt-6-luna": ("gpt-6-luna", "OPENAI_API_KEY"),
         "groq-gpt-oss-120b": ("openai/gpt-oss-120b", "GROQ_API_KEY"),
         "openrouter-nemotron-super": ("nvidia/nemotron-3.5-super-vl:free", "OPENROUTER_API_KEY")}
-    assert set(load_settings()["models"].values()) == set(models)
+    # gemini (the default) uses only the three models of before
+    assert set(load_settings()["models"].values()) == {
+        "gemini-3.5-flash-lite", "groq-gpt-oss-120b", "openrouter-nemotron-super"}
+    monkeypatch.setenv("EDUCATION_WRITER", "luna")
+    assert load_settings()["models"]["generator"] == "gpt-6-luna"
 
 
 def test_tests_can_never_make_a_real_call():
-    assert [api_key(k) for k in ("GEMINI_API_KEY", "GROQ_API_KEY", "OPENROUTER_API_KEY")] == ["", "", ""]
+    assert [api_key(k) for k in ("GEMINI_API_KEY", "GROQ_API_KEY", "OPENROUTER_API_KEY", "OPENAI_API_KEY")] == [
+        "", "", "", ""]
 
 
 def test_our_own_call_limit_counts_every_request_and_never_logs_the_key(monkeypatch, tmp_path):

@@ -3,8 +3,10 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 import math
 import os
+import threading
 from collections import Counter
 from functools import lru_cache
 from pathlib import Path
@@ -70,10 +72,62 @@ def embedder(model_name: str):
     return HashEmbedder() if model_name == "hash" else STEmbedder(model_name)
 
 
+class Reranker:
+    """Scores every candidate on the GPU when there is one (half precision), and on the CPU otherwise. A failed GPU
+    pass is done again in full on the CPU (final-education-module-pipeline branch). On the CPU the low-memory setting
+    still loads the model in half precision; otherwise the original full-precision weights are loaded."""
+
+    def __init__(self, model_name: str):
+        self.name = model_name
+        self._lock = threading.Lock()
+        self._model = None
+        self.device = "auto"
+
+    def _load(self, device: str):
+        from sentence_transformers import CrossEncoder
+        if device == "cuda":
+            import torch
+            return CrossEncoder(self.name, device="cuda", model_kwargs={"dtype": torch.float16})
+        options = _options()
+        model = CrossEncoder(self.name, **options)
+        return model if "model_kwargs" in options else model.float()
+
+    def _scores(self, pairs) -> np.ndarray:
+        scores = np.asarray(self._model.predict(pairs, batch_size=8), dtype=float)
+        if scores.shape != (len(pairs),) or not np.isfinite(scores).all():
+            raise ValueError("Invalid reranker scores")
+        return scores
+
+    @staticmethod
+    def _gpu() -> bool:
+        try:
+            import torch
+            return bool(torch.cuda.is_available())
+        except Exception:  # no torch build with CUDA: the CPU is used
+            return False
+
+    def predict(self, pairs, **_):
+        with self._lock:
+            if self.device != "cpu":
+                try:
+                    if self._model is None and self._gpu():
+                        self._model = self._load("cuda")
+                        self.device = "cuda"
+                    if self._model is not None:
+                        return self._scores(pairs)
+                except (RuntimeError, ValueError, OSError, AssertionError) as exc:
+                    logging.getLogger(__name__).warning(
+                        "GPU reranking failed (%s). Scoring all candidates again on the CPU.", type(exc).__name__)
+                self._model = None
+                self.device = "cpu"
+            if self._model is None:
+                self._model = self._load("cpu")
+            return self._scores(pairs)
+
+
 @lru_cache(maxsize=2)
 def reranker(model_name: str):
-    from sentence_transformers import CrossEncoder
-    return CrossEncoder(model_name, **_options())
+    return Reranker(model_name)
 
 
 def index_key(document: dict, settings: dict) -> str:

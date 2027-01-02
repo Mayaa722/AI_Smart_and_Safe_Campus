@@ -292,7 +292,7 @@ def _ask(session_id, material_id, text, attempt_id, question_id, progress, quote
         # both are saved together, so a failed answer leaves no half conversation
         message = TutorMessage(message_id=uuid.uuid4(), session_id=session_id, sender=Sender.TUTOR.value, text=reply,
                                citations=ai.cited(reply, output["citations"]), quote=quote, sent_at=now(),
-                               covered=output["covered_by_lecture"])
+                               covered=output["covered_by_lecture"], **ai.made_by(lecture))
         asker = Sender.STUDENT if session.student_id else Sender.PROFESSOR
         db.add_all([TutorMessage(session_id=session_id, sender=asker.value, text=text, citations=[], quote=quote,
                                  sent_at=asked_at), message])
@@ -382,7 +382,7 @@ def _new_quiz(student_id, material_id, count: int, topic: str | None, progress) 
         if not questions:
             errors = [p["generation"]["error"] for p in made["parts"] if p["generation"]["error"]]
             raise ai.AIError(ai.friendly(errors[0] if errors else "no usable question"))
-        quiz = save_quiz(db, student_id, material, questions, concepts)
+        quiz = save_quiz(db, student_id, material, questions, concepts, ai.made_by(lecture, "quiz"))
         lecture_row = db.get(Lecture, material.lecture_id)
         notifications.add(db, [student_id], "QUIZ_READY", f"Your practice quiz on {lecture_row.title} is ready",
                           {"quiz_id": str(quiz.quiz_id), "lecture_id": str(lecture_row.lecture_id)})
@@ -400,11 +400,12 @@ def pick_concept(question: dict, concepts: list[LectureConcept]) -> LectureConce
     return best if count else None
 
 
-def save_quiz(db: Session, student_id, material: LectureMaterial, questions: list[dict], concepts) -> Quiz:
+def save_quiz(db: Session, student_id, material: LectureMaterial, questions: list[dict], concepts,
+              made: dict | None = None) -> Quiz:
     difficulty = Counter(q["difficulty"] for q in questions).most_common(1)[0][0].upper()
     quiz = Quiz(quiz_id=uuid.uuid4(), lecture_id=material.lecture_id, material_id=material.material_id,
                 mode=QuizMode.SELF_PRACTICE.value, status=QuizStatus.READY.value, difficulty=difficulty, version=1,
-                frozen=True, created_by=student_id, created_at=now())
+                frozen=True, created_by=student_id, created_at=now(), **(made or {}))
     db.add(quiz)
     db.flush()
     for position, q in enumerate(questions, 1):
@@ -418,10 +419,13 @@ def save_quiz(db: Session, student_id, material: LectureMaterial, questions: lis
                    for n, text in enumerate(q["options"], 1)]
         db.add_all(options)
         db.flush()
-        wrong = [o.text for n, o in enumerate(options) if n != q["answer_index"]]
-        why = "\n".join(f"- {text}: {reason}" for text, reason in zip(wrong, q["distractor_rationales"]))
+        wrong = [o for n, o in enumerate(options) if n != q["answer_index"]]
+        reasons = dict(zip(wrong, q["distractor_rationales"]))
+        why = "\n".join(f"- {o.text}: {reason}" for o, reason in reasons.items())
+        # each wrong choice keeps its own reason (server only, shown after the quiz is finished)
         db.add(AnswerKey(question_id=question.question_id, correct_option_id=options[q["answer_index"]].option_id,
-                         explanation=q["explanation"] + (f"\n\nWhy the other options are wrong:\n{why}" if why else "")))
+                         explanation=q["explanation"] + (f"\n\nWhy the other options are wrong:\n{why}" if why else ""),
+                         wrong_reasons={str(o.option_id): reason for o, reason in reasons.items()} or None))
     return quiz
 
 
@@ -561,6 +565,24 @@ def submit(db: Session, student_id: uuid.UUID, attempt_id: uuid.UUID, answers: d
     return review(db, student_id, attempt_id)
 
 
+WHY_OTHERS = "\n\nWhy the other options are wrong:\n"
+
+
+def reasons_of(key: AnswerKey, options: list[AnswerOption]) -> tuple[str, dict[str, str]]:
+    """(why the right answer is right, {wrong option id: why it is wrong}). Quizzes made before 2 January 2027 have the
+    reasons only inside the explanation text ("- option text: reason"); they are read back from there."""
+    right, _, rest = key.explanation.partition(WHY_OTHERS)
+    if key.wrong_reasons:
+        return right, {o: r for o, r in key.wrong_reasons.items()}
+    by_text = {o.text: str(o.option_id) for o in options if o.option_id != key.correct_option_id}
+    found = {}
+    for line in rest.splitlines():
+        for text, option_id in by_text.items():
+            if line.startswith(f"- {text}: "):
+                found[option_id] = line[len(text) + 4:]
+    return right, found
+
+
 def review(db: Session, student_id: uuid.UUID, attempt_id: uuid.UUID) -> dict:
     """The student's own submitted practice attempt, with correct answers and explanations.
     my_quiz() finds only SELF_PRACTICE quizzes, so a live quiz (GRAD II) can never be shown here."""
@@ -579,10 +601,16 @@ def review(db: Session, student_id: uuid.UUID, attempt_id: uuid.UUID) -> dict:
         concept = db.get(LectureConcept, q.concept_id) if q.concept_id else None
         if concept:
             practised.setdefault(concept.concept_id, (concept, []))[1].append(evaluation.correct)
+        key = db.get(AnswerKey, q.question_id)
+        right, wrong = reasons_of(key, q.options)
         items.append({"question_id": str(q.question_id), "position": q.position, "prompt": q.prompt,
-                      "options": [{"option_id": str(o.option_id), "text": o.text} for o in q.options],
+                      "options": [{"option_id": str(o.option_id), "text": o.text,
+                                   "why_wrong": ai.readable(wrong[str(o.option_id)]) if str(o.option_id) in wrong else None}
+                                  for o in q.options],
+                      # only after the quiz is finished: the reason for the right answer and for each wrong choice
+                      "why_right": ai.readable(right),
                       "selected_option_id": str(given.selected_option_id), "correct": evaluation.correct,
-                      "correct_option_id": str(db.get(AnswerKey, q.question_id).correct_option_id),
+                      "correct_option_id": str(key.correct_option_id),
                       "awarded_points": float(evaluation.awarded_points),
                       "explanation": ai.readable(evaluation.explanation), "slides": ai.slides_of(q.citations),
                       "concept": concept.name if concept else None})

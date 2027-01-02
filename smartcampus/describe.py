@@ -11,7 +11,7 @@ from pathlib import Path
 
 from . import prompts, schemas
 from .checks import description_findings
-from .evidence import attr
+from .evidence import attr, content
 from .ingest import lecture_dir
 from .structure import annotate
 
@@ -34,7 +34,7 @@ def _header(document: dict, page: dict) -> str:
     return (f'<slide id="{page["source_id"]}" page="{page["page"]}" lecture="{attr(document["name"])}" '
             f'section="{attr(page.get("section") or "unknown")}">\n'
             f'<neighbour_titles previous="{attr(previous)}" next="{attr(following)}"/>\n'
-            f'<extracted_text>{page.get("text") or "(none)"}</extracted_text>\n</slide>\n[slide image attached]')
+            f'<extracted_text>{content(page.get("text") or "(none)")}</extracted_text>\n</slide>\n[slide image attached]')
 
 
 def describe_page(llm, document: dict, page: dict) -> tuple[dict | None, dict]:
