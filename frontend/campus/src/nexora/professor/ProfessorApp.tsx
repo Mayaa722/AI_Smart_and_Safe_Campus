@@ -21,11 +21,12 @@ const linkOf = (n: Notice) => {
 };
 
 /** The pages that belong to one course: they show its sections in the menu. */
-const IN_COURSE = ['course', 'lecture', 'item-new', 'item-edit', 'work', 'picture'];
+const IN_COURSE = ['course', 'lecture', 'item-new', 'item-edit', 'work', 'picture', 'upload'];
 
 export function ProfessorApp({ user, onSignedOut }: { user: User; onSignedOut: () => void }) {
   const { t } = usePrefs();
-  const { parts } = useRoute();
+  const { parts, query } = useRoute();
+  const uploadTo = query.get('course');
   const [page = 'home', id = '', more = ''] = parts;
   const overview = useOverview();
   const [inCourse, setInCourse] = useState<InCourse | null>(null);
@@ -39,8 +40,9 @@ export function ProfessorApp({ user, onSignedOut }: { user: User; onSignedOut: (
   useEffect(() => {
     if (page === 'course') setInCourse({ courseId: id, section: more || 'lectures' });
     else if (page === 'item-new') setInCourse({ courseId: id, section: 'assignments' });
+    else if (page === 'upload' && uploadTo) setInCourse({ courseId: uploadTo, section: 'lectures' }); // upload belongs to Courses > Lectures
     else if (!IN_COURSE.includes(page)) setInCourse(null);
-  }, [page, id, more]);
+  }, [page, id, more, uploadTo]);
 
   const course = inCourse && overview.data?.courses.find((c) => c.course_id === inCourse.courseId);
   const sections = ['announcements', 'lectures', 'assignments', 'students', 'grades'];
@@ -71,9 +73,7 @@ export function ProfessorApp({ user, onSignedOut }: { user: User; onSignedOut: (
       ? 'courses'
       : page === 'review' || page === 'draft'
         ? 'review'
-        : page === 'upload'
-          ? 'home'
-          : ['home', 'calendar', 'tutor'].includes(page)
+        : ['home', 'calendar', 'tutor'].includes(page)
             ? page
             : '';
 

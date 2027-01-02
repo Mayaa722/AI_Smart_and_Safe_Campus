@@ -454,9 +454,11 @@ textarea.nx-input { min-height: 110px; resize: vertical; line-height: 1.5; }
 .nx[data-theme='dark'] .nx-btn.vio { color: #1b1433; }
 .nx-jc-x { position: absolute; inset-inline-end: 8px; top: 8px; width: 36px; height: 36px; border: 0; background: none; color: var(--muted);
   font-size: 22px; line-height: 1; cursor: pointer; border-radius: 8px; }
-.nx-jc-w { position: relative; margin: 0 0 30px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px 44px 12px 18px;
-  padding-inline: 18px 44px; box-shadow: 0 8px 22px rgba(15, 23, 42, .1); max-width: 320px; }
-.nx-jc-w .nx-jc-x { top: 50%; transform: translateY(-50%); }
+/* the small word of a normal day: a small speech bubble beside Joud (picture wb-pop-normal), no box and no buttons */
+.nx-jc-w { position: relative; margin: 0 0 34px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  padding: 8px 14px; font-size: 14px; line-height: 1.4; box-shadow: 0 4px 12px rgba(15, 23, 42, .08); max-width: 240px; }
+/* the page keeps room under its content, so Joud's corner never covers it */
+.nx:has(.nx-jc) .nx-main { padding-bottom: 130px; }
 @media (max-width: 720px) {
   .nx-jc { inset-inline-end: 8px; bottom: 76px; }
   .nx-jc .nx-joud svg { height: 64px !important; }
@@ -529,6 +531,11 @@ textarea.nx-input { min-height: 110px; resize: vertical; line-height: 1.5; }
 .nx-dl-asked { font-family: Cairo, sans-serif; font-weight: 700; font-size: 24px; margin: 0; }
 .nx-dl-book { position: relative; padding-top: 96px; display: flex; flex-direction: column; gap: 22px; }
 .nx-dl-peek { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); z-index: 0; }
+.nx-dl-paw { position: absolute; z-index: 2; top: 86px; left: calc(50% - 74px); width: 40px; height: 27px; border-radius: 14px; background: #d3f0db; }
+.nx-dl-paw2 { left: calc(50% + 40px); }
+/* the Tutor pages sit on the pale green of edu-dalil-room and edu-dalil-tutor */
+.nx:has(.nx-dl-hello, .nx-dl-room, .nx-dl-wait, .nx-dl-book) { --page: #F3FAF5; }
+.nx[data-theme='dark']:has(.nx-dl-hello, .nx-dl-room, .nx-dl-wait, .nx-dl-book) { --page: #0F1D1A; }
 .nx-dl-cover { position: relative; z-index: 1; background: var(--dl-cover); border-radius: 18px; padding: 12px 14px 16px; box-shadow: 0 18px 40px rgba(31, 70, 54, .18); }
 .nx-dl-pages { display: grid; grid-template-columns: 1fr 1fr; background: var(--dl-paper); border-radius: 10px; min-height: 470px; color: var(--ink); }
 .nx-dl-left, .nx-dl-right { padding: 38px 40px; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
@@ -576,14 +583,28 @@ textarea.nx-input { min-height: 110px; resize: vertical; line-height: 1.5; }
 .nx-path-date { font-family: Cairo, sans-serif; font-weight: 700; font-size: 20px; line-height: 1.3; }
 .nx-path-stops span:last-child { font-size: 15px; line-height: 1.4; color: var(--muted); }
 .nx-path-more { position: absolute; inset-inline-end: 24px; bottom: 16px; }
+/* the phone path (picture edu-home-phone): a rail on the start side, one row for the pencil and one for each stop */
+.nx-path-v { display: none; }
 @media (max-width: 899px) {
-  .nx-path { height: auto; min-height: 380px; padding: 24px 20px; display: flex; flex-direction: column; gap: 16px; }
-  .nx-path-svg { opacity: .55; }
-  .nx-path-here { position: relative; inset: auto; max-width: none; }
-  .nx-path-note { position: relative; inset: auto; }
-  .nx-path-stops { position: relative; display: flex; flex-direction: column; gap: 10px; }
-  .nx-path-stops li { position: static; width: auto; margin: 0; text-align: start; background: var(--surface); border-radius: 12px; padding: 10px 14px; }
-  .nx-path-more { position: relative; inset: auto; }
+  .nx-path { height: auto; padding: 0 20px 12px 8px; }
+  [dir='rtl'] .nx-path { padding: 0 8px 12px 20px; }
+  .nx-path-svg, .nx-path-here, .nx-path-note, .nx-path-stops, .nx-path-more { display: none; }
+  .nx-path-v { display: flex; flex-direction: column; }
+  .nx-pv-row { display: grid; grid-template-columns: 90px 1fr; gap: 6px; align-items: center; color: var(--ink); text-decoration: none; }
+  .nx-pv-here { align-items: start; }
+  .nx-pv-pen { width: 90px; height: 170px; display: block; }
+  [dir='rtl'] .nx-pv-pen { transform: scaleX(-1); }
+  .nx-pv-here .nx-pv-text { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding-top: 52px; }
+  .nx-pv-here .nx-pv-text p, .nx-pv-here .nx-pv-text h2 { margin: 0; }
+  .nx-pv-here h2 { font-family: Cairo, sans-serif; font-weight: 700; font-size: 22px; line-height: 1.3; }
+  .nx-pv-stop { min-height: 112px; }
+  .nx-pv-rail { position: relative; align-self: stretch; }
+  .nx-pv-rail svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  [dir='rtl'] .nx-pv-rail svg { transform: scaleX(-1); }
+  .nx-pv-dot { position: absolute; top: 50%; width: 22px; height: 22px; margin-top: -11px; border-radius: 50%; background: var(--surface); border: 3px solid; box-sizing: border-box; }
+  .nx-pv-stop .nx-pv-text { display: flex; flex-direction: column; padding: 8px 0; }
+  .nx-pv-stop .nx-pv-text span:last-child { color: var(--muted); font-size: 15px; }
+  .nx-pv-stop:hover .nx-pv-text span:last-child { text-decoration: underline; }
 }
 
 /* ---------- part 5: Summary as a notebook page (edu-note) ---------- */
@@ -594,6 +615,10 @@ textarea.nx-input { min-height: 110px; resize: vertical; line-height: 1.5; }
   display: flex; flex-direction: column; gap: 26px; }
 [dir='rtl'] .nx-note { padding: 36px 96px 28px 48px; }
 .nx-note::before { content: ''; position: absolute; inset-inline-start: 72px; top: 0; bottom: 0; width: 2px; background: var(--note-margin); }
+/* the ring holes of a notebook page, down the outer edge */
+.nx-note::after { content: ''; position: absolute; inset-inline-start: 26px; top: 28px; bottom: 28px; width: 18px;
+  background: radial-gradient(circle at 9px 9px, var(--page) 0 6px, var(--hair) 6px 7.5px, transparent 8px) 0 0 / 18px 64px repeat-y; }
+.nx-note-over { margin: 0 0 4px; font-size: 14px; }
 .nx-note-hi { margin: 0; font-size: 21px; line-height: 1.7; }
 .nx-note-hi mark { background: var(--note-hi); color: var(--ink); padding: 3px 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .nx-note-idea { display: grid; grid-template-columns: 120px 1fr; gap: 24px; align-items: center; }
@@ -604,27 +629,43 @@ textarea.nx-input { min-height: 110px; resize: vertical; line-height: 1.5; }
   .nx-note, [dir='rtl'] .nx-note { padding: 24px 20px 20px 40px; }
   [dir='rtl'] .nx-note { padding: 24px 40px 20px 20px; }
   .nx-note::before { inset-inline-start: 24px; }
+  .nx-note::after { inset-inline-start: 6px; width: 14px; background-size: 14px 48px;
+    background-image: radial-gradient(circle at 7px 7px, var(--page) 0 4.5px, var(--hair) 4.5px 6px, transparent 6.5px); }
   .nx-note-idea { grid-template-columns: 72px 1fr; gap: 14px; }
   .nx-note-pic svg { width: 72px; }
 }
 
 /* ---------- part 5: the professor's Home, piles of paper (edu-desk) ---------- */
-.nx-desk { background: var(--path-bg); border-radius: 20px; padding: 40px 32px 28px; }
+.nx { --pile-a: #DDEFE9; --pile-b: #E2E3FB; --pile-c: #FCE5C0; }
+.nx[data-theme='dark'] { --pile-a: #2E5A53; --pile-b: #45487E; --pile-c: #7A5A24; }
+.nx-desk { position: relative; background: var(--path-bg); border-radius: 20px; padding: 40px 96px 28px 32px; }
+[dir='rtl'] .nx-desk { padding: 40px 32px 28px 96px; }
+.nx-desk-pen { position: absolute; inset-inline-end: 40px; top: 88px; width: 60px; height: 130px; overflow: visible; } /* the tip stands on the desk line (40px + 172px) */
+[dir='rtl'] .nx-desk-pen { transform: scaleX(-1); }
 .nx-desk-empty p { margin: 0; color: var(--muted); text-align: center; }
 .nx-desk ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: end; }
+.nx-desk li a { position: relative; }
 .nx-desk a { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--ink); text-decoration: none; text-align: center; }
 .nx-desk a:hover .nx-desk-t { text-decoration: underline; }
-.nx-desk-pile { position: relative; width: 150px; display: block; margin-bottom: 14px; }
-.nx-desk-pile i { position: absolute; inset-inline-start: 0; width: 150px; height: 12px; border-radius: 3px; background: var(--surface);
-  border: 1px solid var(--line); box-shadow: 0 1px 0 rgba(15, 23, 42, .05); }
+/* each pile stands on the desk line: the stands touch, so their bottom borders make one line across the desk */
+.nx-desk ul { gap: 0; }
+.nx-desk-stand { align-self: stretch; height: 172px; display: flex; align-items: flex-end; justify-content: center; border-bottom: 3px solid var(--ink); }
+.nx-desk ul:has(> li:only-child) { grid-template-columns: 1fr; } /* one pile: the desk line runs the whole width, up to the pencil */
+.nx-desk-pile { width: 120px; display: block; overflow: visible; }
+.nx-desk-t { margin-top: 12px; padding: 0 8px; }
 .nx-desk-t { font-family: Cairo, sans-serif; font-weight: 700; font-size: 20px; line-height: 1.3; }
 .nx-desk-n { font-size: 16px; color: var(--muted); }
 .nx-desk-next { align-items: center; gap: 24px; }
 .nx-desk-next h2 { margin: 0; }
 .nx-desk-next p { margin: 0; }
 @media (max-width: 899px) {
-  .nx-desk ul { grid-template-columns: 1fr; }
-  .nx-desk-pile, .nx-desk-pile i { width: 120px; }
+  .nx-desk, [dir='rtl'] .nx-desk { padding: 24px 20px; }
+  .nx-desk-pen { display: none; }
+  .nx-desk ul { grid-template-columns: 1fr; gap: 14px; }
+  .nx-desk li a { display: grid; grid-template-columns: 120px 1fr; grid-template-rows: auto auto; column-gap: 16px; align-items: end; text-align: start; }
+  .nx-desk-stand { grid-row: 1 / 3; height: auto; min-height: 60px; }
+  .nx-desk-t { margin: 0; padding: 0; align-self: end; }
+  .nx-desk-n { align-self: start; padding-bottom: 6px; }
 }
 
 /* ---------- part 6: the study timer (edu-timer*, edu-dalil-timer) ---------- */

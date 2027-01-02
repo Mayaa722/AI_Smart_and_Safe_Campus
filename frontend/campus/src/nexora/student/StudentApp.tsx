@@ -29,7 +29,7 @@ const linkOf = (n: Notice) => {
 };
 
 /** The pages that belong to one course: they show its sections in the menu. */
-const IN_COURSE = ['course', 'lecture', 'assignment', 'reading', 'timer'];
+const IN_COURSE = ['course', 'lecture', 'assignment', 'reading', 'timer', 'practice', 'quiz', 'result'];
 
 export function StudentApp({ user, onSignedOut }: { user: User; onSignedOut: () => void }) {
   return (
@@ -57,6 +57,8 @@ function Pages({ user, onSignedOut }: { user: User; onSignedOut: () => void }) {
   }, [page, id, section]);
 
   const course = inCourse && courses?.find((c) => c.course_id === inCourse.courseId);
+  // an own file's summary and quiz sit under Tutor > My material
+  const ownFile = page === 'material' || (IN_COURSE.includes(page) && inCourse?.section === 'material');
   const sections = ['announcements', 'lectures', 'assignments', 'grades'];
   const names: Record<string, string> = { announcements: t('Announcements'), lectures: t('Lectures'), assignments: t('Assignments'), grades: t('Grades') };
 
@@ -77,7 +79,7 @@ function Pages({ user, onSignedOut }: { user: User; onSignedOut: () => void }) {
       label: t('Tutor'),
       to: href('tutor'),
       icon: SideIcon.tutor,
-      sub: { menuOnly: page !== 'material', active: page === 'material' ? 'material' : undefined, items: [{ id: 'material', label: t('My material'), to: href('material') }] },
+      sub: { menuOnly: !ownFile, active: ownFile ? 'material' : undefined, items: [{ id: 'material', label: t('My material'), to: href('material') }] },
     },
     { id: 'progress', label: t('My progress'), to: href('progress'), icon: SideIcon.progress },
   ];
@@ -94,11 +96,13 @@ function Pages({ user, onSignedOut }: { user: User; onSignedOut: () => void }) {
   const active =
     wbPage
       ? 'wellbeing'
+      : ownFile
+      ? 'tutor'
       : page === 'courses' || IN_COURSE.includes(page)
       ? 'courses'
       : page === 'tutor' || page === 'material' || page === 'stuck'
         ? 'tutor'
-        : page === 'progress' || page === 'practice' || page === 'quiz' || page === 'result'
+        : page === 'progress'
           ? 'progress'
           : page === 'calendar'
             ? 'calendar'
@@ -164,7 +168,7 @@ function Pages({ user, onSignedOut }: { user: User; onSignedOut: () => void }) {
     : page === 'reading' ? 'read'
     : page === 'tutor' || page === 'material' || page === 'stuck' ? 'tutor'
     : page === 'practice' || page === 'quiz' ? 'quiz'
-    : page === 'result' ? 'progress'
+    : page === 'result' ? 'quiz' // no Joud on quiz results
     : 'other';
   useEffect(() => {
     if (wbPage) tookABreak(); // a visit to Well-being is a break from study

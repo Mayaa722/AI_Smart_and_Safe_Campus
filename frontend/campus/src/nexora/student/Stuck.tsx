@@ -5,7 +5,7 @@
  * drawings: no good drawing, no card. The reason the student picks is not saved anywhere, so nobody else sees it. */
 import { type ReactNode, useState } from 'react';
 import { Dalil } from '../Dalil';
-import { type StudentItem, useLoad } from '../data';
+import { useLoad } from '../data';
 import { usePrefs } from '../prefs';
 import { href, useRoute, withQuery } from '../router';
 import { useInCourse } from '../Shell';
@@ -17,7 +17,6 @@ type Why = 'get' | 'forget' | 'five' | 'exam' | 'start';
 const REASONS: [Why, string][] = [
   ['get', 'I don’t get it'], ['forget', 'I keep forgetting'], ['five', 'I have 5 minutes'], ['exam', 'The exam is close'], ['start', 'I can’t start'],
 ];
-const EXAM_CLOSE_DAYS = 7; // the same as EXAM_CLOSE_DAYS in backend/app/core/limits.py
 
 interface Way {
   title: string;
@@ -62,7 +61,6 @@ export function Stuck({ lectureId }: { lectureId: string }) {
   const { query } = useRoute();
   const { courses } = useStudent();
   const lecture = useLoad<LectureHead>(`/education/student/lectures/${lectureId}`);
-  const due = useLoad<StudentItem[]>('/education/student/deadlines');
   const topic = query.get('topic') ?? '';
   const [why, setWhy] = useState<Why>(REASONS.some(([w]) => w === query.get('why')) ? (query.get('why') as Why) : 'get');
   const [drawn, setDrawn] = useState(false);
@@ -77,10 +75,8 @@ export function Stuck({ lectureId }: { lectureId: string }) {
   const summary = l.content.find((c) => c.content_type === 'SUMMARY');
   const reading = summary ? withQuery(href('reading', lectureId), { content: summary.content_id }) : null;
   const tutor = (ask: string) => withQuery(href('tutor', lectureId), { ask });
-  // "The exam is close" needs a real exam date in the calendar, for this course
-  const soon = Date.now() + EXAM_CLOSE_DAYS * 86_400_000;
-  const exam = (due.data ?? []).find((i) => i.kind === 'EXAM' && i.course_id === l.course_id && i.due_at && Date.parse(i.due_at) >= Date.now() && Date.parse(i.due_at) <= soon);
-  const reasons = REASONS.filter(([w]) => w !== 'exam' || exam);
+  // every reason is the student's own word about themself, so "The exam is close" is always offered (Maya, 2 January 2027)
+  const reasons = REASONS;
 
   const ways: Record<Why, (Way | null)[]> = {
     get: [

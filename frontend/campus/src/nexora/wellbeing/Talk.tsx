@@ -594,9 +594,12 @@ function CheckInCard({ was, onSaved, onSkip }: { was?: CheckIn; onSaved: (c: Che
             {t('Save check-in')}
           </button>
         )}
-        <button type="button" className="txt" onClick={onSkip}>
-          {was ? t('Cancel') : t('Not now')}
-        </button>
+        {/* "Not now" comes only after a mood is chosen, as in the picture; Cancel always shows when changing a check-in */}
+        {(was || mood > 0) && (
+          <button type="button" className="txt" onClick={onSkip}>
+            {was ? t('Cancel') : t('Not now')}
+          </button>
+        )}
       </div>
       {error && <p className="err" role="alert" style={{ textAlign: 'center' }}>{error}</p>}
     </div>

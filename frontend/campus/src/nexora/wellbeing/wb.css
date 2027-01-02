@@ -120,6 +120,8 @@
 /* dialogs: your chats, my schedule, delete my data */
 .nx-dlg { border: 0; border-radius: 16px; padding: 24px; background: var(--surface); color: var(--ink); width: min(520px, calc(100vw - 32px));
   max-height: calc(100vh - 32px); box-sizing: border-box; }
+/* the page reset (* { margin: 0 }) took away the margin that puts a modal dialog in the middle */
+.nx-dlg:modal { margin: auto; inset: 0; }
 .nx-dlg::backdrop { background: rgba(15, 23, 42, .45); }
 .nx-dlg h2 { margin: 0; font-size: 22px; }
 .nx-dlg p { margin: 0; }

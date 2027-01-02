@@ -5,6 +5,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { apiFetch } from '../../api';
 import { Joud } from '../Joud';
+import { useDalilOnPage } from '../Dalil';
 import { usePrefs } from '../prefs';
 import { href, withQuery } from '../router';
 import { useEmergency } from '../Shell';
@@ -30,7 +31,7 @@ const POPUPS: Record<string, { text: string; buttons: [string, string][] }> = {
   very_low_yesterday: { text: 'How are you today? I’m here.', buttons: [['Talk', 'talk'], ['Check in', 'talk']] },
   low_grade: { text: 'One grade doesn’t decide who you are. Practice makes it easier. If it feels heavy, we can talk, or plan your study time.', buttons: [['Talk about it', 'talk'], ['Plan my study', 'schedule']] },
   streak_ends: { text: '{days} of light. Let’s not let it go out tonight.', buttons: [['Check in', 'talk'], ['Talk', 'talk']] },
-  missed_check_in: { text: 'One word about your day is enough.', buttons: [['Check in', 'talk'], ['Talk', 'talk']] },
+  missed_check_in: { text: 'One word about your day is enough.', buttons: [['Check in', 'talk'], ['Talk to Joud', 'talk']] },
   deadlines_close: { text: 'Three things are due soon. Let’s make them smaller.', buttons: [['Make a plan', 'schedule'], ['Not now', '']] },
   missed_deadline: { text: 'One late task isn’t the whole term. Let’s find the next step.', buttons: [['Find the next step', 'schedule'], ['Talk', 'talk']] },
   exam_tomorrow: { text: 'Tomorrow is a big day. Want a short review, then a quiet night?', buttons: [['Short review', 'tutor'], ['Help me relax', 'do']] },
@@ -82,6 +83,7 @@ export function JoudCorner({ place, courseId, itemId, timer = false }: { place: 
   const [open, setOpen] = useState(true);
   const wasEmergency = useRef(emergency);
   const hidden = place === 'tutor' || place === 'quiz' || place === 'read' || timer;
+  const dalilHere = useDalilOnPage();
 
   useEffect(() => {
     apiFetch<Consent>(`${WB}/consent`).then(setConsent, () => setConsent(null));
@@ -159,6 +161,8 @@ export function JoudCorner({ place, courseId, itemId, timer = false }: { place: 
   if (!consent.popups) return null;
   // a note from Dalil: Dalil speaks, and Joud waits (only one speaks at a time)
   if (popup?.source === 'dalil' && open) return <DalilNote note={popup as unknown as DalilNoteData} onClose={close} />;
+  // Dalil is already on this page: Joud's corner stays away (Joud and Dalil are never on the same page)
+  if (dalilHere) return null;
 
   const p = popup && POPUPS[popup.id];
   const text = p ? (popup!.days ? days(p.text, popup!.days) : named(p.text)) : '';
@@ -188,7 +192,6 @@ export function JoudCorner({ place, courseId, itemId, timer = false }: { place: 
       {open && !p && word && (
         <p className="nx-jc-w" role="status">
           {t(word)}
-          <button type="button" className="nx-jc-x" aria-label={t('Close')} onClick={() => setOpen(false)}>×</button>
         </p>
       )}
       <a className="nx-jc-j" href={href('wellbeing', 'talk')} aria-label={named('Talk to {name}')}>

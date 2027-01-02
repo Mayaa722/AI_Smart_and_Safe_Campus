@@ -233,6 +233,15 @@ export function AiText({ text, onSlide, current }: { text: string; onSlide?: (n:
   );
 }
 
+/** One line of approved text inside other text (the notebook): formulas drawn as in the full summary, no paragraph. */
+export function MathLine({ text }: { text: string }) {
+  return (
+    <Markdown {...PLUGINS} disallowedElements={['a', 'img']} components={{ p: ({ children }) => <>{children}</> }}>
+      {dollars(text)}
+    </Markdown>
+  );
+}
+
 export function SlideChip({ n, onOpen, on }: { n: number; onOpen: (n: number) => void; on?: boolean }) {
   const { tf } = usePrefs();
   return (

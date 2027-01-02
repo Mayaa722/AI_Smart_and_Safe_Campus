@@ -4,10 +4,13 @@
 import { usePrefs } from '../prefs';
 import { href } from '../router';
 import type { Draft, ProfessorItem } from './Home';
+import { Pencil } from '../student/PencilPath';
 
 const MAX_PILES = 3;
-const SHEET = 9; // px of height for one paper, up to the tallest pile
+const SHEET = 7; // px of height for one paper, up to the tallest pile
 const TALLEST = 22;
+const FEWEST = 3; // even one waiting paper is drawn as a small pile, so it reads as a pile on the desk
+const TINTS = ['var(--pile-a)', 'var(--pile-b)', 'var(--pile-c)'];
 
 interface Pile {
   key: string;
@@ -45,14 +48,19 @@ export function Piles({ drafts, toGrade }: { drafts: Draft[]; toGrade: Professor
       <section className="nx-desk" aria-label={t('Waiting work')}>
         <ul>
           {shown.map((p, n) => {
-            const sheets = Math.max(1, Math.min(TALLEST, p.count));
+            const sheets = Math.max(FEWEST, Math.min(TALLEST, p.count));
+            const h = sheets * SHEET + 16;
             return (
               <li key={p.key}>
                 <a href={p.to}>
-                  <span className="nx-desk-pile" aria-hidden="true" style={{ height: sheets * SHEET + 14 }}>
-                    {Array.from({ length: sheets }, (_, i) => (
-                      <i key={i} style={{ bottom: i * SHEET, transform: `rotate(${((i * 7 + n * 3) % 5) - 2}deg)` }} />
-                    ))}
+                  <span className="nx-desk-stand">
+                  <svg className="nx-desk-pile" viewBox={`0 0 120 ${h}`} style={{ height: h }} aria-hidden="true">
+                    {Array.from({ length: sheets }, (_, i) => {
+                      const y = h - 14 - i * SHEET;
+                      const dx = ((i * 5 + n * 3) % 5) - 2; // the papers lie a little uneven
+                      return <path key={i} d={`M${18 + dx} ${y}H${112 + dx}L${102 + dx} ${y + 12}H${8 + dx}Z`} fill={TINTS[n % TINTS.length]} stroke="var(--ink)" strokeWidth="1.5" strokeLinejoin="round" />;
+                    })}
+                  </svg>
                   </span>
                   <span className="nx-desk-t" dir="auto">{p.title}</span>
                   <span className="nx-desk-n">{p.what}</span>
@@ -61,6 +69,8 @@ export function Piles({ drafts, toGrade }: { drafts: Draft[]; toGrade: Professor
             );
           })}
         </ul>
+        {/* the desk line under the piles, and the pencil at its end */}
+        <svg className="nx-desk-pen" viewBox="0 0 60 130" aria-hidden="true"><Pencil x={22} y={124} scale={0.78} /></svg>
       </section>
       {rest.length > 0 && (
         <p className="nx-small">
@@ -70,15 +80,13 @@ export function Piles({ drafts, toGrade }: { drafts: Draft[]; toGrade: Professor
           ))}
         </p>
       )}
-      {piles.length > 1 && (
-        <div className="nx-split nx-desk-next">
-          <div>
-            <h2>{t('Start with the small one')}</h2>
-            <p className="nx-muted" dir="auto">{smallest.title}: {smallest.what}</p>
-          </div>
-          <a className="nx-btn main" href={smallest.to}><bdi>{smallest.open}</bdi></a>
+      <div className="nx-split nx-desk-next">
+        <div>
+          {piles.length > 1 && <h2>{t('Start with the small one')}</h2>}
+          <p className={piles.length > 1 ? 'nx-muted' : undefined} dir="auto">{smallest.title}: {smallest.what}</p>
         </div>
-      )}
+        <a className="nx-btn main" href={smallest.to}><bdi>{smallest.open}</bdi></a>
+      </div>
     </>
   );
 }
