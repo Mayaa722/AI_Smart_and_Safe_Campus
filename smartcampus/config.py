@@ -54,11 +54,32 @@ class WriterNotReady(RuntimeError):
     """The chosen writer cannot run. Never replaced by the other writer without a word."""
 
 
-def writer() -> str:
+_chosen: str | None = None  # set by a professor in AI settings; back to .env when the backend starts again
+
+
+def env_writer() -> str:
     """The writer chosen in .env (or the environment). Empty means gemini."""
     name = (api_key("EDUCATION_WRITER") or "gemini").strip().lower()
     if name not in WRITERS:
         raise WriterNotReady(f"EDUCATION_WRITER={name} is not known. Use gemini or luna.")
+    return name
+
+
+def writer() -> str:
+    """The writer in use: the one a professor chose in AI settings, or else the one in .env."""
+    return _chosen or env_writer()
+
+
+def choose_writer(name: str) -> str:
+    """AI settings: changes the writer at once, for work that starts after this. Only in memory (no table), so
+    .env wins again after a restart. A writer without its key is refused, never replaced."""
+    global _chosen
+    if name not in WRITERS:
+        raise WriterNotReady(f"{name} is not known. Use gemini or luna.")
+    key = WRITER_KEYS.get(name)
+    if key and not api_key(key):
+        raise WriterNotReady(f"{name} needs {key} in .env, and it is empty.")
+    _chosen = name
     return name
 
 

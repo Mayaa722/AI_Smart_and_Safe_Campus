@@ -6,6 +6,7 @@ import { usePrefs } from '../prefs';
 import { href, useRoute } from '../router';
 import { type InCourse, InCourseContext, type NavItem, type Notice, Shell } from '../Shell';
 import { SideIcon } from '../ui';
+import { AiSettings } from './AiSettings';
 import { ProfessorCourse } from './Course';
 import { ChangePicture, NewCourse, ProfessorCourses, ProfessorHome, useOverview } from './Home';
 import { HandedIn, ItemEditor, ProfessorCalendar, StudentWork } from './Items';
@@ -118,15 +119,21 @@ export function ProfessorApp({ user, onSignedOut }: { user: User; onSignedOut: (
     case 'tutor':
       body = <ProfessorTutor lectureId={id} />;
       break;
+    case 'ai-settings':
+      body = <AiSettings />;
+      break;
     default:
       body = <ProfessorHome />;
   }
 
   const timetable = (
-    <div style={{ padding: 12 }} aria-disabled="true">
-      <span className="nx-muted">{t('Timetable integration')}</span>
-      <small>{t('Live schedule sync in GRAD II')}</small>
-    </div>
+    <>
+      <a href={href('ai-settings')}>{t('AI settings')}</a>
+      <div style={{ padding: 12 }} aria-disabled="true">
+        <span className="nx-muted">{t('Timetable integration')}</span>
+        <small>{t('Live schedule sync in GRAD II')}</small>
+      </div>
+    </>
   );
 
   return (

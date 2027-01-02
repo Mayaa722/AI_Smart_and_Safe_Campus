@@ -45,6 +45,8 @@ export const TEMPLATES = {
   writingThe: { en: 'Writing the {what} of {lecture}', ar: 'جارٍ كتابة {what} لـ {lecture}' },
   readingFile: { en: 'Reading {file}', ar: 'جارٍ قراءة {file}' },
   question: { en: 'Question {n} of {of}', ar: 'السؤال {n} من {of}' },
+  startsAgainWith: { en: 'When the backend starts again, it goes back to {writer}.', ar: 'لما الخادم يشتغل من الأول، بيرجع لـ {writer}.' },
+  nOfM: { en: '{n} of {m}', ar: '{n} من {m}' },
   notAnswered: { en: 'Not answered yet: {list}. Answer them, then press Finish again.', ar: 'لسه من غير إجابة: {list}. بعد الإجابة عليهم، نضغط إنهاء تاني.' },
   score: { en: 'You got {n} of {of} right', ar: 'أجبت عن {n} من {of} إجابة صحيحة' },
   courseCode: { en: '{code} · {title}', ar: '{code} · {title}' },

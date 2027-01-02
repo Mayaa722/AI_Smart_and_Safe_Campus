@@ -86,6 +86,7 @@ def _run(job: Job, work, on_error) -> None:
         # the type only: the message could contain a student's question
         logger.error("Education job %s failed: %s", job.kind, type(error).__name__)
         reason = "Something went wrong. Please try again."
+    ai.note_failure(reason)
     try:
         if on_error:
             on_error(reason)

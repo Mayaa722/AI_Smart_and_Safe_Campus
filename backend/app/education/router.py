@@ -105,6 +105,27 @@ class ReviewIn(BaseModel):
     note: Annotated[str, StringConstraints(strip_whitespace=True, max_length=2000)] | None = None
 
 
+class WriterIn(BaseModel):
+    writer: Literal["gemini", "luna"]
+
+
+@professor_router.get("/ai-settings")
+def ai_settings(auth: AuthContext = Depends(professor_only)):
+    """Which AI writes (free gemini or paid luna), the key states (never a key) and today's paid calls."""
+    return ai.ai_settings()
+
+
+@professor_router.put("/ai-settings")
+def choose_ai(body: WriterIn, auth: AuthContext = Depends(professor_only)):
+    """Changes the writer at once, without a restart; work that already started keeps its writer."""
+    try:
+        ai.choose(body.writer)
+    except ai.AIError as error:
+        raise HTTPException(status.HTTP_409_CONFLICT, str(error)) from None
+    logger.info("AI writer changed to %s by a professor", body.writer)
+    return ai.ai_settings()
+
+
 @professor_router.get("/courses")
 def professor_courses(auth: AuthContext = Depends(professor_only), db: Session = Depends(get_db)):
     return [course_view(c) for c in lectures.my_courses(db, auth.user.user_id)]
